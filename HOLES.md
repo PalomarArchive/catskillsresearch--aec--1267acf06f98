@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied and the catalog records a concrete, reviewed first step. A node with satisfied prerequisites but no reviewed first step is **deferred**, not green. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-12T20:17:27Z\
-**`sorry` tokens in `AEC/`:** 26 · 12 open · 28 blocked · 1 deferred · 0 idk · 1707 done + 86 provisional · 1834 nodes.
+**Updated:** 2026-12-12T21:51:51Z\
+**`sorry` tokens in `AEC/`:** 25 · 11 open · 27 blocked · 2 deferred · 0 idk · 1711 done + 83 provisional · 1834 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,7 +16,13 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-_None._
+| Id | Was | Now |
+|---|---|---|
+| `infra_9_1_above` | open | done |
+| `infra_9_1_assemble` | provisional | done |
+| `infra_9_1_remaining` | provisional | done |
+| `infra_9_2_above` | blocked | deferred |
+| `proposition_9_1` | provisional | done |
 
 ## Open now
 
@@ -33,12 +39,12 @@ _None._
 | `infra_12_2_step` | infra | Thm 12.2 one shape | `AEC/Section12/infra_12_2_step.lean` | State the boundary-diagram and inside-target extension substeps separately; start with the exact occurrence-tagged boundary invariant. |  |
 | `infra_12_3_above` | infra | Lem 12.3 above a threshold | `AEC/Section12/infra_12_3_above.lean` | Formalize the occurrence-tagged boundary-list conclusion before attempting the return-tree argument. |  |
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` | Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound. |  |
-| `infra_9_1_above` | infra | Prop 9.1 above a threshold | `AEC/Section9/infra_9_1_above.lean` | Surjectivity (2) first: present X = F(I), realize a bounded projected request in P X by D-saturation, and rerun the Lemma 6.4 profile argument with projected requests, comparing continuations through P.Comparison. |  |
 
 ## Deferred (needs a reviewed first step)
 
 | Node | Label | File | Why it is deferred |
 |---|---|---|---|
+| `infra_9_2_above` | Cor 9.2 above a threshold | `AEC/Section9/infra_9_2_above.lean` | No concrete start step has been reviewed yet. |
 | `infra_9_3_succ` | 9.3 successor marked increment | `AEC/Section9/infra_9_3_succ.lean` | No concrete start step has been reviewed yet. |
 
 ## Blocked (IDK)
@@ -226,7 +232,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `proposition_7_5` | Prop 7.5 | `AEC/Section7/Results.lean` |  |
 | done | `proposition_7_5_product_free` | Prop 7.5(3) (paper clause, tail form) | `AEC/Section7/ProductFreeLevel.lean` |  |
 | done | `proposition_7_8` | Prop 7.8 | `AEC/Section7/Results.lean` |  |
-| provisional | `proposition_9_1` | Prop 9.1 | `AEC/Section9/Results.lean` | `infra_9_1_assemble` |
+| done | `proposition_9_1` | Prop 9.1 | `AEC/Section9/Results.lean` |  |
 | done | `splitRealize_map` | Prop 5.7 proof: split-label realization in F(J ⊕ₗ H) is surjective (splitRealize_surjective) and substitution along H ↪o H' is F(id ⊕ f) (splitRealize_map) | `AEC/Section5/FixedSupportTerms.lean` |  |
 | done | `stationary_free_extension_exists` | Infra: free-lift existence | `AEC/Section6/StationaryFreeExtension.lean` |  |
 | done | `theorem_10_5` | Thm 10.5 | `AEC/Section10/Results.lean` |  |
@@ -518,19 +524,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `stationary_free_extension_exists` | goal | Infra: free-lift existence |  |
 | done | `theorem_6_10` | goal | Thm 6.10 |  |
 | done | `theorem_6_6` | goal | Thm 6.6 |  |
-
-### Section 7
-
-| Status | Node | Kind | Label | Blocked by |
-|---|---|---|---|---|
-| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
-| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
-| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
-| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
-| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
-| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
-| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
-| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
 
 ### Section 7
 
@@ -949,6 +942,19 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `proposition_7_8` | goal | Prop 7.8 |  |
 | done | `theorem_7_13` | goal | Thm 7.13 |  |
 | done | `theorem_7_9` | goal | Thm 7.9 |  |
+
+### Section 7
+
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
+| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
+| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
+| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
+| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
+| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
+| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
+| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
+| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
 
 ### Section 8
 
@@ -1690,17 +1696,17 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `fid_91_tied_free_lifts` | fid | Prop 9.1: tied free lifts and products |  |
 | done | `fid_93_def91_iterated` | fid | fid_93_def91_iterated |  |
 | open | `fid_95_joint_boundary` | fid | Lemma 9.5: joint boundary diagrams across faces |  |
-| open | `infra_9_1_above` | infra | Prop 9.1 above a threshold |  |
-| provisional | `infra_9_1_assemble` | infra | proposition_9_1 assemble | `infra_9_1_remaining` |
+| done | `infra_9_1_above` | infra | Prop 9.1 above a threshold |  |
+| done | `infra_9_1_assemble` | infra | proposition_9_1 assemble |  |
 | done | `infra_9_1_closure` | infra | proposition_9_1: closure / packaging into the stated conclusion |  |
 | done | `infra_9_1_coherence` | infra | proposition_9_1: coherence / arrows / diagrams |  |
 | done | `infra_9_1_forward` | infra | Prop 9.1: type map well defined |  |
 | done | `infra_9_1_key_estimate` | infra | proposition_9_1: key estimate / bound / isolation step |  |
 | done | `infra_9_1_main_construction` | infra | proposition_9_1: main construction or reduction from English |  |
-| provisional | `infra_9_1_remaining` | infra | infra_9_1_remaining: remaining hole upstream of infra_9_1_assemble | `infra_9_1_above` |
+| done | `infra_9_1_remaining` | infra | infra_9_1_remaining: remaining hole upstream of infra_9_1_assemble |  |
 | done | `infra_9_1_setup` | infra | proposition_9_1: setup / hypotheses / standing conventions |  |
-| blocked | `infra_9_2_above` | infra | Cor 9.2 above a threshold | `proposition_9_1` |
-| provisional | `infra_9_2_assemble` | infra | corollary_9_2 assemble | `infra_9_2_remaining`, `proposition_9_1` |
+| deferred | `infra_9_2_above` | infra | Cor 9.2 above a threshold |  |
+| provisional | `infra_9_2_assemble` | infra | corollary_9_2 assemble | `infra_9_2_remaining` |
 | done | `infra_9_2_closure` | infra | corollary_9_2: closure / packaging into the stated conclusion |  |
 | done | `infra_9_2_coherence` | infra | corollary_9_2: coherence / arrows / diagrams |  |
 | done | `infra_9_2_key_estimate` | infra | corollary_9_2: key estimate / bound / isolation step |  |
@@ -1744,7 +1750,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_9_projection` | infra | Scheme projection API (Prop 9.1 hypotheses) |  |
 | done | `lemma_9_5` | goal | Lem 9.5 facewise fragment only |  |
 | provisional | `lemma_9_7` | goal | Lem 9.7 | `infra_9_7_assemble` |
-| provisional | `proposition_9_1` | goal | Prop 9.1 | `infra_9_1_assemble` |
+| done | `proposition_9_1` | goal | Prop 9.1 |  |
 | provisional | `theorem_9_3` | goal | Thm 9.3 | `infra_9_3_assemble` |
 | provisional | `theorem_9_6` | goal | Thm 9.6 | `infra_9_6_assemble` |
 | provisional | `theorem_9_8` | goal | Thm 9.8 | `infra_9_8_assemble` |

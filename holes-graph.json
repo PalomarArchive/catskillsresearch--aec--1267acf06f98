@@ -1,30 +1,30 @@
 {
- "updated": "2026-12-12T20:17:27Z",
+ "updated": "2026-12-12T21:51:51Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 26,
- "doneCount": 1707,
+ "sorryCount": 25,
+ "doneCount": 1711,
  "counts": {
-  "open": 12,
-  "blocked": 28,
-  "deferred": 1,
-  "provisional": 86,
-  "done": 1707,
+  "open": 11,
+  "blocked": 27,
+  "deferred": 2,
+  "provisional": 83,
+  "done": 1711,
   "idk": 0
  },
  "goalCounts": {
   "open": 0,
   "blocked": 0,
   "deferred": 0,
-  "provisional": 27,
-  "done": 173,
+  "provisional": 26,
+  "done": 174,
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 12,
-  "blocked": 28,
-  "deferred": 1,
-  "provisional": 59,
-  "done": 1534,
+  "open": 11,
+  "blocked": 27,
+  "deferred": 2,
+  "provisional": 57,
+  "done": 1537,
   "idk": 0
  },
  "legend": {
@@ -47,27 +47,53 @@
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed.",
   "Open tasks require a manually reviewed startStep and satisfied hard predecessors; difficulty scores only help choose among open tasks."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_9_1_above",
+   "from": "open",
+   "to": "done"
+  },
+  {
+   "id": "infra_9_1_assemble",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_9_1_remaining",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_9_2_above",
+   "from": "blocked",
+   "to": "deferred"
+  },
+  {
+   "id": "proposition_9_1",
+   "from": "provisional",
+   "to": "done"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
    "T2": 0,
    "T3": 0,
-   "T4": 8,
+   "T4": 7,
    "T5": 4
   },
   "blocked": {
    "T1": 0,
    "T2": 1,
    "T3": 6,
-   "T4": 13,
+   "T4": 12,
    "T5": 8
   },
   "deferred": {
    "T1": 0,
    "T2": 0,
    "T3": 0,
-   "T4": 1,
+   "T4": 2,
    "T5": 0
   },
   "idk": {
@@ -51603,7 +51629,7 @@
    "label": "Prop 9.1 above a threshold",
    "section": 9,
    "file": "AEC/Section9/infra_9_1_above.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "Reverse of clause (1), surjectivity (2), mixed tied free lifting (3), and tied products (4) on a common refined tail. Restriction commutation is derived in infra_9_1_remaining; the forward half of (1) is infra_9_1_forward.",
    "path": "main",
@@ -51620,7 +51646,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -51644,9 +51669,9 @@
    "label": "proposition_9_1 assemble",
    "section": 9,
    "file": "AEC/Section9/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Assemble English-step tips into proposition_9_1; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into proposition_9_1; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -51667,12 +51692,9 @@
     "infra_9_projection",
     "theorem_8_6"
    ],
-   "blockers": [
-    "infra_9_1_remaining"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -51870,9 +51892,9 @@
    "label": "infra_9_1_remaining: remaining hole upstream of infra_9_1_assemble",
    "section": 9,
    "file": "AEC/Section9/infra_9_1_remaining.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Combines infra_9_1_forward (clause (1) forward) with infra_9_1_above, derives restriction commutation from type correspondence, and returns all four faithful clauses.",
+   "detail": "Combines infra_9_1_forward (clause (1) forward) with infra_9_1_above, derives restriction commutation from type correspondence, and returns all four faithful clauses.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -51881,9 +51903,7 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_9_1_above"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "difficulty": {
     "score": 50,
@@ -51904,7 +51924,6 @@
    "column": 1,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -51949,7 +51968,7 @@
    "label": "Cor 9.2 above a threshold",
    "section": 9,
    "file": "AEC/Section9/infra_9_2_above.lean",
-   "status": "blocked",
+   "status": "deferred",
    "blocker": null,
    "detail": "An arrow out of a projection lifts to an arrow of the original scheme.",
    "path": "main",
@@ -51960,9 +51979,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "proposition_9_1"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "proposition_9_1"
@@ -52015,8 +52032,7 @@
     "proposition_9_1"
    ],
    "blockers": [
-    "infra_9_2_remaining",
-    "proposition_9_1"
+    "infra_9_2_remaining"
    ],
    "axioms": [
     "propext",
@@ -56534,9 +56550,9 @@
    "label": "Prop 9.1",
    "section": 9,
    "file": "AEC/Section9/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Glue: proposition_9_1 := infra_9_1_assemble (no sorry on paper goal). RESTATED, open upstream. Explicit SchemeProjection P : C -> D with Comparison; both working packages. On one tail: (1) same C-type iff same projected D-type for bounded retained tuples (forward proved at every level: infra_9_1_forward); (2) every bounded D-type over PX is a projected retained C-type; (3) IsFreeLift corresponds along permitted (mixed) arrows; (4) IsProduct corresponds. (3)-(4) use untied notions that only record restrictions and marginals (fid_91_tied_free_lifts). Remaining proof: injectivity (witnessed free sequences, general-scheme Lemma 7.12, Lemma 6.1 orbit count) and surjectivity (Lemma 6.4 with projected requests).",
+   "detail": "Glue: proposition_9_1 := infra_9_1_assemble (no sorry on paper goal). RESTATED, open upstream. Explicit SchemeProjection P : C -> D with Comparison; both working packages. On one tail: (1) same C-type iff same projected D-type for bounded retained tuples (forward proved at every level: infra_9_1_forward); (2) every bounded D-type over PX is a projected retained C-type; (3) IsFreeLift corresponds along permitted (mixed) arrows; (4) IsProduct corresponds. (3)-(4) use untied notions that only record restrictions and marginals (fid_91_tied_free_lifts). Remaining proof: injectivity (witnessed free sequences, general-scheme Lemma 7.12, Lemma 6.1 orbit count) and surjectivity (Lemma 6.4 with projected requests).",
    "restated": true,
    "path": "main",
    "kind": "goal",
@@ -56549,12 +56565,9 @@
    "deps": [
     "infra_9_1_assemble"
    ],
-   "blockers": [
-    "infra_9_1_assemble"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -71123,8 +71136,7 @@
   }
  ],
  "frontier": [
-  "fid_95_joint_boundary",
-  "infra_9_1_above"
+  "fid_95_joint_boundary"
  ],
  "columnCount": 15
 }
