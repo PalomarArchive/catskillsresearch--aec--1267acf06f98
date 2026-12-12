@@ -1,12 +1,11 @@
 {
- "updated": "2026-12-12T23:34:26Z",
+ "updated": "2026-12-12T23:40:22Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 26,
  "doneCount": 1715,
  "counts": {
-  "open": 12,
+  "open": 14,
   "blocked": 26,
-  "deferred": 2,
   "provisional": 84,
   "done": 1715,
   "idk": 0
@@ -14,23 +13,20 @@
  "goalCounts": {
   "open": 0,
   "blocked": 0,
-  "deferred": 0,
   "provisional": 27,
   "done": 174,
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 12,
+  "open": 14,
   "blocked": 26,
-  "deferred": 2,
   "provisional": 57,
   "done": 1541,
   "idk": 0
  },
  "legend": {
-  "open": "Every hard predecessor is done and a concrete start step is recorded",
+  "open": "Every hard predecessor is done (a recorded start step is optional)",
   "blocked": "Waiting on a hard predecessor that is not done (transitive)",
-  "deferred": "No unfinished hard predecessors, but a concrete start step has not been reviewed",
   "provisional": "Proof checks and has no sorry of its own; waiting on unfinished dependencies or on sorryAx from a lemma it calls. Hidden with done nodes",
   "done": "Listed in holes-verified.json and every hard predecessor is done",
   "idk": "Blocked (IDK): English audit stopped (don't-understand); pinned via catalog flag idk=true"
@@ -49,13 +45,13 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_9_5_joint_above",
-   "from": "blocked",
+   "id": "infra_9_2_above",
+   "from": "deferred",
    "to": "open"
   },
   {
-   "id": "infra_9_6_above",
-   "from": "blocked",
+   "id": "infra_9_3_succ",
+   "from": "deferred",
    "to": "open"
   }
  ],
@@ -64,7 +60,7 @@
    "T1": 0,
    "T2": 0,
    "T3": 0,
-   "T4": 8,
+   "T4": 10,
    "T5": 4
   },
   "blocked": {
@@ -73,13 +69,6 @@
    "T3": 6,
    "T4": 11,
    "T5": 8
-  },
-  "deferred": {
-   "T1": 0,
-   "T2": 0,
-   "T3": 0,
-   "T4": 2,
-   "T5": 0
   },
   "idk": {
    "T1": 0,
@@ -51987,7 +51976,7 @@
    "label": "Cor 9.2 above a threshold",
    "section": 9,
    "file": "AEC/Section9/infra_9_2_above.lean",
-   "status": "deferred",
+   "status": "open",
    "blocker": null,
    "detail": "An arrow out of a projection lifts to an arrow of the original scheme.",
    "path": "main",
@@ -52562,7 +52551,7 @@
    "label": "9.3 successor marked increment",
    "section": 9,
    "file": "AEC/Section9/infra_9_3_succ.lean",
-   "status": "deferred",
+   "status": "open",
    "blocker": null,
    "detail": "The root projection keeps the prescription stationary, and Theorem 8.6 adds one axis.",
    "path": "main",
@@ -71333,6 +71322,8 @@
   }
  ],
  "frontier": [
+  "infra_9_2_above",
+  "infra_9_3_succ",
   "infra_9_5_joint_above",
   "infra_9_6_above"
  ],
