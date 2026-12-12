@@ -8075,5 +8075,17 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   }
+ },
+ "infra_9_5_joint_above": {
+  "score": 130,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "The paper's simultaneous induction with Theorem 9.6: return-tree/orbit counting with lower-dimensional completion, then pair diagrams (Lemma 7.2/6.10/8.2). n=0 and n=1 reductions exist (lemma_9_5_joint_fin_zero/_fin_one); n=1 still needs Theorem 9.3's base identification.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
  }
 }

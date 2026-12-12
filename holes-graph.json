@@ -1,30 +1,30 @@
 {
- "updated": "2026-12-12T21:51:51Z",
+ "updated": "2026-12-12T21:59:47Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 25,
- "doneCount": 1711,
+ "sorryCount": 26,
+ "doneCount": 1712,
  "counts": {
-  "open": 11,
-  "blocked": 27,
+  "open": 12,
+  "blocked": 26,
   "deferred": 2,
-  "provisional": 83,
-  "done": 1711,
+  "provisional": 84,
+  "done": 1712,
   "idk": 0
  },
  "goalCounts": {
   "open": 0,
   "blocked": 0,
   "deferred": 0,
-  "provisional": 26,
+  "provisional": 27,
   "done": 174,
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 11,
-  "blocked": 27,
+  "open": 12,
+  "blocked": 26,
   "deferred": 2,
   "provisional": 57,
-  "done": 1537,
+  "done": 1538,
   "idk": 0
  },
  "legend": {
@@ -47,46 +47,20 @@
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed.",
   "Open tasks require a manually reviewed startStep and satisfied hard predecessors; difficulty scores only help choose among open tasks."
  ],
- "statusChanges": [
-  {
-   "id": "infra_9_1_above",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_9_1_assemble",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_9_1_remaining",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_9_2_above",
-   "from": "blocked",
-   "to": "deferred"
-  },
-  {
-   "id": "proposition_9_1",
-   "from": "provisional",
-   "to": "done"
-  }
- ],
+ "statusChanges": [],
  "difficultyCounts": {
   "open": {
    "T1": 0,
    "T2": 0,
    "T3": 0,
-   "T4": 7,
+   "T4": 8,
    "T5": 4
   },
   "blocked": {
    "T1": 0,
    "T2": 1,
    "T3": 6,
-   "T4": 12,
+   "T4": 11,
    "T5": 8
   },
   "deferred": {
@@ -2070,27 +2044,27 @@
    "label": "Lemma 9.5: joint boundary diagrams across faces",
    "section": 9,
    "file": "AEC/Section9/Results.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
-   "detail": "Statement repair needed first: BoundaryMap records only compatible strong face maps, but the paper's boundary maps are arrows of C_|s| and carry marks to marks. A face map moving the newest mark (vector spaces: X + <b> with b -> 2b on the singleton face of the new axis, identity elsewhere) falsifies the joint Lemma 9.5 and the current infra_9_6_above. Done so far (no sorry): BoundaryMap.toSystemArrow, Layer.lowerSystemArrow / Layer.upperBoundaryMap, AtZero.markData_none, lemma_9_5_joint_fin_zero / _fin_one. The general case is the paper's simultaneous induction with Theorem 9.6 and Theorem 9.3 (infra_9_3_succ).",
+   "detail": "FIDELITY (closed): BoundaryMap.PreservesMarks (AEC/Section9/BoundaryMarks.lean) adds Definition 9.4's mark clause (face maps carry the marks at proper vertices bijectively, label by label, onto the target's), and BoundaryMap.preservesMarks_of_completion proves it is necessary for Theorem 9.6's conclusion. The faithful joint Lemma 9.5 is lemma_9_5_joint over IteratedIncrement with BoundaryElt-tagged lists from any proper faces and C.W.DiagramEq; its proof is the open hole infra_9_5_joint_above. infra_9_6_above / theorem_9_6 now assume PreservesMarks.",
    "path": "main",
    "paperGoal": false,
    "paper": "Lemma 9.5: joint boundary diagrams across faces",
    "sectionTitle": "Section 9",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
    "deps": [],
    "blockers": [],
    "idk": false,
-   "startStep": "Restate BoundaryMap (and lemma_9_5 / infra_9_6_above) so face maps are projected-scheme arrows, at least mark-preserving; then prove joint preservation for BoundaryElt-indexed tuples by induction on n with Theorem 9.6, using the layer extraction from IteratedIncrement.",
+   "startStep": "DONE: added BoundaryMap.PreservesMarks with its necessity lemma, stated lemma_9_5_joint (hole infra_9_5_joint_above), and restated Theorem 9.6 with mark-preserving boundary maps; Section 9 builds.",
    "kind": "fid",
    "column": 1,
    "difficulty": {
     "score": 122,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "Needs a statement repair first (mark-preserving boundary maps; a mark-moving face map is a counterexample to the current joint form). The proof is the paper's simultaneous induction with Theorem 9.6 using Theorem 9.3 (IteratedIncrement; infra_9_3_succ open). Dimensions 0 and 1 and the layer extraction are proved. Hardness incremented by 10.",
+    "reason": "Statement repair verified; proof work is in infra_9_5_joint_above and infra_9_6_above.",
     "features": {
      "hardDeclaredDeps": 0,
      "sorryAxInAxioms": false,
@@ -7879,7 +7853,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 5,
+   "column": 4,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -8209,7 +8183,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 5,
+   "column": 4,
    "paperGoal": false,
    "paper": "10.7 later entries of a long list",
    "sectionTitle": "Section 10",
@@ -8682,7 +8656,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 4,
+   "column": 3,
    "paperGoal": false,
    "paper": "10.7 converse: same type as a known product",
    "sectionTitle": "Section 10",
@@ -8765,7 +8739,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 3,
+   "column": 2,
    "paperGoal": false,
    "paper": "10.7 converse: Theorem 7.13 chain in a λ₀-section",
    "sectionTitle": "Section 10",
@@ -9463,7 +9437,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 4,
+   "column": 3,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -9643,7 +9617,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 5,
+   "column": 4,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 3,
@@ -10420,7 +10394,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 7,
+   "column": 6,
    "startStep": "Write the tree-stage invariant for branch objects, witness tuples, and extension arrows before constructing rich leaves.",
    "difficulty": {
     "features": {
@@ -10522,7 +10496,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 9,
+   "column": 8,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -10578,7 +10552,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 9
+   "column": 8
   },
   {
    "id": "infra_11_10_tree_leaves",
@@ -10612,7 +10586,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 8,
+   "column": 7,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -10672,7 +10646,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 9
+   "column": 8
   },
   {
    "id": "infra_11_10_zero_card",
@@ -10704,7 +10678,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 7,
+   "column": 6,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -10758,7 +10732,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 8,
+   "column": 7,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -11125,7 +11099,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 10,
+   "column": 9,
    "startStep": "Translate failure of freshness into a rank bound and isolate the contradiction with the fresh singleton."
   },
   {
@@ -11311,7 +11285,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 10,
+   "column": 9,
    "paperGoal": false,
    "paper": "11.11 a nonempty fresh tuple is a product",
    "sectionTitle": "Section 11",
@@ -12035,7 +12009,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 11,
+   "column": 10,
    "startStep": "Extract the witnessing chain and isolate a stage where a_n and d have the required product over X.",
    "difficulty": {
     "features": {
@@ -12076,7 +12050,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 11,
+   "column": 10,
    "startStep": "Decide how the re-pieced object U is obtained: GLSchemeBase.realize does not fix the face vertex bijection, so either strengthen realize (same SchemeFace, new pieces) or restate FiniteHullImage; then re-piece G Z along the Lemma 11.4 extension of the pieces of X (see proof notes).",
    "difficulty": {
     "features": {
@@ -12224,7 +12198,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 12
+   "column": 11
   },
   {
    "id": "infra_11_12_finite_chain",
@@ -12308,7 +12282,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 12
+   "column": 11
   },
   {
    "id": "infra_11_12_key_estimate",
@@ -12637,7 +12611,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 10,
+   "column": 9,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -12725,7 +12699,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 11
+   "column": 10
   },
   {
    "id": "infra_11_13_embed",
@@ -12771,7 +12745,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 12
+   "column": 11
   },
   {
    "id": "infra_11_13_enum_fresh",
@@ -13724,7 +13698,7 @@
     "theorem_10_5"
    ],
    "idk": false,
-   "column": 7,
+   "column": 6,
    "axioms": [
     "propext",
     "sorryAx",
@@ -13768,7 +13742,7 @@
     "corollary_10_10"
    ],
    "idk": false,
-   "column": 6,
+   "column": 5,
    "axioms": [
     "propext",
     "sorryAx",
@@ -13813,7 +13787,7 @@
     "lemma_11_4"
    ],
    "idk": false,
-   "column": 8,
+   "column": 7,
    "axioms": [
     "propext",
     "sorryAx",
@@ -14106,7 +14080,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 9,
+   "column": 8,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -14528,7 +14502,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 13,
+   "column": 12,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -14900,7 +14874,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 13,
+   "column": 12,
    "startStep": "State the boundary-diagram and inside-target extension substeps separately; start with the exact occurrence-tagged boundary invariant."
   },
   {
@@ -14941,7 +14915,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 13,
+   "column": 12,
    "startStep": "Formalize the occurrence-tagged boundary-list conclusion before attempting the return-tree argument."
   },
   {
@@ -15434,7 +15408,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 13,
+   "column": 12,
    "startStep": "Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound."
   },
   {
@@ -15557,7 +15531,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 14,
+   "column": 13,
    "startStep": "First prove a μ-sized convex strip can avoid the old tuple supports, then state realization over the outside layout."
   },
   {
@@ -16716,7 +16690,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 14
+   "column": 13
   },
   {
    "id": "infra_14_4_assemble",
@@ -17067,7 +17041,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 14
+   "column": 13
   },
   {
    "id": "infra_14_4_zero_system",
@@ -17341,7 +17315,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 15
+   "column": 14
   },
   {
    "id": "infra_14_5_remaining",
@@ -52003,7 +51977,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_9_2_assemble",
@@ -52566,7 +52540,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 2,
+   "column": 1,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -52620,11 +52594,54 @@
    }
   },
   {
+   "id": "infra_9_5_joint_above",
+   "label": "Lem 9.5 joint, above a threshold",
+   "section": 9,
+   "file": "AEC/Section9/infra_9_5_joint_above.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "A mark-preserving boundary map between same-level C_n-objects preserves the diagrams of bounded lists drawn from any proper faces, including cross-face equalities.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lem 9.5 joint, above a threshold",
+   "sectionTitle": "Section 9",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "deps": [
+    "fid_95_joint_boundary"
+   ],
+   "idk": false,
+   "startStep": "Prove the conjunction (joint 9.5 and 9.6) by induction on the IteratedIncrement witness: n=0 via lemma_9_5_joint_fin_zero; n=1 via lemma_9_5_joint_fin_one plus Theorem 9.3's base identification; successor via the return-tree argument using 9.6 at m.",
+   "difficulty": {
+    "score": 130,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "The paper's simultaneous induction with Theorem 9.6: return-tree/orbit counting with lower-dimensional completion, then pair diagrams (Lemma 7.2/6.10/8.2). n=0 and n=1 reductions exist (lemma_9_5_joint_fin_zero/_fin_one); n=1 still needs Theorem 9.3's base identification.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "column": 1,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem"
+  },
+  {
    "id": "infra_9_6_above",
    "label": "Thm 9.6 above a threshold",
    "section": 9,
    "file": "AEC/Section9/infra_9_6_above.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "A boundary map between two cubes completes to arrows into a common object.",
    "path": "main",
@@ -52635,9 +52652,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "fid_95_joint_boundary"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "fid_95_joint_boundary"
@@ -52661,7 +52676,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2,
+   "column": 1,
    "startStep": "After the joint-boundary lemma is proved, encode the binary return tree and common accumulator; keep only coherent boundary maps in the invariant."
   },
   {
@@ -52972,7 +52987,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3,
+   "column": 2,
    "startStep": "After Theorem 9.6 is available, set up the boundary-automorphism orbit contradiction with a bounded fixing tuple."
   },
   {
@@ -53284,7 +53299,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 4,
+   "column": 3,
    "startStep": "After Theorem 9.6 and Lemma 9.7 are available, formalize one back-and-forth step preserving all bounded boundary tests."
   },
   {
@@ -55708,6 +55723,38 @@
    "blockers": [],
    "axioms": [
     "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem"
+  },
+  {
+   "id": "lemma_9_5_joint",
+   "label": "Lem 9.5 joint boundary diagrams",
+   "section": 9,
+   "file": "AEC/Section9/Results.lean",
+   "status": "provisional",
+   "blocker": null,
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Faithful Lemma 9.5: mark-preserving boundary maps preserve all bounded C_n-diagrams on boundary unions, including cross-face overlaps.",
+   "path": "main",
+   "kind": "goal",
+   "paperGoal": true,
+   "paper": "Lem 9.5 joint boundary diagrams",
+   "sectionTitle": "Section 9",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "blockers": [
+    "infra_9_5_joint_above"
+   ],
+   "deps": [
+    "infra_9_5_joint_above"
+   ],
+   "idk": false,
+   "column": 3,
+   "axioms": [
+    "propext",
+    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -70994,6 +71041,17 @@
    "note": "Statement restatement replaces degenerate untied predicates with tied mixed free lifts/products and adds the Convention 5.3 refinement."
   },
   {
+   "from": "fid_95_joint_boundary",
+   "to": "infra_9_5_joint_above",
+   "kind": "hard",
+   "note": "The joint statement needs mark-preserving boundary maps."
+  },
+  {
+   "from": "infra_9_5_joint_above",
+   "to": "lemma_9_5_joint",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -71133,10 +71191,17 @@
    "to": "fid_91_tied_free_lifts",
    "kind": "soft",
    "note": "Audit.isFreeLift_iff_sameGaloisType_restrict: untied IsFreeLift is its restriction clause."
+  },
+  {
+   "from": "lemma_9_5_joint",
+   "to": "infra_9_6_above",
+   "kind": "soft",
+   "note": "Paper: completion at n uses the diagram assertion at n; the diagram assertion at n uses completion below n (simultaneous induction)."
   }
  ],
  "frontier": [
-  "fid_95_joint_boundary"
+  "infra_9_5_joint_above",
+  "infra_9_6_above"
  ],
- "columnCount": 15
+ "columnCount": 14
 }

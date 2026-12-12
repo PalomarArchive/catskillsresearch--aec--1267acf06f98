@@ -1,0 +1,100 @@
+module
+
+public import AEC.Section9.CubeScheme
+
+/-!
+# Mark-preserving boundary maps (Definition 9.4, Section 9 arrow convention)
+
+Definition 9.4 (aec.tex): "A boundary map `h : ∂J → ∂K` is a compatible family of arrows
+`h_s : P_s J → P_s K` of `C_{|s|}` for proper `s`." By the Section 9 preamble the arrows of
+`C_{|s|}` are the componentwise strong system embeddings *preserving the specified
+distinguished data*. A `BoundaryMap` records only the compatible strong face maps; this file adds
+the mark clause. The marks of the projection `P_s J` are the marks of `J` located at vertices
+`t ⊆ s`, so a compatible family of mark-preserving face arrows is the same as compatible strong
+face maps that carry the marks of `J` located at proper vertices, label by label, bijectively onto
+the marks of `K` located at proper vertices (`BoundaryMap.PreservesMarks`).
+
+`BoundaryMap.preservesMarks_of_completion` shows that the clause is necessary for the conclusion
+of Theorem 9.6: a completion through permitted arrows forces it.
+-/
+
+@[expose] public section
+
+namespace AEC
+section
+
+universe u
+
+open FirstOrder Cardinal
+
+variable {K : AbstractElementaryClass.{u}} {n : ℕ}
+
+/-- The indices of the distinguished data (marks) of `X` located at a proper vertex. -/
+abbrev CubeScheme.ProperMarkIdx (C : CubeScheme K n) {μ : Cardinal.{u}} {hμ : μ ∈ C.W.eligible}
+    (X : C.W.Object μ hμ) : Type u :=
+  {i : C.markData.idx X // IsProper (C.markData.dat X i).1.down}
+
+/-- **Definition 9.4, mark clause.** The face maps of `h` carry the marks of `J` at proper
+vertices onto the marks of `Kf` at proper vertices, bijectively and matching labels. Together
+with the strong compatible face maps of `BoundaryMap`, these are exactly compatible families of
+arrows `h_s : P_s J → P_s Kf` of the projected marked schemes `C_{|s|}`. -/
+def BoundaryMap.PreservesMarks (C : CubeScheme K n) {μ : Cardinal.{u}} {hμ : μ ∈ C.W.eligible}
+    {J Kf : C.W.Object μ hμ} (h : BoundaryMap K (C.faces hμ J) (C.faces hμ Kf)) : Prop :=
+  ∃ σ : C.ProperMarkIdx J ≃ C.ProperMarkIdx Kf, ∀ i,
+    C.markData.lab Kf (σ i).1 = C.markData.lab J i.1 ∧
+      C.boundaryOcc Kf _ (h.onFace i.2 (C.markData.dat J i.1).2) = C.markData.dat Kf (σ i).1
+
+/-- The mark clause is necessary for Theorem 9.6: if `toJ`, `toK` preserve the specified
+distinguished data and `toJ` restricts to `toK ∘ h` on every proper projection, then `h`
+preserves the marks. -/
+theorem BoundaryMap.preservesMarks_of_completion (C : CubeScheme K n)
+    {μ : Cardinal.{u}} {hμ : μ ∈ C.W.eligible} {J Kf Star : C.W.Object μ hμ}
+    (h : BoundaryMap K (C.faces hμ J) (C.faces hμ Kf))
+    (toJ : SystemArrow K (cubeShape.{u} n) (C.W.asSystem _ J) (C.W.asSystem _ Star))
+    (toK : SystemArrow K (cubeShape.{u} n) (C.W.asSystem _ Kf) (C.W.asSystem _ Star))
+    (hJ : C.markData.Preserves toJ) (hK : C.markData.Preserves toK)
+    (hcomm : ∀ (s : Set (Fin n)) (hs : IsProper s) (x : ((C.faces _ J).obj s).carrier),
+      toJ.onVertex ⟨s⟩ x = toK.onVertex ⟨s⟩ (h.onFace hs x)) :
+    h.PreservesMarks C := by
+  obtain ⟨σJ, hσJ⟩ := hJ
+  obtain ⟨σK, hσK⟩ := hK
+  -- `toK` sends the image of a proper mark of `J` to the image of a mark of `Kf`.
+  have occ : ∀ (x : Occurrence K (cubeShape.{u} n) (C.W.asSystem _ J))
+      (hs : IsProper x.1.down),
+      toK.mapOcc (C.boundaryOcc Kf _ (h.onFace hs x.2)) = toJ.mapOcc x := by
+    rintro ⟨⟨v⟩, x⟩ hs
+    exact congrArg (Sigma.mk _) (hcomm v hs x).symm
+  have key : ∀ i : C.ProperMarkIdx J,
+      toK.mapOcc (C.boundaryOcc Kf _ (h.onFace i.2 (C.markData.dat J i.1).2)) =
+        toK.mapOcc (C.markData.dat Kf (σK.symm (σJ i.1))) := by
+    intro i
+    rw [(hσK _).2, Equiv.apply_symm_apply, ← (hσJ i.1).2]
+    exact occ _ i.2
+  have keq : ∀ i : C.ProperMarkIdx J,
+      C.boundaryOcc Kf _ (h.onFace i.2 (C.markData.dat J i.1).2) =
+        C.markData.dat Kf (σK.symm (σJ i.1)) :=
+    fun i => toK.mapOcc_injective (key i)
+  -- The symmetric statement, for marks of `Kf` at proper vertices.
+  have vtx : ∀ i : C.ProperMarkIdx J,
+      (C.markData.dat Kf (σK.symm (σJ i.1))).1 = (C.markData.dat J i.1).1 := by
+    intro i
+    rw [← keq i]
+    rfl
+  have vtxK : ∀ j : C.markData.idx Kf,
+      (C.markData.dat J (σJ.symm (σK j))).1 = (C.markData.dat Kf j).1 := by
+    intro j
+    have h1 := congrArg Sigma.fst (hσJ (σJ.symm (σK j))).2
+    have h2 := congrArg Sigma.fst (hσK j).2
+    simp only [SystemArrow.mapOcc_fst, Equiv.apply_symm_apply] at h1 h2
+    rw [h1, ← h2]
+  refine ⟨{ toFun := fun i => ⟨σK.symm (σJ i.1), by rw [vtx i]; exact i.2⟩
+            invFun := fun j => ⟨σJ.symm (σK j.1), by rw [vtxK j.1]; exact j.2⟩
+            left_inv := fun i => by ext; simp
+            right_inv := fun j => by ext; simp }, fun i => ⟨?_, keq i⟩⟩
+  show C.markData.lab Kf (σK.symm (σJ i.1)) = C.markData.lab J i.1
+  have := (hσK (σK.symm (σJ i.1))).1
+  rw [Equiv.apply_symm_apply] at this
+  rw [← this, (hσJ i.1).1]
+
+end
+end AEC

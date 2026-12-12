@@ -3,6 +3,7 @@ module
 public import AEC.Section5.EmptiedScheme
 public import AEC.Section9.BoundaryMap
 public import AEC.Section9.CubeScheme
+public import AEC.Section9.BoundaryMarks
 public import AEC.Section9.IteratedIncrement
 public import AEC.Section9.Projection
 public import AEC.Section6.Results

@@ -4,6 +4,7 @@ public import AEC.Section9.ResultsSupport
 public import AEC.Section9.infra_9_1_remaining
 public import AEC.Section9.infra_9_2_remaining
 public import AEC.Section9.infra_9_3_remaining
+public import AEC.Section9.infra_9_5_joint_above
 public import AEC.Section9.infra_9_6_remaining
 public import AEC.Section9.infra_9_7_remaining
 public import AEC.Section9.infra_9_8_remaining
@@ -215,7 +216,9 @@ Proof notes for the full (joint boundary) Lemma 9.5, board node `fid_95_joint_bo
 * The generic `FaceFamily` statement is refuted by the audit counterexample, so any restatement
   must be over `CubeScheme.IteratedIncrement` (or an explicit joint-coherence invariant), with
   `BoundaryElt`-indexed tuples on the boundary union and equality data on the overlaps.
-* Statement repair needed first: `BoundaryMap` only records compatible strong face maps, but the
+* Statement repair (done): the faithful joint statement is `lemma_9_5_joint` (hole tip
+  `infra_9_5_joint_above`), and Theorem 9.6 now also assumes `BoundaryMap.PreservesMarks`.
+  Background: `BoundaryMap` only records compatible strong face maps, but the
   paper's boundary map consists of arrows `h_s : P_s J → P_s K` of `C_{|s|}`, which carry marks
   to marks. The newest mark of `C_{m+1}` sits at the singleton face of the new axis, a proper
   face once `m + 1 ≥ 2`; permitted arrows, hence `IsStructIso` matches and `DiagramEq`, preserve
@@ -353,12 +356,35 @@ theorem lemma_9_5_joint_fin_one (K : AbstractElementaryClass.{u})
   rw [htuples]
   exact hface
 
+/-- **Lemma 9.5** (Joint diagrams on the boundary). At the levels used for `C_n`, every boundary
+map between two `n`-axis objects at the same level preserves all bounded `C_n`-diagrams on their
+boundary unions, including joint diagrams of entries from different faces and all equality
+information on their overlaps.
+
+**Statement (restated, faithful form, open):** `C_n` is the output of the iterated construction
+(`CubeScheme.IteratedIncrement`), a boundary map is a family of compatible strong face maps that
+also preserves the marks at proper vertices (`BoundaryMap.PreservesMarks`: the face maps are
+arrows of the projected marked schemes, Definition 9.4), boundary lists are `BoundaryElt`-tagged
+occurrences from any proper faces, and diagrams are the scheme's `DiagramEq`. -/
+theorem lemma_9_5_joint (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] (n : ℕ)
+    (C : CubeScheme K n) (hC : C.IsMarked) {B : SingleModelData K}
+    {r : StationaryPrescription K _ B.scheme} {p : StationaryPrescription K _ C.W}
+    (hIter : CubeScheme.IteratedIncrement B.scheme r n C p) :
+    ∃ T, ∃ hT : Tail C.W.eligible T,
+      ∀ μ (hμ : μ ∈ T) (J Kf : C.W.Object μ (Tail.mem hT hμ))
+        (h : BoundaryMap K (C.faces _ J) (C.faces _ Kf)), h.PreservesMarks C →
+        ∀ {α : Type u} (xs : α → BoundaryElt (C.faces _ J)), #α < μ →
+          C.W.DiagramEq (X := J) (Y := Kf)
+            (fun i => C.boundaryOcc J (xs i).1.1 (xs i).2)
+            (fun i => C.boundaryOcc Kf (xs i).1.1 (h.onFace (xs i).1.2 (xs i).2)) :=
+  infra_9_5_joint_above K n C hC hIter
+
 theorem infra_9_6_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] (n : ℕ) (C : CubeScheme K n)
     (hC : C.IsMarked) {B : SingleModelData K} {r : StationaryPrescription K _ B.scheme}
     {p : StationaryPrescription K _ C.W} (hIter : CubeScheme.IteratedIncrement B.scheme r n C p) :
     ∃ T, ∃ hT : Tail C.W.eligible T,
       ∀ μ (hμ : μ ∈ T) (J Kf : C.W.Object μ (Tail.mem hT hμ))
-        (h : BoundaryMap K (C.faces _ J) (C.faces _ Kf)),
+        (h : BoundaryMap K (C.faces _ J) (C.faces _ Kf)), h.PreservesMarks C →
         ∃ (Star : C.W.Object μ (Tail.mem hT hμ))
           (toJ : SystemArrow K (cubeShape.{u} n) (C.W.asSystem _ J) (C.W.asSystem _ Star))
           (toK : SystemArrow K (cubeShape.{u} n) (C.W.asSystem _ Kf) (C.W.asSystem _ Star)),
@@ -378,14 +404,16 @@ first restricts to the composite of `h` with the second on every proper projecti
 
 **Statement (restated, honest form, open):** `C_n` is the output of the iterated
 construction (`CubeScheme.IteratedIncrement`, Theorem 9.3), `J`, `Kf`, `Star` are its objects at one level, and `toJ`, `toK` are
-permitted system arrows of the whole cube, tops included. The former statement asked only for
+permitted system arrows of the whole cube, tops included. The boundary map preserves the marks at proper vertices
+(`BoundaryMap.PreservesMarks`; Definition 9.4 takes the face maps in the projected marked
+schemes), which is necessary for the conclusion (`BoundaryMap.preservesMarks_of_completion`). The former statement asked only for
 boundary maps into a face family (no top arrows) and was proved degenerately by `Star := Kf`. -/
 theorem theorem_9_6 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] (n : ℕ) (C : CubeScheme K n)
     (hC : C.IsMarked) {B : SingleModelData K} {r : StationaryPrescription K _ B.scheme}
     {p : StationaryPrescription K _ C.W} (hIter : CubeScheme.IteratedIncrement B.scheme r n C p) :
     ∃ T, ∃ hT : Tail C.W.eligible T,
       ∀ μ (hμ : μ ∈ T) (J Kf : C.W.Object μ (Tail.mem hT hμ))
-        (h : BoundaryMap K (C.faces _ J) (C.faces _ Kf)),
+        (h : BoundaryMap K (C.faces _ J) (C.faces _ Kf)), h.PreservesMarks C →
         ∃ (Star : C.W.Object μ (Tail.mem hT hμ))
           (toJ : SystemArrow K (cubeShape.{u} n) (C.W.asSystem _ J) (C.W.asSystem _ Star))
           (toK : SystemArrow K (cubeShape.{u} n) (C.W.asSystem _ Kf) (C.W.asSystem _ Star)),

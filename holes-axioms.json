@@ -6808,6 +6808,12 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_9_5_joint_above": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_9_6_above": [
    "propext",
    "sorryAx",
@@ -7166,6 +7172,12 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "lemma_9_5_joint": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "lemma_9_7": [
    "propext",
    "sorryAx",
@@ -7432,7 +7444,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-12T21:51:51Z",
+ "generated": "2026-12-12T21:59:40Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -8780,6 +8792,7 @@
   "infra_9_3_remaining": "theorem",
   "infra_9_3_succ": "theorem",
   "infra_9_3_zero": "theorem",
+  "infra_9_5_joint_above": "theorem",
   "infra_9_6_above": "theorem",
   "infra_9_6_assemble": "theorem",
   "infra_9_6_remaining": "theorem",
@@ -8849,6 +8862,7 @@
   "lemma_8_4": "theorem",
   "lemma_8_5": "theorem",
   "lemma_9_5": "theorem",
+  "lemma_9_5_joint": "theorem",
   "lemma_9_7": "theorem",
   "proposition_10_2": "theorem",
   "proposition_10_6": "theorem",

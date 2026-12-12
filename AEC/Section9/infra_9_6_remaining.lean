@@ -24,7 +24,7 @@ theorem infra_9_6_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnboun
     {p : StationaryPrescription K _ C.W} (hIter : CubeScheme.IteratedIncrement B.scheme r n C p) :
     ∃ T, ∃ hT : Tail C.W.eligible T,
       ∀ μ (hμ : μ ∈ T) (J Kf : C.W.Object μ (Tail.mem hT hμ))
-        (h : BoundaryMap K (C.faces _ J) (C.faces _ Kf)),
+        (h : BoundaryMap K (C.faces _ J) (C.faces _ Kf)), h.PreservesMarks C →
         ∃ (Star : C.W.Object μ (Tail.mem hT hμ))
           (toJ : SystemArrow K (cubeShape.{u} n) (C.W.asSystem _ J) (C.W.asSystem _ Star))
           (toK : SystemArrow K (cubeShape.{u} n) (C.W.asSystem _ Kf) (C.W.asSystem _ Star)),
