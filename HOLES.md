@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-12T23:40:22Z\
-**`sorry` tokens in `AEC/`:** 26 · 14 open · 26 blocked · 0 idk · 1715 done + 84 provisional · 1839 nodes.
+**Updated:** 2026-12-12T23:44:07Z\
+**`sorry` tokens in `AEC/`:** 25 · 13 open · 26 blocked · 0 idk · 1720 done + 81 provisional · 1840 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,8 +18,10 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_9_2_above` | deferred | open |
-| `infra_9_3_succ` | deferred | open |
+| `corollary_9_2` | provisional | done |
+| `infra_9_2_above` | open | done |
+| `infra_9_2_assemble` | provisional | done |
+| `infra_9_2_remaining` | provisional | done |
 
 ## Open now
 
@@ -35,7 +37,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_12_2_step` | infra | Thm 12.2 one shape | `AEC/Section12/infra_12_2_step.lean` | State the boundary-diagram and inside-target extension substeps separately; start with the exact occurrence-tagged boundary invariant. |  |
 | `infra_12_3_above` | infra | Lem 12.3 above a threshold | `AEC/Section12/infra_12_3_above.lean` | Formalize the occurrence-tagged boundary-list conclusion before attempting the return-tree argument. |  |
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` | Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound. |  |
-| `infra_9_2_above` | infra | Cor 9.2 above a threshold | `AEC/Section9/infra_9_2_above.lean` |  |  |
 | `infra_9_3_succ` | infra | 9.3 successor marked increment | `AEC/Section9/infra_9_3_succ.lean` |  |  |
 | `infra_9_5_joint_above` | infra | Lem 9.5 joint, above a threshold | `AEC/Section9/infra_9_5_joint_above.lean` | Prove the conjunction (joint 9.5 and 9.6) by induction on the IteratedIncrement witness: n=0 via lemma_9_5_joint_fin_zero; n=1 via lemma_9_5_joint_fin_one plus Theorem 9.3's base identification; successor via the return-tree argument using 9.6 at m. |  |
 | `infra_9_6_above` | infra | Thm 9.6 above a threshold | `AEC/Section9/infra_9_6_above.lean` | After the joint-boundary lemma is proved, encode the binary return tree and common accumulator; keep only coherent boundary maps in the invariant. |  |
@@ -87,7 +88,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | provisional | `corollary_14_4` | Cor 14.4 | `AEC/Section14/Results.lean` | `infra_14_4_assemble` |
 | done | `corollary_6_16` | Cor 6.16 | `AEC/Section6/Results.lean` |  |
 | done | `corollary_6_7` | Cor 6.7 | `AEC/Section6/Results.lean` |  |
-| provisional | `corollary_9_2` | Cor 9.2 | `AEC/Section9/Results.lean` | `infra_9_2_assemble` |
+| done | `corollary_9_2` | Cor 9.2 | `AEC/Section9/Results.lean` |  |
 | done | `diagEq_entry_eq` | diagram equality transports entry equalities (diagram_iso) | `AEC/Section6/General615.lean` |  |
 | done | `exists_split` | Prop 5.7 proof: every increasing list on J ⊕ₗ H splits as fixed J-positions then H-positions (SplitLabel, splitPos, splitPos_strictMono, sumLexEmbedRight_splitPos); first piece of the split-label finite supports of F(J+H) | `AEC/Section5/FixedSupportTerms.lean` |  |
 | done | `general_54_directed_union` | Lemma 5.4 directed unions (scheme) | `AEC/Section7/GeneralPresentationF.lean` |  |
@@ -1685,9 +1686,10 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
-| provisional | `corollary_9_2` | goal | Cor 9.2 | `infra_9_2_assemble` |
+| done | `corollary_9_2` | goal | Cor 9.2 |  |
 | done | `fid_91_free_products` | fid | fid_91_free_products |  |
 | done | `fid_91_tied_free_lifts` | fid | Prop 9.1: tied free lifts and products |  |
+| done | `fid_92_convention_input` | fid | Cor 9.2: the Convention 5.3 input of Proposition 9.1 |  |
 | done | `fid_93_def91_iterated` | fid | fid_93_def91_iterated |  |
 | done | `fid_95_joint_boundary` | fid | Lemma 9.5: joint boundary diagrams across faces |  |
 | done | `fid_96_mark_placement` | fid | Def 9.4 / 8.1: where the cube marks live |  |
@@ -1700,15 +1702,15 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_9_1_main_construction` | infra | proposition_9_1: main construction or reduction from English |  |
 | done | `infra_9_1_remaining` | infra | infra_9_1_remaining: remaining hole upstream of infra_9_1_assemble |  |
 | done | `infra_9_1_setup` | infra | proposition_9_1: setup / hypotheses / standing conventions |  |
-| open | `infra_9_2_above` | infra | Cor 9.2 above a threshold |  |
-| provisional | `infra_9_2_assemble` | infra | corollary_9_2 assemble | `infra_9_2_remaining` |
+| done | `infra_9_2_above` | infra | Cor 9.2 above a threshold |  |
+| done | `infra_9_2_assemble` | infra | corollary_9_2 assemble |  |
 | done | `infra_9_2_closure` | infra | corollary_9_2: closure / packaging into the stated conclusion |  |
 | done | `infra_9_2_coherence` | infra | corollary_9_2: coherence / arrows / diagrams |  |
 | done | `infra_9_2_key_estimate` | infra | corollary_9_2: key estimate / bound / isolation step |  |
 | done | `infra_9_2_main_construction` | infra | corollary_9_2: main construction or reduction from English |  |
-| provisional | `infra_9_2_remaining` | infra | infra_9_2_remaining: remaining hole upstream of infra_9_2_assemble | `infra_9_2_above` |
+| done | `infra_9_2_remaining` | infra | infra_9_2_remaining: remaining hole upstream of infra_9_2_assemble |  |
 | done | `infra_9_2_setup` | infra | corollary_9_2: setup / hypotheses / standing conventions |  |
-| provisional | `infra_9_3_assemble` | infra | theorem_9_3 assemble | `corollary_9_2`, `infra_9_3_remaining` |
+| provisional | `infra_9_3_assemble` | infra | theorem_9_3 assemble | `infra_9_3_remaining` |
 | done | `infra_9_3_closure` | infra | theorem_9_3: closure / packaging into the stated conclusion |  |
 | done | `infra_9_3_coherence` | infra | theorem_9_3: coherence / arrows / diagrams |  |
 | done | `infra_9_3_key_estimate` | infra | theorem_9_3: key estimate / bound / isolation step |  |

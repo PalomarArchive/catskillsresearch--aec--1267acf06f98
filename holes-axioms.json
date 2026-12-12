@@ -193,7 +193,6 @@
   ],
   "corollary_9_2": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6769,19 +6768,16 @@
   ],
   "infra_9_2_above": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_9_2_assemble": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_9_2_remaining": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7454,7 +7450,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-12T23:34:26Z",
+ "generated": "2026-12-12T23:44:05Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

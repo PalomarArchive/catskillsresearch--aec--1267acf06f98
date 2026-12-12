@@ -17,7 +17,7 @@ variable {K : AbstractElementaryClass.{u}} {S S' : SystemShape.{u}}
 
 /-- If a section contains every occurrence of `B` in retained vertices, its projection
 receives the arrow from `B`, over the original projected base. -/
-private theorem sectionContaining {μ l : Cardinal.{u}} {hμ : μ ∈ C.eligible}
+theorem sectionContaining {μ l : Cardinal.{u}} {hμ : μ ∈ C.eligible}
     {hl : l ∈ C.eligible} (hC : IsWorkingPackage C) (hμl : μ ≤ l)
     {X : C.Object μ hμ} {L : C.Object l hl} {B : D.Object μ (P.levels hμ)}
     (i : SystemArrow K S (C.asSystem _ X) (C.asSystem _ L)) (hi : C.permitted X L i)

@@ -1,27 +1,27 @@
 {
- "updated": "2026-12-12T23:40:22Z",
+ "updated": "2026-12-12T23:44:07Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 26,
- "doneCount": 1715,
+ "sorryCount": 25,
+ "doneCount": 1720,
  "counts": {
-  "open": 14,
+  "open": 13,
   "blocked": 26,
-  "provisional": 84,
-  "done": 1715,
+  "provisional": 81,
+  "done": 1720,
   "idk": 0
  },
  "goalCounts": {
   "open": 0,
   "blocked": 0,
-  "provisional": 27,
-  "done": 174,
+  "provisional": 26,
+  "done": 175,
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 14,
+  "open": 13,
   "blocked": 26,
-  "provisional": 57,
-  "done": 1541,
+  "provisional": 55,
+  "done": 1545,
   "idk": 0
  },
  "legend": {
@@ -45,14 +45,24 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_9_2_above",
-   "from": "deferred",
-   "to": "open"
+   "id": "corollary_9_2",
+   "from": "provisional",
+   "to": "done"
   },
   {
-   "id": "infra_9_3_succ",
-   "from": "deferred",
-   "to": "open"
+   "id": "infra_9_2_above",
+   "from": "open",
+   "to": "done"
+  },
+  {
+   "id": "infra_9_2_assemble",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_9_2_remaining",
+   "from": "provisional",
+   "to": "done"
   }
  ],
  "difficultyCounts": {
@@ -60,7 +70,7 @@
    "T1": 0,
    "T2": 0,
    "T3": 0,
-   "T4": 10,
+   "T4": 9,
    "T5": 4
   },
   "blocked": {
@@ -1475,9 +1485,9 @@
    "label": "Cor 9.2",
    "section": 9,
    "file": "AEC/Section9/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Glue: corollary_9_2 := infra_9_2_assemble (no sorry on paper goal). RESTATED (grokbot_01 Phase 0), open with sorry. With SchemeProjection: for X (C) and Z (D) at the same level of a tail and a permitted f : PX -> Z, exist C-permitted g : X -> X* and D-permitted h : Z -> PX* with f;h = P g vertexwise. Former statement (no projection, witness X' := Z) degenerate. Blocked on proposition_9_1.",
+   "detail": "Glue: corollary_9_2 := infra_9_2_assemble (no sorry on paper goal). RESTATED (grokbot_01 Phase 0), open with sorry. With SchemeProjection: for X (C) and Z (D) at the same level of a tail and a permitted f : PX -> Z, exist C-permitted g : X -> X* and D-permitted h : Z -> PX* with f;h = P g vertexwise. Former statement (no projection, witness X' := Z) degenerate. Blocked on proposition_9_1.",
    "restated": true,
    "path": "main",
    "kind": "goal",
@@ -1490,12 +1500,9 @@
    "deps": [
     "infra_9_2_assemble"
    ],
-   "blockers": [
-    "infra_9_2_assemble"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -2006,6 +2013,27 @@
     }
    },
    "column": 1
+  },
+  {
+   "id": "fid_92_convention_input",
+   "label": "Cor 9.2: the Convention 5.3 input of Proposition 9.1",
+   "section": 9,
+   "file": "AEC/Section9/infra_9_2_above.lean",
+   "status": "done",
+   "blocker": null,
+   "detail": "Corollary 9.2 holds 'under the hypotheses of Proposition 9.1', which include the Convention 5.3 subclass T5. The Lean chain infra_9_2_above / infra_9_2_remaining / infra_9_2_assemble / corollary_9_2 had no T5 input, so it could not use Corollary 6.7 or Prop 9.1 refinements (CountablySupClosed is absolute, so no T5 can be built from C.eligible alone). REPAIRED: all four take (T5) (hT5 : EligibleSubclass C.eligible T5) and conclude on a refined tail with EligibleSubclass T5 T, matching proposition_9_1.",
+   "path": "main",
+   "kind": "fid",
+   "paperGoal": false,
+   "paper": "Cor 9.2: the Convention 5.3 input of Proposition 9.1",
+   "sectionTitle": "Section 9",
+   "verified": true,
+   "sorryCount": 0,
+   "holes": [],
+   "blockers": [],
+   "deps": [],
+   "idk": false,
+   "startStep": "DONE: T5 / EligibleSubclass input added to the 9.2 chain (#print axioms: propext, Classical.choice, Quot.sound)."
   },
   {
    "id": "fid_93_def91_iterated",
@@ -51976,26 +52004,26 @@
    "label": "Cor 9.2 above a threshold",
    "section": 9,
    "file": "AEC/Section9/infra_9_2_above.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
-   "detail": "An arrow out of a projection lifts to an arrow of the original scheme.",
+   "detail": "An arrow out of a projection lifts to an arrow of the original scheme. PROVED without the paper's omega-chain: Z embeds over P X in the projection of a larger-level lift L of X (Corollary 6.7 in D), and a level-mu section of L containing the retained image of Z gives X -> X* and Z -> P X*. The comparison hypothesis hP is not used.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Cor 9.2 above a threshold",
    "sectionTitle": "Section 9",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
    "deps": [
+    "fid_92_convention_input",
     "proposition_9_1"
    ],
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -52011,16 +52039,17 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1
+   "column": 1,
+   "startStep": "DONE: lift X to a larger level l in T, extend P X -> P L along f by Corollary 6.7 in D (infra_67s_realize_larger), then cut down in C with SchemeProjection.sectionContaining (#print axioms: propext, Classical.choice, Quot.sound)."
   },
   {
    "id": "infra_9_2_assemble",
    "label": "corollary_9_2 assemble",
    "section": 9,
    "file": "AEC/Section9/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Assemble English-step tips into corollary_9_2; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into corollary_9_2; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -52039,12 +52068,9 @@
     "infra_9_projection",
     "proposition_9_1"
    ],
-   "blockers": [
-    "infra_9_2_remaining"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -52204,9 +52230,9 @@
    "label": "infra_9_2_remaining: remaining hole upstream of infra_9_2_assemble",
    "section": 9,
    "file": "AEC/Section9/infra_9_2_remaining.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). §9.2 assemble residual; English steps not ported.",
+   "detail": "§9.2 assemble residual; English steps not ported.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -52215,9 +52241,7 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_9_2_above"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "difficulty": {
     "score": 50,
@@ -52237,7 +52261,6 @@
    "column": 1,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -52307,7 +52330,6 @@
     "proposition_5_7"
    ],
    "blockers": [
-    "corollary_9_2",
     "infra_9_3_remaining"
    ],
    "axioms": [
@@ -71156,6 +71178,12 @@
    "note": "Same mark-placement gap in the Theorem 9.6 statement."
   },
   {
+   "from": "fid_92_convention_input",
+   "to": "infra_9_2_above",
+   "kind": "hard",
+   "note": "Corollary 6.7 (realize_larger) needs the Convention 5.3 subclass, as in Proposition 9.1."
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -71322,7 +71350,6 @@
   }
  ],
  "frontier": [
-  "infra_9_2_above",
   "infra_9_3_succ",
   "infra_9_5_joint_above",
   "infra_9_6_above"

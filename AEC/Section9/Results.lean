@@ -133,8 +133,9 @@ theorem proposition_9_1 {K : AbstractElementaryClass.{u}} [CategoricalUnbounded 
 theorem infra_9_2_assemble {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K] {S S' : SystemShape.{u}}
     (C : WorkingScheme K S) (D : WorkingScheme K S')
     (hC : IsWorkingPackage C) (hD : IsWorkingPackage D)
-    (P : SchemeProjection C D) (hP : P.Comparison) :
-    ∃ T, ∃ hT : Tail C.eligible T,
+    (P : SchemeProjection C D) (hP : P.Comparison)
+    (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass C.eligible T5) :
+    ∃ T, EligibleSubclass T5 T ∧ ∃ hT : Tail C.eligible T,
       ∀ μ (hμ : μ ∈ T) (X : C.Object μ (Tail.mem hT hμ))
         (Z : D.Object μ (P.levels (Tail.mem hT hμ)))
         (f : SystemArrow K S' (D.asSystem _ (P.obj X)) (D.asSystem _ Z)),
@@ -150,21 +151,25 @@ theorem infra_9_2_assemble {K : AbstractElementaryClass.{u}} [CategoricalUnbound
   have := infra_9_2_key_estimate
   have := infra_9_2_coherence
   have := infra_9_2_closure
-  exact infra_9_2_remaining C D hC hD P hP
+  exact infra_9_2_remaining C D hC hD P hP T5 hT5
 /-- **Corollary 9.2** (Lifting an extension of a projection). Under the hypotheses of
 Proposition 9.1, let `X` and `Z` be at the same eligible level and `PX → Z` an arrow. There are a
 `C`-extension `X → X*` and a `D`-arrow `Z → PX*` whose composite on `PX` is the projection of
 `X → X*`.
 
-**Statement (restated, honest form, open):** with the explicit `SchemeProjection`; `X*` is a
+**Statement (restated, honest form):** with the explicit `SchemeProjection`; `X*` is a
 `C`-object at the same level, `g : X → X*` is `C`-permitted, `h : Z → P X*` is `D`-permitted and
 `f ≫ h = P g` vertexwise. The former statement had no projection (witness `X' := Z`) and was
-degenerate. -/
+degenerate. As in `proposition_9_1`, "the hypotheses of Proposition 9.1" include the Convention
+5.3 subclass `T5`, and the conclusion holds on a refined tail `T` with `EligibleSubclass T5 T`
+(`fid_92_convention_input`). The proof (`infra_9_2_above`) embeds `Z` in the projection of a
+larger-level lift of `X` (Corollary 6.7) and cuts down to a level-`μ` section in `C`. -/
 theorem corollary_9_2 {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K] {S S' : SystemShape.{u}}
     (C : WorkingScheme K S) (D : WorkingScheme K S')
     (hC : IsWorkingPackage C) (hD : IsWorkingPackage D)
-    (P : SchemeProjection C D) (hP : P.Comparison) :
-    ∃ T, ∃ hT : Tail C.eligible T,
+    (P : SchemeProjection C D) (hP : P.Comparison)
+    (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass C.eligible T5) :
+    ∃ T, EligibleSubclass T5 T ∧ ∃ hT : Tail C.eligible T,
       ∀ μ (hμ : μ ∈ T) (X : C.Object μ (Tail.mem hT hμ))
         (Z : D.Object μ (P.levels (Tail.mem hT hμ)))
         (f : SystemArrow K S' (D.asSystem _ (P.obj X)) (D.asSystem _ Z)),
@@ -175,7 +180,7 @@ theorem corollary_9_2 {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K]
           (h : SystemArrow K S' (D.asSystem _ Z) (D.asSystem _ (P.obj Xs))),
           D.permitted (X := Z) (Y := P.obj Xs) h ∧
           ∀ v, (h.onVertex v).comp (f.onVertex v) = (P.arr X Xs g hg).onVertex v :=
-  infra_9_2_assemble C D hC hD P hP
+  infra_9_2_assemble C D hC hD P hP T5 hT5
 theorem infra_9_3_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] (n : ℕ)
     (B : SingleModelData K) (r : StationaryPrescription K _ B.scheme) (hr : r.CommutesWithIso) :
     ∃ (C : CubeScheme K n) (p : StationaryPrescription K _ C.W),

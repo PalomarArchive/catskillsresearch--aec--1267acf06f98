@@ -22,8 +22,9 @@ open FirstOrder Cardinal
 theorem infra_9_2_remaining {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K] {S S' : SystemShape.{u}}
     (C : WorkingScheme K S) (D : WorkingScheme K S')
     (hC : IsWorkingPackage C) (hD : IsWorkingPackage D)
-    (P : SchemeProjection C D) (hP : P.Comparison) :
-    ∃ T, ∃ hT : Tail C.eligible T,
+    (P : SchemeProjection C D) (hP : P.Comparison)
+    (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass C.eligible T5) :
+    ∃ T, EligibleSubclass T5 T ∧ ∃ hT : Tail C.eligible T,
       ∀ μ (hμ : μ ∈ T) (X : C.Object μ (Tail.mem hT hμ))
         (Z : D.Object μ (P.levels (Tail.mem hT hμ)))
         (f : SystemArrow K S' (D.asSystem _ (P.obj X)) (D.asSystem _ Z)),
@@ -34,7 +35,7 @@ theorem infra_9_2_remaining {K : AbstractElementaryClass.{u}} [CategoricalUnboun
           (h : SystemArrow K S' (D.asSystem _ Z) (D.asSystem _ (P.obj Xs))),
           D.permitted (X := Z) (Y := P.obj Xs) h ∧
           ∀ v, (h.onVertex v).comp (f.onVertex v) = (P.arr X Xs g hg).onVertex v := by
-  exact infra_9_2_above C D hC hD P hP
+  exact infra_9_2_above C D hC hD P hP T5 hT5
 
 end
 end AEC
