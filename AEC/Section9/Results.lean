@@ -5,6 +5,8 @@ public import AEC.Section9.infra_9_1_remaining
 public import AEC.Section9.infra_9_2_remaining
 public import AEC.Section9.infra_9_3_remaining
 public import AEC.Section9.infra_9_5_joint_above
+public import AEC.Section9.infra_9_5_joint_one
+public import AEC.Section9.infra_9_6_zero
 public import AEC.Section9.infra_9_6_remaining
 public import AEC.Section9.infra_9_7_remaining
 public import AEC.Section9.infra_9_8_remaining
@@ -236,6 +238,9 @@ Proof notes for the full (joint boundary) Lemma 9.5, board node `fid_95_joint_bo
   empty face. In higher dimensions, the upper-layer boundary still does not derive the required
   projected permission or new-mark matching. Do not assume either obligation or the desired
   joint-diagram conclusion.
+* For the iterated construction, `infra_9_5_joint_one` proves the joint lemma at `n = 1` for every
+  boundary map (via `lower_comparison`, `Layer.lowerSystemArrow` and the mark-free `C_0`), and
+  `infra_9_6_zero` proves Theorem 9.6 at `n = 0` (categoricity plus `AtZero.full`).
 * `lemma_9_5_joint_fin_zero` proves the empty-boundary case, and
   `lemma_9_5_joint_fin_one` handles arbitrary tagged boundary lists by reducing them to the unique
   proper face. These low-dimensional cases do not perform the successor return-tree step.

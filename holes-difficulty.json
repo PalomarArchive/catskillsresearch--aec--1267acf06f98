@@ -8087,5 +8087,17 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   }
+ },
+ "fid_96_mark_placement": {
+  "score": 70,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "Statement repair in Increment (never constructed yet); needs care with labels and the layer isomorphisms.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": false,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
  }
 }
