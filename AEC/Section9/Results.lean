@@ -33,7 +33,7 @@ theorem infra_9_1_assemble {K : AbstractElementaryClass.{u}} [CategoricalUnbound
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass C.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧ ∃ hT : Tail C.eligible T,
       (∀ μ (hμ : μ ∈ T) (X : C.Object μ (Tail.mem hT hμ))
-        (p q : P.RetainedOver (Tail.mem hT hμ) X) (e : p.idx ≃ q.idx), #q.idx < μ →
+        (p q : P.RetainedOver (Tail.mem hT hμ) X) (e : p.idx ≃ q.idx), p.ν = μ → #q.idx < μ →
         (SameGaloisType p.toFull q.toFull e (Equiv.refl _) ↔
           SameGaloisType p.toProj q.toProj e (Equiv.refl _))) ∧
       (∀ μ (hμ : μ ∈ T) (X : C.Object μ (Tail.mem hT hμ))
@@ -45,7 +45,7 @@ theorem infra_9_1_assemble {K : AbstractElementaryClass.{u}} [CategoricalUnbound
         (f : SystemArrow K S (C.asSystem _ X) (C.asSystem _ Y))
         (hf : C.permitted (X := X) (Y := Y) f)
         (p : P.RetainedOver (Tail.mem hT hμ) X) (q : P.RetainedOver (Tail.mem hT hν) Y)
-        (e : p.idx ≃ q.idx), #q.idx < μ →
+        (e : p.idx ≃ q.idx), p.ν = μ → #q.idx < μ →
         (SameGaloisType p.toFull (q.toFull.restrict f hf) e (Equiv.refl _) ↔
           SameGaloisType p.toProj
             (TupleOver.restrict (P.arr X Y f hf) (P.arr_permitted X Y f hf) q.toProj)
@@ -78,7 +78,9 @@ bounded tuples in retained sorts, commuting with restriction, isomorphisms, and 
 along arrows (including mixed), and taking witnessed free products to their projected witnessed
 free products. More precisely, for a Convention 5.3 subclass `T5`, the conclusions hold on a
 refined tail `T` with `EligibleSubclass T5 T`: (1)-(2) give the type correspondence
-(well-definedness, injectivity, and surjectivity); (3) states that it commutes with restriction;
+(well-definedness, injectivity, and surjectivity); following the paper's same-level convention,
+the `C`-side tuple `p` in (1) and (3) is realized at the base level (`p.ν = μ`), while the
+compared tuple `q` may have a host at any level; (3) states that it commutes with restriction;
 (4) states mixed tied free lifts correspond when the base level is at most the target level and
 the tuple arity is below the base level; (5) states tied witnessed binary products correspond.
 The former untied `IsFreeLift` / `IsProduct` clauses were degenerate
@@ -91,7 +93,7 @@ theorem proposition_9_1 {K : AbstractElementaryClass.{u}} [CategoricalUnbounded 
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass C.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧ ∃ hT : Tail C.eligible T,
       (∀ μ (hμ : μ ∈ T) (X : C.Object μ (Tail.mem hT hμ))
-        (p q : P.RetainedOver (Tail.mem hT hμ) X) (e : p.idx ≃ q.idx), #q.idx < μ →
+        (p q : P.RetainedOver (Tail.mem hT hμ) X) (e : p.idx ≃ q.idx), p.ν = μ → #q.idx < μ →
         (SameGaloisType p.toFull q.toFull e (Equiv.refl _) ↔
           SameGaloisType p.toProj q.toProj e (Equiv.refl _))) ∧
       (∀ μ (hμ : μ ∈ T) (X : C.Object μ (Tail.mem hT hμ))
@@ -103,7 +105,7 @@ theorem proposition_9_1 {K : AbstractElementaryClass.{u}} [CategoricalUnbounded 
         (f : SystemArrow K S (C.asSystem _ X) (C.asSystem _ Y))
         (hf : C.permitted (X := X) (Y := Y) f)
         (p : P.RetainedOver (Tail.mem hT hμ) X) (q : P.RetainedOver (Tail.mem hT hν) Y)
-        (e : p.idx ≃ q.idx), #q.idx < μ →
+        (e : p.idx ≃ q.idx), p.ν = μ → #q.idx < μ →
         (SameGaloisType p.toFull (q.toFull.restrict f hf) e (Equiv.refl _) ↔
           SameGaloisType p.toProj
             (TupleOver.restrict (P.arr X Y f hf) (P.arr_permitted X Y f hf) q.toProj)

@@ -19,10 +19,11 @@ open FirstOrder Cardinal
 variable {K : AbstractElementaryClass.{u}} {S S' : SystemShape.{u}}
   {C : WorkingScheme K S} {D : WorkingScheme K S'} (P : SchemeProjection C D)
 
-/-- Injectivity over the *whole* base, with arbitrary hosts. -/
+/-- Injectivity over the *whole* base, for hosts at the base level (the paper's same-level
+convention). -/
 def ReflectsTypesAt (μ : Cardinal.{u}) : Prop :=
   ∀ (hμ : μ ∈ C.eligible) (X : C.Object μ hμ) (p q : P.RetainedOver hμ X) (e : p.idx ≃ q.idx),
-    #q.idx < μ → SameGaloisType p.toProj q.toProj e (Equiv.refl _) →
+    p.ν = μ → q.ν = μ → #q.idx < μ → SameGaloisType p.toProj q.toProj e (Equiv.refl _) →
       SameGaloisType p.toFull q.toFull e (Equiv.refl _)
 
 private theorem diagram_vertices (hC : IsWorkingPackage C)
@@ -146,7 +147,7 @@ theorem compatOnTypes [CategoricalUnbounded K] (hC : IsWorkingPackage C)
     have hs' := infra_612s_sameGalois_trans_equiv hs e
     have hs' : SameGaloisType r.toProj q.toProj (er.symm.trans e) (Equiv.refl q.idx) :=
       (Equiv.symm_trans_self e) ▸ hs'
-    have href := inj hν Y r q (er.symm.trans e) (((mk_congr e).symm.trans_lt hi).trans_le hle) hs'
+    have href := inj hν Y r q (er.symm.trans e) hr hq (((mk_congr e).symm.trans_lt hi).trans_le hle) hs'
     have H := infra_79s_tiedFreeMixed_right_congr f (q := p.toFull) (qB := r.toFull)
       (qB' := q.toFull) er (er.symm.trans e) hc href hi
       (hle.trans_eq hr.symm) (hle.trans_eq hq.symm)
@@ -188,7 +189,7 @@ theorem compatOnTypes [CategoricalUnbounded K] (hC : IsWorkingPackage C)
         (Equiv.refl _) (Equiv.refl _) (SameGaloisType.refl _) (SameGaloisType.refl _) hj hk
       have hs := infra_612s_sameGalois_trans_equiv he E
       simp only [Equiv.refl_trans] at hs
-      exact prodC_of j e (inj hμ X j k _ kval ((Equiv.symm_trans_self E) ▸ hs))
+      exact prodC_of j e (inj hμ X j k _ hj hk kval ((Equiv.symm_trans_self E) ▸ hs))
 
 end AEC.SchemeProjection
 

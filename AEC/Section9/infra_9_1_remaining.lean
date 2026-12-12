@@ -28,7 +28,7 @@ theorem infra_9_1_remaining {K : AbstractElementaryClass.{u}} [CategoricalUnboun
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass C.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧ ∃ hT : Tail C.eligible T,
       (∀ μ (hμ : μ ∈ T) (X : C.Object μ (Tail.mem hT hμ))
-        (p q : P.RetainedOver (Tail.mem hT hμ) X) (e : p.idx ≃ q.idx), #q.idx < μ →
+        (p q : P.RetainedOver (Tail.mem hT hμ) X) (e : p.idx ≃ q.idx), p.ν = μ → #q.idx < μ →
         (SameGaloisType p.toFull q.toFull e (Equiv.refl _) ↔
           SameGaloisType p.toProj q.toProj e (Equiv.refl _))) ∧
       (∀ μ (hμ : μ ∈ T) (X : C.Object μ (Tail.mem hT hμ))
@@ -40,7 +40,7 @@ theorem infra_9_1_remaining {K : AbstractElementaryClass.{u}} [CategoricalUnboun
         (f : SystemArrow K S (C.asSystem _ X) (C.asSystem _ Y))
         (hf : C.permitted (X := X) (Y := Y) f)
         (p : P.RetainedOver (Tail.mem hT hμ) X) (q : P.RetainedOver (Tail.mem hT hν) Y)
-        (e : p.idx ≃ q.idx), #q.idx < μ →
+        (e : p.idx ≃ q.idx), p.ν = μ → #q.idx < μ →
         (SameGaloisType p.toFull (q.toFull.restrict f hf) e (Equiv.refl _) ↔
           SameGaloisType p.toProj
             (TupleOver.restrict (P.arr X Y f hf) (P.arr_permitted X Y f hf) q.toProj)
@@ -63,25 +63,25 @@ theorem infra_9_1_remaining {K : AbstractElementaryClass.{u}} [CategoricalUnboun
     infra_9_1_above C D hC hD P hP T5 hT5
   have hType :
       ∀ μ (hμ : μ ∈ T) (X : C.Object μ (Tail.mem hT hμ))
-        (p q : P.RetainedOver (Tail.mem hT hμ) X) (e : p.idx ≃ q.idx), #q.idx < μ →
+        (p q : P.RetainedOver (Tail.mem hT hμ) X) (e : p.idx ≃ q.idx), p.ν = μ → #q.idx < μ →
         (SameGaloisType p.toFull q.toFull e (Equiv.refl _) ↔
           SameGaloisType p.toProj q.toProj e (Equiv.refl _)) :=
-    fun μ hμ X p q e hq =>
-      ⟨infra_9_1_forward P hP X p q e, h1 μ hμ X p q e hq⟩
+    fun μ hμ X p q e hp hq =>
+      ⟨infra_9_1_forward P hP X p q e, h1 μ hμ X p q e hp hq⟩
   have hRestriction :
       ∀ μ (hμ : μ ∈ T) ν (hν : ν ∈ T)
         (X : C.Object μ (Tail.mem hT hμ)) (Y : C.Object ν (Tail.mem hT hν))
         (f : SystemArrow K S (C.asSystem _ X) (C.asSystem _ Y))
         (hf : C.permitted (X := X) (Y := Y) f)
         (p : P.RetainedOver (Tail.mem hT hμ) X) (q : P.RetainedOver (Tail.mem hT hν) Y)
-        (e : p.idx ≃ q.idx), #q.idx < μ →
+        (e : p.idx ≃ q.idx), p.ν = μ → #q.idx < μ →
         (SameGaloisType p.toFull (q.toFull.restrict f hf) e (Equiv.refl _) ↔
           SameGaloisType p.toProj
             (TupleOver.restrict (P.arr X Y f hf) (P.arr_permitted X Y f hf) q.toProj)
             e (Equiv.refl _)) := by
-    intro μ hμ ν hν X Y f hf p q e hq
+    intro μ hμ ν hν X Y f hf p q e hp hq
     have hType' :=
-      hType μ hμ X p (SchemeProjection.RetainedOver.restrict P f hf q) e hq
+      hType μ hμ X p (SchemeProjection.RetainedOver.restrict P f hf q) e hp hq
     have hFull := P.sameGaloisType_toFull_restrict
       (f := f) (hf := hf) (q := q) (t := p.toFull) (idx := q.idx) e (Equiv.refl q.idx)
     have hProj := P.sameGaloisType_toProj_restrict
