@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-12T22:05:50Z",
+ "updated": "2026-12-12T23:34:26Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 26,
- "doneCount": 1714,
+ "doneCount": 1715,
  "counts": {
-  "open": 11,
-  "blocked": 28,
+  "open": 12,
+  "blocked": 26,
   "deferred": 2,
   "provisional": 84,
-  "done": 1714,
+  "done": 1715,
   "idk": 0
  },
  "goalCounts": {
@@ -20,11 +20,11 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 11,
-  "blocked": 28,
+  "open": 12,
+  "blocked": 26,
   "deferred": 2,
   "provisional": 57,
-  "done": 1540,
+  "done": 1541,
   "idk": 0
  },
  "legend": {
@@ -50,28 +50,28 @@
  "statusChanges": [
   {
    "id": "infra_9_5_joint_above",
-   "from": "open",
-   "to": "blocked"
+   "from": "blocked",
+   "to": "open"
   },
   {
    "id": "infra_9_6_above",
-   "from": "open",
-   "to": "blocked"
+   "from": "blocked",
+   "to": "open"
   }
  ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 1,
-   "T4": 6,
+   "T3": 0,
+   "T4": 8,
    "T5": 4
   },
   "blocked": {
    "T1": 0,
    "T2": 1,
    "T3": 6,
-   "T4": 13,
+   "T4": 11,
    "T5": 8
   },
   "deferred": {
@@ -2088,22 +2088,22 @@
    "id": "fid_96_mark_placement",
    "label": "Def 9.4 / 8.1: where the cube marks live",
    "section": 9,
-   "file": "AEC/Section9/IteratedIncrement.lean",
-   "status": "open",
+   "file": "AEC/Section9/MarkLayout.lean",
+   "status": "done",
    "blocker": null,
-   "detail": "BoundaryMap.PreservesMarks reads the marks where D.markData places them, but CubeScheme.Increment does not fix D.markData. Definition 8.1 / Theorem 8.6: the marks of C^b are the two layers' marks plus the axis mark, at their own vertices. A cube that places every mark at the top vertex (as edge images) still satisfies IsMarked.arrows, but PreservesMarks is then vacuous, and the mark-moving counterexample falsifies joint Lemma 9.5 / Theorem 9.6 for n >= 2. The same link is needed in the successor proof: the induced lower-layer arrow must be C_m-permitted (preserve C_m marks).",
+   "detail": "BoundaryMap.PreservesMarks reads the marks where D.markData places them, but CubeScheme.Increment does not fix D.markData. Definition 8.1 / Theorem 8.6: the marks of C^b are the two layers' marks plus the axis mark, at their own vertices. A cube that places every mark at the top vertex (as edge images) still satisfies IsMarked.arrows, but PreservesMarks is then vacuous, and the mark-moving counterexample falsifies joint Lemma 9.5 / Theorem 9.6 for n >= 2. The same link is needed in the successor proof: the induced lower-layer arrow must be C_m-permitted (preserve C_m marks). REPAIRED: Increment now has fields markLabel (injective), markIdx : D-marks ≃ lower C-marks ⊕ upper C-marks ⊕ axis positions, and mark_lower / mark_upper / mark_axis placing each at its own vertex via Layer.pullOcc. MarkLayout.lean proves Increment.permitted_preserves (permitted D-arrows preserve the layout, consistency with Increment.arrows), Increment.lower_permitted (a mark-preserving boundary map induces a C-permitted lower arrow) and Increment.upper_preservesMarks (the induced upper boundary map preserves C-marks).",
    "path": "main",
    "kind": "fid",
    "paperGoal": false,
    "paper": "Def 9.4 / 8.1: where the cube marks live",
    "sectionTitle": "Section 9",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
    "blockers": [],
    "deps": [],
    "idk": false,
-   "startStep": "Add an Increment field identifying D.markData.idx A with C-marks of lower.obj A, C-marks of upper.obj A and the axis-mark positions, with dat given by the layer isomorphisms at L.vmap / U.vmap and the axis mark (no code constructs Increment yet; existence is infra_9_3_succ). Alternatively make PreservesMarks placement-invariant. Then prove that a mark-preserving boundary map induces a C_m-permitted lower arrow.",
+   "startStep": "DONE: Increment mark-layout fields plus the transfer lemmas in MarkLayout.lean (#print axioms: propext, Classical.choice, Quot.sound).",
    "difficulty": {
     "score": 70,
     "tier": "T3",
@@ -7898,7 +7898,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 5,
+   "column": 4,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -8228,7 +8228,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 5,
+   "column": 4,
    "paperGoal": false,
    "paper": "10.7 later entries of a long list",
    "sectionTitle": "Section 10",
@@ -8701,7 +8701,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 4,
+   "column": 3,
    "paperGoal": false,
    "paper": "10.7 converse: same type as a known product",
    "sectionTitle": "Section 10",
@@ -8784,7 +8784,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 3,
+   "column": 2,
    "paperGoal": false,
    "paper": "10.7 converse: Theorem 7.13 chain in a λ₀-section",
    "sectionTitle": "Section 10",
@@ -9482,7 +9482,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 4,
+   "column": 3,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -9662,7 +9662,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 5,
+   "column": 4,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 3,
@@ -10439,7 +10439,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 7,
+   "column": 6,
    "startStep": "Write the tree-stage invariant for branch objects, witness tuples, and extension arrows before constructing rich leaves.",
    "difficulty": {
     "features": {
@@ -10541,7 +10541,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 9,
+   "column": 8,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -10597,7 +10597,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 9
+   "column": 8
   },
   {
    "id": "infra_11_10_tree_leaves",
@@ -10631,7 +10631,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 8,
+   "column": 7,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -10691,7 +10691,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 9
+   "column": 8
   },
   {
    "id": "infra_11_10_zero_card",
@@ -10723,7 +10723,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 7,
+   "column": 6,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -10777,7 +10777,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 8,
+   "column": 7,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -11144,7 +11144,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 10,
+   "column": 9,
    "startStep": "Translate failure of freshness into a rank bound and isolate the contradiction with the fresh singleton."
   },
   {
@@ -11330,7 +11330,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 10,
+   "column": 9,
    "paperGoal": false,
    "paper": "11.11 a nonempty fresh tuple is a product",
    "sectionTitle": "Section 11",
@@ -12054,7 +12054,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 11,
+   "column": 10,
    "startStep": "Extract the witnessing chain and isolate a stage where a_n and d have the required product over X.",
    "difficulty": {
     "features": {
@@ -12095,7 +12095,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 11,
+   "column": 10,
    "startStep": "Decide how the re-pieced object U is obtained: GLSchemeBase.realize does not fix the face vertex bijection, so either strengthen realize (same SchemeFace, new pieces) or restate FiniteHullImage; then re-piece G Z along the Lemma 11.4 extension of the pieces of X (see proof notes).",
    "difficulty": {
     "features": {
@@ -12243,7 +12243,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 12
+   "column": 11
   },
   {
    "id": "infra_11_12_finite_chain",
@@ -12327,7 +12327,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 12
+   "column": 11
   },
   {
    "id": "infra_11_12_key_estimate",
@@ -12656,7 +12656,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 10,
+   "column": 9,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -12744,7 +12744,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 11
+   "column": 10
   },
   {
    "id": "infra_11_13_embed",
@@ -12790,7 +12790,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 12
+   "column": 11
   },
   {
    "id": "infra_11_13_enum_fresh",
@@ -13743,7 +13743,7 @@
     "theorem_10_5"
    ],
    "idk": false,
-   "column": 7,
+   "column": 6,
    "axioms": [
     "propext",
     "sorryAx",
@@ -13787,7 +13787,7 @@
     "corollary_10_10"
    ],
    "idk": false,
-   "column": 6,
+   "column": 5,
    "axioms": [
     "propext",
     "sorryAx",
@@ -13832,7 +13832,7 @@
     "lemma_11_4"
    ],
    "idk": false,
-   "column": 8,
+   "column": 7,
    "axioms": [
     "propext",
     "sorryAx",
@@ -14125,7 +14125,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 9,
+   "column": 8,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -14547,7 +14547,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 13,
+   "column": 12,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -14919,7 +14919,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 13,
+   "column": 12,
    "startStep": "State the boundary-diagram and inside-target extension substeps separately; start with the exact occurrence-tagged boundary invariant."
   },
   {
@@ -14960,7 +14960,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 13,
+   "column": 12,
    "startStep": "Formalize the occurrence-tagged boundary-list conclusion before attempting the return-tree argument."
   },
   {
@@ -15453,7 +15453,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 13,
+   "column": 12,
    "startStep": "Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound."
   },
   {
@@ -15576,7 +15576,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 14,
+   "column": 13,
    "startStep": "First prove a μ-sized convex strip can avoid the old tuple supports, then state realization over the outside layout."
   },
   {
@@ -16735,7 +16735,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 14
+   "column": 13
   },
   {
    "id": "infra_14_4_assemble",
@@ -17086,7 +17086,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 14
+   "column": 13
   },
   {
    "id": "infra_14_4_zero_system",
@@ -17360,7 +17360,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 15
+   "column": 14
   },
   {
    "id": "infra_14_5_remaining",
@@ -52022,7 +52022,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_9_2_assemble",
@@ -52585,7 +52585,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 2,
+   "column": 1,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -52643,9 +52643,9 @@
    "label": "Lem 9.5 joint, above a threshold",
    "section": 9,
    "file": "AEC/Section9/infra_9_5_joint_above.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on fid_96_mark_placement. A mark-preserving boundary map between same-level C_n-objects preserves the diagrams of bounded lists drawn from any proper faces, including cross-face equalities.",
+   "detail": "A mark-preserving boundary map between same-level C_n-objects preserves the diagrams of bounded lists drawn from any proper faces, including cross-face equalities.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -52654,9 +52654,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "fid_96_mark_placement"
-   ],
+   "blockers": [],
    "deps": [
     "fid_95_joint_boundary",
     "fid_96_mark_placement"
@@ -52675,7 +52673,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2,
+   "column": 1,
    "axioms": [
     "propext",
     "sorryAx",
@@ -52717,9 +52715,9 @@
    "label": "Thm 9.6 above a threshold",
    "section": 9,
    "file": "AEC/Section9/infra_9_6_above.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on fid_96_mark_placement. A boundary map between two cubes completes to arrows into a common object.",
+   "detail": "A boundary map between two cubes completes to arrows into a common object.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -52728,9 +52726,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "fid_96_mark_placement"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "fid_95_joint_boundary",
@@ -52755,7 +52751,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2,
+   "column": 1,
    "startStep": "After the joint-boundary lemma is proved, encode the binary return tree and common accumulator; keep only coherent boundary maps in the invariant."
   },
   {
@@ -53094,7 +53090,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3,
+   "column": 2,
    "startStep": "After Theorem 9.6 is available, set up the boundary-automorphism orbit contradiction with a bounded fixing tuple."
   },
   {
@@ -53406,7 +53402,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 4,
+   "column": 3,
    "startStep": "After Theorem 9.6 and Lemma 9.7 are available, formalize one back-and-forth step preserving all bounded boundary tests."
   },
   {
@@ -71328,10 +71324,17 @@
    "to": "infra_9_5_joint_above",
    "kind": "soft",
    "note": "Base case n = 1 of the joint lemma."
+  },
+  {
+   "from": "fid_96_mark_placement",
+   "to": "infra_9_3_succ",
+   "kind": "soft",
+   "note": "The successor construction must now also supply the Increment mark-layout fields (markLabel, markIdx, mark_lower/upper/axis)."
   }
  ],
  "frontier": [
-  "fid_96_mark_placement"
+  "infra_9_5_joint_above",
+  "infra_9_6_above"
  ],
- "columnCount": 15
+ "columnCount": 14
 }

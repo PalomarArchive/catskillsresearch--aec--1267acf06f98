@@ -62,8 +62,9 @@ structure CubeScheme.IsMarked {K : AbstractElementaryClass.{u}} {n : ℕ}
   /-- Section 9 preamble (aec.tex 3624): "We work with schemes whose arrows are componentwise
   strong system embeddings, preserving the specified distinguished data." The data are the
   scheme's *specified* marks `C.markData`, not merely "some data that happens to work": in the
-  iterated increment `C_{n+1} = (C_n)^b` these are the axis marks `(axis A).mark` of `Increment`
-  (`IteratedIncrement.lean`), whose preservation is exactly the arrow law `Increment.arrows`. A
+  iterated increment `C_{n+1} = (C_n)^b` these are the marks of both layers together with the
+  axis marks `(axis A).mark`, each at its own vertex (`Increment.markIdx`, `IteratedIncrement.lean`);
+  permitted arrows preserve them (`Increment.permitted_preserves`, `MarkLayout.lean`). A
   `0`-cube has `DistinguishedData.none`. -/
   arrows : Section8Arrows C.W C.markData
   /-- REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): the standing assumption of Section 8

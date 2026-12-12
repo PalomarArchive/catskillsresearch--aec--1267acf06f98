@@ -242,6 +242,48 @@ def upperBoundaryMap {L : Layer D C true}
 
 end Layer
 
+theorem castSucc_preimage_layerFace (upper : Bool) (s : Set (Fin n)) :
+    Fin.castSucc ⁻¹' layerFace upper s = s := by
+  ext i
+  cases upper <;> simp [layerFace, Fin.castSucc_ne_last]
+
+/-- The upper copy of a face is proper exactly when the face is. -/
+theorem layerFace_upper_proper_iff (s : Set (Fin n)) :
+    IsProper (layerFace (n := n) true s) ↔ IsProper s := by
+  refine ⟨fun h hs => h ?_, layerFace_upper_proper⟩
+  subst hs
+  ext i
+  induction i using Fin.lastCases <;> simp [layerFace]
+
+/-- Every vertex of the lower layer is a proper vertex of the successor cube. -/
+theorem Layer.lower_vmap_proper (L : Layer D C false) (v : (cubeShape.{u} n).Vertex) :
+    IsProper (L.vmap v).down := by
+  rw [show v = ⟨v.down⟩ from rfl, L.face]
+  exact layerFace_lower_proper _
+
+theorem Layer.vmap_injective {upper : Bool} (L : Layer D C upper) :
+    Function.Injective L.vmap := by
+  rintro ⟨s⟩ ⟨t⟩ hst
+  have h := congrArg (fun w => Fin.castSucc ⁻¹' w.down) hst
+  simp only [L.face, castSucc_preimage_layerFace] at h
+  rw [h]
+
+/-- Read an occurrence of a layer as an occurrence of the successor cube, at its own vertex. -/
+def Layer.pullOcc {upper : Bool} (L : Layer D C upper) {μ : Cardinal.{u}}
+    {hμ : μ ∈ D.W.eligible} (A : D.W.Object μ hμ)
+    (o : Occurrence K (cubeShape.{u} n) (C.W.asSystem (L.levels hμ) (L.obj A))) :
+    Occurrence K (cubeShape.{u} (n + 1)) (D.W.asSystem hμ A) :=
+  ⟨L.vmap o.1, (L.iso A o.1).symm o.2⟩
+
+theorem Layer.pullOcc_injective {upper : Bool} (L : Layer D C upper) {μ : Cardinal.{u}}
+    {hμ : μ ∈ D.W.eligible} (A : D.W.Object μ hμ) : Function.Injective (L.pullOcc A) := by
+  rintro ⟨v, x⟩ ⟨w, y⟩ h
+  simp only [pullOcc, Sigma.mk.inj_iff] at h
+  obtain ⟨hv, hxy⟩ := h
+  obtain rfl := L.vmap_injective hv
+  obtain rfl := (L.iso A v).symm.injective (eq_of_heq hxy)
+  rfl
+
 /-- Definition 8.1 on the two actual layers of `A`: the vertical edge is a permitted
 inclusion, the mark realizes `p`, and the upper layer is all-dominated over the lower layer
 together with the mark. -/
@@ -299,6 +341,28 @@ structure Increment (C : CubeScheme K n) (D : CubeScheme K (n + 1))
         a.markMap = (p.arity _ (lower.obj A)).trans (p.arity _ (lower.obj B)).symm ∧
         (∀ v x, a.onX.onVertex v (lower.iso A v x) = lower.iso B v (f.onVertex (lower.vmap v) x)) ∧
         (∀ v x, a.onY.onVertex v (upper.iso A v x) = upper.iso B v (f.onVertex (upper.vmap v) x))
+  /-- Definition 8.1 ("The inclusions and the mark are part of the structure"); aec.tex 4078
+  ("the old mark is the nonalgebraic mark of that layer … Face isomorphisms preserve the
+  marks"). The specified marks of `D` are the marks of the lower layer, the marks of the upper
+  layer and the axis mark, each at its own vertex. The labels record which of the three it is. -/
+  markLabel : C.markData.Label ⊕ C.markData.Label ⊕ PUnit.{u + 1} → D.markData.Label
+  markLabel_injective : Function.Injective markLabel
+  markIdx : ∀ {μ} {hμ : μ ∈ D.W.eligible} (A : D.W.Object μ hμ),
+    D.markData.idx A ≃ C.markData.idx (lower.obj A) ⊕ C.markData.idx (upper.obj A) ⊕
+      (p.assign (lower.levels hμ) (lower.obj A)).idx
+  mark_lower : ∀ {μ} {hμ : μ ∈ D.W.eligible} (A : D.W.Object μ hμ) i,
+    D.markData.dat A ((markIdx A).symm (.inl i)) =
+        lower.pullOcc A (C.markData.dat (lower.obj A) i) ∧
+      D.markData.lab A ((markIdx A).symm (.inl i)) =
+        markLabel (.inl (C.markData.lab (lower.obj A) i))
+  mark_upper : ∀ {μ} {hμ : μ ∈ D.W.eligible} (A : D.W.Object μ hμ) i,
+    D.markData.dat A ((markIdx A).symm (.inr (.inl i))) =
+        upper.pullOcc A (C.markData.dat (upper.obj A) i) ∧
+      D.markData.lab A ((markIdx A).symm (.inr (.inl i))) =
+        markLabel (.inr (.inl (C.markData.lab (upper.obj A) i)))
+  mark_axis : ∀ {μ} {hμ : μ ∈ D.W.eligible} (A : D.W.Object μ hμ) j,
+    D.markData.dat A ((markIdx A).symm (.inr (.inr j))) = upper.pullOcc A ((axis A).mark j) ∧
+      D.markData.lab A ((markIdx A).symm (.inr (.inr j))) = markLabel (.inr (.inr PUnit.unit))
 
 /-- A zero-cube is the original one-vertex scheme in subset coordinates. On its levels the
 projection identifies the objects, arrows and bounded diagrams; the sole face is `∅`. -/

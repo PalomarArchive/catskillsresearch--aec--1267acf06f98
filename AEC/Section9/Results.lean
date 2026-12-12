@@ -6,6 +6,7 @@ public import AEC.Section9.infra_9_2_remaining
 public import AEC.Section9.infra_9_3_remaining
 public import AEC.Section9.infra_9_5_joint_above
 public import AEC.Section9.infra_9_5_joint_one
+public import AEC.Section9.MarkLayout
 public import AEC.Section9.infra_9_6_zero
 public import AEC.Section9.infra_9_6_remaining
 public import AEC.Section9.infra_9_7_remaining
@@ -241,6 +242,10 @@ Proof notes for the full (joint boundary) Lemma 9.5, board node `fid_95_joint_bo
 * For the iterated construction, `infra_9_5_joint_one` proves the joint lemma at `n = 1` for every
   boundary map (via `lower_comparison`, `Layer.lowerSystemArrow` and the mark-free `C_0`), and
   `infra_9_6_zero` proves Theorem 9.6 at `n = 0` (categoricity plus `AtZero.full`).
+* Mark placement (`fid_96_mark_placement`, `MarkLayout.lean`): `Increment` places the marks of
+  `C_{n+1}` as layer marks plus the axis mark at their own vertices. A mark-preserving boundary
+  map induces a `C_n`-permitted lower arrow (`Increment.lower_permitted`) and a mark-preserving
+  upper boundary map (`Increment.upper_preservesMarks`).
 * `lemma_9_5_joint_fin_zero` proves the empty-boundary case, and
   `lemma_9_5_joint_fin_one` handles arbitrary tagged boundary lists by reducing them to the unique
   proper face. These low-dimensional cases do not perform the successor return-tree step.

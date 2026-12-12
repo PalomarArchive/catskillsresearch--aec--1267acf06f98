@@ -36,17 +36,13 @@ Proof notes:
   `infra_9_5_joint_one` (file `infra_9_5_joint_one.lean`), via the increment's
   `lower_comparison`, the induced lower arrow `Layer.lowerSystemArrow`, and `C_0` having no marks.
   Completion at `n = 0` is `infra_9_6_zero`.
-* Successor gap (`n = m + 1`, `m ≥ 1`). Lower-layer lists go through the same route once the
-  induced lower arrow is permitted in `C_m`, i.e. preserves `C_m`'s marks. `PreservesMarks` speaks
-  of `D.markData`, and `Increment` does not relate `D.markData` to the layers' `C.markData`: only
-  `Increment.arrows` (permitted `D`-arrows ↔ marked arrows on the layers) links them, for whole
-  arrows, not boundary families. Either derive "proper-vertex marks of `D` = layer marks of `C`
-  plus the axis mark" from `IsMarked.arrows` and `Increment.arrows`, or add it as an `Increment`
-  field, faithful to Definition 8.1 ("the inclusions and the mark are part of the structure").
-  Lists meeting the upper layer, and joint lists, need the paper's return-tree argument.
-  The same gap affects fidelity (board node `fid_96_mark_placement`): if `D.markData` places the
-  marks at the top vertex, `PreservesMarks` is vacuous and the mark-moving counterexample returns
-  for `n ≥ 2`.
+* Successor (`n = m + 1`, `m ≥ 1`), lower layer: done in `MarkLayout.lean`
+  (`fid_96_mark_placement`). `Increment` now fixes `D.markData` as the layer marks plus the axis
+  mark at their own vertices, and `Increment.lower_permitted` makes the induced lower arrow
+  `C_m`-permitted from `PreservesMarks`. Lower-layer lists then go through `lower_comparison` and
+  `diagram_preserved` exactly as in `infra_9_5_joint_one`. `Increment.upper_preservesMarks`
+  gives the induction hypothesis's mark clause for the upper boundary map. Lists meeting the
+  upper layer, and joint lists, still need the paper's return-tree argument.
 * Successor: the return-tree / orbit-counting argument (aec.tex, after Theorem 9.6) with branch
   worlds in `C_m`, then the pair-diagram comparison (Lemma 7.2 / 6.10 / 8.2).
 * Without `PreservesMarks` the statement is false: moving the newest mark on its singleton face

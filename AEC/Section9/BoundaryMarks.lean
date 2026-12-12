@@ -17,10 +17,10 @@ the marks of `K` located at proper vertices (`BoundaryMap.PreservesMarks`).
 `BoundaryMap.preservesMarks_of_completion` shows that the clause is necessary for the conclusion
 of Theorem 9.6: a completion through permitted arrows forces it.
 
-Caveat (board node `fid_96_mark_placement`): the clause reads the marks where `C.markData`
-places them. `CubeScheme.Increment` does not yet fix `D.markData` as the two layers' marks plus
-the axis mark at their own vertices. A cube that places every mark at the top vertex (as edge
-images) still satisfies `IsMarked.arrows`, but then this clause is vacuous.
+Mark placement (board node `fid_96_mark_placement`): the clause reads the marks where
+`C.markData` places them. For the iterated construction `CubeScheme.Increment` fixes these as
+the two layers' marks plus the axis mark at their own vertices (`Increment.markIdx`), so the
+clause is not vacuous; `MarkLayout.lean` transfers it to both layers.
 -/
 
 @[expose] public section

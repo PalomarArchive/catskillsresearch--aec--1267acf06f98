@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied and the catalog records a concrete, reviewed first step. A node with satisfied prerequisites but no reviewed first step is **deferred**, not green. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-12T22:05:50Z\
-**`sorry` tokens in `AEC/`:** 26 · 11 open · 28 blocked · 2 deferred · 0 idk · 1714 done + 84 provisional · 1839 nodes.
+**Updated:** 2026-12-12T23:34:26Z\
+**`sorry` tokens in `AEC/`:** 26 · 12 open · 26 blocked · 2 deferred · 0 idk · 1715 done + 84 provisional · 1839 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,14 +18,13 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_9_5_joint_above` | open | blocked |
-| `infra_9_6_above` | open | blocked |
+| `infra_9_5_joint_above` | blocked | open |
+| `infra_9_6_above` | blocked | open |
 
 ## Open now
 
 | Node | Kind | Label | File | Start here | Blocked by |
 |---|---|---|---|---|---|
-| `fid_96_mark_placement` | fid | Def 9.4 / 8.1: where the cube marks live | `AEC/Section9/IteratedIncrement.lean` | Add an Increment field identifying D.markData.idx A with C-marks of lower.obj A, C-marks of upper.obj A and the axis-mark positions, with dat given by the layer isomorphisms at L.vmap / U.vmap and the axis mark (no code constructs Increment yet; existence is infra_9_3_succ). Alternatively make PreservesMarks placement-invariant. Then prove that a mark-preserving boundary map induces a C_m-permitted lower arrow. |  |
 | `infra_10_6_scheme` | infra | 10.6 pointed working scheme | `AEC/Section10/infra_10_6_scheme.lean` | Define the pointed-object packaging first, then prove it is preserved by the existing scheme maps. |  |
 | `infra_10_7_st_chain` | infra | 10.7 converse: Theorem 7.13 chain in a λ₀-section | `AEC/Section10/infra_10_7_st_chain.lean` | First build the bridge from MinimalData.realizes/productCopies (unique_ext, exists_ext, tower) to IsProductTied of the single-model scheme at lam0, so that infra_10_7_prime_hull / prime_avoid (scheme level) give the model-level omitting models; then the successor and limit steps of the chain. |  |
 | `infra_10_8_prescription` | infra | 10.8 anchored prescription | `AEC/Section10/infra_10_8_prescription.lean` | Separate the anchored prescription into uniqueness, free-arrow preservation, and recurrence; formalize uniqueness first. |  |
@@ -36,6 +35,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_12_2_step` | infra | Thm 12.2 one shape | `AEC/Section12/infra_12_2_step.lean` | State the boundary-diagram and inside-target extension substeps separately; start with the exact occurrence-tagged boundary invariant. |  |
 | `infra_12_3_above` | infra | Lem 12.3 above a threshold | `AEC/Section12/infra_12_3_above.lean` | Formalize the occurrence-tagged boundary-list conclusion before attempting the return-tree argument. |  |
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` | Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound. |  |
+| `infra_9_5_joint_above` | infra | Lem 9.5 joint, above a threshold | `AEC/Section9/infra_9_5_joint_above.lean` | Prove the conjunction (joint 9.5 and 9.6) by induction on the IteratedIncrement witness: n=0 via lemma_9_5_joint_fin_zero; n=1 via lemma_9_5_joint_fin_one plus Theorem 9.3's base identification; successor via the return-tree argument using 9.6 at m. |  |
+| `infra_9_6_above` | infra | Thm 9.6 above a threshold | `AEC/Section9/infra_9_6_above.lean` | After the joint-boundary lemma is proved, encode the binary return tree and common accumulator; keep only coherent boundary maps in the invariant. |  |
 
 ## Deferred (needs a reviewed first step)
 
@@ -1694,7 +1695,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `fid_91_tied_free_lifts` | fid | Prop 9.1: tied free lifts and products |  |
 | done | `fid_93_def91_iterated` | fid | fid_93_def91_iterated |  |
 | done | `fid_95_joint_boundary` | fid | Lemma 9.5: joint boundary diagrams across faces |  |
-| open | `fid_96_mark_placement` | fid | Def 9.4 / 8.1: where the cube marks live |  |
+| done | `fid_96_mark_placement` | fid | Def 9.4 / 8.1: where the cube marks live |  |
 | done | `infra_9_1_above` | infra | Prop 9.1 above a threshold |  |
 | done | `infra_9_1_assemble` | infra | proposition_9_1 assemble |  |
 | done | `infra_9_1_closure` | infra | proposition_9_1: closure / packaging into the stated conclusion |  |
@@ -1721,9 +1722,9 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_9_3_setup` | infra | theorem_9_3: setup / hypotheses / standing conventions |  |
 | deferred | `infra_9_3_succ` | infra | 9.3 successor marked increment |  |
 | done | `infra_9_3_zero` | infra | 9.3 zero-axis marked scheme |  |
-| blocked | `infra_9_5_joint_above` | infra | Lem 9.5 joint, above a threshold | `fid_96_mark_placement` |
+| open | `infra_9_5_joint_above` | infra | Lem 9.5 joint, above a threshold |  |
 | done | `infra_9_5_joint_one` | infra | Lem 9.5 joint at n = 1 |  |
-| blocked | `infra_9_6_above` | infra | Thm 9.6 above a threshold | `fid_96_mark_placement` |
+| open | `infra_9_6_above` | infra | Thm 9.6 above a threshold |  |
 | provisional | `infra_9_6_assemble` | infra | theorem_9_6 assemble | `infra_9_6_remaining`, `theorem_9_3` |
 | done | `infra_9_6_closure` | infra | theorem_9_6: closure / packaging into the stated conclusion |  |
 | done | `infra_9_6_coherence` | infra | theorem_9_6: coherence / arrows / diagrams |  |
