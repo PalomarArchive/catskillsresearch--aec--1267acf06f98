@@ -970,7 +970,6 @@
   ],
   "infra_10_8_assemble": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -979,15 +978,18 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_10_8_extract": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_10_8_prescription": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_10_8_remaining": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6992,7 +6994,6 @@
   ],
   "lemma_10_8": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7494,7 +7495,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-13T21:04:07Z",
+ "generated": "2026-12-13T21:42:11Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -7690,6 +7691,7 @@
   "infra_10_7_to_product": "theorem",
   "infra_10_8_assemble": "theorem",
   "infra_10_8_bounds": "theorem",
+  "infra_10_8_extract": "theorem",
   "infra_10_8_prescription": "theorem",
   "infra_10_8_remaining": "theorem",
   "infra_10_9_assemble": "theorem",

@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-13T21:04:07Z\
-**`sorry` tokens in `AEC/`:** 18 · 8 open · 22 blocked · 0 idk · 1767 done + 59 provisional · 1856 nodes.
+**Updated:** 2026-12-13T21:42:34Z\
+**`sorry` tokens in `AEC/`:** 17 · 8 open · 21 blocked · 0 idk · 1773 done + 56 provisional · 1858 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,23 +16,13 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-| Id | Was | Now |
-|---|---|---|
-| `infra_10_7_assemble` | provisional | done |
-| `infra_10_7_free` | provisional | done |
-| `infra_10_7_free_later` | provisional | done |
-| `infra_10_7_free_later_long` | blocked | done |
-| `infra_10_7_remaining` | provisional | done |
-| `infra_10_7_same_type` | blocked | done |
-| `infra_10_7_st_chain` | open | done |
-| `infra_10_7_to_product` | provisional | done |
-| `proposition_10_7` | provisional | done |
+_None._
 
 ## Open now
 
 | Node | Kind | Label | File | Start here | Blocked by |
 |---|---|---|---|---|---|
-| `infra_10_8_prescription` | infra | 10.8 anchored prescription | `AEC/Section10/infra_10_8_prescription.lean` | Separate the anchored prescription into uniqueness, free-arrow preservation, and recurrence; formalize uniqueness first. |  |
+| `infra_10_9_bad_pair` | infra | 10.9 colimit versus many points | `AEC/Section10/infra_10_9_bad_pair.lean` | Construct the marked iteration and first prove the point-cardinality bound for its directed colimit. |  |
 | `infra_11_10_tb_build` | infra | Claim 11.10: tree of extensions and rich leaves | `AEC/Section11/infra_11_10_tb_build.lean` | Write the tree-stage invariant for branch objects, witness tuples, and extension arrows before constructing rich leaves. |  |
 | `infra_11_11_free_lift` | infra | Claim 11.11 free lift | `AEC/Section11/infra_11_11_free_lift.lean` | Translate failure of freshness into a rank bound and isolate the contradiction with the fresh singleton. |  |
 | `infra_11_12_fb_product` | infra | 11.12 some a_n and d have product over X (G_L) | `AEC/Section11/infra_11_12_fb_product.lean` | Extract the witnessing chain and isolate a stage where a_n and d have the required product over X. |  |
@@ -154,7 +144,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `general_theorem_7_9_scheme_exists` | 7.9 (any scheme) existence | `AEC/Section7/GeneralTheorem79Scheme.lean` |  |
 | done | `lemma_10_1` | Lem 10.1 | `AEC/Section10/Results.lean` |  |
 | done | `lemma_10_4` | Lem 10.4 | `AEC/Section10/Results.lean` |  |
-| provisional | `lemma_10_8` | Lem 10.8 | `AEC/Section10/Results.lean` | `infra_10_8_assemble` |
+| done | `lemma_10_8` | Lem 10.8 | `AEC/Section10/Results.lean` |  |
 | done | `lemma_11_2` | Lem 11.2 | `AEC/Section11/Results.lean` |  |
 | done | `lemma_11_4` | Thm 11.4 | `AEC/Section11/Results.lean` |  |
 | done | `lemma_11_5` | Thm 11.5 | `AEC/Section11/Results.lean` |  |
@@ -1907,17 +1897,19 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_10_7_st_uniq_fresh` | infra | 10.7 converse: a fresh product of n copies of p₀ over a λ₀-model |  |
 | done | `infra_10_7_st_uniq_section` | infra | 10.7 converse: a product is a product in a λ₀-section |  |
 | done | `infra_10_7_to_product` | infra | 10.7 independence yields a product |  |
-| provisional | `infra_10_8_assemble` | infra | lemma_10_8 assemble | `infra_10_8_remaining` |
+| done | `infra_10_8_assemble` | infra | lemma_10_8 assemble |  |
 | done | `infra_10_8_bounds` | infra | 10.8 approximation-length bound |  |
 | done | `infra_10_8_closure` | infra | lemma_10_8: closure / packaging into the stated conclusion |  |
 | done | `infra_10_8_coherence` | infra | lemma_10_8: coherence / arrows / diagrams |  |
+| done | `infra_10_8_defs` | infra | 10.8 majority prescription: restriction, query matching, nonalgebraicity, named embeddings |  |
+| done | `infra_10_8_extract` | infra | 10.8 names: approximation list of r at A and its mixed free lifts |  |
 | done | `infra_10_8_key_estimate` | infra | lemma_10_8: key estimate / bound / isolation step |  |
 | done | `infra_10_8_main_construction` | infra | lemma_10_8: main construction or reduction from English |  |
-| open | `infra_10_8_prescription` | infra | 10.8 anchored prescription |  |
-| provisional | `infra_10_8_remaining` | infra | infra_10_8_remaining: remaining hole upstream of infra_10_8_assemble | `infra_10_8_prescription` |
+| done | `infra_10_8_prescription` | infra | 10.8 anchored prescription |  |
+| done | `infra_10_8_remaining` | infra | infra_10_8_remaining: remaining hole upstream of infra_10_8_assemble |  |
 | done | `infra_10_8_setup` | infra | lemma_10_8: setup / hypotheses / standing conventions |  |
-| provisional | `infra_10_9_assemble` | infra | theorem_10_9 assemble | `infra_10_9_remaining`, `lemma_10_8` |
-| blocked | `infra_10_9_bad_pair` | infra | 10.9 colimit versus many points | `infra_10_8_prescription` |
+| provisional | `infra_10_9_assemble` | infra | theorem_10_9 assemble | `infra_10_9_remaining` |
+| open | `infra_10_9_bad_pair` | infra | 10.9 colimit versus many points |  |
 | done | `infra_10_9_closure` | infra | theorem_10_9: closure / packaging into the stated conclusion |  |
 | done | `infra_10_9_coherence` | infra | theorem_10_9: coherence / arrows / diagrams |  |
 | done | `infra_10_9_iso_preserves_points` | infra | 10.9 isomorphisms preserve |P| |  |
@@ -1935,7 +1927,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_pm_skew` | infra | Lem 11.4 skew transfer (matroid) |  |
 | done | `lemma_10_1` | goal | Lem 10.1 |  |
 | done | `lemma_10_4` | goal | Lem 10.4 |  |
-| provisional | `lemma_10_8` | goal | Lem 10.8 | `infra_10_8_assemble` |
+| done | `lemma_10_8` | goal | Lem 10.8 |  |
 | done | `proposition_10_2` | goal | Prop 10.2 |  |
 | done | `proposition_10_6` | goal | Prop 10.6 |  |
 | done | `proposition_10_7` | goal | Prop 10.7 |  |

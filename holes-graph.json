@@ -1,27 +1,27 @@
 {
- "updated": "2026-12-13T21:04:07Z",
+ "updated": "2026-12-13T21:42:34Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 18,
- "doneCount": 1767,
+ "sorryCount": 17,
+ "doneCount": 1773,
  "counts": {
   "open": 8,
-  "blocked": 22,
-  "provisional": 59,
-  "done": 1767,
+  "blocked": 21,
+  "provisional": 56,
+  "done": 1773,
   "idk": 0
  },
  "goalCounts": {
   "open": 0,
   "blocked": 0,
-  "provisional": 19,
-  "done": 183,
+  "provisional": 18,
+  "done": 184,
   "idk": 0
  },
  "subgoalCounts": {
   "open": 8,
-  "blocked": 22,
-  "provisional": 40,
-  "done": 1584,
+  "blocked": 21,
+  "provisional": 38,
+  "done": 1589,
   "idk": 0
  },
  "legend": {
@@ -43,67 +43,21 @@
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed.",
   "Open tasks require a manually reviewed startStep and satisfied hard predecessors; difficulty scores only help choose among open tasks."
  ],
- "statusChanges": [
-  {
-   "id": "infra_10_7_assemble",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_7_free",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_7_free_later",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_7_free_later_long",
-   "from": "blocked",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_7_remaining",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_7_same_type",
-   "from": "blocked",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_7_st_chain",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_7_to_product",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "proposition_10_7",
-   "from": "provisional",
-   "to": "done"
-  }
- ],
+ "statusChanges": [],
  "difficultyCounts": {
   "open": {
    "T1": 0,
    "T2": 0,
    "T3": 0,
-   "T4": 5,
-   "T5": 3
+   "T4": 4,
+   "T5": 4
   },
   "blocked": {
    "T1": 0,
    "T2": 1,
    "T3": 5,
    "T4": 10,
-   "T5": 6
+   "T5": 5
   },
   "idk": {
    "T1": 0,
@@ -9444,9 +9398,9 @@
    "label": "lemma_10_8 assemble",
    "section": 10,
    "file": "AEC/Section10/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Assemble English-step tips into lemma_10_8; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into lemma_10_8; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -9467,12 +9421,9 @@
     "proposition_10_7",
     "proposition_5_7"
    ],
-   "blockers": [
-    "infra_10_8_remaining"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -9599,6 +9550,62 @@
    "column": 38
   },
   {
+   "id": "infra_10_8_defs",
+   "label": "10.8 majority prescription: restriction, query matching, nonalgebraicity, named embeddings",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_8_defs.lean",
+   "status": "done",
+   "blocker": null,
+   "detail": "aec.tex Lemma 10.8 proof: \"The prescription is the value attained by all but the permitted number of entries in D^K(c_i, z), for each test z of arity at most τ\". Defines MajorityPrescribed at τ = g(ℵ₀) + LS(K); proves restriction along name-preserving maps, invariance under strong host maps, query matching over the names, nonalgebraicity (Lemma 10.1 equality test through countable fibres), and embeddings respecting the names (bounded-diagram homogeneity).",
+   "path": "main",
+   "sorryCount": 0,
+   "holes": [],
+   "idk": false,
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "10.8 majority prescription: restriction, query matching, nonalgebraicity, named embeddings",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": []
+  },
+  {
+   "id": "infra_10_8_extract",
+   "label": "10.8 names: approximation list of r at A and its mixed free lifts",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_8_extract.lean",
+   "status": "done",
+   "blocker": null,
+   "detail": "aec.tex Lemma 10.8 proof: \"The approximation construction for Theorem 6.10 gives a list c of approximations in A that computes r by majority on all these tests. Freely lift the actual r to arbitrarily large eligible models containing A.\" A Lemma 6.9 approximation sequence of length τ⁺ is the prescription at A; every strong map out of A carries it to a prescribed mixed free lift (Theorem 6.10) at the target level.",
+   "path": "main",
+   "sorryCount": 0,
+   "holes": [],
+   "idk": false,
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "10.8 names: approximation list of r at A and its mixed free lifts",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_10_6_pB_seed_lift",
+    "infra_10_8_defs",
+    "theorem_6_10"
+   ],
+   "blockers": []
+  },
+  {
    "id": "infra_10_8_key_estimate",
    "label": "lemma_10_8: key estimate / bound / isolation step",
    "section": 10,
@@ -9671,7 +9678,7 @@
    "label": "10.8 anchored prescription",
    "section": 10,
    "file": "AEC/Section10/infra_10_8_prescription.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "Existence, uniqueness, freeness, and recurrence of the anchored singleton prescription.",
    "path": "main",
@@ -9680,14 +9687,18 @@
    "paper": "10.8 anchored prescription",
    "sectionTitle": "Section 10",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_10_6_scheme",
+    "infra_10_7_st_testing_level",
+    "infra_10_8_defs",
+    "infra_10_8_extract"
+   ],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -9712,9 +9723,9 @@
    "label": "infra_10_8_remaining: remaining hole upstream of infra_10_8_assemble",
    "section": 10,
    "file": "AEC/Section10/infra_10_8_remaining.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Glue: English steps are separate tips; this theorem only assembles them.",
+   "detail": "Glue: English steps are separate tips; this theorem only assembles them.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -9723,9 +9734,7 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_10_8_prescription"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "difficulty": {
     "score": 50,
@@ -9746,7 +9755,6 @@
    "column": 37,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -9814,8 +9822,7 @@
     "theorem_13_5"
    ],
    "blockers": [
-    "infra_10_9_remaining",
-    "lemma_10_8"
+    "infra_10_9_remaining"
    ],
    "axioms": [
     "propext",
@@ -9843,7 +9850,7 @@
    "label": "10.9 colimit versus many points",
    "section": 10,
    "file": "AEC/Section10/infra_10_9_bad_pair.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "A proper pair of size λ yields two pointed models of equal larger size with different point-set cardinals.",
    "path": "main",
@@ -9854,9 +9861,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_10_8_prescription"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_10_8_prescription",
@@ -9870,15 +9875,15 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 2,
+   "column": 1,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 3,
      "sorryAxInAxioms": true,
      "statementTokens": null,
-     "unfinishedBlockers": 3
+     "unfinishedBlockers": 0
     },
-    "reason": "Requires the anchored descriptor from 10.8, marked finite iterations from 9.3, and coherent face extensions from 9.8; then build the finite-subset colimit with few P-points and compare it to a same-size model with more than λ points.",
+    "reason": "Inputs proved: the anchored descriptor (Lemma 10.8, MajorityPrescribed), marked finite iterations (9.3) and coherent face extensions (9.8). Remaining: build the finite-subset colimit with few P-points and compare it to a same-size model with more than λ points.",
     "score": 104,
     "tier": "T5",
     "tierName": "major"
@@ -10647,7 +10652,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 4,
+   "column": 3,
    "startStep": "Write the tree-stage invariant for branch objects, witness tuples, and extension arrows before constructing rich leaves.",
    "difficulty": {
     "features": {
@@ -10749,7 +10754,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 6,
+   "column": 5,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -10805,7 +10810,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 6
+   "column": 5
   },
   {
    "id": "infra_11_10_tree_leaves",
@@ -10839,7 +10844,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 5,
+   "column": 4,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -10899,7 +10904,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 6
+   "column": 5
   },
   {
    "id": "infra_11_10_zero_card",
@@ -10931,7 +10936,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 4,
+   "column": 3,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -10983,7 +10988,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 5,
+   "column": 4,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -11350,7 +11355,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 7,
+   "column": 6,
    "startStep": "Translate failure of freshness into a rank bound and isolate the contradiction with the fresh singleton."
   },
   {
@@ -11536,7 +11541,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 7,
+   "column": 6,
    "paperGoal": false,
    "paper": "11.11 a nonempty fresh tuple is a product",
    "sectionTitle": "Section 11",
@@ -12260,7 +12265,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 8,
+   "column": 7,
    "startStep": "Extract the witnessing chain and isolate a stage where a_n and d have the required product over X.",
    "difficulty": {
     "features": {
@@ -12301,7 +12306,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 8,
+   "column": 7,
    "startStep": "Decide how the re-pieced object U is obtained: GLSchemeBase.realize does not fix the face vertex bijection, so either strengthen realize (same SchemeFace, new pieces) or restate FiniteHullImage; then re-piece G Z along the Lemma 11.4 extension of the pieces of X (see proof notes).",
    "difficulty": {
     "features": {
@@ -12449,7 +12454,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 9
+   "column": 8
   },
   {
    "id": "infra_11_12_finite_chain",
@@ -12533,7 +12538,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 9
+   "column": 8
   },
   {
    "id": "infra_11_12_key_estimate",
@@ -12862,7 +12867,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 7,
+   "column": 6,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -12950,7 +12955,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 8
+   "column": 7
   },
   {
    "id": "infra_11_13_embed",
@@ -12996,7 +13001,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 9
+   "column": 8
   },
   {
    "id": "infra_11_13_enum_fresh",
@@ -13949,7 +13954,7 @@
     "theorem_10_5"
    ],
    "idk": false,
-   "column": 4,
+   "column": 3,
    "axioms": [
     "propext",
     "sorryAx",
@@ -13993,7 +13998,7 @@
     "corollary_10_10"
    ],
    "idk": false,
-   "column": 3,
+   "column": 2,
    "axioms": [
     "propext",
     "sorryAx",
@@ -14038,7 +14043,7 @@
     "lemma_11_4"
    ],
    "idk": false,
-   "column": 5,
+   "column": 4,
    "axioms": [
     "propext",
     "sorryAx",
@@ -14331,7 +14336,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 6,
+   "column": 5,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -14753,7 +14758,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 10,
+   "column": 9,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -15125,7 +15130,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 10,
+   "column": 9,
    "startStep": "State the boundary-diagram and inside-target extension substeps separately; start with the exact occurrence-tagged boundary invariant."
   },
   {
@@ -15166,7 +15171,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 10,
+   "column": 9,
    "startStep": "Formalize the occurrence-tagged boundary-list conclusion before attempting the return-tree argument."
   },
   {
@@ -15659,7 +15664,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 10,
+   "column": 9,
    "startStep": "Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound."
   },
   {
@@ -15782,7 +15787,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 11,
+   "column": 10,
    "startStep": "First prove a μ-sized convex strip can avoid the old tuple supports, then state realization over the outside layout."
   },
   {
@@ -16941,7 +16946,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 11
+   "column": 10
   },
   {
    "id": "infra_14_4_assemble",
@@ -17292,7 +17297,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 11
+   "column": 10
   },
   {
    "id": "infra_14_4_zero_system",
@@ -17565,7 +17570,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 12
+   "column": 11
   },
   {
    "id": "infra_14_5_remaining",
@@ -54756,9 +54761,9 @@
    "label": "Lem 10.8",
    "section": 10,
    "file": "AEC/Section10/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Glue: lemma_10_8 := infra_10_8_assemble (no sorry on paper goal). RESTATED (grokbot_01 Phase 0.8), open with sorry. Old conclusion ignored c/beta (AEC.Audit.lemma_10_8_statement_defect). Honest form: exists beta >= aleph0, lam0 and threshold lam >= SD.t beta; for pointed A and a realization a outside A (the type r), exists c : iota -> A with |iota + M0| <= beta and a prescription R (predicate on realizations over named pointed models) with R at A = a; for every pointed B with SD.same (c, m0) (cB, m0): existence and uniqueness (amalgamation) of R-realizations outside B; restriction along strong name-preserving B -> B' preserves R. Clause 3 (recurrence at large single-model levels) and full free-lift not stated (noted). Blocked on Thm 6.10 approximation lists, Prop 5.7.",
+   "detail": "Glue: lemma_10_8 := infra_10_8_assemble (no sorry on paper goal). RESTATED (grokbot_01 Phase 0.8), open with sorry. Old conclusion ignored c/beta (AEC.Audit.lemma_10_8_statement_defect). Honest form: exists beta >= aleph0, lam0 and threshold lam >= SD.t beta; for pointed A and a realization a outside A (the type r), exists c : iota -> A with |iota + M0| <= beta and a prescription R (predicate on realizations over named pointed models) with R at A = a; for every pointed B with SD.same (c, m0) (cB, m0): existence and uniqueness (amalgamation) of R-realizations outside B; restriction along strong name-preserving B -> B' preserves R. Clause 3 (recurrence at large single-model levels) and full free-lift not stated (noted). Blocked on Thm 6.10 approximation lists, Prop 5.7.",
    "restated": true,
    "path": "main",
    "kind": "goal",
@@ -54771,12 +54776,9 @@
    "deps": [
     "infra_10_8_assemble"
    ],
-   "blockers": [
-    "infra_10_8_assemble"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -71658,6 +71660,41 @@
    "kind": "hard"
   },
   {
+   "from": "infra_10_8_defs",
+   "to": "infra_10_8_extract",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_8_defs",
+   "to": "infra_10_8_prescription",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_6_pB_seed_lift",
+   "to": "infra_10_8_extract",
+   "kind": "hard"
+  },
+  {
+   "from": "theorem_6_10",
+   "to": "infra_10_8_extract",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_8_extract",
+   "to": "infra_10_8_prescription",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_7_st_testing_level",
+   "to": "infra_10_8_prescription",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_6_scheme",
+   "to": "infra_10_8_prescription",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -71848,7 +71885,7 @@
   }
  ],
  "frontier": [
-  "infra_10_8_prescription"
+  "infra_10_9_bad_pair"
  ],
- "columnCount": 12
+ "columnCount": 11
 }

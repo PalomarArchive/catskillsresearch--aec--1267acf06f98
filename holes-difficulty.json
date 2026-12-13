@@ -6040,9 +6040,9 @@
    "hardDeclaredDeps": 3,
    "sorryAxInAxioms": true,
    "statementTokens": null,
-   "unfinishedBlockers": 3
+   "unfinishedBlockers": 0
   },
-  "reason": "Requires the anchored descriptor from 10.8, marked finite iterations from 9.3, and coherent face extensions from 9.8; then build the finite-subset colimit with few P-points and compare it to a same-size model with more than λ points.",
+  "reason": "Inputs proved: the anchored descriptor (Lemma 10.8, MajorityPrescribed), marked finite iterations (9.3) and coherent face extensions (9.8). Remaining: build the finite-subset colimit with few P-points and compare it to a same-size model with more than λ points.",
   "score": 104,
   "tier": "T5",
   "tierName": "major"
