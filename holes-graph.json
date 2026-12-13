@@ -1,27 +1,27 @@
 {
- "updated": "2026-12-13T14:30:43Z",
+ "updated": "2026-12-13T15:33:19Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 24,
- "doneCount": 1730,
+ "sorryCount": 22,
+ "doneCount": 1741,
  "counts": {
-  "open": 12,
-  "blocked": 26,
-  "provisional": 79,
-  "done": 1730,
+  "open": 11,
+  "blocked": 25,
+  "provisional": 74,
+  "done": 1741,
   "idk": 0
  },
  "goalCounts": {
   "open": 0,
   "blocked": 0,
-  "provisional": 25,
-  "done": 177,
+  "provisional": 23,
+  "done": 179,
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 12,
-  "blocked": 26,
-  "provisional": 54,
-  "done": 1553,
+  "open": 11,
+  "blocked": 25,
+  "provisional": 51,
+  "done": 1562,
   "idk": 0
  },
  "legend": {
@@ -43,26 +43,20 @@
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed.",
   "Open tasks require a manually reviewed startStep and satisfied hard predecessors; difficulty scores only help choose among open tasks."
  ],
- "statusChanges": [
-  {
-   "id": "PlacementRel.compact_designated_agreement",
-   "from": null,
-   "to": "done"
-  }
- ],
+ "statusChanges": [],
  "difficultyCounts": {
   "open": {
    "T1": 0,
    "T2": 0,
    "T3": 0,
-   "T4": 8,
+   "T4": 7,
    "T5": 4
   },
   "blocked": {
    "T1": 0,
    "T2": 1,
    "T3": 6,
-   "T4": 11,
+   "T4": 10,
    "T5": 8
   },
   "idk": {
@@ -7958,7 +7952,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 4,
+   "column": 3,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -8288,7 +8282,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 4,
+   "column": 3,
    "paperGoal": false,
    "paper": "10.7 later entries of a long list",
    "sectionTitle": "Section 10",
@@ -8761,7 +8755,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 3,
+   "column": 2,
    "paperGoal": false,
    "paper": "10.7 converse: same type as a known product",
    "sectionTitle": "Section 10",
@@ -8844,7 +8838,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 2,
+   "column": 1,
    "paperGoal": false,
    "paper": "10.7 converse: Theorem 7.13 chain in a λ₀-section",
    "sectionTitle": "Section 10",
@@ -9542,7 +9536,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 3,
+   "column": 2,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -9721,7 +9715,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 4,
+   "column": 3,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 3,
@@ -10498,7 +10492,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 6,
+   "column": 5,
    "startStep": "Write the tree-stage invariant for branch objects, witness tuples, and extension arrows before constructing rich leaves.",
    "difficulty": {
     "features": {
@@ -10600,7 +10594,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 8,
+   "column": 7,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -10656,7 +10650,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 8
+   "column": 7
   },
   {
    "id": "infra_11_10_tree_leaves",
@@ -10690,7 +10684,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 7,
+   "column": 6,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -10750,7 +10744,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 8
+   "column": 7
   },
   {
    "id": "infra_11_10_zero_card",
@@ -10782,7 +10776,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 6,
+   "column": 5,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -10836,7 +10830,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 7,
+   "column": 6,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -11203,7 +11197,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 9,
+   "column": 8,
    "startStep": "Translate failure of freshness into a rank bound and isolate the contradiction with the fresh singleton."
   },
   {
@@ -11389,7 +11383,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 9,
+   "column": 8,
    "paperGoal": false,
    "paper": "11.11 a nonempty fresh tuple is a product",
    "sectionTitle": "Section 11",
@@ -12113,7 +12107,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 10,
+   "column": 9,
    "startStep": "Extract the witnessing chain and isolate a stage where a_n and d have the required product over X.",
    "difficulty": {
     "features": {
@@ -12154,7 +12148,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 10,
+   "column": 9,
    "startStep": "Decide how the re-pieced object U is obtained: GLSchemeBase.realize does not fix the face vertex bijection, so either strengthen realize (same SchemeFace, new pieces) or restate FiniteHullImage; then re-piece G Z along the Lemma 11.4 extension of the pieces of X (see proof notes).",
    "difficulty": {
     "features": {
@@ -12302,7 +12296,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 11
+   "column": 10
   },
   {
    "id": "infra_11_12_finite_chain",
@@ -12386,7 +12380,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 11
+   "column": 10
   },
   {
    "id": "infra_11_12_key_estimate",
@@ -12715,7 +12709,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 9,
+   "column": 8,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -12803,7 +12797,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 10
+   "column": 9
   },
   {
    "id": "infra_11_13_embed",
@@ -12849,7 +12843,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 11
+   "column": 10
   },
   {
    "id": "infra_11_13_enum_fresh",
@@ -13802,7 +13796,7 @@
     "theorem_10_5"
    ],
    "idk": false,
-   "column": 6,
+   "column": 5,
    "axioms": [
     "propext",
     "sorryAx",
@@ -13846,7 +13840,7 @@
     "corollary_10_10"
    ],
    "idk": false,
-   "column": 5,
+   "column": 4,
    "axioms": [
     "propext",
     "sorryAx",
@@ -13891,7 +13885,7 @@
     "lemma_11_4"
    ],
    "idk": false,
-   "column": 7,
+   "column": 6,
    "axioms": [
     "propext",
     "sorryAx",
@@ -14184,7 +14178,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 8,
+   "column": 7,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -14606,7 +14600,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 12,
+   "column": 11,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -14978,7 +14972,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 12,
+   "column": 11,
    "startStep": "State the boundary-diagram and inside-target extension substeps separately; start with the exact occurrence-tagged boundary invariant."
   },
   {
@@ -15019,7 +15013,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 12,
+   "column": 11,
    "startStep": "Formalize the occurrence-tagged boundary-list conclusion before attempting the return-tree argument."
   },
   {
@@ -15512,7 +15506,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 12,
+   "column": 11,
    "startStep": "Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound."
   },
   {
@@ -15635,7 +15629,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 13,
+   "column": 12,
    "startStep": "First prove a μ-sized convex strip can avoid the old tuple supports, then state realization over the outside layout."
   },
   {
@@ -16794,7 +16788,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 13
+   "column": 12
   },
   {
    "id": "infra_14_4_assemble",
@@ -17145,7 +17139,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 13
+   "column": 12
   },
   {
    "id": "infra_14_4_zero_system",
@@ -17419,7 +17413,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 14
+   "column": 13
   },
   {
    "id": "infra_14_5_remaining",
@@ -52685,13 +52679,41 @@
    }
   },
   {
+   "id": "infra_9_5_9_6_paired",
+   "label": "Lem 9.5 and Thm 9.6: paired induction on the number of axes",
+   "file": "AEC/Section9/PairedInduction.lean",
+   "detail": "At sufficiently closed levels of every stage C_n of the iterated construction, mark-preserving boundary maps preserve bounded boundary diagrams and complete into a same-level extension of the target (text.md:94-171). Completion from boundary diagrams in the same dimension is CubeScheme.completion_of_joint: designated_step (DesignatedStep.lean) extends a bounded assignment satisfying condition (C) by compact placement in a well-ordered chart of the target and uniform testing over the designated boundary sorts of a well-ordered chart of the source; designated_completion (DesignatedCompletion.lean) iterates through ω stages along an exhaustion with strong submodel enumerations and applies the exhaustion criterion.",
+   "section": 9,
+   "path": "main",
+   "sorryCount": 0,
+   "holes": [],
+   "blockers": [],
+   "startStep": "DONE: no sorry; #print axioms gives propext, Classical.choice, Quot.sound.",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lem 9.5 and Thm 9.6: paired induction on the number of axes",
+   "sectionTitle": "Section 9",
+   "verified": false,
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "status": "done",
+   "deps": [
+    "infra_9_5_joint_of_completion",
+    "infra_9_6_zero"
+   ]
+  },
+  {
    "id": "infra_9_5_joint_above",
    "label": "Lem 9.5 joint, above a threshold",
    "section": 9,
    "file": "AEC/Section9/infra_9_5_joint_above.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). A mark-preserving boundary map between same-level C_n-objects preserves the diagrams of bounded lists drawn from any proper faces, including cross-face equalities.",
+   "detail": "A mark-preserving boundary map between same-level C_n-objects preserves the diagrams of bounded lists drawn from any proper faces, including cross-face equalities. n = m + 2 is infra_9_5_joint_succ applied to infra_9_5_type_claim.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -52700,36 +52722,51 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_9_5_type_claim"
-   ],
+   "blockers": [],
    "deps": [
     "fid_95_joint_boundary",
     "fid_96_mark_placement",
+    "infra_9_5_joint_succ",
     "infra_9_5_type_claim"
    ],
    "idk": false,
-   "startStep": "Dimensions 0, 1 and 2 are proved independently; infra_9_5_joint_two is axiom-clean. For n >= 3, joint_succ reduces the case to infra_9_5_type_claim + infra_9_5_base_iso + pointed Lemma 8.2 + Increment.boundary_diagram_of_markedArrow. Close the higher-dimensional type claim in the paired 9.5/9.6 induction.",
-   "difficulty": {
-    "score": 40,
-    "tier": "T3",
-    "tierName": "medium",
-    "reason": "No local sorry: dimensions 0, 1 and 2 are independently proved. Dimensions >= 3 reduce to infra_9_5_type_claim, the only sorry in its closure.",
-    "features": {
-     "hardDeclaredDeps": 1,
-     "sorryAxInAxioms": true,
-     "statementTokens": null,
-     "unfinishedBlockers": 1
-    }
-   },
+   "startStep": "DONE: no sorry in the dependency closure.",
    "column": 1,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
    "declKind": "theorem"
+  },
+  {
+   "id": "infra_9_5_joint_of_completion",
+   "label": "Lem 9.5 at n + 1 from Thm 9.6 at n",
+   "file": "AEC/Section9/PairedInduction.lean",
+   "detail": "For D = C^b: dimension one is infra_9_5_joint_one; in higher dimensions completion for C gives the type claim (infra_9_5_type_claim_of_completion) and the type claim gives the boundary diagrams (infra_9_5_joint_succ).",
+   "section": 9,
+   "path": "main",
+   "sorryCount": 0,
+   "holes": [],
+   "blockers": [],
+   "startStep": "DONE: no sorry; #print axioms gives propext, Classical.choice, Quot.sound.",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lem 9.5 at n + 1 from Thm 9.6 at n",
+   "sectionTitle": "Section 9",
+   "verified": false,
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "status": "done",
+   "deps": [
+    "infra_9_5_joint_one",
+    "infra_9_5_joint_succ",
+    "infra_9_5_type_claim_of_completion"
+   ]
   },
   {
    "id": "infra_9_5_joint_one",
@@ -52758,6 +52795,31 @@
     "Quot.sound"
    ],
    "declKind": "theorem"
+  },
+  {
+   "id": "infra_9_5_joint_succ",
+   "label": "Lem 9.5 succ: boundary diagrams from the type claim",
+   "file": "AEC/Section9/JointSucc.lean",
+   "detail": "With the type claim as a hypothesis, every mark-preserving boundary map of D = C^b preserves bounded boundary diagrams (text.md:157): split the list by layer, replace e by an isomorphism agreeing with it on a bounded list (infra_9_5_base_iso), extend by pointed Lemma 8.2 and glue the two layers. Moved out of infra_9_5_joint_above.lean so that the paired induction can supply the type claim.",
+   "section": 9,
+   "path": "main",
+   "sorryCount": 0,
+   "holes": [],
+   "blockers": [],
+   "startStep": "DONE: no sorry; #print axioms gives propext, Classical.choice, Quot.sound.",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lem 9.5 succ: boundary diagrams from the type claim",
+   "sectionTitle": "Section 9",
+   "verified": false,
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "status": "done",
+   "deps": []
   },
   {
    "id": "infra_9_5_joint_two",
@@ -52792,39 +52854,54 @@
    "section": 9,
    "file": "AEC/Section9/infra_9_5_type_claim.lean",
    "path": "main",
-   "detail": "For a mark-preserving boundary map of D = C^b, the type over X⁻ of a bounded upper boundary tuple with b⁻ equals the restriction along e of the type of its image with b⁺ (text.md:101). The two-axis case is proved independently; the admitted branch now has at least three axes. ReturnTree.lean supplies verified conditional splits, marked same-level boundary unions and the final orbit bound, but not the transfinite tree.",
+   "detail": "For a mark-preserving boundary map of D = C^b, the type over X⁻ of a bounded upper boundary tuple with b⁻ equals the restriction along e of the type of its image with b⁺ (text.md:101). The two-axis case is infra_9_5_type_claim_two. With at least three axes, boundary completion for C comes from the paired induction infra_9_5_9_6_paired, and infra_9_5_type_claim_of_completion applies the return tree (CubeScheme.boundary_type_of_completion, ReturnTreeBuild.lean) to the axis pairs.",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lem 9.5 succ: type claim over X⁻",
    "sectionTitle": "Section 9",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
-   "status": "open",
-   "deps": [],
+   "status": "done",
+   "deps": [
+    "infra_9_5_9_6_paired",
+    "infra_9_5_type_claim_of_completion"
+   ],
    "idk": false,
-   "startStep": "First obtain completion in dimension two from the verified infra_9_5_joint_two via condition (C) and source-layout pullback compactification. Then construct the transfinite return tree in the paired induction, using CubeScheme.returnSplit, boundary_chain_union and returnTree_orbit_bound. Still required: node/leaf cardinal bounds, coherent scheduling, leaf installation and first-divergence separation. Do not assume full maps of both children or completion at the current dimension.",
-   "difficulty": {
-    "score": 125,
-    "tier": "T4",
-    "tierName": "hard",
-    "reason": "The two-axis case is proved; dimensions >= 3 still need the paired 9.5/9.6 induction. Conditional return splits, marked same-level boundary unions and the orbit bound are verified. Higher-dimensional completion, the transfinite tree and first-divergence separation remain unproved.",
-    "features": {
-     "hardDeclaredDeps": 1,
-     "sorryAxInAxioms": true,
-     "statementTokens": null,
-     "unfinishedBlockers": 1
-    }
-   },
+   "startStep": "DONE: no sorry; #print axioms gives propext, Classical.choice, Quot.sound.",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
    "column": 1
+  },
+  {
+   "id": "infra_9_5_type_claim_of_completion",
+   "label": "Lem 9.5 succ: type claim from completion for C",
+   "file": "AEC/Section9/PairedInduction.lean",
+   "detail": "At levels where C has boundary completion, the type claim holds for D = C^b (text.md:101-155). It applies the return tree CubeScheme.boundary_type_of_completion (ReturnTreeSkeleton.lean, ReturnTreeNode.lean, ReturnTreeBuild.lean) to the axis pairs; the axis mark is a boundary entry. Variation from the text: the accumulator pieces are level-μ subobjects of one fixed object of a larger level, placed by Corollary 6.7 (infra_67s_realize_larger), instead of one increasing level-μ accumulator; only boundary maps are retained and the orbit count (Lemma 6.1) is as in the text.",
+   "section": 9,
+   "path": "main",
+   "sorryCount": 0,
+   "holes": [],
+   "blockers": [],
+   "startStep": "DONE: no sorry; #print axioms gives propext, Classical.choice, Quot.sound.",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lem 9.5 succ: type claim from completion for C",
+   "sectionTitle": "Section 9",
+   "verified": false,
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "status": "done",
+   "deps": []
   },
   {
    "id": "infra_9_5_type_claim_two",
@@ -52856,53 +52933,41 @@
    "label": "Thm 9.6 above a threshold",
    "section": 9,
    "file": "AEC/Section9/infra_9_6_above.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
-   "detail": "A boundary map between two cubes completes to arrows into a common object.",
+   "detail": "A mark-preserving boundary map between two same-level cubes completes to arrows into a common same-level object. Dimensions zero and one are infra_9_6_zero and infra_9_6_one; in general the theorem is the completion half of the paired induction infra_9_5_9_6_paired.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Thm 9.6 above a threshold",
    "sectionTitle": "Section 9",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
    "deps": [
     "fid_95_joint_boundary",
-    "fid_96_mark_placement"
+    "fid_96_mark_placement",
+    "infra_9_5_9_6_paired"
    ],
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "difficulty": {
-    "score": 76,
-    "tier": "T4",
-    "tierName": "hard",
-    "reason": "Dimensions zero and one are proved. For dimensions >= 2, derive completion from joint diagrams by condition (C), arbitrary-parameter compact placement, source-layout pullback testing and strong-submodel exhaustion.",
-    "features": {
-     "hardDeclaredDeps": 0,
-     "sorryAxInAxioms": true,
-     "statementTokens": null,
-     "unfinishedBlockers": 0
-    }
-   },
    "column": 1,
-   "startStep": "Dimensions 0 and 1 are proved. Start dimension two from infra_9_5_joint_two. PlacementRel.compact_designated_agreement works on placements without full source arrows; it does not realize the boundary map in an extension of the target. For condition (C), construct local placements and their restriction coherence, cover the designated terms by boundary parameters, and transfer to a same-level target extension fixing earlier assignments. Include strong-submodel enumerations for the union arrow."
+   "startStep": "DONE: no sorry; #print axioms gives propext, Classical.choice, Quot.sound."
   },
   {
    "id": "infra_9_6_assemble",
    "label": "theorem_9_6 assemble",
    "section": 9,
    "file": "AEC/Section9/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Assemble English-step tips into theorem_9_6; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into theorem_9_6; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -52922,12 +52987,9 @@
     "lemma_9_5",
     "theorem_9_3"
    ],
-   "blockers": [
-    "infra_9_6_remaining"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -53140,9 +53202,9 @@
    "label": "infra_9_6_remaining: remaining hole upstream of infra_9_6_assemble",
    "section": 9,
    "file": "AEC/Section9/infra_9_6_remaining.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). §9.6 assemble residual; English steps not ported.",
+   "detail": "§9.6 assemble residual; English steps not ported.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -53151,9 +53213,7 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_9_6_above"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "difficulty": {
     "score": 50,
@@ -53173,7 +53233,6 @@
    "column": 1,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -53246,7 +53305,7 @@
    "label": "Lem 9.7 above a threshold",
    "section": 9,
    "file": "AEC/Section9/infra_9_7_above.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "A bounded boundary list fixed by automorphisms fixes the diagram of a bounded tuple.",
    "path": "main",
@@ -53257,9 +53316,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "theorem_9_6"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "theorem_9_6"
@@ -53283,7 +53340,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2,
+   "column": 1,
    "startStep": "After Theorem 9.6 is available, set up the boundary-automorphism orbit contradiction with a bounded fixing tuple."
   },
   {
@@ -53313,8 +53370,7 @@
     "theorem_9_6"
    ],
    "blockers": [
-    "infra_9_7_remaining",
-    "theorem_9_6"
+    "infra_9_7_remaining"
    ],
    "axioms": [
     "propext",
@@ -53568,8 +53624,7 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "lemma_9_7",
-    "theorem_9_6"
+    "lemma_9_7"
    ],
    "declKind": "theorem",
    "deps": [
@@ -53595,7 +53650,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3,
+   "column": 2,
    "startStep": "After Theorem 9.6 and Lemma 9.7 are available, formalize one back-and-forth step preserving all bounded boundary tests."
   },
   {
@@ -56029,9 +56084,9 @@
    "label": "Lem 9.5 joint boundary diagrams",
    "section": 9,
    "file": "AEC/Section9/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Faithful Lemma 9.5: mark-preserving boundary maps preserve all bounded C_n-diagrams on boundary unions, including cross-face overlaps.",
+   "detail": "Faithful Lemma 9.5: mark-preserving boundary maps preserve all bounded C_n-diagrams on boundary unions, including cross-face overlaps.",
    "path": "main",
    "kind": "goal",
    "paperGoal": true,
@@ -56040,9 +56095,7 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_9_5_joint_above"
-   ],
+   "blockers": [],
    "deps": [
     "infra_9_5_joint_above"
    ],
@@ -56050,7 +56103,6 @@
    "column": 3,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -57682,9 +57734,9 @@
    "label": "Thm 9.6",
    "section": 9,
    "file": "AEC/Section9/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": "theorem_9_3",
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Glue: theorem_9_6 := infra_9_6_assemble (no sorry on paper goal). RESTATED (grokbot_01 Phase 0.1), open with sorry. Honest form: C : CubeScheme K n with C.IsMarked (AEC/Section9/CubeScheme.lean: working package on the n-cube shape, objects at every eligible level); J, Kf, Star objects at one level of a tail; toJ, toK permitted SystemArrows of the whole cube (tops included); toJ = toK ∘ h on every proper projection. Old degenerate proof (Star := Kf, no top arrows) retired. Caveat: C_n abstracted as any marked CubeScheme (marked-increment construction not yet formalized). Blocked on Section 9 amalgamation (theorem_9_3, lemma_9_5 inputs, Section 8 package).",
+   "detail": "Glue: theorem_9_6 := infra_9_6_assemble (no sorry on paper goal). RESTATED (grokbot_01 Phase 0.1), open with sorry. Honest form: C : CubeScheme K n with C.IsMarked (AEC/Section9/CubeScheme.lean: working package on the n-cube shape, objects at every eligible level); J, Kf, Star objects at one level of a tail; toJ, toK permitted SystemArrows of the whole cube (tops included); toJ = toK ∘ h on every proper projection. Old degenerate proof (Star := Kf, no top arrows) retired. Caveat: C_n abstracted as any marked CubeScheme (marked-increment construction not yet formalized). Blocked on Section 9 amalgamation (theorem_9_3, lemma_9_5 inputs, Section 8 package).",
    "restated": true,
    "path": "main",
    "kind": "goal",
@@ -57697,12 +57749,9 @@
    "deps": [
     "infra_9_6_assemble"
    ],
-   "blockers": [
-    "infra_9_6_assemble"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -71378,7 +71427,7 @@
    "from": "infra_9_5_type_claim",
    "to": "infra_9_5_joint_above",
    "kind": "hard",
-   "note": "joint_succ proves n = m + 2 from the type claim (text.md:101); it is the only sorry in the closure."
+   "note": "infra_9_5_joint_succ proves n = m + 2 from the type claim (text.md:101)."
   },
   {
    "from": "infra_9_5_type_claim_two",
@@ -71397,6 +71446,60 @@
    "to": "PlacementRel.compact_designated_agreement",
    "kind": "hard",
    "note": "The helper applies compact placement to the coherent local requests before testing."
+  },
+  {
+   "from": "infra_9_5_joint_succ",
+   "to": "infra_9_5_joint_above",
+   "kind": "hard",
+   "note": "The successor step of the joint lemma."
+  },
+  {
+   "from": "infra_9_5_joint_succ",
+   "to": "infra_9_5_joint_of_completion",
+   "kind": "hard",
+   "note": "Boundary diagrams from the type claim."
+  },
+  {
+   "from": "infra_9_5_type_claim_of_completion",
+   "to": "infra_9_5_joint_of_completion",
+   "kind": "hard",
+   "note": "The type claim from completion in the preceding dimension."
+  },
+  {
+   "from": "infra_9_5_joint_one",
+   "to": "infra_9_5_joint_of_completion",
+   "kind": "hard",
+   "note": "Dimension one."
+  },
+  {
+   "from": "infra_9_5_joint_of_completion",
+   "to": "infra_9_5_9_6_paired",
+   "kind": "hard",
+   "note": "Diagram assertion in the next dimension."
+  },
+  {
+   "from": "infra_9_6_zero",
+   "to": "infra_9_5_9_6_paired",
+   "kind": "hard",
+   "note": "Base case of the induction."
+  },
+  {
+   "from": "infra_9_5_9_6_paired",
+   "to": "infra_9_5_type_claim",
+   "kind": "hard",
+   "note": "Supplies boundary completion for C at sufficiently closed levels."
+  },
+  {
+   "from": "infra_9_5_type_claim_of_completion",
+   "to": "infra_9_5_type_claim",
+   "kind": "hard",
+   "note": "The return tree applied to the axis pairs."
+  },
+  {
+   "from": "infra_9_5_9_6_paired",
+   "to": "infra_9_6_above",
+   "kind": "hard",
+   "note": "Theorem 9.6 is the completion half of the paired induction."
   },
   {
    "from": "lemma_6_1",
@@ -71573,7 +71676,7 @@
    "from": "PlacementRel.compact_designated_agreement",
    "to": "infra_9_6_above",
    "kind": "soft",
-   "note": "Placement-level testing on the source layout; target realization and compatibility in condition (C) are still required."
+   "note": "Not called by the final proof: designated_step applies compact placement and the designated tester directly, with the candidate diagrams pulled back to the source chart."
   },
   {
    "from": "infra_9_5_joint_two",
@@ -71585,18 +71688,12 @@
    "from": "infra_9_5_type_claim_two",
    "to": "infra_9_5_type_claim",
    "kind": "soft",
-   "note": "Closes the m = 0 branch; the remaining admission has at least three axes."
-  },
-  {
-   "from": "infra_9_6_above",
-   "to": "infra_9_5_type_claim",
-   "kind": "soft",
-   "note": "The return tree uses completion at dimension m + 1; prove both in one induction on IteratedIncrement."
+   "note": "The m = 0 branch."
   }
  ],
  "frontier": [
-  "infra_9_5_type_claim",
-  "infra_9_6_above"
+  "infra_10_7_st_chain",
+  "infra_9_7_above"
  ],
- "columnCount": 14
+ "columnCount": 13
 }
