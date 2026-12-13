@@ -55,9 +55,10 @@ theorem infra_9_3_succ (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K
   Independently, `SchemeProjection.tiedAlongArrow_iff_toProj` now proves the exact-position type
   and mixed tied-free equivalence for retained representatives on a common eligible tail.
   `LiftsPrescription` now requires these representatives to have the base level, and the zero
-  witness supplies that equality from `assign_level`. The successor still needs to transfer the
-  property across its per-object Galois-type correspondences and carry `TiedAlongGeneral` in the
-  internal induction invariant; the zero case must derive that invariant from `hrTA`. A direct
+  witness supplies that equality from `assign_level`. The zero case now derives and records
+  `TiedAlongGeneral` in `IteratedIncrement`, transporting the restricted tuple's position
+  equivalence explicitly with `Eq.rec`. The successor still needs to transfer this property
+  across its per-object Galois-type correspondences and satisfy the strengthened invariant. A direct
   transitivity route reaches a mixed-host Galois-type composition for general working schemes.
   The available `infra_79s_trans_at` requires its middle tuple at a common bounding level, and the
   working-package API does not directly provide the cross-level amalgamation over the shared

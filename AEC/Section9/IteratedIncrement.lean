@@ -389,11 +389,11 @@ inductive IteratedIncrement (W : WorkingScheme K oneVertexShape)
     (r : StationaryPrescription K _ W) :
     (n : ℕ) → (C : CubeScheme K n) → StationaryPrescription K _ C.W → Prop where
   | zero {C p} (root : AtZero C W) (lift : root.toSchemeProjection.LiftsPrescription p r)
-      (iso : p.CommutesWithIso) :
+      (iso : p.CommutesWithIso) (tied : p.TiedAlongGeneral) :
       IteratedIncrement W r 0 C p
   | succ {n C p D q} (prev : IteratedIncrement W r n C p) (working : C.IsMarked)
       (step : Increment C D p) (lift : step.lower.toSchemeProjection.LiftsPrescription q p)
-      (iso : q.CommutesWithIso) :
+      (iso : q.CommutesWithIso) (tied : q.TiedAlongGeneral) :
       IteratedIncrement W r (n + 1) D q
 
 end CubeScheme

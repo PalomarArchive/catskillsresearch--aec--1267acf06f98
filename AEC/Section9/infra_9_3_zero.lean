@@ -415,6 +415,94 @@ theorem lift_same {B : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ B.el
     · rfl
     · exact heq_of_eq (congrArg Sigma.snd (hv i))
 
+theorem lift_tiedFreeMixed {B : SingleModelData K} {μ ν : Cardinal.{u}}
+    {hμ : μ ∈ B.eligible} {hν : ν ∈ B.eligible}
+    {A : B.scheme.Object μ hμ} {X : B.scheme.Object ν hν}
+    (f : SystemArrow K oneVertexShape (B.scheme.asSystem hμ A) (B.scheme.asSystem hν X))
+    (p : TupleOver K oneVertexShape B.scheme hμ A)
+    (q : TupleOver K oneVertexShape B.scheme hν X)
+    (e : p.idx ≃ q.idx)
+    (h : General.IsTiedFreeMixed f p q e) :
+    General.IsTiedFreeMixed (liftArr f) (liftTuple p) (liftTuple q) e := by
+  intro seq ι Z Z0 hlen hι hιν hmove
+  let seq0 : ApproximationSequence p :=
+    { τ := seq.τ
+      κIndex := seq.κIndex
+      family := fun i j => ⟨u0, (seq.family i j).2⟩
+      concat_bounded := by simpa [liftTuple] using seq.concat_bounded
+      few_exceptions := by
+        intro β Z hβ
+        let Zlift : β → Occurrence K (cubeShape 0) ((zeroScheme B).asSystem hμ A) :=
+          fun j => ⟨v0, (Z j).2⟩
+        let Zsrc : β → Occurrence K oneVertexShape (B.scheme.asSystem hμ A) :=
+          fun j => ⟨u0, (Z j).2⟩
+        have hfew := seq.few_exceptions Zlift hβ
+        have hpred : ∀ i,
+            (zeroScheme B).DiagramEq (X := (liftTuple p).host) (Y := A)
+              (typeJoint (p := liftTuple p) Zlift)
+              (seqJoint (seq.family i) Zlift) ↔
+            B.scheme.DiagramEq (X := p.host) (Y := A)
+              (typeJoint (p := p) Zsrc)
+              (seqJoint (fun j => ⟨u0, (seq.family i j).2⟩) Zsrc) := by
+          intro i
+          exact iff_of_eq (congr_arg₂
+            (fun xs ys => DiagramEq (liftTuple p).hν hμ (liftTuple p).host A xs ys)
+            (by funext t; cases t <;> rfl)
+            (by funext t; cases t <;> rfl))
+        have hset := congrArg (fun r : seq.κIndex → Prop => {i // r i})
+          (funext fun i => propext (not_congr (hpred i)))
+        exact hset.symm ▸ hfew }
+  let Z' : ι → Occurrence K oneVertexShape (B.scheme.asSystem hν X) :=
+    fun i => ⟨u0, (Z i).2⟩
+  let Z0' : ι → Occurrence K oneVertexShape (B.scheme.asSystem hμ A) :=
+    fun i => ⟨u0, (Z0 i).2⟩
+  have hmove0 : infra_78_isMoveMixed f seq0 Z' Z0' := by
+    intro i
+    have h := hmove i
+    have hleft : (fun t => (seqJoint (seq.family i) Z0 t).2) =
+        (fun t => (seqJoint (fun j => ⟨u0, (seq.family i j).2⟩) Z0' t).2) := by
+      funext t
+      cases t <;> rfl
+    have hright :
+        (fun t => (seqJoint
+          (fun j => ⟨(seq.family i j).1, (liftArr f).onVertex (seq.family i j).1
+            (seq.family i j).2⟩) Z t).2) =
+        (fun t => (seqJoint
+          (fun j => ⟨u0, f.onVertex u0 (seq.family i j).2⟩) Z' t).2) := by
+      funext t
+      cases t <;> rfl
+    have hiff : (zeroScheme B).DiagramEq (X := A) (Y := X)
+        (seqJoint (seq.family i) Z0)
+        (seqJoint
+          (fun j => ⟨(seq.family i j).1, (liftArr f).onVertex (seq.family i j).1
+            (seq.family i j).2⟩) Z) ↔
+        B.scheme.DiagramEq (X := A) (Y := X)
+          (seqJoint (fun j => ⟨u0, (seq.family i j).2⟩) Z0')
+          (seqJoint (fun j => ⟨u0, f.onVertex u0 (seq.family i j).2⟩) Z') := by
+      exact iff_of_eq (congr_arg₂ (fun xs ys => DiagramEq hμ hν A X xs ys)
+        hleft hright)
+    exact hiff.mp h
+  have hout := h seq0 Z' Z0' hlen hι hιν hmove0
+  have hleft : (fun t => (typeJoint (p := liftTuple p) Z0 t).2) =
+      (fun t => (typeJoint (p := p) Z0' t).2) := by
+    funext t
+    cases t <;> rfl
+  have hright : (fun t => (General.infra_612_anchored e
+      (liftTuple q).incl (liftTuple q).val Z t).2) =
+      (fun t => (General.infra_612_anchored e q.incl q.val Z' t).2) := by
+    funext t
+    cases t <;> rfl
+  have hiff : (zeroScheme B).DiagramEq (X := p.host) (Y := q.host)
+      (typeJoint (p := liftTuple p) Z0)
+      (General.infra_612_anchored e (liftTuple q).incl (liftTuple q).val Z) ↔
+    B.scheme.DiagramEq (X := p.host) (Y := q.host)
+      (typeJoint (p := p) Z0') (General.infra_612_anchored e q.incl q.val Z') := by
+    exact iff_of_eq (congr_arg₂
+      (fun xs ys => DiagramEq (liftTuple p).hν (liftTuple q).hν
+        (liftTuple p).host (liftTuple q).host xs ys)
+      hleft hright)
+  exact hiff.mpr hout
+
 theorem lift_free {B : SingleModelData K} {μ ν : Cardinal.{u}} {hμ : μ ∈ B.eligible}
     {hν : ν ∈ B.eligible} {A : B.scheme.Object μ hμ} {X : B.scheme.Object ν hν}
     (f : SystemArrow K oneVertexShape (B.scheme.asSystem hμ A) (B.scheme.asSystem hν X))
@@ -487,6 +575,56 @@ def zeroPrescription {B : SingleModelData K} (r : StationaryPrescription K _ B.s
     obtain ⟨e, hfree⟩ := r.along (dropArr f) trivial
     have hfree' := lift_free (dropArr f) (r.assign hμ X) (r.assign hν Y) e hfree
     exact ⟨e, (lift_drop f) ▸ hfree'⟩
+
+theorem zero_tiedAlongGeneral {B : SingleModelData K}
+    (r : StationaryPrescription K _ B.scheme) (hrTA : r.TiedAlongGeneral) :
+    (zeroPrescription r).TiedAlongGeneral := by
+  intro ν μ hν hμ X Y f hf
+  have hν0 : ν ∈ B.scheme.eligible := hν
+  have hμ0 : μ ∈ B.scheme.eligible := hμ
+  have hνeq : hν0 = hν := Subsingleton.elim _ _
+  have hμeq : hμ0 = hμ := Subsingleton.elim _ _
+  subst hν
+  subst hμ
+  let f0 := dropArr (X := X.system) (Y := Y.system) f
+  have hdrop : liftArr f0 = f := by
+    dsimp [f0]
+    exact lift_drop f
+  have h := hrTA (hν := hν0) (hμ := hμ0) X Y f0 trivial
+  refine ⟨?_, ?_⟩
+  · let p0 := liftTuple (r.assign hν0 X)
+    let q0 := liftTuple (r.assign hμ0 Y)
+    let restricted := (r.assign hμ0 Y).restrict
+      (hμ := hν0) (hν := hμ0) f0 trivial
+    let t0 := liftTuple (hμ := hν0) (X := X) restricted
+    have htype0 := lift_same h.1
+    have hidx : t0.idx = (q0.restrict f hf).idx := rfl
+    have hrest : t0 = q0.restrict f hf := by
+      calc
+        t0 = q0.restrict (liftArr f0) trivial := by
+          dsimp [t0, q0, restricted]
+          exact lift_restrict (hμ := hν0) (hν := hμ0)
+            (A := X) (X := Y) f0 (r.assign hμ0 Y)
+        _ = q0.restrict f hf := by
+          rw [hdrop]
+    have htype : SameGaloisType p0 t0
+        ((r.arity hν0 X).trans (r.arity hμ0 Y).symm) (Equiv.refl q0.idx) := by
+      dsimp [p0, t0, q0] at htype0 ⊢
+      exact htype0
+    have htype' : SameGaloisType p0 (q0.restrict f hf)
+        ((r.arity hν0 X).trans (r.arity hμ0 Y).symm)
+        (Equiv.refl (q0.restrict f hf).idx) :=
+      Eq.rec (motive := fun t ht =>
+        SameGaloisType p0 t ((r.arity hν0 X).trans (r.arity hμ0 Y).symm)
+          (cast (congrArg (fun α => α ≃ (q0.restrict f hf).idx)
+            (hidx.symm.trans (congrArg TupleOver.idx ht)))
+            (Equiv.refl (q0.restrict f hf).idx)))
+        htype hrest
+    simpa [p0, q0, zeroPrescription, liftTuple] using htype'
+  · have hfree := lift_tiedFreeMixed f0
+      (r.assign hν0 X) (r.assign hμ0 Y)
+      ((r.arity hν0 X).trans (r.arity hμ0 Y).symm) h.2
+    simpa [zeroPrescription] using hdrop ▸ hfree
 
 theorem zero_commutes {B : SingleModelData K} (r : StationaryPrescription K _ B.scheme)
     (hr : r.CommutesWithIso) : (zeroPrescription r).CommutesWithIso := by
@@ -596,7 +734,7 @@ end ZeroCube
 
 theorem infra_9_3_zero (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (B : SingleModelData K) (r : StationaryPrescription K _ B.scheme) (hr : r.CommutesWithIso)
-    (_hrTA : r.TiedAlongGeneral) :
+    (hrTA : r.TiedAlongGeneral) :
     ∃ (C : CubeScheme K 0) (p : StationaryPrescription K _ C.W),
       C.IsMarked ∧ CubeScheme.IteratedIncrement B.scheme r 0 C p ∧
       (r.AddsNewEntry → ∀ μ (hμ : μ ∈ C.W.eligible) (X : C.W.Object μ hμ)
@@ -611,6 +749,7 @@ theorem infra_9_3_zero (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K
       ddFixedPres_none _ (ZeroCube.isWorking B)⟩
   · exact CubeScheme.IteratedIncrement.zero (ZeroCube.zeroRoot B)
       (ZeroCube.zero_lifts r) (ZeroCube.zero_commutes r hr)
+      (ZeroCube.zero_tiedAlongGeneral r hrTA)
   · intro _ μ hμ X s t h _
     exact h.ne (by ext i; exact i.elim0)
 
