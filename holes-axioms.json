@@ -1022,7 +1022,18 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_10_9_cube_level_exists": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_10_9_direct_limit": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_10_9_faces": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -7522,7 +7533,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-13T22:34:49Z",
+ "generated": "2026-12-13T23:12:12Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -7726,7 +7737,9 @@
   "infra_10_9_coherent": "theorem",
   "infra_10_9_colimit": "theorem",
   "infra_10_9_compare": "theorem",
+  "infra_10_9_cube_level_exists": "theorem",
   "infra_10_9_direct_limit": "theorem",
+  "infra_10_9_faces": "theorem",
   "infra_10_9_iso_preserves_points": "theorem",
   "infra_10_9_remaining": "theorem",
   "infra_10_9_tower": "theorem",

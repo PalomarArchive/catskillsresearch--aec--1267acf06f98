@@ -8100,15 +8100,15 @@
   "tier": "T5",
   "tierName": "major"
  },
- "infra_10_9_coherent": {
+ "infra_10_9_cube_level_exists": {
   "features": {
    "hardDeclaredDeps": 3,
    "sorryAxInAxioms": true,
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "Inputs proved: Lemma 10.8 (MajorityPrescribed), Section 9 over any one-vertex root (9.5–9.8, the 9.3 successor step), Theorem 9.8 levels as an EligibleSubclass, set-indexed intersections. Remaining: the descriptor index set and uniform λ, the named zero cube, retained-axis projections of 9.3, no new P-points for one-step increments, and the coherent e_{n,s}.",
-  "score": 104,
+  "reason": "Inputs proved: Lemma 10.8 (MajorityPrescribed), Section 9 over any one-vertex root (9.5–9.8, the 9.3 successor step, CubeChain), Theorem 9.8 levels as an EligibleSubclass, set-indexed intersections. The coherent e_{n,s} are built from a CubeLevel (infra_10_9_faces). Remaining: the descriptor index set and uniform λ, the named zero cube, retained-axis projections of 9.3, no new P-points for one-step increments, and the CubeLevel fields read off Theorem 9.8.",
+  "score": 100,
   "tier": "T5",
   "tierName": "major"
  }

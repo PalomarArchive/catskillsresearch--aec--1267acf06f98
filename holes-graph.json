@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-13T22:34:49Z",
+ "updated": "2026-12-13T23:12:12Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 17,
- "doneCount": 1776,
+ "doneCount": 1777,
  "counts": {
   "open": 8,
   "blocked": 21,
-  "provisional": 58,
-  "done": 1776,
+  "provisional": 59,
+  "done": 1777,
   "idk": 0
  },
  "goalCounts": {
@@ -20,8 +20,8 @@
  "subgoalCounts": {
   "open": 8,
   "blocked": 21,
-  "provisional": 40,
-  "done": 1592,
+  "provisional": 41,
+  "done": 1593,
   "idk": 0
  },
  "legend": {
@@ -43,7 +43,13 @@
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed.",
   "Open tasks require a manually reviewed startStep and satisfied hard predecessors; difficulty scores only help choose among open tasks."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_10_9_coherent",
+   "from": "open",
+   "to": "provisional"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
@@ -9965,45 +9971,34 @@
    "label": "10.9 coherent finite systems",
    "section": 10,
    "file": "AEC/Section10/infra_10_9_coherent.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "A uniform λ > λ₀ such that every proper strong pointed pair of size λ with unchanged points yields coherent finite marked systems (PointedFaceSystem: top vertices of J_n ∈ C_n with the face maps e_{n,s}, no new P-points, distinct marks) of size at most λ.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Assembly: the marked constructions at a uniform λ (infra_10_9_cube_level_exists) and the coherent systems built from them (infra_10_9_faces) give coherent finite marked systems (PointedFaceSystem) of size at most λ.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "10.9 coherent finite systems",
    "sectionTitle": "Section 10",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_10_9_cube_level_exists"
+   ],
    "deps": [
-    "infra_10_8_prescription",
-    "infra_9_3_remaining",
-    "infra_9_8_remaining"
+    "infra_10_9_cube_level_exists",
+    "infra_10_9_faces"
    ],
    "idk": false,
    "column": 1,
-   "startStep": "Build the zero cube of a named pointed root (names as markData) to get a named Theorem 9.3; then prove that one-step all-dominated increments add no P-points.",
+   "startStep": "Assembled from infra_10_9_cube_level_exists and infra_10_9_faces; finish the marked constructions at λ.",
    "axioms": [
     "propext",
     "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "declKind": "theorem",
-   "difficulty": {
-    "features": {
-     "hardDeclaredDeps": 3,
-     "sorryAxInAxioms": true,
-     "statementTokens": null,
-     "unfinishedBlockers": 0
-    },
-    "reason": "Inputs proved: Lemma 10.8 (MajorityPrescribed), Section 9 over any one-vertex root (9.5–9.8, the 9.3 successor step), Theorem 9.8 levels as an EligibleSubclass, set-indexed intersections. Remaining: the descriptor index set and uniform λ, the named zero cube, retained-axis projections of 9.3, no new P-points for one-step increments, and the coherent e_{n,s}.",
-    "score": 104,
-    "tier": "T5",
-    "tierName": "major"
-   }
+   "declKind": "theorem"
   },
   {
    "id": "infra_10_9_colimit",
@@ -10080,6 +10075,51 @@
    "declKind": "theorem"
   },
   {
+   "id": "infra_10_9_cube_level_exists",
+   "label": "10.9 marked constructions at λ",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_9_cube_level_exists.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "A uniform λ > λ₀ such that every proper strong pointed pair of size λ with unchanged points yields the marked constructions C_n at λ (CubeLevel): face families of size λ with labelled marks, Theorem 9.8 extension, the retained-axis projections of Theorem 9.3, the root copy of M₀ among the names, no new P-points in the top, and distinct axis marks in J_2.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "10.9 marked constructions at λ",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "deps": [
+    "infra_10_8_prescription",
+    "infra_9_3_remaining",
+    "infra_9_8_remaining"
+   ],
+   "idk": false,
+   "column": 1,
+   "startStep": "Build the zero cube of a named pointed root (names as markData) to get a named Theorem 9.3 chain (CubeChain.exists_of_zero); formalize the retained-axis projections of 9.3; prove one-step all-dominated increments add no P-points; read the CubeLevel fields off theorem_9_8.",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 3,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Inputs proved: Lemma 10.8 (MajorityPrescribed), Section 9 over any one-vertex root (9.5–9.8, the 9.3 successor step, CubeChain), Theorem 9.8 levels as an EligibleSubclass, set-indexed intersections. The coherent e_{n,s} are built from a CubeLevel (infra_10_9_faces). Remaining: the descriptor index set and uniform λ, the named zero cube, retained-axis projections of 9.3, no new P-points for one-step increments, and the CubeLevel fields read off Theorem 9.8.",
+    "score": 100,
+    "tier": "T5",
+    "tierName": "major"
+   }
+  },
+  {
    "id": "infra_10_9_direct_limit",
    "label": "10.9 directed colimit",
    "section": 10,
@@ -10099,6 +10139,34 @@
    "deps": [
     "infra_10_10_inPoint_down"
    ],
+   "idk": false,
+   "column": 1,
+   "startStep": "",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem"
+  },
+  {
+   "id": "infra_10_9_faces",
+   "label": "10.9 coherent systems from the cubes",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_9_faces.lean",
+   "status": "done",
+   "blocker": null,
+   "detail": "From the marked constructions at λ (CubeLevel), choose J_n and build the coherent top maps e_{n,s} by induction on n and |s|: on proper faces the earlier maps give a mark-preserving boundary isomorphism, which Theorem 9.8 (extend) fills in. Their top components form a PointedFaceSystem of size ≤ λ.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "10.9 coherent systems from the cubes",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "blockers": [],
+   "deps": [],
    "idk": false,
    "column": 1,
    "startStep": "",
@@ -66780,17 +66848,17 @@
   },
   {
    "from": "infra_10_8_prescription",
-   "to": "infra_10_9_coherent",
+   "to": "infra_10_9_cube_level_exists",
    "kind": "hard"
   },
   {
    "from": "infra_9_3_remaining",
-   "to": "infra_10_9_coherent",
+   "to": "infra_10_9_cube_level_exists",
    "kind": "hard"
   },
   {
    "from": "infra_9_8_remaining",
-   "to": "infra_10_9_coherent",
+   "to": "infra_10_9_cube_level_exists",
    "kind": "hard"
   },
   {
@@ -71911,6 +71979,16 @@
    "kind": "hard"
   },
   {
+   "from": "infra_10_9_cube_level_exists",
+   "to": "infra_10_9_coherent",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_9_faces",
+   "to": "infra_10_9_coherent",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -72101,7 +72179,7 @@
   }
  ],
  "frontier": [
-  "infra_10_9_coherent"
+  "infra_10_9_cube_level_exists"
  ],
  "columnCount": 11
 }
