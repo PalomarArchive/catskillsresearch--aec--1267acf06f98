@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-13T22:18:28Z\
-**`sorry` tokens in `AEC/`:** 17 · 8 open · 21 blocked · 0 idk · 1775 done + 57 provisional · 1861 nodes.
+**Updated:** 2026-12-13T22:34:49Z\
+**`sorry` tokens in `AEC/`:** 17 · 8 open · 21 blocked · 0 idk · 1776 done + 58 provisional · 1863 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,15 +16,13 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-| Id | Was | Now |
-|---|---|---|
-| `infra_10_9_bad_pair` | open | provisional |
+_None._
 
 ## Open now
 
 | Node | Kind | Label | File | Start here | Blocked by |
 |---|---|---|---|---|---|
-| `infra_10_9_colimit` | infra | 10.9 colimit with few points | `AEC/Section10/infra_10_9_colimit.lean` | Restate Theorem 9.8 to export an EligibleSubclass and thread Section 9 through a named root; then prove that one-step all-dominated increments add no P-points. |  |
+| `infra_10_9_coherent` | infra | 10.9 coherent finite systems | `AEC/Section10/infra_10_9_coherent.lean` | Build the zero cube of a named pointed root (names as markData) to get a named Theorem 9.3; then prove that one-step all-dominated increments add no P-points. |  |
 | `infra_11_10_tb_build` | infra | Claim 11.10: tree of extensions and rich leaves | `AEC/Section11/infra_11_10_tb_build.lean` | Write the tree-stage invariant for branch objects, witness tuples, and extension arrows before constructing rich leaves. |  |
 | `infra_11_11_free_lift` | infra | Claim 11.11 free lift | `AEC/Section11/infra_11_11_free_lift.lean` | Translate failure of freshness into a rank bound and isolate the contradiction with the fresh singleton. |  |
 | `infra_11_12_fb_product` | infra | 11.12 some a_n and d have product over X (G_L) | `AEC/Section11/infra_11_12_fb_product.lean` | Extract the witnessing chain and isolate a stage where a_n and d have the required product over X. |  |
@@ -1914,8 +1912,10 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | provisional | `infra_10_9_bad_pair` | infra | 10.9 colimit versus many points | `infra_10_9_colimit` |
 | done | `infra_10_9_closure` | infra | theorem_10_9: closure / packaging into the stated conclusion |  |
 | done | `infra_10_9_coherence` | infra | theorem_10_9: coherence / arrows / diagrams |  |
-| open | `infra_10_9_colimit` | infra | 10.9 colimit with few points |  |
+| open | `infra_10_9_coherent` | infra | 10.9 coherent finite systems |  |
+| provisional | `infra_10_9_colimit` | infra | 10.9 colimit with few points | `infra_10_9_coherent` |
 | done | `infra_10_9_compare` | infra | 10.9 pointed categoricity at µ |  |
+| done | `infra_10_9_direct_limit` | infra | 10.9 directed colimit |  |
 | done | `infra_10_9_iso_preserves_points` | infra | 10.9 isomorphisms preserve |P| |  |
 | done | `infra_10_9_key_estimate` | infra | theorem_10_9: key estimate / bound / isolation step |  |
 | done | `infra_10_9_main_construction` | infra | theorem_10_9: main construction or reduction from English |  |

@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-13T22:18:28Z",
+ "updated": "2026-12-13T22:34:49Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 17,
- "doneCount": 1775,
+ "doneCount": 1776,
  "counts": {
   "open": 8,
   "blocked": 21,
-  "provisional": 57,
-  "done": 1775,
+  "provisional": 58,
+  "done": 1776,
   "idk": 0
  },
  "goalCounts": {
@@ -20,8 +20,8 @@
  "subgoalCounts": {
   "open": 8,
   "blocked": 21,
-  "provisional": 39,
-  "done": 1591,
+  "provisional": 40,
+  "done": 1592,
   "idk": 0
  },
  "legend": {
@@ -43,13 +43,7 @@
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed.",
   "Open tasks require a manually reviewed startStep and satisfied hard predecessors; difficulty scores only help choose among open tasks."
  ],
- "statusChanges": [
-  {
-   "id": "infra_10_9_bad_pair",
-   "from": "open",
-   "to": "provisional"
-  }
- ],
+ "statusChanges": [],
  "difficultyCounts": {
   "open": {
    "T1": 0,
@@ -9967,17 +9961,17 @@
    "column": 40
   },
   {
-   "id": "infra_10_9_colimit",
-   "label": "10.9 colimit with few points",
+   "id": "infra_10_9_coherent",
+   "label": "10.9 coherent finite systems",
    "section": 10,
-   "file": "AEC/Section10/infra_10_9_colimit.lean",
+   "file": "AEC/Section10/infra_10_9_coherent.lean",
    "status": "open",
    "blocker": null,
-   "detail": "From a proper pair of size λ with unchanged points: a sufficiently closed level µ > λ and a pointed model of size µ with at most λ points (the coherent finite marked systems and their directed colimit).",
+   "detail": "A uniform λ > λ₀ such that every proper strong pointed pair of size λ with unchanged points yields coherent finite marked systems (PointedFaceSystem: top vertices of J_n ∈ C_n with the face maps e_{n,s}, no new P-points, distinct marks) of size at most λ.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
-   "paper": "10.9 colimit with few points",
+   "paper": "10.9 coherent finite systems",
    "sectionTitle": "Section 10",
    "verified": false,
    "sorryCount": 1,
@@ -9990,7 +9984,53 @@
    ],
    "idk": false,
    "column": 1,
-   "startStep": "Restate Theorem 9.8 to export an EligibleSubclass and thread Section 9 through a named root; then prove that one-step all-dominated increments add no P-points.",
+   "startStep": "Build the zero cube of a named pointed root (names as markData) to get a named Theorem 9.3; then prove that one-step all-dominated increments add no P-points.",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 3,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Inputs proved: Lemma 10.8 (MajorityPrescribed), Section 9 over any one-vertex root (9.5–9.8, the 9.3 successor step), Theorem 9.8 levels as an EligibleSubclass, set-indexed intersections. Remaining: the descriptor index set and uniform λ, the named zero cube, retained-axis projections of 9.3, no new P-points for one-step increments, and the coherent e_{n,s}.",
+    "score": 104,
+    "tier": "T5",
+    "tierName": "major"
+   }
+  },
+  {
+   "id": "infra_10_9_colimit",
+   "label": "10.9 colimit with few points",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_9_colimit.lean",
+   "status": "provisional",
+   "blocker": null,
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Assembly: the coherent finite systems at a uniform λ (infra_10_9_coherent) and their directed colimit over the finite subsets of a set of size µ (infra_10_9_direct_limit) give a pointed model of size µ with at most λ points.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "10.9 colimit with few points",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "blockers": [
+    "infra_10_9_coherent"
+   ],
+   "deps": [
+    "infra_10_9_coherent",
+    "infra_10_9_direct_limit"
+   ],
+   "idk": false,
+   "column": 1,
+   "startStep": "Assembled from infra_10_9_coherent and infra_10_9_direct_limit; finish the coherent systems.",
    "axioms": [
     "propext",
     "sorryAx",
@@ -10029,6 +10069,36 @@
    "holes": [],
    "blockers": [],
    "deps": [],
+   "idk": false,
+   "column": 1,
+   "startStep": "",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem"
+  },
+  {
+   "id": "infra_10_9_direct_limit",
+   "label": "10.9 directed colimit",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_9_direct_limit.lean",
+   "status": "done",
+   "blocker": null,
+   "detail": "The directed system of tagged top vertices over the finite subsets of I has an AEC direct limit N with the root's copy of M₀; P(N) lies in the image of the root (≤ λ points) and distinct marks give |N| = |I|.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "10.9 directed colimit",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "blockers": [],
+   "deps": [
+    "infra_10_10_inPoint_down"
+   ],
    "idk": false,
    "column": 1,
    "startStep": "",
@@ -66710,17 +66780,17 @@
   },
   {
    "from": "infra_10_8_prescription",
-   "to": "infra_10_9_colimit",
+   "to": "infra_10_9_coherent",
    "kind": "hard"
   },
   {
    "from": "infra_9_3_remaining",
-   "to": "infra_10_9_colimit",
+   "to": "infra_10_9_coherent",
    "kind": "hard"
   },
   {
    "from": "infra_9_8_remaining",
-   "to": "infra_10_9_colimit",
+   "to": "infra_10_9_coherent",
    "kind": "hard"
   },
   {
@@ -71826,6 +71896,21 @@
    "kind": "hard"
   },
   {
+   "from": "infra_10_9_coherent",
+   "to": "infra_10_9_colimit",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_9_direct_limit",
+   "to": "infra_10_9_colimit",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_10_inPoint_down",
+   "to": "infra_10_9_direct_limit",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -72016,7 +72101,7 @@
   }
  ],
  "frontier": [
-  "infra_10_9_colimit"
+  "infra_10_9_coherent"
  ],
  "columnCount": 11
 }

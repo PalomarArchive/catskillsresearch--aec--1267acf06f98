@@ -8099,5 +8099,17 @@
   "score": 104,
   "tier": "T5",
   "tierName": "major"
+ },
+ "infra_10_9_coherent": {
+  "features": {
+   "hardDeclaredDeps": 3,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Inputs proved: Lemma 10.8 (MajorityPrescribed), Section 9 over any one-vertex root (9.5–9.8, the 9.3 successor step), Theorem 9.8 levels as an EligibleSubclass, set-indexed intersections. Remaining: the descriptor index set and uniform λ, the named zero cube, retained-axis projections of 9.3, no new P-points for one-step increments, and the coherent e_{n,s}.",
+  "score": 104,
+  "tier": "T5",
+  "tierName": "major"
  }
 }

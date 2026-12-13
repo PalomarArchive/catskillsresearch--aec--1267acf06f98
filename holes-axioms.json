@@ -1005,6 +1005,12 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_10_9_coherent": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_10_9_colimit": [
    "propext",
    "sorryAx",
@@ -1012,6 +1018,11 @@
    "Quot.sound"
   ],
   "infra_10_9_compare": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_10_9_direct_limit": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -7511,7 +7522,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-13T22:18:28Z",
+ "generated": "2026-12-13T22:34:49Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -7712,8 +7723,10 @@
   "infra_10_8_remaining": "theorem",
   "infra_10_9_assemble": "theorem",
   "infra_10_9_bad_pair": "theorem",
+  "infra_10_9_coherent": "theorem",
   "infra_10_9_colimit": "theorem",
   "infra_10_9_compare": "theorem",
+  "infra_10_9_direct_limit": "theorem",
   "infra_10_9_iso_preserves_points": "theorem",
   "infra_10_9_remaining": "theorem",
   "infra_10_9_tower": "theorem",
