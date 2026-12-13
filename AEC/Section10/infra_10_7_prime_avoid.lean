@@ -19,7 +19,8 @@ public import AEC.Section10.infra_10_1_remaining
 - note: with `y` nonalgebraic over `X` and having product with `ys` over `X`, the all-dominated
   hull of `X + ys` placed inside `H` by primeness (`infra_10_7_prime_hull`) omits `y`. The earlier
   hypothesis "`y` outside the closure of `P(A)` and `ys`" is not in the paper and was replaced by
-  the product hypothesis. Cited by `infra_10_7_st_chain`.
+  the product hypothesis. The chain of `infra_10_7_st_chain` is now built by Lemma 7.12(1)
+  directly; this file's `lamClosed_wide_lt` supplies its level bound.
 -/
 
 @[expose] public section

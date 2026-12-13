@@ -91,12 +91,10 @@ theorem infra_10_7_same_type_at (K : AbstractElementaryClass.{u}) [CategoricalUn
       hβ.trans_lt (Order.lt_succ _)
     obtain ⟨x, hx, hagree, hindx⟩ := infra_10_7_st_copies K D hD hD0 hls0 μ hcl hlt
       B N g hμ hB hN hg xs hpts hindep β Z _ hθreg hβθ hθl
-    obtain ⟨Ns, s, fs, xN, A, a, fa, Aθ, aθ, hNs, hs, hfs, hNsc, hsc, hsZ, hZin, hxN, hA, hac, hbot,
-      hmono, hlim, hAθ, haθ, hAθr, hin, hfree⟩ :=
-      infra_10_7_st_chain K D hD hD0 hls0 B hB hcardB β Z _ hθreg hβθ hθl x hindx
-    obtain ⟨j, hj⟩ := infra_10_7_st_local K D hD hD0 hls0 B hB hcardB β Z _ hθreg hβθ hθl x
-      Ns s fs xN A a fa Aθ aθ hNs hs hfs hNsc hsc hsZ hZin hxN hA hac hbot hmono hlim hAθ haθ hAθr
-      hin hfree
+    obtain ⟨Ns, s, fs, xN, hNs, hfs, hNsc, d, hs, hsc, hsZ, hxN, C, -⟩ :=
+      infra_10_7_st_chain K D hD hD0 hls0 B hB hcardB β Z _ hθreg hβθ hθl x xs.length hx hindx
+    obtain ⟨j, hj⟩ := infra_10_7_st_local K D hD hD0 hls0 B hB hcardB (hμ ▸ hcl.cat) β Z _ hθreg
+      hβθ hθl x xs.length hx hindx Ns s fs xN hNs hfs hNsc d hs hsc hsZ hxN C
     have hk := infra_10_7_st_known K D hD hD0 hls0 B hB N₀ g₀ ys hN₀ hg₀ hreal hwit β Z
       (hβ.trans hsz.le)
     have hu := infra_10_7_st_uniq K D hD hD0 hls0 μ hcl B hμ hB B.M N₀
