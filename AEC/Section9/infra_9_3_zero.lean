@@ -536,7 +536,8 @@ theorem zero_lifts {B : SingleModelData K} (r : StationaryPrescription K _ B.sch
   let t0 := r.assign hμ X
   let retained : (zeroRoot B).toSchemeProjection.RetainedOver hμ X :=
     ⟨t0.ν, t0.hν, t0.host, liftArr t0.incl, trivial, t0.idx, fun i => ⟨u0, (t0.val i).2⟩⟩
-  refine ⟨retained, r.arity hμ X, ?_, ?_⟩
+  refine ⟨retained, r.arity hμ X, ?_, ?_, ?_⟩
+  · exact r.assign_level hμ X
   · unfold SchemeProjection.RetainedOver.toFull SchemeProjection.full zeroPrescription liftTuple
     rw [Equiv.self_trans_symm]
     exact SameGaloisType.refl _

@@ -16,12 +16,14 @@ variable {K : AbstractElementaryClass.{u}}
 
 /-- The new prescription lives in the retained sorts and projects, in the prescribed order, to
 the old prescription. Using a common retained representative avoids identifying different hosts
-of a Galois type. In particular iterating this condition lifts the *given* root prescription. -/
+of a Galois type. The representative is at the base level, as in the same-level clause of
+Proposition 9.1. In particular iterating this condition lifts the *given* root prescription. -/
 def SchemeProjection.LiftsPrescription {S S' : SystemShape.{u}}
     {W : WorkingScheme K S} {W' : WorkingScheme K S'} (π : SchemeProjection W W')
     (p : StationaryPrescription K S W) (r : StationaryPrescription K S' W') : Prop :=
   ∃ h : p.n = r.n, ∀ μ (hμ : μ ∈ W.eligible) (X : W.Object μ hμ),
     ∃ (t : π.RetainedOver hμ X) (e : t.idx ≃ Fin p.n),
+      t.ν = μ ∧
       SameGaloisType t.toFull (p.assign hμ X) (e.trans (p.arity hμ X).symm) (Equiv.refl _) ∧
       SameGaloisType t.toProj (r.assign (π.levels hμ) (π.obj X))
         ((e.trans (finCongr h)).trans (r.arity _ _).symm) (Equiv.refl _)
