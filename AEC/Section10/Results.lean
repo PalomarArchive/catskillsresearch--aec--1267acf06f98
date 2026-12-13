@@ -403,38 +403,57 @@ theorem proposition_10_7 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
   infra_10_7_assemble K D hD hD0 hls0
 theorem infra_10_8_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (SD : StableDiagram K) :
-    ∃ β : Cardinal.{u}, aleph0 ≤ β ∧ D.lam0 ≤ β ∧ ∃ lam : Cardinal.{u}, ∃ hlam : SD.t β ≤ lam, ∃ T : Set Cardinal.{u},
+    ∃ β : Cardinal.{u}, aleph0 ≤ β ∧ D.lam0 ≤ β ∧ ∃ lam : Cardinal.{u}, ∃ hlam : SD.t β ≤ lam,
+      ∃ τ : Cardinal.{u}, aleph0 ≤ τ ∧ τ < D.lam0 ∧ ∃ T : Set Cardinal.{u},
       (∀ κ : Cardinal.{u}, ∃ μ, κ ≤ μ ∧ μ ∈ T) ∧ CountablySupClosed T ∧ (∀ μ ∈ T, lam ≤ μ) ∧
       ∀ (A : PointedModel K D) (A' : Model K.τ)
         (gA : Language.Embedding K.τ A.M.carrier A'.carrier) (a : A'.carrier)
         (hA : K.Mem A.M) (hAcard : lam ≤ Model.card A.M) (hAT : Model.card A.M ∈ T),
         K.Mem A' → K.Strong gA → (∀ x, gA x ≠ a) →
-        ∃ (ι : Type u) (c : ι → A.M.carrier) (hι : #(ι ⊕ D.M0.carrier) ≤ β)
-          (R : (B : PointedModel K D) → (N : Model K.τ) →
-            Language.Embedding K.τ B.M.carrier N.carrier → N.carrier → Prop),
-          R A A' gA a ∧
+        ∃ (ι : Type u) (c : ι → A.M.carrier) (hι : #(ι ⊕ D.M0.carrier) ≤ β),
+          τ < #ι ∧
+          -- (2) the prescription at `A` is `r = tp(a/A)`
+          MajorityPrescribed K D.lam0 τ c gA a ∧
+          -- (1) a unique nonalgebraic prescribed type over every matching `B`
           (∀ (B : PointedModel K D) (cB : ι → B.M.carrier) (hB : K.Mem B.M)
               (hBcard : lam ≤ Model.card B.M) (hBT : Model.card B.M ∈ T),
               SD.same hι hA hB (hlam.trans hAcard) (hlam.trans hBcard)
                 (Sum.elim c A.copy) (Sum.elim cB B.copy) →
               (∃ (N : Model K.τ) (g : Language.Embedding K.τ B.M.carrier N.carrier) (b : N.carrier),
-                K.Mem N ∧ Model.card N = Model.card B.M ∧ K.Strong g ∧ (∀ x, g x ≠ b) ∧ R B N g b) ∧
+                K.Mem N ∧ Model.card N = Model.card B.M ∧ K.Strong g ∧ (∀ x, g x ≠ b) ∧
+                MajorityPrescribed K D.lam0 τ cB g b) ∧
+              (∀ (N : Model K.τ) (g : Language.Embedding K.τ B.M.carrier N.carrier) (b : N.carrier),
+                K.Mem N → MajorityPrescribed K D.lam0 τ cB g b → ∀ x, g x ≠ b) ∧
               ∀ (N1 N2 : Model K.τ) (g1 : Language.Embedding K.τ B.M.carrier N1.carrier)
                 (g2 : Language.Embedding K.τ B.M.carrier N2.carrier) (b1 : N1.carrier)
                 (b2 : N2.carrier),
                 K.Mem N1 → K.Mem N2 → Model.card N1 = Model.card B.M → Model.card N2 = Model.card B.M →
                 K.Strong g1 → K.Strong g2 →
-                (∀ x, g1 x ≠ b1) → (∀ x, g2 x ≠ b2) → R B N1 g1 b1 → R B N2 g2 b2 →
+                MajorityPrescribed K D.lam0 τ cB g1 b1 → MajorityPrescribed K D.lam0 τ cB g2 b2 →
                 ∃ (N : Model K.τ) (h1 : Language.Embedding K.τ N1.carrier N.carrier)
                   (h2 : Language.Embedding K.τ N2.carrier N.carrier),
-                  K.Mem N ∧ h1 b1 = h2 b2 ∧ ∀ x, h1 (g1 x) = h2 (g2 x)) ∧
+                  K.Mem N ∧ K.Strong h1 ∧ K.Strong h2 ∧ Model.card N = Model.card B.M ∧
+                  h1 b1 = h2 b2 ∧ ∀ x, h1 (g1 x) = h2 (g2 x)) ∧
+          -- (2) restriction along name-preserving arrows
           (∀ (B B' : PointedModel K D) (cB : ι → B.M.carrier) (cB' : ι → B'.M.carrier)
             (h : Language.Embedding K.τ B.M.carrier B'.M.carrier),
             Model.card B.M ∈ T → Model.card B'.M ∈ T →
             K.Strong h → h.comp B.copy = B'.copy → (∀ i, h (cB i) = cB' i) →
             ∀ (N : Model K.τ) (g : Language.Embedding K.τ B'.M.carrier N.carrier) (b : N.carrier),
-              R B' N g b → R B N (g.comp h) b) ∧
-          -- (3) named diagram recurs at arbitrarily large closed levels
+              MajorityPrescribed K D.lam0 τ cB' g b → MajorityPrescribed K D.lam0 τ cB (g.comp h) b) ∧
+          -- (2) free lifting: queries matching over the names get the same prescribed answers
+          (∀ (B B' : PointedModel K D) (cB : ι → B.M.carrier) (cB' : ι → B'.M.carrier)
+            (N N' : Model K.τ) (g : Language.Embedding K.τ B.M.carrier N.carrier)
+            (g' : Language.Embedding K.τ B'.M.carrier N'.carrier) (b : N.carrier) (b' : N'.carrier),
+            K.Mem B.M → K.Mem B'.M → K.Mem N → K.Mem N' →
+            D.lam0 ≤ Model.card B.M → D.lam0 ≤ Model.card B'.M → K.Strong g → K.Strong g' →
+            MajorityPrescribed K D.lam0 τ cB g b → MajorityPrescribed K D.lam0 τ cB' g' b' →
+            ∀ (γ : Type u), #γ ≤ τ → ∀ (Z : γ → B.M.carrier) (Z' : γ → B'.M.carrier),
+              (∀ i, JointAgree (singleModelData_of_categorical K).D D.lam0
+                (fun _ : Fin 1 => cB i) (fun _ : Fin 1 => cB' i) Z Z') →
+              JointAgree (singleModelData_of_categorical K).D D.lam0
+                (fun _ : Fin 1 => b) (fun _ : Fin 1 => b') (g ∘ Z) (g' ∘ Z')) ∧
+          -- (3) the named diagram recurs at arbitrarily large closed levels
           ∀ (κ : Cardinal.{u}), ∃ (B : PointedModel K D) (cB : ι → B.M.carrier)
             (hB : K.Mem B.M) (hBcard : lam ≤ Model.card B.M),
             Model.card B.M ∈ T ∧ κ ≤ Model.card B.M ∧
@@ -454,15 +473,21 @@ sufficiently closed pointed `B` with that named diagram; (2) the prescription at
 the family is compatible along name-preserving arrows; (3) the prescription (named diagram)
 occurs at arbitrarily large closed levels.
 
-**Statement (restated, honest form, open):** `r` is given by a realization `a` outside `A` in a
-strong extension; the prescription `R` is a predicate on realizations over named pointed models;
-the named diagram is equality in a stable diagram `SD` (Proposition 4.2) of `c ⊕ m̄₀`; (1)
-existence and uniqueness (amalgamation identifying any two `R`-realizations) over every such `B`;
-(2) `R` holds of `a` at `A`, and restriction along a strong name-preserving arrow `B → B'` takes
-`R`-realizations over `B'` to `R`-realizations over `B` (free lifts restrict to the original);
-(3) for every `κ` there is a pointed `B` of size `≥ max(κ, lam)` carrying the same named diagram
-(`fid_108_clause3`; `lam` is the closed-level threshold already in the statement). The former
-conclusion ignored `c` and `β` (`AEC.Audit.lemma_10_8_statement_defect`).
+**Statement (restated, proved):** `r` is given by a realization `a` outside `A` in a strong
+extension. The names `c` are a Lemma 6.9 approximation list of `r` at `A` of size `τ⁺`, where
+`τ = prescriptionArity K` is the uniform testing arity (the singleton comparison size of
+Proposition 10.7, below `lam0`). The prescription is the paper's majority rule, made explicit as
+`MajorityPrescribed K lam0 τ cB g b`: for every query `Z` of arity at most `τ`, all but at most
+`#Z + ℵ₀` names `cB i` have the same joint stabilized diagram with `Z` as `b` has. The named
+diagram is equality in a stable diagram `SD` (Proposition 4.2) of `c ⊕ m̄₀`. Clauses: (1) over
+every sufficiently closed `B` with that named diagram there is a prescribed realization at `B`'s
+level, every prescribed realization is nonalgebraic, and any two prescribed realizations at `B`'s
+level are identified by strong maps into a model of that level (uniqueness needs no
+nonalgebraicity hypothesis); (2) the prescription at `A` is `r`, it restricts along every
+name-preserving arrow, and query-matching over the names gives the same answers (free lifts
+restrict to the original); (3) for every `κ` there is a pointed `B` of size `≥ max(κ, lam)`
+carrying the same named diagram. The former conclusion used an abstract predicate `R` that
+could ignore `c` (`AEC.Audit.lemma_10_8_statement_defect` records the earlier defect).
 
 **Levels (Dec 8, interpretation, NOT a repair of the English proof).** "sufficiently closed" is an
 unbounded, countably sup-closed class `T` of levels above `lam` (Convention 5.3's shape); `A`, `B`, `B'` are
@@ -473,38 +498,57 @@ realizations in hosts `N1`, `N2` of any size over `B`, which the paper never pro
 `Model.card N1 = Model.card N2 = Model.card B.M`, and the existence witness is at that level too. -/
 theorem lemma_10_8 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (SD : StableDiagram K) :
-    ∃ β : Cardinal.{u}, aleph0 ≤ β ∧ D.lam0 ≤ β ∧ ∃ lam : Cardinal.{u}, ∃ hlam : SD.t β ≤ lam, ∃ T : Set Cardinal.{u},
+    ∃ β : Cardinal.{u}, aleph0 ≤ β ∧ D.lam0 ≤ β ∧ ∃ lam : Cardinal.{u}, ∃ hlam : SD.t β ≤ lam,
+      ∃ τ : Cardinal.{u}, aleph0 ≤ τ ∧ τ < D.lam0 ∧ ∃ T : Set Cardinal.{u},
       (∀ κ : Cardinal.{u}, ∃ μ, κ ≤ μ ∧ μ ∈ T) ∧ CountablySupClosed T ∧ (∀ μ ∈ T, lam ≤ μ) ∧
       ∀ (A : PointedModel K D) (A' : Model K.τ)
         (gA : Language.Embedding K.τ A.M.carrier A'.carrier) (a : A'.carrier)
         (hA : K.Mem A.M) (hAcard : lam ≤ Model.card A.M) (hAT : Model.card A.M ∈ T),
         K.Mem A' → K.Strong gA → (∀ x, gA x ≠ a) →
-        ∃ (ι : Type u) (c : ι → A.M.carrier) (hι : #(ι ⊕ D.M0.carrier) ≤ β)
-          (R : (B : PointedModel K D) → (N : Model K.τ) →
-            Language.Embedding K.τ B.M.carrier N.carrier → N.carrier → Prop),
-          R A A' gA a ∧
+        ∃ (ι : Type u) (c : ι → A.M.carrier) (hι : #(ι ⊕ D.M0.carrier) ≤ β),
+          τ < #ι ∧
+          -- (2) the prescription at `A` is `r = tp(a/A)`
+          MajorityPrescribed K D.lam0 τ c gA a ∧
+          -- (1) a unique nonalgebraic prescribed type over every matching `B`
           (∀ (B : PointedModel K D) (cB : ι → B.M.carrier) (hB : K.Mem B.M)
               (hBcard : lam ≤ Model.card B.M) (hBT : Model.card B.M ∈ T),
               SD.same hι hA hB (hlam.trans hAcard) (hlam.trans hBcard)
                 (Sum.elim c A.copy) (Sum.elim cB B.copy) →
               (∃ (N : Model K.τ) (g : Language.Embedding K.τ B.M.carrier N.carrier) (b : N.carrier),
-                K.Mem N ∧ Model.card N = Model.card B.M ∧ K.Strong g ∧ (∀ x, g x ≠ b) ∧ R B N g b) ∧
+                K.Mem N ∧ Model.card N = Model.card B.M ∧ K.Strong g ∧ (∀ x, g x ≠ b) ∧
+                MajorityPrescribed K D.lam0 τ cB g b) ∧
+              (∀ (N : Model K.τ) (g : Language.Embedding K.τ B.M.carrier N.carrier) (b : N.carrier),
+                K.Mem N → MajorityPrescribed K D.lam0 τ cB g b → ∀ x, g x ≠ b) ∧
               ∀ (N1 N2 : Model K.τ) (g1 : Language.Embedding K.τ B.M.carrier N1.carrier)
                 (g2 : Language.Embedding K.τ B.M.carrier N2.carrier) (b1 : N1.carrier)
                 (b2 : N2.carrier),
                 K.Mem N1 → K.Mem N2 → Model.card N1 = Model.card B.M → Model.card N2 = Model.card B.M →
                 K.Strong g1 → K.Strong g2 →
-                (∀ x, g1 x ≠ b1) → (∀ x, g2 x ≠ b2) → R B N1 g1 b1 → R B N2 g2 b2 →
+                MajorityPrescribed K D.lam0 τ cB g1 b1 → MajorityPrescribed K D.lam0 τ cB g2 b2 →
                 ∃ (N : Model K.τ) (h1 : Language.Embedding K.τ N1.carrier N.carrier)
                   (h2 : Language.Embedding K.τ N2.carrier N.carrier),
-                  K.Mem N ∧ h1 b1 = h2 b2 ∧ ∀ x, h1 (g1 x) = h2 (g2 x)) ∧
+                  K.Mem N ∧ K.Strong h1 ∧ K.Strong h2 ∧ Model.card N = Model.card B.M ∧
+                  h1 b1 = h2 b2 ∧ ∀ x, h1 (g1 x) = h2 (g2 x)) ∧
+          -- (2) restriction along name-preserving arrows
           (∀ (B B' : PointedModel K D) (cB : ι → B.M.carrier) (cB' : ι → B'.M.carrier)
             (h : Language.Embedding K.τ B.M.carrier B'.M.carrier),
             Model.card B.M ∈ T → Model.card B'.M ∈ T →
             K.Strong h → h.comp B.copy = B'.copy → (∀ i, h (cB i) = cB' i) →
             ∀ (N : Model K.τ) (g : Language.Embedding K.τ B'.M.carrier N.carrier) (b : N.carrier),
-              R B' N g b → R B N (g.comp h) b) ∧
-          -- (3) named diagram recurs at arbitrarily large closed levels
+              MajorityPrescribed K D.lam0 τ cB' g b → MajorityPrescribed K D.lam0 τ cB (g.comp h) b) ∧
+          -- (2) free lifting: queries matching over the names get the same prescribed answers
+          (∀ (B B' : PointedModel K D) (cB : ι → B.M.carrier) (cB' : ι → B'.M.carrier)
+            (N N' : Model K.τ) (g : Language.Embedding K.τ B.M.carrier N.carrier)
+            (g' : Language.Embedding K.τ B'.M.carrier N'.carrier) (b : N.carrier) (b' : N'.carrier),
+            K.Mem B.M → K.Mem B'.M → K.Mem N → K.Mem N' →
+            D.lam0 ≤ Model.card B.M → D.lam0 ≤ Model.card B'.M → K.Strong g → K.Strong g' →
+            MajorityPrescribed K D.lam0 τ cB g b → MajorityPrescribed K D.lam0 τ cB' g' b' →
+            ∀ (γ : Type u), #γ ≤ τ → ∀ (Z : γ → B.M.carrier) (Z' : γ → B'.M.carrier),
+              (∀ i, JointAgree (singleModelData_of_categorical K).D D.lam0
+                (fun _ : Fin 1 => cB i) (fun _ : Fin 1 => cB' i) Z Z') →
+              JointAgree (singleModelData_of_categorical K).D D.lam0
+                (fun _ : Fin 1 => b) (fun _ : Fin 1 => b') (g ∘ Z) (g' ∘ Z')) ∧
+          -- (3) the named diagram recurs at arbitrarily large closed levels
           ∀ (κ : Cardinal.{u}), ∃ (B : PointedModel K D) (cB : ι → B.M.carrier)
             (hB : K.Mem B.M) (hBcard : lam ≤ Model.card B.M),
             Model.card B.M ∈ T ∧ κ ≤ Model.card B.M ∧

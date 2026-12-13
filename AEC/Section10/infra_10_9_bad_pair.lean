@@ -34,12 +34,11 @@ theorem infra_10_9_bad_pair (K : AbstractElementaryClass.{u}) [CategoricalUnboun
           lam < #{x | InPointSet D M.M M.copy x} := by
   /- Proof notes for a later attempt:
      * The paper first anchors tp(a/A) by a bounded named descriptor (Lemma 10.8);
-       the current proof has no such descriptor available until
-       `infra_10_8_prescription` is completed.
+       `lemma_10_8` is proved: the names are an approximation list `c`, the descriptor is
+       `MajorityPrescribed K lam0 τ c gA a`, with existence/nonalgebraicity/uniqueness over
+       every matching `B` at `B`'s level, restriction, query matching, and recurrence.
      * The finite marked iterations require Theorem 9.3, and the coherent
-       identifications of their faces require Theorem 9.8. The formal
-       constructions are still blocked at `infra_9_3_succ` and
-       `infra_9_8_above`.
+       identifications of their faces require Theorem 9.8 (both proved).
      * The main construction must build a compatible system indexed by finite
        subsets, show each vertex has only the root's P-points, and take its
        directed colimit. Distinct axis marks force size μ while preservation

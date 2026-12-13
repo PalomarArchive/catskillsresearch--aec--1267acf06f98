@@ -37,7 +37,7 @@ theorem infra_11_6_rich (K : AbstractElementaryClass.{u}) [CategoricalUnbounded 
        every active label. Both need `μ` independent fresh points over the enlarged lower base
        (the strict-growth step), i.e. the rank clause 11.6(1) for the enlarged tiles. That clause
        is blocked on `corollary_10_10`, whose chain still goes through `infra_10_9_bad_pair`
-       (open: `infra_10_8_prescription`, `infra_9_3_remaining`, `infra_9_8_remaining`).
+       (its inputs `lemma_10_8`, `theorem_9_3`, `theorem_9_8` are now proved).
      * `infra_11_6_presents` itself needs the same rank input (`UniformAt` includes
        `pieceRank = μ`), so `presents` should be closed first; `rich` is then the re-piecing of
        its output plus the complementary-rank count.

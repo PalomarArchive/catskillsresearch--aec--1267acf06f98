@@ -31,6 +31,7 @@ restrictions in the Lean formalization:
 | Lemma 9.7 and Theorem 9.8 | The same `C_n` witness and boundary-occurrence representation make the intended objects explicit. For Theorem 9.8, `PreservesMarks` is already part of the paper's boundary-isomorphism definition; Lean spells it out because `BoundaryMap` alone records only compatible strong face maps. |
 | Proposition 10.6 | The named scheme represents exactly the strong pointed copies with one fixed full enumeration diagram (`PointedCopies.RealizesDiagram`). This restores the restriction already present in the English statement; the former unrestricted representation clause was too broad. The legacy `MinimalData.Delta` invariant, constructed as `True`, is not used as evidence of that full diagram. |
 | Proposition 10.7 | Proved with no added hypothesis. The converse follows the paper: the copies and the test `Z` lie in a section of size λ₀, the Definition 7.10 witnessing chain is built for the points of the copies, and local character is applied to `tp(Z/A_θ)`. An earlier Lean statement also placed `Z` inside `A_θ`; that extra clause is removed. The final step uses symmetry, associativity and independence of choices of the product in Proposition 6.12 where the paper cites its base-change identity; the model-level product clauses of Definition 10.3 are connected to Section 6 free lifts by a proved bridge (`infra_10_7_free_point`). |
+| Lemma 10.8 | Proved with no added hypothesis. The abstract prescription predicate of the earlier Lean statement, which could ignore the names, is replaced by the explicit majority rule `MajorityPrescribed` on queries of arity at most τ over a Lemma 6.9 approximation list; τ = g(ℵ₀) + LS(K) is part of the conclusion. Clause (1) now also asserts that every prescribed realization is nonalgebraic, and its uniqueness no longer assumes nonalgebraicity; the identifying maps are strong and land at `B`'s level. Clause (2)'s free lifting is stated as restriction along name-preserving maps together with query matching over the names. |
 
 Earlier generic Lean formulations of Lemmas 9.5 and 9.7 and Theorem 9.8 used arbitrary `FaceFamily`s and are refuted by the repository's counterexamples; they were not faithful encodings of the paper's `C_n`. The former Theorem 9.6 formulation also omitted whole-cube arrow permission and admitted the degenerate completion `K* = K`; it has been replaced. These rejected formulations are not the current claims or the English paper statements.
 
@@ -79,7 +80,8 @@ not on the comparator allowlist. A successful Lake build alone does not
 validate the proofs; registration requires Palomar Comparator to accept both
 targets on the submitted revision.
 
-The completed `AEC.infra_10_6_scheme` and assembled `AEC.proposition_10_6`
-have been checked separately with `#print axioms`: both depend only on
-`propext`, `Classical.choice`, and `Quot.sound`. This local completion does
+The completed `AEC.infra_10_6_scheme` and assembled `AEC.proposition_10_6`,
+and the assembled `AEC.lemma_10_8`, have been checked separately with
+`#print axioms`: each depends only on `propext`, `Classical.choice`, and
+`Quot.sound`. This local completion does
 not remove the remaining proof holes elsewhere in the solution.
