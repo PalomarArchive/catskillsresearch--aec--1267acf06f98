@@ -10,6 +10,13 @@ for every boundary tuple $u$ of length at most $\sigma$.
 
 A boundary automorphism means a compatible family of isomorphisms of all proper projections; a full automorphism of $J$ is not assumed.
 
+**Formalization note.** Lean proves the fixing-list conclusion by choosing a
+smaller object containing the given tuple, taking two sections over that
+object for the test and its image, and applying the type claim from Lemma 9.5
+to the resulting boundary map. It then transports the diagram comparison back
+to $J$. This does not reproduce the second binary-tree and support-closure
+argument in the paper's proof. The statement and its hypotheses are unchanged.
+
 **[Results.lean](Results.lean)**
 
 @import "Results.lean"
