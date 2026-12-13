@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-13T18:47:43Z\
-**`sorry` tokens in `AEC/`:** 20 · 10 open · 24 blocked · 0 idk · 1749 done + 68 provisional · 1851 nodes.
+**Updated:** 2026-12-13T19:47:13Z\
+**`sorry` tokens in `AEC/`:** 19 · 9 open · 24 blocked · 0 idk · 1753 done + 65 provisional · 1851 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,15 +18,15 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_9_8_assemble` | provisional | done |
-| `infra_9_8_remaining` | provisional | done |
-| `theorem_9_8` | provisional | done |
+| `infra_10_6_assemble` | provisional | done |
+| `infra_10_6_remaining` | provisional | done |
+| `infra_10_6_scheme` | open | done |
+| `proposition_10_6` | provisional | done |
 
 ## Open now
 
 | Node | Kind | Label | File | Start here | Blocked by |
 |---|---|---|---|---|---|
-| `infra_10_6_scheme` | infra | 10.6 pointed working scheme | `AEC/Section10/infra_10_6_scheme.lean` | Define the pointed-object packaging first, then prove it is preserved by the existing scheme maps. |  |
 | `infra_10_7_st_chain` | infra | 10.7 converse: Theorem 7.13 chain in a λ₀-section | `AEC/Section10/infra_10_7_st_chain.lean` | First build the bridge from MinimalData.realizes/productCopies (unique_ext, exists_ext, tower) to IsProductTied of the single-model scheme at lam0, so that infra_10_7_prime_hull / prime_avoid (scheme level) give the model-level omitting models; then the successor and limit steps of the chain. |  |
 | `infra_10_8_prescription` | infra | 10.8 anchored prescription | `AEC/Section10/infra_10_8_prescription.lean` | Separate the anchored prescription into uniqueness, free-arrow preservation, and recurrence; formalize uniqueness first. |  |
 | `infra_11_10_tb_build` | infra | Claim 11.10: tree of extensions and rich leaves | `AEC/Section11/infra_11_10_tb_build.lean` | Write the tree-stage invariant for branch objects, witness tuples, and extension arrows before constructing rich leaves. |  |
@@ -201,7 +201,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `lemma_9_5_joint` | Lem 9.5 joint boundary diagrams | `AEC/Section9/Results.lean` |  |
 | done | `lemma_9_7` | Lem 9.7 | `AEC/Section9/Results.lean` |  |
 | done | `proposition_10_2` | Prop 10.2 | `AEC/Section10/Results.lean` |  |
-| provisional | `proposition_10_6` | Prop 10.6 | `AEC/Section10/Results.lean` | `infra_10_6_assemble` |
+| done | `proposition_10_6` | Prop 10.6 | `AEC/Section10/Results.lean` |  |
 | provisional | `proposition_10_7` | Prop 10.7 | `AEC/Section10/Results.lean` | `infra_10_7_assemble` |
 | provisional | `proposition_11_6` | Prop 11.6 | `AEC/Section11/Proposition116.lean` | `infra_11_6_assemble` |
 | provisional | `proposition_11_7` | Prop 11.7 | `AEC/Section11/Results.lean` | `infra_11_7_assemble` |
@@ -1847,7 +1847,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_10_5_rel_closed` | infra | 10.5 relative closedness of the point set |  |
 | done | `infra_10_5_remaining` | infra | infra_10_5_remaining: remaining hole upstream of infra_10_5_assemble |  |
 | done | `infra_10_5_setup` | infra | theorem_10_5: setup / hypotheses / standing conventions |  |
-| provisional | `infra_10_6_assemble` | infra | proposition_10_6 assemble | `infra_10_6_remaining` |
+| done | `infra_10_6_assemble` | infra | proposition_10_6 assemble |  |
 | done | `infra_10_6_closure` | infra | proposition_10_6: closure / packaging into the stated conclusion |  |
 | done | `infra_10_6_coherence` | infra | proposition_10_6: coherence / arrows / diagrams |  |
 | done | `infra_10_6_key_estimate` | infra | proposition_10_6: key estimate / bound / isolation step |  |
@@ -1861,11 +1861,11 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_10_6_pB_seed` | infra | 10.6: a realization of p₀ outside a pointed base at its level |  |
 | done | `infra_10_6_pB_seed_lift` | infra | 10.6: mixed free extension of tp(a/A), outside the base (Thm 6.10 + Lemma 10.1) |  |
 | done | `infra_10_6_pB_testing` | infra | 10.6 uniqueness: bounded testing gives equality over B |  |
-| provisional | `infra_10_6_remaining` | infra | infra_10_6_remaining: remaining hole upstream of infra_10_6_assemble | `infra_10_6_scheme` |
-| open | `infra_10_6_scheme` | infra | 10.6 pointed working scheme |  |
+| done | `infra_10_6_remaining` | infra | infra_10_6_remaining: remaining hole upstream of infra_10_6_assemble |  |
+| done | `infra_10_6_scheme` | infra | 10.6 pointed working scheme |  |
 | done | `infra_10_6_setup` | infra | proposition_10_6: setup / hypotheses / standing conventions |  |
 | done | `infra_10_6_unique_amalg` | infra | 10.6: two nonalgebraic extensions of p₀ over B at B's level are identified in an amalgam |  |
-| provisional | `infra_10_7_assemble` | infra | proposition_10_7 assemble | `infra_10_7_remaining`, `proposition_10_6` |
+| provisional | `infra_10_7_assemble` | infra | proposition_10_7 assemble | `infra_10_7_remaining` |
 | done | `infra_10_7_closure` | infra | proposition_10_7: closure / packaging into the stated conclusion |  |
 | done | `infra_10_7_coherence` | infra | proposition_10_7: coherence / arrows / diagrams |  |
 | provisional | `infra_10_7_free` | infra | 10.7 successive freeness of a nonempty product | `infra_10_7_free_later` |
@@ -1928,7 +1928,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `lemma_10_4` | goal | Lem 10.4 |  |
 | provisional | `lemma_10_8` | goal | Lem 10.8 | `infra_10_8_assemble` |
 | done | `proposition_10_2` | goal | Prop 10.2 |  |
-| provisional | `proposition_10_6` | goal | Prop 10.6 | `infra_10_6_assemble` |
+| done | `proposition_10_6` | goal | Prop 10.6 |  |
 | provisional | `proposition_10_7` | goal | Prop 10.7 | `infra_10_7_assemble` |
 | done | `theorem_10_5` | goal | Thm 10.5 |  |
 | provisional | `theorem_10_9` | goal | Thm 10.9 | `infra_10_9_assemble` |
@@ -2173,7 +2173,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_14_5_coherence` | infra | theorem_14_5: coherence / arrows / diagrams |  |
 | done | `infra_14_5_key_estimate` | infra | theorem_14_5: key estimate / bound / isolation step |  |
 | done | `infra_14_5_main_construction` | infra | theorem_14_5: main construction or reduction from English |  |
-| blocked | `infra_14_5_point` | infra | Thm 14.5 point pattern | `corollary_10_10`, `corollary_14_4`, `proposition_10_6` |
+| blocked | `infra_14_5_point` | infra | Thm 14.5 point pattern | `corollary_10_10`, `corollary_14_4` |
 | provisional | `infra_14_5_remaining` | infra | infra_14_5_remaining: remaining hole upstream of infra_14_5_assemble | `infra_14_4_remaining`, `infra_14_5_point` |
 | done | `infra_14_5_setup` | infra | theorem_14_5: setup / hypotheses / standing conventions |  |
 | done | `lemma_14_2` | goal | Lem 14.2 |  |

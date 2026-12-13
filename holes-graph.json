@@ -1,27 +1,27 @@
 {
- "updated": "2026-12-13T18:47:43Z",
+ "updated": "2026-12-13T19:47:13Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 20,
- "doneCount": 1749,
+ "sorryCount": 19,
+ "doneCount": 1753,
  "counts": {
-  "open": 10,
+  "open": 9,
   "blocked": 24,
-  "provisional": 68,
-  "done": 1749,
+  "provisional": 65,
+  "done": 1753,
   "idk": 0
  },
  "goalCounts": {
   "open": 0,
   "blocked": 0,
-  "provisional": 21,
-  "done": 181,
+  "provisional": 20,
+  "done": 182,
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 10,
+  "open": 9,
   "blocked": 24,
-  "provisional": 47,
-  "done": 1568,
+  "provisional": 45,
+  "done": 1571,
   "idk": 0
  },
  "legend": {
@@ -45,17 +45,22 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_9_8_assemble",
+   "id": "infra_10_6_assemble",
    "from": "provisional",
    "to": "done"
   },
   {
-   "id": "infra_9_8_remaining",
+   "id": "infra_10_6_remaining",
    "from": "provisional",
    "to": "done"
   },
   {
-   "id": "theorem_9_8",
+   "id": "infra_10_6_scheme",
+   "from": "open",
+   "to": "done"
+  },
+  {
+   "id": "proposition_10_6",
    "from": "provisional",
    "to": "done"
   }
@@ -65,7 +70,7 @@
    "T1": 0,
    "T2": 0,
    "T3": 0,
-   "T4": 6,
+   "T4": 5,
    "T5": 4
   },
   "blocked": {
@@ -1644,7 +1649,7 @@
    "file": "AEC/Section10/Results.lean",
    "status": "done",
    "blocker": null,
-   "detail": "FIDELITY (closed): proposition_10_6 now states free-lift clauses for p^B — IsFreeLift of a base p₀, transfer along permitted mixed arrows, and SameGaloisType uniqueness over the whole base (naming stability). Proof remains open.",
+   "detail": "FIDELITY (closed): proposition_10_6 states and proves existence and uniqueness of p^B over the whole pointed base, together with tied free lifting along permitted mixed arrows and same-level section restriction. The fixed full-diagram domain matches the English statement. The assembled proof uses only standard Lean axioms.",
    "path": "main",
    "kind": "fid",
    "paperGoal": false,
@@ -7377,9 +7382,9 @@
    "label": "proposition_10_6 assemble",
    "section": 10,
    "file": "AEC/Section10/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Assemble English-step tips into proposition_10_6; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into proposition_10_6; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -7400,12 +7405,9 @@
     "proposition_5_7",
     "theorem_10_5"
    ],
-   "blockers": [
-    "infra_10_6_remaining"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -7901,9 +7903,9 @@
    "label": "infra_10_6_remaining: remaining hole upstream of infra_10_6_assemble",
    "section": 10,
    "file": "AEC/Section10/infra_10_6_remaining.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Glue: English steps are separate tips; this theorem only assembles them.",
+   "detail": "Glue: English steps are separate tips; this theorem only assembles them.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -7912,9 +7914,7 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_10_6_scheme"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "difficulty": {
     "score": 50,
@@ -7936,7 +7936,6 @@
    "column": 33,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -7947,23 +7946,22 @@
    "label": "10.6 pointed working scheme",
    "section": 10,
    "file": "AEC/Section10/infra_10_6_scheme.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
-   "detail": "Pointed single-model scheme above λ₀, with categoricity over M₀ and amalgamation of p₀.",
+   "detail": "Proved: place a strong copy of M₀ at an eligible level above λ₀, then apply Proposition 5.7 with fixed-support presentations on a closed eligible subclass. Objects represent exactly the pointed copies with the chosen full enumeration diagram, arrows preserve the copy, and same-level objects are structurally isomorphic. This restores the English fixed-diagram domain rather than representing every strong copy. Kernel axioms: propext, Classical.choice, Quot.sound.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "10.6 pointed working scheme",
    "sectionTitle": "Section 10",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
    "deps": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -8074,8 +8072,7 @@
     "proposition_10_6"
    ],
    "blockers": [
-    "infra_10_7_remaining",
-    "proposition_10_6"
+    "infra_10_7_remaining"
    ],
    "axioms": [
     "propext",
@@ -17399,8 +17396,7 @@
    "holes": [],
    "blockers": [
     "corollary_10_10",
-    "corollary_14_4",
-    "proposition_10_6"
+    "corollary_14_4"
    ],
    "declKind": "theorem",
    "deps": [
@@ -56190,9 +56186,9 @@
    "label": "Prop 10.6",
    "section": 10,
    "file": "AEC/Section10/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Glue: proposition_10_6 := infra_10_6_assemble (no sorry on paper goal). RESTATED (grokbot_01), open with sorry. Honest form: +CategoricalUnbounded, ProductAxioms; one-vertex working package, eligible levels > lam0, objects at every eligible level, every object a pointed model, every pointed model at an eligible level iso over the copy to an object, categorical (StructIso between same-level objects), unique nonalgebraic extension of p0 over each eligible pointed model (amalgamation identifying any two new realizations). Old emptied-scheme proof retired. Free-lift clauses for p^B not yet stated. Blocked on Prop 4.3, Prop 5.7, Section 8 package.",
+   "detail": "Proved in the English fixed-diagram domain: a nonempty categorical pointed working package at sufficiently closed levels above λ₀, representing exactly the copies satisfying PointedCopies.RealizesDiagram. The legacy MinimalData.Delta invariant does not encode this full diagram. The assembled theorem includes existence and uniqueness of the nonalgebraic p^B and tied free lifting along permitted mixed arrows, with same-level section restriction. The earlier unrestricted representation clause was corrected to the restriction already in the paper; no AEC hypothesis was added. Kernel axioms: propext, Classical.choice, Quot.sound.",
    "restated": true,
    "path": "main",
    "kind": "goal",
@@ -56205,12 +56201,9 @@
    "deps": [
     "infra_10_6_assemble"
    ],
-   "blockers": [
-    "infra_10_6_assemble"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
