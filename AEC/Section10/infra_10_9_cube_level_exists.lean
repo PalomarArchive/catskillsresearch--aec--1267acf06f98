@@ -1,8 +1,6 @@
 module
 
-public import AEC.Section10.infra_10_9_cube_level
-public import AEC.Section5.EligibleSubclassFamily
-public import AEC.Section9.CubeChain
+public import AEC.Section10.infra_10_9_cube_level_of_chain
 
 /-!
 - result: Theorem 10.9 (No proper pair with unchanged points at one level)
@@ -19,7 +17,8 @@ public import AEC.Section9.CubeChain
   all-dominated increment of this scheme has no new P-points. ... It follows by induction that the
   P-points in the top of every $ C_{n} $ object are precisely those in its root.
 - note: the cube part of the proof of Theorem 10.9 (text.md 132–150): the uniform choice of `λ` and
-  the marked constructions `C_n` at `λ`, packaged as a `CubeLevel`.
+  the marked constructions `C_n` at `λ`, packaged as a `CubeLevel`. Assembly: the named chain
+  (`infra_10_9_named_chain`) and the reading of its `CubeLevel` (`NamedChainAt.toCubeLevel`).
 -/
 
 @[expose] public section
@@ -45,43 +44,10 @@ theorem infra_10_9_cube_level_exists (K : AbstractElementaryClass.{u}) [Categori
         (∀ y, InPointSet D B.M B.copy y ↔ ∃ x, InPointSet D A.M A.copy x ∧ f x = y) →
         ¬ Function.Surjective f →
         Nonempty (CubeLevel K D lam) := by
-  /- Proof notes for a later attempt (text.md 132–150). The construction of the coherent systems
-     from a `CubeLevel` is proved (`infra_10_9_faces`); what remains is the cube side.
-     * `λ` must be chosen before the pair: a common level for the finite marked constructions of
-       every anchored descriptor of Lemma 10.8, above the single-model and pointed bounds and above
-       `λ₀ + β`. Theorem 9.8 exports its levels as an `EligibleSubclass` of the cube's levels, and
-       `EligibleSubclass.iInter` intersects set-many of them. The descriptors can be indexed by a
-       name set `S ⊆ β.out` and a tuple of a fixed object `X0` at one categorical level `κ_β`
-       ("the named diagram itself can be witnessed at one fixed eligible level large enough for
-       arity β").
-     * From the pair, pick `a ∈ B \ A`, take `r = tp(a/A)`, anchor it by Lemma 10.8 (names `c`),
-       and work in the named pointed scheme (`namedWorkingScheme`, as in `infra_10_6_scheme`).
-       Section 9 (Lemma 9.5 – Theorem 9.8 and the successor step `infra_9_3_succ_step`) is stated
-       over any one-vertex root `W`; the zero cube of a named root (names as its `markData`) is still
-       to be built (`infra_9_3_zero.lean` builds it for `B.scheme`). `CubeChain.exists_of_zero`
-       then gives the whole chain `C_0 → C_1 → …` with its increments.
-     * `CubeLevel` fields and their sources:
-       - `Obj n`, `faces`, `card_top`: the `C_n` objects at `λ` (`CubeScheme.faces`,
-         `WorkingScheme.vertex_card`).
-       - marks (`idx`, `occ`, `kind`, `mark_ext`): the `markData` labels of `CubeScheme`; the kind of
-         a mark is its root name or its axis component (`IsMarked.label_injective`).
-       - `extend`: Theorem 9.8 (`theorem_9_8`) at `λ`; its `SystemArrow` with `IsStructIso`
-         (doubled-permitted and bijective) gives the `FaceIso` and the mark transfer, and the kind
-         conditions give `BoundaryMap.PreservesMarks`. At `m = 0` the boundary is empty and this is
-         pointed categoricity ("At dimension zero it is simply pointed categoricity").
-       - `restrict`: the retained-axis projections of Theorem 9.3 (each `P_s` of a cube object is
-         again a cube object with the marks located in that face), not yet formalized
-         (`PALOMAR_PREFLIGHT.md`, Section 9).
-       - `rootCopy`, `rootCopy_mark`: the names `c` and the copy of `M₀` are root marks.
-       - `points`: one-step all-dominated increments add no P-points. Pointed categoricity carries
-         the base onto `A`; the witness `A < B` gives an extension realizing `r` with unchanged P;
-         primeness embeds the increment into it; strong maps preserve and reflect P
-         (`infra_10_10_points_iff`). Induction over `C_n` uses the retained-axis projections.
-       - `axisKind`, `axis_mark`, `axis_distinct`: the new mark of `J_2` lies in the root of its
-         upper one-axis layer, whereas the old mark is the nonalgebraic mark of that layer and is
-         outside its root.
-  -/
-  sorry
+  obtain ⟨lam, h1, h2, h3⟩ := infra_10_9_named_chain K D hD hD0
+  exact ⟨lam, h1, h2, fun A B f hf hc hA hB hP hs =>
+    let ⟨N⟩ := h3 A B f hf hc hA hB hP hs
+    ⟨N.toCubeLevel hD hD0.closedLevel.ls_lt.le⟩⟩
 
 end
 end AEC
