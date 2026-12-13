@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-13T12:10:51Z",
+ "updated": "2026-12-13T12:31:24Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 24,
- "doneCount": 1725,
+ "doneCount": 1726,
  "counts": {
   "open": 12,
   "blocked": 26,
   "provisional": 78,
-  "done": 1725,
+  "done": 1726,
   "idk": 0
  },
  "goalCounts": {
@@ -21,7 +21,7 @@
   "open": 12,
   "blocked": 26,
   "provisional": 53,
-  "done": 1549,
+  "done": 1550,
   "idk": 0
  },
  "legend": {
@@ -43,7 +43,13 @@
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed.",
   "Open tasks require a manually reviewed startStep and satisfied hard predecessors; difficulty scores only help choose among open tasks."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_9_6_one_upper",
+   "from": null,
+   "to": "done"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
@@ -52766,7 +52772,7 @@
     }
    },
    "column": 1,
-   "startStep": "Dimension 0 is proved. In the paired induction, use joint 9.5 at the current positive dimension to establish condition (C): pull bounded tests back to the source layout and extend the placement while fixing previous assignments. Include strong-submodel enumerations so the union gives permitted arrows."
+   "startStep": "Dimension 0 is proved. At n = 1, infra_9_6_one_upper gives a permitted upper-layer embedding matching the axis mark. Assemble it with the lower boundary arrow and verify cube permission and boundary agreement. For higher dimensions, use joint 9.5 in the paired induction to maintain condition (C): pull bounded tests back to the source layout, fix previous assignments, and include strong-submodel enumerations for the union arrows."
   },
   {
    "id": "infra_9_6_assemble",
@@ -52954,6 +52960,32 @@
     "tierName": "medium"
    },
    "column": 20
+  },
+  {
+   "id": "infra_9_6_one_upper",
+   "label": "Thm 9.6: upper-layer embedding at n = 1",
+   "section": 9,
+   "file": "AEC/Section9/infra_9_6_one.lean",
+   "path": "main",
+   "detail": "Proposition 7.5 gives a permitted embedding of the upper layers over the lower boundary map, sending the source axis mark to the target mark in prescription order. This does not yet give a full cube arrow.",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Thm 9.6: upper-layer embedding at n = 1",
+   "sectionTitle": "Section 9",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "status": "done",
+   "deps": [
+    "general_proposition_7_5_scheme_embed"
+   ],
+   "blockers": []
   },
   {
    "id": "infra_9_6_remaining",
@@ -71189,6 +71221,12 @@
    "note": "Corollary 6.7 (realize_larger) needs the Convention 5.3 subclass, as in Proposition 9.1."
   },
   {
+   "from": "general_proposition_7_5_scheme_embed",
+   "to": "infra_9_6_one_upper",
+   "kind": "hard",
+   "note": "Embed the all-dominated source upper layer over the given base map and axis tuple."
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -71340,6 +71378,12 @@
    "to": "infra_9_6_above",
    "kind": "soft",
    "note": "Base case n = 0 of the completion."
+  },
+  {
+   "from": "infra_9_6_one_upper",
+   "to": "infra_9_6_above",
+   "kind": "soft",
+   "note": "Supplies the upper-layer map for the dimension-one case, not the completed cube arrow."
   },
   {
    "from": "infra_9_5_joint_one",
