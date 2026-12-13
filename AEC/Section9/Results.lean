@@ -378,7 +378,7 @@ map between two `n`-axis objects at the same level preserves all bounded `C_n`-d
 boundary unions, including joint diagrams of entries from different faces and all equality
 information on their overlaps.
 
-**Statement (restated, faithful form, open):** `C_n` is the output of the iterated construction
+**Formalization note (faithful form):** `C_n` is the output of the iterated construction
 (`CubeScheme.IteratedIncrement`), a boundary map is a family of compatible strong face maps that
 also preserves the marks at proper vertices (`BoundaryMap.PreservesMarks`: the face maps are
 arrows of the projected marked schemes, Definition 9.4), boundary lists are `BoundaryElt`-tagged
@@ -419,12 +419,14 @@ closed levels: if `J`, `K` are `C_n`-objects at the same level and `h : ∂J →
 map, there are arrows `J → K*`, `K → K*` in `C_n` (same scheme, same level) such that the
 first restricts to the composite of `h` with the second on every proper projection.
 
-**Statement (restated, honest form, open):** `C_n` is the output of the iterated
+**Formalization note (faithful form):** `C_n` is the output of the iterated
 construction (`CubeScheme.IteratedIncrement`, Theorem 9.3), `J`, `Kf`, `Star` are its objects at one level, and `toJ`, `toK` are
 permitted system arrows of the whole cube, tops included. The boundary map preserves the marks at proper vertices
 (`BoundaryMap.PreservesMarks`; Definition 9.4 takes the face maps in the projected marked
-schemes), which is necessary for the conclusion (`BoundaryMap.preservesMarks_of_completion`). The former statement asked only for
-boundary maps into a face family (no top arrows) and was proved degenerately by `Star := Kf`. -/
+schemes), which is necessary for the conclusion (`BoundaryMap.preservesMarks_of_completion`).
+An earlier Lean encoding allowed arbitrary face families and omitted whole-cube arrow permission,
+so `Star := Kf` gave a degenerate result. That encoding was not the paper's theorem and has been
+replaced. -/
 theorem theorem_9_6 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] (n : ℕ) (C : CubeScheme K n)
     (hC : C.IsMarked) {B : SingleModelData K} {r : StationaryPrescription K _ B.scheme}
     {p : StationaryPrescription K _ C.W} (hIter : CubeScheme.IteratedIncrement B.scheme r n C p) :
@@ -464,12 +466,12 @@ test arity. There is a bounded list `a` in `∂J` such that every boundary autom
 `a` pointwise satisfies `D_J(z, u) = D_J(z, α(u))` for every boundary tuple `u` of length at
 most `σ`.
 
-**Statement (restated, honest form, open):** `C` is the output of the iterated
+**Formalization note (faithful form):** `C` is the output of the iterated
 construction (`CubeScheme.IteratedIncrement`, Theorem 9.3; `IsMarked` alone does not pin down
 the marks), `J` is an object of it, boundary tuples are occurrences in proper projections, and `D_J` is the
-scheme's `DiagramEq` on occurrences of `J`. The former statement was about an arbitrary
-`FaceFamily` with a `StableDiagram` on its top, where faces can be glued along a non-face overlap
-(`AEC.Audit.lemma_9_7_false`). -/
+scheme's `DiagramEq` on occurrences of `J`. An earlier Lean encoding for an arbitrary
+`FaceFamily` with a `StableDiagram` on its top was false because faces can be glued along a
+non-face overlap (`AEC.Audit.lemma_9_7_false`); that broader encoding was not the paper's claim. -/
 theorem lemma_9_7 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] (n : ℕ) (C : CubeScheme K n)
     (hC : C.IsMarked) {B : SingleModelData K} {r : StationaryPrescription K _ B.scheme}
     {p : StationaryPrescription K _ C.W} (hIter : CubeScheme.IteratedIncrement B.scheme r n C p) :
@@ -508,12 +510,14 @@ extends to an isomorphism `J ≃ K` onto the given target, preserving marks and 
 boundary isomorphism is a family of isomorphisms in the projected marked schemes, so its face maps
 must preserve the proper-vertex marks (`BoundaryMap.PreservesMarks`).
 
-**Statement (restated, honest form):** `C` is the output of the iterated
+**Formalization note (faithful form):** `C` is the output of the iterated
 construction (`CubeScheme.IteratedIncrement`, Theorem 9.3), `J`, `Kf` are objects at one level
 of it, and the extension is a structural isomorphism of the scheme
 (`IsStructIso`, which carries the marks/names) agreeing with `h` on every proper projection.
-The former statement was about arbitrary face families and failed already on `0` axes
-(`AEC.Audit.theorem_9_8_arbitrary_false`).
+The explicit mark-preservation premise unpacks Definition 9.4 because `BoundaryMap` itself
+records only compatible strong face maps. An earlier Lean encoding for arbitrary face families
+failed already on `0` axes (`AEC.Audit.theorem_9_8_arbitrary_false`); it was not the paper's
+statement.
 
 Proof (`infra_9_8_above`, text.md:230-252): the back-and-forth invariant (BF) is `DesignatedC`
 for the boundary parameters; the empty match is Lemma 9.5; the extension step

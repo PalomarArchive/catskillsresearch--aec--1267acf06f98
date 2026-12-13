@@ -19,6 +19,19 @@ proofs are holes in the challenge. [Solution.lean](Solution.lean) imports the
 [actual results](AEC/Section1/Results.lean). Theorem 14.5 supplies 1.3, and
 Proposition 2.3 gives 1.2 from 1.3; neither is an additional registration target.
 
+## Statement fidelity
+
+The current Section 9 Lean declarations are not all equally faithful to the
+English statements:
+
+| Result | Lean status relative to the paper |
+| --- | --- |
+| Theorem 9.3 | Incomplete: Lean proves the comparison for forgetting the newest axis, but not the paper's assertion for every order-preserving retained-axis projection. The English statement remains unchanged; this clause is a genuine gap. |
+| Lemma 9.5 and Theorem 9.6 | The explicit `IteratedIncrement` witness unpacks the paper's construction of `C_n`. The explicit `PreservesMarks` condition unpacks Definition 9.4, where boundary face maps are arrows in projected marked schemes. These are faithful encodings, not additional English hypotheses. |
+| Lemma 9.7 and Theorem 9.8 | The same `C_n` witness and boundary-occurrence representation make the intended objects explicit. For Theorem 9.8, `PreservesMarks` is already part of the paper's boundary-isomorphism definition; Lean spells it out because `BoundaryMap` alone records only compatible strong face maps. |
+
+Earlier generic Lean formulations of Lemmas 9.5 and 9.7 and Theorem 9.8 used arbitrary `FaceFamily`s and are refuted by the repository's counterexamples; they were not faithful encodings of the paper's `C_n`. The former Theorem 9.6 formulation also omitted whole-cube arrow permission and admitted the degenerate completion `K* = K`; it has been replaced. These rejected formulations are not the current claims or the English paper statements.
+
 ## Proof fidelity
 
 In the paired proof of Lemma 9.5 and Theorem 9.6, the deviation is in
@@ -29,7 +42,7 @@ the return tree. In [the Lean proof](AEC/Section9/ReturnTreeBuild.lean),
 embeds each enlarged level-μ piece there over its predecessor. The common
 boundary test at the first split still separates any two distinct leaves;
 Lemma 6.1 counts their orbits in the host at ν. The larger host is constructed,
-not assumed. Neither theorem's hypotheses or conclusion change, and this is
+not assumed. This changes the proof route, not the paper's statement, and is
 not a verification of the paper's particular single-accumulator construction.
 See the [note accompanying Lemma 9.5](AEC/Section9/Lemma_9.5.md).
 
@@ -37,8 +50,10 @@ Lemma 9.7 has a separate proof-route deviation. The Lean proof uses the
 Lemma 9.5 boundary type claim with two level-`ν` sections over a common base
 to obtain the fixing-list conclusion; it does not reconstruct the second
 binary tree and support-closure argument in the manuscript. The statement
-and hypotheses are unchanged. This is a dependency-fidelity disclosure, not
-an additional Palomar comparison target.
+is faithful to the paper's `C_n` setting; the explicit construction witness
+unpacks that setting rather than extending the claim to arbitrary face
+families. This is a dependency-fidelity disclosure, not an additional
+Palomar comparison target.
 
 ## Validation
 

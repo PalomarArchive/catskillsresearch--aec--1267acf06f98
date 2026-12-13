@@ -65,6 +65,8 @@ Every such projection takes objects and arrows to objects and arrows, including 
 
 These conclusions include the projection to the base root and each single-axis projection. In a single-axis projection the upper object is all-dominated over its lower object together with the prescribed mark; forgetting other axes does not remove that assertion.
 
+**Formalization status.** The current Lean theorem proves the comparison for the projection that forgets the newest axis. It does not formalize or prove the stated conclusion for every order-preserving choice of retained axes. The all-retained-axes clause remains a genuine gap; it is not being silently narrowed in the English statement.
+
 Proof. We induct on the number of axes. At depth zero the working package and the prescription r are the given ones. Suppose the assertion is known for $ C_{n}. $ By the exact type correspondence for the root projection, r determines a unique type over every $ C_{n}-object. $ Projection commutes with free lifting, so this prescription is stationary, including under mixed arrows. Theorem 8.6 therefore supplies the working scheme $ C_{n+1} = (C_{n})^{b}. $
 
 First forget its last axis. The result is its lower object X. If two bounded tuples in the lower objects have equal $ C_{n}-diagrams, a $ lower-object isomorphism matches them. It transports the prescribed type of b, and hence extends to an isomorphism of the marked pairs by Lemma 8.2. This proves diagram reflection; preservation follows by restriction. Objects and arrows plainly project to their lower objects and arrows.
@@ -89,7 +91,11 @@ Lists in a boundary are lists of occurrences in its vertex sorts. The diagram of
 
 Lemma 9.5 (Joint diagrams on the boundary). At the levels used for $ C_{n}, $ every boundary map between two n-axis objects at the same level preserves all bounded $ C_{n}-diagrams $ on their boundary unions. This includes joint diagrams of entries from different faces and all equality information on their actual overlaps.
 
+**Formalization note.** Lean makes explicit that $C_n$ is the iterated marked increment of Theorem 9.3 and that a boundary map preserves the proper-face marks. These unpack the construction of $C_n$ and Definition 9.4, where face maps are arrows in projected marked schemes; they are not additional hypotheses to the English statement. The type-counting part of the proof does use a different route: Lean embeds the return-tree pieces into one constructed object at a larger eligible level, rather than growing the paper's accumulator at the working level. This changes the proof route, not the stated lemma.
+
 Theorem 9.6 (Amalgamated boundary completion). For each finite n, at sufficiently closed levels the following holds. If $J$ and $K$ are $C_n$-objects at the same level and $h \colon \partial J \to \partial K$ is a boundary map, there are arrows $K \to K^{\ast}$, $J \to K^{\ast}$ in $C_n$ such that the second restricts to the composite of $h$ with the first on every proper projection. The extension is in the same scheme and at the same level. No assertion about completion between distinct levels is needed here.
+
+**Formalization note.** Lean takes an explicit witness that $C_n$ is the iterated marked construction and an explicit mark-preservation clause for the boundary map. As for Lemma 9.5, these expose what the English terms $C_n$ and boundary map mean under Definition 9.4. The conclusion uses permitted arrows of the whole cube, including its top, as stated. An earlier Lean encoding allowed arbitrary face families and only boundary-level arrows, which admitted the degenerate choice $K^\ast=K$; that encoding was not a formalization of this theorem and has been replaced.
 
 Proof of Lemma 9.5 and Theorem 9.6. We prove the two assertions together by induction on n. For n = 0 the diagram assertion is empty, and joint embedding gives completion. At a positive dimension, after proving the diagram assertion we shall derive completion by a placement argument. Thus only lower-dimensional completion will be used in proving the next diagram assertion.
 
@@ -193,6 +199,8 @@ $ D_{J} $ (z, u) $ = D_{J} $ (z, α(u)) for every boundary tuple u of length at 
 
 A boundary automorphism means a compatible family of isomorphisms of all proper projections; a full automorphism of J is not assumed.
 
+**Formalization note.** Lean explicitly supplies the iterated-construction witness for $C_n$ and expresses boundary tuples as occurrences in proper projections. These are the paper's $C_n$ and boundary data, not stronger English hypotheses. An earlier formalization for arbitrary face families was false; the current theorem makes no claim at that broader scope. The fixing-list conclusion is proved by applying Lemma 9.5 to two sections over a smaller object, rather than by the paper's second binary-tree and support-closure argument.
+
 Proof. The assertion is immediate for the empty boundary. Suppose it fails otherwise. Choose a bounded infinite χ with $ χ^{|z|+ℵ_{0}} = $ χ, bounding σ and the orbit-counting and label costs. Let ϵ be the least cardinal with $ 2^{ϵ} > $ χ. Choose a smaller eligible level ν such that
 
 |z| $ + σ + 2^{χ} < ν < $ µ,
@@ -226,6 +234,8 @@ images of z have the two distinct diagrams from (S) over the one retained test $
 There are at most χ nonterminal nodes, hence at most χ parameters in all the splitting tests. There are $ 2^{ϵ} > χ $ distinguishable leaf images of z. All leaf completions and all unions remain at level ν, since $ 2^{χ} < $ ν. Lemma 6.1 again contradicts this number of orbits over the tests. Thus the bounded fixing list a exists.
 
 Theorem 9.8 (Exact boundary lifting). For each finite n, at further sufficiently closed levels every boundary isomorphism $h \colon \partial J \overset{\simeq}{\longrightarrow} \partial K$ between $C_n$-objects at the same level extends to an isomorphism $J \simeq K$ onto the given target. All the prescribed marks and bounded named data are preserved.
+
+**Formalization note.** Lean explicitly records the iterated construction of $C_n$ and requires the boundary isomorphism to preserve proper-face marks. The first is the construction specified by Theorem 9.3; the second is already part of Definition 9.4's isomorphisms in the projected marked schemes, but must be stated separately because Lean's raw boundary-map type only records compatible strong face maps. These are faithful encodings, not additional English hypotheses. The earlier Lean claim for arbitrary face families was false already at dimension zero and is not the statement of this theorem.
 
 Proof. We build a back-and-forth sequence of matches a 7→ a' of bounded tuples, maintaining
 

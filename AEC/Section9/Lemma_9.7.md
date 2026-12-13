@@ -14,8 +14,12 @@ A boundary automorphism means a compatible family of isomorphisms of all proper 
 smaller object containing the given tuple, taking two sections over that
 object for the test and its image, and applying the type claim from Lemma 9.5
 to the resulting boundary map. It then transports the diagram comparison back
-to $J$. This does not reproduce the second binary-tree and support-closure
-argument in the paper's proof. The statement and its hypotheses are unchanged.
+to $J$. It explicitly supplies the iterated-construction witness for $C_n$
+and uses occurrences in proper projections for boundary tuples; these unpack
+the paper's $C_n$ and boundary definitions. An earlier formalization for
+arbitrary face families was false, so the current result makes no claim at
+that broader scope. The proof does not reproduce the paper's second
+binary-tree and support-closure argument.
 
 **[Results.lean](Results.lean)**
 

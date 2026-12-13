@@ -10,6 +10,8 @@ $$
 
 Every such projection takes objects and arrows to objects and arrows, including mixed arrows, and preserves and reflects diagram equality on bounded tuples in its retained sorts. It consequently has the exact type correspondence of Proposition 9.1. The type in the root sort lying over $r$ exists uniquely over every whole system and lifts freely. These conclusions include the projection to the base root and each single-axis projection. In a single-axis projection the upper object is all-dominated over its lower object together with the prescribed mark; forgetting other axes does not remove that assertion.
 
+**Formalization status.** The current Lean theorem proves the comparison for the projection that forgets the newest axis. It does not formalize or prove the stated conclusion for every order-preserving choice of retained axes. The all-retained-axes clause remains a genuine gap; the English statement has not been narrowed.
+
 **[Results.lean](Results.lean)**
 
 @import "Results.lean"
