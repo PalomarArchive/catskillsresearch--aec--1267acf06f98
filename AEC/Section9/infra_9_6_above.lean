@@ -32,8 +32,12 @@ Proof notes:
   boundary list, keep previous assignments fixed, pull target tests back to the source natural
   layout before using uniform testing, and include strong-submodel enumerations for the union
   arrow. No target-side natural-layout assumption is available.
-* Current status (Dec 12): the zero-dimensional branch below is proved; every positive dimension
-  remains open. -/
+* A verified dimension-one intermediate, `infra_9_6_one_upper`, extends the upper-layer axis
+  mark over the lower boundary arrow using Proposition 7.5. It does not yet construct the
+  amalgamating cube object and its two arrows, so it does not close the dimension-one case.
+* Current status: the zero-dimensional branch below is proved; positive-dimensional completion
+  remains open. In higher dimensions it must be proved together with joint boundary preservation,
+  using completion only at the preceding dimension. -/
 theorem infra_9_6_above (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] (n : ℕ) (C : CubeScheme K n)
     (hC : C.IsMarked) {B : SingleModelData K} {r : StationaryPrescription K _ B.scheme}
     {p : StationaryPrescription K _ C.W} (hIter : CubeScheme.IteratedIncrement B.scheme r n C p) :
