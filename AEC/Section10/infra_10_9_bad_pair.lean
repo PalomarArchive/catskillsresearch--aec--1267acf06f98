@@ -1,12 +1,18 @@
 module
 
-public import AEC.Section10.ResultsSupport
+public import AEC.Section10.infra_10_9_colimit
+public import AEC.Section10.infra_10_9_tower
+public import AEC.Section10.infra_10_9_compare
 
 /-!
 - result: Theorem 10.9 (No proper pair with unchanged points at one level)
 - source: AEC/Section10/text.md:130
 - step: There is a sufficiently large cardinal $ λ > λ_{0} $ such that there is no proper strong inclusion $ A <_{K} B $ of pointed models of size λ with P (A) = P (B).
 - excerpt: There is a sufficiently large cardinal $ λ > λ_{0} $ such that there is no proper strong inclusion $ A <_{K} B $ of pointed models of size λ with P (A) = P (B).
+- note: assembly of the three parts of the proof: the colimit `N` of size µ with at most λ
+  points (`infra_10_9_colimit`), the tower over `N` with more than λ points
+  (`infra_10_9_tower`), and pointed categoricity at µ identifying the two over `M₀`
+  (`infra_10_9_compare`).
 -/
 
 @[expose] public section
@@ -32,24 +38,14 @@ theorem infra_10_9_bad_pair (K : AbstractElementaryClass.{u}) [CategoricalUnboun
           K.Strong e.toEmbedding ∧ e.toEmbedding.comp N.copy = M.copy ∧
           #{x | InPointSet D N.M N.copy x} ≤ lam ∧
           lam < #{x | InPointSet D M.M M.copy x} := by
-  /- Proof notes for a later attempt:
-     * The paper first anchors tp(a/A) by a bounded named descriptor (Lemma 10.8);
-       `lemma_10_8` is proved: the names are an approximation list `c`, the descriptor is
-       `MajorityPrescribed K lam0 τ c gA a`, with existence/nonalgebraicity/uniqueness over
-       every matching `B` at `B`'s level, restriction, query matching, and recurrence.
-     * The finite marked iterations require Theorem 9.3, and the coherent
-       identifications of their faces require Theorem 9.8 (both proved).
-     * The main construction must build a compatible system indexed by finite
-       subsets, show each vertex has only the root's P-points, and take its
-       directed colimit. Distinct axis marks force size μ while preservation
-       and reflection of P keep the point set bounded by λ.
-     * The comparison model of size μ with more than λ points comes from
-       iterating free realizations; pointed categoricity over the named M₀
-       diagram then contradicts the colimit's small point set.
-     * These are missing construction/coherence steps, not a counterexample
-       to Theorem 10.9 under its paper hypotheses.
-  -/
-  sorry
+  obtain ⟨lam, hlam, hls, hcol⟩ := infra_10_9_colimit K D hD hD0
+  refine ⟨lam, hlam, hls, ?_⟩
+  intro A B f hf hfc hA hB hP hns
+  obtain ⟨μ, hlamμ, hμ, N, hN, hNP⟩ := hcol A B f hf hfc hA hB hP hns
+  obtain ⟨M, g, hg, hgc, hM, hMP⟩ := infra_10_9_tower K D hD hD0 hlam hμ hlamμ N hN
+  obtain ⟨e, he, hec⟩ :=
+    infra_10_9_compare K D hμ.mem_eligible (hlam.trans hlamμ) N M hN hM g hg hgc
+  exact ⟨N, M, e, he, hec, hNP, hMP⟩
 
 end
 end AEC
