@@ -286,8 +286,8 @@ private theorem boundary_factor_preserves_marks {K : AbstractElementaryClass.{u}
 theorem infra_9_7_above (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] (n : ℕ) (C : CubeScheme K n)
     (hC : C.IsMarked) {B : SingleModelData K} {r : StationaryPrescription K _ B.scheme}
     {p : StationaryPrescription K _ C.W} (hIter : CubeScheme.IteratedIncrement B.scheme r n C p) :
-    ∃ T, ∃ hT : Tail C.W.eligible T,
-      ∀ μ (hμ : μ ∈ T) (J : C.W.Object μ (Tail.mem hT hμ)) {α : Type u}
+    ∃ T, ∃ hT : EligibleSubclass C.W.eligible T,
+      ∀ μ (hμ : μ ∈ T) (J : C.W.Object μ (EligibleSubclass.mem_source hT hμ)) {α : Type u}
         (z : α → Occurrence K (cubeShape.{u} n) (C.W.asSystem _ J)) (σ : Cardinal.{u}),
         #α < μ → aleph0 ≤ σ → σ < μ →
         ∃ (β : Type u) (a : β → BoundaryElt (C.faces _ J)), #β < μ ∧
@@ -305,10 +305,9 @@ theorem infra_9_7_above (K : AbstractElementaryClass.{u}) [CategoricalUnbounded 
   have hR : EligibleSubclass C.W.eligible R := hT₁.inter hT₂
   let T := R ∩ Lim R
   have hTeligible : EligibleSubclass C.W.eligible T := hR.lim
-  let hTail : Tail C.W.eligible T := ⟨hTeligible.1, hTeligible.2.1⟩
-  refine ⟨T, hTail, ?_⟩
+  refine ⟨T, hTeligible, ?_⟩
   intro μ hμ J α z σ hα hAleph hσ
-  have hμeligible := Tail.mem hTail hμ
+  have hμeligible := EligibleSubclass.mem_source hTeligible hμ
   change μ ∈ R ∩ Lim R at hμ
   have hlim : sSup (R ∩ Set.Iio μ) = μ ∧ 0 < μ := hμ.2
   let χ := max #α σ

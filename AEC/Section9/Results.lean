@@ -490,7 +490,8 @@ theorem infra_9_8_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbound
     {p : StationaryPrescription K _ C.W} (hIter : CubeScheme.IteratedIncrement B.scheme r n C p) :
     ∃ T, ∃ hT : Tail C.W.eligible T,
       ∀ μ (hμ : μ ∈ T) (J Kf : C.W.Object μ (Tail.mem hT hμ))
-        (h : BoundaryMap K (C.faces _ J) (C.faces _ Kf)), IsBoundaryIso h →
+        (h : BoundaryMap K (C.faces _ J) (C.faces _ Kf)),
+        IsBoundaryIso h → h.PreservesMarks C →
         ∃ e : SystemArrow K (cubeShape.{u} n) (C.W.asSystem _ J) (C.W.asSystem _ Kf),
           C.W.IsStructIso (X := J) (Y := Kf) e ∧
           ∀ (s : Set (Fin n)) (hs : IsProper s) (x : ((C.faces _ J).obj s).carrier),
@@ -503,20 +504,29 @@ theorem infra_9_8_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbound
   exact infra_9_8_remaining K n C hC hIter
 /-- **Theorem 9.8** (Exact boundary lifting). For each finite `n`, at further sufficiently
 closed levels every boundary isomorphism `h : ∂J ≃ ∂K` between `C_n`-objects at the same level
-extends to an isomorphism `J ≃ K` onto the given target, preserving marks and named data.
+extends to an isomorphism `J ≃ K` onto the given target, preserving marks and named data. The
+boundary isomorphism is a family of isomorphisms in the projected marked schemes, so its face maps
+must preserve the proper-vertex marks (`BoundaryMap.PreservesMarks`).
 
-**Statement (restated, honest form, open):** `C` is the output of the iterated
+**Statement (restated, honest form):** `C` is the output of the iterated
 construction (`CubeScheme.IteratedIncrement`, Theorem 9.3), `J`, `Kf` are objects at one level
 of it, and the extension is a structural isomorphism of the scheme
 (`IsStructIso`, which carries the marks/names) agreeing with `h` on every proper projection.
 The former statement was about arbitrary face families and failed already on `0` axes
-(`AEC.Audit.theorem_9_8_arbitrary_false`). -/
+(`AEC.Audit.theorem_9_8_arbitrary_false`).
+
+Proof (`infra_9_8_above`, text.md:230-252): the back-and-forth invariant (BF) is `DesignatedC`
+for the boundary parameters; the empty match is Lemma 9.5; the extension step
+(`CubeScheme.exact_step`) uses the fixing data of Lemma 9.7, homogeneity, the completion of
+Theorem 9.6 and Proposition 6.3 on the boundary sorts (`designated_testing`); the alternating
+countable union is `exact_back_and_forth`. -/
 theorem theorem_9_8 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] (n : ℕ) (C : CubeScheme K n)
     (hC : C.IsMarked) {B : SingleModelData K} {r : StationaryPrescription K _ B.scheme}
     {p : StationaryPrescription K _ C.W} (hIter : CubeScheme.IteratedIncrement B.scheme r n C p) :
     ∃ T, ∃ hT : Tail C.W.eligible T,
       ∀ μ (hμ : μ ∈ T) (J Kf : C.W.Object μ (Tail.mem hT hμ))
-        (h : BoundaryMap K (C.faces _ J) (C.faces _ Kf)), IsBoundaryIso h →
+        (h : BoundaryMap K (C.faces _ J) (C.faces _ Kf)),
+        IsBoundaryIso h → h.PreservesMarks C →
         ∃ e : SystemArrow K (cubeShape.{u} n) (C.W.asSystem _ J) (C.W.asSystem _ Kf),
           C.W.IsStructIso (X := J) (Y := Kf) e ∧
           ∀ (s : Set (Fin n)) (hs : IsProper s) (x : ((C.faces _ J).obj s).carrier),
