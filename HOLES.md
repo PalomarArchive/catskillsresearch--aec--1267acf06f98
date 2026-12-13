@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-13T17:46:15Z\
-**`sorry` tokens in `AEC/`:** 21 · 11 open · 24 blocked · 0 idk · 1745 done + 71 provisional · 1851 nodes.
+**Updated:** 2026-12-13T18:47:43Z\
+**`sorry` tokens in `AEC/`:** 20 · 10 open · 24 blocked · 0 idk · 1749 done + 68 provisional · 1851 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,11 +18,9 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_9_7_above` | open | done |
-| `infra_9_7_assemble` | provisional | done |
-| `infra_9_7_remaining` | provisional | done |
-| `infra_9_8_above` | blocked | open |
-| `lemma_9_7` | provisional | done |
+| `infra_9_8_assemble` | provisional | done |
+| `infra_9_8_remaining` | provisional | done |
+| `theorem_9_8` | provisional | done |
 
 ## Open now
 
@@ -38,7 +36,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_12_2_step` | infra | Thm 12.2 one shape | `AEC/Section12/infra_12_2_step.lean` | State the boundary-diagram and inside-target extension substeps separately; start with the exact occurrence-tagged boundary invariant. |  |
 | `infra_12_3_above` | infra | Lem 12.3 above a threshold | `AEC/Section12/infra_12_3_above.lean` | Formalize the occurrence-tagged boundary-list conclusion before attempting the return-tree argument. |  |
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` | Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound. |  |
-| `infra_9_8_above` | infra | Thm 9.8 above a threshold | `AEC/Section9/infra_9_8_above.lean` | After Theorem 9.6 and Lemma 9.7 are available, formalize one back-and-forth step preserving all bounded boundary tests. |  |
 
 ## Blocked (IDK)
 
@@ -250,7 +247,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `theorem_8_6` | Thm 8.6 | `AEC/Section8/Results.lean` |  |
 | done | `theorem_9_3` | Thm 9.3 | `AEC/Section9/Results.lean` |  |
 | done | `theorem_9_6` | Thm 9.6 | `AEC/Section9/Results.lean` |  |
-| provisional | `theorem_9_8` | Thm 9.8 | `AEC/Section9/Results.lean` | `infra_9_8_assemble` |
+| done | `theorem_9_8` | Thm 9.8 | `AEC/Section9/Results.lean` |  |
 | done | `tpB_coherent_colors_formula2_demand` | Lemma 8.3: coherent colors with formulas on coordinates and increasing pairs, under the joint size/saturation demand | `AEC/Section8/HullColorsFormula83.lean` |  |
 
 ## All nodes by section
@@ -1749,13 +1746,13 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_9_7_main_construction` | infra | lemma_9_7: main construction or reduction from English |  |
 | done | `infra_9_7_remaining` | infra | Lem 9.7 fixing-list wrapper |  |
 | done | `infra_9_7_setup` | infra | lemma_9_7: setup / hypotheses / standing conventions |  |
-| open | `infra_9_8_above` | infra | Thm 9.8 above a threshold |  |
-| provisional | `infra_9_8_assemble` | infra | theorem_9_8 assemble | `infra_9_8_remaining` |
+| done | `infra_9_8_above` | infra | Thm 9.8 above a threshold |  |
+| done | `infra_9_8_assemble` | infra | theorem_9_8 assemble |  |
 | done | `infra_9_8_closure` | infra | theorem_9_8: closure / packaging into the stated conclusion |  |
 | done | `infra_9_8_coherence` | infra | theorem_9_8: coherence / arrows / diagrams |  |
 | done | `infra_9_8_key_estimate` | infra | theorem_9_8: key estimate / bound / isolation step |  |
 | done | `infra_9_8_main_construction` | infra | theorem_9_8: main construction or reduction from English |  |
-| provisional | `infra_9_8_remaining` | infra | infra_9_8_remaining: remaining hole upstream of infra_9_8_assemble | `infra_9_8_above` |
+| done | `infra_9_8_remaining` | infra | infra_9_8_remaining: remaining hole upstream of infra_9_8_assemble |  |
 | done | `infra_9_8_setup` | infra | theorem_9_8: setup / hypotheses / standing conventions |  |
 | done | `infra_9_cube_scheme` | infra | CubeScheme API |  |
 | done | `infra_9_projection` | infra | Scheme projection API (Prop 9.1 hypotheses) |  |
@@ -1765,7 +1762,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `proposition_9_1` | goal | Prop 9.1 |  |
 | done | `theorem_9_3` | goal | Thm 9.3 |  |
 | done | `theorem_9_6` | goal | Thm 9.6 |  |
-| provisional | `theorem_9_8` | goal | Thm 9.8 | `infra_9_8_assemble` |
+| done | `theorem_9_8` | goal | Thm 9.8 |  |
 
 ### Section 10
 
@@ -1911,7 +1908,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | provisional | `infra_10_8_remaining` | infra | infra_10_8_remaining: remaining hole upstream of infra_10_8_assemble | `infra_10_8_prescription` |
 | done | `infra_10_8_setup` | infra | lemma_10_8: setup / hypotheses / standing conventions |  |
 | provisional | `infra_10_9_assemble` | infra | theorem_10_9 assemble | `infra_10_9_remaining`, `lemma_10_8` |
-| blocked | `infra_10_9_bad_pair` | infra | 10.9 colimit versus many points | `infra_10_8_prescription`, `infra_9_8_remaining` |
+| blocked | `infra_10_9_bad_pair` | infra | 10.9 colimit versus many points | `infra_10_8_prescription` |
 | done | `infra_10_9_closure` | infra | theorem_10_9: closure / packaging into the stated conclusion |  |
 | done | `infra_10_9_coherence` | infra | theorem_10_9: coherence / arrows / diagrams |  |
 | done | `infra_10_9_iso_preserves_points` | infra | 10.9 isomorphisms preserve |P| |  |

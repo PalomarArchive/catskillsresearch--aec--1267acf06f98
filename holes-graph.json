@@ -1,27 +1,27 @@
 {
- "updated": "2026-12-13T17:46:15Z",
+ "updated": "2026-12-13T18:47:43Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 21,
- "doneCount": 1745,
+ "sorryCount": 20,
+ "doneCount": 1749,
  "counts": {
-  "open": 11,
+  "open": 10,
   "blocked": 24,
-  "provisional": 71,
-  "done": 1745,
+  "provisional": 68,
+  "done": 1749,
   "idk": 0
  },
  "goalCounts": {
   "open": 0,
   "blocked": 0,
-  "provisional": 22,
-  "done": 180,
+  "provisional": 21,
+  "done": 181,
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 11,
+  "open": 10,
   "blocked": 24,
-  "provisional": 49,
-  "done": 1565,
+  "provisional": 47,
+  "done": 1568,
   "idk": 0
  },
  "legend": {
@@ -45,27 +45,17 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_9_7_above",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_9_7_assemble",
+   "id": "infra_9_8_assemble",
    "from": "provisional",
    "to": "done"
   },
   {
-   "id": "infra_9_7_remaining",
+   "id": "infra_9_8_remaining",
    "from": "provisional",
    "to": "done"
   },
   {
-   "id": "infra_9_8_above",
-   "from": "blocked",
-   "to": "open"
-  },
-  {
-   "id": "lemma_9_7",
+   "id": "theorem_9_8",
    "from": "provisional",
    "to": "done"
   }
@@ -76,7 +66,7 @@
    "T2": 0,
    "T3": 0,
    "T4": 6,
-   "T5": 5
+   "T5": 4
   },
   "blocked": {
    "T1": 0,
@@ -9725,8 +9715,7 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_10_8_prescription",
-    "infra_9_8_remaining"
+    "infra_10_8_prescription"
    ],
    "declKind": "theorem",
    "deps": [
@@ -53340,7 +53329,7 @@
    "paper": "Lem 9.7 above a threshold",
    "sectionTitle": "Section 9",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
@@ -53630,16 +53619,16 @@
    "label": "Thm 9.8 above a threshold",
    "section": 9,
    "file": "AEC/Section9/infra_9_8_above.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
-   "detail": "A boundary isomorphism of two cubes extends to an isomorphism of the cubes.",
+   "detail": "Back-and-forth on the invariant (BF), which is DesignatedC for the boundary parameters and their images under h. Forth step (CubeScheme.exact_step): Lemma 9.7 fixing data, homogeneity, the Theorem 9.6 completion and Proposition 6.3 on the boundary sorts (designated_testing); back step via the inverse boundary isomorphism; the alternating countable union is exact_back_and_forth. The boundary isomorphism carries the Definition 9.4 mark clause (BoundaryMap.PreservesMarks), which is necessary.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Thm 9.8 above a threshold",
    "sectionTitle": "Section 9",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
@@ -53650,7 +53639,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -53666,17 +53654,16 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2,
-   "startStep": "After Theorem 9.6 and Lemma 9.7 are available, formalize one back-and-forth step preserving all bounded boundary tests."
+   "column": 2
   },
   {
    "id": "infra_9_8_assemble",
    "label": "theorem_9_8 assemble",
    "section": 9,
    "file": "AEC/Section9/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Assemble English-step tips into theorem_9_8; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into theorem_9_8; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -53695,12 +53682,9 @@
     "infra_9_cube_scheme",
     "lemma_9_7"
    ],
-   "blockers": [
-    "infra_9_8_remaining"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -53860,9 +53844,9 @@
    "label": "infra_9_8_remaining: remaining hole upstream of infra_9_8_assemble",
    "section": 9,
    "file": "AEC/Section9/infra_9_8_remaining.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). §9.8 assemble residual; English steps not ported.",
+   "detail": "§9.8 assemble residual; English steps not ported.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -53871,9 +53855,7 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_9_8_above"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "difficulty": {
     "score": 50,
@@ -53893,7 +53875,6 @@
    "column": 1,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -57787,9 +57768,9 @@
    "label": "Thm 9.8",
    "section": 9,
    "file": "AEC/Section9/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Glue: theorem_9_8 := infra_9_8_assemble (no sorry on paper goal). RESTATED (grokbot_01 Phase 0.5), open with sorry. Old form false for arbitrary face families (AEC.Audit.theorem_9_8_arbitrary_false). Honest form: J, Kf objects at one level (tail) of a marked CubeScheme; boundary iso h extends to e with C.W.IsStructIso e (marks/names preserved) and e = h on proper projections. Blocked on lemma_9_7, theorem_9_6, Lemma 8.2.",
+   "detail": "Glue: theorem_9_8 := infra_9_8_assemble (no sorry on paper goal). RESTATED: J, Kf objects at one level (tail) of a marked CubeScheme; a mark-preserving boundary iso h (BoundaryMap.PreservesMarks, the Definition 9.4 mark clause) extends to e with C.W.IsStructIso e (marks/names preserved) and e = h on proper projections. Proved by the paper's back-and-forth (infra_9_8_above) from Lemma 9.5, Theorem 9.6, Lemma 9.7 and Proposition 6.3. Old form false for arbitrary face families (AEC.Audit.theorem_9_8_arbitrary_false).",
    "restated": true,
    "path": "main",
    "kind": "goal",
@@ -57802,12 +57783,9 @@
    "deps": [
     "infra_9_8_assemble"
    ],
-   "blockers": [
-    "infra_9_8_assemble"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
