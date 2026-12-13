@@ -2,6 +2,7 @@ module
 
 public import AEC.Section9.ResultsSupport
 public import AEC.Section9.infra_9_6_zero
+public import AEC.Section9.infra_9_6_one
 
 /-!
 - result: Theorem 9.6 (Amalgamated boundary completion)
@@ -32,11 +33,15 @@ Proof notes:
   boundary list, keep previous assignments fixed, pull target tests back to the source natural
   layout before using uniform testing, and include strong-submodel enumerations for the union
   arrow. No target-side natural-layout assumption is available.
-* A verified dimension-one intermediate, `infra_9_6_one_upper`, extends the upper-layer axis
-  mark over the lower boundary arrow using Proposition 7.5. It does not yet construct the
-  amalgamating cube object and its two arrows, so it does not close the dimension-one case.
-* Current status: the zero-dimensional branch below is proved; positive-dimensional completion
-  remains open. In higher dimensions it must be proved together with joint boundary preservation,
+  In particular, `general_65_testing_wellOrdered_designated` takes two full arrows from the
+  source presentation; using it directly on the boundary images would assume the missing
+  extension. One must first compactify the pulled-back requests over the source's designated
+  term sorts, using arbitrary-parameter compact placement.
+* Dimension one is closed by `infra_9_6_one`: Proposition 7.5 extends the upper-layer axis
+  mark over the lower boundary arrow, and `Increment.glue` constructs a permitted arrow into the
+  given target extending its entire (single-face) boundary.
+* Current status: dimensions zero and one are proved; completion in dimensions at least two
+  remains open. It must be proved together with joint boundary preservation,
   using completion only at the preceding dimension. -/
 theorem infra_9_6_above (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] (n : ℕ) (C : CubeScheme K n)
     (hC : C.IsMarked) {B : SingleModelData K} {r : StationaryPrescription K _ B.scheme}
@@ -50,13 +55,26 @@ theorem infra_9_6_above (K : AbstractElementaryClass.{u}) [CategoricalUnbounded 
           C.W.permitted (X := J) (Y := Star) toJ ∧ C.W.permitted (X := Kf) (Y := Star) toK ∧
           ∀ (s : Set (Fin n)) (hs : IsProper s) (x : ((C.faces _ J).obj s).carrier),
             toJ.onVertex ⟨s⟩ x = toK.onVertex ⟨s⟩ (h.onFace hs x) := by
-  refine ⟨C.W.eligible, ⟨fun _ h => h, hC.eligible.2.1⟩, ?_⟩
-  intro μ hμ J Kf h hm
   cases n with
   | zero =>
+    refine ⟨C.W.eligible, ⟨fun _ h => h, hC.eligible.2.1⟩, ?_⟩
+    intro μ hμ J Kf h hm
     exact infra_9_6_zero K C hIter μ hμ J Kf h
   | succ n =>
-    sorry
+    cases n with
+    | zero =>
+      cases hIter with
+      | succ prev working step lift iso tied =>
+        cases prev with
+        | zero root rootLift rootIso rootTied =>
+          obtain ⟨T, hT, H⟩ := infra_9_6_one _ step working rootTied _ working.eligible
+          refine ⟨T, ⟨hT.1, hT.2.1⟩, ?_⟩
+          intro μ hμ J Kf h hm
+          obtain ⟨f, hf, hext⟩ := H μ hμ (hT.1 hμ) J Kf h hm
+          exact ⟨Kf, f, SystemArrow.refl _, hf,
+            C.W.structural_iso _ _ _ (C.W.isStructIso_refl _), hext⟩
+    | succ n =>
+      sorry
 
 end
 end AEC

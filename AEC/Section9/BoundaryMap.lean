@@ -41,6 +41,17 @@ structure BoundaryMap (K : AbstractElementaryClass.{u}) {n : ℕ}
   compat : ∀ {s t : Set (Fin n)} (hs : IsProper s) (ht : IsProper t) (hst : s ⊆ t),
     (onFace ht).comp (J.incl hst) = (Kf.incl hst).comp (onFace hs)
 
+/-- Composition follows the `SystemArrow.comp` convention: first `f`, then `g`. -/
+def BoundaryMap.comp {K : AbstractElementaryClass.{u}} {n : ℕ}
+    {X Y Z : FaceFamily K n} (f : BoundaryMap K X Y) (g : BoundaryMap K Y Z) :
+    BoundaryMap K X Z where
+  onFace hs := (g.onFace hs).comp (f.onFace hs)
+  onFace_strong hs := K.strong_trans _ _ (f.onFace_strong hs) (g.onFace_strong hs)
+  compat hs ht hst := by
+    ext x
+    exact (congrArg (g.onFace ht) (DFunLike.congr_fun (f.compat hs ht hst) x)).trans
+      (DFunLike.congr_fun (g.compat hs ht hst) (f.onFace hs x))
+
 /-- A boundary map is a strong system arrow on the diagram of proper faces.
 
 This packages compatibility only; it does not assert that the arrow is permitted by any

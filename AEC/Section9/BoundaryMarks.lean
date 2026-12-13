@@ -50,6 +50,34 @@ def BoundaryMap.PreservesMarks (C : CubeScheme K n) {μ : Cardinal.{u}} {hμ : �
     C.markData.lab Kf (σ i).1 = C.markData.lab J i.1 ∧
       C.boundaryOcc Kf _ (h.onFace i.2 (C.markData.dat J i.1).2) = C.markData.dat Kf (σ i).1
 
+/-- Restrict a full cube arrow to its proper faces. -/
+def CubeScheme.boundaryMap (C : CubeScheme K n)
+    {μ ν : Cardinal.{u}} {hμ : μ ∈ C.W.eligible} {hν : ν ∈ C.W.eligible}
+    {X : C.W.Object μ hμ} {Y : C.W.Object ν hν}
+    (f : SystemArrow K _ (C.W.asSystem hμ X) (C.W.asSystem hν Y)) :
+    BoundaryMap K (C.faces hμ X) (C.faces hν Y) where
+  onFace := fun {s} _ => f.onVertex ⟨s⟩
+  onFace_strong := fun {s} _ => f.onVertex_strong ⟨s⟩
+  compat _ _ hst := f.comm hst
+
+theorem BoundaryMap.PreservesMarks.comp {C : CubeScheme K n}
+    {μ : Cardinal.{u}} {hμ : μ ∈ C.W.eligible} {X Y Z : C.W.Object μ hμ}
+    {f : BoundaryMap K (C.faces hμ X) (C.faces hμ Y)}
+    {g : BoundaryMap K (C.faces hμ Y) (C.faces hμ Z)}
+    (hf : f.PreservesMarks C) (hg : g.PreservesMarks C) :
+    (f.comp g).PreservesMarks C := by
+  obtain ⟨σ, hσ⟩ := hf
+  obtain ⟨τ, hτ⟩ := hg
+  refine ⟨σ.trans τ, fun i => ⟨(hτ (σ i)).1.trans (hσ i).1, ?_⟩⟩
+  have move : ∀ (o : Occurrence K _ (C.W.asSystem hμ X)) (hp : IsProper o.1.down)
+      (o' : Occurrence K _ (C.W.asSystem hμ Y)) (hp' : IsProper o'.1.down),
+      C.boundaryOcc Y _ (f.onFace hp o.2) = o' →
+      C.boundaryOcc Z _ ((f.comp g).onFace hp o.2) =
+        C.boundaryOcc Z _ (g.onFace hp' o'.2) := by
+    rintro o hp o' hp' rfl
+    rfl
+  exact (move _ i.2 _ (σ i).2 (hσ i).2).trans (hτ (σ i)).2
+
 theorem CubeScheme.IsMarked.label_injective {C : CubeScheme K n} (hC : C.IsMarked)
     {μ : Cardinal.{u}} {hμ : μ ∈ C.W.eligible} (X : C.W.Object μ hμ) :
     Function.Injective (C.markData.lab X) := by
@@ -111,6 +139,16 @@ theorem BoundaryMap.preservesMarks_of_completion (C : CubeScheme K n)
   have := (hσK (σK.symm (σJ i.1))).1
   rw [Equiv.apply_symm_apply] at this
   rw [← this, (hσJ i.1).1]
+
+theorem CubeScheme.boundaryMap_preservesMarks (C : CubeScheme K n)
+    {μ : Cardinal.{u}} {hμ : μ ∈ C.W.eligible} {X Y : C.W.Object μ hμ}
+    (f : SystemArrow K _ (C.W.asSystem hμ X) (C.W.asSystem hμ Y))
+    (hf : C.markData.Preserves f) : (C.boundaryMap f).PreservesMarks C := by
+  apply BoundaryMap.preservesMarks_of_completion C (C.boundaryMap f)
+    f (SystemArrow.refl _) hf
+  · exact ⟨Equiv.refl _, fun _ => ⟨rfl, rfl⟩⟩
+  · intro s hs x
+    rfl
 
 end
 end AEC

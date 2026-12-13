@@ -271,6 +271,50 @@ theorem axisMark_boundary_map
   refine ⟨hproperJ, ?_⟩
   simpa [dJ, dK] using hocc
 
+/-- The newest mark, read in the predecessor cube, lies at its root and is carried
+positionally by the induced upper boundary map when that root is proper. -/
+theorem axisMark_upper_boundary_map
+    {W : WorkingScheme K oneVertexShape} {r : StationaryPrescription K _ W}
+    (it : CubeScheme.IteratedIncrement W r n C p) (step : Increment C D p)
+    (hD : D.IsMarked) {μ : Cardinal.{u}} {hμ : μ ∈ D.W.eligible}
+    (J Kf : D.W.Object μ hμ)
+    (h : BoundaryMap K (D.faces hμ J) (D.faces hμ Kf))
+    (hm : h.PreservesMarks D) (hn : 0 < n)
+    (i : (p.assign (step.lower.levels hμ) (step.lower.obj J)).idx) :
+    ∃ hp : IsProper ((step.axis J).mark i).1.down,
+      (⟨((step.axis J).mark i).1,
+        (Layer.upperBoundaryMap (L := step.upper) J Kf h).onFace hp
+          ((step.axis J).mark i).2⟩ :
+        Occurrence K _ (C.W.asSystem (step.upper.levels hμ) (step.upper.obj Kf))) =
+        (step.axis Kf).mark
+          (((p.arity _ (step.lower.obj J)).trans (p.arity _ (step.lower.obj Kf)).symm) i) := by
+  obtain ⟨pos, rfl⟩ := (p.arity _ (step.lower.obj J)).symm.surjective i
+  let i := (p.arity _ (step.lower.obj J)).symm pos
+  have hv := sameGaloisType_vertex
+    (t := asTuple (step.axis J).incl (step.axis J).permitted (step.axis J).mark)
+    (q := p.assign _ (step.lower.obj J))
+    (Equiv.refl _) (Equiv.refl _) (step.axis J).realizes i
+  have hroot := it.assignment_vertex_empty μ (step.lower.levels hμ) (step.lower.obj J) pos
+  change ((step.axis J).mark i).1 = ((p.assign _ (step.lower.obj J)).val i).1 at hv
+  have hzero : ((step.axis J).mark i).1 = ⟨∅⟩ := by
+    exact hv.trans hroot
+  have hp : IsProper ((step.axis J).mark i).1.down := by
+    rw [hzero]
+    change IsProper (∅ : Set (Fin n))
+    intro he
+    have hmem : (⟨0, hn⟩ : Fin n) ∈ (∅ : Set (Fin n)) := by rw [he]; trivial
+    exact Set.notMem_empty _ hmem
+  obtain ⟨hd, hval⟩ := step.axisMark_boundary_map it hD J Kf h hm hn pos
+  have hp' : IsProper (step.upper.vmap ⟨((step.axis J).mark i).1.down⟩).down := by
+    rw [step.upper.face]
+    exact (layerFace_upper_proper_iff _).2 hp
+  have move := step.upper.boundaryOcc_pullOcc h ((step.axis J).mark i) hp'
+    _ (step.mark_axis J i).1 hd
+  refine ⟨hp, step.upper.pullOcc_injective Kf ?_⟩
+  simpa only [i, Layer.upperBoundaryMap, Layer.inducedBoundaryMap,
+    Equiv.trans_apply, Equiv.apply_symm_apply] using
+    move.symm.trans (hval.trans (step.mark_axis Kf _).1)
+
 /-- A layer arrow that matches `f` vertexwise carries pulled-back occurrences along `f`. -/
 theorem _root_.AEC.CubeScheme.Layer.mapOcc_pullOcc {upper : Bool} (L : Layer D C upper)
     {μ ν : Cardinal.{u}} {hμ : μ ∈ D.W.eligible} {hν : ν ∈ D.W.eligible}

@@ -66,7 +66,27 @@ private theorem joint_succ (K : AbstractElementaryClass.{u}) [CategoricalUnbound
     (prev : CubeScheme.IteratedIncrement B.scheme r (m + 1) C p) (working : C.IsMarked)
     (step : CubeScheme.Increment C D p)
     (lift : step.lower.toSchemeProjection.LiftsPrescription q p)
-    (iso : q.CommutesWithIso) (tied : q.TiedAlongGeneral) (hD : D.IsMarked) :
+    (iso : q.CommutesWithIso) (tied : q.TiedAlongGeneral) (hD : D.IsMarked)
+    (typeClaim : ∃ T, EligibleSubclass D.W.eligible T ∧
+      ∀ μ (hμ : μ ∈ D.W.eligible), μ ∈ T → ∀ (J Kf : D.W.Object μ hμ)
+        (h : BoundaryMap K (D.faces hμ J) (D.faces hμ Kf)) (hm : h.PreservesMarks D)
+        {ι : Type u} (v : ι → BoundaryElt (C.faces (step.upper.levels hμ) (step.upper.obj J))),
+        #ι < μ →
+        SameGaloisType
+          (asTuple (step.axis J).pair.incl (step.axis J).pair.incl_arrow
+            (Sum.elim (fun i => C.boundaryOcc (step.upper.obj J) (v i).1.1 (v i).2)
+              (step.axis J).pair.b))
+          (markedJointOver (step.axis J).pair (step.axis Kf).pair
+            (CubeScheme.Layer.lowerSystemArrow (L := step.lower) J Kf h)
+            (step.lower_permitted working h hm)
+            ((step.axis J).pair.realEq.trans
+              (((p.arity (step.axis J).pair.hμ (step.axis J).pair.X).trans
+                (p.arity (step.axis Kf).pair.hμ (step.axis Kf).pair.X).symm).trans
+                (step.axis Kf).pair.realEq.symm))
+            (fun i => C.boundaryOcc (step.upper.obj Kf) (v i).1.1
+              ((CubeScheme.Layer.upperBoundaryMap (L := step.upper) J Kf h).onFace
+                (v i).1.2 (v i).2)))
+          (Equiv.refl _) (Equiv.refl _)) :
     ∃ T, EligibleSubclass D.W.eligible T ∧
       ∀ μ (hμ : μ ∈ D.W.eligible), μ ∈ T → ∀ (J Kf : D.W.Object μ hμ)
         (h : BoundaryMap K (D.faces hμ J) (D.faces hμ Kf)), h.PreservesMarks D →
@@ -79,7 +99,7 @@ private theorem joint_succ (K : AbstractElementaryClass.{u}) [CategoricalUnbound
     working.componentwiseIso working.eligible
   obtain ⟨T2, hT2, HTR⟩ := infra_9_5_base_iso C.W p working.package hiso C.W.eligible
     working.eligible
-  obtain ⟨T3, hT3, HTC⟩ := infra_9_5_type_claim K prev working step lift iso tied hD
+  obtain ⟨T3, hT3, HTC⟩ := typeClaim
   have hC12 := (hT1.inter hT2).inter step.levels
   have hD12 : EligibleSubclass D.W.eligible ((T1 ∩ T2) ∩ D.W.eligible) :=
     ⟨fun μ hμ => hμ.2, hC12.2.1, hC12.2.2⟩
@@ -167,6 +187,23 @@ private theorem joint_succ (K : AbstractElementaryClass.{u}) [CategoricalUnbound
     subst hoi
     exact hmap ⟨i, hi⟩
 
+/-- **Lemma 9.5 in dimension two**, independently of the higher-dimensional hole. -/
+theorem infra_9_5_joint_two (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+    (C : CubeScheme K 2) (hC : C.IsMarked) {B : SingleModelData K}
+    {r : StationaryPrescription K _ B.scheme} {p : StationaryPrescription K _ C.W}
+    (hIter : CubeScheme.IteratedIncrement B.scheme r 2 C p) :
+    ∃ T, EligibleSubclass C.W.eligible T ∧
+      ∀ μ (hμ : μ ∈ C.W.eligible), μ ∈ T → ∀ (J Kf : C.W.Object μ hμ)
+        (h : BoundaryMap K (C.faces hμ J) (C.faces hμ Kf)), h.PreservesMarks C →
+        ∀ {α : Type u} (xs : α → BoundaryElt (C.faces hμ J)), #α < μ →
+          C.W.DiagramEq (X := J) (Y := Kf)
+            (fun i => C.boundaryOcc J (xs i).1.1 (xs i).2)
+            (fun i => C.boundaryOcc Kf (xs i).1.1 (h.onFace (xs i).1.2 (xs i).2)) := by
+  cases hIter with
+  | succ prev working step lift iso tied =>
+    exact joint_succ K prev working step lift iso tied hC
+      (infra_9_5_type_claim_two K prev working step hC)
+
 /-- **Lemma 9.5, joint form.** `C_n` is the output of the iterated construction
 (`CubeScheme.IteratedIncrement`), the boundary map consists of compatible strong face maps
 preserving the marks at proper vertices (`BoundaryMap.PreservesMarks`, Definition 9.4 with the
@@ -178,6 +215,8 @@ Proof notes:
 * `n = 0` is vacuous (`C_0` has no proper faces); `n = 1` is `infra_9_5_joint_one`, via the
   increment's `lower_comparison`, the induced lower arrow `Layer.lowerSystemArrow`, and `C_0`
   having no marks.
+* `n = 2` is also proved independently by `infra_9_5_joint_two`: the predecessor's boundary
+  is retained by its lower projection, so Proposition 9.1 supplies the type claim.
 * `n = m + 2` is `joint_succ` above. It has no local `sorry`: it splits the list into lower-layer
   entries and upper-layer entries, and combines the type claim `infra_9_5_type_claim`
   (text.md:157), base homogeneity with a prescribed partial map (`infra_9_5_base_iso`), pointed
@@ -220,6 +259,7 @@ theorem infra_9_5_joint_above (K : AbstractElementaryClass.{u}) [CategoricalUnbo
       cases hIter with
       | succ prev working step lift iso tied =>
         obtain ⟨T, hT, H⟩ := joint_succ K prev working step lift iso tied hC
+          (infra_9_5_type_claim K prev working step lift iso tied hC)
         exact ⟨T, ⟨hT.1, hT.2.1⟩,
           fun μ hμ J Kf h hm α xs hα => H μ (hT.1 hμ) hμ J Kf h hm xs hα⟩
 

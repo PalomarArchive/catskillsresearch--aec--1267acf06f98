@@ -2,6 +2,7 @@ module
 
 public import AEC.Section9.ResultsSupport
 public import AEC.Section9.MarkLayout
+public import AEC.Section9.IncrementGlue
 public import AEC.Section7.general_proposition_7_5_scheme_embed
 public import AEC.Section7.infra_79s_m76_restrict
 
@@ -138,6 +139,64 @@ theorem infra_9_6_one_upper
         simpa [tK', tK, TupleOver.restrict, TupleOver.reindex, pX, pX', g] using hTarget)
   refine ⟨f, hf, ?_, hmark⟩
   exact hcomm
+
+/-- Complete a one-axis boundary map in the given target itself. The upper-layer extension
+and the prescribed lower arrow form a marked-pair arrow, so the increment glue applies. -/
+theorem infra_9_6_one
+    {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K]
+    {C : CubeScheme K 0} (p : StationaryPrescription K _ C.W)
+    {D : CubeScheme K 1} (step : CubeScheme.Increment C D p)
+    (working : C.IsMarked) (hTA : p.TiedAlongGeneral)
+    (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass C.W.eligible T5) :
+    ∃ T, EligibleSubclass D.W.eligible T ∧
+      ∀ μ, μ ∈ T → ∀ (hD : μ ∈ D.W.eligible)
+        (J Kf : D.W.Object μ hD)
+        (h : BoundaryMap K (D.faces hD J) (D.faces hD Kf)),
+        h.PreservesMarks D →
+        ∃ f : SystemArrow K (cubeShape.{u} 1) (D.W.asSystem hD J) (D.W.asSystem hD Kf),
+          D.W.permitted (X := J) (Y := Kf) f ∧
+          ∀ (s : Set (Fin 1)) (hs : IsProper s) (x : ((D.faces hD J).obj s).carrier),
+            f.onVertex ⟨s⟩ x = h.onFace hs x := by
+  obtain ⟨T, hT, H⟩ :=
+    infra_9_6_one_upper p step working hTA working.package T5 hT5
+  have hTD := hT.inter step.levels
+  refine ⟨T ∩ D.W.eligible, ⟨fun _ h => h.2, hTD.2⟩, ?_⟩
+  intro μ hμ hD J Kf h hm
+  obtain ⟨f, hf, hc, hb⟩ := H μ hμ.1 hD J Kf h hm
+  let a : MarkedArrow K _ C.W p (step.axis J).pair (step.axis Kf).pair :=
+    { onX := CubeScheme.Layer.lowerSystemArrow (L := step.lower) J Kf h
+      onY := f
+      onX_arrow := step.lower_permitted working h hm
+      onY_arrow := hf
+      comm := hc
+      markMap := (p.arity _ (step.lower.obj J)).trans (p.arity _ (step.lower.obj Kf)).symm
+      preserves_mark := hb }
+  let g : step.LayerArrows J Kf := fun b => match b with | false => a.onX | true => a.onY
+  have hv : step.VerticalComm g := by
+    intro s y
+    exact DFunLike.congr_fun (congrArg (fun z => z.onVertex s) hc) y
+  refine ⟨step.glue g hv, step.glue_permitted a rfl hv, ?_⟩
+  intro s hs x
+  have hface : step.lower.vmap (⟨∅⟩ : (cubeShape.{u} 0).Vertex) = ⟨s⟩ := by
+    apply ULift.ext
+    rw [step.lower.face, IsProper.fin_one_eq_empty hs]
+    simp [CubeScheme.layerFace]
+  have hlow : ∀ (v : (cubeShape.{u} 0).Vertex) (y),
+      (step.glue g hv).onVertex (step.lower.vmap v) y =
+        h.onFace (step.lower.lower_vmap_proper v) y := by
+    intro v y
+    apply (step.lower.iso Kf v).injective
+    refine (step.glue_lower g hv v y).trans ?_
+    change step.lower.iso Kf v
+        (h.onFace _ ((step.lower.iso J v).symm (step.lower.iso J v y))) = _
+    rw [Language.Equiv.symm_apply_apply]
+  have hlow' : ∀ (w : (cubeShape.{u} 1).Vertex)
+      (hw : step.lower.vmap (⟨∅⟩ : (cubeShape.{u} 0).Vertex) = w)
+      (hp : IsProper w.down) (y),
+      (step.glue g hv).onVertex w y = h.onFace hp y := by
+    rintro w rfl hp y
+    exact hlow _ y
+  exact hlow' ⟨s⟩ hface hs x
 
 end
 end AEC
