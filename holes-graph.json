@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-13T13:33:56Z",
+ "updated": "2026-12-13T13:54:18Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 24,
- "doneCount": 1726,
+ "doneCount": 1729,
  "counts": {
   "open": 12,
   "blocked": 26,
   "provisional": 79,
-  "done": 1726,
+  "done": 1729,
   "idk": 0
  },
  "goalCounts": {
@@ -21,7 +21,7 @@
   "open": 12,
   "blocked": 26,
   "provisional": 54,
-  "done": 1550,
+  "done": 1553,
   "idk": 0
  },
  "legend": {
@@ -45,9 +45,19 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_9_5_joint_above",
-   "from": "open",
-   "to": "provisional"
+   "id": "infra_9_5_type_claim_two",
+   "from": null,
+   "to": "done"
+  },
+  {
+   "id": "infra_9_5_joint_two",
+   "from": null,
+   "to": "done"
+  },
+  {
+   "id": "infra_9_6_one",
+   "from": null,
+   "to": "done"
   }
  ],
  "difficultyCounts": {
@@ -52683,12 +52693,12 @@
     "infra_9_5_type_claim"
    ],
    "idk": false,
-   "startStep": "Dimensions 0 and 1 are proved. For n = m + 2, joint_succ proves the case from infra_9_5_type_claim + infra_9_5_base_iso + pointed Lemma 8.2 + Increment.boundary_diagram_of_markedArrow; no local sorry. Close infra_9_5_type_claim.",
+   "startStep": "Dimensions 0, 1 and 2 are proved independently; infra_9_5_joint_two is axiom-clean. For n >= 3, joint_succ reduces the case to infra_9_5_type_claim + infra_9_5_base_iso + pointed Lemma 8.2 + Increment.boundary_diagram_of_markedArrow. Close the higher-dimensional type claim in the paired 9.5/9.6 induction.",
    "difficulty": {
     "score": 40,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "No local sorry: n = 0, 1 proved and n >= 2 reduced (joint_succ) to infra_9_5_type_claim, the only sorry in its closure.",
+    "reason": "No local sorry: dimensions 0, 1 and 2 are independently proved. Dimensions >= 3 reduce to infra_9_5_type_claim, the only sorry in its closure.",
     "features": {
      "hardDeclaredDeps": 1,
      "sorryAxInAxioms": true,
@@ -52734,12 +52744,39 @@
    "declKind": "theorem"
   },
   {
+   "id": "infra_9_5_joint_two",
+   "label": "Lem 9.5 joint at n = 2",
+   "section": 9,
+   "file": "AEC/Section9/infra_9_5_joint_above.lean",
+   "path": "main",
+   "detail": "Every mark-preserving boundary map of a two-axis iterated increment preserves all bounded joint boundary diagrams, including cross-face equalities. Applies the axiom-clean two-axis type claim through base-isomorphism replacement, pointed Lemma 8.2 and increment gluing.",
+   "sorryCount": 0,
+   "startStep": "DONE: independent theorem infra_9_5_joint_two has no sorryAx in its dependency closure.",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lem 9.5 joint at n = 2",
+   "sectionTitle": "Section 9",
+   "verified": false,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "status": "done",
+   "deps": [
+    "infra_9_5_type_claim_two"
+   ],
+   "blockers": []
+  },
+  {
    "id": "infra_9_5_type_claim",
    "label": "Lem 9.5 succ: type claim over X⁻",
    "section": 9,
    "file": "AEC/Section9/infra_9_5_type_claim.lean",
    "path": "main",
-   "detail": "For a mark-preserving boundary map of D = C^b, the type over X⁻ of a bounded upper boundary tuple with b⁻ equals the restriction along e of the type of its image with b⁺ (text.md:101).",
+   "detail": "For a mark-preserving boundary map of D = C^b, the type over X⁻ of a bounded upper boundary tuple with b⁻ equals the restriction along e of the type of its image with b⁺ (text.md:101). The two-axis case is proved independently; the admitted branch now has at least three axes. ReturnTree.lean supplies verified conditional splits, marked same-level boundary unions and the final orbit bound, but not the transfinite tree.",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lem 9.5 succ: type claim over X⁻",
@@ -52752,12 +52789,12 @@
    "status": "open",
    "deps": [],
    "idk": false,
-   "startStep": "Prove the return-tree argument from completion at dimension m + 1, as one paired induction with infra_9_6_above on the IteratedIncrement witness. Separating delta_0 from delta_1 at every split yields more than chi orbits over a parameter list of size at most chi, contradicting lemma_6_1.",
+   "startStep": "First obtain completion in dimension two from the verified infra_9_5_joint_two via condition (C) and source-layout pullback compactification. Then construct the transfinite return tree in the paired induction, using CubeScheme.returnSplit, boundary_chain_union and returnTree_orbit_bound. Still required: node/leaf cardinal bounds, coherent scheduling, leaf installation and first-divergence separation. Do not assume full maps of both children or completion at the current dimension.",
    "difficulty": {
     "score": 125,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "Return-tree / orbit-counting argument (text.md:103-155): a tree of 2^eps branch worlds in C_{m+1} with boundary-only accumulator maps, unions at limits, completion (Thm 9.6) at dimension m+1 at every split and at the leaves, then Lemma 6.1 orbit count. Needs the paired 9.5/9.6 induction; no return-tree infrastructure exists yet.",
+    "reason": "The two-axis case is proved; dimensions >= 3 still need the paired 9.5/9.6 induction. Conditional return splits, marked same-level boundary unions and the orbit bound are verified. Higher-dimensional completion, the transfinite tree and first-divergence separation remain unproved.",
     "features": {
      "hardDeclaredDeps": 1,
      "sorryAxInAxioms": true,
@@ -52772,6 +52809,31 @@
     "Quot.sound"
    ],
    "column": 1
+  },
+  {
+   "id": "infra_9_5_type_claim_two",
+   "label": "Lem 9.5: type claim at n = 2",
+   "section": 9,
+   "file": "AEC/Section9/infra_9_5_type_claim.lean",
+   "path": "main",
+   "detail": "The one-axis predecessor boundary lies entirely in the retained lower layer. Proposition 9.1 reflects its projected type equality over the full predecessor base; positional upper-boundary transport includes the axis mark.",
+   "sorryCount": 0,
+   "startStep": "DONE: proved independently of the higher-dimensional admission; axiom audit uses only propext, Classical.choice and Quot.sound.",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lem 9.5: type claim at n = 2",
+   "sectionTitle": "Section 9",
+   "verified": false,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "status": "done",
+   "deps": [],
+   "blockers": []
   },
   {
    "id": "infra_9_6_above",
@@ -52806,7 +52868,7 @@
     "score": 76,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "A boundary map between two cubes completes to arrows into a common object.",
+    "reason": "Dimensions zero and one are proved. For dimensions >= 2, derive completion from joint diagrams by condition (C), arbitrary-parameter compact placement, source-layout pullback testing and strong-submodel exhaustion.",
     "features": {
      "hardDeclaredDeps": 0,
      "sorryAxInAxioms": true,
@@ -52815,7 +52877,7 @@
     }
    },
    "column": 1,
-   "startStep": "Dimension 0 is proved. At n = 1, infra_9_6_one_upper gives a permitted upper-layer embedding matching the axis mark. Assemble it with the lower boundary arrow and verify cube permission and boundary agreement. For higher dimensions, use joint 9.5 in the paired induction to maintain condition (C): pull bounded tests back to the source layout, fix previous assignments, and include strong-submodel enumerations for the union arrows."
+   "startStep": "Dimensions 0 and 1 are proved; infra_9_6_one glues the upper-layer extension into a full permitted arrow extending the boundary in the given target. Next derive completion in dimension two from infra_9_5_joint_two. Maintain condition (C) by arbitrary-parameter compact placement and source-layout pullback testing; designated testing currently requires full arrows from the source chart, so it cannot be applied directly to boundary images. Fix previous assignments and include strong-submodel enumerations for the union arrow."
   },
   {
    "id": "infra_9_6_assemble",
@@ -53005,12 +53067,39 @@
    "column": 20
   },
   {
+   "id": "infra_9_6_one",
+   "label": "Thm 9.6: full boundary completion at n = 1",
+   "section": 9,
+   "file": "AEC/Section9/infra_9_6_one.lean",
+   "path": "main",
+   "detail": "At a refined eligible class, the upper-layer extension and lower boundary arrow glue to a full permitted arrow into the given target, agreeing with the entire one-axis boundary. Integrated into the n = 1 branch of infra_9_6_above.",
+   "sorryCount": 0,
+   "startStep": "DONE: infra_9_6_one has no sorryAx in its dependency closure.",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Thm 9.6: full boundary completion at n = 1",
+   "sectionTitle": "Section 9",
+   "verified": false,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "status": "done",
+   "deps": [
+    "infra_9_6_one_upper"
+   ],
+   "blockers": []
+  },
+  {
    "id": "infra_9_6_one_upper",
    "label": "Thm 9.6: upper-layer embedding at n = 1",
    "section": 9,
    "file": "AEC/Section9/infra_9_6_one.lean",
    "path": "main",
-   "detail": "Proposition 7.5 gives a permitted embedding of the upper layers over the lower boundary map, sending the source axis mark to the target mark in prescription order. This does not yet give a full cube arrow.",
+   "detail": "Proposition 7.5 gives a permitted embedding of the upper layers over the lower boundary map, sending the source axis mark to the target mark in prescription order. The full cube arrow is now constructed by infra_9_6_one using Increment.glue.",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Thm 9.6: upper-layer embedding at n = 1",
@@ -71276,6 +71365,18 @@
    "note": "joint_succ proves n = m + 2 from the type claim (text.md:101); it is the only sorry in the closure."
   },
   {
+   "from": "infra_9_5_type_claim_two",
+   "to": "infra_9_5_joint_two",
+   "kind": "hard",
+   "note": "The independent two-axis joint lemma uses the verified two-axis type claim."
+  },
+  {
+   "from": "infra_9_6_one_upper",
+   "to": "infra_9_6_one",
+   "kind": "hard",
+   "note": "Increment.glue assembles the upper-layer embedding with the prescribed lower arrow."
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -71429,10 +71530,10 @@
    "note": "Base case n = 0 of the completion."
   },
   {
-   "from": "infra_9_6_one_upper",
+   "from": "infra_9_6_one",
    "to": "infra_9_6_above",
    "kind": "soft",
-   "note": "Supplies the upper-layer map for the dimension-one case, not the completed cube arrow."
+   "note": "Verified complete n = 1 case; the same-level target itself suffices."
   },
   {
    "from": "infra_9_5_joint_one",
@@ -71445,6 +71546,18 @@
    "to": "infra_9_3_succ",
    "kind": "soft",
    "note": "The successor construction must now also supply the Increment mark-layout fields (markLabel, markIdx, mark_lower/upper/axis)."
+  },
+  {
+   "from": "infra_9_5_joint_two",
+   "to": "infra_9_5_joint_above",
+   "kind": "soft",
+   "note": "Independent, axiom-clean n = 2 case of the joint lemma."
+  },
+  {
+   "from": "infra_9_5_type_claim_two",
+   "to": "infra_9_5_type_claim",
+   "kind": "soft",
+   "note": "Closes the m = 0 branch; the remaining admission has at least three axes."
   },
   {
    "from": "infra_9_6_above",

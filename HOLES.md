@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-13T13:33:56Z\
-**`sorry` tokens in `AEC/`:** 24 · 12 open · 26 blocked · 0 idk · 1726 done + 79 provisional · 1843 nodes.
+**Updated:** 2026-12-13T13:54:18Z\
+**`sorry` tokens in `AEC/`:** 24 · 12 open · 26 blocked · 0 idk · 1729 done + 79 provisional · 1846 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,9 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_9_5_joint_above` | open | provisional |
+| `infra_9_5_type_claim_two` | None | done |
+| `infra_9_5_joint_two` | None | done |
+| `infra_9_6_one` | None | done |
 
 ## Open now
 
@@ -34,8 +36,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_12_2_step` | infra | Thm 12.2 one shape | `AEC/Section12/infra_12_2_step.lean` | State the boundary-diagram and inside-target extension substeps separately; start with the exact occurrence-tagged boundary invariant. |  |
 | `infra_12_3_above` | infra | Lem 12.3 above a threshold | `AEC/Section12/infra_12_3_above.lean` | Formalize the occurrence-tagged boundary-list conclusion before attempting the return-tree argument. |  |
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` | Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound. |  |
-| `infra_9_5_type_claim` | infra | Lem 9.5 succ: type claim over X⁻ | `AEC/Section9/infra_9_5_type_claim.lean` | Prove the return-tree argument from completion at dimension m + 1, as one paired induction with infra_9_6_above on the IteratedIncrement witness. Separating delta_0 from delta_1 at every split yields more than chi orbits over a parameter list of size at most chi, contradicting lemma_6_1. |  |
-| `infra_9_6_above` | infra | Thm 9.6 above a threshold | `AEC/Section9/infra_9_6_above.lean` | Dimension 0 is proved. At n = 1, infra_9_6_one_upper gives a permitted upper-layer embedding matching the axis mark. Assemble it with the lower boundary arrow and verify cube permission and boundary agreement. For higher dimensions, use joint 9.5 in the paired induction to maintain condition (C): pull bounded tests back to the source layout, fix previous assignments, and include strong-submodel enumerations for the union arrows. |  |
+| `infra_9_5_type_claim` | infra | Lem 9.5 succ: type claim over X⁻ | `AEC/Section9/infra_9_5_type_claim.lean` | First obtain completion in dimension two from the verified infra_9_5_joint_two via condition (C) and source-layout pullback compactification. Then construct the transfinite return tree in the paired induction, using CubeScheme.returnSplit, boundary_chain_union and returnTree_orbit_bound. Still required: node/leaf cardinal bounds, coherent scheduling, leaf installation and first-divergence separation. Do not assume full maps of both children or completion at the current dimension. |  |
+| `infra_9_6_above` | infra | Thm 9.6 above a threshold | `AEC/Section9/infra_9_6_above.lean` | Dimensions 0 and 1 are proved; infra_9_6_one glues the upper-layer extension into a full permitted arrow extending the boundary in the given target. Next derive completion in dimension two from infra_9_5_joint_two. Maintain condition (C) by arbitrary-parameter compact placement and source-layout pullback testing; designated testing currently requires full arrows from the source chart, so it cannot be applied directly to boundary images. Fix previous assignments and include strong-submodel enumerations for the union arrow. |  |
 
 ## Blocked (IDK)
 
@@ -1718,13 +1720,16 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_9_3_zero` | infra | 9.3 zero-axis marked scheme |  |
 | provisional | `infra_9_5_joint_above` | infra | Lem 9.5 joint, above a threshold | `infra_9_5_type_claim` |
 | done | `infra_9_5_joint_one` | infra | Lem 9.5 joint at n = 1 |  |
+| done | `infra_9_5_joint_two` | infra | Lem 9.5 joint at n = 2 |  |
 | open | `infra_9_5_type_claim` | infra | Lem 9.5 succ: type claim over X⁻ |  |
+| done | `infra_9_5_type_claim_two` | infra | Lem 9.5: type claim at n = 2 |  |
 | open | `infra_9_6_above` | infra | Thm 9.6 above a threshold |  |
 | provisional | `infra_9_6_assemble` | infra | theorem_9_6 assemble | `infra_9_6_remaining` |
 | done | `infra_9_6_closure` | infra | theorem_9_6: closure / packaging into the stated conclusion |  |
 | done | `infra_9_6_coherence` | infra | theorem_9_6: coherence / arrows / diagrams |  |
 | done | `infra_9_6_key_estimate` | infra | theorem_9_6: key estimate / bound / isolation step |  |
 | done | `infra_9_6_main_construction` | infra | theorem_9_6: main construction or reduction from English |  |
+| done | `infra_9_6_one` | infra | Thm 9.6: full boundary completion at n = 1 |  |
 | done | `infra_9_6_one_upper` | infra | Thm 9.6: upper-layer embedding at n = 1 |  |
 | provisional | `infra_9_6_remaining` | infra | infra_9_6_remaining: remaining hole upstream of infra_9_6_assemble | `infra_9_6_above` |
 | done | `infra_9_6_setup` | infra | theorem_9_6: setup / hypotheses / standing conventions |  |
