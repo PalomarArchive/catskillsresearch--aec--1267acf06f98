@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-13T12:31:24Z",
+ "updated": "2026-12-13T13:33:56Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 24,
  "doneCount": 1726,
  "counts": {
   "open": 12,
   "blocked": 26,
-  "provisional": 78,
+  "provisional": 79,
   "done": 1726,
   "idk": 0
  },
@@ -20,7 +20,7 @@
  "subgoalCounts": {
   "open": 12,
   "blocked": 26,
-  "provisional": 53,
+  "provisional": 54,
   "done": 1550,
   "idk": 0
  },
@@ -45,9 +45,9 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_9_6_one_upper",
-   "from": null,
-   "to": "done"
+   "id": "infra_9_5_joint_above",
+   "from": "open",
+   "to": "provisional"
   }
  ],
  "difficultyCounts": {
@@ -52663,34 +52663,37 @@
    "label": "Lem 9.5 joint, above a threshold",
    "section": 9,
    "file": "AEC/Section9/infra_9_5_joint_above.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "A mark-preserving boundary map between same-level C_n-objects preserves the diagrams of bounded lists drawn from any proper faces, including cross-face equalities.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). A mark-preserving boundary map between same-level C_n-objects preserves the diagrams of bounded lists drawn from any proper faces, including cross-face equalities.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lem 9.5 joint, above a threshold",
    "sectionTitle": "Section 9",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_9_5_type_claim"
+   ],
    "deps": [
     "fid_95_joint_boundary",
-    "fid_96_mark_placement"
+    "fid_96_mark_placement",
+    "infra_9_5_type_claim"
    ],
    "idk": false,
-   "startStep": "Dimensions 0 and 1 and positionwise axis-mark transport are proved. For n = m + 1 with m >= 1, use completion at m to construct one return-tree split over a common test tuple. Keep full arrows on individual branches but only compatible boundary maps in the common accumulator.",
+   "startStep": "Dimensions 0 and 1 are proved. For n = m + 2, joint_succ proves the case from infra_9_5_type_claim + infra_9_5_base_iso + pointed Lemma 8.2 + Increment.boundary_diagram_of_markedArrow; no local sorry. Close infra_9_5_type_claim.",
    "difficulty": {
-    "score": 130,
-    "tier": "T4",
-    "tierName": "hard",
-    "reason": "Dimensions 0 and 1 are proved. Higher dimensions still require the simultaneous induction with Theorem 9.6: return-tree/orbit counting with lower-dimensional completion, then pair-diagram transfer (Lemma 7.2/6.10/8.2) across overlapping faces.",
+    "score": 40,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "No local sorry: n = 0, 1 proved and n >= 2 reduced (joint_succ) to infra_9_5_type_claim, the only sorry in its closure.",
     "features": {
-     "hardDeclaredDeps": 0,
+     "hardDeclaredDeps": 1,
      "sorryAxInAxioms": true,
      "statementTokens": null,
-     "unfinishedBlockers": 0
+     "unfinishedBlockers": 1
     }
    },
    "column": 1,
@@ -52729,6 +52732,46 @@
     "Quot.sound"
    ],
    "declKind": "theorem"
+  },
+  {
+   "id": "infra_9_5_type_claim",
+   "label": "Lem 9.5 succ: type claim over X⁻",
+   "section": 9,
+   "file": "AEC/Section9/infra_9_5_type_claim.lean",
+   "path": "main",
+   "detail": "For a mark-preserving boundary map of D = C^b, the type over X⁻ of a bounded upper boundary tuple with b⁻ equals the restriction along e of the type of its image with b⁺ (text.md:101).",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lem 9.5 succ: type claim over X⁻",
+   "sectionTitle": "Section 9",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "status": "open",
+   "deps": [],
+   "idk": false,
+   "startStep": "Prove the return-tree argument from completion at dimension m + 1, as one paired induction with infra_9_6_above on the IteratedIncrement witness. Separating delta_0 from delta_1 at every split yields more than chi orbits over a parameter list of size at most chi, contradicting lemma_6_1.",
+   "difficulty": {
+    "score": 125,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "Return-tree / orbit-counting argument (text.md:103-155): a tree of 2^eps branch worlds in C_{m+1} with boundary-only accumulator maps, unions at limits, completion (Thm 9.6) at dimension m+1 at every split and at the leaves, then Lemma 6.1 orbit count. Needs the paired 9.5/9.6 induction; no return-tree infrastructure exists yet.",
+    "features": {
+     "hardDeclaredDeps": 1,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 1
+    }
+   },
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 1
   },
   {
    "id": "infra_9_6_above",
@@ -71227,6 +71270,12 @@
    "note": "Embed the all-dominated source upper layer over the given base map and axis tuple."
   },
   {
+   "from": "infra_9_5_type_claim",
+   "to": "infra_9_5_joint_above",
+   "kind": "hard",
+   "note": "joint_succ proves n = m + 2 from the type claim (text.md:101); it is the only sorry in the closure."
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -71396,10 +71445,16 @@
    "to": "infra_9_3_succ",
    "kind": "soft",
    "note": "The successor construction must now also supply the Increment mark-layout fields (markLabel, markIdx, mark_lower/upper/axis)."
+  },
+  {
+   "from": "infra_9_6_above",
+   "to": "infra_9_5_type_claim",
+   "kind": "soft",
+   "note": "The return tree uses completion at dimension m + 1; prove both in one induction on IteratedIncrement."
   }
  ],
  "frontier": [
-  "infra_9_5_joint_above",
+  "infra_9_5_type_claim",
   "infra_9_6_above"
  ],
  "columnCount": 14

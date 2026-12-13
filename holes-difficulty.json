@@ -8065,15 +8065,27 @@
   }
  },
  "infra_9_5_joint_above": {
-  "score": 130,
-  "tier": "T4",
-  "tierName": "hard",
-  "reason": "Dimensions 0 and 1 are proved. Higher dimensions still require the simultaneous induction with Theorem 9.6: return-tree/orbit counting with lower-dimensional completion, then pair-diagram transfer (Lemma 7.2/6.10/8.2) across overlapping faces.",
+  "score": 40,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "No local sorry: n = 0, 1 proved and n >= 2 reduced (joint_succ) to infra_9_5_type_claim, the only sorry in its closure.",
   "features": {
-   "hardDeclaredDeps": 0,
+   "hardDeclaredDeps": 1,
    "sorryAxInAxioms": true,
    "statementTokens": null,
-   "unfinishedBlockers": 0
+   "unfinishedBlockers": 1
+  }
+ },
+ "infra_9_5_type_claim": {
+  "score": 125,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Return-tree / orbit-counting argument (text.md:103-155): a tree of 2^eps branch worlds in C_{m+1} with boundary-only accumulator maps, unions at limits, completion (Thm 9.6) at dimension m+1 at every split and at the leaves, then Lemma 6.1 orbit count. Needs the paired 9.5/9.6 induction; no return-tree infrastructure exists yet.",
+  "features": {
+   "hardDeclaredDeps": 1,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 1
   }
  }
 }

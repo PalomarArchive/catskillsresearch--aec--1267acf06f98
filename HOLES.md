@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-13T12:31:24Z\
-**`sorry` tokens in `AEC/`:** 24 · 12 open · 26 blocked · 0 idk · 1726 done + 78 provisional · 1842 nodes.
+**Updated:** 2026-12-13T13:33:56Z\
+**`sorry` tokens in `AEC/`:** 24 · 12 open · 26 blocked · 0 idk · 1726 done + 79 provisional · 1843 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_9_6_one_upper` | None | done |
+| `infra_9_5_joint_above` | open | provisional |
 
 ## Open now
 
@@ -34,7 +34,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_12_2_step` | infra | Thm 12.2 one shape | `AEC/Section12/infra_12_2_step.lean` | State the boundary-diagram and inside-target extension substeps separately; start with the exact occurrence-tagged boundary invariant. |  |
 | `infra_12_3_above` | infra | Lem 12.3 above a threshold | `AEC/Section12/infra_12_3_above.lean` | Formalize the occurrence-tagged boundary-list conclusion before attempting the return-tree argument. |  |
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` | Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound. |  |
-| `infra_9_5_joint_above` | infra | Lem 9.5 joint, above a threshold | `AEC/Section9/infra_9_5_joint_above.lean` | Dimensions 0 and 1 and positionwise axis-mark transport are proved. For n = m + 1 with m >= 1, use completion at m to construct one return-tree split over a common test tuple. Keep full arrows on individual branches but only compatible boundary maps in the common accumulator. |  |
+| `infra_9_5_type_claim` | infra | Lem 9.5 succ: type claim over X⁻ | `AEC/Section9/infra_9_5_type_claim.lean` | Prove the return-tree argument from completion at dimension m + 1, as one paired induction with infra_9_6_above on the IteratedIncrement witness. Separating delta_0 from delta_1 at every split yields more than chi orbits over a parameter list of size at most chi, contradicting lemma_6_1. |  |
 | `infra_9_6_above` | infra | Thm 9.6 above a threshold | `AEC/Section9/infra_9_6_above.lean` | Dimension 0 is proved. At n = 1, infra_9_6_one_upper gives a permitted upper-layer embedding matching the axis mark. Assemble it with the lower boundary arrow and verify cube permission and boundary agreement. For higher dimensions, use joint 9.5 in the paired induction to maintain condition (C): pull bounded tests back to the source layout, fix previous assignments, and include strong-submodel enumerations for the union arrows. |  |
 
 ## Blocked (IDK)
@@ -1716,8 +1716,9 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_9_3_setup` | infra | theorem_9_3: setup / hypotheses / standing conventions |  |
 | done | `infra_9_3_succ` | infra | 9.3 successor marked increment |  |
 | done | `infra_9_3_zero` | infra | 9.3 zero-axis marked scheme |  |
-| open | `infra_9_5_joint_above` | infra | Lem 9.5 joint, above a threshold |  |
+| provisional | `infra_9_5_joint_above` | infra | Lem 9.5 joint, above a threshold | `infra_9_5_type_claim` |
 | done | `infra_9_5_joint_one` | infra | Lem 9.5 joint at n = 1 |  |
+| open | `infra_9_5_type_claim` | infra | Lem 9.5 succ: type claim over X⁻ |  |
 | open | `infra_9_6_above` | infra | Thm 9.6 above a threshold |  |
 | provisional | `infra_9_6_assemble` | infra | theorem_9_6 assemble | `infra_9_6_remaining` |
 | done | `infra_9_6_closure` | infra | theorem_9_6: closure / packaging into the stated conclusion |  |
