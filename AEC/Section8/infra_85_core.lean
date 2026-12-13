@@ -28,7 +28,7 @@ theorem infra_85_unions_subclass {K : AbstractElementaryClass.{u}} [CategoricalU
     (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD)
     (hfix : DDFixedPres W DD) (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
-    (hord : IsOrdinaryScheme W) (hElig : EligibleSubclass W.eligible W.eligible)
+    (hcompIso : ComponentwiseIso W) (hElig : EligibleSubclass W.eligible W.eligible)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
     ∃ T, EligibleSubclass R T ∧
       ∀ μ, μ ∈ T → ∀ (I : Type u) [LinearOrder I] [Nonempty I]
@@ -37,7 +37,7 @@ theorem infra_85_unions_subclass {K : AbstractElementaryClass.{u}} [CategoricalU
   obtain ⟨Rc, hc, compare⟩ := infra_85_comparison_object (P := P) hpack W.eligible hElig Cl
   obtain ⟨Ra, ha, amalg⟩ := infra_79s_amalgam_subclass W hpack W.eligible hElig
   obtain ⟨Rt, ht, transfer⟩ := MarkedChain85.RawUnion.infra_85_transfers_to_by_cases
-    hpack harr hfix hiso hTA hord hElig
+    hpack harr hfix hiso hTA hcompIso hElig
   obtain ⟨T, hT, mark⟩ :=
     infra_85_union_mark_subclass hpack hTA _ (((hc.inter ha).inter ht).inter hR)
   refine ⟨T, ⟨fun _ hμ => (hT.1 hμ).2, hT.2⟩, ?_⟩
@@ -55,10 +55,10 @@ theorem infra_85_core {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K]
     (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (_hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD)
     (hfix : DDFixedPres W DD) (_hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
-    (hord : IsOrdinaryScheme W) (hElig : EligibleSubclass W.eligible W.eligible) :
+    (hcompIso : ComponentwiseIso W) (hElig : EligibleSubclass W.eligible W.eligible) :
     Lemma85Conclusion W P := by
   obtain ⟨T, hT, hunion⟩ :=
-    infra_85_unions_subclass W P _hpack _harr hfix _hiso hTA hord hElig W.eligible hElig
+    infra_85_unions_subclass W P _hpack _harr hfix _hiso hTA hcompIso hElig W.eligible hElig
   refine ⟨T, ⟨hT.1, hT.2.1⟩, ?_⟩
   intro μ hμ I _ _ M hM step hid hcomp hsizeX hsizeY
   exact hunion μ hμ I ⟨M, hM, step, hid, hcomp, hsizeX, hsizeY⟩

@@ -188,7 +188,7 @@ REPAIR OF STUB DECOMPOSITION (not of the paper): `A_{H'}` is `(D.val (J ⊕ stri
 are `infra_84_built_embed_pres` post-composed with `infra_84_strip_iso`. -/
 theorem infra_84_built_embed {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
-    (hElig : EligibleSubclass W.eligible W.eligible) (hord : IsOrdinaryScheme W)
+    (hElig : EligibleSubclass W.eligible W.eligible) (hcompIso : ComponentwiseIso W)
     {P : StationaryPrescription K S W} (D : Lemma83Data W P) :
     ∃ (TT : Infra72TestingTail W W.eligible) (T : Set Cardinal.{u}) (_hT : Tail W.eligible T),
       T ⊆ TT.T ∧

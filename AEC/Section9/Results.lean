@@ -182,7 +182,8 @@ theorem corollary_9_2 {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K]
           ∀ v, (h.onVertex v).comp (f.onVertex v) = (P.arr X Xs g hg).onVertex v :=
   infra_9_2_assemble C D hC hD P hP T5 hT5
 theorem infra_9_3_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] (n : ℕ)
-    (B : SingleModelData K) (r : StationaryPrescription K _ B.scheme) (hr : r.CommutesWithIso) :
+    (B : SingleModelData K) (r : StationaryPrescription K _ B.scheme) (hr : r.CommutesWithIso)
+    (hrTA : r.TiedAlongGeneral) :
     ∃ (C : CubeScheme K n) (p : StationaryPrescription K _ C.W),
       C.IsMarked ∧ CubeScheme.IteratedIncrement B.scheme r n C p ∧
       (r.AddsNewEntry → ∀ μ (hμ : μ ∈ C.W.eligible) (X : C.W.Object μ hμ)
@@ -192,7 +193,7 @@ theorem infra_9_3_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbound
   have := infra_9_3_key_estimate
   have := infra_9_3_coherence
   have := infra_9_3_closure
-  exact infra_9_3_remaining K n B r hr
+  exact infra_9_3_remaining K n B r hr hrTA
 /-- **Theorem 9.3** (Finite marked systems). For each finite `n` the `n`-fold marked increment
 of the single-model scheme is a working scheme at sufficiently closed levels.
 
@@ -203,12 +204,13 @@ over the preceding cube, at refined eligible levels. The prescription for the ne
 the previous one. When the input mark adds a new entry, strict face inclusions are proper;
 properness is not the definition of the construction. -/
 theorem theorem_9_3 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] (n : ℕ)
-    (B : SingleModelData K) (r : StationaryPrescription K _ B.scheme) (hr : r.CommutesWithIso) :
+    (B : SingleModelData K) (r : StationaryPrescription K _ B.scheme) (hr : r.CommutesWithIso)
+    (hrTA : r.TiedAlongGeneral) :
     ∃ (C : CubeScheme K n) (p : StationaryPrescription K _ C.W),
       C.IsMarked ∧ CubeScheme.IteratedIncrement B.scheme r n C p ∧
       (r.AddsNewEntry → ∀ μ (hμ : μ ∈ C.W.eligible) (X : C.W.Object μ hμ)
         (s t : Set (Fin n)) (h : s ⊂ t), ¬ Function.Surjective ((C.faces hμ X).incl h.subset)) :=
-  infra_9_3_assemble K n B r hr
+  infra_9_3_assemble K n B r hr hrTA
 /-- Single-face transport step toward Lemma 9.5. This proves comparisons for a list from one
 proper face; it does not establish joint-diagram preservation across different faces.
 

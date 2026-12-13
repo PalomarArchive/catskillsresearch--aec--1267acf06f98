@@ -28,12 +28,12 @@ theorem infra_86_scheme {K : AbstractElementaryClass.{u}} [CategoricalUnbounded 
     (P : StationaryPrescription K S W)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R)
     (hfix : DDFixedPres W DD) (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
-    (hord : IsOrdinaryScheme W) (hElig : EligibleSubclass W.eligible W.eligible) :
+    (hcompIso : ComponentwiseIso W) (hElig : EligibleSubclass W.eligible W.eligible) :
     ∃ W' : MarkedPairScheme W P,
       IsWorkingPackage W'.scheme ∧ EligibleSubclass R W'.scheme.eligible ∧
       ∀ μ (hμ : μ ∈ W'.scheme.eligible), Nonempty (W'.scheme.Object μ hμ) := by
   obtain ⟨source, T, ready⟩ :=
-    infra_86_ready W P hW harr hfix hiso hTA hord hElig R hR
+    infra_86_ready W P hW harr hfix hiso hTA hcompIso hElig R hR
   refine ⟨ready.markedScheme hR hW harr hiso, ?_, ready.subclass, ?_⟩
   · exact ⟨ready.hasChainUnions hR hW harr hiso, ready.hasMixedDownward hR hW harr hiso,
       ready.isSaturated hR hW harr hiso, ready.satisfiesExhaustion hR hW harr hiso,

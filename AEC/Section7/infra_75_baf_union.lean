@@ -38,7 +38,7 @@ theorem CoveredChain.vertexEquiv {K : AbstractElementaryClass.{u}} {S : SystemSh
   exists_equiv_of_commonDomain_chain (C.R v) (C.mono v) (C.cd v) (C.tot v) (C.surj v)
 
 theorem infra_75_baf_union {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) (hord : IsOrdinaryScheme W)
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) (hiso : RecognizesIsoOverBase W)
     (T : Set Cardinal.{u}) (hT : EligibleSubclass W.eligible T)
     (hcof : ∀ μ, μ ∈ T → Ordinal.cof μ.ord = ℵ₀)
     (hforth : ForthStep W T hT) (hback : BackStep W T hT) :
@@ -69,7 +69,7 @@ theorem infra_75_baf_union {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
   have he : ∀ v n (p : ((W.asSystem _ Y).obj v).carrier × ((W.asSystem _ Y₂).obj v).carrier),
       p ∈ C.R v n → e v p.1 = p.2 :=
     fun v => Classical.choose_spec (C.vertexEquiv v)
-  exact infra_75_equiv_family_iso W hW hord incl hincl incl₂ b b₂ C e he
+  exact infra_75_equiv_family_iso W hW hiso incl hincl incl₂ hincl₂ b b₂ C e he
 
 end
 end AEC

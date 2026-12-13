@@ -21,7 +21,7 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 theorem infra_75_forth_pos {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) (hord : IsOrdinaryScheme W)
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
     ∃ T, ∃ hE : EligibleSubclass R T,
       ∀ μ (hμ : μ ∈ T)
@@ -48,7 +48,7 @@ theorem infra_75_forth_pos {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
           SameGaloisType (asTuple incl hincl (seqJoint b (seqJoint c d)))
             (asTuple incl₂ hincl₂ (seqJoint b₂ (seqJoint c₂ e)))
             (Equiv.refl _) (Equiv.refl _) := by
-  obtain ⟨T, hE, hfresh⟩ := infra_75_forth_fresh W hW hord R hR
+  obtain ⟨T, hE, hfresh⟩ := infra_75_forth_fresh W hW R hR
   refine ⟨T, hE, ?_⟩
   intro μ hμ X Y Y₂ incl hincl incl₂ hincl₂ bIdx b b₂ hb hAll hAll₂ hGal ι c c₂ κ d
     hι hκ hne hmatch

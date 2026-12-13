@@ -39,7 +39,7 @@ theorem infra_83_remove_arity_general {K : AbstractElementaryClass.{u}}
     (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD)
     (hiso : P.CommutesWithIso)
-    (hTA : P.TiedAlongGeneral) (hord : IsOrdinaryScheme W)
+    (hTA : P.TiedAlongGeneral) (hcompIso : ComponentwiseIso W)
     (hElig : EligibleSubclass W.eligible W.eligible)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R)
     {SL : SampleLang83G W P R} {Hc : Hulls83G SL} (D : Template83G W P R DD SL Hc)
@@ -48,9 +48,9 @@ theorem infra_83_remove_arity_general {K : AbstractElementaryClass.{u}}
   intro I _ _ _ hI
   have hμR := D.hTR hI
   obtain ⟨V, g, hg, b', hAllV, hGal⟩ :=
-    infra_83_ra_target_general W P hpack harr hiso hTA hord hElig R hR D hLS hBA hRA I hI
+    infra_83_ra_target_general W P hpack harr hiso hTA hcompIso hElig R hR D hLS hBA hRA I hI
   obtain ⟨α, c, e, q, hcard, hce, hcov, hq, hSC⟩ :=
-    infra_83_ra_exhaust_general W P hpack harr hiso hTA hord hElig R hR D hLS I hI (hRA.1 _ hμR)
+    infra_83_ra_exhaust_general W P hpack harr hiso hTA hcompIso hElig R hR D hLS I hI (hRA.1 _ hμR)
   -- the mark is finite (`hmarkC`), hence bounded
   have hb : #(D.bIdx I hI) < #I := by
     obtain ⟨em, -⟩ := D.hmarkC I hI

@@ -4,6 +4,7 @@ public import AEC.Section9.BoundaryMap
 public import AEC.Section5.Results
 public import AEC.Section6.Results
 public import AEC.Section8.MarkedPair
+public import AEC.Section8.ComponentwiseIso
 public import AEC.Section8.DDFixed
 
 @[expose] public section
@@ -67,6 +68,13 @@ structure CubeScheme.IsMarked {K : AbstractElementaryClass.{u}} {n : ℕ}
   permitted arrows preserve them (`Increment.permitted_preserves`, `MarkLayout.lean`). A
   `0`-cube has `DistinguishedData.none`. -/
   arrows : Section8Arrows C.W C.markData
+  /-- A structural isomorphism is exactly a permitted componentwise bijection. This records the
+  meaning of "isomorphism onto the entire system" needed when the next marked increment uses
+  Theorem 8.6. -/
+  componentwiseIso : ComponentwiseIso C.W
+  /-- Convention 5.3's unbounded, countably-sup-closed supply is retained at every stage, so
+  the next marked increment can be applied to this scheme. -/
+  eligible : EligibleSubclass C.W.eligible C.W.eligible
   /-- REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): the standing assumption of Section 8
   on the presentations, Definition 5.2(2) (aec.tex 2103) "Fixed distinguished data are included in
   this request"; aec.tex 4072 "All distinguished data here already belong to the parameter model

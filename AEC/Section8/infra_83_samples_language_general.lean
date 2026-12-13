@@ -32,15 +32,15 @@ theorem infra_83_samples_language_general {K : AbstractElementaryClass.{u}}
     (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD)
     (hiso : P.CommutesWithIso)
-    (hTA : P.TiedAlongGeneral) (hord : IsOrdinaryScheme W)
+    (hTA : P.TiedAlongGeneral) (hcompIso : ComponentwiseIso W)
     (hElig : EligibleSubclass W.eligible W.eligible)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) (hfix : DDFixedPres W DD) :
     ∃ SL : SampleLang83G W P R, DDFixedAt DD SL.pres SL.ft := by
   -- REPAIR OF STUB DECOMPOSITION (Dec 8 night): split into the samples and the expansion
   -- REPAIR OF STUB DECOMPOSITION (Dec 9): with fixed distinguished data (Definition 5.2(2), aec.tex
   -- 2103; aec.tex 4072; `DDFixedPres`)
-  obtain ⟨fs, N, ft, hN, hS⟩ := infra_83_samples_high_general W P hpack harr hiso hTA hord hElig R hR hfix
-  exact infra_83_sample_expansion_general W P hpack harr hiso hTA hord hElig R hR fs N ft hN hS
+  obtain ⟨fs, N, ft, hN, hS⟩ := infra_83_samples_high_general W P hpack harr hiso hTA hcompIso hElig R hR hfix
+  exact infra_83_sample_expansion_general W P hpack harr hiso hTA hcompIso hElig R hR fs N ft hN hS
 
 end
 end AEC

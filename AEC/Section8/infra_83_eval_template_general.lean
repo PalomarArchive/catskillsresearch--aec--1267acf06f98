@@ -53,6 +53,15 @@ structure Template83ChartBaseTerms {K : AbstractElementaryClass.{u}} {S : System
     chartBaseTerm J hJ v ((D.F.onOrder f).onVertex (Sum.inl v) x) =
       (W.template.onOrder (Charts83G.chMap Hc 0 f)).onVertex v
         (chartBaseTerm I hI v x)
+  /-- The chart names the same base object, not just isomorphic vertex carriers. -/
+  baseTerm_realizes : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I]
+    (hI : #I ∈ D.T),
+    ∃ a : SystemArrow K S
+        (W.asSystem (D.hT.1 hI) (Charts83G.Xo Hc D.toEvalCol83G SL.pres I hI))
+        (W.asSystem (D.hT.1 hI) (D.X I hI)),
+      W.permitted _ (D.X I hI) a ∧ ∀ v x,
+        a.onVertex v (Charts83G.eXo Hc D.toEvalCol83G SL.pres I hI v
+          (chartBaseTerm I hI v x)) = D.eX I hI v x
 
 /-- The upper chart identification on all nonempty orders, with its actual
 permitted realization at eligible levels. -/
@@ -109,7 +118,7 @@ theorem infra_83_eval_template_general {K : AbstractElementaryClass.{u}}
     (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD)
     (hiso : P.CommutesWithIso)
-    (hTA : P.TiedAlongGeneral) (hord : IsOrdinaryScheme W)
+    (hTA : P.TiedAlongGeneral) (hcompIso : ComponentwiseIso W)
     (hElig : EligibleSubclass W.eligible W.eligible)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R)
     (SL : SampleLang83G W P R) (Hc : Hulls83G SL) (A : EvalCol83G SL Hc)
@@ -190,7 +199,8 @@ theorem infra_83_eval_template_general {K : AbstractElementaryClass.{u}}
   · refine ⟨{
       chartBaseTerm := ?_
       chartBaseTerm_edge := ?_
-      chartBaseTerm_natural := ?_ }⟩
+      chartBaseTerm_natural := ?_
+      baseTerm_realizes := ?_ }⟩
     · intro I _ _ _ hI v
       exact Language.Equiv.refl K.τ
         ((W.template.present (Charts83G.Ch Hc 0 I)).obj v).carrier
@@ -198,6 +208,8 @@ theorem infra_83_eval_template_general {K : AbstractElementaryClass.{u}}
       rfl
     · intro I J _ _ _ _ _ _ f hI hJ v x
       rfl
+    · intro I _ _ _ hI
+      exact ⟨SystemArrow.refl _, W.structural_iso _ _ _ (W.isStructIso_refl _), fun _ _ => rfl⟩
   · refine ⟨{
       upperTerm := fun I _ _ v => Language.Equiv.refl K.τ
         ((W.template.present (Charts83G.Ch Hc 1 I)).obj v).carrier

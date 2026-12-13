@@ -159,7 +159,7 @@ def forthFreshAssoc {bIdx ι κ ζ : Type u} :
     | inr _ => rfl
 
 theorem infra_75_forth_freshpoint {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) (_hord : IsOrdinaryScheme W)
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
     ∃ T, ∃ hE : EligibleSubclass R T,
       ∀ μ (hμ : μ ∈ T)

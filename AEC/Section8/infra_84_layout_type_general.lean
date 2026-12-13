@@ -57,13 +57,13 @@ theorem infra_84_layout_type_general {K : AbstractElementaryClass.{u}} {S : Syst
     (hpack : IsWorkingPackage W) {DD : DistinguishedData W}
     (harr : Section8Arrows W DD) (hfix : DDFixedPres W DD)
     (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
-    (hord : IsOrdinaryScheme W) (hElig : EligibleSubclass W.eligible W.eligible)
+    (hcompIso : ComponentwiseIso W) (hElig : EligibleSubclass W.eligible W.eligible)
     (source : Infra84TailData W P DD)
     (hsub : Infra84Subobject W) (hstrip : Infra84Strip)
     (hembed : Infra84Embed W) (h67 : Infra84Cor67 W) :
     Nonempty (Infra84LayoutTail W P source) := by
   obtain ⟨D, rfl, T, hT, hTD, hEligible, hSourceSubset, -, hF⟩ :=
-    infra_84_built W P hpack harr hfix hiso hTA hord hElig source hsub hstrip hembed h67
+    infra_84_built W P hpack harr hfix hiso hTA hcompIso hElig source hsub hstrip hembed h67
   refine ⟨⟨T, hT, hEligible, hSourceSubset, _, hTD,
     infra_84_source_strip_language source hpack harr hiso, ?_⟩⟩
   intro F hν hμ

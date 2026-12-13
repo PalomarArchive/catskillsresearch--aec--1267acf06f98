@@ -47,7 +47,7 @@ theorem infra_83_ba_mark_general {K : AbstractElementaryClass.{u}}
     (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD)
     (hiso : P.CommutesWithIso)
-    (hTA : P.TiedAlongGeneral) (hord : IsOrdinaryScheme W)
+    (hTA : P.TiedAlongGeneral) (hcompIso : ComponentwiseIso W)
     (hElig : EligibleSubclass W.eligible W.eligible)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R)
     (hamR : ∀ μ (hμR : μ ∈ R) (hμ : μ ∈ W.eligible), General.AmalgamationAt W hμ)
@@ -68,7 +68,7 @@ theorem infra_83_ba_mark_general {K : AbstractElementaryClass.{u}}
   obtain ⟨E, hElab⟩ := ExpWit83.ofExpands hSL harr B.adm
   obtain ⟨φJ, φW, hm⟩ := infra_83_bm_charts_general D I hI N (by omega) _ B E hJ hW
   obtain ⟨toA, htoA, G, hG, -, hGdef, hcomm⟩ :=
-    infra_83_bm_toA_general W hpack harr hord D hLS hSL I hI E hElab φJ φW
+    infra_83_bm_toA_general W hpack harr hcompIso D hLS hSL I hI E hElab φJ φW
   obtain ⟨σ, hloc⟩ :=
     infra_83_ba_mark_locate_general D hLS I hI N (by omega) _ B E φJ φW hm G hGdef
   have htr :=

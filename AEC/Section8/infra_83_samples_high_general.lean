@@ -129,7 +129,7 @@ theorem infra_83_samples_high_general {K : AbstractElementaryClass.{u}}
     (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD)
     (hiso : P.CommutesWithIso)
-    (hTA : P.TiedAlongGeneral) (hord : IsOrdinaryScheme W)
+    (hTA : P.TiedAlongGeneral) (hcompIso : ComponentwiseIso W)
     (hElig : EligibleSubclass W.eligible W.eligible)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) (hfix : DDFixedPres W DD) :
     ∃ (fs : W.template.FiniteSupport) (N : General.NaturalPresentation W fs (fun J _ => IsPadded J))

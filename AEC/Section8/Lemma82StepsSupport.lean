@@ -1,6 +1,6 @@
 module
 
-public import AEC.Section8.MarkedPair
+public import AEC.Section8.ComponentwiseIso
 public import AEC.Section8.ReflectSingle
 public import AEC.Section8.Lemma82PointedGeneral
 public import AEC.Section8.MarkedPairExistsGeneral
@@ -41,7 +41,7 @@ package hyps on the leaf. Path A remains `infra_82_prop75_iso_general`. -/
 theorem infra_82_pointed_eligible {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD) (_hiso : P.CommutesWithIso)
-    (hord : IsOrdinaryScheme W)
+    (hcompIso : ComponentwiseIso W)
     (hElig : EligibleSubclass W.eligible W.eligible) :
     ∃ T, ∃ hE : EligibleSubclass W.eligible T,
       ∀ (M N : MarkedPair K S W P)
@@ -58,7 +58,7 @@ theorem infra_82_pointed_eligible {K : AbstractElementaryClass.{u}} {S : SystemS
                 t' i = N.incl.mapOcc (e.mapOcc x)) ∧
               SameGaloisType (asTuple M.incl M.incl_arrow (Sum.elim t M.b))
                 (markedJointOver M N e he σ t') (Equiv.refl _) (Equiv.refl _))) := by
-  obtain ⟨T, hTElig, h75leaf⟩ := infra_75_iso_arbitrary W hpack hord hElig
+  obtain ⟨T, hTElig, h75leaf⟩ := infra_75_iso_arbitrary W hpack (hcompIso.overBase harr) hElig
   refine ⟨T, hTElig, fun M N e hM _hN hbij he σ _ t t' hι => ?_⟩
   refine ⟨?_, ?_⟩
   · rintro ⟨arr, hX, hσ, -, hmap⟩
@@ -72,7 +72,7 @@ theorem infra_82_pointed_eligible {K : AbstractElementaryClass.{u}} {S : SystemS
 theorem infra_82_pointed_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD) (hiso : P.CommutesWithIso)
-    (hord : IsOrdinaryScheme W)
+    (hcompIso : ComponentwiseIso W)
     (hElig : EligibleSubclass W.eligible W.eligible) :
     ∃ T, ∃ hT : Tail W.eligible T,
       ∀ (M N : MarkedPair K S W P)
@@ -89,7 +89,7 @@ theorem infra_82_pointed_general {K : AbstractElementaryClass.{u}} {S : SystemSh
                 t' i = N.incl.mapOcc (e.mapOcc x)) ∧
               SameGaloisType (asTuple M.incl M.incl_arrow (Sum.elim t M.b))
                 (markedJointOver M N e he σ t') (Equiv.refl _) (Equiv.refl _))) := by
-  obtain ⟨T, hE, h⟩ := infra_82_pointed_eligible W P hpack harr hiso hord hElig
+  obtain ⟨T, hE, h⟩ := infra_82_pointed_eligible W P hpack harr hiso hcompIso hElig
   exact ⟨T, ⟨hE.1, hE.2.1⟩, h⟩
 
 /-- English (Lemma 8.2 proof): "All lists used have bounds in the input arities;

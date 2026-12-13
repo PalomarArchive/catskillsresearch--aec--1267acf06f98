@@ -45,7 +45,7 @@ conclusion is `Lemma83Values`: the values are marked pairs presented by `F^b`, w
 carrying the mark. The class lies inside a given eligible subclass `R` ("on a further class of
 sufficiently closed eligible levels"), so that `infra_83_from_values` can intersect with Lemma 8.2's
 class. Lemma 8.2 is used through the proof ("Proposition 6.15 ... puts Y over X into", 3351ff), so
-`[CategoricalUnbounded K]`, `hTA` (Definition 8.1, 3303) and `hord`, `hElig` (aec.tex 3301
+`[CategoricalUnbounded K]`, `hTA` (Definition 8.1, 3303) and `hcompIso`, `hElig` (aec.tex 3301
 "Throughout this Section, C is a working scheme whose arrows are precisely the componentwise strong
 embeddings preserving its specified maps and distinguished data"; "An unbounded output class is
 asserted under the eligible-subclass hypothesis of Convention 5.3") are taken, as in `lemma_8_2`.
@@ -57,7 +57,7 @@ theorem infra_83_construction_general {K : AbstractElementaryClass.{u}}
     (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD) (hfix : DDFixedPres W DD)
     (hiso : P.CommutesWithIso)
-    (hTA : P.TiedAlongGeneral) (hord : IsOrdinaryScheme W)
+    (hTA : P.TiedAlongGeneral) (hcompIso : ComponentwiseIso W)
     (hElig : EligibleSubclass W.eligible W.eligible)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
     ∃ R' : Set Cardinal.{u}, R' ⊆ R ∧
@@ -76,14 +76,14 @@ theorem infra_83_construction_general {K : AbstractElementaryClass.{u}}
   have hR6 : EligibleSubclass W.eligible T6 := EligibleSubclass.trans hE6 hR5
   have ham6 : ∀ μ (hμT : μ ∈ T6) (hμ : μ ∈ W.eligible), General.AmalgamationAt W hμ :=
     fun μ hμT hμ => hamal μ (hT5.1 (hE6.1 hμT)) hμ
-  obtain ⟨SL, hSL⟩ := infra_83_samples_language_general W P hpack harr hiso hTA hord hElig _ hR6 hfix
-  obtain ⟨Hc⟩ := infra_83_homogeneous_hulls_general W P hpack harr hiso hTA hord hElig _ hR6 SL
+  obtain ⟨SL, hSL⟩ := infra_83_samples_language_general W P hpack harr hiso hTA hcompIso hElig _ hR6 hfix
+  obtain ⟨Hc⟩ := infra_83_homogeneous_hulls_general W P hpack harr hiso hTA hcompIso hElig _ hR6 SL
   obtain ⟨D, hchart⟩ :=
-    infra_83_evaluate_on_H_general W P hpack harr hiso hTA hord hElig _ hR6 SL Hc hSL
-  have hLS := infra_83_vertex_ls_general W P hpack harr hiso hTA hord hElig _ hR6 D
-  have hBA := infra_83_bounded_arity_isolation_general W P hpack harr hiso hTA hord hElig _ hR6
+    infra_83_evaluate_on_H_general W P hpack harr hiso hTA hcompIso hElig _ hR6 SL Hc hSL
+  have hLS := infra_83_vertex_ls_general W P hpack harr hiso hTA hcompIso hElig _ hR6 D
+  have hBA := infra_83_bounded_arity_isolation_general W P hpack harr hiso hTA hcompIso hElig _ hR6
     ham6 D hLS hSL (H5.mono hE6.1)
-  have hAD := infra_83_remove_arity_general W P hpack harr hiso hTA hord hElig _ hR6 D hLS hBA hRA
+  have hAD := infra_83_remove_arity_general W P hpack harr hiso hTA hcompIso hElig _ hR6 D hLS hBA hRA
   refine ⟨T6, ?_, ?_⟩
   · intro μ hμ
     exact hTam.1 (hT5.1 (hE6.1 hμ))
@@ -106,7 +106,7 @@ theorem infra_83_values_general {K : AbstractElementaryClass.{u}}
     (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD) (hfix : DDFixedPres W DD)
     (hiso : P.CommutesWithIso)
-    (hTA : P.TiedAlongGeneral) (hord : IsOrdinaryScheme W)
+    (hTA : P.TiedAlongGeneral) (hcompIso : ComponentwiseIso W)
     (hElig : EligibleSubclass W.eligible W.eligible)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
     ∃ F : TermTemplate K S.doubled, ∃ T, ∃ _hT : Tail W.eligible T, T ⊆ R ∧
@@ -120,7 +120,7 @@ theorem infra_83_values_general {K : AbstractElementaryClass.{u}}
             ((W.asSystem (val I hI).hμ (val I hI).Y).obj v).carrier,
         Lemma83Values W P F T val eX eY := by
   obtain ⟨R', hR'R, C, _hchart⟩ :=
-    infra_83_construction_general W P hpack harr hfix hiso hTA hord hElig R hR
+    infra_83_construction_general W P hpack harr hfix hiso hTA hcompIso hElig R hR
   let D := C.data
   exact ⟨D.F, D.T, D.hT, fun μ hμ => hR'R (D.hTR hμ),
     fun I _ _ _ hI => D.val C.vertexLS C.boundedArity C.allDominated I hI,

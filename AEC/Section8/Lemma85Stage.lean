@@ -46,7 +46,7 @@ availability; the resulting comparison has no extra entries outside that stage. 
 theorem infra_85_requested_stage [CategoricalUnbounded K]
     (hW : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD)
     (hfix : DDFixedPres W DD) (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
-    (hord : IsOrdinaryScheme W) (hElig : EligibleSubclass W.eligible W.eligible)
+    (hcompIso : ComponentwiseIso W) (hElig : EligibleSubclass W.eligible W.eligible)
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ R, EligibleSubclass T5 R ∧
       ∀ {μ ν : Cardinal.{u}} (hν : ν ∈ W.eligible) {I : Type u} [LinearOrder I] [Nonempty I]
@@ -68,7 +68,7 @@ theorem infra_85_requested_stage [CategoricalUnbounded K]
               p.V.image ⊆ Set.range (U.legY i).mapOcc ∧
               ∀ L ∈ old, ∀ z y, L.t.mapOcc z = p.V.into.mapOcc y → L.f.mapOcc z = p.f.mapOcc y := by
   obtain ⟨Rc, hc, cover⟩ := infra_85_small_marked_cover (P := P) hW hTA T5 hT5
-  obtain ⟨Rs, hs, extend⟩ := infra_85_successor_arrow hW harr hfix hiso hTA hord hElig T5 hT5
+  obtain ⟨Rs, hs, extend⟩ := infra_85_successor_arrow hW harr hfix hiso hTA hcompIso hElig T5 hT5
   obtain ⟨Ri, hi, embed⟩ := general_proposition_7_5_scheme_embed W hW T5 hT5
   refine ⟨_, (hc.inter hs).inter hi, ?_⟩
   rintro μ ν hν I _ _ C U B j hj b ⟨⟨hνc, hνs⟩, -⟩ ⟨⟨hμc, hμs⟩, hμi⟩ hνμ hr hb hd

@@ -35,14 +35,14 @@ theorem infra_83_evaluate_on_H_general {K : AbstractElementaryClass.{u}}
     (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD)
     (hiso : P.CommutesWithIso)
-    (hTA : P.TiedAlongGeneral) (hord : IsOrdinaryScheme W)
+    (hTA : P.TiedAlongGeneral) (hcompIso : ComponentwiseIso W)
     (hElig : EligibleSubclass W.eligible W.eligible)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R)
     (SL : SampleLang83G W P R) (Hc : Hulls83G SL) (hSL : DDFixedAt DD SL.pres SL.ft) :
     ∃ D : Template83G W P R DD SL Hc, Template83ChartProvenance D := by
-  obtain ⟨A⟩ := infra_83_eval_colours_general W P hpack harr hiso hTA hord hElig R hR SL Hc
+  obtain ⟨A⟩ := infra_83_eval_colours_general W P hpack harr hiso hTA hcompIso hElig R hR SL Hc
   obtain ⟨-, -, -, D, ⟨-, hchart⟩⟩ :=
-    infra_83_eval_template_general W P hpack (DD := DD) harr hiso hTA hord hElig R hR SL Hc A hSL
+    infra_83_eval_template_general W P hpack (DD := DD) harr hiso hTA hcompIso hElig R hR SL Hc A hSL
   exact ⟨D, hchart⟩
 
 end

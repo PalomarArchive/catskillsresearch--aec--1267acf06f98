@@ -83,6 +83,7 @@ noncomputable def Infra86Ready.workingScheme : WorkingScheme K S.doubled where
 
 /-- The canonical scheme presents exactly the marked pairs and their arrows. -/
 noncomputable def Infra86Ready.markedScheme : MarkedPairScheme W P where
+  componentwiseIso := fun _ _ _ => Iff.rfl
   scheme := ready.workingScheme hR hW harr hiso
   pres := fun {μ} {hμ} _ => ready.canonicalPair hR hμ
   pres_level := fun {μ} {hμ} _ => ready.canonicalPair_level hR hμ

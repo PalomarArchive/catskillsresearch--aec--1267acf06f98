@@ -44,7 +44,7 @@ theorem lemma_8_2 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     [CategoricalUnbounded K]
     (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (_hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD)
-    (_hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral) (_hord : IsOrdinaryScheme W)
+    (_hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral) (_hcompIso : ComponentwiseIso W)
     (_hElig : EligibleSubclass W.eligible W.eligible) :
     ∃ T, ∃ hT : Tail W.eligible T,
       -- marked pairs exist over every object
@@ -90,38 +90,38 @@ theorem lemma_8_2 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
           ∀ σ : M₁.bIdx ≃ M₂.bIdx,
           (PairOrbitEq M₁ M₂ σ t₁ t₂ ↔
             PairOrbitEq N₁ N₂ (f₁.markMap.symm.trans (σ.trans f₂.markMap)) (fun i => f₁.onY.mapOcc (t₁ i)) (fun i => f₂.onY.mapOcc (t₂ i)))) :=
-  infra_82_assemble W P _hpack _harr _hiso hTA _hord _hElig
+  infra_82_assemble W P _hpack _harr _hiso hTA _hcompIso _hElig
 /-- English (Lemma 8.3): assemble the marked-pair template conclusion from the
 English proof-step tips. Calls each leaf; remaining hole is packaging into
 `Lemma83Conclusion`. Path A `infra_83_lemma_8_3_full_single` is a board predecessor. -/
 theorem infra_83_assemble {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     [CategoricalUnbounded K] (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD) (hfix : DDFixedPres W DD)
-    (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral) (hord : IsOrdinaryScheme W)
+    (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral) (hcompIso : ComponentwiseIso W)
     (hElig : EligibleSubclass W.eligible W.eligible) :
     Lemma83Conclusion W P := by
   have := infra_83_preclosure_general W P hpack harr hiso
-  exact infra_83_remaining W P hpack harr hfix hiso hTA hord hElig
+  exact infra_83_remaining W P hpack harr hfix hiso hTA hcompIso hElig
 /-- **Lemma 8.3** (The marked-pair template; restated cycle 101 to the English, see
 `Lemma83Conclusion`). English: "There is a fixed set-sized finitary term template F^b such that,
 on a further class of sufficiently closed eligible levels, its values on well-orders are objects of
 C^b. Order embeddings give the componentwise arrows of Definition 8.1, also between such levels.
 Every marked pair at a level is isomorphic to a value of this template of that size."
-Hypotheses: the Section 8 conventions, with Lemma 8.2's standing hypotheses (`[CategoricalUnbounded K]`, `hTA`, `hord`, `hElig`; REPAIR OF STUB DECOMPOSITION Dec 8 night, as for `lemma_8_2`: aec.tex 3301, 3303). Glue over `infra_83_assemble` (no sorry on the paper goal). -/
+Hypotheses: the Section 8 conventions, with Lemma 8.2's standing hypotheses (`[CategoricalUnbounded K]`, `hTA`, `hcompIso`, `hElig`; REPAIR OF STUB DECOMPOSITION Dec 8 night, as for `lemma_8_2`: aec.tex 3301, 3303). Glue over `infra_83_assemble` (no sorry on the paper goal). -/
 theorem lemma_8_3 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     [CategoricalUnbounded K] (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD) (hfix : DDFixedPres W DD)
-    (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral) (hord : IsOrdinaryScheme W)
+    (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral) (hcompIso : ComponentwiseIso W)
     (hElig : EligibleSubclass W.eligible W.eligible) :
     Lemma83Conclusion W P :=
-  infra_83_assemble W P hpack harr hfix hiso hTA hord hElig
+  infra_83_assemble W P hpack harr hfix hiso hTA hcompIso hElig
 
 /-- English (Lemma 8.4): assemble testing-beside-isolated-pair from English-step tips. -/
 theorem infra_84_assemble {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     [CategoricalUnbounded K] (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD)
     (hfix : DDFixedPres W DD) (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
-    (hord : IsOrdinaryScheme W) (hElig : EligibleSubclass W.eligible W.eligible) :
+    (hcompIso : ComponentwiseIso W) (hElig : EligibleSubclass W.eligible W.eligible) :
     Lemma84Conclusion W P := by
   have := infra_84_present_Fb_general W P hpack harr hiso
   have := infra_84_strip_extension_general W P hpack harr hiso
@@ -129,7 +129,7 @@ theorem infra_84_assemble {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}
   have := infra_84_layout_diagrams_general W P hpack harr hiso
   have := infra_84_placed_comparison_general W P hpack harr hiso
   have := infra_84_thin_witness_general W P hpack harr hiso
-  exact infra_84_remaining W P hpack harr hfix hiso hTA hord hElig
+  exact infra_84_remaining W P hpack harr hfix hiso hTA hcompIso hElig
 /-- **Lemma 8.4** (Testing beside an isolated small upper object; restated cycle 95 to the
 English). English: "Let ν < µ be sufficiently closed levels where Lemma 8.3 holds. Suppose
 A ≤ U, A ≤ C, C ≤ T, T′ are underlying arrows, A, U are at level ν, and C, T, T′ are at level µ.
@@ -151,26 +151,26 @@ theorem lemma_8_4 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     [CategoricalUnbounded K] (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD)
     (hfix : DDFixedPres W DD) (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
-    (hord : IsOrdinaryScheme W) (hElig : EligibleSubclass W.eligible W.eligible) :
+    (hcompIso : ComponentwiseIso W) (hElig : EligibleSubclass W.eligible W.eligible) :
     Lemma84Conclusion W P :=
-  infra_84_assemble W P hpack harr hfix hiso hTA hord hElig
+  infra_84_assemble W P hpack harr hfix hiso hTA hcompIso hElig
 /-- Lemma 8.5: chain closure for marked pairs. -/
 theorem infra_85_assemble {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K]
     {S : SystemShape.{u}}
     (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD)
     (hfix : DDFixedPres W DD) (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
-    (hord : IsOrdinaryScheme W) (hElig : EligibleSubclass W.eligible W.eligible) :
+    (hcompIso : ComponentwiseIso W) (hElig : EligibleSubclass W.eligible W.eligible) :
     Lemma85Conclusion W P :=
-  infra_85_remaining W P hpack harr hfix hiso hTA hord hElig
+  infra_85_remaining W P hpack harr hfix hiso hTA hcompIso hElig
 theorem lemma_8_5 {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K]
     {S : SystemShape.{u}}
     (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD)
     (hfix : DDFixedPres W DD) (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
-    (hord : IsOrdinaryScheme W) (hElig : EligibleSubclass W.eligible W.eligible) :
+    (hcompIso : ComponentwiseIso W) (hElig : EligibleSubclass W.eligible W.eligible) :
     Lemma85Conclusion W P :=
-  infra_85_assemble W P hpack harr hfix hiso hTA hord hElig
+  infra_85_assemble W P hpack harr hfix hiso hTA hcompIso hElig
 /-- English (Theorem 8.6): assemble the marked-increment working package. -/
 theorem infra_86_assemble {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K] {S : SystemShape.{u}}
     (W : WorkingScheme K S) (hW : IsWorkingPackage W)
@@ -179,19 +179,20 @@ theorem infra_86_assemble {K : AbstractElementaryClass.{u}} [CategoricalUnbounde
     (P : StationaryPrescription K S W)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R)
     (hfix : DDFixedPres W DD) (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
-    (hord : IsOrdinaryScheme W) (hElig : EligibleSubclass W.eligible W.eligible) :
+    (hcompIso : ComponentwiseIso W) (hElig : EligibleSubclass W.eligible W.eligible) :
     Theorem86Conclusion W DD P R := by
   have := infra_86_from_lemma_8_2 W hW P
   have := infra_86_from_lemma_8_3 W hW P
   have := infra_86_from_lemma_8_5 W hW P
   have := infra_86_componentwise_coherence W hW P
   have := infra_86_eligible_subclass_retained W hW R hR
-  exact infra_86_remaining W hW harr _hne P R hR hfix hiso hTA hord hElig
+  exact infra_86_remaining W hW harr _hne P R hR hfix hiso hTA hcompIso hElig
 /-- **Theorem 8.6** (The marked-increment working package). Glue over `infra_86_assemble`.
-Faithfulness blocker `fid_86_marked_isomorphisms`: the current `hord` premise treats every
-vertexwise bijection as a structural isomorphism, while the English requires preservation of
-distinguished data. The back-and-forth and strip-isomorphism paths must carry that data before this
-theorem can serve as a faithful input to Theorem 9.3. -/
+`hcompIso` expresses the English convention that a structural isomorphism is a permitted,
+componentwise bijection; the Section 8 arrow convention makes permitted arrows preserve the
+distinguished data. The back-and-forth identifies the actual map over the common base, and the
+strip argument retains its permitted realization rather than selecting an arbitrary carrier
+bijection. -/
 theorem theorem_8_6 {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K] {S : SystemShape.{u}}
     (W : WorkingScheme K S) (hW : IsWorkingPackage W)
     {DD : DistinguishedData W} (harr : Section8Arrows W DD)
@@ -199,9 +200,9 @@ theorem theorem_8_6 {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K] {
     (P : StationaryPrescription K S W)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R)
     (hfix : DDFixedPres W DD) (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
-    (hord : IsOrdinaryScheme W) (hElig : EligibleSubclass W.eligible W.eligible) :
+    (hcompIso : ComponentwiseIso W) (hElig : EligibleSubclass W.eligible W.eligible) :
     Theorem86Conclusion W DD P R :=
-  infra_86_assemble W hW harr hne P R hR hfix hiso hTA hord hElig
+  infra_86_assemble W hW harr hne P R hR hfix hiso hTA hcompIso hElig
 
 end
 end AEC

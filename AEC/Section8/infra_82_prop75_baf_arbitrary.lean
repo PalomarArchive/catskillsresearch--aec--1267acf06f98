@@ -22,7 +22,7 @@ open FirstOrder Cardinal
 
 /-- Tail projection of the Prop 7.5(2) leaf `infra_75_iso_arbitrary`. -/
 theorem infra_82_prop75_baf_arbitrary {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) (hord : IsOrdinaryScheme W)
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) (hrec : RecognizesIsoOverBase W)
     (hElig : EligibleSubclass W.eligible W.eligible) :
     ∃ T, ∃ hT : Tail W.eligible T,
       ∀ μ (hμT : μ ∈ T) {X Y : W.Object μ (Tail.mem hT hμT)}
@@ -57,7 +57,7 @@ theorem infra_82_prop75_baf_arbitrary {K : AbstractElementaryClass.{u}} {S : Sys
               SystemArrow.comp incl φ = incl₂ ∧
               (∀ i, φ.mapOcc (b i) = b₂ i) ∧
               ∀ j, φ.mapOcc (x j) = x₂ j) := by
-  obtain ⟨T, hT, H⟩ := infra_75_iso_arbitrary W hW hord hElig
+  obtain ⟨T, hT, H⟩ := infra_75_iso_arbitrary W hW hrec hElig
   exact ⟨T, ⟨hT.1, hT.2.1⟩, H⟩
 
 end

@@ -28,9 +28,9 @@ theorem infra_86_remaining {K : AbstractElementaryClass.{u}} [CategoricalUnbound
     (P : StationaryPrescription K S W)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R)
     (hfix : DDFixedPres W DD) (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
-    (hord : IsOrdinaryScheme W) (hElig : EligibleSubclass W.eligible W.eligible) :
+    (hcompIso : ComponentwiseIso W) (hElig : EligibleSubclass W.eligible W.eligible) :
     Theorem86Conclusion W DD P R := by
-  obtain ⟨W', hpack, hsub, hne'⟩ := infra_86_scheme W hW harr hne P R hR hfix hiso hTA hord hElig
+  obtain ⟨W', hpack, hsub, hne'⟩ := infra_86_scheme W hW harr hne P R hR hfix hiso hTA hcompIso hElig
   have harr' : Section8Arrows W'.scheme (W'.data DD) := infra_86_arrows W P harr W'
   obtain ⟨hobj, hpair, harr2⟩ := infra_86_correspond W P W'
   exact ⟨W', hpack, hsub, harr', hne', hobj, hpair, harr2⟩

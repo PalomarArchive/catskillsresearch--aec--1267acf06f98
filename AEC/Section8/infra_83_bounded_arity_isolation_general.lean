@@ -39,7 +39,7 @@ theorem infra_83_bounded_arity_isolation_general {K : AbstractElementaryClass.{u
     (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD)
     (hiso : P.CommutesWithIso)
-    (hTA : P.TiedAlongGeneral) (hord : IsOrdinaryScheme W)
+    (hTA : P.TiedAlongGeneral) (hcompIso : ComponentwiseIso W)
     (hElig : EligibleSubclass W.eligible W.eligible)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R)
     (hamR : ∀ μ (hμR : μ ∈ R) (hμ : μ ∈ W.eligible), General.AmalgamationAt W hμ)
@@ -47,10 +47,10 @@ theorem infra_83_bounded_arity_isolation_general {K : AbstractElementaryClass.{u
     (hLS : D.VertexLS) (hSL : DDFixedAt DD SL.pres SL.ft)
     (hmatch : MatchedIsolation83 W R) : D.BoundedArity hLS := by
   intro I _ _ _ hI
-  refine ⟨infra_83_ba_mark_general W P hpack harr hiso hTA hord hElig R hR hamR D hLS hSL I hI,
+  refine ⟨infra_83_ba_mark_general W P hpack harr hiso hTA hcompIso hElig R hR hamR D hLS hSL I hI,
     fun q cIdx c hc hq => ?_⟩
   obtain ⟨l, hl, hlR, hIl, A, U, toA, htoA, incl, hincl, ι, r, hr, hι, halm, dU, hd, himg, hExt,
-    hIso⟩ := infra_83_ba_match_general W P hpack harr hiso hTA hord hElig R hR D hLS hSL I hI q cIdx c
+    hIso⟩ := infra_83_ba_match_general W P hpack harr hiso hTA hcompIso hElig R hR D hLS hSL I hI q cIdx c
       hc hq
   exact hmatch #I l (D.hT.1 hI) hl (D.hTR hI) hlR hIl A U (D.X I hI) (D.Y I hI) toA htoA incl hincl
     (D.incl I hI) (hLS.1 I hI).1 r hr hι halm _ dU hd himg hExt hIso

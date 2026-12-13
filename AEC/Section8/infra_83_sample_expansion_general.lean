@@ -1,6 +1,7 @@
 module
 
 public import AEC.Section8.Lemma83GeneralStages
+public import AEC.Section8.ComponentwiseIso
 public import AEC.Section8.infra_83_sample_dd_host_general
 public import AEC.Section8.TiedAlongGeneral
 public import AEC.Section8.LSNested83
@@ -442,7 +443,7 @@ theorem infra_83_sample_expansion_general {K : AbstractElementaryClass.{u}}
     (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD)
     (hiso : P.CommutesWithIso)
-    (hTA : P.TiedAlongGeneral) (hord : IsOrdinaryScheme W)
+    (hTA : P.TiedAlongGeneral) (hcompIso : ComponentwiseIso W)
     (hElig : EligibleSubclass W.eligible W.eligible)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R)
     (fs : W.template.FiniteSupport) (N : General.NaturalPresentation W fs (fun J _ => IsPadded J))

@@ -41,7 +41,7 @@ the Lemma (`infra_82_mixed_preserve_test` at the level of `N`) gives the pair is
 REPAIR OF STUB DECOMPOSITION (Dec 8; not of the paper): the stub had no level hypothesis, so neither
 Lemma 7.2's closure refinement (2816 "at sufficiently closed eligible levels") nor the pair test could
 be applied. It now returns an eligible subclass `T` of `R`, takes `[CategoricalUnbounded K]`, the
-Section 8 standing assumptions `hord : IsOrdinaryScheme W` and `hElig` (aec.tex 3301 "Throughout this
+Section 8 standing assumptions `hcompIso : IsOrdinaryScheme W` and `hElig` (aec.tex 3301 "Throughout this
 Section, C is a working scheme whose arrows are precisely the componentwise strong embeddings
 preserving its specified maps and distinguished data. In particular, there is no additional condition
 on intersections or on bases"; "An unbounded output class is asserted under the eligible-subclass
@@ -53,7 +53,7 @@ theorem infra_82_orbit_same_level_image_test {K : AbstractElementaryClass.{u}}
     (P : StationaryPrescription K S W)
     (_hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD)
     (_hiso : P.CommutesWithIso)
-    (hord : IsOrdinaryScheme W) (hElig : EligibleSubclass W.eligible W.eligible)
+    (hcompIso : ComponentwiseIso W) (hElig : EligibleSubclass W.eligible W.eligible)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
     ∃ T, ∃ _hT : EligibleSubclass R T,
     ∀ (_hv : Nonempty S.Vertex) (M N : MarkedPair K S W P) (f : MarkedArrow K S W P M N),
@@ -98,7 +98,7 @@ theorem infra_82_orbit_same_level_image_test {K : AbstractElementaryClass.{u}}
   obtain ⟨T2, hT2, Ham⟩ := infra_79s_amalgam_subclass W _hpack T1 hT1W
   have hT2W : EligibleSubclass W.eligible T2 := EligibleSubclass.trans hT2 hT1W
   obtain ⟨T, hT, hTest⟩ :=
-    infra_82_mixed_preserve_test W P _hpack _harr _hiso hord hElig T2 hT2W
+    infra_82_mixed_preserve_test W P _hpack _harr _hiso hcompIso hElig T2 hT2W
   refine ⟨T, EligibleSubclass.trans hT (EligibleSubclass.trans hT2 hT1), ?_⟩
   intro _hv M N f hMT hlev ι t₁ t₂ hι hne α hαb hαX hαY hαt hFree htied γ Z _e hfrag he hbij
     hmatch eα heα hmap hD

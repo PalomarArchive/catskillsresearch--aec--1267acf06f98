@@ -257,7 +257,7 @@ All the `Tests` are for the *same* placement `w`. -/
 theorem infra_85_successor_place [CategoricalUnbounded K]
     (hW : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD)
     (hfix : DDFixedPres W DD) (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
-    (hord : IsOrdinaryScheme W) (hElig : EligibleSubclass W.eligible W.eligible)
+    (hcompIso : ComponentwiseIso W) (hElig : EligibleSubclass W.eligible W.eligible)
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ R, EligibleSubclass T5 R ∧
       ∀ {μ : Cardinal.{u}} {I : Type u} [LinearOrder I] [Nonempty I] {C : MarkedChain85 W P μ I}
@@ -282,7 +282,7 @@ theorem infra_85_successor_place [CategoricalUnbounded K]
   obtain ⟨Rp, hp, place⟩ := infra_85_successor_tests (P := P) hW hTA T5 hT5
   obtain ⟨Rq, hq, types⟩ := infra_85_comparison_types (P := P) hW hTA T5 hT5
   obtain ⟨Ra, ha, amalg⟩ := infra_79s_amalgam_subclass W hW T5 hT5
-  obtain ⟨R8, h8, k, test⟩ := infra_84_testing_subclass W P hW harr hfix hiso hTA hord hElig
+  obtain ⟨R8, h8, k, test⟩ := infra_84_testing_subclass W P hW harr hfix hiso hTA hcompIso hElig
   have h8' : EligibleSubclass T5 (R8 ∩ T5) := ⟨Set.inter_subset_right, (h8.inter hT5).2⟩
   refine ⟨_, ((hp.inter hq).inter ha).inter h8', ?_⟩
   rintro μ I _ _ C U B j hj b L ⟨⟨⟨hνp, hνq⟩, -⟩, hν8, -⟩ ⟨⟨⟨hμp, hμq⟩, hμa⟩, hμ8, -⟩

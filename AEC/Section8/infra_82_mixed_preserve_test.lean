@@ -25,7 +25,7 @@ open FirstOrder Cardinal
 theorem infra_82_mixed_preserve_test {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD) (hiso : P.CommutesWithIso)
-    (hord : IsOrdinaryScheme W)
+    (hcompIso : ComponentwiseIso W)
     (hElig : EligibleSubclass W.eligible W.eligible)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
     ∃ T, ∃ hE : EligibleSubclass R T,
@@ -46,7 +46,7 @@ theorem infra_82_mixed_preserve_test {K : AbstractElementaryClass.{u}}
               (Equiv.refl (ι ⊕ N₁.bIdx)) (Equiv.refl (ι ⊕ N₁.bIdx)) →
             PairOrbitEq N₁ N₂ σ s₁ s₂ := by
   obtain ⟨T, hE, hpoint⟩ :=
-    infra_82_pointed_eligible W P hpack harr hiso hord hElig
+    infra_82_pointed_eligible W P hpack harr hiso hcompIso hElig
   have hcap : EligibleSubclass W.eligible (T ∩ R) := EligibleSubclass.inter hE hR
   refine ⟨T ∩ R, ⟨fun _ h => h.2, hcap.2.1, hcap.2.2⟩, ?_⟩
   intro N₁ N₂ hμ hlev e he hbij σ ι s₁ s₂ hι hbase hsgt

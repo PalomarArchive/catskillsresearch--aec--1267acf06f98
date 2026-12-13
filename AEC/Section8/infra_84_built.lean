@@ -81,7 +81,7 @@ theorem infra_84_built {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (hpack : IsWorkingPackage W) {DD : DistinguishedData W}
     (harr : Section8Arrows W DD) (hfix : DDFixedPres W DD)
     (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
-    (hord : IsOrdinaryScheme W) (hElig : EligibleSubclass W.eligible W.eligible)
+    (hcompIso : ComponentwiseIso W) (hElig : EligibleSubclass W.eligible W.eligible)
     (source : Infra84TailData W P DD) (hsub : Infra84Subobject W)
     (hstrip : Infra84Strip) (hembed : Infra84Embed W) (h67 : Infra84Cor67 W) :
     ∃ D : Lemma83Data W P, D = source.toLemma83Data hpack harr hiso ∧
@@ -118,8 +118,19 @@ theorem infra_84_built {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
   have hRpull : EligibleSubclass Wpull.eligible Tpull := by
     change EligibleSubclass Tpull Tpull
     exact ⟨subset_rfl, hTpullW.2.1, hTpullW.2.2⟩
-  obtain ⟨TT, _⟩ := infra_72_testing_tail_of Wpull hWpull Tpull hRpull
-    (Charts83G.chPullFS Hc fs) pullN.toNaturalPresentation (fun _ _ => True) trivial
+  let chartTerms := Classical.choice source.chart.baseTerms
+  let Realizes := fun (fs' : Wpull.template.FiniteSupport)
+      (N : General.NaturalPresentation Wpull fs' (fun J _ => IsPadded J)) =>
+    ∀ {μ} (hμ : μ ∈ Tpull) (J : Type u) [LinearOrder J] [WellFoundedLT J] [Nonempty J]
+      [Fact (IsPadded J)] (hc : #J = μ) (hJ : #J ∈ D.T),
+      ∃ a : SystemArrow K S (W.asSystem (hTailpull.1 hμ) (N.pres hμ J hc))
+          (W.asSystem (D.val J hJ).hμ (D.val J hJ).X),
+        (∀ v, Function.Bijective (a.onVertex v)) ∧
+        (∀ v x, a.onVertex v (N.e hμ J hc v (chartTerms.chartBaseTerm J hJ v x)) =
+          D.eX J hJ v x) ∧ W.permitted _ (D.val J hJ).X a
+  obtain ⟨TT, hreal⟩ := infra_72_testing_tail_of Wpull hWpull Tpull hRpull
+    (Charts83G.chPullFS Hc fs) pullN.toNaturalPresentation Realizes
+    (fun hμ J _ _ _ _ hc hJ => infra_84_strip_iso chartTerms hTailpull hLang hμ J hc hJ)
   have hTeligible : EligibleSubclass W.eligible TT.T :=
     EligibleSubclass.trans TT.subclass hTpullW
   have hTail : Tail W.eligible TT.T := ⟨hTeligible.1, hTeligible.2.1⟩
@@ -162,7 +173,6 @@ theorem infra_84_built {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     have hνP : F.M.μ ∈ Wpull.eligible := F.hM.symm ▸ hνTpull
     have hcardIM : #I = F.M.μ := hcardI.trans F.hM.symm
     have hcardI'M : #I' = F.M.μ := hcardI'.trans F.hM.symm
-    let chartTerms := Classical.choice source.chart.baseTerms
     let G : W.Object F.M.μ F.M.hμ := TT.N.pres hνP I hcardIM
     let G' : W.Object F.M.μ F.M.hμ := TT.N.pres hνP I' hcardI'M
     let bI (v) :
@@ -217,34 +227,8 @@ theorem infra_84_built {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
       change ((source.source.data.F.present I').obj (Sum.inl v)).carrier ≃[K.τ]
         ((W.asSystem F.M.hμ G').obj v).carrier
       exact (TT.N.e hνP I' hcardI'M v).comp (bI' v)
-    obtain ⟨isoI, hisoIbij, hisoIterm, hisoIperm⟩ :=
-      infra_84_strip_iso D hord F.M.hμ I hI hlevIM G eI eIedge
-    obtain ⟨isoI', hisoI'bij, hisoI'term, hisoI'perm⟩ :=
-      infra_84_strip_iso D hord F.M.hμ I' hI' hlevI'M G' eI'
-        (fun i j h x => by
-          change (W.asSystem F.M.hμ G').edge h
-              (eI' i x) =
-            eI' j ((D.template.present I').edge
-              (show S.doubled.specified (Sum.inl i) (Sum.inl j) from h) x)
-          change (W.asSystem F.M.hμ G').edge h
-              (TT.N.e hνP I' hcardI'M i
-                (bI' i x)) =
-            TT.N.e hνP I' hcardI'M j
-              (bI' j
-                ((source.source.data.F.present I').edge
-                  (show S.doubled.specified (Sum.inl i) (Sum.inl j) from h) x))
-          calc
-            _ = TT.N.e hνP I' hcardI'M j
-                ((pullTemplate.present I').edge h (bI' i x)) :=
-              TT.N.e_edge hνP I' hcardI'M h (bI' i x)
-            _ = _ := congrArg (TT.N.e hνP I' hcardI'M j) (by
-              have hbaseEdge :
-                  (pullTemplate.present I').edge h (bI' i x) =
-                    bI' j ((source.source.data.F.present I').edge
-                      (show S.doubled.specified (Sum.inl i) (Sum.inl j) from h) x) := by
-                exact chartTerms.chartBaseTerm_edge I' hI' h x
-              exact hbaseEdge)
-            _ = _ := rfl)
+    obtain ⟨isoI, hisoIbij, hisoIterm, hisoIperm⟩ := hreal hνP I hcardIM hI
+    obtain ⟨isoI', hisoI'bij, hisoI'term, hisoI'perm⟩ := hreal hνP I' hcardI'M hI'
     let stripEmb : I ↪o I' := stripInl I (RetFiber F.M.μ)
     obtain ⟨u, hu, huN⟩ := TT.N.arrow hνP hνP I I' stripEmb hcardIM hcardI'M
     obtain ⟨presInv, hpInv, hInv⟩ :=

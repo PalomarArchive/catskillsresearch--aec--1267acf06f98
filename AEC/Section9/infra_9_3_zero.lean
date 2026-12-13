@@ -220,6 +220,37 @@ noncomputable def zeroScheme (B : SingleModelData K) : WorkingScheme K (cubeShap
     exact ⟨bound, fun {ι} μ hμ X xs hα hne =>
       hB μ hμ X (fun i a => (xs i a).2) hα hne⟩
 
+theorem eligible_subclass (B : SingleModelData K) :
+    EligibleSubclass B.scheme.eligible B.scheme.eligible := by
+  refine ⟨subset_rfl, B.exists_ge, ?_⟩
+  constructor
+  intro f hf hstrict
+  let μ := ⨆ n, f n
+  have hμn (n : ℕ) : f n ≤ μ := le_ciSup bddAbove_of_small n
+  have hpoint (n : ℕ) : IsClosurePoint {B.D.t, B.g} (f n) := (hf n).1
+  have hinf : ℵ₀ ≤ μ := hpoint 0 |>.working.infinite |>.trans (hμn 0)
+  have hstrong : μ.IsStrongLimit := by
+    refine ⟨(aleph0_pos.trans_le hinf).ne', fun θ hθ => ?_⟩
+    obtain ⟨n, hn⟩ := (lt_ciSup_iff' (f := f) bddAbove_of_small).mp hθ
+    exact ((hpoint n).working.strongLimit.2 hn).trans_le (hμn n)
+  have hcof : Ordinal.cof μ.ord = ℵ₀ := by
+    dsimp [μ]
+    rw [Ordinal.iSup_ord]
+    exact cof_iSup_nat_of_strictMono (fun n => (f n).ord) fun a b hab =>
+      ord_lt_ord.mpr (hstrict hab)
+  have hworking : IsWorkingLevel μ := ⟨hinf, hstrong, hcof⟩
+  have hclosed : IsClosurePoint {B.D.t, B.g} μ := by
+    refine ⟨hworking, ?_⟩
+    intro u hu
+    refine ⟨fun θ hθinf hθ => ?_⟩
+    obtain ⟨n, hn⟩ := (lt_ciSup_iff' (f := f) bddAbove_of_small).mp hθ
+    exact (((hpoint n).closed u hu).below θ hθinf hn).trans_le (hμn n)
+  have hls : ls K < μ := (hf 0).2 |>.trans_le (hμn 0)
+  have hmem : μ ∈ B.eligible := ⟨hclosed, hls⟩
+  have hsSup : sSup (Set.range f) = μ := by rfl
+  rw [hsSup]
+  exact hmem
+
 theorem hasChainUnions (B : SingleModelData K) : HasChainUnions (zeroScheme B) where
   union := fun {μ} hμ index _ hne obj le _ hid hcomp hcov => by
     let DS : DirectedSystem K.τ :=
@@ -563,7 +594,8 @@ theorem zero_lifts {B : SingleModelData K} (r : StationaryPrescription K _ B.sch
 end ZeroCube
 
 theorem infra_9_3_zero (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (B : SingleModelData K) (r : StationaryPrescription K _ B.scheme) (hr : r.CommutesWithIso) :
+    (B : SingleModelData K) (r : StationaryPrescription K _ B.scheme) (hr : r.CommutesWithIso)
+    (_hrTA : r.TiedAlongGeneral) :
     ∃ (C : CubeScheme K 0) (p : StationaryPrescription K _ C.W),
       C.IsMarked ∧ CubeScheme.IteratedIncrement B.scheme r 0 C p ∧
       (r.AddsNewEntry → ∀ μ (hμ : μ ∈ C.W.eligible) (X : C.W.Object μ hμ)
@@ -573,6 +605,8 @@ theorem infra_9_3_zero (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K
       fun μ hμ => hμ.1.working,
       fun X Y f =>
         ⟨fun _ => ⟨f.onVertex_strong, DistinguishedData.preserves_none f⟩, fun _ => trivial⟩,
+      (fun _ _ f => ⟨fun hf => ⟨trivial, hf⟩, fun h => h.2⟩),
+      ZeroCube.eligible_subclass B,
       ddFixedPres_none _ (ZeroCube.isWorking B)⟩
   · exact CubeScheme.IteratedIncrement.zero (ZeroCube.zeroRoot B)
       (ZeroCube.zero_lifts r) (ZeroCube.zero_commutes r hr)

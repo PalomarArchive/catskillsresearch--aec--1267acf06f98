@@ -343,23 +343,23 @@ theorem infra_86_ready {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K
     {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (hW : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD)
     (hfix : DDFixedPres W DD) (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
-    (hord : IsOrdinaryScheme W) (hElig : EligibleSubclass W.eligible W.eligible)
+    (hcompIso : ComponentwiseIso W) (hElig : EligibleSubclass W.eligible W.eligible)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
     ∃ (source : Infra84TailData W P DD) (T : Set Cardinal.{u}), Infra86Ready W P source R T := by
-  obtain ⟨source⟩ := infra_84_tail W hW harr hfix hiso hTA hord hElig
+  obtain ⟨source⟩ := infra_84_tail W hW harr hfix hiso hTA hcompIso hElig
   let T0 := source.source.data.T ∩ R
   have h0 : EligibleSubclass W.eligible T0 := source.source.data.hTEligible.inter hR
   obtain ⟨T1, h1, preserve⟩ :=
-    infra_82_mixed_preserve_general W P hW harr hiso hTA hord hElig T0 h0
+    infra_82_mixed_preserve_general W P hW harr hiso hTA hcompIso hElig T0 h0
   have h1W : EligibleSubclass W.eligible T1 := h1.trans h0
   obtain ⟨T2, h2, reflect⟩ :=
-    infra_82_mixed_reflect_general W P hW harr hiso hTA hord hElig T1 h1W
+    infra_82_mixed_reflect_general W P hW harr hiso hTA hcompIso hElig T1 h1W
   have h2W : EligibleSubclass W.eligible T2 := h2.trans h1W
   obtain ⟨T3, h3, cover⟩ :=
     MarkedChain85.RawUnion.infra_85_small_marked_cover hW hTA T2 h2W
   have h3W : EligibleSubclass W.eligible T3 := h3.trans h2W
   obtain ⟨T, hT, union⟩ :=
-    infra_85_unions_subclass W P hW harr hfix hiso hTA hord hElig T3 h3W
+    infra_85_unions_subclass W P hW harr hfix hiso hTA hcompIso hElig T3 h3W
   have hT3 : T ⊆ T3 := hT.1
   have hT2 : T ⊆ T2 := fun _ hμ => h3.1 (hT3 hμ)
   have hT1 : T ⊆ T1 := fun _ hμ => h2.1 (hT2 hμ)

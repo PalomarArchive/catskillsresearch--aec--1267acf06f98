@@ -24,7 +24,7 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 theorem infra_75_iso_core {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (_hW : IsWorkingPackage W) (_hord : IsOrdinaryScheme W)
+    (W : WorkingScheme K S) (_hW : IsWorkingPackage W) (hiso : RecognizesIsoOverBase W)
     (hElig : EligibleSubclass W.eligible W.eligible) :
     ∃ T, ∃ hT : EligibleSubclass W.eligible T,
       ∀ μ (hμT : μ ∈ T) {X Y : W.Object μ (EligibleSubclass.mem_source hT hμT)}
@@ -45,15 +45,15 @@ theorem infra_75_iso_core {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}
             ∀ i, φ.mapOcc (b i) = b₂ i := by
   let Tω : Set Cardinal.{u} := {μ ∈ W.eligible | Ordinal.cof μ.ord = ℵ₀}
   have hω : EligibleSubclass W.eligible Tω := EligibleSubclass.countableCofinality hElig
-  obtain ⟨Tf, hEf, hforth⟩ := infra_75_forth W _hW _hord Tω hω
+  obtain ⟨Tf, hEf, hforth⟩ := infra_75_forth W _hW Tω hω
   have hEfW : EligibleSubclass W.eligible Tf := EligibleSubclass.trans hEf hω
-  obtain ⟨Tb, hEb, hback⟩ := infra_75_back W _hW _hord Tf hEfW
+  obtain ⟨Tb, hEb, hback⟩ := infra_75_back W _hW Tf hEfW
   have hEbW : EligibleSubclass W.eligible Tb := EligibleSubclass.trans hEb hEfW
   have hcof : ∀ μ, μ ∈ Tb → Ordinal.cof μ.ord = ℵ₀ := fun μ hμ => (hEf.1 (hEb.1 hμ)).2
   have hforthB : ForthStep W Tb hEbW := by
     intro μ hμ X Y Y₂ incl hincl incl₂ hincl₂ bIdx b b₂ hb hAll hAll₂ hGal ι c c₂ κ d hι hκ hmatch
     exact hforth μ (hEb.1 hμ) incl hincl incl₂ hincl₂ b b₂ hb hAll hAll₂ hGal c c₂ d hι hκ hmatch
-  exact ⟨Tb, hEbW, infra_75_baf_union W _hW _hord Tb hEbW hcof hforthB hback⟩
+  exact ⟨Tb, hEbW, infra_75_baf_union W _hW hiso Tb hEbW hcof hforthB hback⟩
 
 end
 end AEC

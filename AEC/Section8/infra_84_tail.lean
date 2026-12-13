@@ -88,15 +88,15 @@ theorem infra_84_tail {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     [CategoricalUnbounded K] (W : WorkingScheme K S) (hW : IsWorkingPackage W)
     {DD : DistinguishedData W} (harr : Section8Arrows W DD) (hfix : DDFixedPres W DD)
     {P : StationaryPrescription K S W} (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
-    (hord : IsOrdinaryScheme W) (hElig : EligibleSubclass W.eligible W.eligible) :
+    (hcompIso : ComponentwiseIso W) (hElig : EligibleSubclass W.eligible W.eligible) :
     Nonempty (Infra84TailData W P DD) := by
   classical
   obtain ⟨E, hE, hreadyE⟩ := infra_84_ready_subclass W hW hElig
   obtain ⟨Tiso, hTiso, hIso⟩ :=
-    infra_83_value_iso W P hW harr hiso hord hElig E hE
+    infra_83_value_iso W P hW harr hiso hcompIso hElig E hE
   have hTisoW : EligibleSubclass W.eligible Tiso := EligibleSubclass.trans hTiso hE
   obtain ⟨R, hRTiso, source, hchart⟩ :=
-    infra_83_construction_general W P hW harr hfix hiso hTA hord hElig Tiso hTisoW
+    infra_83_construction_general W P hW harr hfix hiso hTA hcompIso hElig Tiso hTisoW
   have hsourceE : R ⊆ E := fun μ hμ => hTiso.1 (hRTiso hμ)
   have hready : Infra84Ready W W.eligible source.data.T := {
     same := fun μ hμ σ hσ hσμ =>

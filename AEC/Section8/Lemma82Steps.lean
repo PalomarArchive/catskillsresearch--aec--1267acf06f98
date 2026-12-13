@@ -33,7 +33,7 @@ theorem infra_82_assemble {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}
     [CategoricalUnbounded K]
     (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD) (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
-    (hord : IsOrdinaryScheme W)
+    (hcompIso : ComponentwiseIso W)
     (hElig : EligibleSubclass W.eligible W.eligible) :
     ∃ T, ∃ hT : Tail W.eligible T,
       (∀ μ (hμ : μ ∈ T) (X : W.Object μ (Tail.mem hT hμ)),
@@ -76,13 +76,13 @@ theorem infra_82_assemble {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}
             PairOrbitEq N₁ N₂ (f₁.markMap.symm.trans (σ.trans f₂.markMap))
               (fun i => f₁.onY.mapOcc (t₁ i)) (fun i => f₂.onY.mapOcc (t₂ i)))) := by
   have := infra_82_exists_general W P hpack harr hiso hElig
-  have := infra_82_pointed_general W P hpack harr hiso hord hElig
-  have := infra_82_iso_extend_general W P hpack harr hiso hord hElig
-  have := infra_82_orbit_same_level_general W P hpack harr hiso hTA hord hElig _ hElig
-  have := infra_82_mixed_preserve_general W P hpack harr hiso hTA hord hElig _ hElig
-  have := infra_82_mixed_reflect_general W P hpack harr hiso hTA hord hElig _ hElig
+  have := infra_82_pointed_general W P hpack harr hiso hcompIso hElig
+  have := infra_82_iso_extend_general W P hpack harr hiso hcompIso hElig
+  have := infra_82_orbit_same_level_general W P hpack harr hiso hTA hcompIso hElig _ hElig
+  have := infra_82_mixed_preserve_general W P hpack harr hiso hTA hcompIso hElig _ hElig
+  have := infra_82_mixed_reflect_general W P hpack harr hiso hTA hcompIso hElig _ hElig
   have hclosure := infra_82_closure_bounds W P hpack harr hiso
-  exact infra_82_remaining W P hpack harr hiso hTA hord hElig
+  exact infra_82_remaining W P hpack harr hiso hTA hcompIso hElig
 
 end
 end AEC

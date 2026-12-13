@@ -22,13 +22,30 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
+/-- The only recognition of structural isomorphisms needed at the union of the
+back-and-forth: the bijection commutes with two permitted inclusions of the same base. -/
+def RecognizesIsoOverBase {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    (W : WorkingScheme K S) : Prop :=
+  ∀ {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {X Y Z : W.Object μ hμ}
+    (i : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y))
+    (j : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Z))
+    (f : SystemArrow K S (W.asSystem hμ Y) (W.asSystem hμ Z)),
+    W.permitted X Y i → W.permitted X Z j → SystemArrow.comp i f = j →
+    (∀ v, Function.Bijective (f.onVertex v)) → W.IsStructIso Y Z f
+
+theorem IsOrdinaryScheme.recognizesIsoOverBase {K : AbstractElementaryClass.{u}}
+    {S : SystemShape.{u}} {W : WorkingScheme K S} (h : IsOrdinaryScheme W) :
+    RecognizesIsoOverBase W :=
+  fun _ _ f _ _ _ hf => (h _ _ f).2 hf
+
 theorem infra_75_equiv_family_iso {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (_hW : IsWorkingPackage W) (_hord : IsOrdinaryScheme W)
+    (W : WorkingScheme K S) (_hW : IsWorkingPackage W) (hiso : RecognizesIsoOverBase W)
     {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
     {X Y Y₂ : W.Object μ hμ}
     (incl : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y))
-    (_hincl : W.permitted (X := X) (Y := Y) incl)
+    (hincl : W.permitted (X := X) (Y := Y) incl)
     (incl₂ : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y₂))
+    (hincl₂ : W.permitted (X := X) (Y := Y₂) incl₂)
     {bIdx : Type u}
     (b : bIdx → Occurrence K S (W.asSystem hμ Y))
     (b₂ : bIdx → Occurrence K S (W.asSystem hμ Y₂))
@@ -49,13 +66,13 @@ theorem infra_75_equiv_family_iso {K : AbstractElementaryClass.{u}} {S : SystemS
     { onVertex := fun v => (e v).toEmbedding
       onVertex_strong := fun v => strong_of_equiv K (e v) ((W.asSystem hμ Y).inK v)
       comm := hcomm }
-  refine ⟨φ, ?_, ?_, ?_⟩
-  · exact (_hord (X := Y) (Y := Y₂) φ).mpr fun v => (e v).bijective
-  · apply SystemArrow.ext
+  have hbase : SystemArrow.comp incl φ = incl₂ := by
+    apply SystemArrow.ext
     intro v
     ext x
     obtain ⟨n, hn⟩ := C.base v x
     exact he v n (incl.onVertex v x, incl₂.onVertex v x) hn
+  refine ⟨φ, hiso incl incl₂ φ hincl hincl₂ hbase (fun v => (e v).bijective), hbase, ?_⟩
   · intro i
     obtain ⟨hvert, n, hmem⟩ := C.mark i
     have happly := he (b i).1 n

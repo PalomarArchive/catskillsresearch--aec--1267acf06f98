@@ -28,10 +28,10 @@ Let `Y` be all-dominated over `X + b` at a sufficiently closed eligible level `�
 Two all-dominated objects over the same data are isomorphic over those data, and the
 isomorphism may retain a prescribed bounded tuple match.
 
-Hypotheses are Definition 5.2 only (`IsWorkingPackage`, `IsOrdinaryScheme`). The first
-conjunct retains the mark. The second is the prescribed extra match (`seqJoint`). -/
+The isomorphism test is needed only for a bijection over the common base.
+The first conjunct retains the mark; the second retains the extra match (`seqJoint`). -/
 theorem infra_75_iso_arbitrary {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (_hW : IsWorkingPackage W) (_hord : IsOrdinaryScheme W)
+    (W : WorkingScheme K S) (_hW : IsWorkingPackage W) (hiso : RecognizesIsoOverBase W)
     (hElig : EligibleSubclass W.eligible W.eligible) :
     ∃ T, ∃ hT : EligibleSubclass W.eligible T,
       ∀ μ (hμT : μ ∈ T) {X Y : W.Object μ (EligibleSubclass.mem_source hT hμT)}
@@ -66,7 +66,7 @@ theorem infra_75_iso_arbitrary {K : AbstractElementaryClass.{u}} {S : SystemShap
               SystemArrow.comp incl φ = incl₂ ∧
               (∀ i, φ.mapOcc (b i) = b₂ i) ∧
               ∀ j, φ.mapOcc (x j) = x₂ j) := by
-  obtain ⟨T, hT, hcore⟩ := infra_75_iso_core W _hW _hord hElig
+  obtain ⟨T, hT, hcore⟩ := infra_75_iso_core W _hW hiso hElig
   refine ⟨T, hT, fun μ hμT X Y incl hincl bIdx b hb hAll => ?_⟩
   refine ⟨hcore μ hμT incl hincl b hb hAll, ?_⟩
   intro xIdx x hx Y₂ incl₂ hincl₂ b₂ x₂ hAll₂ hGal

@@ -31,7 +31,7 @@ theorem infra_82_mixed_preserve_above {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}} [CategoricalUnbounded K]
     (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD) (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
-    (hord : IsOrdinaryScheme W)
+    (hcompIso : ComponentwiseIso W)
     (hElig : EligibleSubclass W.eligible W.eligible)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
     ∃ T, ∃ hE : EligibleSubclass R T,
@@ -50,7 +50,7 @@ theorem infra_82_mixed_preserve_above {K : AbstractElementaryClass.{u}}
   have hRC : EligibleSubclass W.eligible TC := EligibleSubclass.trans hEC hRL
   obtain ⟨θM, hM⟩ := infra_82_mixed_preserve_match W P hpack harr hiso TL hRL
   obtain ⟨T, hE, hTest⟩ :=
-    infra_82_mixed_preserve_test W P hpack harr hiso hord hElig TC hRC
+    infra_82_mixed_preserve_test W P hpack harr hiso hcompIso hElig TC hRC
   let θ : Cardinal.{u} := θM
   have hTail : EligibleSubclass R (eligibleTail T θ) :=
     EligibleSubclass.tail (EligibleSubclass.trans hE (EligibleSubclass.trans hEC hEL)) θ

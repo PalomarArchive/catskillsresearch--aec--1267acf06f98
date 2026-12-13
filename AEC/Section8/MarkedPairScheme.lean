@@ -1,6 +1,6 @@
 module
 
-public import AEC.Section8.MarkedPair
+public import AEC.Section8.ComponentwiseIso
 
 /-!
 # The marked scheme `C^b` presented by marked pairs (Definition 8.1)
@@ -30,6 +30,7 @@ open FirstOrder Cardinal
 structure MarkedPairScheme {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (P : StationaryPrescription K S W) where
   scheme : WorkingScheme K S.doubled
+  componentwiseIso : ComponentwiseIso scheme
   /-- The marked pair `(X, Y, b)` presenting an object. -/
   pres : ∀ {μ : Cardinal.{u}} {hμ : μ ∈ scheme.eligible}, scheme.Object μ hμ → MarkedPair K S W P
   pres_level : ∀ {μ : Cardinal.{u}} {hμ : μ ∈ scheme.eligible} (X' : scheme.Object μ hμ),

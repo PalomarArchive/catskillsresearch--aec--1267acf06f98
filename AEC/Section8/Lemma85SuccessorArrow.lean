@@ -72,7 +72,7 @@ each whole-base witness to this square and use the strong exhaustions of 7.5. -/
 theorem infra_85_successor_arrow [CategoricalUnbounded K]
     (hW : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD)
     (hfix : DDFixedPres W DD) (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
-    (hord : IsOrdinaryScheme W) (hElig : EligibleSubclass W.eligible W.eligible)
+    (hcompIso : ComponentwiseIso W) (hElig : EligibleSubclass W.eligible W.eligible)
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ R, EligibleSubclass T5 R ∧
       ∀ {μ : Cardinal.{u}} {I : Type u} [LinearOrder I] [Nonempty I] {C : MarkedChain85 W P μ I}
@@ -90,7 +90,7 @@ theorem infra_85_successor_arrow [CategoricalUnbounded K]
           ∃ f : ObjectArrow Y B, W.permitted Y B f ∧ incl.comp f = a.comp j ∧
             ∀ y o, t.mapOcc y = L.t.mapOcc o → f.mapOcc y = L.f.mapOcc o := by
   classical
-  obtain ⟨R1, h1, place⟩ := infra_85_successor_place hW harr hfix hiso hTA hord hElig T5 hT5
+  obtain ⟨R1, h1, place⟩ := infra_85_successor_place hW harr hfix hiso hTA hcompIso hElig T5 hT5
   obtain ⟨R2, h2, types⟩ := infra_85_comparison_types (P := P) hW hTA T5 hT5
   obtain ⟨R3, h3, lists⟩ := infra_75s_es_lists W hW T5 hT5
   refine ⟨_, (h1.inter h2).inter h3, ?_⟩

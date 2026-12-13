@@ -28,7 +28,7 @@ types step `infra_82_mixed_reflect_types` now does), with `[CategoricalUnbounded
 types step receives the matched lists and the small isomorphism built here.
 REPAIR OF STUB DECOMPOSITION (Dec 8, second; not of the paper): the copy is realized over the second
 small approximation list `Z₂` (3331 "realize a copy of this list over the second small approximation
-list"), taken from all-domination of the second pair, and `hord`, `hElig` (standing assumptions of
+list"), taken from all-domination of the second pair, and `hcompIso`, `hElig` (standing assumptions of
 Section 8, aec.tex 3301; see `infra_82_mixed_reflect_types`) are threaded to the small pair
 isomorphism test. -/
 theorem infra_82_mixed_reflect_above {K : AbstractElementaryClass.{u}}
@@ -36,7 +36,7 @@ theorem infra_82_mixed_reflect_above {K : AbstractElementaryClass.{u}}
     (P : StationaryPrescription K S W)
     (_hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD)
     (_hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
-    (hord : IsOrdinaryScheme W)
+    (hcompIso : ComponentwiseIso W)
     (hElig : EligibleSubclass W.eligible W.eligible)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
     ∃ T, ∃ _hT : EligibleSubclass R T,
@@ -52,7 +52,7 @@ theorem infra_82_mixed_reflect_above {K : AbstractElementaryClass.{u}}
   obtain ⟨θTr, hTr⟩ := infra_82_mixed_reflect_transport W P _hpack _harr _hiso R hR
   obtain ⟨θRe, hRe⟩ := infra_82_mixed_reflect_realize W P _hpack _harr _hiso R hR
   obtain ⟨θHo, hHo⟩ := infra_82_mixed_reflect_homo W P _hpack _harr _hiso R hR
-  obtain ⟨Tty, hTty, hTy⟩ := infra_82_mixed_reflect_types W P _hpack _harr _hiso hTA hord hElig R hR
+  obtain ⟨Tty, hTty, hTy⟩ := infra_82_mixed_reflect_types W P _hpack _harr _hiso hTA hcompIso hElig R hR
   refine ⟨eligibleTail Tty (max θTr (max θRe θHo)), EligibleSubclass.tail hTty _, ?_⟩
   intro M₁ M₂ N₁ N₂ f₁ f₂ hM hMeq hN hNeq hlt ι t₁ t₂ hι σ horb
   have hMR : M₁.μ ∈ R := hTty.1 hM.1

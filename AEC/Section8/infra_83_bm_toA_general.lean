@@ -39,7 +39,7 @@ hypothesis. `ExpWit83.ofExpands` is the only constructor of `E`, and it sets `la
 theorem infra_83_bm_toA_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) {P : StationaryPrescription K S W} {R : Set Cardinal.{u}}
     (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD)
-    (hord : IsOrdinaryScheme W) {SL : SampleLang83G W P R} {Hc : Hulls83G SL}
+    (hcompIso : ComponentwiseIso W) {SL : SampleLang83G W P R} {Hc : Hulls83G SL}
     (D : Template83G W P R DD SL Hc) (hLS : D.VertexLS)
     (hSL : DDFixedAt DD SL.pres SL.ft)
     (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ D.T)

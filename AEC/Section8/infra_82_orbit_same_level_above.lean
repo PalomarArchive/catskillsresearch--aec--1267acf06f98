@@ -23,13 +23,13 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 /-- Same-level arrows preserve bounded pair orbits (Lemma 8.2, aec.tex 3327).
-REPAIR OF STUB DECOMPOSITION (Dec 8): takes `hord`, `hElig` (aec.tex 3301, standing assumptions of
+REPAIR OF STUB DECOMPOSITION (Dec 8): takes `hcompIso`, `hElig` (aec.tex 3301, standing assumptions of
 Section 8) for the image step's pair isomorphism test, and passes the mark marginal `hFree` to it. -/
 theorem infra_82_orbit_same_level_above {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}} [CategoricalUnbounded K]
     (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (_hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD) (_hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
-    (hord : IsOrdinaryScheme W) (hElig : EligibleSubclass W.eligible W.eligible)
+    (hcompIso : ComponentwiseIso W) (hElig : EligibleSubclass W.eligible W.eligible)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
     ∃ T, ∃ _hT : EligibleSubclass R T,
       ∀ (M N : MarkedPair K S W P) (f : MarkedArrow K S W P M N),
@@ -43,7 +43,7 @@ theorem infra_82_orbit_same_level_above {K : AbstractElementaryClass.{u}}
   obtain ⟨θLists, hLists⟩ := infra_82_orbit_same_level_lists W P _hpack _harr _hiso R hR
   have hRJ : EligibleSubclass W.eligible TJoint := EligibleSubclass.trans hEJ hR
   obtain ⟨TImg, hEI, hImage⟩ :=
-    infra_82_orbit_same_level_image W P _hpack _harr _hiso hord hElig TJoint hRJ
+    infra_82_orbit_same_level_image W P _hpack _harr _hiso hcompIso hElig TJoint hRJ
   let θ := max θMark θLists
   refine ⟨eligibleTail TImg θ, (EligibleSubclass.trans hEI hEJ).tail θ, ?_⟩
   intro M N f hMT hlev ι t₁ t₂ hι horb

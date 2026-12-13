@@ -1,6 +1,6 @@
 module
 
-public import AEC.Section8.MarkedPair
+public import AEC.Section8.ComponentwiseIso
 public import AEC.Section8.MarkedPairExistsGeneral
 public import AEC.Section5.Results
 public import AEC.Section7.Results
@@ -16,9 +16,8 @@ The → direction of the pointed iff is scheme-general and needs no Prop 7.5.
 The ← direction applies Prop 7.5 after extending all-domination to `X+(t,b)` and
 transporting the other side along the base isomorphism.
 
-Prop 7.5(2) on arbitrary schemes is the paper leaf `infra_75_iso_arbitrary`
-(the sorry; `infra_82_prop75_baf_arbitrary` only projects the tail): `IsWorkingPackage` + `IsOrdinaryScheme`,
-closed tail, mark + prescribed-match rider. Section 8 packaging
+Prop 7.5(2) is `infra_75_iso_arbitrary`: the union bijection over the common base
+respects its names by `ComponentwiseIso.overBase`. Section 8 packaging
 (`Section8Arrows`, prescriptions) stays on Lemma 8.2 tips that call the leaf.
 Path A remains `infra_82_prop75_iso_general` / `infra_75_iso`.
 -/

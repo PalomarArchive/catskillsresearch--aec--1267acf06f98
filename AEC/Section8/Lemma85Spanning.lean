@@ -39,7 +39,7 @@ retractions compare only the mark and the requested tuple, of total size `< ν`.
 theorem infra_85_uncountable_transfer [CategoricalUnbounded K]
     (hW : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD)
     (hfix : DDFixedPres W DD) (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
-    (hord : IsOrdinaryScheme W) (hElig : EligibleSubclass W.eligible W.eligible)
+    (hcompIso : ComponentwiseIso W) (hElig : EligibleSubclass W.eligible W.eligible)
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ R, EligibleSubclass T5 R ∧
       ∀ μ, μ ∈ R → ∀ (I : Type u) [LinearOrder I] [Nonempty I]
@@ -57,7 +57,7 @@ theorem infra_85_uncountable_transfer [CategoricalUnbounded K]
           #α < μ → ¬ U.InOneStage d → U.TransfersTupleTo B j hj b d := by
   classical
   obtain ⟨Cl⟩ := general_levelClosure W hW T5 hT5
-  obtain ⟨Rs, hs, stage⟩ := infra_85_requested_stage hW harr hfix hiso hTA hord hElig T5 hT5
+  obtain ⟨Rs, hs, stage⟩ := infra_85_requested_stage hW harr hfix hiso hTA hcompIso hElig T5 hT5
   obtain ⟨Rl, hl, descend⟩ := infra_85_mark_limit_square hW hTA T5 hT5
   obtain ⟨Rt, ht, types⟩ := infra_85_types_of_retractions hW T5 hT5 Cl
   obtain ⟨Rr, he, hsub, ret⟩ := infra_72s_ret_subclass W hW T5 hT5
@@ -145,7 +145,7 @@ has a cofinal `ω`-sequence of stages. -/
 theorem infra_85_spanning_transfer [CategoricalUnbounded K]
     (hW : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD)
     (hfix : DDFixedPres W DD) (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
-    (hord : IsOrdinaryScheme W) (hElig : EligibleSubclass W.eligible W.eligible)
+    (hcompIso : ComponentwiseIso W) (hElig : EligibleSubclass W.eligible W.eligible)
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ R, EligibleSubclass T5 R ∧
       ∀ μ, μ ∈ R → ∀ (I : Type u) [LinearOrder I] [Nonempty I]
@@ -162,7 +162,7 @@ theorem infra_85_spanning_transfer [CategoricalUnbounded K]
           #α < μ → ¬ U.InOneStage d → U.TransfersTupleTo B j hj b d := by
   obtain ⟨Rc, hc, countable⟩ := infra_85_countable_transfer (P := P) hW hTA T5 hT5
   obtain ⟨Ru, hu, uncountable⟩ :=
-    infra_85_uncountable_transfer hW harr hfix hiso hTA hord hElig T5 hT5
+    infra_85_uncountable_transfer hW harr hfix hiso hTA hcompIso hElig T5 hT5
   refine ⟨Rc ∩ Ru, hc.inter hu, ?_⟩
   rintro μ ⟨hμc, hμu⟩ I _ _ C U B j hj b hr hm hd α d hα hspan
   by_cases h : ∃ s : ℕ → I, Monotone s ∧ ∀ x, ∃ n, x ≤ s n
@@ -174,7 +174,7 @@ comparison object and the same realization of the prescribed mark. -/
 theorem infra_85_transfers_to_by_cases [CategoricalUnbounded K]
     (hW : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD)
     (hfix : DDFixedPres W DD) (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
-    (hord : IsOrdinaryScheme W) (hElig : EligibleSubclass W.eligible W.eligible) :
+    (hcompIso : ComponentwiseIso W) (hElig : EligibleSubclass W.eligible W.eligible) :
     ∃ R, EligibleSubclass W.eligible R ∧
       ∀ μ, μ ∈ R → ∀ (I : Type u) [LinearOrder I] [Nonempty I]
         (C : MarkedChain85 W P μ I) (U : C.RawUnion) (B : W.Object μ C.eligible)
@@ -188,7 +188,7 @@ theorem infra_85_transfers_to_by_cases [CategoricalUnbounded K]
         AllDominated j hj _ b → U.TransfersTo B j hj b := by
   obtain ⟨Rs, hs, stage⟩ := infra_85_stage_transfer hW hTA W.eligible hElig
   obtain ⟨Rl, hl, spanning⟩ :=
-    infra_85_spanning_transfer hW harr hfix hiso hTA hord hElig W.eligible hElig
+    infra_85_spanning_transfer hW harr hfix hiso hTA hcompIso hElig W.eligible hElig
   refine ⟨Rs ∩ Rl, hs.inter hl, ?_⟩
   rintro μ ⟨hμs, hμl⟩ I _ _ C U B j hj b hr hm hd α d hα
   by_cases h : U.InOneStage d

@@ -1,6 +1,7 @@
 module
 
 public import AEC.Section8.Lemma83GeneralStages
+public import AEC.Section8.ComponentwiseIso
 public import AEC.Section8.TiedAlongGeneral
 
 /-!
@@ -116,7 +117,7 @@ theorem infra_83_vertex_ls_general {K : AbstractElementaryClass.{u}}
     (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD)
     (hiso : P.CommutesWithIso)
-    (hTA : P.TiedAlongGeneral) (hord : IsOrdinaryScheme W)
+    (hTA : P.TiedAlongGeneral) (hcompIso : ComponentwiseIso W)
     (hElig : EligibleSubclass W.eligible W.eligible)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R)
     {SL : SampleLang83G W P R} {Hc : Hulls83G SL} (D : Template83G W P R DD SL Hc) :

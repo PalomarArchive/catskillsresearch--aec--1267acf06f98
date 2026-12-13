@@ -20,10 +20,10 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 theorem infra_75_back {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) (hord : IsOrdinaryScheme W)
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
     ∃ T, ∃ hE : EligibleSubclass R T, BackStep W T (EligibleSubclass.trans hE hR) := by
-  obtain ⟨T, hE, hpos⟩ := infra_75_back_pos W hW hord R hR
+  obtain ⟨T, hE, hpos⟩ := infra_75_back_pos W hW R hR
   refine ⟨T, hE, ?_⟩
   intro μ hμ X Y Y₂ incl hincl incl₂ hincl₂ bIdx b b₂ hb hAll hAll₂ hGal ι c c₂ κ d hι hκ hmatch
   by_cases hempty : IsEmpty κ

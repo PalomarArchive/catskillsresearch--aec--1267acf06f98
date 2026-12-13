@@ -56,7 +56,7 @@ theorem infra_83_ba_match_general {K : AbstractElementaryClass.{u}}
     (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD)
     (hiso : P.CommutesWithIso)
-    (hTA : P.TiedAlongGeneral) (hord : IsOrdinaryScheme W)
+    (hTA : P.TiedAlongGeneral) (hcompIso : ComponentwiseIso W)
     (hElig : EligibleSubclass W.eligible W.eligible)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R)
     {SL : SampleLang83G W P R} {Hc : Hulls83G SL} (D : Template83G W P R DD SL Hc)
@@ -93,7 +93,7 @@ theorem infra_83_ba_match_general {K : AbstractElementaryClass.{u}}
   obtain ⟨E, hElab⟩ := ExpWit83.ofExpands hSL harr B.adm
   obtain ⟨φJ, φW, hm⟩ := infra_83_bm_charts_general D I hI N (by omega) _ B E hJ hW
   obtain ⟨toA, htoA, G, hG, -, hGdef, hcomm⟩ :=
-    infra_83_bm_toA_general W hpack harr hord D hLS hSL I hI E hElab φJ φW
+    infra_83_bm_toA_general W hpack harr hcompIso D hLS hSL I hI E hElab φJ φW
   obtain ⟨jdx, hjinj, hjdx⟩ := infra_83_bm_ret_general D.toEvalCol83G I hI N _ B E (by omega)
   obtain ⟨σ, hσ⟩ := infra_83_bm_mark_general D I hI N _ B E (by omega)
   have hcs : ∀ k, ∃ s : Finset I, s.Nonempty ∧ s.card ≤ q ∧

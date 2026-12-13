@@ -42,7 +42,7 @@ the orbit hypothesis given by its components (`PairOrbitEq`), exactly as the cal
 `[CategoricalUnbounded K]` and the Definition 8.1 hypothesis `hTA` (3303) are threaded as in
 `infra_82_mixed_preserve_lift_list`.
 REPAIR OF STUB DECOMPOSITION (Dec 8, second): "Apply the small pair isomorphism test" is
-`infra_82_mixed_preserve_test` (via `infra_82_pointed_eligible`), which needs `hord : IsOrdinaryScheme W`
+`infra_82_mixed_preserve_test` (via `infra_82_pointed_eligible`), which needs `hcompIso : IsOrdinaryScheme W`
 and `hElig : EligibleSubclass W.eligible W.eligible`. Both are standing assumptions of Section 8 and
 already hypotheses of `lemma_8_2` / `Lemma82Steps` / `infra_82_remaining`: aec.tex 3301 "Throughout this
 Section, C is a working scheme whose arrows are precisely the componentwise strong embeddings preserving
@@ -56,7 +56,7 @@ theorem infra_82_mixed_reflect_types {K : AbstractElementaryClass.{u}}
     (P : StationaryPrescription K S W)
     (_hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD)
     (_hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
-    (hord : IsOrdinaryScheme W)
+    (hcompIso : ComponentwiseIso W)
     (hElig : EligibleSubclass W.eligible W.eligible)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
     ∃ T, ∃ _hT : EligibleSubclass R T,
@@ -90,7 +90,7 @@ theorem infra_82_mixed_reflect_types {K : AbstractElementaryClass.{u}}
   obtain ⟨T1, hT1, hSm⟩ := infra_82_reflect_small_type W P _hpack _hiso hTA R hR
   have hT1W : EligibleSubclass W.eligible T1 := EligibleSubclass.trans hT1 hR
   obtain ⟨T, hT, hTest⟩ :=
-    infra_82_mixed_preserve_test W P _hpack _harr _hiso hord hElig T1 hT1W
+    infra_82_mixed_preserve_test W P _hpack _harr _hiso hcompIso hElig T1 hT1W
   refine ⟨T, EligibleSubclass.trans hT hT1, ?_⟩
   intro M₁ M₂ N₁ N₂ f₁ f₂ hM hMeq hN hNeq hlt ι t₁ t₂ hι σ β hβσ _hX _hY hβt γ Z hZ γ₂ Z₂ hZ₂
     Wcopy hCopy e he hbij hmatch

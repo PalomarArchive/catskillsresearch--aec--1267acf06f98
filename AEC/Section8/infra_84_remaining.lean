@@ -23,9 +23,9 @@ theorem infra_84_remaining {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
     [CategoricalUnbounded K] (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD)
     (hfix : DDFixedPres W DD) (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
-    (hord : IsOrdinaryScheme W) (hElig : EligibleSubclass W.eligible W.eligible) :
+    (hcompIso : ComponentwiseIso W) (hElig : EligibleSubclass W.eligible W.eligible) :
     Lemma84Conclusion W P :=
-  infra_84_core W P hpack harr hfix hiso hTA hord hElig
+  infra_84_core W P hpack harr hfix hiso hTA hcompIso hElig
 
 end
 end AEC

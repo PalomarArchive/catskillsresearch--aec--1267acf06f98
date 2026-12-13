@@ -32,7 +32,7 @@ theorem infra_82_iso_extend_general {K : AbstractElementaryClass.{u}} {S : Syste
     [CategoricalUnbounded K]
     (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD) (hiso : P.CommutesWithIso)
-    (hord : IsOrdinaryScheme W)
+    (hcompIso : ComponentwiseIso W)
     (hElig : EligibleSubclass W.eligible W.eligible) :
     ∃ T, ∃ hT : Tail W.eligible T,
       ∀ (M N : MarkedPair K S W P)
@@ -45,7 +45,7 @@ theorem infra_82_iso_extend_general {K : AbstractElementaryClass.{u}} {S : Syste
   classical
   -- Nest amalgamation under the Prop 7.5 eligible subclass, then specialize the
   -- pointed test at the empty extra tuple.
-  obtain ⟨Tpt, hTptElig, h75leaf⟩ := infra_75_iso_arbitrary W hpack hord hElig
+  obtain ⟨Tpt, hTptElig, h75leaf⟩ := infra_75_iso_arbitrary W hpack (hcompIso.overBase harr) hElig
   obtain ⟨Tam, hTam, hsub, hAm⟩ := retAmalgamationTail W hpack Tpt hTptElig
   -- Rebuild the pointed test on `Tam ⊆ Tpt` via the leaf (same as `pointed_general`).
   refine ⟨Tam, hTam, fun M N e hM hN hbij he => ?_⟩
@@ -106,7 +106,7 @@ theorem infra_82_iso_extend_eligible {K : AbstractElementaryClass.{u}} {S : Syst
     [CategoricalUnbounded K]
     (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD) (_hiso : P.CommutesWithIso)
-    (hord : IsOrdinaryScheme W)
+    (hcompIso : ComponentwiseIso W)
     (hElig : EligibleSubclass W.eligible W.eligible)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
     ∃ T, ∃ hE : EligibleSubclass R T,
@@ -118,7 +118,7 @@ theorem infra_82_iso_extend_eligible {K : AbstractElementaryClass.{u}} {S : Syst
         ∃ arr : MarkedArrow K S W P M N, arr.onX = e ∧
           ∀ v, Function.Bijective (arr.onY.onVertex v) := by
   classical
-  obtain ⟨Tpt, hTpt, _h75⟩ := infra_75_iso_arbitrary W hpack hord hElig
+  obtain ⟨Tpt, hTpt, _h75⟩ := infra_75_iso_arbitrary W hpack (hcompIso.overBase harr) hElig
   have hInt : EligibleSubclass W.eligible (Tpt ∩ R) := EligibleSubclass.inter hTpt hR
   obtain ⟨Tam, hTam, hsub, hAm⟩ := infra_82_amalgam_eligible W hpack (Tpt ∩ R) hInt
   have hER : EligibleSubclass R Tam :=

@@ -21,7 +21,7 @@ open FirstOrder Cardinal
 
 /-- Same-level orbit preservation, image step (Lemma 8.2, aec.tex 3327).
 REPAIR OF STUB DECOMPOSITION (Dec 8; not of the paper): returns an eligible subclass of `R` instead
-of a threshold, takes `[CategoricalUnbounded K]` and the Section 8 standing assumptions `hord`,
+of a threshold, takes `[CategoricalUnbounded K]` and the Section 8 standing assumptions `hcompIso`,
 `hElig` (aec.tex 3301 "Throughout this Section, C is a working scheme whose arrows are precisely the
 componentwise strong embeddings preserving its specified maps and distinguished data. In particular,
 there is no additional condition on intersections or on bases"; "An unbounded output class is asserted
@@ -33,7 +33,7 @@ theorem infra_82_orbit_same_level_image {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}} [CategoricalUnbounded K] (W : WorkingScheme K S)
     (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD) (hiso : P.CommutesWithIso)
-    (hord : IsOrdinaryScheme W) (hElig : EligibleSubclass W.eligible W.eligible)
+    (hcompIso : ComponentwiseIso W) (hElig : EligibleSubclass W.eligible W.eligible)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
     ∃ T, ∃ _hT : EligibleSubclass R T,
       ∀ (M N : MarkedPair K S W P) (f : MarkedArrow K S W P M N),
@@ -58,7 +58,7 @@ theorem infra_82_orbit_same_level_image {K : AbstractElementaryClass.{u}}
             PairOrbitEq N N (Equiv.refl _) (fun i => f.onY.mapOcc (t₁ i))
               (fun i => f.onY.mapOcc (t₂ i)) := by
   obtain ⟨T, hT, hpos⟩ :=
-    infra_82_orbit_same_level_image_pos W P hpack harr hiso hord hElig R hR
+    infra_82_orbit_same_level_image_pos W P hpack harr hiso hcompIso hElig R hR
   refine ⟨T, hT, ?_⟩
   intro M N f hMT hlev ι t₁ t₂ hι horb hFree htied γ Z e hfrag he hbij hmatch
   by_cases hE : IsEmpty ι
