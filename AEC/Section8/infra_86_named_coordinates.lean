@@ -1,6 +1,7 @@
 module
 
 public import AEC.Section8.infra_86_positional_coverage
+public import AEC.Section8.infra_86_presentation
 public import AEC.Section8.infra_82_mark_positional_general
 public import AEC.Section5.NamedWorkingScheme
 
@@ -355,6 +356,145 @@ noncomputable def Infra86Ready.namedCanonicalObject
      (hcoordSub hμ.1) i
  realizes :=
    hcoords hμ0 hμ.1
+
+/-- The positional scheme itself is a working package with the Section 5 fixed-prefix
+template. Changing the template does not change its named objects, arrows or diagrams. -/
+theorem Infra86Ready.namedCoordinate_package
+    [CategoricalUnbounded K] {Tcoord : Set Cardinal.{u}}
+    (hcoord : EligibleSubclass W.eligible Tcoord) {μ0 : Cardinal.{u}}
+    (hμ0 : μ0 ∈ Tcoord) (hsub : Tcoord ⊆ T) :
+    let V := ready.namedCoordinateScheme hR hW harr hiso hcoord hμ0 hsub
+    ∃ (I₀ : Type u) (_ : LinearOrder I₀) (_ : Nonempty I₀),
+      IsWorkingPackage (V.withTemplate (V.template.withFixedSupport I₀)) := by
+  intro V
+  let raw := ready.workingScheme hR hW harr hiso
+  have hw : IsWorkingPackage raw :=
+    ⟨ready.hasChainUnions hR hW harr hiso, ready.hasMixedDownward hR hW harr hiso,
+      ready.isSaturated hR hW harr hiso, ready.satisfiesExhaustion hR hW harr hiso,
+      ready.hasTermPresentations hR hW harr hiso⟩
+  let root : raw.Object μ0 (hsub hμ0) := PUnit.unit
+  let c := ready.doubledCanonicalCoordinate hR (hsub hμ0)
+  let ht := infra86_coordinate_tail_subclass hcoord hsub μ0
+  have hb := (Cardinal.lt_aleph0_of_finite (ULift.{u} (Fin P.n))).trans_le
+    (W.eligible_infinite μ0 (hcoord.1 hμ0))
+  have hinf (μ) (hμ : μ ∈ eligibleTail Tcoord μ0) := raw.eligible_infinite μ (ht.1 hμ)
+  obtain ⟨I, lo, ne, pres⟩ := raw.hasTermPresentations_named hw root c _ ht hb
+    (fun _ h => h.2) hinf
+  have core : IsWorkingPackageCore V := raw.isWorkingPackageCore_namedWorkingScheme hw
+    root c _ ht hb (fun _ h => h.2) hinf
+  exact ⟨I, lo, ne, isWorkingPackage_of_core (V.isWorkingPackageCore_withTemplate _ core) pres⟩
+
+/-- On the canonical named objects, permission is exactly the existence of a marked arrow
+with the prescribed position map. Even with repeated values we can *choose* this map; it
+need not be the map of every raw arrow inducing the same doubled system arrow. -/
+theorem Infra86Ready.namedCanonical_permitted_iff
+    [CategoricalUnbounded K] {Tcoord : Set Cardinal.{u}}
+    (hcoord : EligibleSubclass W.eligible Tcoord) {μ0 : Cardinal.{u}}
+    (hμ0 : μ0 ∈ Tcoord) (hsub : Tcoord ⊆ T)
+    (hcoords : ∀ {μ ν} (hμ : μ ∈ Tcoord) (hν : ν ∈ Tcoord),
+      ready.diagramEq hR hW harr hiso (hsub hμ) (hsub hν)
+        (ready.doubledCanonicalCoordinate hR (hsub hμ))
+        (ready.doubledCanonicalCoordinate hR (hsub hν)))
+    {μ ν} (hμ : μ ∈ eligibleTail Tcoord μ0) (hν : ν ∈ eligibleTail Tcoord μ0)
+    (f : SystemArrow K S.doubled (ready.canonicalPair hR (hsub hμ.1)).asDoubled
+      (ready.canonicalPair hR (hsub hν.1)).asDoubled) :
+    let M := ready.canonicalPair hR (hsub hμ.1)
+    let N := ready.canonicalPair hR (hsub hν.1)
+    let obj := fun {κ} (hκ : κ ∈ eligibleTail Tcoord μ0) =>
+      ready.namedCanonicalObject hR hW harr hiso hcoord hμ0 hsub hcoords hκ
+    WorkingScheme.NamedPermitted (obj hμ) (obj hν) f ↔
+      ∃ a : MarkedArrow K S W P M N, a.asDoubled = f ∧
+        a.markMap = (M.realEq.trans (P.arity M.hμ M.X)).trans
+          (N.realEq.trans (P.arity N.hμ N.X)).symm := by
+  intro M N obj
+  let eM := M.realEq.trans (P.arity M.hμ M.X)
+  let eN := N.realEq.trans (P.arity N.hμ N.X)
+  let up (Q : MarkedPair K S W P) (o : Occurrence K S (W.asSystem Q.hμ Q.Y)) :
+      Occurrence K S.doubled Q.asDoubled := ⟨Sum.inr o.1, o.2⟩
+  constructor
+  · rintro ⟨⟨a, rfl⟩, hn⟩
+    have hmark (i : M.bIdx) : a.onY.mapOcc (M.b i) = N.b (eN.symm (eM i)) := by
+      have h := congrArg N.toUpper (hn ⟨eM i⟩).symm
+      change a.onY.mapOcc (M.b (eM.symm (eM i))) = N.b (eN.symm (eM i)) at h
+      simpa only [Equiv.symm_apply_apply] using h
+    exact ⟨{ a with markMap := eM.trans eN.symm, preserves_mark := hmark }, rfl, rfl⟩
+  · rintro ⟨a, rfl, ha⟩
+    refine ⟨⟨a, rfl⟩, fun i => ?_⟩
+    have h := a.preserves_mark (eM.symm i.down)
+    change a.onY.mapOcc (M.b (eM.symm i.down)) = N.b (a.markMap (eM.symm i.down)) at h
+    change a.markMap = eM.trans eN.symm at ha
+    rw [ha, Equiv.trans_apply, Equiv.apply_symm_apply] at h
+    exact congrArg (up N) h.symm
+
+/-- Choose one chart to the canonical pair for each named realization. In these charts,
+even mixed permitted arrows are precisely the positional marked arrows. The charts are
+chosen before the arrow, so the same chart works for every arrow incident to an object. -/
+theorem Infra86Ready.namedCoordinate_charts
+    [CategoricalUnbounded K] {Tcoord : Set Cardinal.{u}}
+    (hcoord : EligibleSubclass W.eligible Tcoord) {μ0 : Cardinal.{u}}
+    (hμ0 : μ0 ∈ Tcoord) (hsub : Tcoord ⊆ T)
+    (hcoords : ∀ {μ ν} (hμ : μ ∈ Tcoord) (hν : ν ∈ Tcoord),
+      ready.diagramEq hR hW harr hiso (hsub hμ) (hsub hν)
+        (ready.doubledCanonicalCoordinate hR (hsub hμ))
+        (ready.doubledCanonicalCoordinate hR (hsub hν))) :
+    let V := ready.namedCoordinateScheme hR hW harr hiso hcoord hμ0 hsub
+    let can := fun {μ} (hμ : μ ∈ V.eligible) =>
+      ready.namedCanonicalObject hR hW harr hiso hcoord hμ0 hsub hcoords hμ
+    ∃ chart : ∀ {μ} (hμ : μ ∈ V.eligible) (X : V.Object μ hμ),
+        SystemArrow K S.doubled (V.asSystem hμ X) (V.asSystem hμ (can hμ)),
+      (∀ μ (hμ : μ ∈ V.eligible) X, V.IsStructIso X (can hμ) (chart hμ X)) ∧
+      ∀ {μ ν} (hμ : μ ∈ V.eligible) (hν : ν ∈ V.eligible)
+        (X : V.Object μ hμ) (Y : V.Object ν hν) (f : SystemArrow K _
+          (V.asSystem hμ X) (V.asSystem hν Y)),
+        let M := ready.canonicalPair hR (hsub hμ.1)
+        let N := ready.canonicalPair hR (hsub hν.1)
+        V.permitted X Y f ↔ ∃ a : MarkedArrow K S W P M N,
+          a.markMap = (M.realEq.trans (P.arity M.hμ M.X)).trans
+            (N.realEq.trans (P.arity N.hμ N.X)).symm ∧
+          (chart hμ X).comp a.asDoubled = f.comp (chart hν Y) := by
+  intro V can
+  have charts {μ} (hμ : μ ∈ V.eligible) (X : V.Object μ hμ) :
+      ∃ c : SystemArrow K _ (V.asSystem hμ X) (V.asSystem hμ (can hμ)),
+        V.IsStructIso X (can hμ) c := by
+    have hb := (Cardinal.lt_aleph0_of_finite (ULift.{u} (Fin P.n))).trans_le
+      (V.eligible_infinite μ hμ)
+    obtain ⟨c, hc, _⟩ := WorkingScheme.exists_namedPermitted_iso X (can hμ) hb
+    exact ⟨c, hc⟩
+  let chart {μ} (hμ : μ ∈ V.eligible) (X : V.Object μ hμ) := (charts hμ X).choose
+  have hc {μ} (hμ : μ ∈ V.eligible) (X : V.Object μ hμ) :
+      V.IsStructIso X (can hμ) (chart hμ X) := (charts hμ X).choose_spec
+  refine ⟨fun hμ X => chart hμ X, fun _ hμ X => hc hμ X, ?_⟩
+  intro μ ν hμ hν X Y f M N
+  let c := chart hμ X
+  let d := chart hν Y
+  have pc := V.structural_iso X (can hμ) c (hc hμ X)
+  have pd := V.structural_iso Y (can hν) d (hc hν Y)
+  have bc := V.isStructIso_bijective X (can hμ) c (hc hμ X)
+  let inv := infra_79s_invArrow c bc
+  have pi : V.permitted (can hμ) X inv := by
+    apply V.coherent inv (SystemArrow.refl _) c (V.structural_iso _ _ _ (V.isStructIso_refl _)) pc
+    intro v
+    ext x
+    exact infra_79s_invArrow_right c bc v x
+  have law := ready.namedCanonical_permitted_iff hR hW harr hiso hcoord hμ0 hsub hcoords hμ hν
+  constructor
+  · intro hf
+    let g := inv.comp (f.comp d)
+    obtain ⟨a, ha, he⟩ := (law g).mp (V.comp _ _ pi (V.comp _ _ hf pd))
+    refine ⟨a, he, ?_⟩
+    rw [ha]
+    apply SystemArrow.ext
+    intro v
+    ext x
+    change d.onVertex v (f.onVertex v (inv.onVertex v (c.onVertex v x))) =
+      d.onVertex v (f.onVertex v x)
+    rw [infra_79s_invArrow_left c bc]
+  · rintro ⟨a, he, hs⟩
+    have pa : V.permitted (hμ := hμ) (hν := hν) (can hμ) (can hν) a.asDoubled :=
+      (law _).mpr ⟨a, rfl, he⟩
+    apply V.coherent f (c.comp a.asDoubled) d (V.comp _ _ pc pa) pd
+    intro v
+    exact congrArg (fun z => z.onVertex v) hs.symm
 
 end
 end AEC

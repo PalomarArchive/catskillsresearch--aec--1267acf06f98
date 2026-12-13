@@ -201,8 +201,9 @@ Given the single-model data and its isomorphism-invariant stationary prescriptio
 the terminal cube of a `CubeScheme.IteratedIncrement`: the zero cube presents `B.scheme`, and
 each new axis presents exactly the marked pairs and mark-preserving arrows of Definition 8.1
 over the preceding cube, at refined eligible levels. The prescription for the next axis lifts
-the previous one. When the input mark adds a new entry, strict face inclusions are proper;
-properness is not the definition of the construction. -/
+the previous one. When the input mark adds a new entry, strict face inclusions are proper.
+The comparison in `Increment.lower_comparison` forgets the newest axis; this statement does
+not quantify over all order-preserving choices of retained axes in the English Theorem 9.3. -/
 theorem theorem_9_3 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] (n : ℕ)
     (B : SingleModelData K) (r : StationaryPrescription K _ B.scheme) (hr : r.CommutesWithIso)
     (hrTA : r.TiedAlongGeneral) :
@@ -221,8 +222,7 @@ Proof notes for the full (joint boundary) Lemma 9.5, board node `fid_95_joint_bo
   `(X⁻ ≤ Y⁻, b⁻)`, `(X⁺ ≤ Y⁺, b⁺)` over `C_m`, derives the type equality over `X⁻` along the
   base arrow `e`, and then uses homogeneity and the lower-dimensional completion (Theorem 9.6 at
   `m`) in the placement argument. For a particular cube, the result can be conditional on its
-  `CubeScheme.IteratedIncrement` witness; the still-open existence proof in Theorem 9.3 is not a
-  blocker for that conditional result.
+  `CubeScheme.IteratedIncrement` witness; Theorem 9.3 now supplies such cubes at each finite depth.
 * The generic `FaceFamily` statement is refuted by the audit counterexample, so any restatement
   must be over `CubeScheme.IteratedIncrement` (or an explicit joint-coherence invariant), with
   `BoundaryElt`-indexed tuples on the boundary union and equality data on the overlaps.

@@ -254,7 +254,7 @@ theorem permitted_preserves (step : Increment C D p) (working : C.IsMarked)
     (A : D.W.Object μ hμ) (B : D.W.Object ν hν)
     (f : SystemArrow K _ (D.W.asSystem hμ A) (D.W.asSystem hν B))
     (hf : D.W.permitted (X := A) (Y := B) f) : D.markData.Preserves f := by
-  obtain ⟨a, -, hX, hY⟩ := (step.arrows A B f).1 hf
+  obtain ⟨a, hmarkMap, hX, hY⟩ := (step.arrows A B f).1 hf
   obtain ⟨σX, hσX⟩ : C.markData.Preserves (X := step.lower.obj A) (Y := step.lower.obj B) a.onX :=
     ((working.arrows _ _ a.onX).1 a.onX_arrow).2
   obtain ⟨σY, hσY⟩ : C.markData.Preserves (X := step.upper.obj A) (Y := step.upper.obj B) a.onY :=
@@ -282,7 +282,18 @@ theorem permitted_preserves (step : Increment C D p) (working : C.IsMarked)
       rw [← hE, Equiv.symm_apply_apply]
     simp only [Equiv.trans_apply, Equiv.apply_symm_apply, Equiv.sumCongr_apply, Sum.map_inr]
     refine ⟨?_, ?_⟩
-    · rw [(step.mark_axis B _).2, (step.mark_axis A j).2]
+    · have hpos :
+          p.arity (step.lower.levels hν) (step.lower.obj B) (σM j) =
+            p.arity (step.lower.levels hμ) (step.lower.obj A) j := by
+        have hmarkMap' :
+            σM =
+              (p.arity (step.lower.levels hμ) (step.lower.obj A)).trans
+                (p.arity (step.lower.levels hν) (step.lower.obj B)).symm := by
+          simpa [σM, AxisMark.pair] using hmarkMap
+        have hcoord := congrArg (fun e => e j) hmarkMap'
+        rw [hcoord]
+        simp only [Equiv.trans_apply, Equiv.apply_symm_apply]
+      rw [(step.mark_axis B (σM j)).2, (step.mark_axis A j).2, hpos]
     · rw [(step.mark_axis B _).1, (step.mark_axis A j).1,
         step.upper.mapOcc_pullOcc f a.onY hY]
       exact congrArg (step.upper.pullOcc B) (a.preserves_mark j)

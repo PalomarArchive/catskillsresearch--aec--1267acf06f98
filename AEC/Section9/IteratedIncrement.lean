@@ -347,7 +347,7 @@ structure Increment (C : CubeScheme K n) (D : CubeScheme K (n + 1))
   ("the old mark is the nonalgebraic mark of that layer … Face isomorphisms preserve the
   marks"). The specified marks of `D` are the marks of the lower layer, the marks of the upper
   layer and the axis mark, each at its own vertex. The labels record which of the three it is. -/
-  markLabel : C.markData.Label ⊕ C.markData.Label ⊕ PUnit.{u + 1} → D.markData.Label
+  markLabel : C.markData.Label ⊕ C.markData.Label ⊕ Fin p.n → D.markData.Label
   markLabel_injective : Function.Injective markLabel
   markIdx : ∀ {μ} {hμ : μ ∈ D.W.eligible} (A : D.W.Object μ hμ),
     D.markData.idx A ≃ C.markData.idx (lower.obj A) ⊕ C.markData.idx (upper.obj A) ⊕
@@ -364,7 +364,8 @@ structure Increment (C : CubeScheme K n) (D : CubeScheme K (n + 1))
         markLabel (.inr (.inl (C.markData.lab (upper.obj A) i)))
   mark_axis : ∀ {μ} {hμ : μ ∈ D.W.eligible} (A : D.W.Object μ hμ) j,
     D.markData.dat A ((markIdx A).symm (.inr (.inr j))) = upper.pullOcc A ((axis A).mark j) ∧
-      D.markData.lab A ((markIdx A).symm (.inr (.inr j))) = markLabel (.inr (.inr PUnit.unit))
+      D.markData.lab A ((markIdx A).symm (.inr (.inr j))) =
+        markLabel (.inr (.inr (p.arity (lower.levels hμ) (lower.obj A) j)))
 
 /-- A zero-cube is the original one-vertex scheme in subset coordinates. On its levels the
 projection identifies the objects, arrows and bounded diagrams; the sole face is `∅`. -/

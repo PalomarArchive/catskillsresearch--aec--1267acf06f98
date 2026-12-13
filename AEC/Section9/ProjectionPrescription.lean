@@ -142,42 +142,39 @@ theorem infra_9_3_sameGalois_of_chain [CategoricalUnbounded K]
       (by intro i; simp [Equiv.trans_apply])
       (by intro i; simp [σ, Equiv.symm_trans, Equiv.trans_assoc])
 
-/-- A prescription lifted from a projection is mixed tied-stationary on a sufficiently closed
-tail, provided the projected prescription is. The type comparison is composed at the level of
-bounded diagrams, so no mixed-level amalgamation or cross-level transitivity is assumed. -/
-theorem SchemeProjection.liftsPrescription_tiedAlongGeneral [CategoricalUnbounded K]
+/-- Same-level retained representatives of the prescribed positions already satisfy the
+two mixed stationarity laws. No prescription on the full scheme is assumed. -/
+theorem SchemeProjection.retainedPrescription_arrows [CategoricalUnbounded K]
     (hC : IsWorkingPackage C) (hD : IsWorkingPackage D) (hP : P.Comparison)
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass C.eligible T5)
-    {p : StationaryPrescription K S C} {r : StationaryPrescription K S' D}
-    (hLifts : P.LiftsPrescription p r) (hTied : r.TiedAlongGeneral) :
+    {r : StationaryPrescription K S' D} (hTied : r.TiedAlongGeneral) :
     ∃ T, EligibleSubclass T5 T ∧ ∃ hT : Tail C.eligible T,
       ∀ μ (hμ : μ ∈ T) ν (hν : ν ∈ T), μ ≤ ν →
         ∀ (X : C.Object μ (Tail.mem hT hμ)) (Y : C.Object ν (Tail.mem hT hν))
           (f : SystemArrow K S (C.asSystem (Tail.mem hT hμ) X)
             (C.asSystem (Tail.mem hT hν) Y))
-          (hf : C.permitted (X := X) (Y := Y) f),
-          SameGaloisType (p.assign (Tail.mem hT hμ) X)
-            ((p.assign (Tail.mem hT hν) Y).restrict f hf)
-            ((p.arity _ X).trans (p.arity _ Y).symm) (Equiv.refl _) ∧
-          General.IsTiedFreeMixed f (p.assign (Tail.mem hT hμ) X)
-            (p.assign (Tail.mem hT hν) Y) ((p.arity _ X).trans (p.arity _ Y).symm) := by
-  obtain ⟨TC, hTC, hTailC, hChainC⟩ :=
-    infra_9_3_sameGalois_of_chain C hC T5 hT5
+          (hf : C.permitted (X := X) (Y := Y) f)
+          (t : P.RetainedOver _ X) (q : P.RetainedOver _ Y)
+          (et : t.idx ≃ Fin r.n) (eq : q.idx ≃ Fin r.n),
+          t.ν = μ → q.ν = ν →
+          SameGaloisType t.toProj (r.assign _ (P.obj X))
+            (et.trans (r.arity _ _).symm) (Equiv.refl _) →
+          SameGaloisType q.toProj (r.assign _ (P.obj Y))
+            (eq.trans (r.arity _ _).symm) (Equiv.refl _) →
+          SameGaloisType t.toFull (q.toFull.restrict f hf) (et.trans eq.symm) (Equiv.refl _) ∧
+            General.IsTiedFreeMixed f t.toFull q.toFull (et.trans eq.symm) := by
   have hT5D : EligibleSubclass D.eligible T5 :=
     ⟨fun _ h => P.levels (hT5.1 h), hT5.2⟩
   obtain ⟨TD, hTD, hTailD, hChainD⟩ :=
     infra_9_3_sameGalois_of_chain D hD T5 hT5D
   obtain ⟨TP, hTP, hTailP, hProjected⟩ :=
     P.tiedAlongArrow_iff_toProj hC hD hP T5 hT5
-  let T := (TC ∩ TD) ∩ TP
-  have hT : EligibleSubclass T5 T := (hTC.inter hTD).inter hTP
+  let T := TD ∩ TP
+  have hT : EligibleSubclass T5 T := hTD.inter hTP
   have hTail : Tail C.eligible T :=
     ⟨fun _ h => hT5.1 (hT.1 h), hT.2.1⟩
   refine ⟨T, hT, hTail, ?_⟩
-  intro μ hμ ν hν hle X Y f hf
-  obtain ⟨hn, hLift⟩ := hLifts
-  obtain ⟨t, et, htν, htFull, htProj⟩ := hLift μ (Tail.mem hTail hμ) X
-  obtain ⟨q, eq, hqν, hqFull, hqProj⟩ := hLift ν (Tail.mem hTail hν) Y
+  intro μ hμ ν hν hle X Y f hf t q et eq htν hqν htProj hqProj
   let hμC := Tail.mem hTail hμ
   let hνC := Tail.mem hTail hν
   let hμD := P.levels hμC
@@ -188,8 +185,8 @@ theorem SchemeProjection.liftsPrescription_tiedAlongGeneral [CategoricalUnbounde
   let hfD := P.arr_permitted X Y f hf
   let rootX := r.assign hμD PX
   let rootY := r.assign hνD PY
-  let eX := (et.trans (finCongr hn)).trans (r.arity hμD PX).symm
-  let eY := (eq.trans (finCongr hn)).trans (r.arity hνD PY).symm
+  let eX := et.trans (r.arity hμD PX).symm
+  let eY := eq.trans (r.arity hνD PY).symm
   let eR := (r.arity hμD PX).trans (r.arity hνD PY).symm
   let e := eX.trans (eR.trans eY.symm)
   let tP := t.toProj
@@ -215,7 +212,7 @@ theorem SchemeProjection.liftsPrescription_tiedAlongGeneral [CategoricalUnbounde
   have eFin : e = et.trans eq.symm := by
     ext i
     simp [e, eX, eR, eY, Equiv.trans_apply, Equiv.symm_trans_apply,
-      Equiv.apply_symm_apply, Equiv.symm_apply_apply, finCongr]
+      Equiv.apply_symm_apply, Equiv.symm_apply_apply]
   have hidx : #rootX.idx < μ := by
     let eFin : Fin r.n ≃ ULift.{u} (Fin r.n) := Equiv.ulift.symm
     calc
@@ -224,7 +221,7 @@ theorem SchemeProjection.liftsPrescription_tiedAlongGeneral [CategoricalUnbounde
       _ < ℵ₀ := Cardinal.lt_aleph0_of_finite _
       _ ≤ μ := D.eligible_infinite μ hμD
   have htidx : #tP.idx < μ := (Cardinal.mk_congr eX).trans_lt hidx
-  have htypeProj := hChainD μ hμ.1.2 ν hν.1.2 hle
+  have htypeProj := hChainD μ hμ.1 ν hν.1 hle
     (hμW := hμD) (X := PX) (p := tP) (q := rootX) (r := rootYR) (s := qPR)
     eX eR eY.symm htLevel hrootXLevel
     (by change rootYR.ν = ν; exact hrootYLevel)
@@ -275,6 +272,46 @@ theorem SchemeProjection.liftsPrescription_tiedAlongGeneral [CategoricalUnbounde
     · exact htiedProj
   have hretPair :=
     (hProjected μ hμ.2 ν hν.2 hle X Y f hf t q e htν hqν htidx).mpr hprojPair
+  rwa [eFin] at hretPair
+
+/-- A prescription lifted from a projection is mixed tied-stationary on a sufficiently closed
+tail, provided the projected prescription is. This also covers full representatives which
+are only Galois-equivalent to the retained ones. -/
+theorem SchemeProjection.liftsPrescription_tiedAlongGeneral [CategoricalUnbounded K]
+    (hC : IsWorkingPackage C) (hD : IsWorkingPackage D) (hP : P.Comparison)
+    (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass C.eligible T5)
+    {p : StationaryPrescription K S C} {r : StationaryPrescription K S' D}
+    (hLifts : P.LiftsPrescription p r) (hTied : r.TiedAlongGeneral) :
+    ∃ T, EligibleSubclass T5 T ∧ ∃ hT : Tail C.eligible T,
+      ∀ μ (hμ : μ ∈ T) ν (hν : ν ∈ T), μ ≤ ν →
+        ∀ (X : C.Object μ (Tail.mem hT hμ)) (Y : C.Object ν (Tail.mem hT hν))
+          (f : SystemArrow K S (C.asSystem (Tail.mem hT hμ) X)
+            (C.asSystem (Tail.mem hT hν) Y))
+          (hf : C.permitted (X := X) (Y := Y) f),
+          SameGaloisType (p.assign (Tail.mem hT hμ) X)
+            ((p.assign (Tail.mem hT hν) Y).restrict f hf)
+            ((p.arity _ X).trans (p.arity _ Y).symm) (Equiv.refl _) ∧
+          General.IsTiedFreeMixed f (p.assign (Tail.mem hT hμ) X)
+            (p.assign (Tail.mem hT hν) Y) ((p.arity _ X).trans (p.arity _ Y).symm) := by
+  obtain ⟨TC, hTC, _, hChainC⟩ := infra_9_3_sameGalois_of_chain C hC T5 hT5
+  obtain ⟨TP, hTP, _, retained⟩ := P.retainedPrescription_arrows hC hD hP T5 hT5 hTied
+  let T := TC ∩ TP
+  have hT : EligibleSubclass T5 T := hTC.inter hTP
+  have hTail : Tail C.eligible T := ⟨fun _ h => hT5.1 (hT.1 h), hT.2.1⟩
+  refine ⟨T, hT, hTail, ?_⟩
+  intro μ hμ ν hν hle X Y f hf
+  let hμC := Tail.mem hTail hμ
+  let hνC := Tail.mem hTail hν
+  obtain ⟨hn, hLift⟩ := hLifts
+  obtain ⟨t, et, htν, htFull, htProj⟩ := hLift μ hμC X
+  obtain ⟨q, eq, hqν, hqFull, hqProj⟩ := hLift ν hνC Y
+  let e := et.trans eq.symm
+  have hret := retained μ hμ.2 ν hν.2 hle X Y f hf t q
+    (et.trans (finCongr hn)) (eq.trans (finCongr hn)) htν hqν htProj hqProj
+  have hpos : (et.trans (finCongr hn)).trans (eq.trans (finCongr hn)).symm = e := by
+    ext i
+    simp [e, Equiv.trans_apply, Equiv.symm_trans_apply]
+  rw [hpos] at hret
   let pX := p.assign hμC X
   let pY := p.assign hνC Y
   let pYR := pY.restrict f hf
@@ -289,7 +326,7 @@ theorem SchemeProjection.liftsPrescription_tiedAlongGeneral [CategoricalUnbounde
       _ ≤ μ := C.eligible_infinite μ hμC
   have hqRestrict := infra_79s_sameGalois_restrict f hf hqFull
   have htFullIdx : #t.toFull.idx < μ := by
-    simpa [tP, RetainedOver.toProj, RetainedOver.toFull] using htidx
+    exact (Cardinal.mk_congr (et.trans (p.arity hμC X).symm)).trans_lt hpidx
   have h1Full : SameGaloisType pX t.toFull e1 (Equiv.refl t.toFull.idx) := by
     exact infra_79s_sameGalois_reindex (SameGaloisType.symm htFull) e1 e1
       (Equiv.refl t.toFull.idx)
@@ -298,24 +335,23 @@ theorem SchemeProjection.liftsPrescription_tiedAlongGeneral [CategoricalUnbounde
         intro i
         change i = e1 (e1.symm i)
         exact (Equiv.apply_symm_apply e1 i).symm)
-  have htypeFull := hChainC μ hμ.1.1 ν hν.1.1 hle
+  have htypeFull := hChainC μ hμ.1 ν hν.1 hle
     (hμW := hμC) (X := X) (p := pX) (q := t.toFull)
     (r := q.toFull.restrict f hf) (s := pYR) e1 e e3
     (by simpa [pX] using p.assign_level hμC X) htν
     hqν
     (by change pY.ν = ν; exact p.assign_level hνC Y)
-    hpidx h1Full hretPair.1 hqRestrict
+    hpidx h1Full hret.1 hqRestrict
   have hmap : e1.trans (e.trans e3) =
       (p.arity hμC X).trans (p.arity hνC Y).symm := by
     ext i
-    simp [e1, e, e3, eFin, Equiv.trans_apply, Equiv.symm_trans_apply,
-      Equiv.apply_symm_apply, Equiv.symm_apply_apply, finCongr]
+    simp [e1, e, e3, Equiv.trans_apply, Equiv.symm_trans_apply]
   have htypeFinal : SameGaloisType pX pYR
       ((p.arity hμC X).trans (p.arity hνC Y).symm) (Equiv.refl pYR.idx) := by
     rw [← hmap]
     exact htypeFull
   have htiedFullRight := infra_79s_tiedFreeMixed_right_congr f
-    (q := t.toFull) (qB := q.toFull) (qB' := pY) e e3 hretPair.2 hqFull
+    (q := t.toFull) (qB := q.toFull) (qB' := pY) e e3 hret.2 hqFull
     htFullIdx (by change μ ≤ q.ν; rw [hqν]; exact hle)
     (by rw [p.assign_level hνC Y]; exact hle)
   have hdiagFull : ∀ {β : Type u} (Z : β → Occurrence K S (C.asSystem hμC X)),
