@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-13T19:47:13Z\
-**`sorry` tokens in `AEC/`:** 19 · 9 open · 24 blocked · 0 idk · 1753 done + 65 provisional · 1851 nodes.
+**Updated:** 2026-12-13T21:04:07Z\
+**`sorry` tokens in `AEC/`:** 18 · 8 open · 22 blocked · 0 idk · 1767 done + 59 provisional · 1856 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,16 +18,20 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_10_6_assemble` | provisional | done |
-| `infra_10_6_remaining` | provisional | done |
-| `infra_10_6_scheme` | open | done |
-| `proposition_10_6` | provisional | done |
+| `infra_10_7_assemble` | provisional | done |
+| `infra_10_7_free` | provisional | done |
+| `infra_10_7_free_later` | provisional | done |
+| `infra_10_7_free_later_long` | blocked | done |
+| `infra_10_7_remaining` | provisional | done |
+| `infra_10_7_same_type` | blocked | done |
+| `infra_10_7_st_chain` | open | done |
+| `infra_10_7_to_product` | provisional | done |
+| `proposition_10_7` | provisional | done |
 
 ## Open now
 
 | Node | Kind | Label | File | Start here | Blocked by |
 |---|---|---|---|---|---|
-| `infra_10_7_st_chain` | infra | 10.7 converse: Theorem 7.13 chain in a λ₀-section | `AEC/Section10/infra_10_7_st_chain.lean` | First build the bridge from MinimalData.realizes/productCopies (unique_ext, exists_ext, tower) to IsProductTied of the single-model scheme at lam0, so that infra_10_7_prime_hull / prime_avoid (scheme level) give the model-level omitting models; then the successor and limit steps of the chain. |  |
 | `infra_10_8_prescription` | infra | 10.8 anchored prescription | `AEC/Section10/infra_10_8_prescription.lean` | Separate the anchored prescription into uniqueness, free-arrow preservation, and recurrence; formalize uniqueness first. |  |
 | `infra_11_10_tb_build` | infra | Claim 11.10: tree of extensions and rich leaves | `AEC/Section11/infra_11_10_tb_build.lean` | Write the tree-stage invariant for branch objects, witness tuples, and extension arrows before constructing rich leaves. |  |
 | `infra_11_11_free_lift` | infra | Claim 11.11 free lift | `AEC/Section11/infra_11_11_free_lift.lean` | Translate failure of freshness into a rank bound and isolate the contradiction with the fresh singleton. |  |
@@ -202,7 +206,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `lemma_9_7` | Lem 9.7 | `AEC/Section9/Results.lean` |  |
 | done | `proposition_10_2` | Prop 10.2 | `AEC/Section10/Results.lean` |  |
 | done | `proposition_10_6` | Prop 10.6 | `AEC/Section10/Results.lean` |  |
-| provisional | `proposition_10_7` | Prop 10.7 | `AEC/Section10/Results.lean` | `infra_10_7_assemble` |
+| done | `proposition_10_7` | Prop 10.7 | `AEC/Section10/Results.lean` |  |
 | provisional | `proposition_11_6` | Prop 11.6 | `AEC/Section11/Proposition116.lean` | `infra_11_6_assemble` |
 | provisional | `proposition_11_7` | Prop 11.7 | `AEC/Section11/Results.lean` | `infra_11_7_assemble` |
 | done | `proposition_13_1` | Thm 13.1 | `AEC/Section13/Results.lean` |  |
@@ -1865,13 +1869,14 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_10_6_scheme` | infra | 10.6 pointed working scheme |  |
 | done | `infra_10_6_setup` | infra | proposition_10_6: setup / hypotheses / standing conventions |  |
 | done | `infra_10_6_unique_amalg` | infra | 10.6: two nonalgebraic extensions of p₀ over B at B's level are identified in an amalgam |  |
-| provisional | `infra_10_7_assemble` | infra | proposition_10_7 assemble | `infra_10_7_remaining` |
+| done | `infra_10_7_assemble` | infra | proposition_10_7 assemble |  |
 | done | `infra_10_7_closure` | infra | proposition_10_7: closure / packaging into the stated conclusion |  |
 | done | `infra_10_7_coherence` | infra | proposition_10_7: coherence / arrows / diagrams |  |
-| provisional | `infra_10_7_free` | infra | 10.7 successive freeness of a nonempty product | `infra_10_7_free_later` |
+| done | `infra_10_7_free` | infra | 10.7 successive freeness of a nonempty product |  |
 | done | `infra_10_7_free_head` | infra | 10.7 the first entry lies outside the base |  |
-| provisional | `infra_10_7_free_later` | infra | 10.7 later entries lie outside the earlier points | `infra_10_7_free_later_long` |
-| blocked | `infra_10_7_free_later_long` | infra | 10.7 later entries of a long list | `infra_10_7_same_type` |
+| done | `infra_10_7_free_later` | infra | 10.7 later entries lie outside the earlier points |  |
+| done | `infra_10_7_free_later_long` | infra | 10.7 later entries of a long list |  |
+| done | `infra_10_7_free_point` | infra | 10.7 bridge: a nonalgebraic realization of p₀ is the tied free lift |  |
 | done | `infra_10_7_from_long` | infra | 10.7 a longer product is independent over the base |  |
 | done | `infra_10_7_from_one` | infra | 10.7 a singleton product is independent over the base |  |
 | done | `infra_10_7_from_pos` | infra | 10.7 nonempty product yields independence |  |
@@ -1879,26 +1884,30 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_10_7_image` | infra | 10.7 strong images of independent lists |  |
 | done | `infra_10_7_key_estimate` | infra | proposition_10_7: key estimate / bound / isolation step |  |
 | done | `infra_10_7_known_product` | infra | 10.7 a known product of copies of p^B |  |
+| done | `infra_10_7_list_indep` | infra | 10.7 converse: finite sublists have product type over M₀ (Definition 7.10) |  |
+| done | `infra_10_7_local_product` | infra | 10.7 converse: the test passes a product of free points |  |
 | done | `infra_10_7_main_construction` | infra | proposition_10_7: main construction or reduction from English |  |
 | done | `infra_10_7_outside` | infra | 10.7 independent entries lie outside the base |  |
 | done | `infra_10_7_prime_avoid` | infra | Prop 10.7 helper: next entry of a product is omitted by the placed hull (avoiding form, scheme level) |  |
 | done | `infra_10_7_prime_hull` | infra | Prop 10.7 helper: placed all-dominated hull (Thm 7.9 existence + same-level primeness) |  |
-| provisional | `infra_10_7_remaining` | infra | infra_10_7_remaining: remaining hole upstream of infra_10_7_assemble | `infra_10_7_to_product` |
-| blocked | `infra_10_7_same_type` | infra | 10.7 converse: same type as a known product | `infra_10_7_st_chain` |
+| done | `infra_10_7_product_exchange` | infra | Prop 6.12: (a ⊗ p) ⊗ z = (a ⊗ z) ⊗ p |  |
+| done | `infra_10_7_product_unique` | infra | Prop 6.12: p ⊗ q depends only on the Galois type of p |  |
+| done | `infra_10_7_remaining` | infra | infra_10_7_remaining: remaining hole upstream of infra_10_7_assemble |  |
+| done | `infra_10_7_same_type` | infra | 10.7 converse: same type as a known product |  |
 | done | `infra_10_7_setup` | infra | proposition_10_7: setup / hypotheses / standing conventions |  |
-| open | `infra_10_7_st_chain` | infra | 10.7 converse: Theorem 7.13 chain in a λ₀-section |  |
+| done | `infra_10_7_st_chain` | infra | 10.7 converse: witnessing chain of the copies in a λ₀-section |  |
 | done | `infra_10_7_st_copies` | infra | 10.7 converse: θ copies of x inside B by saturation |  |
 | done | `infra_10_7_st_copies_step` | infra | 10.7: one successor choice by saturation (copy of x over bounded parameters inside B) |  |
 | done | `infra_10_7_st_known` | infra | 10.7 converse: a known product has product with Z over M₀ |  |
-| done | `infra_10_7_st_local` | infra | 10.7 converse: local character + Prop 6.12 base change |  |
+| done | `infra_10_7_st_local` | infra | 10.7 converse: local character + Prop 6.12 product identities |  |
 | done | `infra_10_7_st_tail` | infra | 10.7 converse: the sufficiently closed levels T |  |
 | done | `infra_10_7_st_testing_level` | infra | 10.7 converse: bounded testing at level μ (Thm 4.11(2)) |  |
 | done | `infra_10_7_st_uniq` | infra | 10.7 converse: D^K(x_j, Z) determined by p₀ and tp(Z/M₀) |  |
 | done | `infra_10_7_st_uniq_amalg` | infra | 10.7 converse: products over one λ₀-model amalgamate |  |
 | done | `infra_10_7_st_uniq_fresh` | infra | 10.7 converse: a fresh product of n copies of p₀ over a λ₀-model |  |
 | done | `infra_10_7_st_uniq_section` | infra | 10.7 converse: a product is a product in a λ₀-section |  |
-| provisional | `infra_10_7_to_product` | infra | 10.7 independence yields a product | `infra_10_7_free` |
-| provisional | `infra_10_8_assemble` | infra | lemma_10_8 assemble | `infra_10_8_remaining`, `proposition_10_7` |
+| done | `infra_10_7_to_product` | infra | 10.7 independence yields a product |  |
+| provisional | `infra_10_8_assemble` | infra | lemma_10_8 assemble | `infra_10_8_remaining` |
 | done | `infra_10_8_bounds` | infra | 10.8 approximation-length bound |  |
 | done | `infra_10_8_closure` | infra | lemma_10_8: closure / packaging into the stated conclusion |  |
 | done | `infra_10_8_coherence` | infra | lemma_10_8: coherence / arrows / diagrams |  |
@@ -1929,7 +1938,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | provisional | `lemma_10_8` | goal | Lem 10.8 | `infra_10_8_assemble` |
 | done | `proposition_10_2` | goal | Prop 10.2 |  |
 | done | `proposition_10_6` | goal | Prop 10.6 |  |
-| provisional | `proposition_10_7` | goal | Prop 10.7 | `infra_10_7_assemble` |
+| done | `proposition_10_7` | goal | Prop 10.7 |  |
 | done | `theorem_10_5` | goal | Thm 10.5 |  |
 | provisional | `theorem_10_9` | goal | Thm 10.9 | `infra_10_9_assemble` |
 
@@ -1962,7 +1971,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | blocked | `infra_11_10_tree_leaves` | infra | Claim 11.10: tree, rich leaves, leaf isomorphisms onto U | `infra_11_10_tb_build` |
 | blocked | `infra_11_10_zero` | infra | Claim 11.10 at zero axes | `infra_11_10_zero_card`, `infra_11_10_zero_ktype` |
 | blocked | `infra_11_10_zero_card` | infra | Claim 11.10 zero axes: vertex size is the level | `corollary_10_10` |
-| blocked | `infra_11_10_zero_ktype` | infra | Claim 11.10 at zero axes: fresh tuples have one K-type over X_∅ (Prop 10.7 base change) | `corollary_10_10`, `infra_10_7_same_type`, `infra_11_10_zero_card`, `proposition_10_7` |
+| blocked | `infra_11_10_zero_ktype` | infra | Claim 11.10 at zero axes: fresh tuples have one K-type over X_∅ (Prop 10.7 base change) | `corollary_10_10`, `infra_11_10_zero_card` |
 | done | `infra_11_10_zero_lift` | infra | Claim 11.10 at zero axes: a K-amalgam over X_∅ is a pointed-scheme type identification |  |
 | done | `infra_11_10_zero_shrink` | infra | Claim 11.10 zero axes: K-amalgam cut down to the level |  |
 | done | `infra_11_10_zk_fresh_indep` | infra | 11.10 (zero axes): a jointly fresh tuple is points independent over the image of X_∅ |  |

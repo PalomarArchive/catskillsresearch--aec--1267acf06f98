@@ -805,13 +805,11 @@
   ],
   "infra_10_7_assemble": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_10_7_free": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -822,13 +820,16 @@
   ],
   "infra_10_7_free_later": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_10_7_free_later_long": [
    "propext",
-   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_10_7_free_point": [
+   "propext",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -862,6 +863,16 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_10_7_list_indep": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_10_7_local_product": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_10_7_outside": [
    "propext",
    "Classical.choice",
@@ -877,21 +888,28 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_10_7_product_exchange": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_10_7_product_unique": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_10_7_remaining": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_10_7_same_type": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_10_7_st_chain": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -947,7 +965,6 @@
   ],
   "infra_10_7_to_product": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7234,7 +7251,6 @@
   ],
   "proposition_10_7": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7478,7 +7494,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-13T19:46:50Z",
+ "generated": "2026-12-13T21:04:07Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -7644,15 +7660,20 @@
   "infra_10_7_free_head": "theorem",
   "infra_10_7_free_later": "theorem",
   "infra_10_7_free_later_long": "theorem",
+  "infra_10_7_free_point": "theorem",
   "infra_10_7_from_long": "theorem",
   "infra_10_7_from_one": "theorem",
   "infra_10_7_from_pos": "theorem",
   "infra_10_7_from_product": "theorem",
   "infra_10_7_image": "theorem",
   "infra_10_7_known_product": "theorem",
+  "infra_10_7_list_indep": "theorem",
+  "infra_10_7_local_product": "theorem",
   "infra_10_7_outside": "theorem",
   "infra_10_7_prime_avoid": "theorem",
   "infra_10_7_prime_hull": "theorem",
+  "infra_10_7_product_exchange": "theorem",
+  "infra_10_7_product_unique": "theorem",
   "infra_10_7_remaining": "theorem",
   "infra_10_7_same_type": "theorem",
   "infra_10_7_st_chain": "theorem",

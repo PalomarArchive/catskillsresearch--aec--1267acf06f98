@@ -1,27 +1,27 @@
 {
- "updated": "2026-12-13T19:47:13Z",
+ "updated": "2026-12-13T21:04:07Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 19,
- "doneCount": 1753,
+ "sorryCount": 18,
+ "doneCount": 1767,
  "counts": {
-  "open": 9,
-  "blocked": 24,
-  "provisional": 65,
-  "done": 1753,
+  "open": 8,
+  "blocked": 22,
+  "provisional": 59,
+  "done": 1767,
   "idk": 0
  },
  "goalCounts": {
   "open": 0,
   "blocked": 0,
-  "provisional": 20,
-  "done": 182,
+  "provisional": 19,
+  "done": 183,
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 9,
-  "blocked": 24,
-  "provisional": 45,
-  "done": 1571,
+  "open": 8,
+  "blocked": 22,
+  "provisional": 40,
+  "done": 1584,
   "idk": 0
  },
  "legend": {
@@ -45,22 +45,47 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_10_6_assemble",
+   "id": "infra_10_7_assemble",
    "from": "provisional",
    "to": "done"
   },
   {
-   "id": "infra_10_6_remaining",
+   "id": "infra_10_7_free",
    "from": "provisional",
    "to": "done"
   },
   {
-   "id": "infra_10_6_scheme",
+   "id": "infra_10_7_free_later",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_10_7_free_later_long",
+   "from": "blocked",
+   "to": "done"
+  },
+  {
+   "id": "infra_10_7_remaining",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_10_7_same_type",
+   "from": "blocked",
+   "to": "done"
+  },
+  {
+   "id": "infra_10_7_st_chain",
    "from": "open",
    "to": "done"
   },
   {
-   "id": "proposition_10_6",
+   "id": "infra_10_7_to_product",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "proposition_10_7",
    "from": "provisional",
    "to": "done"
   }
@@ -71,14 +96,14 @@
    "T2": 0,
    "T3": 0,
    "T4": 5,
-   "T5": 4
+   "T5": 3
   },
   "blocked": {
    "T1": 0,
    "T2": 1,
-   "T3": 6,
+   "T3": 5,
    "T4": 10,
-   "T5": 7
+   "T5": 6
   },
   "idk": {
    "T1": 0,
@@ -8050,9 +8075,9 @@
    "label": "proposition_10_7 assemble",
    "section": 10,
    "file": "AEC/Section10/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Assemble English-step tips into proposition_10_7; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into proposition_10_7; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -8071,12 +8096,9 @@
     "infra_10_product_axioms",
     "proposition_10_6"
    ],
-   "blockers": [
-    "infra_10_7_remaining"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -8168,9 +8190,9 @@
    "label": "10.7 successive freeness of a nonempty product",
    "section": 10,
    "file": "AEC/Section10/infra_10_7_free.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). The first entry lies outside the image of the base. Later entries are a separate tip.",
+   "detail": "The first entry lies outside the image of the base. Later entries are a separate tip.",
    "path": "main",
    "kind": "infra",
    "sorryCount": 0,
@@ -8184,7 +8206,6 @@
    "verified": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -8192,9 +8213,7 @@
     "infra_10_7_free_head",
     "infra_10_7_free_later"
    ],
-   "blockers": [
-    "infra_10_7_free_later"
-   ],
+   "blockers": [],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -8242,9 +8261,9 @@
    "label": "10.7 later entries lie outside the earlier points",
    "section": 10,
    "file": "AEC/Section10/infra_10_7_free_later.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). A list of length at most one has no later index. Longer lists are a separate tip.",
+   "detail": "A list of length at most one has no later index. Longer lists are a separate tip.",
    "path": "main",
    "kind": "infra",
    "sorryCount": 0,
@@ -8258,16 +8277,13 @@
    "verified": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
    "deps": [
     "infra_10_7_free_later_long"
    ],
-   "blockers": [
-    "infra_10_7_free_later_long"
-   ],
+   "blockers": [],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -8286,7 +8302,7 @@
    "label": "10.7 later entries of a long list",
    "section": 10,
    "file": "AEC/Section10/infra_10_7_free_later_long.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "A later entry of a list of length at least two lies outside a model containing the base and the earlier entries.",
    "path": "main",
@@ -8302,7 +8318,6 @@
    "verified": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -8310,9 +8325,7 @@
     "infra_10_7_known_product",
     "infra_10_7_same_type"
    ],
-   "blockers": [
-    "infra_10_7_same_type"
-   ],
+   "blockers": [],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -8325,6 +8338,32 @@
     "tier": "T3",
     "tierName": "medium"
    }
+  },
+  {
+   "id": "infra_10_7_free_point",
+   "label": "10.7 bridge: a nonalgebraic realization of p₀ is the tied free lift",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_7_free_point.lean",
+   "status": "done",
+   "blocker": null,
+   "detail": "aec.tex 3988 (Prop 10.2), 3986 (Lemma 10.1), Theorem 6.10. For λ₀-objects X → Y ⊇ M₀, a realization of p₀ outside Y is tied free over Y from X: the free lift exists, realizes p₀, is outside Y, and Proposition 10.2 (unique_ext) identifies it with the given realization. Bridge from the model-level data of Definition 10.3 to Section 6.",
+   "path": "main",
+   "sorryCount": 0,
+   "holes": [],
+   "idk": false,
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "10.7 bridge: a nonalgebraic realization of p₀ is the tied free lift",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": []
   },
   {
    "id": "infra_10_7_from_long",
@@ -8579,6 +8618,64 @@
    }
   },
   {
+   "id": "infra_10_7_list_indep",
+   "label": "10.7 converse: finite sublists have product type over M₀ (Definition 7.10)",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_7_list_indep.lean",
+   "status": "done",
+   "blocker": null,
+   "detail": "aec.tex 4082 'Their finite sublists have product type over M₀.' Points of a λ₀-section whose duplicate-free sublists are products of copies of p₀ (Definition 10.3) form a product-independent list of singletons (ProductIndependentTied), by the tower clause and infra_10_7_free_point.",
+   "path": "main",
+   "sorryCount": 0,
+   "holes": [],
+   "idk": false,
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "10.7 converse: finite sublists have product type over M₀ (Definition 7.10)",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_10_7_free_point"
+   ],
+   "blockers": []
+  },
+  {
+   "id": "infra_10_7_local_product",
+   "label": "10.7 converse: the test passes a product of free points",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_7_local_product.lean",
+   "status": "done",
+   "blocker": null,
+   "detail": "aec.tex 4084 'Z and x_j have product over A_j ... x_j has product with Z over M₀.' Scheme-level core at λ₀: for points free over successive objects above S0 and a bounded test Z tied free from S0, tp(pt, Z / S0) is also the type of Z followed by a fresh product of copies of p₀ over T; the two realizations are identified in one amalgam over S0 (infra_10_7_product_exchange, infra_10_7_product_unique, infra_10_7_free_point).",
+   "path": "main",
+   "sorryCount": 0,
+   "holes": [],
+   "idk": false,
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "10.7 converse: the test passes a product of free points",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_10_7_free_point",
+    "infra_10_7_product_exchange",
+    "infra_10_7_product_unique"
+   ],
+   "blockers": []
+  },
+  {
    "id": "infra_10_7_main_construction",
    "label": "proposition_10_7: main construction or reduction from English",
    "section": 10,
@@ -8646,7 +8743,7 @@
    "file": "AEC/Section10/infra_10_7_prime_avoid.lean",
    "status": "done",
    "blocker": null,
-   "detail": "aec.tex 4082 (Proposition 10.7): y nonalgebraic over X with product with ys over X is omitted by the all-dominated hull of X + ys placed in H by primeness (hull by Thm 7.9 / 7.13(3), freeness by Prop 7.5(3), outside by Lemma 10.1). For infra_10_7_st_chain (IsProductOverModel clause). Replaces the unsupported hypothesis 'y outside cl(P(B) ∪ ys)'.",
+   "detail": "aec.tex 4082 (Proposition 10.7): y nonalgebraic over X with product with ys over X is omitted by the all-dominated hull of X + ys placed in H by primeness (hull by Thm 7.9 / 7.13(3), freeness by Prop 7.5(3), outside by Lemma 10.1). No longer needed by infra_10_7_st_chain, which builds its chain by Lemma 7.12(1). Replaces the unsupported hypothesis 'y outside cl(P(B) ∪ ys)'.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -8710,13 +8807,65 @@
    "startStep": ""
   },
   {
+   "id": "infra_10_7_product_exchange",
+   "label": "Prop 6.12: (a ⊗ p) ⊗ z = (a ⊗ z) ⊗ p",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_7_tied_tools.lean",
+   "status": "done",
+   "blocker": null,
+   "detail": "aec.tex 2733 (Proposition 6.12, 'Binary products are symmetric and associative'): from a ⊗ p, (a ⊗ p) ⊗ z and a ⊗ z the same joint is (a ⊗ z) ⊗ p, by symmetry of p ⊗ z and associativity twice.",
+   "path": "main",
+   "sorryCount": 0,
+   "holes": [],
+   "idk": false,
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Prop 6.12: (a ⊗ p) ⊗ z = (a ⊗ z) ⊗ p",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": []
+  },
+  {
+   "id": "infra_10_7_product_unique",
+   "label": "Prop 6.12: p ⊗ q depends only on the Galois type of p",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_7_tied_tools.lean",
+   "status": "done",
+   "blocker": null,
+   "detail": "aec.tex 2733 (Proposition 6.12, independence of choices), level joints, any bounded size σ: two products whose first factors have one Galois type have one Galois type.",
+   "path": "main",
+   "sorryCount": 0,
+   "holes": [],
+   "idk": false,
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Prop 6.12: p ⊗ q depends only on the Galois type of p",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": []
+  },
+  {
    "id": "infra_10_7_remaining",
    "label": "infra_10_7_remaining: remaining hole upstream of infra_10_7_assemble",
    "section": 10,
    "file": "AEC/Section10/infra_10_7_remaining.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Glue: English steps are separate tips; this theorem only assembles them.",
+   "detail": "Glue: English steps are separate tips; this theorem only assembles them.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -8725,9 +8874,7 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_10_7_to_product"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "difficulty": {
     "score": 50,
@@ -8748,7 +8895,6 @@
    "column": 35,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -8759,7 +8905,7 @@
    "label": "10.7 converse: same type as a known product",
    "section": 10,
    "file": "AEC/Section10/infra_10_7_same_type.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "A list independent over P(B) has over B the type of a known product of p^B of the same length (test Z, copies in B, Theorem 7.13 chain, local character, Prop 6.12 base change, bounded testing).",
    "path": "main",
@@ -8775,7 +8921,6 @@
    "verified": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -8787,9 +8932,7 @@
     "infra_10_7_st_tail",
     "infra_10_7_st_uniq"
    ],
-   "blockers": [
-    "infra_10_7_st_chain"
-   ],
+   "blockers": [],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -8839,30 +8982,31 @@
   },
   {
    "id": "infra_10_7_st_chain",
-   "label": "10.7 converse: Theorem 7.13 chain in a λ₀-section",
+   "label": "10.7 converse: witnessing chain of the copies in a λ₀-section",
    "section": 10,
    "file": "AEC/Section10/infra_10_7_st_chain.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
-   "detail": "aec.tex 4082: 'Take a strong section N ≤_K B of size λ₀ containing M₀, Z, and all the copies ... Theorem 7.13 give a continuous witness chain (A_i : i ≤ θ) inside N, starting at M₀, in which x_i is free over A_i from M₀ and is included in A_{i+1}.'",
+   "detail": "Proved (restated to match aec.tex 4082). A strong section N ≤_K B of size λ₀ contains M₀, Z and the copies; their finite sublists have product type over M₀ (infra_10_7_list_indep), and Lemma 7.12(1) gives the Definition 7.10 witnessing chain with all-dominated increments for the list of the points of the copies in order (indexed by θ ×ₗ Fin n; the stage of (i,0) is A_i). The earlier extra conclusion Z ⊆ A_θ, absent from the paper, is removed.",
    "path": "main",
    "kind": "infra",
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "declKind": "theorem",
    "idk": false,
    "column": 1,
    "paperGoal": false,
-   "paper": "10.7 converse: Theorem 7.13 chain in a λ₀-section",
+   "paper": "10.7 converse: witnessing chain of the copies in a λ₀-section",
    "sectionTitle": "Section 10",
    "verified": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "deps": [],
+   "deps": [
+    "infra_10_7_list_indep"
+   ],
    "blockers": [],
    "difficulty": {
     "features": {
@@ -8876,7 +9020,7 @@
     "tier": "T5",
     "tierName": "major theorem"
    },
-   "startStep": "First build the bridge from MinimalData.realizes/productCopies (unique_ext, exists_ext, tower) to IsProductTied of the single-model scheme at lam0, so that infra_10_7_prime_hull / prime_avoid (scheme level) give the model-level omitting models; then the successor and limit steps of the chain."
+   "startStep": ""
   },
   {
    "id": "infra_10_7_st_copies",
@@ -8999,21 +9143,21 @@
   },
   {
    "id": "infra_10_7_st_local",
-   "label": "10.7 converse: local character + Prop 6.12 base change",
+   "label": "10.7 converse: local character + Prop 6.12 product identities",
    "section": 10,
    "file": "AEC/Section10/infra_10_7_st_local.lean",
    "status": "done",
    "blocker": null,
-   "detail": "aec.tex 4084: 'local character applies to tp(Z/A_θ) ... The base-change identity in Proposition 6.12 therefore says that x_j has product with Z over M₀.'",
+   "detail": "Proved (restated to match aec.tex 4084). Tied local character (Prop 6.13) is applied to tp(Z/A_θ) on the stages below the top of the chain (cofinality θ > |Z|); for a copy x_j beyond the resulting stage each point is outside its stage (Lemma 10.1), infra_10_7_local_product identifies (x_j, Z) with Z followed by a fresh product of copies of p₀ over a λ₀-model containing M₀ and Z, and the identification is amalgamated with B over the section. The earlier hypothesis Z ⊆ A_θ (regularity shortcut) is removed. Uses symmetry/associativity/independence of Prop 6.12 where the paper cites its base-change identity.",
    "path": "main",
    "kind": "infra",
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "declKind": "theorem",
    "idk": false,
    "column": 1,
    "paperGoal": false,
-   "paper": "10.7 converse: local character + Prop 6.12 base change",
+   "paper": "10.7 converse: local character + Prop 6.12 product identities",
    "sectionTitle": "Section 10",
    "verified": true,
    "axioms": [
@@ -9021,7 +9165,10 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "deps": [],
+   "deps": [
+    "infra_10_7_local_product",
+    "infra_10_7_st_chain"
+   ],
    "blockers": [],
    "difficulty": {
     "features": {
@@ -9035,7 +9182,7 @@
     "tier": "T5",
     "tierName": "major theorem"
    },
-   "startStep": "State the local-character reduction for tp(Z/Aθ) and isolate the precise Proposition 6.12 base-change step."
+   "startStep": ""
   },
   {
    "id": "infra_10_7_st_tail",
@@ -9256,9 +9403,9 @@
    "label": "10.7 independence yields a product",
    "section": 10,
    "file": "AEC/Section10/infra_10_7_to_product.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Each point of the list realizes the minimal type. Successive freeness of a nonempty list is a separate tip.",
+   "detail": "Each point of the list realizes the minimal type. Successive freeness of a nonempty list is a separate tip.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -9267,16 +9414,13 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_10_7_free"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_10_7_free"
    ],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -9324,8 +9468,7 @@
     "proposition_5_7"
    ],
    "blockers": [
-    "infra_10_8_remaining",
-    "proposition_10_7"
+    "infra_10_8_remaining"
    ],
    "axioms": [
     "propext",
@@ -9549,7 +9692,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 2,
+   "column": 1,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -9727,7 +9870,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 3,
+   "column": 2,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 3,
@@ -10504,7 +10647,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 5,
+   "column": 4,
    "startStep": "Write the tree-stage invariant for branch objects, witness tuples, and extension arrows before constructing rich leaves.",
    "difficulty": {
     "features": {
@@ -10606,7 +10749,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 7,
+   "column": 6,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -10662,7 +10805,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 7
+   "column": 6
   },
   {
    "id": "infra_11_10_tree_leaves",
@@ -10696,7 +10839,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 6,
+   "column": 5,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -10756,7 +10899,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 7
+   "column": 6
   },
   {
    "id": "infra_11_10_zero_card",
@@ -10788,7 +10931,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 5,
+   "column": 4,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -10820,9 +10963,7 @@
    "holes": [],
    "blockers": [
     "corollary_10_10",
-    "infra_10_7_same_type",
-    "infra_11_10_zero_card",
-    "proposition_10_7"
+    "infra_11_10_zero_card"
    ],
    "declKind": "theorem",
    "deps": [
@@ -10842,7 +10983,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 6,
+   "column": 5,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -11209,7 +11350,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 8,
+   "column": 7,
    "startStep": "Translate failure of freshness into a rank bound and isolate the contradiction with the fresh singleton."
   },
   {
@@ -11395,7 +11536,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 8,
+   "column": 7,
    "paperGoal": false,
    "paper": "11.11 a nonempty fresh tuple is a product",
    "sectionTitle": "Section 11",
@@ -12119,7 +12260,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 9,
+   "column": 8,
    "startStep": "Extract the witnessing chain and isolate a stage where a_n and d have the required product over X.",
    "difficulty": {
     "features": {
@@ -12160,7 +12301,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 9,
+   "column": 8,
    "startStep": "Decide how the re-pieced object U is obtained: GLSchemeBase.realize does not fix the face vertex bijection, so either strengthen realize (same SchemeFace, new pieces) or restate FiniteHullImage; then re-piece G Z along the Lemma 11.4 extension of the pieces of X (see proof notes).",
    "difficulty": {
     "features": {
@@ -12308,7 +12449,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 10
+   "column": 9
   },
   {
    "id": "infra_11_12_finite_chain",
@@ -12392,7 +12533,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 10
+   "column": 9
   },
   {
    "id": "infra_11_12_key_estimate",
@@ -12721,7 +12862,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 8,
+   "column": 7,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -12809,7 +12950,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 9
+   "column": 8
   },
   {
    "id": "infra_11_13_embed",
@@ -12855,7 +12996,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 10
+   "column": 9
   },
   {
    "id": "infra_11_13_enum_fresh",
@@ -13808,7 +13949,7 @@
     "theorem_10_5"
    ],
    "idk": false,
-   "column": 5,
+   "column": 4,
    "axioms": [
     "propext",
     "sorryAx",
@@ -13852,7 +13993,7 @@
     "corollary_10_10"
    ],
    "idk": false,
-   "column": 4,
+   "column": 3,
    "axioms": [
     "propext",
     "sorryAx",
@@ -13897,7 +14038,7 @@
     "lemma_11_4"
    ],
    "idk": false,
-   "column": 6,
+   "column": 5,
    "axioms": [
     "propext",
     "sorryAx",
@@ -14190,7 +14331,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 7,
+   "column": 6,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -14612,7 +14753,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 11,
+   "column": 10,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -14984,7 +15125,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 11,
+   "column": 10,
    "startStep": "State the boundary-diagram and inside-target extension substeps separately; start with the exact occurrence-tagged boundary invariant."
   },
   {
@@ -15025,7 +15166,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 11,
+   "column": 10,
    "startStep": "Formalize the occurrence-tagged boundary-list conclusion before attempting the return-tree argument."
   },
   {
@@ -15518,7 +15659,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 11,
+   "column": 10,
    "startStep": "Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound."
   },
   {
@@ -15641,7 +15782,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 12,
+   "column": 11,
    "startStep": "First prove a μ-sized convex strip can avoid the old tuple supports, then state realization over the outside layout."
   },
   {
@@ -16800,7 +16941,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 12
+   "column": 11
   },
   {
    "id": "infra_14_4_assemble",
@@ -17151,7 +17292,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 12
+   "column": 11
   },
   {
    "id": "infra_14_4_zero_system",
@@ -17424,7 +17565,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 13
+   "column": 12
   },
   {
    "id": "infra_14_5_remaining",
@@ -56227,9 +56368,9 @@
    "label": "Prop 10.7",
    "section": 10,
    "file": "AEC/Section10/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Glue: proposition_10_7 := infra_10_7_assemble (no sorry on paper goal). RESTATED (grokbot_01 Phase 0.7), open with sorry. Old Lean compared independence over M0 with productCopies over M0 (not the English change of base) and was false ([a,a], AEC.Audit.proposition_10_7_false; setsMinimal violates ProductAxioms.nodup). Honest form: threshold lam > lam0; B pointed, g : B -> N strong, xs points of N; (forall finite independent F in P(B), F.map g ++ xs independent) iff IsProductOverBase (successive realizations of p0 outside strong submodels containing B and earlier entries, in strong extensions). Blocked on theorem_10_5, Thm 7.13, Prop 6.12. RESTATED (Dec 7): B is an object of the pointed scheme W of Prop 10.6 at an eligible level mu >= lam > lam0 with its copy of M0 from C : PointedCopies D W (PointedCopies.IsLargeObject; aec.tex 4074 'a pointed model at a sufficiently closed level much larger than λ0'). W, C come from proposition_10_6 in infra_10_7_assemble.",
+   "detail": "Glue: proposition_10_7 := infra_10_7_assemble (no sorry on paper goal). RESTATED (grokbot_01 Phase 0.7), open with sorry. Old Lean compared independence over M0 with productCopies over M0 (not the English change of base) and was false ([a,a], AEC.Audit.proposition_10_7_false; setsMinimal violates ProductAxioms.nodup). Honest form: threshold lam > lam0; B pointed, g : B -> N strong, xs points of N; (forall finite independent F in P(B), F.map g ++ xs independent) iff IsProductOverBase (successive realizations of p0 outside strong submodels containing B and earlier entries, in strong extensions). Blocked on theorem_10_5, Thm 7.13, Prop 6.12. RESTATED (Dec 7): B is an object of the pointed scheme W of Prop 10.6 at an eligible level mu >= lam > lam0 with its copy of M0 from C : PointedCopies D W (PointedCopies.IsLargeObject; aec.tex 4074 'a pointed model at a sufficiently closed level much larger than λ0'). W, C come from proposition_10_6 in infra_10_7_assemble.",
    "restated": true,
    "path": "main",
    "kind": "goal",
@@ -56242,12 +56383,9 @@
    "deps": [
     "infra_10_7_assemble"
    ],
-   "blockers": [
-    "infra_10_7_assemble"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -71485,6 +71623,41 @@
    "note": "Theorem 9.6 is the completion half of the paired induction."
   },
   {
+   "from": "infra_10_7_free_point",
+   "to": "infra_10_7_list_indep",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_7_list_indep",
+   "to": "infra_10_7_st_chain",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_7_free_point",
+   "to": "infra_10_7_local_product",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_7_product_unique",
+   "to": "infra_10_7_local_product",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_7_product_exchange",
+   "to": "infra_10_7_local_product",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_7_local_product",
+   "to": "infra_10_7_st_local",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_7_st_chain",
+   "to": "infra_10_7_st_local",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -71675,7 +71848,7 @@
   }
  ],
  "frontier": [
-  "infra_10_7_st_chain"
+  "infra_10_8_prescription"
  ],
- "columnCount": 13
+ "columnCount": 12
 }
