@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T04:34:21Z",
+ "updated": "2026-12-13T12:10:51Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 24,
  "doneCount": 1725,
@@ -43,28 +43,7 @@
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed.",
   "Open tasks require a manually reviewed startStep and satisfied hard predecessors; difficulty scores only help choose among open tasks."
  ],
- "statusChanges": [
-  {
-   "id": "infra_9_3_assemble",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_9_3_remaining",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_9_3_succ",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "theorem_9_3",
-   "from": "provisional",
-   "to": "done"
-  }
- ],
+ "statusChanges": [],
  "difficultyCounts": {
   "open": {
    "T1": 0,
@@ -52695,12 +52674,12 @@
     "fid_96_mark_placement"
    ],
    "idk": false,
-   "startStep": "Prove the conjunction (joint 9.5 and 9.6) by induction on the IteratedIncrement witness: n=0 via lemma_9_5_joint_fin_zero; n=1 via lemma_9_5_joint_fin_one plus Theorem 9.3's base identification; successor via the return-tree argument using 9.6 at m.",
+   "startStep": "Dimensions 0 and 1 and positionwise axis-mark transport are proved. For n = m + 1 with m >= 1, use completion at m to construct one return-tree split over a common test tuple. Keep full arrows on individual branches but only compatible boundary maps in the common accumulator.",
    "difficulty": {
     "score": 130,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "The paper's simultaneous induction with Theorem 9.6: return-tree/orbit counting with lower-dimensional completion, then pair diagrams (Lemma 7.2/6.10/8.2). n=0 and n=1 reductions exist (lemma_9_5_joint_fin_zero/_fin_one); n=1 still needs Theorem 9.3's base identification.",
+    "reason": "Dimensions 0 and 1 are proved. Higher dimensions still require the simultaneous induction with Theorem 9.6: return-tree/orbit counting with lower-dimensional completion, then pair-diagram transfer (Lemma 7.2/6.10/8.2) across overlapping faces.",
     "features": {
      "hardDeclaredDeps": 0,
      "sorryAxInAxioms": true,
@@ -52787,7 +52766,7 @@
     }
    },
    "column": 1,
-   "startStep": "After the joint-boundary lemma is proved, encode the binary return tree and common accumulator; keep only coherent boundary maps in the invariant."
+   "startStep": "Dimension 0 is proved. In the paired induction, use joint 9.5 at the current positive dimension to establish condition (C): pull bounded tests back to the source layout and extend the placement while fixing previous assignments. Include strong-submodel enumerations so the union gives permitted arrows."
   },
   {
    "id": "infra_9_6_assemble",

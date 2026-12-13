@@ -2,7 +2,7 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-13T04:34:21Z\
+**Updated:** 2026-12-13T12:10:51Z\
 **`sorry` tokens in `AEC/`:** 24 · 12 open · 26 blocked · 0 idk · 1725 done + 78 provisional · 1841 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
@@ -16,12 +16,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-| Id | Was | Now |
-|---|---|---|
-| `infra_9_3_assemble` | provisional | done |
-| `infra_9_3_remaining` | provisional | done |
-| `infra_9_3_succ` | open | done |
-| `theorem_9_3` | provisional | done |
+_None._
 
 ## Open now
 
@@ -37,8 +32,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_12_2_step` | infra | Thm 12.2 one shape | `AEC/Section12/infra_12_2_step.lean` | State the boundary-diagram and inside-target extension substeps separately; start with the exact occurrence-tagged boundary invariant. |  |
 | `infra_12_3_above` | infra | Lem 12.3 above a threshold | `AEC/Section12/infra_12_3_above.lean` | Formalize the occurrence-tagged boundary-list conclusion before attempting the return-tree argument. |  |
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` | Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound. |  |
-| `infra_9_5_joint_above` | infra | Lem 9.5 joint, above a threshold | `AEC/Section9/infra_9_5_joint_above.lean` | Prove the conjunction (joint 9.5 and 9.6) by induction on the IteratedIncrement witness: n=0 via lemma_9_5_joint_fin_zero; n=1 via lemma_9_5_joint_fin_one plus Theorem 9.3's base identification; successor via the return-tree argument using 9.6 at m. |  |
-| `infra_9_6_above` | infra | Thm 9.6 above a threshold | `AEC/Section9/infra_9_6_above.lean` | After the joint-boundary lemma is proved, encode the binary return tree and common accumulator; keep only coherent boundary maps in the invariant. |  |
+| `infra_9_5_joint_above` | infra | Lem 9.5 joint, above a threshold | `AEC/Section9/infra_9_5_joint_above.lean` | Dimensions 0 and 1 and positionwise axis-mark transport are proved. For n = m + 1 with m >= 1, use completion at m to construct one return-tree split over a common test tuple. Keep full arrows on individual branches but only compatible boundary maps in the common accumulator. |  |
+| `infra_9_6_above` | infra | Thm 9.6 above a threshold | `AEC/Section9/infra_9_6_above.lean` | Dimension 0 is proved. In the paired induction, use joint 9.5 at the current positive dimension to establish condition (C): pull bounded tests back to the source layout and extend the placement while fixing previous assignments. Include strong-submodel enumerations so the union gives permitted arrows. |  |
 
 ## Blocked (IDK)
 
