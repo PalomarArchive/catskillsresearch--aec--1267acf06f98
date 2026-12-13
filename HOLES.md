@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-13T13:54:18Z\
-**`sorry` tokens in `AEC/`:** 24 · 12 open · 26 blocked · 0 idk · 1729 done + 79 provisional · 1846 nodes.
+**Updated:** 2026-12-13T14:30:43Z\
+**`sorry` tokens in `AEC/`:** 24 · 12 open · 26 blocked · 0 idk · 1730 done + 79 provisional · 1847 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,9 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_9_5_type_claim_two` | None | done |
-| `infra_9_5_joint_two` | None | done |
-| `infra_9_6_one` | None | done |
+| `PlacementRel.compact_designated_agreement` | None | done |
 
 ## Open now
 
@@ -37,7 +35,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_12_3_above` | infra | Lem 12.3 above a threshold | `AEC/Section12/infra_12_3_above.lean` | Formalize the occurrence-tagged boundary-list conclusion before attempting the return-tree argument. |  |
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` | Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound. |  |
 | `infra_9_5_type_claim` | infra | Lem 9.5 succ: type claim over X⁻ | `AEC/Section9/infra_9_5_type_claim.lean` | First obtain completion in dimension two from the verified infra_9_5_joint_two via condition (C) and source-layout pullback compactification. Then construct the transfinite return tree in the paired induction, using CubeScheme.returnSplit, boundary_chain_union and returnTree_orbit_bound. Still required: node/leaf cardinal bounds, coherent scheduling, leaf installation and first-divergence separation. Do not assume full maps of both children or completion at the current dimension. |  |
-| `infra_9_6_above` | infra | Thm 9.6 above a threshold | `AEC/Section9/infra_9_6_above.lean` | Dimensions 0 and 1 are proved; infra_9_6_one glues the upper-layer extension into a full permitted arrow extending the boundary in the given target. Next derive completion in dimension two from infra_9_5_joint_two. Maintain condition (C) by arbitrary-parameter compact placement and source-layout pullback testing; designated testing currently requires full arrows from the source chart, so it cannot be applied directly to boundary images. Fix previous assignments and include strong-submodel enumerations for the union arrow. |  |
+| `infra_9_6_above` | infra | Thm 9.6 above a threshold | `AEC/Section9/infra_9_6_above.lean` | Dimensions 0 and 1 are proved. Start dimension two from infra_9_5_joint_two. PlacementRel.compact_designated_agreement works on placements without full source arrows; it does not realize the boundary map in an extension of the target. For condition (C), construct local placements and their restriction coherence, cover the designated terms by boundary parameters, and transfer to a same-level target extension fixing earlier assignments. Include strong-submodel enumerations for the union arrow. |  |
 
 ## Blocked (IDK)
 
@@ -67,6 +65,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `NaturalPresentation.natDiag_trans` | NatDiag transitive | `AEC/Section6/General615.lean` |  |
 | done | `NaturalPresentation.natDiag_transfer` | Natural diagram independent of the admissible presentation used (from N.natural) | `AEC/Section6/General615.lean` |  |
 | done | `NaturalPresentation.param_count` | Lemma 6.1 (first sentence) for N: two of > chi tuples have one diagram over <= chi parameters (2578) | `AEC/Section6/General615.lean` |  |
+| done | `PlacementRel.compact_designated_agreement` | Designated agreement for compact placements | `AEC/Section7/GeneralDesignatedCompactPlacement.lean` |  |
 | done | `PlacementRel.compact_placement` | PlacementRel: compact placement over a well-ordered base (Prop 4.9 / Lemma 6.4 argument) | `AEC/Section7/GeneralCompactPlacement.lean` |  |
 | done | `PlacementRel.noEvent` | PlacementRel: no-event comparison (aec.tex 1854) | `AEC/Section7/GeneralCompactPlacement.lean` |  |
 | done | `PlacementRel.normalForm` | PlacementRel: Lemma 4.6 on the slots (normal form of a no-event placement) | `AEC/Section7/GeneralCompactPlacement.lean` |  |
@@ -522,6 +521,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
+| done | `PlacementRel.compact_designated_agreement` | goal | Designated agreement for compact placements |  |
 | done | `audit_7_12_vacuous` | audit | Audit: lemma_7_12 vacuous (empty chain) |  |
 | done | `fid_72_mixed_sentence` | fid | fid_72_mixed_sentence |  |
 | done | `fid_75_clauses` | fid | fid_75_clauses |  |

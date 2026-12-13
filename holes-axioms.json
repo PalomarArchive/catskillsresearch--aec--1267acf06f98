@@ -90,6 +90,11 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "PlacementRel.compact_designated_agreement": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "PlacementRel.compact_placement": [
    "propext",
    "Classical.choice",
@@ -7472,7 +7477,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-13T13:54:18Z",
+ "generated": "2026-12-13T14:30:43Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -7492,6 +7497,7 @@
   "NaturalPresentation.natDiag_trans": "theorem",
   "NaturalPresentation.natDiag_transfer": "theorem",
   "NaturalPresentation.param_count": "theorem",
+  "PlacementRel.compact_designated_agreement": "theorem",
   "PlacementRel.compact_placement": "theorem",
   "PlacementRel.noEvent": "theorem",
   "PlacementRel.normalForm": "theorem",

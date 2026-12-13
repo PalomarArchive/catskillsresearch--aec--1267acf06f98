@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-13T13:54:18Z",
+ "updated": "2026-12-13T14:30:43Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 24,
- "doneCount": 1729,
+ "doneCount": 1730,
  "counts": {
   "open": 12,
   "blocked": 26,
   "provisional": 79,
-  "done": 1729,
+  "done": 1730,
   "idk": 0
  },
  "goalCounts": {
   "open": 0,
   "blocked": 0,
   "provisional": 25,
-  "done": 176,
+  "done": 177,
   "idk": 0
  },
  "subgoalCounts": {
@@ -45,17 +45,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_9_5_type_claim_two",
-   "from": null,
-   "to": "done"
-  },
-  {
-   "id": "infra_9_5_joint_two",
-   "from": null,
-   "to": "done"
-  },
-  {
-   "id": "infra_9_6_one",
+   "id": "PlacementRel.compact_designated_agreement",
    "from": null,
    "to": "done"
   }
@@ -766,6 +756,32 @@
     }
    },
    "column": 2
+  },
+  {
+   "id": "PlacementRel.compact_designated_agreement",
+   "label": "Designated agreement for compact placements",
+   "section": 7,
+   "file": "AEC/Section7/GeneralDesignatedCompactPlacement.lean",
+   "path": "main",
+   "detail": "When bounded requests are the joint term lists of a fixed source placement and the parameters cover the designated terms, compact placement and testing give agreement on all designated terms. This is a placement statement, not an extension of the given target cube.",
+   "kind": "goal",
+   "paperGoal": true,
+   "paper": "Designated agreement for compact placements",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "status": "done",
+   "deps": [
+    "PlacementRel.compact_placement"
+   ],
+   "blockers": []
   },
   {
    "id": "PlacementRel.compact_placement",
@@ -52877,7 +52893,7 @@
     }
    },
    "column": 1,
-   "startStep": "Dimensions 0 and 1 are proved; infra_9_6_one glues the upper-layer extension into a full permitted arrow extending the boundary in the given target. Next derive completion in dimension two from infra_9_5_joint_two. Maintain condition (C) by arbitrary-parameter compact placement and source-layout pullback testing; designated testing currently requires full arrows from the source chart, so it cannot be applied directly to boundary images. Fix previous assignments and include strong-submodel enumerations for the union arrow."
+   "startStep": "Dimensions 0 and 1 are proved. Start dimension two from infra_9_5_joint_two. PlacementRel.compact_designated_agreement works on placements without full source arrows; it does not realize the boundary map in an extension of the target. For condition (C), construct local placements and their restriction coherence, cover the designated terms by boundary parameters, and transfer to a same-level target extension fixing earlier assignments. Include strong-submodel enumerations for the union arrow."
   },
   {
    "id": "infra_9_6_assemble",
@@ -71377,6 +71393,12 @@
    "note": "Increment.glue assembles the upper-layer embedding with the prescribed lower arrow."
   },
   {
+   "from": "PlacementRel.compact_placement",
+   "to": "PlacementRel.compact_designated_agreement",
+   "kind": "hard",
+   "note": "The helper applies compact placement to the coherent local requests before testing."
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -71546,6 +71568,12 @@
    "to": "infra_9_3_succ",
    "kind": "soft",
    "note": "The successor construction must now also supply the Increment mark-layout fields (markLabel, markIdx, mark_lower/upper/axis)."
+  },
+  {
+   "from": "PlacementRel.compact_designated_agreement",
+   "to": "infra_9_6_above",
+   "kind": "soft",
+   "note": "Placement-level testing on the source layout; target realization and compatibility in condition (C) are still required."
   },
   {
    "from": "infra_9_5_joint_two",
