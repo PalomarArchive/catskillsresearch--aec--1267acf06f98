@@ -3,6 +3,7 @@ module
 public import AEC.Section9.ResultsSupport
 public import AEC.Section9.infra_9_6_zero
 public import AEC.Section9.infra_9_6_one
+public import AEC.Section9.PairedInduction
 
 /-!
 - result: Theorem 9.6 (Amalgamated boundary completion)
@@ -22,38 +23,26 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-/-- **Theorem 9.6, same-level marked boundary completion (hole tip).**
+/-- **Theorem 9.6, same-level marked boundary completion.**
 
-Proof notes:
-* Dimension zero is closed by `infra_9_6_zero`, using the empty boundary and categoricity.
-* For positive dimension, completion must be proved in the same induction as joint boundary
-  preservation: the successor step may use completion only at the preceding dimension. Calling
-  the open 9.5 theorem at the same dimension would be circular.
-* The remaining placement construction must preserve condition (C) against every bounded source
-  boundary list, keep previous assignments fixed, pull target tests back to the source natural
-  layout before using uniform testing, and include strong-submodel enumerations for the union
-  arrow. No target-side natural-layout assumption is available.
-  Direct use of `IsSaturated` only realizes an extension over one already-matched bounded base
-  list; it does not choose one assignment coherent with all bounded tests against the full
-  boundary. The missing step is the uniform compact placement over the source's designated layout.
-  The underlying `NaturalPresentation.natRel.DesignatedTester` is a placement-level property and
-  does not itself require system arrows. Its wrapper
-  `general_65_testing_wellOrdered_designated` does require two full arrows, so it cannot be
-  applied directly here. The intended route is to construct source and target placements from
-  each bounded saturation witness, compactify these requests over the source's designated term
-  sorts, then apply the placement-level tester. The boundary-to-placement translation, including
-  coherent restriction and exact preservation of previous assignments, is not yet formalized.
-  `PlacementRel.compact_designated_agreement` in `Section7/GeneralDesignatedCompactPlacement.lean`
-  now packages the abstract compactification-and-testing step without assuming a source arrow;
-  this theorem still needs concrete Section 9 witnesses for its local placements, restriction
-  coherence, coverage of designated terms by boundary parameters, and transfer back to extensions
-  of the given target.
-* Dimension one is closed by `infra_9_6_one`: Proposition 7.5 extends the upper-layer axis
-  mark over the lower boundary arrow, and `Increment.glue` constructs a permitted arrow into the
-  given target extending its entire (single-face) boundary.
-* Current status: dimensions zero and one are proved; completion in dimensions at least two
-  remains open. It must be proved together with joint boundary preservation,
-  using completion only at the preceding dimension. -/
+Proof:
+* Dimension zero is `infra_9_6_zero` (empty boundary, categoricity). Dimension one is also
+  proved directly by `infra_9_6_one`: Proposition 7.5 extends the upper-layer axis mark over the
+  lower boundary arrow and `Increment.glue` gives an arrow into the given target.
+* In general the theorem is proved together with Lemma 9.5 by induction on the number of axes
+  (`infra_9_5_9_6_paired`, text.md:94): only completion in the preceding dimension is used for
+  the next diagram assertion, and completion in a dimension follows from the diagram assertion
+  in that dimension.
+* Completion from boundary diagrams (text.md:161-171) is `CubeScheme.completion_of_joint`. The
+  boundary of the source is the family of designated term sorts at the proper vertices of a
+  well-ordered chart. `designated_step` extends a bounded assignment satisfying condition (C):
+  compact placement in a well-ordered chart of the current extension of the target with the
+  previous entries as parameters (`PlacementRel.compact_placement`), then, to check (C) beyond
+  the first testing cardinal, the candidate diagrams are pulled back to the source chart,
+  compactified there, and compared by uniform testing on designated parts
+  (`NatRel.exists_designatedTester`). No natural-layout assumption on the images in the target
+  is used. `designated_completion` iterates through `ω` stages along an exhaustion containing
+  strong submodel enumerations and applies the exhaustion criterion of the working package. -/
 theorem infra_9_6_above (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] (n : ℕ) (C : CubeScheme K n)
     (hC : C.IsMarked) {B : SingleModelData K} {r : StationaryPrescription K _ B.scheme}
     {p : StationaryPrescription K _ C.W} (hIter : CubeScheme.IteratedIncrement B.scheme r n C p) :
@@ -85,7 +74,8 @@ theorem infra_9_6_above (K : AbstractElementaryClass.{u}) [CategoricalUnbounded 
           exact ⟨Kf, f, SystemArrow.refl _, hf,
             C.W.structural_iso _ _ _ (C.W.isStructIso_refl _), hext⟩
     | succ n =>
-      sorry
+      obtain ⟨T, hT, H⟩ := infra_9_5_9_6_paired K hIter hC
+      exact ⟨T, ⟨hT.1, hT.2.1⟩, fun μ hμ J Kf h hm => (H μ (hT.1 hμ) hμ).2 J Kf h hm⟩
 
 end
 end AEC

@@ -11,8 +11,9 @@ public import AEC.Section6.general_lemma_6_1_scheme
 The split uses completion only for the predecessor cube, followed by same-level amalgamation
 (Section 9, text.md:126-136). Only the minus child's boundary is installed in the accumulator.
 Boundary maps pass to covering unions at the same level. The final orbit bound applies once
-the leaves and their separating split tests have been constructed; the transfinite tree itself
-is not supplied here.
+the leaves and their separating split tests have been constructed. The generic reduction from
+first divergence to pairwise leaf separation is proved below. The tree itself is built in
+`ReturnTreeSkeleton.lean`, `ReturnTreeNode.lean` and `ReturnTreeBuild.lean`.
 -/
 
 @[expose] public section
@@ -229,5 +230,74 @@ theorem returnTree_orbit_bound (pd : TermPresentationData C.W)
     rw [select, select] at sliced
     exact hs sliced
   exact (Cardinal.mk_le_of_injective inj).trans hR
+
+/-- Distinct binary branches have a first split; if that split separates the corresponding
+tuples over its test, the family is pairwise separated by the node tests. -/
+theorem returnTree_first_divergence
+    {μ : Cardinal.{u}} {hμ : μ ∈ C.W.eligible} (A : C.W.Object μ hμ)
+    {ε α β : Type u} [LinearOrder ε] [WellFoundedLT ε]
+    (xs : (ε → Bool) → α → Occurrence K _ (C.W.asSystem hμ A))
+    (tests : (Σ i : ε, Set.Iio i → Bool) → β → Occurrence K _ (C.W.asSystem hμ A))
+    (splitSep : ∀ (i : ε) (p : Set.Iio i → Bool) (η θ : ε → Bool),
+      (∀ j, p j = η j.1) → (∀ j, p j = θ j.1) →
+      η i = false → θ i = true →
+      ¬ C.W.DiagramEq (X := A) (Y := A)
+        (Sum.elim (xs η) (tests ⟨i, p⟩)) (Sum.elim (xs θ) (tests ⟨i, p⟩))) :
+    ∀ η θ : ε → Bool, η ≠ θ →
+      ∃ s : Σ i : ε, Set.Iio i → Bool,
+        ¬ C.W.DiagramEq (X := A) (Y := A)
+          (Sum.elim (xs η) (tests s)) (Sum.elim (xs θ) (tests s)) := by
+  classical
+  intro η θ hne
+  have hex : ∃ i : ε, η i ≠ θ i := by
+    by_contra h
+    apply hne
+    funext i
+    by_contra hi
+    exact h ⟨i, hi⟩
+  let D : Set ε := {i | η i ≠ θ i}
+  have hD : D.Nonempty := ⟨Classical.choose hex, Classical.choose_spec hex⟩
+  let i : ε := wellFounded_lt.min D hD
+  have hdiff : η i ≠ θ i := wellFounded_lt.min_mem D hD
+  have hprefix : ∀ j, j < i → η j = θ j := by
+    intro j hji
+    by_contra hneq
+    exact wellFounded_lt.not_lt_min D hneq hji
+  let p : Set.Iio i → Bool := fun j => η j.1
+  have hηp : ∀ j, p j = η j.1 := fun _ => rfl
+  have hθp : ∀ j, p j = θ j.1 := fun j => hprefix j.1 j.2
+  by_cases hη : η i = false
+  · cases hθ : θ i with
+    | false => exact (hdiff (hη.trans hθ.symm)).elim
+    | true => exact ⟨⟨i, p⟩, splitSep i p η θ hηp hθp hη hθ⟩
+  · have hη' : η i = true := by
+      cases h : η i <;> simp_all
+    cases hθ : θ i with
+    | false =>
+      refine ⟨⟨i, p⟩, ?_⟩
+      intro hdiag
+      exact (splitSep i p θ η hθp hηp hθ hη')
+        (C.W.diagram_symm _ _ _ _ hdiag)
+    | true => exact (hdiff (hη'.trans hθ.symm)).elim
+
+/-- Once a binary return tree has been built and every split separates its two descendant
+branches, the orbit bound applies to all leaves. -/
+theorem returnTree_orbit_bound_of_splits (pd : TermPresentationData C.W)
+    {μ : Cardinal.{u}} {hμ : μ ∈ C.W.eligible}
+    (σ χ b : Cardinal.{u}) (hσ : ℵ₀ ≤ σ) (hpow : χ ^ σ = χ) (hb : b + σ < χ)
+    (hlab : #(Σ v, pd.fs.Lab v) ≤ b) (hχ : χ < μ)
+    (A : C.W.Object μ hμ) {ε α β : Type u} [LinearOrder ε] [WellFoundedLT ε]
+    (hα : #α ≤ σ) (hpar : #((Σ i : ε, Set.Iio i → Bool) × β) ≤ χ)
+    (xs : (ε → Bool) → α → Occurrence K _ (C.W.asSystem hμ A))
+    (tests : (Σ i : ε, Set.Iio i → Bool) → β → Occurrence K _ (C.W.asSystem hμ A))
+    (splitSep : ∀ (i : ε) (p : Set.Iio i → Bool) (η θ : ε → Bool),
+      (∀ j, p j = η j.1) → (∀ j, p j = θ j.1) →
+      η i = false → θ i = true →
+      ¬ C.W.DiagramEq (X := A) (Y := A)
+        (Sum.elim (xs η) (tests ⟨i, p⟩)) (Sum.elim (xs θ) (tests ⟨i, p⟩))) :
+    #(ε → Bool) ≤ χ := by
+  apply C.returnTree_orbit_bound pd σ χ b hσ hpow hb hlab hχ A hα hpar xs tests
+  intro η θ hne
+  exact C.returnTree_first_divergence A xs tests splitSep η θ hne
 
 end AEC.CubeScheme

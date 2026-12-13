@@ -2,6 +2,7 @@ module
 
 public import AEC.Section9.IncrementTransfer
 public import AEC.Section9.BoundaryTypeOne
+public import AEC.Section9.PairedInduction
 
 /-!
 - result: Lemma 9.5 (Joint diagrams on the boundary), successor step, the type claim
@@ -101,7 +102,7 @@ theorem infra_9_5_type_claim_two (K : AbstractElementaryClass.{u}) [CategoricalU
     intro i
     exact (vals i).trans (congrArg g.mapOcc (congrFun hvals i))
 
-/-- **Lemma 9.5, successor step: the type claim (hole tip).** Write the source and target of a
+/-- **Lemma 9.5, successor step: the type claim.** Write the source and target of a
 mark-preserving boundary map of `D = C^b` as the axis pairs `(X⁻ ≤ Y⁻, b⁻)` and `(X⁺ ≤ Y⁺, b⁺)`
 over `C`, with the induced full base arrow `e : X⁻ → X⁺` (`Layer.lowerSystemArrow`) and the
 induced upper boundary map `h : ∂Y⁻ → ∂Y⁺` (`Layer.upperBoundaryMap`). At sufficiently closed
@@ -109,44 +110,29 @@ levels, for a bounded tuple `v` of upper boundary elements, the type over `X⁻`
 equals the restriction along `e` of the type of `(h(v), b⁺)`, the marks matched by position
 (`Increment.axisMark_boundary_map`: "the upper faces also specify h(b⁻) = b⁺").
 
-Proof notes (open):
-* The two-axis case is proved separately by `infra_9_5_type_claim_two`, using type reflection
-  for the predecessor's lower projection. The remaining branch has at least three axes, where
-  an arbitrary joint boundary list need not lie in one retained layer.
-* Paper route (text.md:103–155): suppose a bounded `f` from `X⁻` separates
-  `δ₀ = D(f, v)` from `δ₁ = D(e(f), h(v))`. Choose `χ` with `χ^{|f|+ℵ₀} = χ` bounding `|v|` and
-  the orbit-counting costs, `ϵ` least with `2^ϵ > χ` (so `2^{<ϵ} ≤ χ`, `2^ϵ < μ`). Build a
-  return tree of branch worlds `W_s ∈ C` (`s ∈ 2^{≤ϵ}`) carrying copies `f_s` of `f`, with
-  coherent full branch arrows and *boundary-only* arrows `q_s : ∂W_s → ∂A` into one common
-  accumulator. At a split, bounded homogeneity gives `k_s : X⁻ ≃ W_s`; the minus child is a copy
-  of `Y⁻` over `k_s⁻¹`, the plus child a copy of `Y⁺` over `e k_s⁻¹`, and `h` transports to
-  `h_s : ∂W_{s0} → ∂W_{s1}`. Completion (Theorem 9.6) in the dimension of `C` extends `q_s` to a
-  full map, amalgamation places the plus child, and `q_{s0} := q_{s1} h_s`. Limits are unions.
-  At height `ϵ`, completion installs full maps of all `2^ϵ` leaves; leaves first differing after
-  `s` give images of `f` with diagrams `δ₀ ≠ δ₁` over the common `v_s`. That is more than `χ`
-  orbits over a parameter list of size `≤ χ`, contradicting Lemma 6.1.
-* Lean dependency: the split step uses completion (`infra_9_6_above`) at the dimension of `C`
-  (`m + 1`). That theorem's successor case needs this lemma's parent (`infra_9_5_joint_above`)
-  at `m + 1`, so the two must be proved by one induction on the `IteratedIncrement` witness (a
-  conjunction indexed by dimension), not by importing `infra_9_6_above` here.
-* Verified local return-tree steps are in `ReturnTree.lean`: `returnSplit` uses an explicit
-  predecessor-level `BoundaryCompletionAt` hypothesis and same-level amalgamation;
-  `boundary_chain_union` supplies the covering union and its marked boundary map at level `μ`;
-  `returnTree_orbit_bound` bounds a family separated by the retained split tests. None admits
-  a proof or assumes a full minus-child map. The transfinite tree, first-divergence separation,
-  and eventual discharge of `BoundaryCompletionAt` have not yet been constructed.
-* Completion is now proved in dimension one (`infra_9_6_one`), and the joint diagram assertion
-  in dimension two (`infra_9_5_joint_two`). The next induction prerequisite is completion in
-  dimension two. The existing designated testing clause requires full arrows from the source
-  presentation into both hosts; a boundary map cannot supply the second arrow without assuming
-  completion. Its source-layout pullback/compactification argument must still be formalized.
-  This is an unfinished proof obligation, not an established counterexample to the paper.
-* Not available as shortcuts: a single isomorphism `X⁻ ≃ X⁺` does not identify the types (the
-  claim is exactly that the boundary data force it); separate facewise comparisons do not
-  control equalities on overlaps; retaining full maps of both children at every split would
-  assume the distinction that the orbit count must produce.
-* Downstream (proved): `infra_9_5_base_iso` replaces `e` by an isomorphism agreeing with it on
-  any bounded list; pointed Lemma 8.2 (`infra_82_pointed_eligible`) and
+Proof:
+* The two-axis case is `infra_9_5_type_claim_two`, by type reflection for the predecessor's
+  lower projection (its boundary lies in one retained layer).
+* With at least three axes the claim is the return-tree argument of text.md:103-155. The paper
+  proves Lemma 9.5 and Theorem 9.6 together by induction on the number of axes; that induction is
+  `infra_9_5_9_6_paired` (`PairedInduction.lean`), and it supplies boundary completion for `C`
+  at sufficiently closed levels. Completion for `C` gives the claim by
+  `infra_9_5_type_claim_of_completion`, which applies the return tree
+  (`CubeScheme.boundary_type_of_completion`, `ReturnTreeBuild.lean`) to the axis pairs.
+* Ingredients of the induction: the return tree (`ReturnTreeSkeleton.lean`, `ReturnTreeNode.lean`,
+  `ReturnTreeBuild.lean`; orbit bound `returnTree_orbit_bound_of_splits`, Lemma 6.1); the
+  reduction of boundary diagrams to the type claim (`infra_9_5_joint_succ`); completion from
+  boundary diagrams by the condition-(C) placement argument of text.md:161-171
+  (`designated_step`: compact placement in a chart of the target and uniform testing over the
+  designated boundary sorts of a chart of the source; `designated_completion`: the `ω`-chain and
+  the exhaustion criterion).
+* Variation from the text in the return tree: the accumulator pieces are level-`μ` subobjects of
+  one fixed object of a larger level, placed by Corollary 6.7 (`infra_67s_realize_larger`),
+  instead of one increasing level-`μ` accumulator. Nodes on different branches then do not
+  interact; the splitting tests, the boundary-only maps and the orbit count are as in the text.
+  The retained maps are still boundary maps only: no full map of a minus child is kept.
+* Downstream: `infra_9_5_base_iso` replaces `e` by an isomorphism agreeing with it on any
+  bounded list; pointed Lemma 8.2 (`infra_82_pointed_eligible`) and
   `Increment.boundary_diagram_of_markedArrow` then give the full boundary diagrams. -/
 theorem infra_9_5_type_claim (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] {m : ℕ}
     {B : SingleModelData K} {r : StationaryPrescription K _ B.scheme}
@@ -180,7 +166,12 @@ theorem infra_9_5_type_claim (K : AbstractElementaryClass.{u}) [CategoricalUnbou
   | zero =>
     exact infra_9_5_type_claim_two K prev working step hD
   | succ m =>
-    sorry
+    obtain ⟨TC, hTC, HC⟩ := infra_9_5_9_6_paired K prev working
+    obtain ⟨T3, hT3, H3⟩ := infra_9_5_type_claim_of_completion K prev working step hD
+    have hTD := (hT3.inter hTC).inter step.levels
+    exact ⟨(T3 ∩ TC) ∩ D.W.eligible, ⟨fun _ h => h.2, hTD.2⟩,
+      fun μ hμ hμT J Kf h hm ι v hι =>
+        H3 μ hμ hμT.1.1 (HC μ (step.lower.levels hμ) hμT.1.2).2 J Kf h hm v hι⟩
 
 end
 end AEC
