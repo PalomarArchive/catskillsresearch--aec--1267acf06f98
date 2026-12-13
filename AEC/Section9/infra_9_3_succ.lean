@@ -25,19 +25,17 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_9_3_succ (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] (n : ℕ)
-    (W : WorkingScheme K oneVertexShape) (r : StationaryPrescription K _ W) (hr : r.CommutesWithIso)
-    (hrTA : r.TiedAlongGeneral)
-    (ih : ∃ (C : CubeScheme K n) (p : StationaryPrescription K _ C.W),
-      C.IsMarked ∧ CubeScheme.IteratedIncrement W r n C p ∧
-      (r.AddsNewEntry → ∀ μ (hμ : μ ∈ C.W.eligible) (X : C.W.Object μ hμ)
-        (s t : Set (Fin n)) (h : s ⊂ t), ¬ Function.Surjective ((C.faces hμ X).incl h.subset))) :
-    ∃ (C : CubeScheme K (n + 1)) (p : StationaryPrescription K _ C.W),
-      C.IsMarked ∧ CubeScheme.IteratedIncrement W r (n + 1) C p ∧
-      (r.AddsNewEntry → ∀ μ (hμ : μ ∈ C.W.eligible) (X : C.W.Object μ hμ)
-        (s t : Set (Fin (n + 1))) (h : s ⊂ t),
-          ¬ Function.Surjective ((C.faces hμ X).incl h.subset)) := by
-  obtain ⟨C, p, working, prev, _⟩ := ih
+/-- **The successor step of Theorem 9.3, with its increment.** One marked increment of a marked
+`C_n` of the iteration over `W` is a marked `C_{n+1}` of the same iteration, and the increment
+presenting it over `C_n` is kept (it is the link `C_n → C_{n+1}` used by the coherent systems of
+Theorem 10.9). -/
+theorem infra_9_3_succ_step (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] {n : ℕ}
+    {W : WorkingScheme K oneVertexShape} {r : StationaryPrescription K _ W}
+    (C : CubeScheme K n) (p : StationaryPrescription K _ C.W) (working : C.IsMarked)
+    (prev : CubeScheme.IteratedIncrement W r n C p) :
+    ∃ (D : CubeScheme K (n + 1)) (q : StationaryPrescription K _ D.W),
+      D.IsMarked ∧ Nonempty (CubeScheme.Increment C D p) ∧
+        CubeScheme.IteratedIncrement W r (n + 1) D q := by
   have hp : p.CommutesWithIso ∧ p.TiedAlongGeneral := by
     cases prev <;> exact ⟨by assumption, by assumption⟩
   obtain ⟨D, marked, ⟨step⟩⟩ : ∃ D : CubeScheme K (n + 1),
@@ -81,7 +79,23 @@ theorem infra_9_3_succ (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K
     ⟨∅⟩ marked.package working.package step.lower_comparison D.W.eligible marked.eligible p hp.2
   let sub := hT.trans marked.eligible
   have next := CubeScheme.IteratedIncrement.succ prev working (step.restrictLevels sub) lift iso tied
-  exact ⟨D.restrictLevels sub, q, marked.restrictLevels sub, next, next.strictFaces⟩
+  exact ⟨D.restrictLevels sub, q, marked.restrictLevels sub, ⟨step.restrictLevels sub⟩, next⟩
+
+theorem infra_9_3_succ (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] (n : ℕ)
+    (W : WorkingScheme K oneVertexShape) (r : StationaryPrescription K _ W) (hr : r.CommutesWithIso)
+    (hrTA : r.TiedAlongGeneral)
+    (ih : ∃ (C : CubeScheme K n) (p : StationaryPrescription K _ C.W),
+      C.IsMarked ∧ CubeScheme.IteratedIncrement W r n C p ∧
+      (r.AddsNewEntry → ∀ μ (hμ : μ ∈ C.W.eligible) (X : C.W.Object μ hμ)
+        (s t : Set (Fin n)) (h : s ⊂ t), ¬ Function.Surjective ((C.faces hμ X).incl h.subset))) :
+    ∃ (C : CubeScheme K (n + 1)) (p : StationaryPrescription K _ C.W),
+      C.IsMarked ∧ CubeScheme.IteratedIncrement W r (n + 1) C p ∧
+      (r.AddsNewEntry → ∀ μ (hμ : μ ∈ C.W.eligible) (X : C.W.Object μ hμ)
+        (s t : Set (Fin (n + 1))) (h : s ⊂ t),
+          ¬ Function.Surjective ((C.faces hμ X).incl h.subset)) := by
+  obtain ⟨C, p, working, prev, _⟩ := ih
+  obtain ⟨D, q, marked, _, next⟩ := infra_9_3_succ_step K C p working prev
+  exact ⟨D, q, marked, next, next.strictFaces⟩
 
 end
 end AEC

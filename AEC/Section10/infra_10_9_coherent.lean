@@ -1,7 +1,7 @@
 module
 
-public import AEC.Section10.infra_10_9_defs
-public import AEC.Section5.EligibleSubclassFamily
+public import AEC.Section10.infra_10_9_cube_level_exists
+public import AEC.Section10.infra_10_9_faces
 
 /-!
 - result: Theorem 10.9 (No proper pair with unchanged points at one level)
@@ -19,7 +19,9 @@ public import AEC.Section5.EligibleSubclassFamily
   construct coherent finite systems. ... This constructs every $ e_{n,s} $ with the asserted
   commutation.
 - note: the cube part of the proof of Theorem 10.9 (text.md 132–154), from the uniform choice of
-  `λ` to the coherent finite systems, read at the top vertices (`PointedFaceSystem`).
+  `λ` to the coherent finite systems, read at the top vertices (`PointedFaceSystem`). Assembled from
+  the marked constructions at `λ` (`infra_10_9_cube_level_exists`) and the construction of the
+  coherent systems from them (`infra_10_9_faces`).
 -/
 
 @[expose] public section
@@ -28,8 +30,6 @@ namespace AEC
 section
 
 universe u
-
-set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
@@ -45,29 +45,10 @@ theorem infra_10_9_coherent (K : AbstractElementaryClass.{u}) [CategoricalUnboun
         (∀ y, InPointSet D B.M B.copy y ↔ ∃ x, InPointSet D A.M A.copy x ∧ f x = y) →
         ¬ Function.Surjective f →
         ∃ F : PointedFaceSystem K D, ∀ n, Model.card (F.obj n).M ≤ lam := by
-  /- Proof notes for a later attempt (text.md 132–154):
-     * `λ` must be chosen before the pair: a common level for the finite marked constructions of
-       every anchored descriptor of Lemma 10.8, above the single-model and pointed bounds and above
-       `λ₀ + β`. Theorem 9.8 exports its levels as an `EligibleSubclass` of the cube's levels, and
-       `EligibleSubclass.iInter` intersects set-many of them. The descriptors can be indexed by a
-       name set `S ⊆ β.out` and a tuple of a fixed object `X0` at one categorical level `κ_β`
-       ("the named diagram itself can be witnessed at one fixed eligible level large enough for
-       arity β").
-     * From the pair, pick `a ∈ B \ A`, take `r = tp(a/A)`, anchor it by Lemma 10.8 (names `c`),
-       and work in the named pointed scheme (`namedWorkingScheme`, as in `infra_10_6_scheme`).
-       Section 9 (Lemma 9.5 – Theorem 9.8 and the successor step of 9.3) is stated over any
-       one-vertex root `W`; the zero cube of a named root (names as its `markData`) is still to be
-       built (`infra_9_3_zero.lean` builds it for `B.scheme`).
-     * One-step all-dominated increments add no P-points: pointed categoricity carries the base
-       onto `A`; the witness `A < B` gives an extension realizing `r` with unchanged P; primeness
-       embeds the increment into it; strong maps preserve and reflect P
-       (`infra_10_10_points_iff`).
-     * Induction over `C_n` uses the retained-axis projections of Theorem 9.3 (each `P_s` of a
-       cube object is again a cube object), not yet formalized (`PALOMAR_PREFLIGHT.md`, Section 9).
-     * Coherent systems `e_{n,s}` come from Theorem 9.8 by induction on `n` and `|s|`; their top
-       components with the face inclusions are the maps of `PointedFaceSystem`.
-  -/
-  sorry
+  obtain ⟨lam, hlam, hls, hcube⟩ := infra_10_9_cube_level_exists K D hD hD0
+  refine ⟨lam, hlam, hls, fun A B f hf hcopy hA hB hP hns => ?_⟩
+  obtain ⟨C⟩ := hcube A B f hf hcopy hA hB hP hns
+  exact infra_10_9_faces C
 
 end
 end AEC

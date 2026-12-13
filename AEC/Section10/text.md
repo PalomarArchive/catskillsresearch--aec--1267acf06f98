@@ -172,6 +172,12 @@ On the other hand, there is a pointed model of size µ with more than λ points.
 
 Only the stationary prescription r was lifted to higher levels. The assumed witness with unchanged P was used solely at λ. The large colimit used the full AEC directed-union axioms, rather than a same-level closure assertion for a marked scheme.
 
+**Formalization note (the coherent finite systems).** Lean reads the maps $e_{n,s}$ by their top components. These are the maps of [`PointedFaceSystem`](infra_10_9_defs.lean), one for each increasing $u : \{0,…,m−1\} → \{0,…,n−1\}$. The [construction](infra_10_9_faces.lean) starts from an interface [`CubeLevel`](infra_10_9_cube_level.lean) for the marked constructions $C_n$ at λ. Its fields are the facts the paragraph above uses: Theorem 9.8 at λ, the retained-axis projections $P_s$ of Theorem 9.3, the root copy of $M_0$ among the names, the root points, and the two-axis marks. No hypothesis is added.
+
+- *Order of induction.* Lean recurses on $|s|$ alone, with the boundary prescription of the text. That prescription only uses maps out of $J_k$ with $k < |s|$. The full face map is the identity, and dimension zero is the case of an empty boundary.
+- *Labels.* A mark is labelled by its vertex and its kind, a root name or an axis component. Distinctness is checked at the vertices $\{0\}$ and $\{1\}$ of $J_2$. The axis-0 marks at $\{0\}$ and $\{0,1\}$ have the same image in the top, so the text's comparison of the upper layer's new and old marks is the comparison of these two vertices.
+- *Status.* The [construction of the systems](infra_10_9_faces.lean) from a `CubeLevel` and the [direct limit](infra_10_9_direct_limit.lean) are proved. The [marked constructions at λ](infra_10_9_cube_level_exists.lean) remain open, including the uniform choice of λ, the named zero cube, the retained-axis projections of Theorem 9.3, and the absence of new P-points.
+
 Corollary 10.10 (No-growth and rank on the entire tail). Increase the threshold λ if necessary to include the bounds for the fixed point diagram. In arbitrary cardinalities, if $ A ≤_{K} B $ are pointed models with ∥A∥ ≥ λ and P (A) = P (B), then A = B. Moreover, for every pointed model M with ∥M ∥ > λ, |P (M)| = rk(P (M)) = ∥M ∥.
 
 The point sets of strong submodels are relatively closed, and relative bases and finite basis supports are available as in Theorem 10.5; no eligibility condition is imposed on these arbitrary cardinalities.
