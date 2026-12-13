@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-12T23:44:07Z\
-**`sorry` tokens in `AEC/`:** 25 · 13 open · 26 blocked · 0 idk · 1720 done + 81 provisional · 1840 nodes.
+**Updated:** 2026-12-13T00:22:37Z\
+**`sorry` tokens in `AEC/`:** 25 · 13 open · 28 blocked · 0 idk · 1713 done + 87 provisional · 1841 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,17 +16,13 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-| Id | Was | Now |
-|---|---|---|
-| `corollary_9_2` | provisional | done |
-| `infra_9_2_above` | open | done |
-| `infra_9_2_assemble` | provisional | done |
-| `infra_9_2_remaining` | provisional | done |
+_None._
 
 ## Open now
 
 | Node | Kind | Label | File | Start here | Blocked by |
 |---|---|---|---|---|---|
+| `fid_86_marked_isomorphisms` | fid | Theorem 8.6: marked structural isomorphisms | `AEC/Section8/Results.lean` |  |  |
 | `infra_10_6_scheme` | infra | 10.6 pointed working scheme | `AEC/Section10/infra_10_6_scheme.lean` | Define the pointed-object packaging first, then prove it is preserved by the existing scheme maps. |  |
 | `infra_10_7_st_chain` | infra | 10.7 converse: Theorem 7.13 chain in a λ₀-section | `AEC/Section10/infra_10_7_st_chain.lean` | First build the bridge from MinimalData.realizes/productCopies (unique_ext, exists_ext, tower) to IsProductTied of the single-model scheme at lam0, so that infra_10_7_prime_hull / prime_avoid (scheme level) give the model-level omitting models; then the successor and limit steps of the chain. |  |
 | `infra_10_8_prescription` | infra | 10.8 anchored prescription | `AEC/Section10/infra_10_8_prescription.lean` | Separate the anchored prescription into uniqueness, free-arrow preservation, and recurrence; formalize uniqueness first. |  |
@@ -37,7 +33,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_12_2_step` | infra | Thm 12.2 one shape | `AEC/Section12/infra_12_2_step.lean` | State the boundary-diagram and inside-target extension substeps separately; start with the exact occurrence-tagged boundary invariant. |  |
 | `infra_12_3_above` | infra | Lem 12.3 above a threshold | `AEC/Section12/infra_12_3_above.lean` | Formalize the occurrence-tagged boundary-list conclusion before attempting the return-tree argument. |  |
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` | Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound. |  |
-| `infra_9_3_succ` | infra | 9.3 successor marked increment | `AEC/Section9/infra_9_3_succ.lean` |  |  |
 | `infra_9_5_joint_above` | infra | Lem 9.5 joint, above a threshold | `AEC/Section9/infra_9_5_joint_above.lean` | Prove the conjunction (joint 9.5 and 9.6) by induction on the IteratedIncrement witness: n=0 via lemma_9_5_joint_fin_zero; n=1 via lemma_9_5_joint_fin_one plus Theorem 9.3's base identification; successor via the return-tree argument using 9.6 at m. |  |
 | `infra_9_6_above` | infra | Thm 9.6 above a threshold | `AEC/Section9/infra_9_6_above.lean` | After the joint-boundary lemma is proved, encode the binary return tree and common accumulator; keep only coherent boundary maps in the invariant. |  |
 
@@ -88,7 +83,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | provisional | `corollary_14_4` | Cor 14.4 | `AEC/Section14/Results.lean` | `infra_14_4_assemble` |
 | done | `corollary_6_16` | Cor 6.16 | `AEC/Section6/Results.lean` |  |
 | done | `corollary_6_7` | Cor 6.7 | `AEC/Section6/Results.lean` |  |
-| done | `corollary_9_2` | Cor 9.2 | `AEC/Section9/Results.lean` |  |
+| provisional | `corollary_9_2` | Cor 9.2 | `AEC/Section9/Results.lean` | `infra_9_2_assemble` |
 | done | `diagEq_entry_eq` | diagram equality transports entry equalities (diagram_iso) | `AEC/Section6/General615.lean` |  |
 | done | `exists_split` | Prop 5.7 proof: every increasing list on J ⊕ₗ H splits as fixed J-positions then H-positions (SplitLabel, splitPos, splitPos_strictMono, sumLexEmbedRight_splitPos); first piece of the split-label finite supports of F(J+H) | `AEC/Section5/FixedSupportTerms.lean` |  |
 | done | `general_54_directed_union` | Lemma 5.4 directed unions (scheme) | `AEC/Section7/GeneralPresentationF.lean` |  |
@@ -227,7 +222,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `proposition_7_5` | Prop 7.5 | `AEC/Section7/Results.lean` |  |
 | done | `proposition_7_5_product_free` | Prop 7.5(3) (paper clause, tail form) | `AEC/Section7/ProductFreeLevel.lean` |  |
 | done | `proposition_7_8` | Prop 7.8 | `AEC/Section7/Results.lean` |  |
-| done | `proposition_9_1` | Prop 9.1 | `AEC/Section9/Results.lean` |  |
+| provisional | `proposition_9_1` | Prop 9.1 | `AEC/Section9/Results.lean` | `infra_9_1_assemble` |
 | done | `splitRealize_map` | Prop 5.7 proof: split-label realization in F(J ⊕ₗ H) is surjective (splitRealize_surjective) and substitution along H ↪o H' is F(id ⊕ f) (splitRealize_map) | `AEC/Section5/FixedSupportTerms.lean` |  |
 | done | `stationary_free_extension_exists` | Infra: free-lift existence | `AEC/Section6/StationaryFreeExtension.lean` |  |
 | done | `theorem_10_5` | Thm 10.5 | `AEC/Section10/Results.lean` |  |
@@ -247,7 +242,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `theorem_6_6` | Thm 6.6 | `AEC/Section6/Results.lean` |  |
 | done | `theorem_7_13` | Thm 7.13 | `AEC/Section7/Results.lean` |  |
 | done | `theorem_7_9` | Thm 7.9 | `AEC/Section7/Results.lean` |  |
-| done | `theorem_8_6` | Thm 8.6 | `AEC/Section8/Results.lean` |  |
+| provisional | `theorem_8_6` | Thm 8.6 | `AEC/Section8/Results.lean` | `fid_86_marked_isomorphisms` |
 | provisional | `theorem_9_3` | Thm 9.3 | `AEC/Section9/Results.lean` | `infra_9_3_assemble` |
 | provisional | `theorem_9_6` | Thm 9.6 | `AEC/Section9/Results.lean` | `infra_9_6_assemble` |
 | provisional | `theorem_9_8` | Thm 9.8 | `AEC/Section9/Results.lean` | `infra_9_8_assemble` |
@@ -986,6 +981,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `bound84_lt` | goal | 8.4 bound84 < nu |  |
 | done | `diagEq_entry_eq` | goal | diagram equality transports entry equalities (diagram_iso) |  |
 | done | `fid_86_marked_arrows` | fid | fid_86_marked_arrows |  |
+| open | `fid_86_marked_isomorphisms` | fid | Theorem 8.6: marked structural isomorphisms |  |
 | done | `general_54_directed_union` | goal | Lemma 5.4 directed unions (scheme) |  |
 | done | `general_54_padded_arrow` | goal | Lemma 5.4 arrows between padded orders |  |
 | done | `general_54_padded_natural` | goal | Lemma 5.4 naturality on padded orders |  |
@@ -1679,14 +1675,14 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `lemma_8_3` | goal | Lem 8.3 |  |
 | done | `lemma_8_4` | goal | Lem 8.4 |  |
 | done | `lemma_8_5` | goal | Lem 8.5 |  |
-| done | `theorem_8_6` | goal | Thm 8.6 |  |
+| provisional | `theorem_8_6` | goal | Thm 8.6 | `fid_86_marked_isomorphisms` |
 | done | `tpB_coherent_colors_formula2_demand` | goal | Lemma 8.3: coherent colors with formulas on coordinates and increasing pairs, under the joint size/saturation demand |  |
 
 ### Section 9
 
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
-| done | `corollary_9_2` | goal | Cor 9.2 |  |
+| provisional | `corollary_9_2` | goal | Cor 9.2 | `infra_9_2_assemble` |
 | done | `fid_91_free_products` | fid | fid_91_free_products |  |
 | done | `fid_91_tied_free_lifts` | fid | Prop 9.1: tied free lifts and products |  |
 | done | `fid_92_convention_input` | fid | Cor 9.2: the Convention 5.3 input of Proposition 9.1 |  |
@@ -1694,7 +1690,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `fid_95_joint_boundary` | fid | Lemma 9.5: joint boundary diagrams across faces |  |
 | done | `fid_96_mark_placement` | fid | Def 9.4 / 8.1: where the cube marks live |  |
 | done | `infra_9_1_above` | infra | Prop 9.1 above a threshold |  |
-| done | `infra_9_1_assemble` | infra | proposition_9_1 assemble |  |
+| provisional | `infra_9_1_assemble` | infra | proposition_9_1 assemble | `theorem_8_6` |
 | done | `infra_9_1_closure` | infra | proposition_9_1: closure / packaging into the stated conclusion |  |
 | done | `infra_9_1_coherence` | infra | proposition_9_1: coherence / arrows / diagrams |  |
 | done | `infra_9_1_forward` | infra | Prop 9.1: type map well defined |  |
@@ -1702,22 +1698,22 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_9_1_main_construction` | infra | proposition_9_1: main construction or reduction from English |  |
 | done | `infra_9_1_remaining` | infra | infra_9_1_remaining: remaining hole upstream of infra_9_1_assemble |  |
 | done | `infra_9_1_setup` | infra | proposition_9_1: setup / hypotheses / standing conventions |  |
-| done | `infra_9_2_above` | infra | Cor 9.2 above a threshold |  |
-| done | `infra_9_2_assemble` | infra | corollary_9_2 assemble |  |
+| blocked | `infra_9_2_above` | infra | Cor 9.2 above a threshold | `proposition_9_1` |
+| provisional | `infra_9_2_assemble` | infra | corollary_9_2 assemble | `infra_9_2_remaining`, `proposition_9_1` |
 | done | `infra_9_2_closure` | infra | corollary_9_2: closure / packaging into the stated conclusion |  |
 | done | `infra_9_2_coherence` | infra | corollary_9_2: coherence / arrows / diagrams |  |
 | done | `infra_9_2_key_estimate` | infra | corollary_9_2: key estimate / bound / isolation step |  |
 | done | `infra_9_2_main_construction` | infra | corollary_9_2: main construction or reduction from English |  |
-| done | `infra_9_2_remaining` | infra | infra_9_2_remaining: remaining hole upstream of infra_9_2_assemble |  |
+| provisional | `infra_9_2_remaining` | infra | infra_9_2_remaining: remaining hole upstream of infra_9_2_assemble | `infra_9_2_above` |
 | done | `infra_9_2_setup` | infra | corollary_9_2: setup / hypotheses / standing conventions |  |
-| provisional | `infra_9_3_assemble` | infra | theorem_9_3 assemble | `infra_9_3_remaining` |
+| provisional | `infra_9_3_assemble` | infra | theorem_9_3 assemble | `corollary_9_2`, `infra_9_3_remaining` |
 | done | `infra_9_3_closure` | infra | theorem_9_3: closure / packaging into the stated conclusion |  |
 | done | `infra_9_3_coherence` | infra | theorem_9_3: coherence / arrows / diagrams |  |
 | done | `infra_9_3_key_estimate` | infra | theorem_9_3: key estimate / bound / isolation step |  |
 | done | `infra_9_3_main_construction` | infra | theorem_9_3: main construction or reduction from English |  |
 | provisional | `infra_9_3_remaining` | infra | infra_9_3_remaining: remaining hole upstream of infra_9_3_assemble | `infra_9_3_succ` |
 | done | `infra_9_3_setup` | infra | theorem_9_3: setup / hypotheses / standing conventions |  |
-| open | `infra_9_3_succ` | infra | 9.3 successor marked increment |  |
+| blocked | `infra_9_3_succ` | infra | 9.3 successor marked increment | `theorem_8_6` |
 | done | `infra_9_3_zero` | infra | 9.3 zero-axis marked scheme |  |
 | open | `infra_9_5_joint_above` | infra | Lem 9.5 joint, above a threshold |  |
 | done | `infra_9_5_joint_one` | infra | Lem 9.5 joint at n = 1 |  |
@@ -1751,7 +1747,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `lemma_9_5` | goal | Lem 9.5 facewise fragment only |  |
 | provisional | `lemma_9_5_joint` | goal | Lem 9.5 joint boundary diagrams | `infra_9_5_joint_above` |
 | provisional | `lemma_9_7` | goal | Lem 9.7 | `infra_9_7_assemble` |
-| done | `proposition_9_1` | goal | Prop 9.1 |  |
+| provisional | `proposition_9_1` | goal | Prop 9.1 | `infra_9_1_assemble` |
 | provisional | `theorem_9_3` | goal | Thm 9.3 | `infra_9_3_assemble` |
 | provisional | `theorem_9_6` | goal | Thm 9.6 | `infra_9_6_assemble` |
 | provisional | `theorem_9_8` | goal | Thm 9.8 | `infra_9_8_assemble` |

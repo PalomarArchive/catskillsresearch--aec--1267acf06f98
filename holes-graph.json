@@ -1,27 +1,27 @@
 {
- "updated": "2026-12-12T23:44:07Z",
+ "updated": "2026-12-13T00:22:37Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 25,
- "doneCount": 1720,
+ "doneCount": 1713,
  "counts": {
   "open": 13,
-  "blocked": 26,
-  "provisional": 81,
-  "done": 1720,
+  "blocked": 28,
+  "provisional": 87,
+  "done": 1713,
   "idk": 0
  },
  "goalCounts": {
   "open": 0,
   "blocked": 0,
-  "provisional": 26,
-  "done": 175,
+  "provisional": 29,
+  "done": 172,
   "idk": 0
  },
  "subgoalCounts": {
   "open": 13,
-  "blocked": 26,
-  "provisional": 55,
-  "done": 1545,
+  "blocked": 28,
+  "provisional": 58,
+  "done": 1541,
   "idk": 0
  },
  "legend": {
@@ -43,41 +43,20 @@
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed.",
   "Open tasks require a manually reviewed startStep and satisfied hard predecessors; difficulty scores only help choose among open tasks."
  ],
- "statusChanges": [
-  {
-   "id": "corollary_9_2",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_9_2_above",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_9_2_assemble",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_9_2_remaining",
-   "from": "provisional",
-   "to": "done"
-  }
- ],
+ "statusChanges": [],
  "difficultyCounts": {
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 0,
-   "T4": 9,
+   "T3": 1,
+   "T4": 8,
    "T5": 4
   },
   "blocked": {
    "T1": 0,
    "T2": 1,
    "T3": 6,
-   "T4": 11,
+   "T4": 13,
    "T5": 8
   },
   "idk": {
@@ -1485,9 +1464,9 @@
    "label": "Cor 9.2",
    "section": 9,
    "file": "AEC/Section9/Results.lean",
-   "status": "done",
+   "status": "provisional",
    "blocker": null,
-   "detail": "Glue: corollary_9_2 := infra_9_2_assemble (no sorry on paper goal). RESTATED (grokbot_01 Phase 0), open with sorry. With SchemeProjection: for X (C) and Z (D) at the same level of a tail and a permitted f : PX -> Z, exist C-permitted g : X -> X* and D-permitted h : Z -> PX* with f;h = P g vertexwise. Former statement (no projection, witness X' := Z) degenerate. Blocked on proposition_9_1.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Glue: corollary_9_2 := infra_9_2_assemble (no sorry on paper goal). RESTATED (grokbot_01 Phase 0), open with sorry. With SchemeProjection: for X (C) and Z (D) at the same level of a tail and a permitted f : PX -> Z, exist C-permitted g : X -> X* and D-permitted h : Z -> PX* with f;h = P g vertexwise. Former statement (no projection, witness X' := Z) degenerate. Blocked on proposition_9_1.",
    "restated": true,
    "path": "main",
    "kind": "goal",
@@ -1500,7 +1479,9 @@
    "deps": [
     "infra_9_2_assemble"
    ],
-   "blockers": [],
+   "blockers": [
+    "infra_9_2_assemble"
+   ],
    "axioms": [
     "propext",
     "Classical.choice",
@@ -1947,6 +1928,38 @@
     }
    },
    "column": 21
+  },
+  {
+   "id": "fid_86_marked_isomorphisms",
+   "label": "Theorem 8.6: marked structural isomorphisms",
+   "section": 8,
+   "file": "AEC/Section8/Results.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Faithfulness blocker: theorem_8_6 and its Section 8 chain require IsOrdinaryScheme, which identifies structural isomorphism with vertexwise bijectivity and therefore does not require preservation of distinguished names. The English requires named-data preservation; the C^b output itself defines IsStructIso as permitted-and-bijective. Audit the Prop. 7.5 back-and-forth and Lemma 8.4 strip isomorphism to carry fixed data through, then remove the ordinary-scheme premise. This is a Lean fidelity mismatch, not a gap established in the English proof.",
+   "path": "main",
+   "kind": "fid",
+   "paperGoal": false,
+   "paper": "Theorem 8.6: marked structural isomorphisms",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "score": 54,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Restate the Section 8 isomorphism criterion to preserve named distinguished data and carry that preservation through the Prop. 7.5 back-and-forth and Lemma 8.4 strip map.",
+    "features": {
+     "statementTokens": null,
+     "hardDeclaredDeps": 0,
+     "unfinishedBlockers": 0,
+     "sorryAxInAxioms": false
+    }
+   },
+   "column": 1
   },
   {
    "id": "fid_91_free_products",
@@ -7915,7 +7928,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 4,
+   "column": 5,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -8245,7 +8258,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 4,
+   "column": 5,
    "paperGoal": false,
    "paper": "10.7 later entries of a long list",
    "sectionTitle": "Section 10",
@@ -8718,7 +8731,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 3,
+   "column": 4,
    "paperGoal": false,
    "paper": "10.7 converse: same type as a known product",
    "sectionTitle": "Section 10",
@@ -8801,7 +8814,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 2,
+   "column": 3,
    "paperGoal": false,
    "paper": "10.7 converse: Theorem 7.13 chain in a λ₀-section",
    "sectionTitle": "Section 10",
@@ -9499,7 +9512,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 3,
+   "column": 4,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -9679,7 +9692,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 4,
+   "column": 5,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 3,
@@ -10456,7 +10469,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 6,
+   "column": 7,
    "startStep": "Write the tree-stage invariant for branch objects, witness tuples, and extension arrows before constructing rich leaves.",
    "difficulty": {
     "features": {
@@ -10558,7 +10571,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 8,
+   "column": 9,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -10614,7 +10627,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 8
+   "column": 9
   },
   {
    "id": "infra_11_10_tree_leaves",
@@ -10648,7 +10661,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 7,
+   "column": 8,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -10708,7 +10721,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 8
+   "column": 9
   },
   {
    "id": "infra_11_10_zero_card",
@@ -10740,7 +10753,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 6,
+   "column": 7,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -10794,7 +10807,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 7,
+   "column": 8,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -11161,7 +11174,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 9,
+   "column": 10,
    "startStep": "Translate failure of freshness into a rank bound and isolate the contradiction with the fresh singleton."
   },
   {
@@ -11347,7 +11360,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 9,
+   "column": 10,
    "paperGoal": false,
    "paper": "11.11 a nonempty fresh tuple is a product",
    "sectionTitle": "Section 11",
@@ -12071,7 +12084,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 10,
+   "column": 11,
    "startStep": "Extract the witnessing chain and isolate a stage where a_n and d have the required product over X.",
    "difficulty": {
     "features": {
@@ -12112,7 +12125,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 10,
+   "column": 11,
    "startStep": "Decide how the re-pieced object U is obtained: GLSchemeBase.realize does not fix the face vertex bijection, so either strengthen realize (same SchemeFace, new pieces) or restate FiniteHullImage; then re-piece G Z along the Lemma 11.4 extension of the pieces of X (see proof notes).",
    "difficulty": {
     "features": {
@@ -12260,7 +12273,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 11
+   "column": 12
   },
   {
    "id": "infra_11_12_finite_chain",
@@ -12344,7 +12357,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 11
+   "column": 12
   },
   {
    "id": "infra_11_12_key_estimate",
@@ -12673,7 +12686,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 9,
+   "column": 10,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -12761,7 +12774,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 10
+   "column": 11
   },
   {
    "id": "infra_11_13_embed",
@@ -12807,7 +12820,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 11
+   "column": 12
   },
   {
    "id": "infra_11_13_enum_fresh",
@@ -13760,7 +13773,7 @@
     "theorem_10_5"
    ],
    "idk": false,
-   "column": 6,
+   "column": 7,
    "axioms": [
     "propext",
     "sorryAx",
@@ -13804,7 +13817,7 @@
     "corollary_10_10"
    ],
    "idk": false,
-   "column": 5,
+   "column": 6,
    "axioms": [
     "propext",
     "sorryAx",
@@ -13849,7 +13862,7 @@
     "lemma_11_4"
    ],
    "idk": false,
-   "column": 7,
+   "column": 8,
    "axioms": [
     "propext",
     "sorryAx",
@@ -14142,7 +14155,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 8,
+   "column": 9,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -14564,7 +14577,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 12,
+   "column": 13,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -14936,7 +14949,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 12,
+   "column": 13,
    "startStep": "State the boundary-diagram and inside-target extension substeps separately; start with the exact occurrence-tagged boundary invariant."
   },
   {
@@ -14977,7 +14990,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 12,
+   "column": 13,
    "startStep": "Formalize the occurrence-tagged boundary-list conclusion before attempting the return-tree argument."
   },
   {
@@ -15470,7 +15483,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 12,
+   "column": 13,
    "startStep": "Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound."
   },
   {
@@ -15593,7 +15606,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 13,
+   "column": 14,
    "startStep": "First prove a μ-sized convex strip can avoid the old tuple supports, then state realization over the outside layout."
   },
   {
@@ -16752,7 +16765,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 13
+   "column": 14
   },
   {
    "id": "infra_14_4_assemble",
@@ -17103,7 +17116,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 13
+   "column": 14
   },
   {
    "id": "infra_14_4_zero_system",
@@ -17377,7 +17390,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 14
+   "column": 15
   },
   {
    "id": "infra_14_5_remaining",
@@ -51705,9 +51718,9 @@
    "label": "proposition_9_1 assemble",
    "section": 9,
    "file": "AEC/Section9/Results.lean",
-   "status": "done",
+   "status": "provisional",
    "blocker": null,
-   "detail": "Assemble English-step tips into proposition_9_1; paper goal is glue with no sorry.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Assemble English-step tips into proposition_9_1; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -51728,7 +51741,9 @@
     "infra_9_projection",
     "theorem_8_6"
    ],
-   "blockers": [],
+   "blockers": [
+    "theorem_8_6"
+   ],
    "axioms": [
     "propext",
     "Classical.choice",
@@ -52004,7 +52019,7 @@
    "label": "Cor 9.2 above a threshold",
    "section": 9,
    "file": "AEC/Section9/infra_9_2_above.lean",
-   "status": "done",
+   "status": "blocked",
    "blocker": null,
    "detail": "An arrow out of a projection lifts to an arrow of the original scheme. PROVED without the paper's omega-chain: Z embeds over P X in the projection of a larger-level lift L of X (Corollary 6.7 in D), and a level-mu section of L containing the retained image of Z gives X -> X* and Z -> P X*. The comparison hypothesis hP is not used.",
    "path": "main",
@@ -52015,7 +52030,9 @@
    "verified": true,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "proposition_9_1"
+   ],
    "declKind": "theorem",
    "deps": [
     "fid_92_convention_input",
@@ -52039,7 +52056,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1,
+   "column": 2,
    "startStep": "DONE: lift X to a larger level l in T, extend P X -> P L along f by Corollary 6.7 in D (infra_67s_realize_larger), then cut down in C with SchemeProjection.sectionContaining (#print axioms: propext, Classical.choice, Quot.sound)."
   },
   {
@@ -52047,9 +52064,9 @@
    "label": "corollary_9_2 assemble",
    "section": 9,
    "file": "AEC/Section9/Results.lean",
-   "status": "done",
+   "status": "provisional",
    "blocker": null,
-   "detail": "Assemble English-step tips into corollary_9_2; paper goal is glue with no sorry.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Assemble English-step tips into corollary_9_2; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -52068,7 +52085,10 @@
     "infra_9_projection",
     "proposition_9_1"
    ],
-   "blockers": [],
+   "blockers": [
+    "infra_9_2_remaining",
+    "proposition_9_1"
+   ],
    "axioms": [
     "propext",
     "Classical.choice",
@@ -52230,9 +52250,9 @@
    "label": "infra_9_2_remaining: remaining hole upstream of infra_9_2_assemble",
    "section": 9,
    "file": "AEC/Section9/infra_9_2_remaining.lean",
-   "status": "done",
+   "status": "provisional",
    "blocker": null,
-   "detail": "§9.2 assemble residual; English steps not ported.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). §9.2 assemble residual; English steps not ported.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -52241,7 +52261,9 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_9_2_above"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "score": 50,
@@ -52330,6 +52352,7 @@
     "proposition_5_7"
    ],
    "blockers": [
+    "corollary_9_2",
     "infra_9_3_remaining"
    ],
    "axioms": [
@@ -52573,7 +52596,7 @@
    "label": "9.3 successor marked increment",
    "section": 9,
    "file": "AEC/Section9/infra_9_3_succ.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
    "detail": "The root projection keeps the prescription stationary, and Theorem 8.6 adds one axis.",
    "path": "main",
@@ -52584,7 +52607,9 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "theorem_8_6"
+   ],
    "declKind": "theorem",
    "deps": [
     "theorem_8_6"
@@ -52596,7 +52621,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 1,
+   "column": 2,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -52762,7 +52787,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1,
+   "column": 2,
    "startStep": "After the joint-boundary lemma is proved, encode the binary return tree and common accumulator; keep only coherent boundary maps in the invariant."
   },
   {
@@ -53101,7 +53126,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2,
+   "column": 3,
    "startStep": "After Theorem 9.6 is available, set up the boundary-automorphism orbit contradiction with a bounded fixing tuple."
   },
   {
@@ -53413,7 +53438,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3,
+   "column": 4,
    "startStep": "After Theorem 9.6 and Lemma 9.7 are available, formalize one back-and-forth step preserving all bounded boundary tests."
   },
   {
@@ -56711,9 +56736,9 @@
    "label": "Prop 9.1",
    "section": 9,
    "file": "AEC/Section9/Results.lean",
-   "status": "done",
+   "status": "provisional",
    "blocker": null,
-   "detail": "Glue: proposition_9_1 := infra_9_1_assemble (no sorry on paper goal). RESTATED, open upstream. Explicit SchemeProjection P : C -> D with Comparison; both working packages. On one tail: (1) same C-type iff same projected D-type for bounded retained tuples (forward proved at every level: infra_9_1_forward); (2) every bounded D-type over PX is a projected retained C-type; (3) IsFreeLift corresponds along permitted (mixed) arrows; (4) IsProduct corresponds. (3)-(4) use untied notions that only record restrictions and marginals (fid_91_tied_free_lifts). Remaining proof: injectivity (witnessed free sequences, general-scheme Lemma 7.12, Lemma 6.1 orbit count) and surjectivity (Lemma 6.4 with projected requests).",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Glue: proposition_9_1 := infra_9_1_assemble (no sorry on paper goal). RESTATED, open upstream. Explicit SchemeProjection P : C -> D with Comparison; both working packages. On one tail: (1) same C-type iff same projected D-type for bounded retained tuples (forward proved at every level: infra_9_1_forward); (2) every bounded D-type over PX is a projected retained C-type; (3) IsFreeLift corresponds along permitted (mixed) arrows; (4) IsProduct corresponds. (3)-(4) use untied notions that only record restrictions and marginals (fid_91_tied_free_lifts). Remaining proof: injectivity (witnessed free sequences, general-scheme Lemma 7.12, Lemma 6.1 orbit count) and surjectivity (Lemma 6.4 with projected requests).",
    "restated": true,
    "path": "main",
    "kind": "goal",
@@ -56726,7 +56751,9 @@
    "deps": [
     "infra_9_1_assemble"
    ],
-   "blockers": [],
+   "blockers": [
+    "infra_9_1_assemble"
+   ],
    "axioms": [
     "propext",
     "Classical.choice",
@@ -57417,9 +57444,9 @@
    "label": "Thm 8.6",
    "section": 8,
    "file": "AEC/Section8/Results.lean",
-   "status": "done",
+   "status": "provisional",
    "blocker": null,
-   "detail": "Glue: theorem_8_6 := infra_86_assemble (no sorry on paper goal). Holes on English-step tips. RESTATED (grokbot_01 Phase 0), open with sorry. Input: IsWorkingPackage W, nonempty objects at every eligible level, stationary prescription P, eligible subclass R. Output W' on SystemShape.doubled S (X-copy, Y-copy, inclusion edges): working package, eligible subclass of R, nonempty objects, every object vertexwise iso to a marked pair at its level, every marked pair at an eligible level of W' iso to an object. Arrow/MarkedArrow correspondence not yet stated. Former statement degenerate (WorkingScheme.emptied). Blocked on lemma_8_3..8_5.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Glue: theorem_8_6 := infra_86_assemble (no sorry on paper goal). Holes on English-step tips. RESTATED (grokbot_01 Phase 0), open with sorry. Input: IsWorkingPackage W, nonempty objects at every eligible level, stationary prescription P, eligible subclass R. Output W' on SystemShape.doubled S (X-copy, Y-copy, inclusion edges): working package, eligible subclass of R, nonempty objects, every object vertexwise iso to a marked pair at its level, every marked pair at an eligible level of W' iso to an object. Arrow/MarkedArrow correspondence not yet stated. Former statement degenerate (WorkingScheme.emptied). Blocked on lemma_8_3..8_5.",
    "restated": true,
    "path": "main",
    "kind": "goal",
@@ -57430,9 +57457,12 @@
    "sorryCount": 0,
    "holes": [],
    "deps": [
+    "fid_86_marked_isomorphisms",
     "infra_86_assemble"
    ],
-   "blockers": [],
+   "blockers": [
+    "fid_86_marked_isomorphisms"
+   ],
    "axioms": [
     "propext",
     "Classical.choice",
@@ -64625,6 +64655,11 @@
    "kind": "hard"
   },
   {
+   "from": "fid_86_marked_isomorphisms",
+   "to": "theorem_8_6",
+   "kind": "hard"
+  },
+  {
    "from": "fid_52_presentation_clause",
    "to": "infra_86_componentwise_coherence",
    "kind": "hard"
@@ -71350,9 +71385,8 @@
   }
  ],
  "frontier": [
-  "infra_9_3_succ",
-  "infra_9_5_joint_above",
-  "infra_9_6_above"
+  "fid_86_marked_isomorphisms",
+  "infra_9_5_joint_above"
  ],
- "columnCount": 14
+ "columnCount": 15
 }

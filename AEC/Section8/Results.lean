@@ -187,7 +187,11 @@ theorem infra_86_assemble {K : AbstractElementaryClass.{u}} [CategoricalUnbounde
   have := infra_86_componentwise_coherence W hW P
   have := infra_86_eligible_subclass_retained W hW R hR
   exact infra_86_remaining W hW harr _hne P R hR hfix hiso hTA hord hElig
-/-- **Theorem 8.6** (The marked-increment working package). Glue over `infra_86_assemble`. -/
+/-- **Theorem 8.6** (The marked-increment working package). Glue over `infra_86_assemble`.
+Faithfulness blocker `fid_86_marked_isomorphisms`: the current `hord` premise treats every
+vertexwise bijection as a structural isomorphism, while the English requires preservation of
+distinguished data. The back-and-forth and strip-isomorphism paths must carry that data before this
+theorem can serve as a faithful input to Theorem 9.3. -/
 theorem theorem_8_6 {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K] {S : SystemShape.{u}}
     (W : WorkingScheme K S) (hW : IsWorkingPackage W)
     {DD : DistinguishedData W} (harr : Section8Arrows W DD)
