@@ -28,9 +28,9 @@ open FirstOrder Cardinal
 
 /-- **Lemma 9.5 in dimension two**, independently of the higher-dimensional hole. -/
 theorem infra_9_5_joint_two (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (C : CubeScheme K 2) (hC : C.IsMarked) {B : SingleModelData K}
-    {r : StationaryPrescription K _ B.scheme} {p : StationaryPrescription K _ C.W}
-    (hIter : CubeScheme.IteratedIncrement B.scheme r 2 C p) :
+    (C : CubeScheme K 2) (hC : C.IsMarked) {W : WorkingScheme K oneVertexShape}
+    {r : StationaryPrescription K _ W} {p : StationaryPrescription K _ C.W}
+    (hIter : CubeScheme.IteratedIncrement W r 2 C p) :
     ∃ T, EligibleSubclass C.W.eligible T ∧
       ∀ μ (hμ : μ ∈ C.W.eligible), μ ∈ T → ∀ (J Kf : C.W.Object μ hμ)
         (h : BoundaryMap K (C.faces hμ J) (C.faces hμ Kf)), h.PreservesMarks C →
@@ -52,8 +52,8 @@ as its image.
 
 Proof notes:
 * `n = 0` is vacuous (`C_0` has no proper faces); `n = 1` is `infra_9_5_joint_one`, via the
-  increment's `lower_comparison`, the induced lower arrow `Layer.lowerSystemArrow`, and `C_0`
-  having no marks.
+  increment's `lower_comparison` and the induced lower arrow `Layer.lowerSystemArrow`, which
+  is permitted in `C_0` because the boundary map preserves the marks (`Increment.lower_permitted`).
 * `n = 2` is also proved independently by `infra_9_5_joint_two`: the predecessor's boundary
   is retained by its lower projection, so Proposition 9.1 supplies the type claim.
 * `n = m + 2` is `infra_9_5_joint_succ` (`JointSucc.lean`): it splits the list into
@@ -71,9 +71,9 @@ Proof notes:
 * Not used: separate facewise comparisons do not determine equalities on overlaps, and full
   maps from both return-tree children are not retained (only boundary maps are). -/
 theorem infra_9_5_joint_above (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] (n : ℕ)
-    (C : CubeScheme K n) (hC : C.IsMarked) {B : SingleModelData K}
-    {r : StationaryPrescription K _ B.scheme} {p : StationaryPrescription K _ C.W}
-    (hIter : CubeScheme.IteratedIncrement B.scheme r n C p) :
+    (C : CubeScheme K n) (hC : C.IsMarked) {W : WorkingScheme K oneVertexShape}
+    {r : StationaryPrescription K _ W} {p : StationaryPrescription K _ C.W}
+    (hIter : CubeScheme.IteratedIncrement W r n C p) :
     ∃ T, ∃ hT : Tail C.W.eligible T,
       ∀ μ (hμ : μ ∈ T) (J Kf : C.W.Object μ (Tail.mem hT hμ))
         (h : BoundaryMap K (C.faces _ J) (C.faces _ Kf)), h.PreservesMarks C →
@@ -91,7 +91,7 @@ theorem infra_9_5_joint_above (K : AbstractElementaryClass.{u}) [CategoricalUnbo
     | zero =>
       refine ⟨C.W.eligible, ⟨fun _ h => h, hC.eligible.2.1⟩, ?_⟩
       intro μ hμ J Kf h hm α xs hα
-      exact infra_9_5_joint_one K C hIter μ hμ J Kf h xs hα
+      exact infra_9_5_joint_one K C hIter μ hμ J Kf h hm xs hα
     | succ m =>
       cases hIter with
       | succ prev working step lift iso tied =>

@@ -30,10 +30,10 @@ open FirstOrder Cardinal
 retained lower-layer sorts, so Proposition 9.1 reflects the projected type equality over the
 full predecessor base. This case does not use the admitted higher-dimensional claim. -/
 theorem infra_9_5_type_claim_two (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    {B : SingleModelData K} {r : StationaryPrescription K _ B.scheme}
+    {W : WorkingScheme K oneVertexShape} {r : StationaryPrescription K _ W}
     {C : CubeScheme K 1} {p : StationaryPrescription K _ C.W}
     {D : CubeScheme K 2}
-    (prev : CubeScheme.IteratedIncrement B.scheme r 1 C p) (working : C.IsMarked)
+    (prev : CubeScheme.IteratedIncrement W r 1 C p) (working : C.IsMarked)
     (step : CubeScheme.Increment C D p) (hD : D.IsMarked) :
     ∃ T, EligibleSubclass D.W.eligible T ∧
       ∀ μ (hμ : μ ∈ D.W.eligible), μ ∈ T → ∀ (J Kf : D.W.Object μ hμ)
@@ -135,10 +135,10 @@ Proof:
   bounded list; pointed Lemma 8.2 (`infra_82_pointed_eligible`) and
   `Increment.boundary_diagram_of_markedArrow` then give the full boundary diagrams. -/
 theorem infra_9_5_type_claim (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] {m : ℕ}
-    {B : SingleModelData K} {r : StationaryPrescription K _ B.scheme}
+    {W : WorkingScheme K oneVertexShape} {r : StationaryPrescription K _ W}
     {C : CubeScheme K (m + 1)} {p : StationaryPrescription K _ C.W}
     {D : CubeScheme K (m + 1 + 1)} {q : StationaryPrescription K _ D.W}
-    (prev : CubeScheme.IteratedIncrement B.scheme r (m + 1) C p) (working : C.IsMarked)
+    (prev : CubeScheme.IteratedIncrement W r (m + 1) C p) (working : C.IsMarked)
     (step : CubeScheme.Increment C D p)
     (lift : step.lower.toSchemeProjection.LiftsPrescription q p)
     (iso : q.CommutesWithIso) (tied : q.TiedAlongGeneral) (hD : D.IsMarked) :

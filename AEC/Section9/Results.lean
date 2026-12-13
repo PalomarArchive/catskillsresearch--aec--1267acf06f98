@@ -239,16 +239,16 @@ Proof notes for the full (joint boundary) Lemma 9.5, board node `fid_95_joint_bo
   diagram, but it does not prove that the arrow is permitted by a projected marked scheme.
   At a successor, `Layer.lowerSystemArrow` and `Layer.upperBoundaryMap` now extract the full
   lower-layer system arrow and the upper-layer boundary map from `IteratedIncrement`'s layer
-  projections. At the zero root, `AtZero.markData_none` now records the required absence of
-  marks; thus the 1-dimensional lower-layer strong arrow is permitted by the predecessor's
-  `IsMarked.arrows`. The remaining 1-dimensional bridge is to identify retained tuples under
+  projections. At the zero root, a mark-preserving boundary map induces a lower-layer arrow
+  permitted by the predecessor's `IsMarked.arrows` (`Increment.lower_permitted`); the root may
+  carry fixed named data as marks. The remaining 1-dimensional bridge is to identify retained tuples under
   the layer projection when its vertex map is only propositionally, not definitionally, the
   empty face. In higher dimensions, the upper-layer boundary still does not derive the required
   projected permission or new-mark matching. Do not assume either obligation or the desired
   joint-diagram conclusion.
 * For the iterated construction, `infra_9_5_joint_one` proves the joint lemma at `n = 1` for every
-  boundary map (via `lower_comparison`, `Layer.lowerSystemArrow` and the mark-free `C_0`), and
-  `infra_9_6_zero` proves Theorem 9.6 at `n = 0` (categoricity plus `AtZero.full`).
+  mark-preserving boundary map (via `lower_comparison` and `Layer.lowerSystemArrow`), and
+  `infra_9_6_zero` proves Theorem 9.6 at `n = 0` (equal empty diagrams give an isomorphism).
 * Mark placement (`fid_96_mark_placement`, `MarkLayout.lean`): `Increment` places the marks of
   `C_{n+1}` as layer marks plus the axis mark at their own vertices. A mark-preserving boundary
   map induces a `C_n`-permitted lower arrow (`Increment.lower_permitted`) and a mark-preserving
@@ -384,9 +384,9 @@ also preserves the marks at proper vertices (`BoundaryMap.PreservesMarks`: the f
 arrows of the projected marked schemes, Definition 9.4), boundary lists are `BoundaryElt`-tagged
 occurrences from any proper faces, and diagrams are the scheme's `DiagramEq`. -/
 theorem lemma_9_5_joint (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] (n : ℕ)
-    (C : CubeScheme K n) (hC : C.IsMarked) {B : SingleModelData K}
-    {r : StationaryPrescription K _ B.scheme} {p : StationaryPrescription K _ C.W}
-    (hIter : CubeScheme.IteratedIncrement B.scheme r n C p) :
+    (C : CubeScheme K n) (hC : C.IsMarked) {W : WorkingScheme K oneVertexShape}
+    {r : StationaryPrescription K _ W} {p : StationaryPrescription K _ C.W}
+    (hIter : CubeScheme.IteratedIncrement W r n C p) :
     ∃ T, ∃ hT : Tail C.W.eligible T,
       ∀ μ (hμ : μ ∈ T) (J Kf : C.W.Object μ (Tail.mem hT hμ))
         (h : BoundaryMap K (C.faces _ J) (C.faces _ Kf)), h.PreservesMarks C →
@@ -397,8 +397,8 @@ theorem lemma_9_5_joint (K : AbstractElementaryClass.{u}) [CategoricalUnbounded 
   infra_9_5_joint_above K n C hC hIter
 
 theorem infra_9_6_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] (n : ℕ) (C : CubeScheme K n)
-    (hC : C.IsMarked) {B : SingleModelData K} {r : StationaryPrescription K _ B.scheme}
-    {p : StationaryPrescription K _ C.W} (hIter : CubeScheme.IteratedIncrement B.scheme r n C p) :
+    (hC : C.IsMarked) {W : WorkingScheme K oneVertexShape} {r : StationaryPrescription K _ W}
+    {p : StationaryPrescription K _ C.W} (hIter : CubeScheme.IteratedIncrement W r n C p) :
     ∃ T, ∃ hT : Tail C.W.eligible T,
       ∀ μ (hμ : μ ∈ T) (J Kf : C.W.Object μ (Tail.mem hT hμ))
         (h : BoundaryMap K (C.faces _ J) (C.faces _ Kf)), h.PreservesMarks C →
@@ -428,8 +428,8 @@ An earlier Lean encoding allowed arbitrary face families and omitted whole-cube 
 so `Star := Kf` gave a degenerate result. That encoding was not the paper's theorem and has been
 replaced. -/
 theorem theorem_9_6 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] (n : ℕ) (C : CubeScheme K n)
-    (hC : C.IsMarked) {B : SingleModelData K} {r : StationaryPrescription K _ B.scheme}
-    {p : StationaryPrescription K _ C.W} (hIter : CubeScheme.IteratedIncrement B.scheme r n C p) :
+    (hC : C.IsMarked) {W : WorkingScheme K oneVertexShape} {r : StationaryPrescription K _ W}
+    {p : StationaryPrescription K _ C.W} (hIter : CubeScheme.IteratedIncrement W r n C p) :
     ∃ T, ∃ hT : Tail C.W.eligible T,
       ∀ μ (hμ : μ ∈ T) (J Kf : C.W.Object μ (Tail.mem hT hμ))
         (h : BoundaryMap K (C.faces _ J) (C.faces _ Kf)), h.PreservesMarks C →
@@ -441,8 +441,8 @@ theorem theorem_9_6 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] (
             toJ.onVertex ⟨s⟩ x = toK.onVertex ⟨s⟩ (h.onFace hs x) :=
   infra_9_6_assemble K n C hC hIter
 theorem infra_9_7_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] (n : ℕ) (C : CubeScheme K n)
-    (hC : C.IsMarked) {B : SingleModelData K} {r : StationaryPrescription K _ B.scheme}
-    {p : StationaryPrescription K _ C.W} (hIter : CubeScheme.IteratedIncrement B.scheme r n C p) :
+    (hC : C.IsMarked) {W : WorkingScheme K oneVertexShape} {r : StationaryPrescription K _ W}
+    {p : StationaryPrescription K _ C.W} (hIter : CubeScheme.IteratedIncrement W r n C p) :
     ∃ T, ∃ hT : Tail C.W.eligible T,
       ∀ μ (hμ : μ ∈ T) (J : C.W.Object μ (Tail.mem hT hμ)) {α : Type u}
         (z : α → Occurrence K (cubeShape.{u} n) (C.W.asSystem _ J)) (σ : Cardinal.{u}),
@@ -473,8 +473,8 @@ scheme's `DiagramEq` on occurrences of `J`. An earlier Lean encoding for an arbi
 `FaceFamily` with a `StableDiagram` on its top was false because faces can be glued along a
 non-face overlap (`AEC.Audit.lemma_9_7_false`); that broader encoding was not the paper's claim. -/
 theorem lemma_9_7 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] (n : ℕ) (C : CubeScheme K n)
-    (hC : C.IsMarked) {B : SingleModelData K} {r : StationaryPrescription K _ B.scheme}
-    {p : StationaryPrescription K _ C.W} (hIter : CubeScheme.IteratedIncrement B.scheme r n C p) :
+    (hC : C.IsMarked) {W : WorkingScheme K oneVertexShape} {r : StationaryPrescription K _ W}
+    {p : StationaryPrescription K _ C.W} (hIter : CubeScheme.IteratedIncrement W r n C p) :
     ∃ T, ∃ hT : Tail C.W.eligible T,
       ∀ μ (hμ : μ ∈ T) (J : C.W.Object μ (Tail.mem hT hμ)) {α : Type u}
         (z : α → Occurrence K (cubeShape.{u} n) (C.W.asSystem _ J)) (σ : Cardinal.{u}),
@@ -488,10 +488,10 @@ theorem lemma_9_7 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] (n 
                 (Sum.elim z (fun k => C.boundaryOcc J (t k).1.1 (h.onFace (t k).1.2 (t k).2))) :=
   infra_9_7_assemble K n C hC hIter
 theorem infra_9_8_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] (n : ℕ) (C : CubeScheme K n)
-    (hC : C.IsMarked) {B : SingleModelData K} {r : StationaryPrescription K _ B.scheme}
-    {p : StationaryPrescription K _ C.W} (hIter : CubeScheme.IteratedIncrement B.scheme r n C p) :
-    ∃ T, ∃ hT : Tail C.W.eligible T,
-      ∀ μ (hμ : μ ∈ T) (J Kf : C.W.Object μ (Tail.mem hT hμ))
+    (hC : C.IsMarked) {W : WorkingScheme K oneVertexShape} {r : StationaryPrescription K _ W}
+    {p : StationaryPrescription K _ C.W} (hIter : CubeScheme.IteratedIncrement W r n C p) :
+    ∃ T, ∃ hT : EligibleSubclass C.W.eligible T,
+      ∀ μ (hμ : μ ∈ T) (J Kf : C.W.Object μ (hT.1 hμ))
         (h : BoundaryMap K (C.faces _ J) (C.faces _ Kf)),
         IsBoundaryIso h → h.PreservesMarks C →
         ∃ e : SystemArrow K (cubeShape.{u} n) (C.W.asSystem _ J) (C.W.asSystem _ Kf),
@@ -511,8 +511,9 @@ boundary isomorphism is a family of isomorphisms in the projected marked schemes
 must preserve the proper-vertex marks (`BoundaryMap.PreservesMarks`).
 
 **Formalization note (faithful form):** `C` is the output of the iterated
-construction (`CubeScheme.IteratedIncrement`, Theorem 9.3), `J`, `Kf` are objects at one level
-of it, and the extension is a structural isomorphism of the scheme
+construction (`CubeScheme.IteratedIncrement`, Theorem 9.3) over any one-vertex root scheme `W`
+(the single-model scheme, possibly with fixed named data), the further levels form an eligible
+subclass (Convention 5.3), `J`, `Kf` are objects at one level of it, and the extension is a structural isomorphism of the scheme
 (`IsStructIso`, which carries the marks/names) agreeing with `h` on every proper projection.
 The explicit mark-preservation premise unpacks Definition 9.4 because `BoundaryMap` itself
 records only compatible strong face maps. An earlier Lean encoding for arbitrary face families
@@ -525,10 +526,10 @@ for the boundary parameters; the empty match is Lemma 9.5; the extension step
 Theorem 9.6 and Proposition 6.3 on the boundary sorts (`designated_testing`); the alternating
 countable union is `exact_back_and_forth`. -/
 theorem theorem_9_8 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] (n : ℕ) (C : CubeScheme K n)
-    (hC : C.IsMarked) {B : SingleModelData K} {r : StationaryPrescription K _ B.scheme}
-    {p : StationaryPrescription K _ C.W} (hIter : CubeScheme.IteratedIncrement B.scheme r n C p) :
-    ∃ T, ∃ hT : Tail C.W.eligible T,
-      ∀ μ (hμ : μ ∈ T) (J Kf : C.W.Object μ (Tail.mem hT hμ))
+    (hC : C.IsMarked) {W : WorkingScheme K oneVertexShape} {r : StationaryPrescription K _ W}
+    {p : StationaryPrescription K _ C.W} (hIter : CubeScheme.IteratedIncrement W r n C p) :
+    ∃ T, ∃ hT : EligibleSubclass C.W.eligible T,
+      ∀ μ (hμ : μ ∈ T) (J Kf : C.W.Object μ (hT.1 hμ))
         (h : BoundaryMap K (C.faces _ J) (C.faces _ Kf)),
         IsBoundaryIso h → h.PreservesMarks C →
         ∃ e : SystemArrow K (cubeShape.{u} n) (C.W.asSystem _ J) (C.W.asSystem _ Kf),

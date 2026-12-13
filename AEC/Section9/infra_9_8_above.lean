@@ -199,10 +199,10 @@ theorem CubeScheme.exact_step {K : AbstractElementaryClass.{u}} {n : ℕ} (C : C
     (C.W.diagramEq_of_common_extension J Kf Star toJ htoJ toK htoK _ _ hlen hlen hlen h6)
 
 theorem infra_9_8_above (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] (n : ℕ) (C : CubeScheme K n)
-    (hC : C.IsMarked) {B : SingleModelData K} {r : StationaryPrescription K _ B.scheme}
-    {p : StationaryPrescription K _ C.W} (hIter : CubeScheme.IteratedIncrement B.scheme r n C p) :
-    ∃ T, ∃ hT : Tail C.W.eligible T,
-      ∀ μ (hμ : μ ∈ T) (J Kf : C.W.Object μ (Tail.mem hT hμ))
+    (hC : C.IsMarked) {W : WorkingScheme K oneVertexShape} {r : StationaryPrescription K _ W}
+    {p : StationaryPrescription K _ C.W} (hIter : CubeScheme.IteratedIncrement W r n C p) :
+    ∃ T, ∃ hT : EligibleSubclass C.W.eligible T,
+      ∀ μ (hμ : μ ∈ T) (J Kf : C.W.Object μ (hT.1 hμ))
         (h : BoundaryMap K (C.faces _ J) (C.faces _ Kf)),
         IsBoundaryIso h → h.PreservesMarks C →
         ∃ e : SystemArrow K (cubeShape.{u} n) (C.W.asSystem _ J) (C.W.asSystem _ Kf),
@@ -212,7 +212,7 @@ theorem infra_9_8_above (K : AbstractElementaryClass.{u}) [CategoricalUnbounded 
   classical
   cases n with
   | zero =>
-      refine ⟨C.W.eligible, ⟨fun _ hμ => hμ, hC.eligible.2.1⟩, ?_⟩
+      refine ⟨C.W.eligible, hC.eligible, ?_⟩
       intro μ hμ J Kf h hh hmarks
       have hμinf : ℵ₀ ≤ μ := (hC.working μ hμ).infinite
       have hμpos : 0 < μ := aleph0_pos.trans_le hμinf
@@ -238,7 +238,7 @@ theorem infra_9_8_above (K : AbstractElementaryClass.{u}) [CategoricalUnbounded 
       obtain ⟨T₄, hT₄, H₄⟩ := exact_back_and_forth C.W hC.package hC.eligible
       have hT : EligibleSubclass C.W.eligible (((T₁ ∩ T₂) ∩ T₃) ∩ T₄) :=
         ((hT₁.inter hT₂).inter hT₃).inter hT₄
-      refine ⟨((T₁ ∩ T₂) ∩ T₃) ∩ T₄, ⟨hT.1, hT.2.1⟩, ?_⟩
+      refine ⟨((T₁ ∩ T₂) ∩ T₃) ∩ T₄, hT, ?_⟩
       intro μ hμT J Kf h hiso hm
       have hμ : μ ∈ C.W.eligible := hT.1 hμT
       obtain ⟨hjoint, hcompl⟩ := H₁ μ hμ hμT.1.1.1

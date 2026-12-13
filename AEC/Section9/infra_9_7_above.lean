@@ -284,8 +284,8 @@ private theorem boundary_factor_preserves_marks {K : AbstractElementaryClass.{u}
     simpa [ix, Equiv.trans_apply, markY, BoundaryMap.mapBoundary] using hdata
 
 theorem infra_9_7_above (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] (n : ℕ) (C : CubeScheme K n)
-    (hC : C.IsMarked) {B : SingleModelData K} {r : StationaryPrescription K _ B.scheme}
-    {p : StationaryPrescription K _ C.W} (hIter : CubeScheme.IteratedIncrement B.scheme r n C p) :
+    (hC : C.IsMarked) {W : WorkingScheme K oneVertexShape} {r : StationaryPrescription K _ W}
+    {p : StationaryPrescription K _ C.W} (hIter : CubeScheme.IteratedIncrement W r n C p) :
     ∃ T, ∃ hT : EligibleSubclass C.W.eligible T,
       ∀ μ (hμ : μ ∈ T) (J : C.W.Object μ (EligibleSubclass.mem_source hT hμ)) {α : Type u}
         (z : α → Occurrence K (cubeShape.{u} n) (C.W.asSystem _ J)) (σ : Cardinal.{u}),

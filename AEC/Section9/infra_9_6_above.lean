@@ -26,7 +26,7 @@ open FirstOrder Cardinal
 /-- **Theorem 9.6, same-level marked boundary completion.**
 
 Proof:
-* Dimension zero is `infra_9_6_zero` (empty boundary, categoricity). Dimension one is also
+* Dimension zero is `infra_9_6_zero` (empty boundary, empty diagrams are equal). Dimension one is also
   proved directly by `infra_9_6_one`: Proposition 7.5 extends the upper-layer axis mark over the
   lower boundary arrow and `Increment.glue` gives an arrow into the given target.
 * In general the theorem is proved together with Lemma 9.5 by induction on the number of axes
@@ -44,8 +44,8 @@ Proof:
   is used. `designated_completion` iterates through `ω` stages along an exhaustion containing
   strong submodel enumerations and applies the exhaustion criterion of the working package. -/
 theorem infra_9_6_above (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] (n : ℕ) (C : CubeScheme K n)
-    (hC : C.IsMarked) {B : SingleModelData K} {r : StationaryPrescription K _ B.scheme}
-    {p : StationaryPrescription K _ C.W} (hIter : CubeScheme.IteratedIncrement B.scheme r n C p) :
+    (hC : C.IsMarked) {W : WorkingScheme K oneVertexShape} {r : StationaryPrescription K _ W}
+    {p : StationaryPrescription K _ C.W} (hIter : CubeScheme.IteratedIncrement W r n C p) :
     ∃ T, ∃ hT : Tail C.W.eligible T,
       ∀ μ (hμ : μ ∈ T) (J Kf : C.W.Object μ (Tail.mem hT hμ))
         (h : BoundaryMap K (C.faces _ J) (C.faces _ Kf)), h.PreservesMarks C →
@@ -59,7 +59,7 @@ theorem infra_9_6_above (K : AbstractElementaryClass.{u}) [CategoricalUnbounded 
   | zero =>
     refine ⟨C.W.eligible, ⟨fun _ h => h, hC.eligible.2.1⟩, ?_⟩
     intro μ hμ J Kf h hm
-    exact infra_9_6_zero K C hIter μ hμ J Kf h
+    exact infra_9_6_zero K C hC μ hμ J Kf h
   | succ n =>
     cases n with
     | zero =>

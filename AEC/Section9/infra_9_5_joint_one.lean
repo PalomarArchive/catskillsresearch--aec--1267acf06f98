@@ -1,6 +1,7 @@
 module
 
 public import AEC.Section9.ResultsSupport
+public import AEC.Section9.MarkLayout
 
 /-!
 # Lemma 9.5 (joint form) in dimension one
@@ -12,10 +13,9 @@ The given base arrow preserves the latter, proving the assertion."
 In Lean: for `C_1` produced by `CubeScheme.IteratedIncrement`, every boundary element lies in the
 lower layer (the base). The increment's `lower_comparison` identifies `C_1`-diagrams of retained
 lists with `C_0`-diagrams of their projections; the boundary map induces a full arrow of `C_0`
-(`CubeScheme.Layer.lowerSystemArrow`), which is permitted because `C_0` carries no marks
-(`AtZero.markData_none`, `IsMarked.arrows`), and permitted arrows preserve bounded diagrams
-(`WorkingScheme.diagram_preserved`). No mark hypothesis on the boundary map is needed: the only
-mark of `C_1` sits on its top face.
+(`CubeScheme.Layer.lowerSystemArrow`), which is permitted because the boundary map preserves
+the marks of the base, including any named data of the root (`Increment.lower_permitted`), and
+permitted arrows preserve bounded diagrams (`WorkingScheme.diagram_preserved`).
 -/
 
 @[expose] public section
@@ -40,15 +40,15 @@ theorem CubeScheme.boundaryOcc_transport {K : AbstractElementaryClass.{u}} {n : 
 /-- **Lemma 9.5 (joint form) for `n = 1`**, at every eligible level of the iterated
 construction and for every boundary map. -/
 theorem infra_9_5_joint_one (K : AbstractElementaryClass.{u}) (D : CubeScheme K 1)
-    {B : SingleModelData K} {r : StationaryPrescription K _ B.scheme}
-    {q : StationaryPrescription K _ D.W} (hIter : CubeScheme.IteratedIncrement B.scheme r 1 D q) :
+    {W : WorkingScheme K oneVertexShape} {r : StationaryPrescription K _ W}
+    {q : StationaryPrescription K _ D.W} (hIter : CubeScheme.IteratedIncrement W r 1 D q) :
     ∀ μ (hμ : μ ∈ D.W.eligible) (J Kf : D.W.Object μ hμ)
-      (h : BoundaryMap K (D.faces _ J) (D.faces _ Kf))
-      {α : Type u} (xs : α → BoundaryElt (D.faces _ J)), #α < μ →
+      (h : BoundaryMap K (D.faces _ J) (D.faces _ Kf)), h.PreservesMarks D →
+      ∀ {α : Type u} (xs : α → BoundaryElt (D.faces _ J)), #α < μ →
         D.W.DiagramEq (X := J) (Y := Kf)
           (fun i => D.boundaryOcc J (xs i).1.1 (xs i).2)
           (fun i => D.boundaryOcc Kf (xs i).1.1 (h.onFace (xs i).1.2 (xs i).2)) := by
-  intro μ hμ J Kf h α xs hα
+  intro μ hμ J Kf h hm α xs hα
   cases hIter with
   | succ prev working step lift iso =>
   cases prev with
@@ -78,8 +78,7 @@ theorem infra_9_5_joint_one (K : AbstractElementaryClass.{u}) (D : CubeScheme K 
     (L.toSchemeProjection.full ys')
   refine (step.lower_comparison J Kf ys ys' hα hα).mpr ?_
   let g := CubeScheme.Layer.lowerSystemArrow (L := L) J Kf h
-  have hg : _ := (working.arrows (L.obj J) (L.obj Kf) g).mpr
-    ⟨g.onVertex_strong, by rw [root.markData_none]; exact DistinguishedData.preserves_none g⟩
+  have hg : _ := step.lower_permitted working h hm
   have hp := _root_.AEC.WorkingScheme.diagram_preserved _ (L.obj J) (L.obj Kf) g hg
     (L.toSchemeProjection.proj ys) hα hα
   have hproj : L.toSchemeProjection.proj ys' = fun i =>

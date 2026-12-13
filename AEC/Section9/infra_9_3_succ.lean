@@ -26,14 +26,14 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 theorem infra_9_3_succ (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] (n : ℕ)
-    (B : SingleModelData K) (r : StationaryPrescription K _ B.scheme) (hr : r.CommutesWithIso)
+    (W : WorkingScheme K oneVertexShape) (r : StationaryPrescription K _ W) (hr : r.CommutesWithIso)
     (hrTA : r.TiedAlongGeneral)
     (ih : ∃ (C : CubeScheme K n) (p : StationaryPrescription K _ C.W),
-      C.IsMarked ∧ CubeScheme.IteratedIncrement B.scheme r n C p ∧
+      C.IsMarked ∧ CubeScheme.IteratedIncrement W r n C p ∧
       (r.AddsNewEntry → ∀ μ (hμ : μ ∈ C.W.eligible) (X : C.W.Object μ hμ)
         (s t : Set (Fin n)) (h : s ⊂ t), ¬ Function.Surjective ((C.faces hμ X).incl h.subset))) :
     ∃ (C : CubeScheme K (n + 1)) (p : StationaryPrescription K _ C.W),
-      C.IsMarked ∧ CubeScheme.IteratedIncrement B.scheme r (n + 1) C p ∧
+      C.IsMarked ∧ CubeScheme.IteratedIncrement W r (n + 1) C p ∧
       (r.AddsNewEntry → ∀ μ (hμ : μ ∈ C.W.eligible) (X : C.W.Object μ hμ)
         (s t : Set (Fin (n + 1))) (h : s ⊂ t),
           ¬ Function.Surjective ((C.faces hμ X).incl h.subset)) := by

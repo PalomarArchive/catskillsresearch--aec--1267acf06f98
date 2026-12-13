@@ -1,6 +1,7 @@
 module
 
 public import AEC.Section10.ResultsSupport
+public import AEC.Section5.EligibleSubclassFamily
 
 /-!
 - result: Theorem 10.9 (No proper pair with unchanged points at one level)

@@ -26,11 +26,10 @@ open FirstOrder Cardinal
 theorem IsProper.fin_zero_false {s : Set (Fin 0)} (hs : IsProper s) : False :=
   hs (Set.eq_univ_of_forall fun i => i.elim0)
 
-/-- **Theorem 9.6 for `n = 0`**, at every eligible level of the iterated construction (no
-threshold, and no mark hypothesis is needed since a `0`-cube has no boundary). -/
-theorem infra_9_6_zero (K : AbstractElementaryClass.{u}) (C : CubeScheme K 0)
-    {B : SingleModelData K} {r : StationaryPrescription K _ B.scheme}
-    {p : StationaryPrescription K _ C.W} (hIter : CubeScheme.IteratedIncrement B.scheme r 0 C p) :
+/-- **Theorem 9.6 for `n = 0`**, at every eligible level of a marked zero cube (no threshold,
+and no mark hypothesis is needed since a `0`-cube has no boundary). Two objects at one level
+have the same empty diagram, so they are isomorphic in the scheme. -/
+theorem infra_9_6_zero (K : AbstractElementaryClass.{u}) (C : CubeScheme K 0) (hC : C.IsMarked) :
     ∀ μ (hμ : μ ∈ C.W.eligible) (J Kf : C.W.Object μ hμ)
       (h : BoundaryMap K (C.faces _ J) (C.faces _ Kf)),
       ∃ (Star : C.W.Object μ hμ)
@@ -40,20 +39,16 @@ theorem infra_9_6_zero (K : AbstractElementaryClass.{u}) (C : CubeScheme K 0)
         ∀ (s : Set (Fin 0)) (hs : IsProper s) (x : ((C.faces _ J).obj s).carrier),
           toJ.onVertex ⟨s⟩ x = toK.onVertex ⟨s⟩ (h.onFace hs x) := by
   intro μ hμ J Kf h
-  cases hIter with
-  | zero root lift iso =>
-    have hμB : μ ∈ B.eligible := root.levels hμ
-    let X : SMObject K μ := root.obj J
-    let Y : SMObject K μ := root.obj Kf
-    obtain ⟨e⟩ := (SingleModelData.categorical hμB).unique_model X.model Y.model X.mem Y.mem
-      X.card Y.card
-    let a : SystemArrow K oneVertexShape (B.scheme.asSystem (root.levels hμ) (root.obj J))
-        (B.scheme.asSystem (root.levels hμ) (root.obj Kf)) :=
-      oneVertexArrow (hM := X.mem) (hN := Y.mem) e.toEmbedding (strong_of_equiv K e X.mem)
-    obtain ⟨f, hf, -⟩ := root.full J Kf a trivial
-    exact ⟨Kf, f, SystemArrow.refl _, hf,
-      C.W.structural_iso Kf Kf _ (C.W.isStructIso_refl Kf),
-      fun s hs _ => (IsProper.fin_zero_false hs).elim⟩
+  have hμpos : 0 < μ := aleph0_pos.trans_le (hC.working μ hμ).infinite
+  let xs : PEmpty.{u + 1} → Occurrence K (cubeShape.{u} 0) (C.W.asSystem hμ J) :=
+    fun i => PEmpty.elim i
+  let ys : PEmpty.{u + 1} → Occurrence K (cubeShape.{u} 0) (C.W.asSystem hμ Kf) :=
+    fun i => PEmpty.elim i
+  have hα : #(PEmpty.{u + 1}) < μ := by simpa using hμpos
+  obtain ⟨e, he, _⟩ := (C.W.diagram_iso J Kf xs ys hα).mp (C.W.diagram_empty J Kf)
+  exact ⟨Kf, e, SystemArrow.refl _, C.W.structural_iso J Kf e he,
+    C.W.structural_iso Kf Kf _ (C.W.isStructIso_refl Kf),
+    fun s hs _ => (IsProper.fin_zero_false hs).elim⟩
 
 end
 end AEC

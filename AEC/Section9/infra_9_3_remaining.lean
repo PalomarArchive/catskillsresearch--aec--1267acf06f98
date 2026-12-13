@@ -32,7 +32,7 @@ theorem infra_9_3_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnboun
         (s t : Set (Fin n)) (h : s ⊂ t), ¬ Function.Surjective ((C.faces hμ X).incl h.subset)) := by
   induction n with
   | zero => exact infra_9_3_zero K B r hr hrTA
-  | succ n ih => exact infra_9_3_succ K n B r hr hrTA ih
+  | succ n ih => exact infra_9_3_succ K n B.scheme r hr hrTA ih
 
 end
 end AEC

@@ -37,10 +37,10 @@ open FirstOrder Cardinal
 with `b⁻` equals the restriction along `e` of the type of its image with `b⁺`. -/
 theorem infra_9_5_type_claim_of_completion (K : AbstractElementaryClass.{u})
     [CategoricalUnbounded K] {m : ℕ}
-    {B : SingleModelData K} {r : StationaryPrescription K _ B.scheme}
+    {W : WorkingScheme K oneVertexShape} {r : StationaryPrescription K _ W}
     {C : CubeScheme K (m + 1)} {p : StationaryPrescription K _ C.W}
     {D : CubeScheme K (m + 1 + 1)}
-    (prev : CubeScheme.IteratedIncrement B.scheme r (m + 1) C p) (working : C.IsMarked)
+    (prev : CubeScheme.IteratedIncrement W r (m + 1) C p) (working : C.IsMarked)
     (step : CubeScheme.Increment C D p) (hD : D.IsMarked) :
     ∃ T, EligibleSubclass C.W.eligible T ∧
       ∀ μ (hμ : μ ∈ D.W.eligible), μ ∈ T → C.BoundaryCompletionAt (step.lower.levels hμ) →
@@ -112,10 +112,10 @@ claim (`infra_9_5_type_claim_of_completion`), and the type claim gives the bound
 (`infra_9_5_joint_succ`). -/
 theorem infra_9_5_joint_of_completion (K : AbstractElementaryClass.{u})
     [CategoricalUnbounded K] {n : ℕ}
-    {B : SingleModelData K} {r : StationaryPrescription K _ B.scheme}
+    {W : WorkingScheme K oneVertexShape} {r : StationaryPrescription K _ W}
     {C : CubeScheme K n} {p : StationaryPrescription K _ C.W}
     {D : CubeScheme K (n + 1)} {q : StationaryPrescription K _ D.W}
-    (prev : CubeScheme.IteratedIncrement B.scheme r n C p) (working : C.IsMarked)
+    (prev : CubeScheme.IteratedIncrement W r n C p) (working : C.IsMarked)
     (step : CubeScheme.Increment C D p)
     (lift : step.lower.toSchemeProjection.LiftsPrescription q p)
     (iso : q.CommutesWithIso) (tied : q.TiedAlongGeneral) (hD : D.IsMarked)
@@ -128,7 +128,7 @@ theorem infra_9_5_joint_of_completion (K : AbstractElementaryClass.{u})
     refine ⟨D.W.eligible, hD.eligible, ?_⟩
     intro μ hμ _ J Kf h hm α xs hα
     exact infra_9_5_joint_one K D (CubeScheme.IteratedIncrement.succ prev working step lift iso tied)
-      μ hμ J Kf h xs hα
+      μ hμ J Kf h hm xs hα
   | succ m =>
     obtain ⟨TC, hTC, HC⟩ := hcomp
     obtain ⟨T3, hT3, H3⟩ := infra_9_5_type_claim_of_completion K prev working step hD
@@ -144,9 +144,9 @@ theorem infra_9_5_joint_of_completion (K : AbstractElementaryClass.{u})
 mark-preserving boundary maps preserve bounded boundary diagrams, and extend to arrows into a
 same-level extension of the target. -/
 theorem infra_9_5_9_6_paired (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    {B : SingleModelData K} {r : StationaryPrescription K _ B.scheme}
+    {W : WorkingScheme K oneVertexShape} {r : StationaryPrescription K _ W}
     {n : ℕ} {C : CubeScheme K n} {p : StationaryPrescription K _ C.W}
-    (hIter : CubeScheme.IteratedIncrement B.scheme r n C p) (hC : C.IsMarked) :
+    (hIter : CubeScheme.IteratedIncrement W r n C p) (hC : C.IsMarked) :
     ∃ T, EligibleSubclass C.W.eligible T ∧
       ∀ μ (hμ : μ ∈ C.W.eligible), μ ∈ T →
         C.BoundaryJointAt hμ ∧ C.BoundaryCompletionAt hμ := by
@@ -159,7 +159,7 @@ theorem infra_9_5_9_6_paired (K : AbstractElementaryClass.{u}) [CategoricalUnbou
     · intro J Kf h hm α xs hα
       exact infra_9_5_zero_boundary_diagram C J Kf xs (fun i => h.mapBoundary (xs i))
     · intro J Kf h hm
-      exact infra_9_6_zero K C (CubeScheme.IteratedIncrement.zero root lift iso tied) μ hμ J Kf h
+      exact infra_9_6_zero K C hC μ hμ J Kf h
   | succ prev working step lift iso tied ih =>
     rename_i n C p D q
     obtain ⟨TC, hTC, HC⟩ := ih working

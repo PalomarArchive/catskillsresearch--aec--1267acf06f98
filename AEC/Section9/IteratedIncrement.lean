@@ -421,11 +421,12 @@ structure Increment (C : CubeScheme K n) (D : CubeScheme K (n + 1))
         markLabel (.inr (.inr (p.arity (lower.levels hμ) (lower.obj A) j)))
 
 /-- A zero-cube is the original one-vertex scheme in subset coordinates. On its levels the
-projection identifies the objects, arrows and bounded diagrams; the sole face is `∅`. -/
+projection identifies the objects, arrows and bounded diagrams; the sole face is `∅`. The root
+may carry fixed named data (Theorem 9.3: "allowing fixed bounded named data of a fixed
+diagram"); they are the zero cube's marks, which its permitted arrows preserve. -/
 structure AtZero (C : CubeScheme K 0) (W : WorkingScheme K oneVertexShape)
     extends SchemeProjection C.W W where
   eligible : C.W.eligible = W.eligible
-  markData_none : C.markData = DistinguishedData.none C.W
   objects : ∀ μ (hμ : μ ∈ C.W.eligible), Function.Bijective (obj (hμ := hμ))
   comparison : toSchemeProjection.Comparison
   full : ∀ {μ ν} {hμ : μ ∈ C.W.eligible} {hν : ν ∈ C.W.eligible}

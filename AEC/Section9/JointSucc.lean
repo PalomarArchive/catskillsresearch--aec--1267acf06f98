@@ -65,10 +65,10 @@ replaces `e` by an isomorphism agreeing with it on `a` and on the lower preimage
 matching `(a, v)` with `(e(a), h(v))`; gluing its two layers gives a permitted arrow of `C_n`
 (`Increment.boundary_diagram_of_markedArrow`), which preserves the full diagram. -/
 theorem infra_9_5_joint_succ (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] {m : ℕ}
-    {B : SingleModelData K} {r : StationaryPrescription K _ B.scheme}
+    {W : WorkingScheme K oneVertexShape} {r : StationaryPrescription K _ W}
     {C : CubeScheme K (m + 1)} {p : StationaryPrescription K _ C.W}
     {D : CubeScheme K (m + 1 + 1)} {q : StationaryPrescription K _ D.W}
-    (prev : CubeScheme.IteratedIncrement B.scheme r (m + 1) C p) (working : C.IsMarked)
+    (prev : CubeScheme.IteratedIncrement W r (m + 1) C p) (working : C.IsMarked)
     (step : CubeScheme.Increment C D p)
     (lift : step.lower.toSchemeProjection.LiftsPrescription q p)
     (iso : q.CommutesWithIso) (tied : q.TiedAlongGeneral) (hD : D.IsMarked)
