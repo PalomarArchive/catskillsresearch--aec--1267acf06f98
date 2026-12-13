@@ -222,14 +222,12 @@ theorem infra_10_6_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnboun
       (∃ T5 : Set Cardinal.{u}, EligibleSubclass W.eligible T5) ∧
       (∀ μ (hμ : μ ∈ W.eligible) (X : W.Object μ hμ),
         ∃ P : PointedModel K D, P.M = (W.asSystem hμ X).obj PUnit.unit) ∧
-      (∀ μ (hμ : μ ∈ W.eligible) (P : PointedModel K D), Model.card P.M = μ →
-        ∃ (X : W.Object μ hμ) (Q : PointedModel K D)
-          (hQ : Q.M = (W.asSystem hμ X).obj PUnit.unit) (e : P.M.carrier ≃[K.τ] Q.M.carrier),
-          ∀ a, e (P.copy a) = Q.copy a) ∧
       (∀ μ (hμ : μ ∈ W.eligible) (X Y : W.Object μ hμ),
         ∃ f : SystemArrow K oneVertexShape (W.asSystem hμ X) (W.asSystem hμ Y),
           W.IsStructIso (X := X) (Y := Y) f) ∧
-      (∀ (B : PointedModel K D), (∃ μ, μ ∈ W.eligible ∧ Model.card B.M = μ) →
+      ∃ C : PointedCopies D W, C.IsPointedScheme ∧
+      (∀ (B : PointedModel K D), C.RealizesDiagram B →
+        (∃ μ, μ ∈ W.eligible ∧ Model.card B.M = μ) →
         ∀ (N1 N2 : Model K.τ) (g1 : Language.Embedding K.τ B.M.carrier N1.carrier)
           (g2 : Language.Embedding K.τ B.M.carrier N2.carrier) (a1 : N1.carrier)
           (a2 : N2.carrier),
@@ -241,7 +239,6 @@ theorem infra_10_6_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnboun
             (h2 : Language.Embedding K.τ N2.carrier N.carrier),
             K.Mem N ∧ K.Strong h1 ∧ K.Strong h2 ∧ h1 a1 = h2 a2 ∧ ∀ x, h1 (g1 x) = h2 (g2 x)) ∧
       -- free-lift clauses for `p^B` (`fid_106_freelift`)
-      ∃ C : PointedCopies D W, C.IsPointedScheme ∧
         -- existence of `p^B` over each pointed object
         (∀ μ (hμ : μ ∈ W.eligible) (B : W.Object μ hμ),
           ∃ q : TupleOver K oneVertexShape.{u} W hμ B,
@@ -276,9 +273,10 @@ over each pointed model at such a level, and that extension is its free lift. Th
 freely along pointed arrows, including permitted mixed arrows. Naming further bounded data of a
 fixed diagram within the base does not change type computation over the whole base.
 
-**Statement (restated, honest form, open):** a one-vertex working package whose eligible levels
+**Statement (fixed-diagram form):** a one-vertex working package whose eligible levels
 lie above `λ₀`, with objects at every eligible level (no object-free vacuity), every object a
-pointed model, every pointed model at an eligible level isomorphic over the copy to an object,
+pointed model, and exactly those pointed models whose full enumerations have the fixed stable
+diagram (`C.RealizesDiagram`) isomorphic over the copy to objects at eligible levels,
 whose sufficiently closed levels contain an eligible subclass in the sense of Convention 5.3
 (aec.tex 2130: "a fixed definable unbounded subclass T closed under suprema of strictly
 increasing countable sequences"), categorical (any two same-level objects are structurally
@@ -289,7 +287,10 @@ it, identified), a choice of the indicated copies of `M₀` preserved pointwise 
 realizes `p₀` over that copy (`fid_106_freelift`): existence and uniqueness of the nonalgebraic
 extension `p^B`, and its free lifting along permitted (mixed) arrows. The free-lift clauses were
 stated for an unrelated `p₀` and for every nonalgebraic singleton, more than the paper claims.
-The former statement was proved degenerately with `WorkingScheme.emptied`. -/
+The former statement was proved degenerately with `WorkingScheme.emptied`. The subsequent
+unrestricted representation clause was also too broad: the opaque copy invariant
+`MinimalData.Delta` (constructed as `True`) did not encode the English fixed full diagram.
+`C.IsPointedScheme` now states the exact fixed-diagram representation equivalence. -/
 theorem proposition_10_6 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) :
     ∃ W : WorkingScheme K oneVertexShape.{u}, IsWorkingPackage W ∧
@@ -299,14 +300,12 @@ theorem proposition_10_6 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
       (∃ T5 : Set Cardinal.{u}, EligibleSubclass W.eligible T5) ∧
       (∀ μ (hμ : μ ∈ W.eligible) (X : W.Object μ hμ),
         ∃ P : PointedModel K D, P.M = (W.asSystem hμ X).obj PUnit.unit) ∧
-      (∀ μ (hμ : μ ∈ W.eligible) (P : PointedModel K D), Model.card P.M = μ →
-        ∃ (X : W.Object μ hμ) (Q : PointedModel K D)
-          (hQ : Q.M = (W.asSystem hμ X).obj PUnit.unit) (e : P.M.carrier ≃[K.τ] Q.M.carrier),
-          ∀ a, e (P.copy a) = Q.copy a) ∧
       (∀ μ (hμ : μ ∈ W.eligible) (X Y : W.Object μ hμ),
         ∃ f : SystemArrow K oneVertexShape (W.asSystem hμ X) (W.asSystem hμ Y),
           W.IsStructIso (X := X) (Y := Y) f) ∧
-      (∀ (B : PointedModel K D), (∃ μ, μ ∈ W.eligible ∧ Model.card B.M = μ) →
+      ∃ C : PointedCopies D W, C.IsPointedScheme ∧
+      (∀ (B : PointedModel K D), C.RealizesDiagram B →
+        (∃ μ, μ ∈ W.eligible ∧ Model.card B.M = μ) →
         ∀ (N1 N2 : Model K.τ) (g1 : Language.Embedding K.τ B.M.carrier N1.carrier)
           (g2 : Language.Embedding K.τ B.M.carrier N2.carrier) (a1 : N1.carrier)
           (a2 : N2.carrier),
@@ -318,7 +317,6 @@ theorem proposition_10_6 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
             (h2 : Language.Embedding K.τ N2.carrier N.carrier),
             K.Mem N ∧ K.Strong h1 ∧ K.Strong h2 ∧ h1 a1 = h2 a2 ∧ ∀ x, h1 (g1 x) = h2 (g2 x)) ∧
       -- free-lift clauses for `p^B` (`fid_106_freelift`)
-      ∃ C : PointedCopies D W, C.IsPointedScheme ∧
         -- existence of `p^B` over each pointed object
         (∀ μ (hμ : μ ∈ W.eligible) (B : W.Object μ hμ),
           ∃ q : TupleOver K oneVertexShape.{u} W hμ B,
@@ -359,7 +357,7 @@ theorem infra_10_7_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnboun
   have := infra_10_7_key_estimate
   have := infra_10_7_coherence
   have := infra_10_7_closure
-  obtain ⟨W, hW, hlev, hne, hT5, -, -, -, -, C, hPS, -⟩ := proposition_10_6 K D hD hD0
+  obtain ⟨W, hW, hlev, hne, hT5, -, -, C, hPS, -⟩ := proposition_10_6 K D hD hD0
   exact ⟨W, hW, hlev, hne, C, infra_10_7_remaining K D hD hD0 hls0 W hW hlev hne C hPS hT5⟩
 /-- **Proposition 10.7** (Change of base for the geometry). Let `B` be a pointed model at a
 sufficiently closed level much larger than `λ₀`. A finite list of points in an extension of `B`

@@ -21,14 +21,15 @@ Proposition 2.3 gives 1.2 from 1.3; neither is an additional registration target
 
 ## Statement fidelity
 
-The current Section 9 Lean declarations are not all equally faithful to the
-English statements:
+The following entries record statement-level differences and explicit domain
+restrictions in the Lean formalization:
 
 | Result | Lean status relative to the paper |
 | --- | --- |
 | Theorem 9.3 | Incomplete: Lean proves the comparison for forgetting the newest axis, but not the paper's assertion for every order-preserving retained-axis projection. The English statement remains unchanged; this clause is a genuine gap. |
 | Lemma 9.5 and Theorem 9.6 | The explicit `IteratedIncrement` witness unpacks the paper's construction of `C_n`. The explicit `PreservesMarks` condition unpacks Definition 9.4, where boundary face maps are arrows in projected marked schemes. These are faithful encodings, not additional English hypotheses. |
 | Lemma 9.7 and Theorem 9.8 | The same `C_n` witness and boundary-occurrence representation make the intended objects explicit. For Theorem 9.8, `PreservesMarks` is already part of the paper's boundary-isomorphism definition; Lean spells it out because `BoundaryMap` alone records only compatible strong face maps. |
+| Proposition 10.6 | The named scheme represents exactly the strong pointed copies with one fixed full enumeration diagram (`PointedCopies.RealizesDiagram`). This restores the restriction already present in the English statement; the former unrestricted representation clause was too broad. The legacy `MinimalData.Delta` invariant, constructed as `True`, is not used as evidence of that full diagram. |
 
 Earlier generic Lean formulations of Lemmas 9.5 and 9.7 and Theorem 9.8 used arbitrary `FaceFamily`s and are refuted by the repository's counterexamples; they were not faithful encodings of the paper's `C_n`. The former Theorem 9.6 formulation also omitted whole-cube arrow permission and admitted the degenerate completion `K* = K`; it has been replaced. These rejected formulations are not the current claims or the English paper statements.
 
@@ -55,6 +56,14 @@ unpacks that setting rather than extending the claim to arbitrary face
 families. This is a dependency-fidelity disclosure, not an additional
 Palomar comparison target.
 
+The [Proposition 10.6 construction](AEC/Section10/infra_10_6_scheme.lean)
+chooses a strong placement of the base enumeration and applies Proposition 5.7
+with fixed supporting positions, as in the paper. Its Section 11 zero-axis
+caller now uses the model-level product and bounded-testing arguments over
+the actual pointed base; it does not assume that every strong copy belongs
+to the one named-diagram class. See the
+[Section 10 formalization note](AEC/Section10/text.md#102-pointed-levels-and-change-of-base).
+
 ## Validation
 
 Build the two modules and inspect the **solution**, not the challenge:
@@ -68,3 +77,8 @@ Both solution theorems currently depend transitively on `sorryAx`, which is
 not on the comparator allowlist. A successful Lake build alone does not
 validate the proofs; registration requires Palomar Comparator to accept both
 targets on the submitted revision.
+
+The completed `AEC.infra_10_6_scheme` and assembled `AEC.proposition_10_6`
+have been checked separately with `#print axioms`: both depend only on
+`propext`, `Classical.choice`, and `Quot.sound`. This local completion does
+not remove the remaining proof holes elsewhere in the solution.

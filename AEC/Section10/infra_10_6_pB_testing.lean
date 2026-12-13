@@ -41,6 +41,7 @@ theorem infra_10_6_pB_testing (K : AbstractElementaryClass.{u}) [CategoricalUnbo
       SameGaloisType q₁ q₂ e (Equiv.refl q₂.idx) := by
   classical
   intro μ hμ B q₁ q₂ e hsing hν1 hν2 hn1 hn2 hx1 hx2 htest
+  have hBD := hPS.realizesDiagram B
   obtain ⟨hcl, hperm, honto, -⟩ := hPS
   obtain ⟨eq1⟩ := hsing
   rcases q₁ with ⟨ν₁, hν₁, H₁, i₁, hi₁, idx₁, v₁⟩
@@ -67,7 +68,8 @@ theorem infra_10_6_pB_testing (K : AbstractElementaryClass.{u}) [CategoricalUnbo
       copy := (h.comp (i₁.onVertex PUnit.unit)).comp (C.copy B)
       copy_strong := K.strong_trans _ _ (C.strong B) hs1
       hasDiagram := D.Delta_strong _ N' (C.copy B) _ hB hN' hs1 (C.delta B) }
-  obtain ⟨X, ee, hee⟩ := honto _ hμ P hN' hc
+  obtain ⟨X, ee, hee⟩ := (honto _ hμ P hN' hc).mp
+    (hBD.map (h.comp (i₁.onVertex PUnit.unit)) hs1 (fun _ => rfl))
   have hee_s : K.Strong ee.toEmbedding := strong_of_equiv K ee hN'
   let f1 : SystemArrow K oneVertexShape (W.asSystem hν₁ H₁) (W.asSystem hμ X) :=
     ⟨fun _ => ee.toEmbedding.comp h, fun _ => K.strong_trans _ _ hh hee_s, fun hs => hs.elim⟩

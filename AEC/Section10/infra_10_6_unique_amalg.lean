@@ -28,7 +28,8 @@ equality over B"). Restated Dec 8 (interpretation, not a repair of the English p
 extensions `N1`, `N2` are at the level of `B` (aec.tex 2802 "All objects and extensions in a displayed
 type are at one eligible level, unless a change of level is stated"); for hosts of arbitrary size
 the amalgam would be amalgamation above closed levels, which the paper never assumes (aec.tex 457
-"No amalgamation ... hypothesis is assumed"). Proved from the pointed scheme: `B`, `N1`, `N2` are
+"No amalgamation ... hypothesis is assumed"). The base satisfies `C.RealizesDiagram`, as in
+the paper's fixed-diagram domain. Strong maps retain this diagram, so `B`, `N1`, `N2` are
 copy-isomorphic to objects (`IsPointedScheme`), and `infra_10_6_pB_testing` identifies the two
 tuples. -/
 theorem infra_10_6_unique_amalg (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
@@ -37,7 +38,8 @@ theorem infra_10_6_unique_amalg (K : AbstractElementaryClass.{u}) [CategoricalUn
     (hlev : ∀ μ ∈ W.eligible, D.lam0 < μ)
     (hne : ∀ μ (hμ : μ ∈ W.eligible), Nonempty (W.Object μ hμ))
     (C : PointedCopies D W) (hPS : C.IsPointedScheme) :
-    ∀ (B : PointedModel K D), (∃ μ, μ ∈ W.eligible ∧ Model.card B.M = μ) →
+    ∀ (B : PointedModel K D), C.RealizesDiagram B →
+      (∃ μ, μ ∈ W.eligible ∧ Model.card B.M = μ) →
       ∀ (N1 N2 : Model K.τ) (g1 : Language.Embedding K.τ B.M.carrier N1.carrier)
         (g2 : Language.Embedding K.τ B.M.carrier N2.carrier) (a1 : N1.carrier)
         (a2 : N2.carrier),
@@ -49,12 +51,12 @@ theorem infra_10_6_unique_amalg (K : AbstractElementaryClass.{u}) [CategoricalUn
           (h2 : Language.Embedding K.τ N2.carrier N.carrier),
           K.Mem N ∧ K.Strong h1 ∧ K.Strong h2 ∧ h1 a1 = h2 a2 ∧ ∀ x, h1 (g1 x) = h2 (g2 x) := by
   classical
-  intro B ⟨μ, hμ, hBc⟩ N1 N2 g1 g2 a1 a2 hN1 hN2 hc1 hc2 hg1 hg2 hr1 hr2 hn1 hn2
+  intro B hBD ⟨μ, hμ, hBc⟩ N1 N2 g1 g2 a1 a2 hN1 hN2 hc1 hc2 hg1 hg2 hr1 hr2 hn1 hn2
   have hPS0 := hPS
   obtain ⟨hcl, hperm, honto, hdg⟩ := hPS
   have hBm : K.Mem B.M := K.strong_mem_dom g1 hg1
   -- `B` is copy-isomorphic to an object at its level
-  obtain ⟨X, eX, heX⟩ := honto μ hμ B hBm hBc
+  obtain ⟨X, eX, heX⟩ := (honto μ hμ B hBm hBc).mp hBD
   have hXm : K.Mem ((W.asSystem hμ X).obj PUnit.unit) := (W.asSystem hμ X).inK PUnit.unit
   have heXs : K.Strong eX.symm.toEmbedding := strong_of_equiv K eX.symm hXm
   have heXc : ∀ a, eX.symm (C.copy X a) = B.copy a := fun a => by
@@ -75,7 +77,7 @@ theorem infra_10_6_unique_amalg (K : AbstractElementaryClass.{u}) [CategoricalUn
         copy := g.comp B.copy
         copy_strong := K.strong_trans _ _ B.copy_strong hg
         hasDiagram := D.Delta_strong B.M N B.copy g hBm hN hg B.hasDiagram }
-    obtain ⟨Y, e, he⟩ := honto μ hμ PN hN (hc.trans hBc)
+    obtain ⟨Y, e, he⟩ := (honto μ hμ PN hN (hc.trans hBc)).mp (hBD.map g hg (fun _ => rfl))
     have hes : K.Strong e.toEmbedding := strong_of_equiv K e hN
     let F : SystemArrow K oneVertexShape (W.asSystem hμ X) (W.asSystem hμ Y) :=
       ⟨fun _ => e.toEmbedding.comp (g.comp eX.symm.toEmbedding),

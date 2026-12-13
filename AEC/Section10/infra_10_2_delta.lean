@@ -5,7 +5,8 @@ public import AEC.Section10.ResultsSupport
 /-!
 # Hole tip `infra_10_2_delta`
 
-The stabilized diagram `Δ` of a fixed enumeration of `M₀`.
+The legacy strong-copy invariant used by `MinimalData`. The full stabilized diagram is
+chosen separately in the named construction of `infra_10_6_scheme`.
 -/
 
 @[expose] public section
@@ -19,7 +20,7 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-/-- Place an enumeration of `M₀` in an order presentation and record its stabilized diagram. -/
+/-- Supply copy invariance, not the full enumeration diagram selected in Proposition 10.6. -/
 theorem infra_10_2_delta (K : AbstractElementaryClass.{u}) (M0 : Model K.τ) (hM : K.Mem M0) :
     ∃ Delta : (M : Model K.τ) → Language.Embedding K.τ M0.carrier M.carrier → Prop,
       Delta M0 (Language.Embedding.refl K.τ M0.carrier) ∧

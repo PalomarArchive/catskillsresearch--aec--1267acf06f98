@@ -46,6 +46,7 @@ theorem infra_10_6_pB_lift_section (K : AbstractElementaryClass.{u}) [Categorica
         TupleOver.SectionRestrictOf f q' r er ∧ SameGaloisType q r (e.trans er.symm) (Equiv.refl r.idx) := by
   classical
   intro μ ν hμ hν B B' f hf q q' e hsing hqν hq'ν hq hq' hqx hq'x
+  have hBD := hPS.realizesDiagram B
   obtain ⟨hcl, hperm, honto, hdg⟩ := hPS
   have hμc : LamClosedLevel K μ := hcl μ hμ
   have hinf : ℵ₀ ≤ μ := hμc.1.le
@@ -88,7 +89,7 @@ theorem infra_10_6_pB_lift_section (K : AbstractElementaryClass.{u}) [Categorica
       copy := jB.comp (C.copy B)
       copy_strong := K.strong_trans _ _ (C.strong B) hjB
       hasDiagram := D.Delta_strong _ Sm (C.copy B) jB hBm hSm hjB (C.delta B) }
-  obtain ⟨X, ee, hee⟩ := honto _ hμ P hSm hSmc
+  obtain ⟨X, ee, hee⟩ := (honto _ hμ P hSm hSmc).mp (hBD.map jB hjB (fun _ => rfl))
   have hee_s : K.Strong ee.toEmbedding := strong_of_equiv K ee hSm
   have hXm : K.Mem ((W.asSystem hμ X).obj PUnit.unit) := (W.asSystem hμ X).inK PUnit.unit
   have hees : K.Strong ee.symm.toEmbedding := strong_of_equiv K ee.symm hXm

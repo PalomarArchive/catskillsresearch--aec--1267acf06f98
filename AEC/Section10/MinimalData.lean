@@ -44,20 +44,15 @@ structure MinimalData (K : AbstractElementaryClass.{u}) where
     ∃ (N : Model K.τ) (h1 : Language.Embedding K.τ N1.carrier N.carrier)
       (h2 : Language.Embedding K.τ N2.carrier N.carrier),
       K.Mem N ∧ K.Strong h1 ∧ K.Strong h2 ∧ h1 a1 = h2 a2 ∧ ∀ x, h1 (g1 x) = h2 (g2 x)
-  /-- The stabilized diagram `Δ` of a fixed enumeration of `M₀`. -/
+  /-- Legacy strong-copy invariant. These fields do not specify the full stabilized diagram
+  of an enumeration in a chosen larger host; that is `PointedCopies.RealizesDiagram`. -/
   Delta : (M : Model K.τ) → Language.Embedding K.τ M0.carrier M.carrier → Prop
   Delta_base : Delta M0 (Language.Embedding.refl K.τ M0.carrier)
-  /-- `Δ` is a diagram of the enumeration, so strong embeddings retain it (aec.tex 4140: "The
-  enumeration of its distinguished M₀ retains the fixed stabilized diagram ∆ under the strong
-  colimit embeddings"; Proposition 10.6, aec.tex 4066: arrows of pointed models are strong
-  embeddings preserving the copy). -/
+  /-- Strong maps preserve the legacy copy invariant. -/
   Delta_strong : ∀ (M N : Model K.τ) (c : Language.Embedding K.τ M0.carrier M.carrier)
     (g : Language.Embedding K.τ M.carrier N.carrier), K.Mem M → K.Mem N → K.Strong g →
     Delta M c → Delta N (g.comp c)
-  /-- `Δ` restricts to strong submodels containing the copy: Corollary 10.10's proof, aec.tex
-  4157 "The point diagram restricts correctly to them"; `Δ` is the stabilized diagram of the
-  enumeration (4064), and stabilized diagrams have "restriction compatibility, and preservation
-  under strong maps" (aec.tex 2190, Proposition 4.2). -/
+  /-- Strong maps reflect the legacy copy invariant. -/
   Delta_reflect : ∀ (N M : Model K.τ) (c : Language.Embedding K.τ M0.carrier N.carrier)
     (i : Language.Embedding K.τ N.carrier M.carrier), K.Strong i →
     Delta M (i.comp c) → Delta N c

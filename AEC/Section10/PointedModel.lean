@@ -11,8 +11,9 @@ universe u
 
 open FirstOrder
 
-/-- **Proposition 10.6.** A pointed model is a model with a distinguished strong copy of `M₀`
-whose enumeration has the fixed diagram `Δ`. -/
+/-- A model with a distinguished strong copy of `M₀` and the legacy `D.Delta` invariant.
+Membership in Proposition 10.6's fixed-diagram scheme additionally requires
+`PointedCopies.RealizesDiagram`, defined in `ResultsSupport`. -/
 structure PointedModel (K : AbstractElementaryClass.{u}) (D : MinimalData K) where
   M : Model K.τ
   copy : Language.Embedding K.τ D.M0.carrier M.carrier

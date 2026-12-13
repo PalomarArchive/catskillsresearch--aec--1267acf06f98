@@ -32,6 +32,7 @@ theorem infra_10_6_pB_exist (K : AbstractElementaryClass.{u}) [CategoricalUnboun
         q.ν = μ ∧ Nonempty (q.idx ≃ PUnit.{u + 1}) ∧ q.NonAlg ∧ q.ExtendsP0 D C) := by
   classical
   intro μ hμ B
+  have hBD := hPS.realizesDiagram B
   obtain ⟨hcl, hperm, honto, -⟩ := hPS
   have hBm : K.Mem ((W.asSystem hμ B).obj PUnit.unit) := (W.asSystem hμ B).inK PUnit.unit
   -- a realization of `p₀` outside the vertex of `B`, at B's level
@@ -43,7 +44,7 @@ theorem infra_10_6_pB_exist (K : AbstractElementaryClass.{u}) [CategoricalUnboun
       copy := g.comp (C.copy B)
       copy_strong := K.strong_trans _ _ (C.strong B) hg
       hasDiagram := D.Delta_strong _ H (C.copy B) g hBm hH hg (C.delta B) }
-  obtain ⟨X, ee, hee⟩ := honto _ hμ P hH hHc
+  obtain ⟨X, ee, hee⟩ := (honto _ hμ P hH hHc).mp (hBD.map g hg (fun _ => rfl))
   have hee_s : K.Strong ee.toEmbedding := strong_of_equiv K ee hH
   let f : SystemArrow K oneVertexShape (W.asSystem hμ B) (W.asSystem hμ X) :=
     ⟨fun _ => ee.toEmbedding.comp g, fun _ => K.strong_trans _ _ hg hee_s, fun hs => hs.elim⟩

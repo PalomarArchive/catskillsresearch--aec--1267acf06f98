@@ -38,6 +38,80 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
+/-- The base-change comparison at a specified closed level. The proof uses the underlying
+models and their actual common copy, not membership in one fixed-diagram scheme. -/
+theorem infra_10_7_same_type_at (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
+    (μ : Cardinal.{u})
+    (hcl : ClosedLevel K (singleModelData_of_categorical K).E
+      (singleModelData_of_categorical K).D (singleModelData_of_categorical K).g μ)
+    (hlt : D.lam0 < μ) :
+    ∀ (B : PointedModel K D) (N : Model K.τ)
+        (g : Language.Embedding K.τ B.M.carrier N.carrier),
+        Model.card B.M = μ → K.Mem B.M → K.Mem N → K.Strong g → Model.card N = Model.card B.M →
+        ∀ xs : List N.carrier, (∀ x ∈ xs, InPointSet D N (g.comp B.copy) x) →
+          (∀ F : List B.M.carrier, FiniteIndependent D B.M B.copy F →
+              FiniteIndependent D N (g.comp B.copy) (F.map g ++ xs)) →
+        ∀ (N₀ : Model K.τ) (g₀ : Language.Embedding K.τ B.M.carrier N₀.carrier)
+          (ys : List N₀.carrier),
+          K.Mem N₀ → K.Strong g₀ → Model.card N₀ = Model.card B.M → ys.length = xs.length →
+          (∀ y ∈ ys, D.realizes N₀ (g₀.comp B.copy) y) →
+          (∀ i : Fin ys.length,
+            ∃ (M' : Model K.τ) (k : Language.Embedding K.τ M'.carrier N₀.carrier)
+              (b : Language.Embedding K.τ B.M.carrier M'.carrier),
+              K.Mem M' ∧ K.Strong k ∧ K.Strong b ∧ (∀ x, k (b x) = g₀ x) ∧
+              (∀ j : Fin ys.length, j < i → ∃ y, k y = ys.get j) ∧
+              ∀ y, k y ≠ ys.get i) →
+          ∃ (N' : Model K.τ) (h : Language.Embedding K.τ N.carrier N'.carrier)
+            (h₀ : Language.Embedding K.τ N₀.carrier N'.carrier),
+            K.Mem N' ∧ K.Strong h ∧ K.Strong h₀ ∧ (∀ x, h (g x) = h₀ (g₀ x)) ∧
+            xs.map h = ys.map h₀ := by
+  intro B N g hμ hB hN hg hNc xs hpts hindep N₀ g₀ ys hN₀ hg₀ hcN₀ hlen hreal hwit
+  have hcardB : D.lam0 < Model.card B.M := hμ ▸ hlt
+  have hBc : ∀ ρ, aleph0 ≤ ρ → ρ < μ →
+      (singleModelData_of_categorical K).D.t ρ ≤ Model.card B.M :=
+    fun ρ h0 hρ => hμ ▸ (hcl.t_lt h0 hρ).le
+  have hBl : ∀ ρ, aleph0 ≤ ρ → ρ < D.lam0 →
+      (singleModelData_of_categorical K).D.t ρ ≤ Model.card B.M :=
+    fun ρ h0 hρ => (hD0.closedLevel.t_lt h0 hρ).le.trans hcardB.le
+  -- the uniform comparison size fits below λ₀ (aec.tex 4078)
+  have hls : aleph0 ≤ ls K := (isLSBound_ls K).1
+  have hsz : (singleModelData_of_categorical K).g aleph0 + ls K < D.lam0 :=
+    Cardinal.add_lt_of_lt (hD0.1.le) (hD0.closedLevel.g_lt le_rfl hD0.1) hD0.closedLevel.ls_lt
+  have hθl : Order.succ ((singleModelData_of_categorical K).g aleph0 + ls K) < D.lam0 := by
+    obtain ⟨ℓ, -, h1, h2⟩ := hD0.2.2.2 _ hsz
+    exact (Order.succ_le_of_lt h1).trans_lt h2
+  have hθreg : (Order.succ ((singleModelData_of_categorical K).g aleph0 + ls K)).IsRegular :=
+    Cardinal.isRegular_succ (hls.trans le_add_self)
+  have htest : ∀ (β : Type u), #β ≤ (singleModelData_of_categorical K).g aleph0 + ls K →
+      ∀ Z : β → B.M.carrier, JointAgree (singleModelData_of_categorical K).D D.lam0 xs.get
+        (ys.get ∘ Fin.cast hlen.symm) (g ∘ Z) (g₀ ∘ Z) := by
+    intro β hβ Z
+    have hβθ : #β < Order.succ ((singleModelData_of_categorical K).g aleph0 + ls K) :=
+      hβ.trans_lt (Order.lt_succ _)
+    obtain ⟨x, hx, hagree, hindx⟩ := infra_10_7_st_copies K D hD hD0 hls0 μ hcl hlt
+      B N g hμ hB hN hg xs hpts hindep β Z _ hθreg hβθ hθl
+    obtain ⟨Ns, s, fs, xN, A, a, fa, Aθ, aθ, hNs, hs, hfs, hNsc, hsc, hsZ, hZin, hxN, hA, hac, hbot,
+      hmono, hlim, hAθ, haθ, hAθr, hin, hfree⟩ :=
+      infra_10_7_st_chain K D hD hD0 hls0 B hB hcardB β Z _ hθreg hβθ hθl x hindx
+    obtain ⟨j, hj⟩ := infra_10_7_st_local K D hD hD0 hls0 B hB hcardB β Z _ hθreg hβθ hθl x
+      Ns s fs xN A a fa Aθ aθ hNs hs hfs hNsc hsc hsZ hZin hxN hA hac hbot hmono hlim hAθ haθ hAθr
+      hin hfree
+    have hk := infra_10_7_st_known K D hD hD0 hls0 B hB N₀ g₀ ys hN₀ hg₀ hreal hwit β Z
+      (hβ.trans hsz.le)
+    have hu := infra_10_7_st_uniq K D hD hD0 hls0 μ hcl B hμ hB B.M N₀
+      (Language.Embedding.refl K.τ B.M.carrier) g₀ hB hN₀ (K.strong_refl _ hB) hg₀ (x j) ys
+      xs.length (hx j) hlen β Z hj hk
+    have hc := hagree j
+    exact JointAgree.trans hB hBl hc.symm hu
+  obtain ⟨N', h, h₀, hN', hh, hh₀, -, hcomm, hmap⟩ :=
+    infra_10_7_st_testing_level K D hD0 μ hcl B.M N N₀ hμ (hNc.trans hμ) (hcN₀.trans hμ) hB g g₀ hN hN₀ hg hg₀ xs.length
+      xs.get (ys.get ∘ Fin.cast hlen.symm) htest
+  refine ⟨N', h, h₀, hN', hh, hh₀, hcomm, ?_⟩
+  apply List.ext_get (by simp [hlen])
+  intro i h1 h2
+  simpa using hmap ⟨i, by simpa using h1⟩
+
 theorem infra_10_7_same_type (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
     (W : WorkingScheme K oneVertexShape.{u}) (hW : IsWorkingPackage W)
@@ -68,53 +142,9 @@ theorem infra_10_7_same_type (K : AbstractElementaryClass.{u}) [CategoricalUnbou
             xs.map h = ys.map h₀ := by
   obtain ⟨T, hT, hTsup, hTc⟩ := infra_10_7_st_tail K D hD hD0 hls0 W hlev hT5
   refine ⟨Order.succ D.lam0, Order.lt_succ D.lam0, T, hT, hTsup, ?_⟩
-  intro B N g hBW hB hN hg hNc xs hpts hindep N₀ g₀ ys hN₀ hg₀ hcN₀ hlen hreal hwit
-  obtain ⟨μ, hμW, hμT, -, hμ⟩ := hBW.card_eq
-  obtain ⟨hcl, hlt⟩ := hTc μ hμT
-  have hcardB : D.lam0 < Model.card B.M := hμ ▸ hlt
-  have hBc : ∀ ρ, aleph0 ≤ ρ → ρ < μ →
-      (singleModelData_of_categorical K).D.t ρ ≤ Model.card B.M :=
-    fun ρ h0 hρ => hμ ▸ (hcl.t_lt h0 hρ).le
-  have hBl : ∀ ρ, aleph0 ≤ ρ → ρ < D.lam0 →
-      (singleModelData_of_categorical K).D.t ρ ≤ Model.card B.M :=
-    fun ρ h0 hρ => (hD0.closedLevel.t_lt h0 hρ).le.trans hcardB.le
-  -- the uniform comparison size fits below λ₀ (aec.tex 4078)
-  have hls : aleph0 ≤ ls K := (isLSBound_ls K).1
-  have hsz : (singleModelData_of_categorical K).g aleph0 + ls K < D.lam0 :=
-    Cardinal.add_lt_of_lt (hD0.1.le) (hD0.closedLevel.g_lt le_rfl hD0.1) hD0.closedLevel.ls_lt
-  have hθl : Order.succ ((singleModelData_of_categorical K).g aleph0 + ls K) < D.lam0 := by
-    obtain ⟨ℓ, -, h1, h2⟩ := hD0.2.2.2 _ hsz
-    exact (Order.succ_le_of_lt h1).trans_lt h2
-  have hθreg : (Order.succ ((singleModelData_of_categorical K).g aleph0 + ls K)).IsRegular :=
-    Cardinal.isRegular_succ (hls.trans le_add_self)
-  have htest : ∀ (β : Type u), #β ≤ (singleModelData_of_categorical K).g aleph0 + ls K →
-      ∀ Z : β → B.M.carrier, JointAgree (singleModelData_of_categorical K).D D.lam0 xs.get
-        (ys.get ∘ Fin.cast hlen.symm) (g ∘ Z) (g₀ ∘ Z) := by
-    intro β hβ Z
-    have hβθ : #β < Order.succ ((singleModelData_of_categorical K).g aleph0 + ls K) :=
-      hβ.trans_lt (Order.lt_succ _)
-    obtain ⟨x, hx, hagree, hindx⟩ := infra_10_7_st_copies K D hD hD0 hls0 W hW C T
-      (Order.succ D.lam0) hTc B N g hBW hB hN hg xs hpts hindep β Z _ hθreg hβθ hθl
-    obtain ⟨Ns, s, fs, xN, A, a, fa, Aθ, aθ, hNs, hs, hfs, hNsc, hsc, hsZ, hZin, hxN, hA, hac, hbot,
-      hmono, hlim, hAθ, haθ, hAθr, hin, hfree⟩ :=
-      infra_10_7_st_chain K D hD hD0 hls0 B hB hcardB β Z _ hθreg hβθ hθl x hindx
-    obtain ⟨j, hj⟩ := infra_10_7_st_local K D hD hD0 hls0 B hB hcardB β Z _ hθreg hβθ hθl x
-      Ns s fs xN A a fa Aθ aθ hNs hs hfs hNsc hsc hsZ hZin hxN hA hac hbot hmono hlim hAθ haθ hAθr
-      hin hfree
-    have hk := infra_10_7_st_known K D hD hD0 hls0 B hB N₀ g₀ ys hN₀ hg₀ hreal hwit β Z
-      (hβ.trans hsz.le)
-    have hu := infra_10_7_st_uniq K D hD hD0 hls0 μ hcl B hμ hB B.M N₀
-      (Language.Embedding.refl K.τ B.M.carrier) g₀ hB hN₀ (K.strong_refl _ hB) hg₀ (x j) ys
-      xs.length (hx j) hlen β Z hj hk
-    have hc := hagree j
-    exact JointAgree.trans hB hBl hc.symm hu
-  obtain ⟨N', h, h₀, hN', hh, hh₀, -, hcomm, hmap⟩ :=
-    infra_10_7_st_testing_level K D hD0 μ hcl B.M N N₀ hμ (hNc.trans hμ) (hcN₀.trans hμ) hB g g₀ hN hN₀ hg hg₀ xs.length
-      xs.get (ys.get ∘ Fin.cast hlen.symm) htest
-  refine ⟨N', h, h₀, hN', hh, hh₀, hcomm, ?_⟩
-  apply List.ext_get (by simp [hlen])
-  intro i h1 h2
-  simpa using hmap ⟨i, by simpa using h1⟩
+  intro B N g hBW
+  obtain ⟨μ, -, hμT, -, hμ⟩ := hBW.card_eq
+  exact infra_10_7_same_type_at K D hD hD0 hls0 μ (hTc μ hμT).1 (hTc μ hμT).2 B N g hμ
 
 end
 end AEC

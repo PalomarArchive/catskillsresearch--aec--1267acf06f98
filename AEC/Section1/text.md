@@ -3,11 +3,12 @@
 
 Categoricity asks whether cardinality determines a model up to isomorphism. For abstract elementary classes, the eventual categoricity conjecture predicts that uniqueness in one sufficiently large cardinal forces uniqueness in every cardinal above a uniform threshold. We prove this prediction in ZFC, with the threshold depending only on a bound for the Löwenheim–Skolem number.
 
-**Guide to the formalization.** Section 9 illustrates three distinctions between the manuscript and its Lean formalization:
+**Guide to the formalization.** The following distinctions and domain restrictions matter when comparing the manuscript with its Lean formalization:
 
 - **A claim not yet verified in full.** [Theorem 9.3](../Section9/Theorem_9.3.md) allows any subset of the axes to be retained in its original order. Lean proves the comparison when the newest axis is forgotten; this does not establish it for an arbitrary subset.
 - **Which objects and maps count.** The cubes are built by successive marked increments, not chosen as arbitrary families of faces. In [Definition 9.4](../Section9/BoundaryMap.md) the face maps are arrows of marked schemes: they must carry each prescribed mark to its counterpart. [Lemma 9.5](../Section9/Lemma_9.5.md) compares tuples drawn from several faces at once, including equalities on their overlaps. [Theorem 9.6](../Section9/Theorem_9.6.md) gives maps of both **whole cubes** into a common extension at the same level; [Theorem 9.8](../Section9/Theorem_9.8.md) extends a boundary isomorphism onto the **given target**.
 - **Different proofs of the same conclusions.** For the type claim in [Lemma 9.5](../Section9/Lemma_9.5.md), Lean counts orbits in one larger object rather than in a growing object at the working level. [Lemma 9.7](../Section9/Lemma_9.7.md) then uses that type claim and two sections over a common base to obtain the bounded fixing list, rather than building a second binary tree.
+- **One fixed pointed diagram.** [Proposition 10.6](../Section10/text.md#102-pointed-levels-and-change-of-base) concerns strong copies of the chosen base with one fixed full enumeration diagram, not all strong copies. Lean now states this restriction explicitly; its older copy-invariance predicate did not encode the full diagram. This corrects an overbroad formalization, not the English proposition.
 
 ## 1.1 The statement
 

@@ -66,15 +66,16 @@ private theorem stc_fi_reflect {K : AbstractElementaryClass.{u}} (D : MinimalDat
   exact hI.product N f0 (f.comp g) ys hN hf0 hg' hcardN hface' hmap'
 
 /-- Copies of `x` inside `B` by saturation: `θ` lists in `B` with the joint diagram of `x` with
-`Z`, all together independent over `M₀`. `B` is an object of the pointed scheme at a closed level
-above `λ₀`. -/
+`Z`, all together independent over `M₀`. Only the closed level of the underlying model is
+used; its copy need not belong to a previously chosen fixed-diagram scheme. -/
 theorem infra_10_7_st_copies (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
-    (W : WorkingScheme K oneVertexShape.{u}) (hW : IsWorkingPackage W)
-    (C : PointedCopies D W) (T : Set Cardinal.{u}) (lam : Cardinal.{u})
-    (hT : ∀ μ ∈ T, ClosedLevel K (singleModelData_of_categorical K).E (singleModelData_of_categorical K).D (singleModelData_of_categorical K).g μ ∧ D.lam0 < μ) :
+    (μ : Cardinal.{u})
+    (hcl : ClosedLevel K (singleModelData_of_categorical K).E
+      (singleModelData_of_categorical K).D (singleModelData_of_categorical K).g μ)
+    (hlμ : D.lam0 < μ) :
     ∀ (B : PointedModel K D) (N : Model K.τ) (g : Language.Embedding K.τ B.M.carrier N.carrier),
-      C.IsLargeObject T lam B → K.Mem B.M → K.Mem N → K.Strong g →
+      Model.card B.M = μ → K.Mem B.M → K.Mem N → K.Strong g →
       ∀ xs : List N.carrier, (∀ x ∈ xs, InPointSet D N (g.comp B.copy) x) →
         (∀ F : List B.M.carrier, FiniteIndependent D B.M B.copy F →
           FiniteIndependent D N (g.comp B.copy) (F.map g ++ xs)) →
@@ -86,11 +87,8 @@ theorem infra_10_7_st_copies (K : AbstractElementaryClass.{u}) [CategoricalUnbou
           ∀ l : List θ.ord.ToType, l.Nodup →
             FiniteIndependent D B.M B.copy (l.flatMap x) := by
   classical
-  intro B N g hB hBm hN hg xs hxs hind β Z θ hθ hβ hθl
+  intro B N g hcB hBm hN hg xs hxs hind β Z θ hθ hβ hθl
   set P := singleModelData_of_categorical K
-  obtain ⟨μ, -, hμT, -, hcB⟩ := hB.card_eq
-  have hcl := (hT μ hμT).1
-  have hlμ : D.lam0 < μ := (hT μ hμT).2
   have hμ : μ ∈ P.eligible := ⟨hcl.closure, hcl.ls_lt⟩
   have hinf0 : ℵ₀ ≤ D.lam0 := (isLSBound_ls K).1.trans hls0
   have hθ0 : ℵ₀ ≤ θ := hθ.aleph0_le

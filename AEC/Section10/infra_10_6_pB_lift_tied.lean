@@ -46,6 +46,7 @@ theorem infra_10_6_pB_lift_tied (K : AbstractElementaryClass.{u}) [CategoricalUn
   classical
   intro μ ν hμ hν B B' f hf q q' e hsing hqν hq'ν hq hq' hqx hq'x seq ι Z Z0 hκ hιτ hιμ hmove
   have hPS0 := hPS
+  have hBD := hPS.realizesDiagram B
   obtain ⟨hcl, hperm, honto, hdg⟩ := hPS
   set P := singleModelData_of_categorical K with hPdef
   have hμc : LamClosedLevel K μ := hcl μ hμ
@@ -152,7 +153,7 @@ theorem infra_10_6_pB_lift_tied (K : AbstractElementaryClass.{u}) [CategoricalUn
       copy := m.comp (C.copy B)
       copy_strong := K.strong_trans _ _ (C.strong B) hm'
       hasDiagram := D.Delta_strong _ Hm (C.copy B) m hBm hHm hm' (C.delta B) }
-  obtain ⟨X2, ee, hee⟩ := honto _ hμ PM hHm hHmc
+  obtain ⟨X2, ee, hee⟩ := (honto _ hμ PM hHm hHmc).mp (hBD.map m hm' (fun _ => rfl))
   have hee_s : K.Strong ee.toEmbedding := strong_of_equiv K ee hHm
   have hX2m : K.Mem ((W.asSystem hμ X2).obj PUnit.unit) := (W.asSystem hμ X2).inK PUnit.unit
   let g2 : SystemArrow K oneVertexShape (W.asSystem hμ B) (W.asSystem hμ X2) :=

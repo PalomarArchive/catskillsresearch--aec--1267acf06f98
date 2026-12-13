@@ -240,8 +240,8 @@ def MinimalData.LamClosed {K : AbstractElementaryClass.{u}} [CategoricalUnbounde
   LamClosedLevel K D.lam0
 
 /-- **Proposition 10.6** ("Arrows preserve the indicated copy pointwise"): a choice of the
-distinguished strong copy of `M₀` in every object of a one-vertex scheme, with diagram `Δ`,
-preserved pointwise by permitted arrows (including mixed arrows between levels). -/
+distinguished strong copy of `M₀` in every object of a one-vertex scheme, satisfying the legacy
+copy invariant and preserved pointwise by permitted arrows (including mixed arrows). -/
 structure PointedCopies {K : AbstractElementaryClass.{u}} (D : MinimalData K)
     (W : WorkingScheme K oneVertexShape.{u}) where
   copy : ∀ {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} (X : W.Object μ hμ),
@@ -255,8 +255,7 @@ structure PointedCopies {K : AbstractElementaryClass.{u}} (D : MinimalData K)
     W.permitted (X := X) (Y := Y) f → ∀ a, f.onVertex PUnit.unit (copy X a) = copy Y a
 
 /-- The pointed model carried by an object of a pointed scheme: its single vertex together with
-the indicated strong copy of `M₀` from `C` (Proposition 10.6, "models with a distinguished strong
-copy of `M₀` whose enumeration has diagram `Δ`"). -/
+the indicated strong copy of `M₀` from `C` and its legacy copy invariant. -/
 def PointedCopies.toPointed {K : AbstractElementaryClass.{u}} {D : MinimalData K}
     {W : WorkingScheme K oneVertexShape.{u}} (C : PointedCopies D W)
     {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} (X : W.Object μ hμ) : PointedModel K D where
@@ -264,6 +263,29 @@ def PointedCopies.toPointed {K : AbstractElementaryClass.{u}} {D : MinimalData K
   copy := C.copy X
   copy_strong := C.strong X
   hasDiagram := C.delta X
+
+/-- The whole indicated enumeration has the fixed diagram of the pointed scheme. The
+copy-invariant predicate `MinimalData.Delta` alone does not express this comparison.
+`C.IsPointedScheme` ensures that all the object copies have one common full diagram. -/
+def PointedCopies.RealizesDiagram {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K]
+    {D : MinimalData K} {W : WorkingScheme K oneVertexShape.{u}}
+    (C : PointedCopies D W) (P : PointedModel K D) : Prop :=
+  ∀ μ (hμ : μ ∈ W.eligible) (X : W.Object μ hμ),
+    (singleModelData_of_categorical K).D.SameD
+      ((W.asSystem hμ X).obj PUnit.unit) P.M (C.copy X) P.copy
+
+theorem PointedCopies.RealizesDiagram.map {K : AbstractElementaryClass.{u}}
+    [CategoricalUnbounded K] {D : MinimalData K} {W : WorkingScheme K oneVertexShape.{u}}
+    {C : PointedCopies D W} {P Q : PointedModel K D} (h : C.RealizesDiagram P)
+    (f : Language.Embedding K.τ P.M.carrier Q.M.carrier) (hf : K.Strong f)
+    (hcopy : ∀ a, f (P.copy a) = Q.copy a) : C.RealizesDiagram Q := by
+  intro μ hμ X
+  obtain ⟨hX, hP, hXc, hPc, hd⟩ := h μ hμ X
+  let SD := (singleModelData_of_categorical K).D
+  have hQ : K.Mem Q.M := K.strong_mem_cod f hf
+  have hQc := hPc.trans (Cardinal.mk_le_of_injective f.injective)
+  exact ⟨hX, hQ, hXc, hQc, SD.trans _ hX hP hQ hXc hPc hQc _ _ _ hd
+    (SD.of_strong _ hP hQ hPc hQc P.copy Q.copy f (le_max_right _ _) hf hcopy)⟩
 
 /-- **Proposition 10.7**'s base (aec.tex 4074): "Let B be a pointed model at a sufficiently closed
 level much larger than λ₀". `B` is an object of the pointed scheme of Proposition 10.6 at an
@@ -359,12 +381,17 @@ diagram ∆ form a categorical working scheme. Arrows preserve the indicated cop
    exactly the strong maps preserving the indicated copy pointwise (aec.tex 4066 "Arrows preserve the
    indicated copy pointwise"; in the single-model scheme every strong map is an arrow,
    Proposition 5.6);
-3. every pointed model of size µ is, by a copy-preserving isomorphism, an object at level µ;
+3. a pointed model of size µ is, by a copy-preserving isomorphism, an object at level µ
+   exactly when its full enumeration realizes the fixed diagram (`C.RealizesDiagram`);
 4. the scheme's diagrams are the single-model diagrams with the enumeration of the copy included
    (aec.tex 4068 "The pointed version of the working package follows by reserving its supporting
    positions and including the enumeration in every relevant diagram, as in Proposition 5.7"):
    for lists bounded at both levels, `W.DiagramEq xs ys` is `D.SameD` of `m̄₀ ⊕ xs` and `m̄₀ ⊕ ys`
    (`PointedCopies.pointedList`).
+The fixed-diagram condition in clause 3 is essential: `MinimalData.Delta` records only a
+copy invariant, and its current construction is `True`. It cannot replace equality of the
+full stable diagrams used in Proposition 4.3. This restriction is already in the English
+statement, not an additional hypothesis on the AEC.
 INTERPRETATION (Dec 8), not a repair of the English proof: the paper's uniqueness and lifting
 claims for `p^B` are about this scheme, not about an arbitrary working scheme with copies.
 Clauses 2 (mixed levels) and 4 added Dec 8 (interpretation, not a repair): without 4 the scheme's
@@ -377,13 +404,23 @@ def PointedCopies.IsPointedScheme {K : AbstractElementaryClass.{u}} [Categorical
     (f : SystemArrow K oneVertexShape (W.asSystem hμ X) (W.asSystem hν Y)),
     W.permitted (X := X) (Y := Y) f ↔ ∀ a, f.onVertex PUnit.unit (C.copy X a) = C.copy Y a) ∧
   (∀ μ (hμ : μ ∈ W.eligible) (P : PointedModel K D), K.Mem P.M → Model.card P.M = μ →
-    ∃ (X : W.Object μ hμ) (e : P.M.carrier ≃[K.τ] ((W.asSystem hμ X).obj PUnit.unit).carrier),
-      ∀ a, e (P.copy a) = C.copy X a) ∧
+    (C.RealizesDiagram P ↔
+      ∃ (X : W.Object μ hμ) (e : P.M.carrier ≃[K.τ] ((W.asSystem hμ X).obj PUnit.unit).carrier),
+        ∀ a, e (P.copy a) = C.copy X a)) ∧
   (∀ {α : Type u} μ ν (hμ : μ ∈ W.eligible) (hν : ν ∈ W.eligible) (X : W.Object μ hμ)
     (Y : W.Object ν hν) (xs : α → Occurrence K oneVertexShape (W.asSystem hμ X))
     (ys : α → Occurrence K oneVertexShape (W.asSystem hν Y)), #α < μ → #α < ν →
     (W.DiagramEq (X := X) (Y := Y) xs ys ↔
       (singleModelData_of_categorical K).D.SameD _ _ (C.pointedList X xs) (C.pointedList Y ys)))
+
+theorem PointedCopies.IsPointedScheme.realizesDiagram {K : AbstractElementaryClass.{u}}
+    [CategoricalUnbounded K] {D : MinimalData K} {W : WorkingScheme K oneVertexShape.{u}}
+    {C : PointedCopies D W} (h : C.IsPointedScheme)
+    {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} (X : W.Object μ hμ) :
+    C.RealizesDiagram (C.toPointed X) :=
+  (h.2.2.1 μ hμ (C.toPointed X) ((W.asSystem hμ X).inK PUnit.unit)
+    (W.vertex_card hμ X PUnit.unit)).mpr
+      ⟨X, Language.Equiv.refl K.τ _, fun _ => rfl⟩
 
 /-- Each entry of a tuple over a pointed object `B` realizes `p₀` over the copy of `M₀` carried
 into the host: the tuple extends copies of `p₀`. -/
