@@ -33,10 +33,21 @@ Proof notes:
   boundary list, keep previous assignments fixed, pull target tests back to the source natural
   layout before using uniform testing, and include strong-submodel enumerations for the union
   arrow. No target-side natural-layout assumption is available.
-  In particular, `general_65_testing_wellOrdered_designated` takes two full arrows from the
-  source presentation; using it directly on the boundary images would assume the missing
-  extension. One must first compactify the pulled-back requests over the source's designated
-  term sorts, using arbitrary-parameter compact placement.
+  Direct use of `IsSaturated` only realizes an extension over one already-matched bounded base
+  list; it does not choose one assignment coherent with all bounded tests against the full
+  boundary. The missing step is the uniform compact placement over the source's designated layout.
+  The underlying `NaturalPresentation.natRel.DesignatedTester` is a placement-level property and
+  does not itself require system arrows. Its wrapper
+  `general_65_testing_wellOrdered_designated` does require two full arrows, so it cannot be
+  applied directly here. The intended route is to construct source and target placements from
+  each bounded saturation witness, compactify these requests over the source's designated term
+  sorts, then apply the placement-level tester. The boundary-to-placement translation, including
+  coherent restriction and exact preservation of previous assignments, is not yet formalized.
+  `PlacementRel.compact_designated_agreement` in `Section7/GeneralDesignatedCompactPlacement.lean`
+  now packages the abstract compactification-and-testing step without assuming a source arrow;
+  this theorem still needs concrete Section 9 witnesses for its local placements, restriction
+  coherence, coverage of designated terms by boundary parameters, and transfer back to extensions
+  of the given target.
 * Dimension one is closed by `infra_9_6_one`: Proposition 7.5 extends the upper-layer axis
   mark over the lower boundary arrow, and `Increment.glue` constructs a permitted arrow into the
   given target extending its entire (single-face) boundary.
