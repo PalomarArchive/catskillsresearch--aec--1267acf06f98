@@ -28,6 +28,59 @@ def SchemeProjection.LiftsPrescription {S S' : SystemShape.{u}}
       SameGaloisType t.toProj (r.assign (π.levels hμ) (π.obj X))
         ((e.trans (finCongr h)).trans (r.arity _ _).symm) (Equiv.refl _)
 
+theorem sameGaloisType_vertex {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
+    {base : W.Object μ hμ} {ι : Type u}
+    {t q : TupleOver K S W hμ base} (e : t.idx ≃ ι) (d : q.idx ≃ ι)
+    (h : SameGaloisType t q e d) (i : ι) :
+    (t.val (e.symm i)).1 = (q.val (d.symm i)).1 := by
+  obtain ⟨ρ, hρ, top, f, g, hf, hg, hbase, hval⟩ := h
+  exact congrArg Sigma.fst (hval i)
+
+namespace SchemeProjection
+
+theorem LiftsPrescription.assignmentVertex
+    {K : AbstractElementaryClass.{u}} {S S' : SystemShape.{u}}
+    {W : WorkingScheme K S} {W' : WorkingScheme K S'}
+    {π : SchemeProjection W W'} {p : StationaryPrescription K S W}
+    {r : StationaryPrescription K S' W'} (lift : π.LiftsPrescription p r)
+    {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} (X : W.Object μ hμ) (i : Fin p.n) :
+    ((p.assign hμ X).val ((p.arity hμ X).symm i)).1 =
+      π.vmap ((r.assign (π.levels hμ) (π.obj X)).val
+        ((r.arity (π.levels hμ) (π.obj X)).symm (finCongr (Classical.choose lift) i))).1 := by
+  obtain ⟨hn, hLift⟩ := lift
+  obtain ⟨t, e, ht, hFull, hProj⟩ := hLift μ hμ X
+  let pidx := (p.arity hμ X).symm i
+  let ridx := (r.arity (π.levels hμ) (π.obj X)).symm (finCongr hn i)
+  let j : t.idx := e.symm i
+  have hjFull : (e.trans (p.arity hμ X).symm).symm pidx = j := by
+    simp [pidx, j]
+  have hjProj :
+      ((e.trans (finCongr hn)).trans (r.arity (π.levels hμ) (π.obj X)).symm).symm ridx = j := by
+    simp [ridx, j]
+  have h1 := sameGaloisType_vertex (t := t.toFull) (q := p.assign hμ X)
+    (e.trans (p.arity hμ X).symm) (Equiv.refl _) hFull pidx
+  have h2 := sameGaloisType_vertex (t := t.toProj)
+    (q := r.assign (π.levels hμ) (π.obj X))
+    ((e.trans (finCongr hn)).trans (r.arity (π.levels hμ) (π.obj X)).symm)
+    (Equiv.refl _) hProj ridx
+  change ((p.assign hμ X).val ((p.arity hμ X).symm i)).1 =
+    π.vmap ((r.assign (π.levels hμ) (π.obj X)).val
+      ((r.arity (π.levels hμ) (π.obj X)).symm (finCongr hn i))).1
+  calc
+    _ = (t.toFull.val j).1 := by
+      rw [← hjFull]
+      exact h1.symm
+    _ = π.vmap ((t.toProj.val j).1) := by rfl
+    _ = π.vmap ((r.assign (π.levels hμ) (π.obj X)).val
+        ((r.arity (π.levels hμ) (π.obj X)).symm (finCongr hn i))).1 := by
+      change π.vmap ((t.toProj.val j).1) =
+        π.vmap ((r.assign (π.levels hμ) (π.obj X)).val ridx).1
+      rw [← hjProj]
+      exact congrArg π.vmap h2
+
+end SchemeProjection
+
 namespace CubeScheme
 
 variable {n : ℕ} {C : CubeScheme K n} {D : CubeScheme K (n + 1)}
@@ -396,6 +449,75 @@ inductive IteratedIncrement (W : WorkingScheme K oneVertexShape)
       (step : Increment C D p) (lift : step.lower.toSchemeProjection.LiftsPrescription q p)
       (iso : q.CommutesWithIso) (tied : q.TiedAlongGeneral) :
       IteratedIncrement W r (n + 1) D q
+
+theorem IteratedIncrement.assignment_vertex_empty
+    {W : WorkingScheme K oneVertexShape} {r : StationaryPrescription K _ W}
+    {n : ℕ} {C : CubeScheme K n} {p : StationaryPrescription K _ C.W}
+    (it : IteratedIncrement W r n C p) :
+    ∀ μ (hμ : μ ∈ C.W.eligible) (X : C.W.Object μ hμ) (i : Fin p.n),
+      ((p.assign hμ X).val ((p.arity hμ X).symm i)).1 = ⟨∅⟩ := by
+  induction it with
+  | zero root lift iso tied =>
+    intro μ hμ X i
+    have hv := SchemeProjection.LiftsPrescription.assignmentVertex lift X i
+    have hroot :
+        ((r.assign (root.levels hμ) (root.obj X)).val
+          ((r.arity (root.levels hμ) (root.obj X)).symm
+            (finCongr (Classical.choose lift) i))).1 = PUnit.unit :=
+      Subsingleton.elim _ _
+    rw [hroot] at hv
+    have hzero : root.vmap PUnit.unit = (⟨∅⟩ : (cubeShape.{u} 0).Vertex) :=
+      ULift.ext (Set.eq_empty_of_isEmpty _)
+    exact hv.trans hzero
+  | succ prev working step lift iso tied ih =>
+    intro μ hμ X i
+    have hv := SchemeProjection.LiftsPrescription.assignmentVertex lift X i
+    have hprev := ih μ (step.lower.levels hμ) (step.lower.obj X)
+      (finCongr (Classical.choose lift) i)
+    rw [hprev] at hv
+    have hzero : step.lower.vmap ⟨∅⟩ = ⟨∅⟩ := by
+      apply ULift.ext
+      rw [step.lower.face]
+      simp [layerFace]
+    exact hv.trans hzero
+
+theorem Increment.axisMark_vertex
+    {W : WorkingScheme K oneVertexShape} {r : StationaryPrescription K _ W}
+    {n : ℕ} {C : CubeScheme K n} {p : StationaryPrescription K _ C.W}
+    {D : CubeScheme K (n + 1)} (it : IteratedIncrement W r n C p)
+    (step : Increment C D p) {μ : Cardinal.{u}} {hμ : μ ∈ D.W.eligible}
+    (A : D.W.Object μ hμ) (i : Fin p.n) :
+    (step.upper.pullOcc A ((step.axis A).mark ((p.arity (step.lower.levels hμ)
+      (step.lower.obj A)).symm i))).1.down = {Fin.last n} := by
+  let m := step.axis A
+  let j := (p.arity (step.lower.levels hμ) (step.lower.obj A)).symm i
+  have htype := sameGaloisType_vertex
+    (t := AEC.asTuple m.incl m.permitted m.mark)
+    (q := p.assign (step.lower.levels hμ) (step.lower.obj A))
+    (Equiv.refl _) (Equiv.refl _) m.realizes j
+  have hroot := it.assignment_vertex_empty μ (step.lower.levels hμ)
+    (step.lower.obj A) i
+  have htype' : (m.mark j).1 =
+      ((p.assign (step.lower.levels hμ) (step.lower.obj A)).val j).1 := by
+    change (m.mark j).1 = ((p.assign (step.lower.levels hμ) (step.lower.obj A)).val j).1 at htype
+    exact htype
+  have hroot' :
+      ((p.assign (step.lower.levels hμ) (step.lower.obj A)).val j).1 = ⟨∅⟩ := by
+    simpa [j] using hroot
+  have hvertex : (m.mark j).1 = (⟨∅⟩ : (cubeShape.{u} n).Vertex) := by
+    exact htype'.trans hroot'
+  change (step.upper.vmap ⟨(m.mark j).1.down⟩).down = {Fin.last n}
+  rw [step.upper.face]
+  rw [hvertex]
+  simp [layerFace]
+
+theorem IsProper.fin_last_singleton (n : ℕ) (hn : 0 < n) :
+    IsProper ({Fin.last n} : Set (Fin (n + 1))) := by
+  intro h
+  have hmem : Fin.castSucc (⟨0, hn⟩ : Fin n) ∈ ({Fin.last n} : Set (Fin (n + 1))) := by
+    rw [h]
+    simp
+  exact Fin.castSucc_ne_last _ (Set.mem_singleton_iff.mp hmem)
 
 end CubeScheme
 

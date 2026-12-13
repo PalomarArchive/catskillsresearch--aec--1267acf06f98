@@ -229,6 +229,48 @@ theorem upper_preservesMarks (step : Increment C D p) {μ} {hμ : μ ∈ D.W.eli
   obtain ⟨hl, hd⟩ := hτ ⟨i.1, (hiff J i.1).2 i.2⟩
   exact ⟨hl, hd⟩
 
+theorem axisMark_boundary_map
+    {W : WorkingScheme K oneVertexShape} {r : StationaryPrescription K _ W}
+    {n : ℕ} {C : CubeScheme K n} {p : StationaryPrescription K _ C.W}
+    {D : CubeScheme K (n + 1)} (it : CubeScheme.IteratedIncrement W r n C p)
+    (step : Increment C D p) (hD : D.IsMarked)
+    {μ : Cardinal.{u}} {hμ : μ ∈ D.W.eligible} (J Kf : D.W.Object μ hμ)
+    (h : BoundaryMap K (D.faces hμ J) (D.faces hμ Kf))
+    (hm : h.PreservesMarks D) (hn : 0 < n) (i : Fin p.n) :
+    (let jJ := (p.arity (step.lower.levels hμ) (step.lower.obj J)).symm i
+     let jK := (p.arity (step.lower.levels hμ) (step.lower.obj Kf)).symm i
+     let dJ := (step.markIdx J).symm (.inr (.inr jJ))
+     let dK := (step.markIdx Kf).symm (.inr (.inr jK))
+     ∃ hs : IsProper (D.markData.dat J dJ).1.down,
+       D.boundaryOcc Kf _ (h.onFace hs (D.markData.dat J dJ).2) =
+         D.markData.dat Kf dK) := by
+  dsimp only
+  let jJ := (p.arity (step.lower.levels hμ) (step.lower.obj J)).symm i
+  let jK := (p.arity (step.lower.levels hμ) (step.lower.obj Kf)).symm i
+  let dJ := (step.markIdx J).symm (.inr (.inr jJ))
+  let dK := (step.markIdx Kf).symm (.inr (.inr jK))
+  have hvJ : (D.markData.dat J dJ).1.down = {Fin.last n} := by
+    rw [(step.mark_axis J jJ).1]
+    exact step.axisMark_vertex it J i
+  have hproperJ : IsProper (D.markData.dat J dJ).1.down := by
+    rw [hvJ]
+    exact CubeScheme.IsProper.fin_last_singleton n hn
+  let idxJ : D.ProperMarkIdx J := ⟨dJ, hproperJ⟩
+  obtain ⟨σ, hσ⟩ := hm
+  have hlabels : D.markData.lab Kf (σ idxJ).1 = D.markData.lab Kf dK := by
+    calc
+      _ = D.markData.lab J dJ := (hσ idxJ).1
+      _ = step.markLabel (.inr (.inr i)) := by
+        simpa [dJ, jJ] using (step.mark_axis J jJ).2
+      _ = D.markData.lab Kf dK := by
+        simpa [dK, jK] using (step.mark_axis Kf jK).2.symm
+  have hidx : (σ idxJ).1 = dK :=
+    hD.label_injective Kf hlabels
+  have hocc := (hσ idxJ).2
+  rw [hidx] at hocc
+  refine ⟨hproperJ, ?_⟩
+  simpa [dJ, dK] using hocc
+
 /-- A layer arrow that matches `f` vertexwise carries pulled-back occurrences along `f`. -/
 theorem _root_.AEC.CubeScheme.Layer.mapOcc_pullOcc {upper : Bool} (L : Layer D C upper)
     {μ ν : Cardinal.{u}} {hμ : μ ∈ D.W.eligible} {hν : ν ∈ D.W.eligible}

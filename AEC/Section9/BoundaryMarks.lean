@@ -1,6 +1,7 @@
 module
 
 public import AEC.Section9.CubeScheme
+public import AEC.Section8.FixedPrefixPresentation
 
 /-!
 # Mark-preserving boundary maps (Definition 9.4, Section 9 arrow convention)
@@ -48,6 +49,16 @@ def BoundaryMap.PreservesMarks (C : CubeScheme K n) {μ : Cardinal.{u}} {hμ : �
   ∃ σ : C.ProperMarkIdx J ≃ C.ProperMarkIdx Kf, ∀ i,
     C.markData.lab Kf (σ i).1 = C.markData.lab J i.1 ∧
       C.boundaryOcc Kf _ (h.onFace i.2 (C.markData.dat J i.1).2) = C.markData.dat Kf (σ i).1
+
+theorem CubeScheme.IsMarked.label_injective {C : CubeScheme K n} (hC : C.IsMarked)
+    {μ : Cardinal.{u}} {hμ : μ ∈ C.W.eligible} (X : C.W.Object μ hμ) :
+    Function.Injective (C.markData.lab X) := by
+  obtain ⟨ι, l, hl, labels⟩ := DDFixedPres.objectLabels hC.ddFixed hC.arrows
+  obtain ⟨e, he⟩ := labels X
+  intro i j hij
+  apply e.injective
+  apply hl
+  rw [← he i, hij, he j]
 
 /-- The mark clause is necessary for Theorem 9.6: if `toJ`, `toK` preserve the specified
 distinguished data and `toJ` restricts to `toK ∘ h` on every proper projection, then `h`

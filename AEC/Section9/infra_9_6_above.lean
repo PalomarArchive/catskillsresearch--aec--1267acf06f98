@@ -1,6 +1,7 @@
 module
 
 public import AEC.Section9.ResultsSupport
+public import AEC.Section9.infra_9_6_zero
 
 /-!
 - result: Theorem 9.6 (Amalgamated boundary completion)
@@ -20,6 +21,19 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
+/-- **Theorem 9.6, same-level marked boundary completion (hole tip).**
+
+Proof notes:
+* Dimension zero is closed by `infra_9_6_zero`, using the empty boundary and categoricity.
+* For positive dimension, completion must be proved in the same induction as joint boundary
+  preservation: the successor step may use completion only at the preceding dimension. Calling
+  the open 9.5 theorem at the same dimension would be circular.
+* The remaining placement construction must preserve condition (C) against every bounded source
+  boundary list, keep previous assignments fixed, pull target tests back to the source natural
+  layout before using uniform testing, and include strong-submodel enumerations for the union
+  arrow. No target-side natural-layout assumption is available.
+* Current status (Dec 12): the zero-dimensional branch below is proved; every positive dimension
+  remains open. -/
 theorem infra_9_6_above (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] (n : ℕ) (C : CubeScheme K n)
     (hC : C.IsMarked) {B : SingleModelData K} {r : StationaryPrescription K _ B.scheme}
     {p : StationaryPrescription K _ C.W} (hIter : CubeScheme.IteratedIncrement B.scheme r n C p) :
@@ -32,7 +46,13 @@ theorem infra_9_6_above (K : AbstractElementaryClass.{u}) [CategoricalUnbounded 
           C.W.permitted (X := J) (Y := Star) toJ ∧ C.W.permitted (X := Kf) (Y := Star) toK ∧
           ∀ (s : Set (Fin n)) (hs : IsProper s) (x : ((C.faces _ J).obj s).carrier),
             toJ.onVertex ⟨s⟩ x = toK.onVertex ⟨s⟩ (h.onFace hs x) := by
-  sorry
+  refine ⟨C.W.eligible, ⟨fun _ h => h, hC.eligible.2.1⟩, ?_⟩
+  intro μ hμ J Kf h hm
+  cases n with
+  | zero =>
+    exact infra_9_6_zero K C hIter μ hμ J Kf h
+  | succ n =>
+    sorry
 
 end
 end AEC
