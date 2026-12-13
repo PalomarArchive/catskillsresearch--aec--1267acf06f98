@@ -31,6 +31,13 @@ rev = "v4.36.0-rc2"
 [[lean_lib]]
 name = "AEC"
 
+# Opt-in Palomar statement and solution modules: lake build Challenge Solution
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
 # Standalone hole extracts (todo/<name>.lean). Not a default target: build one with
 #   lake build todo.<name>
 [[lean_lib]]
