@@ -5,6 +5,22 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "NamedChainAt.axis_distinct": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "NamedChainAt.extend": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "NamedChainAt.points": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "NatRel.exists_placedTester": [
    "propext",
    "Classical.choice",
@@ -1040,6 +1056,12 @@
   ],
   "infra_10_9_iso_preserves_points": [
    "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_10_9_named_chain": [
+   "propext",
+   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6850,6 +6872,12 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_9_3_retained_objects": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_9_3_succ": [
    "propext",
    "Classical.choice",
@@ -7533,9 +7561,12 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-13T23:12:12Z",
+ "generated": "2026-12-13T23:51:54Z",
  "kinds": {
   "AllDominated.append": "theorem",
+  "NamedChainAt.axis_distinct": "theorem",
+  "NamedChainAt.extend": "theorem",
+  "NamedChainAt.points": "theorem",
   "NatRel.exists_placedTester": "theorem",
   "NaturalPresentation.exists_adm_hull": "theorem",
   "NaturalPresentation.exists_ext": "theorem",
@@ -7741,6 +7772,7 @@
   "infra_10_9_direct_limit": "theorem",
   "infra_10_9_faces": "theorem",
   "infra_10_9_iso_preserves_points": "theorem",
+  "infra_10_9_named_chain": "theorem",
   "infra_10_9_remaining": "theorem",
   "infra_10_9_tower": "theorem",
   "infra_11_10_assemble": "theorem",
@@ -8893,6 +8925,7 @@
   "infra_9_2_remaining": "theorem",
   "infra_9_3_assemble": "theorem",
   "infra_9_3_remaining": "theorem",
+  "infra_9_3_retained_objects": "theorem",
   "infra_9_3_succ": "theorem",
   "infra_9_3_zero": "theorem",
   "infra_9_5_9_6_paired": "theorem",

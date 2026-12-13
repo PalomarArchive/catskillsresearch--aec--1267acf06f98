@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-13T23:12:12Z\
-**`sorry` tokens in `AEC/`:** 17 · 8 open · 21 blocked · 0 idk · 1777 done + 59 provisional · 1865 nodes.
+**Updated:** 2026-12-13T23:51:54Z\
+**`sorry` tokens in `AEC/`:** 18 · 9 open · 21 blocked · 0 idk · 1779 done + 61 provisional · 1870 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,13 +18,14 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_10_9_coherent` | open | provisional |
+| `infra_10_9_cube_level_exists` | open | provisional |
+| `NamedChainAt.points` | done | provisional |
 
 ## Open now
 
 | Node | Kind | Label | File | Start here | Blocked by |
 |---|---|---|---|---|---|
-| `infra_10_9_cube_level_exists` | infra | 10.9 marked constructions at λ | `AEC/Section10/infra_10_9_cube_level_exists.lean` | Build the zero cube of a named pointed root (names as markData) to get a named Theorem 9.3 chain (CubeChain.exists_of_zero); formalize the retained-axis projections of 9.3; prove one-step all-dominated increments add no P-points; read the CubeLevel fields off theorem_9_8. |  |
+| `infra_10_9_named_chain` | infra | 10.9 named chain at uniform λ | `AEC/Section10/infra_10_9_named_chain.lean` | Index the anchored descriptors of Lemma 10.8 by a set; intersect the Theorem 9.8 EligibleSubclasses (EligibleSubclass.iInter) for λ. From the pair, anchor r = tp(a/A) and build the named zero cube (names + copy of M₀ as markData); CubeChain.exists_of_zero; fresh from AddsNewEntry/root_fresh; one_step by pointed categoricity, primeness and infra_10_10_points_iff. |  |
 | `infra_11_10_tb_build` | infra | Claim 11.10: tree of extensions and rich leaves | `AEC/Section11/infra_11_10_tb_build.lean` | Write the tree-stage invariant for branch objects, witness tuples, and extension arrows before constructing rich leaves. |  |
 | `infra_11_11_free_lift` | infra | Claim 11.11 free lift | `AEC/Section11/infra_11_11_free_lift.lean` | Translate failure of freshness into a rank bound and isolate the contradiction with the fresh singleton. |  |
 | `infra_11_12_fb_product` | infra | 11.12 some a_n and d have product over X (G_L) | `AEC/Section11/infra_11_12_fb_product.lean` | Extract the witnessing chain and isolate a stage where a_n and d have the required product over X. |  |
@@ -32,6 +33,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_12_2_step` | infra | Thm 12.2 one shape | `AEC/Section12/infra_12_2_step.lean` | State the boundary-diagram and inside-target extension substeps separately; start with the exact occurrence-tagged boundary invariant. |  |
 | `infra_12_3_above` | infra | Lem 12.3 above a threshold | `AEC/Section12/infra_12_3_above.lean` | Formalize the occurrence-tagged boundary-list conclusion before attempting the return-tree argument. |  |
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` | Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound. |  |
+| `infra_9_3_retained_objects` | infra | 9.3 retained-axis projections (objects) | `AEC/Section9/infra_9_3_retained.lean` | Induct on deleted axes. Newest axis = lower layer (done). Earlier axis i < k: project both layers of the marked pair (L A ≤ U A, b) by the induction projection; marginal by Prop 9.1, all-domination via Prop 7.3 nonisolation, Cor 9.2, free extension and Lemma 7.2; Increment.covers gives the C_k object. |  |
 
 ## Blocked (IDK)
 
@@ -44,6 +46,9 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | Status | Node | Label | File | Blocked by |
 |---|---|---|---|---|
 | done | `AllDominated.append` | Prop 7.5 riders: all-dominated over X+b gives all-dominated over X+(b,x) for bounded x (prescribed bounded tuple match in clauses 1-2) | `AEC/Section7/PrescribedMatch.lean` |  |
+| done | `NamedChainAt.axis_distinct` | 10.9 distinct axis marks in J_2 | `AEC/Section10/infra_10_9_chain_axis.lean` |  |
+| done | `NamedChainAt.extend` | 10.9 Theorem 9.8 at λ on the named chain | `AEC/Section10/infra_10_9_chain_extend.lean` |  |
+| provisional | `NamedChainAt.points` | 10.9 no new P-points in C_n tops | `AEC/Section10/infra_10_9_chain_points.lean` | `infra_9_3_retained_objects` |
 | done | `NatRel.exists_placedTester` | Prop 4.8/6.3 placed tester for an abstract natural diagram relation (port of PlacedTesting) | `AEC/Section7/GeneralPlacedTesting.lean` |  |
 | done | `NaturalPresentation.exists_adm_hull` | Admissible size-mu enlargement carrying a bounded placement (adm_mono) | `AEC/Section6/General615.lean` |  |
 | done | `NaturalPresentation.exists_ext` | Admissible extension of any order (adm_padded: append a well-order of eligible size) | `AEC/Section6/General615.lean` |  |
@@ -517,19 +522,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
-| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
-| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
-| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
-| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
-| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
-| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
-| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
-| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
-
-### Section 7
-
-| Status | Node | Kind | Label | Blocked by |
-|---|---|---|---|---|
 | done | `PlacementRel.compact_designated_agreement` | goal | Designated agreement for compact placements |  |
 | done | `audit_7_12_vacuous` | audit | Audit: lemma_7_12 vacuous (empty chain) |  |
 | done | `fid_72_mixed_sentence` | fid | fid_72_mixed_sentence |  |
@@ -944,6 +936,19 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `proposition_7_8` | goal | Prop 7.8 |  |
 | done | `theorem_7_13` | goal | Thm 7.13 |  |
 | done | `theorem_7_9` | goal | Thm 7.9 |  |
+
+### Section 7
+
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
+| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
+| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
+| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
+| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
+| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
+| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
+| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
+| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
 
 ### Section 8
 
@@ -1711,6 +1716,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_9_3_key_estimate` | infra | theorem_9_3: key estimate / bound / isolation step |  |
 | done | `infra_9_3_main_construction` | infra | theorem_9_3: main construction or reduction from English |  |
 | done | `infra_9_3_remaining` | infra | infra_9_3_remaining: remaining hole upstream of infra_9_3_assemble |  |
+| open | `infra_9_3_retained_objects` | infra | 9.3 retained-axis projections (objects) |  |
 | done | `infra_9_3_setup` | infra | theorem_9_3: setup / hypotheses / standing conventions |  |
 | done | `infra_9_3_succ` | infra | 9.3 successor marked increment |  |
 | done | `infra_9_3_zero` | infra | 9.3 zero-axis marked scheme |  |
@@ -1764,6 +1770,9 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
+| done | `NamedChainAt.axis_distinct` | goal | 10.9 distinct axis marks in J_2 |  |
+| done | `NamedChainAt.extend` | goal | 10.9 Theorem 9.8 at λ on the named chain |  |
+| provisional | `NamedChainAt.points` | goal | 10.9 no new P-points in C_n tops | `infra_9_3_retained_objects` |
 | provisional | `corollary_10_10` | goal | Cor 10.10 | `infra_10_10_assemble` |
 | done | `fid_105_clause2` | fid | fid_105_clause2 |  |
 | done | `fid_106_freelift` | fid | fid_106_freelift |  |
@@ -1917,12 +1926,13 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | provisional | `infra_10_9_coherent` | infra | 10.9 coherent finite systems | `infra_10_9_cube_level_exists` |
 | provisional | `infra_10_9_colimit` | infra | 10.9 colimit with few points | `infra_10_9_coherent` |
 | done | `infra_10_9_compare` | infra | 10.9 pointed categoricity at µ |  |
-| open | `infra_10_9_cube_level_exists` | infra | 10.9 marked constructions at λ |  |
+| provisional | `infra_10_9_cube_level_exists` | infra | 10.9 marked constructions at λ | `NamedChainAt.points`, `infra_10_9_named_chain`, `infra_9_3_retained_objects` |
 | done | `infra_10_9_direct_limit` | infra | 10.9 directed colimit |  |
 | done | `infra_10_9_faces` | infra | 10.9 coherent systems from the cubes |  |
 | done | `infra_10_9_iso_preserves_points` | infra | 10.9 isomorphisms preserve |P| |  |
 | done | `infra_10_9_key_estimate` | infra | theorem_10_9: key estimate / bound / isolation step |  |
 | done | `infra_10_9_main_construction` | infra | theorem_10_9: main construction or reduction from English |  |
+| open | `infra_10_9_named_chain` | infra | 10.9 named chain at uniform λ |  |
 | provisional | `infra_10_9_remaining` | infra | infra_10_9_remaining: remaining hole upstream of infra_10_9_assemble | `infra_10_9_bad_pair` |
 | done | `infra_10_9_setup` | infra | theorem_10_9: setup / hypotheses / standing conventions |  |
 | done | `infra_10_9_tower` | infra | 10.9 tower with many points |  |

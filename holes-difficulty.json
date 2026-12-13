@@ -8100,14 +8100,26 @@
   "tier": "T5",
   "tierName": "major"
  },
- "infra_10_9_cube_level_exists": {
+ "infra_9_3_retained_objects": {
+  "features": {
+   "hardDeclaredDeps": 1,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Newest-axis deletion is the lower layer (done); earlier-axis deletion needs the full Theorem 9.3 projection argument: marginal by Prop 9.1, all-domination of the projected pair via Prop 7.3 nonisolation, Cor 9.2, free extension, exact type correspondence and Lemma 7.2, then Increment.covers and the mark bookkeeping.",
+  "score": 90,
+  "tier": "T5",
+  "tierName": "major"
+ },
+ "infra_10_9_named_chain": {
   "features": {
    "hardDeclaredDeps": 3,
    "sorryAxInAxioms": true,
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "Inputs proved: Lemma 10.8 (MajorityPrescribed), Section 9 over any one-vertex root (9.5–9.8, the 9.3 successor step, CubeChain), Theorem 9.8 levels as an EligibleSubclass, set-indexed intersections. The coherent e_{n,s} are built from a CubeLevel (infra_10_9_faces). Remaining: the descriptor index set and uniform λ, the named zero cube, retained-axis projections of 9.3, no new P-points for one-step increments, and the CubeLevel fields read off Theorem 9.8.",
+  "reason": "Inputs proved: Lemma 10.8, Section 9 over any one-vertex root (9.5–9.8, CubeChain.exists_of_zero), Theorem 9.8 levels as an EligibleSubclass, set-indexed intersections, P-point preservation/reflection. Remaining: the descriptor index set and uniform λ, the named zero cube (names and copy of M₀ as markData), the fresh component, and the one-step no-new-P-points claim.",
   "score": 100,
   "tier": "T5",
   "tierName": "major"

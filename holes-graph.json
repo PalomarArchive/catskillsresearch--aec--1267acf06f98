@@ -1,26 +1,26 @@
 {
- "updated": "2026-12-13T23:12:12Z",
+ "updated": "2026-12-13T23:51:54Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 17,
- "doneCount": 1777,
+ "sorryCount": 18,
+ "doneCount": 1779,
  "counts": {
-  "open": 8,
+  "open": 9,
   "blocked": 21,
-  "provisional": 59,
-  "done": 1777,
+  "provisional": 61,
+  "done": 1779,
   "idk": 0
  },
  "goalCounts": {
   "open": 0,
   "blocked": 0,
-  "provisional": 18,
-  "done": 184,
+  "provisional": 19,
+  "done": 186,
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 8,
+  "open": 9,
   "blocked": 21,
-  "provisional": 41,
+  "provisional": 42,
   "done": 1593,
   "idk": 0
  },
@@ -45,8 +45,13 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_10_9_coherent",
+   "id": "infra_10_9_cube_level_exists",
    "from": "open",
+   "to": "provisional"
+  },
+  {
+   "id": "NamedChainAt.points",
+   "from": "done",
    "to": "provisional"
   }
  ],
@@ -56,7 +61,7 @@
    "T2": 0,
    "T3": 0,
    "T4": 4,
-   "T5": 4
+   "T5": 5
   },
   "blocked": {
    "T1": 0,
@@ -97,6 +102,95 @@
     "Quot.sound"
    ],
    "declKind": "theorem"
+  },
+  {
+   "id": "NamedChainAt.axis_distinct",
+   "label": "10.9 distinct axis marks in J_2",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_9_chain_axis.lean",
+   "status": "done",
+   "blocker": null,
+   "detail": "In a C_2 object the two axis marks of the nonalgebraic kind are distinct elements of the top: the new mark lies in the root of the upper one-axis layer, the old one is the fresh mark of that layer and lies outside its root.",
+   "path": "main",
+   "kind": "goal",
+   "paperGoal": true,
+   "paper": "10.9 distinct axis marks in J_2",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "blockers": [],
+   "deps": [],
+   "idk": false,
+   "column": 1,
+   "startStep": "",
+   "declKind": "theorem",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "id": "NamedChainAt.extend",
+   "label": "10.9 Theorem 9.8 at λ on the named chain",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_9_chain_extend.lean",
+   "status": "done",
+   "blocker": null,
+   "detail": "CubeLevel.extend read off the named chain: a mark-preserving boundary isomorphism of C_m objects at λ extends to a face isomorphism transferring marks (Theorem 9.8 at λ; at m = 0, pointed categoricity).",
+   "path": "main",
+   "kind": "goal",
+   "paperGoal": true,
+   "paper": "10.9 Theorem 9.8 at λ on the named chain",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "blockers": [],
+   "deps": [],
+   "idk": false,
+   "column": 1,
+   "startStep": "",
+   "declKind": "theorem",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "id": "NamedChainAt.points",
+   "label": "10.9 no new P-points in C_n tops",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_9_chain_points.lean",
+   "status": "provisional",
+   "blocker": null,
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). By induction on n: every P-point of the top of a C_n object (pointed by the root copy of M₀) lies in its root. One-step increments add no P-points (NamedChainAt.one_step); the general case projects to one axis by the retained-axis projections (infra_9_3_retained_objects) and uses downward P-point reflection.",
+   "path": "main",
+   "kind": "goal",
+   "paperGoal": true,
+   "paper": "10.9 no new P-points in C_n tops",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "blockers": [
+    "infra_9_3_retained_objects"
+   ],
+   "deps": [
+    "infra_9_3_retained_objects"
+   ],
+   "idk": false,
+   "column": 1,
+   "startStep": "",
+   "declKind": "theorem",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ]
   },
   {
    "id": "NatRel.exists_placedTester",
@@ -10079,45 +10173,39 @@
    "label": "10.9 marked constructions at λ",
    "section": 10,
    "file": "AEC/Section10/infra_10_9_cube_level_exists.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "A uniform λ > λ₀ such that every proper strong pointed pair of size λ with unchanged points yields the marked constructions C_n at λ (CubeLevel): face families of size λ with labelled marks, Theorem 9.8 extension, the retained-axis projections of Theorem 9.3, the root copy of M₀ among the names, no new P-points in the top, and distinct axis marks in J_2.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Assembly: the named chain at a uniform λ (infra_10_9_named_chain) and its reading as a CubeLevel (NamedChainAt.toCubeLevel: extend from Theorem 9.8, restrict from the retained-axis projections infra_9_3_retained_objects, root copy of M₀ among the names, no new P-points (NamedChainAt.points), axis marks (NamedChainAt.axis_distinct)).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "10.9 marked constructions at λ",
    "sectionTitle": "Section 10",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "NamedChainAt.points",
+    "infra_10_9_named_chain",
+    "infra_9_3_retained_objects"
+   ],
    "deps": [
-    "infra_10_8_prescription",
-    "infra_9_3_remaining",
-    "infra_9_8_remaining"
+    "NamedChainAt.axis_distinct",
+    "NamedChainAt.extend",
+    "NamedChainAt.points",
+    "infra_10_9_named_chain",
+    "infra_9_3_retained_objects"
    ],
    "idk": false,
    "column": 1,
-   "startStep": "Build the zero cube of a named pointed root (names as markData) to get a named Theorem 9.3 chain (CubeChain.exists_of_zero); formalize the retained-axis projections of 9.3; prove one-step all-dominated increments add no P-points; read the CubeLevel fields off theorem_9_8.",
+   "startStep": "Assembled from infra_10_9_named_chain and NamedChainAt.toCubeLevel; finish infra_10_9_named_chain and infra_9_3_retained_objects.",
    "axioms": [
     "propext",
     "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "declKind": "theorem",
-   "difficulty": {
-    "features": {
-     "hardDeclaredDeps": 3,
-     "sorryAxInAxioms": true,
-     "statementTokens": null,
-     "unfinishedBlockers": 0
-    },
-    "reason": "Inputs proved: Lemma 10.8 (MajorityPrescribed), Section 9 over any one-vertex root (9.5–9.8, the 9.3 successor step, CubeChain), Theorem 9.8 levels as an EligibleSubclass, set-indexed intersections. The coherent e_{n,s} are built from a CubeLevel (infra_10_9_faces). Remaining: the descriptor index set and uniform λ, the named zero cube, retained-axis projections of 9.3, no new P-points for one-step increments, and the CubeLevel fields read off Theorem 9.8.",
-    "score": 100,
-    "tier": "T5",
-    "tierName": "major"
-   }
+   "declKind": "theorem"
   },
   {
    "id": "infra_10_9_direct_limit",
@@ -10283,6 +10371,51 @@
     "tierName": "medium"
    },
    "column": 40
+  },
+  {
+   "id": "infra_10_9_named_chain",
+   "label": "10.9 named chain at uniform λ",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_9_named_chain.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "A uniform λ > λ₀ (chosen before any pair) such that every proper strong pointed pair of size λ with unchanged points yields NamedChainAt: the named pointed scheme of Lemma 10.8, its CubeChain C_0 → C_1 → …, Theorem 9.8 at λ for every C_n, the copy of M₀ as root marks, the nonalgebraic (fresh) prescription component, and the one-step claim (one-step all-dominated increments add no P-points).",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "10.9 named chain at uniform λ",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "deps": [
+    "infra_10_8_prescription",
+    "infra_9_3_remaining",
+    "infra_9_8_remaining"
+   ],
+   "idk": false,
+   "column": 1,
+   "startStep": "Index the anchored descriptors of Lemma 10.8 by a set; intersect the Theorem 9.8 EligibleSubclasses (EligibleSubclass.iInter) for λ. From the pair, anchor r = tp(a/A) and build the named zero cube (names + copy of M₀ as markData); CubeChain.exists_of_zero; fresh from AddsNewEntry/root_fresh; one_step by pointed categoricity, primeness and infra_10_10_points_iff.",
+   "declKind": "theorem",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 3,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Inputs proved: Lemma 10.8, Section 9 over any one-vertex root (9.5–9.8, CubeChain.exists_of_zero), Theorem 9.8 levels as an EligibleSubclass, set-indexed intersections, P-point preservation/reflection. Remaining: the descriptor index set and uniform λ, the named zero cube (names and copy of M₀ as markData), the fresh component, and the one-step no-new-P-points claim.",
+    "score": 100,
+    "tier": "T5",
+    "tierName": "major"
+   }
   },
   {
    "id": "infra_10_9_remaining",
@@ -52971,6 +53104,49 @@
    "idk": false
   },
   {
+   "id": "infra_9_3_retained_objects",
+   "label": "9.3 retained-axis projections (objects)",
+   "section": 9,
+   "file": "AEC/Section9/infra_9_3_retained.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Retaining the axes listed by u : Fin m ↪o Fin n takes a C_n object of a CubeChain to a C_m object at the same level, with a face isomorphism onto the retained faces and the marks of X in the retained face (same kinds). The object clause of the Theorem 9.3 projections P_s.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "9.3 retained-axis projections (objects)",
+   "sectionTitle": "Section 9",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "deps": [
+    "infra_9_3_remaining"
+   ],
+   "idk": false,
+   "column": 1,
+   "startStep": "Induct on deleted axes. Newest axis = lower layer (done). Earlier axis i < k: project both layers of the marked pair (L A ≤ U A, b) by the induction projection; marginal by Prop 9.1, all-domination via Prop 7.3 nonisolation, Cor 9.2, free extension and Lemma 7.2; Increment.covers gives the C_k object.",
+   "declKind": "theorem",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 1,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Newest-axis deletion is the lower layer (done); earlier-axis deletion needs the full Theorem 9.3 projection argument: marginal by Prop 9.1, all-domination of the projected pair via Prop 7.3 nonisolation, Cor 9.2, free extension, exact type correspondence and Lemma 7.2, then Increment.covers and the mark bookkeeping.",
+    "score": 90,
+    "tier": "T5",
+    "tierName": "major"
+   }
+  },
+  {
    "id": "infra_9_3_setup",
    "label": "theorem_9_3: setup / hypotheses / standing conventions",
    "section": 9,
@@ -66847,21 +67023,6 @@
    "kind": "hard"
   },
   {
-   "from": "infra_10_8_prescription",
-   "to": "infra_10_9_cube_level_exists",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_9_3_remaining",
-   "to": "infra_10_9_cube_level_exists",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_9_8_remaining",
-   "to": "infra_10_9_cube_level_exists",
-   "kind": "hard"
-  },
-  {
    "from": "infra_10_9_iso_preserves_points",
    "to": "infra_10_9_remaining",
    "kind": "hard"
@@ -71989,6 +72150,56 @@
    "kind": "hard"
   },
   {
+   "from": "infra_9_3_remaining",
+   "to": "infra_9_3_retained_objects",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_8_prescription",
+   "to": "infra_10_9_named_chain",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_9_3_remaining",
+   "to": "infra_10_9_named_chain",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_9_8_remaining",
+   "to": "infra_10_9_named_chain",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_9_3_retained_objects",
+   "to": "NamedChainAt.points",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_9_named_chain",
+   "to": "infra_10_9_cube_level_exists",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_9_3_retained_objects",
+   "to": "infra_10_9_cube_level_exists",
+   "kind": "hard"
+  },
+  {
+   "from": "NamedChainAt.extend",
+   "to": "infra_10_9_cube_level_exists",
+   "kind": "hard"
+  },
+  {
+   "from": "NamedChainAt.points",
+   "to": "infra_10_9_cube_level_exists",
+   "kind": "hard"
+  },
+  {
+   "from": "NamedChainAt.axis_distinct",
+   "to": "infra_10_9_cube_level_exists",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -72179,7 +72390,8 @@
   }
  ],
  "frontier": [
-  "infra_10_9_cube_level_exists"
+  "infra_10_9_named_chain",
+  "infra_9_3_retained_objects"
  ],
  "columnCount": 11
 }
