@@ -6883,19 +6883,16 @@
   ],
   "infra_9_7_above": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_9_7_assemble": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_9_7_remaining": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7228,7 +7225,6 @@
   ],
   "lemma_9_7": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7490,7 +7486,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-13T15:33:04Z",
+ "generated": "2026-12-13T17:46:02Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

@@ -1,27 +1,27 @@
 {
- "updated": "2026-12-13T15:33:19Z",
+ "updated": "2026-12-13T17:46:15Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 22,
- "doneCount": 1741,
+ "sorryCount": 21,
+ "doneCount": 1745,
  "counts": {
   "open": 11,
-  "blocked": 25,
-  "provisional": 74,
-  "done": 1741,
+  "blocked": 24,
+  "provisional": 71,
+  "done": 1745,
   "idk": 0
  },
  "goalCounts": {
   "open": 0,
   "blocked": 0,
-  "provisional": 23,
-  "done": 179,
+  "provisional": 22,
+  "done": 180,
   "idk": 0
  },
  "subgoalCounts": {
   "open": 11,
-  "blocked": 25,
-  "provisional": 51,
-  "done": 1562,
+  "blocked": 24,
+  "provisional": 49,
+  "done": 1565,
   "idk": 0
  },
  "legend": {
@@ -43,21 +43,47 @@
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed.",
   "Open tasks require a manually reviewed startStep and satisfied hard predecessors; difficulty scores only help choose among open tasks."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_9_7_above",
+   "from": "open",
+   "to": "done"
+  },
+  {
+   "id": "infra_9_7_assemble",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_9_7_remaining",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_9_8_above",
+   "from": "blocked",
+   "to": "open"
+  },
+  {
+   "id": "lemma_9_7",
+   "from": "provisional",
+   "to": "done"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
    "T2": 0,
    "T3": 0,
-   "T4": 7,
-   "T5": 4
+   "T4": 6,
+   "T5": 5
   },
   "blocked": {
    "T1": 0,
    "T2": 1,
    "T3": 6,
    "T4": 10,
-   "T5": 8
+   "T5": 7
   },
   "idk": {
    "T1": 0,
@@ -53305,9 +53331,9 @@
    "label": "Lem 9.7 above a threshold",
    "section": 9,
    "file": "AEC/Section9/infra_9_7_above.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
-   "detail": "A bounded boundary list fixed by automorphisms fixes the diagram of a bounded tuple.",
+   "detail": "The fixing list is the entire proper boundary of a smaller object containing z, mapped into J. For each test, two sections over that object give a mark-preserving boundary map. The Lemma 9.5 type claim (CubeScheme.boundary_type_of_completion) identifies the test diagrams over z. Lean reuses the first return tree rather than verifying the paper's second tree.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -53324,7 +53350,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -53340,17 +53365,16 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1,
-   "startStep": "After Theorem 9.6 is available, set up the boundary-automorphism orbit contradiction with a bounded fixing tuple."
+   "column": 1
   },
   {
    "id": "infra_9_7_assemble",
    "label": "lemma_9_7 assemble",
    "section": 9,
    "file": "AEC/Section9/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Assemble English-step tips into lemma_9_7; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into lemma_9_7; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -53369,12 +53393,9 @@
     "infra_9_cube_scheme",
     "theorem_9_6"
    ],
-   "blockers": [
-    "infra_9_7_remaining"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -53531,23 +53552,21 @@
   },
   {
    "id": "infra_9_7_remaining",
-   "label": "infra_9_7_remaining: remaining hole upstream of infra_9_7_assemble",
+   "label": "Lem 9.7 fixing-list wrapper",
    "section": 9,
    "file": "AEC/Section9/infra_9_7_remaining.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). §9.7 assemble residual; English steps not ported.",
+   "detail": "Passes the fixing-list conclusion of infra_9_7_above to the assembly of Lemma 9.7.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
-   "paper": "infra_9_7_remaining: remaining hole upstream of infra_9_7_assemble",
+   "paper": "Lem 9.7 fixing-list wrapper",
    "sectionTitle": "Section 9",
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_9_7_above"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "difficulty": {
     "score": 50,
@@ -53567,7 +53586,6 @@
    "column": 1,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -53612,7 +53630,7 @@
    "label": "Thm 9.8 above a threshold",
    "section": 9,
    "file": "AEC/Section9/infra_9_8_above.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "A boundary isomorphism of two cubes extends to an isomorphism of the cubes.",
    "path": "main",
@@ -53623,9 +53641,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "lemma_9_7"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "lemma_9_7",
@@ -53680,8 +53696,7 @@
     "lemma_9_7"
    ],
    "blockers": [
-    "infra_9_8_remaining",
-    "lemma_9_7"
+    "infra_9_8_remaining"
    ],
    "axioms": [
     "propext",
@@ -56113,9 +56128,9 @@
    "label": "Lem 9.7",
    "section": 9,
    "file": "AEC/Section9/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Glue: lemma_9_7 := infra_9_7_assemble (no sorry on paper goal). RESTATED (grokbot_01 Phase 0.4), open with sorry. Old form false (AEC.Audit.lemma_9_7_false: arbitrary FaceFamily glues faces along a non-face overlap). Honest form: J object of a marked CubeScheme; z bounded occurrence tuple; sigma infinite bounded; boundary elements = elements of proper projections (BoundaryElt) read as occurrences at their face vertices; D_J = C.W.DiagramEq. Blocked on Section 9 (bounded testing over boundary layout, Theorem 6.x).",
+   "detail": "For a bounded occurrence tuple z in a marked cube and a bounded infinite test arity, one bounded boundary list controls the diagrams of all tests of at most that arity. The proof via infra_9_7_assemble uses two smaller sections and the Lemma 9.5 type claim. The former arbitrary-FaceFamily statement fails on non-face overlaps (AEC.Audit.lemma_9_7_false).",
    "restated": true,
    "path": "main",
    "kind": "goal",
@@ -56128,12 +56143,9 @@
    "deps": [
     "infra_9_7_assemble"
    ],
-   "blockers": [
-    "infra_9_7_assemble"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -71692,8 +71704,7 @@
   }
  ],
  "frontier": [
-  "infra_10_7_st_chain",
-  "infra_9_7_above"
+  "infra_10_7_st_chain"
  ],
  "columnCount": 13
 }
