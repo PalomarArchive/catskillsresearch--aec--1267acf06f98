@@ -8087,5 +8087,17 @@
    "statementTokens": null,
    "unfinishedBlockers": 1
   }
+ },
+ "infra_10_9_colimit": {
+  "features": {
+   "hardDeclaredDeps": 3,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Inputs proved: Lemma 10.8 (MajorityPrescribed), Theorem 9.3 marked iterations, Theorem 9.8 coherent extensions. The tower and the final comparison are proved separately. Remaining: a uniform λ via an EligibleSubclass from 9.8, the named-root generalization of Section 9, retained-axis projections of 9.3, no new P-points for one-step increments, coherent finite systems, and the directed colimit of size µ with the root's points.",
+  "score": 104,
+  "tier": "T5",
+  "tierName": "major"
  }
 }

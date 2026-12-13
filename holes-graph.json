@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-13T21:42:34Z",
+ "updated": "2026-12-13T22:18:28Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 17,
- "doneCount": 1773,
+ "doneCount": 1775,
  "counts": {
   "open": 8,
   "blocked": 21,
-  "provisional": 56,
-  "done": 1773,
+  "provisional": 57,
+  "done": 1775,
   "idk": 0
  },
  "goalCounts": {
@@ -20,8 +20,8 @@
  "subgoalCounts": {
   "open": 8,
   "blocked": 21,
-  "provisional": 38,
-  "done": 1589,
+  "provisional": 39,
+  "done": 1591,
   "idk": 0
  },
  "legend": {
@@ -43,7 +43,13 @@
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed.",
   "Open tasks require a manually reviewed startStep and satisfied hard predecessors; difficulty scores only help choose among open tasks."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_10_9_bad_pair",
+   "from": "open",
+   "to": "provisional"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
@@ -9850,23 +9856,25 @@
    "label": "10.9 colimit versus many points",
    "section": 10,
    "file": "AEC/Section10/infra_10_9_bad_pair.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "A proper pair of size λ yields two pointed models of equal larger size with different point-set cardinals.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Assembly: the colimit (few points), the tower over it (many points), and pointed categoricity at µ give two isomorphic pointed models with different point-set cardinals.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "10.9 colimit versus many points",
    "sectionTitle": "Section 10",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_10_9_colimit"
+   ],
    "declKind": "theorem",
    "deps": [
-    "infra_10_8_prescription",
-    "infra_9_3_remaining",
-    "infra_9_8_remaining"
+    "infra_10_9_colimit",
+    "infra_10_9_compare",
+    "infra_10_9_tower"
    ],
    "axioms": [
     "propext",
@@ -9888,7 +9896,7 @@
     "tier": "T5",
     "tierName": "major"
    },
-   "startStep": "Construct the marked iteration and first prove the point-cardinality bound for its directed colimit."
+   "startStep": "Assembled from infra_10_9_colimit, infra_10_9_tower and infra_10_9_compare; finish the colimit."
   },
   {
    "id": "infra_10_9_closure",
@@ -9957,6 +9965,79 @@
     "tierName": "medium"
    },
    "column": 40
+  },
+  {
+   "id": "infra_10_9_colimit",
+   "label": "10.9 colimit with few points",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_9_colimit.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "From a proper pair of size λ with unchanged points: a sufficiently closed level µ > λ and a pointed model of size µ with at most λ points (the coherent finite marked systems and their directed colimit).",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "10.9 colimit with few points",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "deps": [
+    "infra_10_8_prescription",
+    "infra_9_3_remaining",
+    "infra_9_8_remaining"
+   ],
+   "idk": false,
+   "column": 1,
+   "startStep": "Restate Theorem 9.8 to export an EligibleSubclass and thread Section 9 through a named root; then prove that one-step all-dominated increments add no P-points.",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 3,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Inputs proved: Lemma 10.8 (MajorityPrescribed), Theorem 9.3 marked iterations, Theorem 9.8 coherent extensions. The tower and the final comparison are proved separately. Remaining: a uniform λ via an EligibleSubclass from 9.8, the named-root generalization of Section 9, retained-axis projections of 9.3, no new P-points for one-step increments, coherent finite systems, and the directed colimit of size µ with the root's points.",
+    "score": 104,
+    "tier": "T5",
+    "tierName": "major"
+   }
+  },
+  {
+   "id": "infra_10_9_compare",
+   "label": "10.9 pointed categoricity at µ",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_9_compare.lean",
+   "status": "done",
+   "blocker": null,
+   "detail": "Two pointed models of one single-model level µ > λ₀ joined by a strong copy-preserving map are isomorphic over M₀.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "10.9 pointed categoricity at µ",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "blockers": [],
+   "deps": [],
+   "idk": false,
+   "column": 1,
+   "startStep": "",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem"
   },
   {
    "id": "infra_10_9_iso_preserves_points",
@@ -10143,6 +10224,36 @@
     "tierName": "medium"
    },
    "column": 40
+  },
+  {
+   "id": "infra_10_9_tower",
+   "label": "10.9 tower with many points",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_9_tower.lean",
+   "status": "done",
+   "blocker": null,
+   "detail": "Above a pointed model of size µ: a strong copy-preserving extension of size µ with more than λ points (continuous chain of length λ⁺ realizing p₀ anew at each successor).",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "10.9 tower with many points",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "blockers": [],
+   "deps": [
+    "infra_10_6_pB_seed"
+   ],
+   "idk": false,
+   "column": 1,
+   "startStep": "",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem"
   },
   {
    "id": "infra_10_product_axioms",
@@ -66599,17 +66710,17 @@
   },
   {
    "from": "infra_10_8_prescription",
-   "to": "infra_10_9_bad_pair",
+   "to": "infra_10_9_colimit",
    "kind": "hard"
   },
   {
    "from": "infra_9_3_remaining",
-   "to": "infra_10_9_bad_pair",
+   "to": "infra_10_9_colimit",
    "kind": "hard"
   },
   {
    "from": "infra_9_8_remaining",
-   "to": "infra_10_9_bad_pair",
+   "to": "infra_10_9_colimit",
    "kind": "hard"
   },
   {
@@ -71695,6 +71806,26 @@
    "kind": "hard"
   },
   {
+   "from": "infra_10_9_colimit",
+   "to": "infra_10_9_bad_pair",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_9_tower",
+   "to": "infra_10_9_bad_pair",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_9_compare",
+   "to": "infra_10_9_bad_pair",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_6_pB_seed",
+   "to": "infra_10_9_tower",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -71885,7 +72016,7 @@
   }
  ],
  "frontier": [
-  "infra_10_9_bad_pair"
+  "infra_10_9_colimit"
  ],
  "columnCount": 11
 }

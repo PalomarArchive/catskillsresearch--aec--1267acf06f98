@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-13T21:42:34Z\
-**`sorry` tokens in `AEC/`:** 17 · 8 open · 21 blocked · 0 idk · 1773 done + 56 provisional · 1858 nodes.
+**Updated:** 2026-12-13T22:18:28Z\
+**`sorry` tokens in `AEC/`:** 17 · 8 open · 21 blocked · 0 idk · 1775 done + 57 provisional · 1861 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,13 +16,15 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-_None._
+| Id | Was | Now |
+|---|---|---|
+| `infra_10_9_bad_pair` | open | provisional |
 
 ## Open now
 
 | Node | Kind | Label | File | Start here | Blocked by |
 |---|---|---|---|---|---|
-| `infra_10_9_bad_pair` | infra | 10.9 colimit versus many points | `AEC/Section10/infra_10_9_bad_pair.lean` | Construct the marked iteration and first prove the point-cardinality bound for its directed colimit. |  |
+| `infra_10_9_colimit` | infra | 10.9 colimit with few points | `AEC/Section10/infra_10_9_colimit.lean` | Restate Theorem 9.8 to export an EligibleSubclass and thread Section 9 through a named root; then prove that one-step all-dominated increments add no P-points. |  |
 | `infra_11_10_tb_build` | infra | Claim 11.10: tree of extensions and rich leaves | `AEC/Section11/infra_11_10_tb_build.lean` | Write the tree-stage invariant for branch objects, witness tuples, and extension arrows before constructing rich leaves. |  |
 | `infra_11_11_free_lift` | infra | Claim 11.11 free lift | `AEC/Section11/infra_11_11_free_lift.lean` | Translate failure of freshness into a rank bound and isolate the contradiction with the fresh singleton. |  |
 | `infra_11_12_fb_product` | infra | 11.12 some a_n and d have product over X (G_L) | `AEC/Section11/infra_11_12_fb_product.lean` | Extract the witnessing chain and isolate a stage where a_n and d have the required product over X. |  |
@@ -1909,14 +1911,17 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_10_8_remaining` | infra | infra_10_8_remaining: remaining hole upstream of infra_10_8_assemble |  |
 | done | `infra_10_8_setup` | infra | lemma_10_8: setup / hypotheses / standing conventions |  |
 | provisional | `infra_10_9_assemble` | infra | theorem_10_9 assemble | `infra_10_9_remaining` |
-| open | `infra_10_9_bad_pair` | infra | 10.9 colimit versus many points |  |
+| provisional | `infra_10_9_bad_pair` | infra | 10.9 colimit versus many points | `infra_10_9_colimit` |
 | done | `infra_10_9_closure` | infra | theorem_10_9: closure / packaging into the stated conclusion |  |
 | done | `infra_10_9_coherence` | infra | theorem_10_9: coherence / arrows / diagrams |  |
+| open | `infra_10_9_colimit` | infra | 10.9 colimit with few points |  |
+| done | `infra_10_9_compare` | infra | 10.9 pointed categoricity at µ |  |
 | done | `infra_10_9_iso_preserves_points` | infra | 10.9 isomorphisms preserve |P| |  |
 | done | `infra_10_9_key_estimate` | infra | theorem_10_9: key estimate / bound / isolation step |  |
 | done | `infra_10_9_main_construction` | infra | theorem_10_9: main construction or reduction from English |  |
 | provisional | `infra_10_9_remaining` | infra | infra_10_9_remaining: remaining hole upstream of infra_10_9_assemble | `infra_10_9_bad_pair` |
 | done | `infra_10_9_setup` | infra | theorem_10_9: setup / hypotheses / standing conventions |  |
+| done | `infra_10_9_tower` | infra | 10.9 tower with many points |  |
 | done | `infra_10_product_axioms` | infra | ProductCopies axioms |  |
 | done | `infra_pm_augment` | infra | Thm 10.5 augmentation (Steinitz) |  |
 | done | `infra_pm_closure` | infra | Thm 10.5 matroid closure = point closure |  |
