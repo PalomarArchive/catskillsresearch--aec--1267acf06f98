@@ -4,10 +4,11 @@ public import AEC.Section9.CubeChainKinds
 public import AEC.Section10.PointSet
 public import AEC.Section10.PointedModel
 public import AEC.Section10.ResultsSupport
+public import AEC.Section10.NamedSeedConstruction
 
 /-!
 - result: Theorem 10.9 (No proper pair with unchanged points at one level)
-- source: AEC/Section10/text.md:132
+- source: AEC/Section10/text.md:149
 - step: Choose λ at a common level for all finite marked constructions for these descriptors. ...
   We work in the pointed scheme also naming this list, with its fixed joint diagram. Write
   $ C_{n} $ for its n-fold marked iteration with the root prescription r, as in Theorem 9.3. Every
@@ -42,7 +43,7 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-/-- **The named marked constructions at one level `λ` (Theorem 10.9, text.md 132–148).**
+/-- **The named marked constructions at one level `λ` (Theorem 10.9, text.md 149–153).**
 
 * `W`, `r`, `ch`: the pointed scheme also naming the list `c` of Lemma 10.8, its root prescription
   `r`, and the marked iterations `C_0 → C_1 → …` of Theorem 9.3 (`CubeChain`). `λ` is a level of
@@ -86,6 +87,23 @@ structure NamedChainAt (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K
       InPointSet D (((ch.C 0).W.asSystem M.hμ M.Y).obj ⟨∅⟩) (copy M.Y) y →
       ∃ z, M.incl.onVertex ⟨∅⟩ z = y
 
+private theorem chainAt_of_seed {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K]
+    {D : MinimalData K} {L : NamedChain.Levels D} {d : NamedChain.Descriptor D L.κ}
+    (s : NamedChain.Seed L d) {μ : Cardinal.{u}}
+    (ex : ∀ n, ∃ hμ : μ ∈ (s.chain.C n).W.eligible, NamedChain.Exact (s.chain.C n) μ hμ)
+    (step : NamedChain.OneStep s μ) : Nonempty (NamedChainAt K D μ) := by
+  have hsub : Subsingleton (Fin s.p.n) := s.singleton.symm ▸ (inferInstance : Subsingleton (Fin 1))
+  refine ⟨⟨s.W, s.r, s.chain, fun n => (ex n).choose, fun n => (ex n).choose_spec,
+    s.nameLabel, @s.copy, @s.copy_strong, ?_, @s.copy_mark, (finCongr s.singleton).symm 0,
+    ?_, step⟩⟩
+  · intro ν hν X
+    simpa using D.Delta_strong _ _ (Language.Embedding.refl K.τ _) (s.copy X) D.inM0
+      ((s.C.W.asSystem hν X).inK ⟨∅⟩) (s.copy_strong X) D.Delta_base
+  · intro X i _
+    obtain ⟨j, _, hj⟩ := CubeScheme.root_fresh s.iter s.newEntry X
+    have he := (s.p.arity _ X).injective (hsub.elim (s.p.arity _ X j) (s.p.arity _ X i))
+    exact he ▸ hj
+
 /-- **The named marked constructions at a uniform level (Theorem 10.9).** There is `λ > λ₀`,
 chosen uniformly before any pair, such that every proper strong pointed pair of size `λ` with
 unchanged points yields the named marked constructions `C_n` at `λ`. -/
@@ -98,29 +116,17 @@ theorem infra_10_9_named_chain (K : AbstractElementaryClass.{u}) [CategoricalUnb
         (∀ y, InPointSet D B.M B.copy y ↔ ∃ x, InPointSet D A.M A.copy x ∧ f x = y) →
         ¬ Function.Surjective f →
         Nonempty (NamedChainAt K D lam) := by
-  /- Proof notes for a later attempt (text.md 132–148).
-     * `λ` must be chosen before the pair: a common level for the finite marked constructions of
-       every anchored descriptor of Lemma 10.8 (`infra_10_8_prescription`), above the single-model
-       and pointed bounds and above `λ₀ + β`. Theorem 9.8 (`theorem_9_8`) exports its levels as an
-       `EligibleSubclass` of the cube's levels, and `EligibleSubclass.iInter` intersects set-many of
-       them. The descriptors can be indexed by a name set `S ⊆ β.out` and a tuple of a fixed object
-       `X0` at one categorical level `κ_β` ("the named diagram itself can be witnessed at one fixed
-       eligible level large enough for arity β").
-     * From the pair, pick `a ∈ B \ A`, take `r = tp(a/A)`, anchor it by Lemma 10.8 (names `c`),
-       and work in the named pointed scheme (`namedWorkingScheme`, as in `infra_10_6_scheme`).
-       Section 9 (Lemma 9.5 – Theorem 9.8 and the successor step `infra_9_3_succ_step`) is stated
-       over any one-vertex root `W`; the zero cube of a named root (names and the copy of `M₀` as
-       its `markData`) is still to be built (`infra_9_3_zero.lean` builds it for `B.scheme`).
-       `CubeChain.ofZero` then gives the whole chain with its increments while keeping `C 0`
-       definitionally equal to the chosen zero stage.
-     * `fresh`: the prescription is the singleton `r`; its entry is new (`AddsNewEntry`, by
-       Lemma 10.1 nonalgebraicity), and the zero-cube projection keeps it new (`CubeScheme.root_fresh`
-       in `IncrementStrictness.lean`; its underlying `FreshAt` predicate is now public).
-     * `one_step`: pointed categoricity at `λ` carries the base `M.X`, with the names, onto `A`;
-       transporting `A < B` gives an extension realizing `r` with unchanged `P`; primeness embeds
-       the all-dominated increment `M.Y` into it over the base and mark; strong maps preserve and
-       reflect `P` (`infra_10_10_points_iff`, `infra_10_10_inPoint_down`). -/
-  sorry
+  classical
+  obtain ⟨L, cover⟩ := NamedChain.exists_levels D hD hD0
+  let seed := fun d : {d : NamedChain.Descriptor D L.κ // NamedChain.Anchored L d} =>
+    Classical.choice (NamedChain.exists_seed L d.1 d.2 hD0)
+  obtain ⟨μ, hμ, common⟩ := NamedChain.uniform L seed
+  refine ⟨μ, L.above.trans_le (L.tail μ hμ), (L.closed μ hμ).closedLevel.ls_lt.le, ?_⟩
+  intro A B f hf hc hA hB hP hproper
+  obtain ⟨a, ha⟩ : ∃ a, ∀ x, f x ≠ a := by
+    simpa [Function.Surjective] using hproper
+  obtain ⟨d, hd⟩ := cover A B f a (hA ▸ hμ) hf ha
+  exact chainAt_of_seed (seed d) (common d).1 ((common d).2 A B f a hd hf hc hA hB hP)
 
 end
 end AEC

@@ -20,6 +20,17 @@ def InPointSet {K : AbstractElementaryClass.{u}} (D : MinimalData K) (M : Model 
     K.Mem N ∧ K.Strong f ∧ K.Strong g ∧ Model.card N = D.lam0 ∧
     g.comp f = incl ∧ g b = a ∧ D.realizes N f b
 
+/-- Strong maps carry P-points along a map of copies of `M₀`. -/
+theorem inPointSet_map {K : AbstractElementaryClass.{u}} (D : MinimalData K) {M N : Model K.τ}
+    (g : Language.Embedding K.τ M.carrier N.carrier) (hg : K.Strong g)
+    {c : Language.Embedding K.τ D.M0.carrier M.carrier}
+    {c' : Language.Embedding K.τ D.M0.carrier N.carrier} (hc : g.comp c = c')
+    {x : M.carrier} (hx : InPointSet D M c x) : InPointSet D N c' (g x) := by
+  obtain ⟨N0, f0, g0, b, hN0, hf0, hg0, hcard, hcomp, hb, hreal⟩ := hx
+  refine ⟨N0, f0, g.comp g0, b, hN0, hf0, K.strong_trans g0 g hg0 hg, hcard, ?_, ?_, hreal⟩
+  · rw [Language.Embedding.comp_assoc, hcomp, hc]
+  · rw [Language.Embedding.comp_apply, hb]
+
 /-- A finite ordered list of distinct points of `P(M)` is independent when, in a section of size
 `λ₀`, its type over `M₀` is the product of the corresponding copies of `p₀`. -/
 structure FiniteIndependent {K : AbstractElementaryClass.{u}} (D : MinimalData K)

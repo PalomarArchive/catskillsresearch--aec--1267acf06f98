@@ -64,14 +64,6 @@ noncomputable def stages (s0 : Stage W r 0) : ∀ n, Stage W r n
   | 0 => s0
   | n + 1 => (stages s0 n).next
 
-/-- **A compatible chain from any marked zero stage.** -/
-theorem exists_of_zero (C0 : CubeScheme K 0) (p0 : StationaryPrescription K _ C0.W)
-    (h0 : C0.IsMarked) (it0 : CubeScheme.IteratedIncrement W r 0 C0 p0) :
-    Nonempty (CubeChain W r) := by
-  let s := stages (W := W) (r := r) ⟨⟨C0, p0⟩, h0, it0⟩
-  exact ⟨⟨fun n => (s n).1.1, fun n => (s n).1.2, fun n => (s n).2.1, fun n => (s n).2.2,
-    fun n => Classical.choice (Stage.next_increment (s n))⟩⟩
-
 /-- A chain built from a marked zero stage, retaining that stage definitionally. -/
 noncomputable def ofZero (C0 : CubeScheme K 0) (p0 : StationaryPrescription K _ C0.W)
     (h0 : C0.IsMarked) (it0 : CubeScheme.IteratedIncrement W r 0 C0 p0) :
@@ -83,6 +75,11 @@ noncomputable def ofZero (C0 : CubeScheme K 0) (p0 : StationaryPrescription K _ 
 @[simp] theorem ofZero_C_zero (C0 : CubeScheme K 0) (p0 : StationaryPrescription K _ C0.W)
     (h0 : C0.IsMarked) (it0 : CubeScheme.IteratedIncrement W r 0 C0 p0) :
     (ofZero (W := W) (r := r) C0 p0 h0 it0).C 0 = C0 := rfl
+
+/-- **A compatible chain from any marked zero stage.** -/
+theorem exists_of_zero (C0 : CubeScheme K 0) (p0 : StationaryPrescription K _ C0.W)
+    (h0 : C0.IsMarked) (it0 : CubeScheme.IteratedIncrement W r 0 C0 p0) :
+    Nonempty (CubeChain W r) := ⟨ofZero C0 p0 h0 it0⟩
 
 end CubeChain
 

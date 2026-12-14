@@ -38,17 +38,6 @@ theorem FaceFamily.incl_bijective_of_eq {n : ℕ} (F : FaceFamily K n) {s t : Se
   rw [F.incl_refl]
   exact ⟨fun _ _ h => h, fun y => ⟨y, rfl⟩⟩
 
-/-- Strong maps carry P-points along a map of copies of `M₀`. -/
-theorem inPointSet_map (D : MinimalData K) {M N : Model K.τ}
-    (g : Language.Embedding K.τ M.carrier N.carrier) (hg : K.Strong g)
-    {c : Language.Embedding K.τ D.M0.carrier M.carrier}
-    {c' : Language.Embedding K.τ D.M0.carrier N.carrier} (hc : g.comp c = c')
-    {x : M.carrier} (hx : InPointSet D M c x) : InPointSet D N c' (g x) := by
-  obtain ⟨N0, f0, g0, b, hN0, hf0, hg0, hcard, hcomp, hb, hreal⟩ := hx
-  refine ⟨N0, f0, g.comp g0, b, hN0, hf0, K.strong_trans g0 g hg0 hg, hcard, ?_, ?_, hreal⟩
-  · rw [Language.Embedding.comp_assoc, hcomp, hc]
-  · rw [Language.Embedding.comp_apply, hb]
-
 /-- A bijective strong map of pointed models reflects P-points. -/
 theorem inPointSet_reflect (D : MinimalData K) {M N : Model K.τ} (hN : K.Mem N)
     (g : Language.Embedding K.τ M.carrier N.carrier) (hbij : Function.Bijective g)
