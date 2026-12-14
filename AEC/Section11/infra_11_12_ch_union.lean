@@ -103,11 +103,39 @@ theorem infra_11_12_cu_realize [CategoricalUnbounded K] {S : SystemShape.{u}}
         (∀ t y, (∃ x, h0.onVertex t x = y) → ∃ x, h.onVertex t x = y) ∧
         complementTotal extra = complementTotal extra0 ∧
         ∀ s hs, h.onVertex s '' extra s hs = h0.onVertex s '' extra0 s hs := by
-  obtain ⟨U, hGU, hPU⟩ := Gd.realize μ hW G' PG' huni
-  subst hGU
-  obtain rfl := eq_of_heq hPU
-  obtain ⟨sg, hsgA⟩ := Gd.arrow_exists μ μ hW hW X U (g0.toPointedSystemMap hg0)
-  obtain ⟨sh, hshA⟩ := Gd.arrow_exists μ μ hW hW U Y h0
+  -- `G'` is isomorphic to the face of an object (aec.tex 4428 "every object at an input level is
+  -- isomorphic to its presentation"); transport `g0`, `h0` and `extra0` along that isomorphism
+  obtain ⟨U, φ, hφp, hφb, hφo⟩ := Gd.realize μ hW G' PG' huni
+  obtain ⟨ψ, ψb, ψo, hψφ, -⟩ := φ.exists_inverse hφb hφo
+  obtain ⟨g, hg⟩ := GeometricArrow.exists_comp K (Gd.G X) G' (Gd.G U) g0 φ
+  have hgp : g.IsPointed (Gd.P X) (Gd.P U) := by
+    intro t
+    rw [hg, Language.Embedding.comp_assoc, hg0 t, hφp t]
+  obtain ⟨h, hh⟩ := PointedSystemMap.exists_iso_comp ψ
+    (GeometricArrow.isPointed_of_leftInverse hφp hψφ) ψb ψo h0
+  have hhψ : ∀ t x, h.onVertex t (φ.onVertex t x) = h0.onVertex t x := by
+    intro t x
+    rw [hh, Language.Embedding.comp_apply, hψφ]
+  have hhgU : ∀ t, (h.onVertex t).comp (g.onVertex t) = f.onVertex t := by
+    intro t
+    ext x
+    rw [Language.Embedding.comp_apply, hg, Language.Embedding.comp_apply, hhψ, ← hhg t,
+      Language.Embedding.comp_apply]
+  let extra : ∀ s, s ∈ L → Set ((Gd.G U).vertex s).carrier := fun s hs =>
+    φ.onVertex s '' extra0 s hs
+  have hgimg : ∀ s (hs : s ∈ L), g.onVertex s '' (Gd.G X).piece s hs =
+      φ.onVertex s '' (g0.onVertex s '' (Gd.G X).piece s hs) := by
+    intro s hs
+    rw [Set.image_image, hg]
+    rfl
+  have hpeU : IsPieceExtension g extra := by
+    intro s hs
+    refine ⟨?_, ?_⟩
+    · rw [hgimg]
+      exact (Set.disjoint_image_iff (φ.onVertex s).injective).mpr (hpe s hs).1
+    · rw [hgimg, ← Set.image_union, (hpe s hs).2, hφo]
+  obtain ⟨sg, hsgA⟩ := Gd.arrow_exists μ μ hW hW X U (g.toPointedSystemMap hgp)
+  obtain ⟨sh, hshA⟩ := Gd.arrow_exists μ μ hW hW U Y h
   have hsg := (Gd.permitted_iff μ μ hW hW X U sg).2 ⟨_, hsgA⟩
   have hsh := (Gd.permitted_iff μ μ hW hW U Y sh).2 ⟨_, hshA⟩
   have hcomp : SystemArrow.comp sg sh = sf := by
@@ -121,9 +149,17 @@ theorem infra_11_12_cu_realize [CategoricalUnbounded K] {S : SystemShape.{u}}
     show (Gd.F Y).carrier w (sh.onVertex w (sg.onVertex w x)) = (Gd.F Y).carrier w (sf.onVertex w x)
     rw [h2, h1, h3, PointedSystemMap.onVertex_castCarrier, castCarrier_trans]
     congr 1
-    exact DFunLike.congr_fun (hhg _) _
-  exact ⟨U, sg, hsg, sh, hsh, g0, h0, extra0, ⟨hcomp, hsgA, hshA, hg0, hhg, hpe⟩,
-    fun t y hy => hy, rfl, fun _ _ => rfl⟩
+    exact DFunLike.congr_fun (hhgU _) _
+  refine ⟨U, sg, hsg, sh, hsh, g, h, extra, ⟨hcomp, hsgA, hshA, hgp, hhgU, hpeU⟩,
+    ?_, ?_, fun s hs => ?_⟩
+  · rintro t _ ⟨x, rfl⟩
+    exact ⟨φ.onVertex t x, hhψ t x⟩
+  · unfold complementTotal
+    congr 1
+    exact Cardinal.mk_congr (Equiv.sigmaCongrRight fun s =>
+      (Equiv.Set.image _ (extra0 s.1 s.2) (φ.onVertex s.1).injective).symm)
+  · rw [Set.image_image]
+    exact Set.image_congr fun x _ => hhψ s x
 
 end helpers
 

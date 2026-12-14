@@ -1,15 +1,16 @@
 module
 
 public import AEC.Section11.ResultsSupport
+public import AEC.Section11.GLShape
 
 /-!
 # The scheme `G_L` of Proposition 11.7, before Claim 11.10
 
 `GLSchemeBase` is the output of Proposition 11.7 read as data: the scheme's own faces present its
-objects as pointed geometric systems uniform at their level, every such system is an object, and
-the permitted arrows are the arrows of Definition 11.1. `GLSchemeData` (Claim1111.lean) extends it
-by Claim 11.10 at its levels. Claim 11.10's positive-axis case is proved on `GLSchemeBase`, so it
-does not presuppose itself.
+objects as pointed geometric systems uniform at their level, every such system is isomorphic to
+the face of an object, and the permitted arrows are the arrows of Definition 11.1. `GLSchemeData`
+(Claim1111.lean) extends it by Claim 11.10 at its levels. Claim 11.10's positive-axis case is
+proved on `GLSchemeBase`, so it does not presuppose itself.
 -/
 
 @[expose] public section
@@ -29,15 +30,23 @@ Its objects are read as pointed geometric systems uniform at their level by the 
 faces, its arrows are the arrows of Definition 11.1 (aec.tex 4338, `PointedSystemMap`;
 Proposition 11.7, aec.tex 4426: "with its actual system isomorphisms and its arrows from
 Definition 11.1"; the fields are those of `proposition_11_7`), and every pointed system uniform
-at an eligible level is an object (4332). -/
+at an eligible level is isomorphic to the face of an object (4332; 4428 "every object at an input
+level is isomorphic to its presentation"). -/
 structure GLSchemeBase {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (D : MinimalData K) (n : ℕ) (L : Set (Finset (Fin n))) where
   face : ∀ μ (hμ : μ ∈ W.eligible) (X : W.Object μ hμ), GLFace D W hμ X n L
   uniform : ∀ μ (hμ : μ ∈ W.eligible) (X : W.Object μ hμ), (face μ hμ X).G.UniformAt μ
-  /-- Every pointed system uniform at an eligible level is an object (its own face): aec.tex
-  4332 "The resulting scheme is denoted G_L". -/
+  /-- Every pointed system uniform at an eligible level is isomorphic to the face of an object:
+  aec.tex 4332 "The resulting scheme is denoted G_L"; 4428 "every object at an input level is
+  isomorphic to its presentation". The isomorphism is pointed, bijective at every vertex, and
+  carries the chosen pieces onto the chosen pieces (it has an inverse arrow,
+  `GeometricArrow.exists_inverse`). Objects form a `Type u` coding the text's classes `C_µ`
+  (Definition 5.2), while the systems form a proper class, so literal equality is not asked. -/
   realize : ∀ μ (hμ : μ ∈ W.eligible) (G : GeometricSystem K n L) (PG : G.IsPointed D),
-    G.UniformAt μ → ∃ (X : W.Object μ hμ) (h : (face μ hμ X).G = G), HEq (face μ hμ X).PG PG
+    G.UniformAt μ →
+    ∃ (X : W.Object μ hμ) (φ : GeometricArrow K G (face μ hμ X).G),
+      φ.IsPointed PG (face μ hμ X).PG ∧ (∀ t, Function.Bijective (φ.onVertex t)) ∧
+      ∀ s (hs : s ∈ L), φ.onVertex s '' G.piece s hs = (face μ hμ X).G.piece s hs
   /-- Permitted arrows are the arrows of Definition 11.1 (aec.tex 4338, partitions not named). -/
   permitted_iff : ∀ μ ν (hμ : μ ∈ W.eligible) (hν : ν ∈ W.eligible) (X : W.Object μ hμ)
     (Y : W.Object ν hν) (sf : SystemArrow K S (W.asSystem hμ X) (W.asSystem hν Y)),

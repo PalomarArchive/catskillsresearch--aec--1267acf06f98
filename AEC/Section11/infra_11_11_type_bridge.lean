@@ -91,11 +91,18 @@ theorem infra_11_11_type_bridge (K : AbstractElementaryClass.{u}) (S : SystemSha
       (asTuple sf1 hf1 (fun j : ι =>
         (Gd.F Y1).toOccurrence (⟨labs (ix j), hlabs (ix j), b1 (ix j)⟩ : Coordinate (Gd.G Y1))))
       (Equiv.refl _) (Equiv.refl _) := by
-  obtain ⟨Z, PZ, hZu, h0, h1, hcomm, hb⟩ := h
-  -- the common system is an object of `G_L` (aec.tex 4332), its maps are scheme arrows (4338)
-  obtain ⟨Zw, hG, hP⟩ := Gd.realize μ hμ Z PZ hZu
-  subst hG
-  obtain rfl := eq_of_heq hP
+  obtain ⟨Z, PZ, hZu, h0Z, h1Z, hcommZ, hbZ⟩ := h
+  -- the common system is isomorphic to the face of an object of `G_L` (aec.tex 4332; 4428 "every
+  -- object at an input level is isomorphic to its presentation"), its maps are scheme arrows (4338)
+  obtain ⟨Zw, φ, hφp, hφb, hφo⟩ := Gd.realize μ hμ Z PZ hZu
+  obtain ⟨h0, hh0⟩ := PointedSystemMap.exists_comp_iso h0Z φ hφp hφb hφo
+  obtain ⟨h1, hh1⟩ := PointedSystemMap.exists_comp_iso h1Z φ hφp hφb hφo
+  have hcomm : ∀ t, (h0.onVertex t).comp (g0.onVertex t) = (h1.onVertex t).comp (g1.onVertex t) := by
+    intro t
+    rw [hh0, hh1, Language.Embedding.comp_assoc, Language.Embedding.comp_assoc, hcommZ t]
+  have hb : ∀ i, h0.onVertex (labs i) (b0 i) = h1.onVertex (labs i) (b1 i) := by
+    intro i
+    rw [hh0, hh1, Language.Embedding.comp_apply, Language.Embedding.comp_apply, hbZ i]
   obtain ⟨sf0', hag0⟩ := Gd.arrow_exists μ μ hμ hμ Y0 Zw h0
   obtain ⟨sf1', hag1⟩ := Gd.arrow_exists μ μ hμ hμ Y1 Zw h1
   refine ⟨μ, hμ, Zw, sf0', sf1', (Gd.permitted_iff μ μ hμ hμ Y0 Zw sf0').2 ⟨h0, hag0⟩,

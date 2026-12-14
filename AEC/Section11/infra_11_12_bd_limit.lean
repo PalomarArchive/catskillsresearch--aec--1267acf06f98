@@ -103,19 +103,34 @@ theorem infra_11_12_bd_limit (K : AbstractElementaryClass.{u}) (S : SystemShape.
     fun {i j} hij s hs => (k i j hij).extends_piece s hs
   have hunif : ∀ j, (Gd.G (c j).U).UniformAt μ := fun j => Gd.uniform μ hW (c j).U
   -- the union, with the union of the pieces (Lemma 11.5, aec.tex 4376)
-  obtain ⟨U, PU, g, hU, hg, hcov, hpiece⟩ := infra_11_5_union_system K D hD hls0 hL μ hlam0 J hJ
-    (fun j => Gd.G (c j).U) (fun j => Gd.P (c j).U) hunif F hF
+  obtain ⟨U, PU, g0, hU, hg0, hcov0, hpiece0⟩ := infra_11_5_union_system K D hD hls0 hL μ hlam0
+    J hJ (fun j => Gd.G (c j).U) (fun j => Gd.P (c j).U) hunif F hF
     (fun j => (Gd.G (c j).U).piece) (fun j => (Gd.P (c j).U).piece_witnessing) hRf
   -- the union maps into `Y` (common upper bound, aec.tex 4378)
-  obtain ⟨v, hv⟩ := infra_11_5_union_upper K D hD hls0 hL μ hlam0 J hJ
+  obtain ⟨v0, hv0⟩ := infra_11_5_union_upper K D hD hls0 hL μ hlam0 J hJ
     (fun j => Gd.G (c j).U) (fun j => Gd.P (c j).U) hunif F hF
     (fun j => (Gd.G (c j).U).piece) (fun j => (Gd.P (c j).U).piece_witnessing) hRf
-    U PU g hU hg hcov hpiece μ le_rfl (Gd.G Y) (Gd.P Y) (Gd.uniform μ hW Y)
+    U PU g0 hU hg0 hcov0 hpiece0 μ le_rfl (Gd.G Y) (Gd.P Y) (Gd.uniform μ hW Y)
     (fun j => (c j).h) (fun {i j} hij t => hk i j hij t)
-  -- the union is an object of `G_L` (aec.tex 4332)
-  obtain ⟨Ub, hGU, hPU⟩ := Gd.realize μ hW U PU hU
-  subst hGU
-  obtain rfl := eq_of_heq hPU
+  -- the union is isomorphic to the face of an object of `G_L` (aec.tex 4332; 4428 "every object at
+  -- an input level is isomorphic to its presentation"); transport the union maps along it
+  obtain ⟨Ub, φ, hφp, hφb, hφo⟩ := Gd.realize μ hW U PU hU
+  obtain ⟨ψ, ψb, ψo, hψφ, -⟩ := φ.exists_inverse hφb hφo
+  choose g hg using fun j => PointedSystemMap.exists_comp_iso (g0 j) φ hφp hφb hφo
+  obtain ⟨v, hvψ⟩ := PointedSystemMap.exists_iso_comp ψ
+    (GeometricArrow.isPointed_of_leftInverse hφp hψφ) ψb ψo v0
+  have hpiece : ∀ s (hs : s ∈ L),
+      (Gd.G Ub).piece s hs = ⋃ i, (g i).onVertex s '' (Gd.G (c i).U).piece s hs := by
+    intro s hs
+    rw [← hφo s hs, hpiece0 s hs, Set.image_iUnion]
+    refine Set.iUnion_congr fun i => ?_
+    rw [Set.image_image, hg]
+    rfl
+  have hv : ∀ j t, (v.onVertex t).comp ((g j).onVertex t) = (c j).h.onVertex t := by
+    intro j t
+    ext x
+    rw [Language.Embedding.comp_apply, hvψ, hg, Language.Embedding.comp_apply,
+      Language.Embedding.comp_apply, hψφ, ← hv0 j t, Language.Embedding.comp_apply]
   -- the stage maps into the union are piece-preserving arrows
   have hgeo : ∀ j, ∃ G : GeometricArrow K (Gd.G (c j).U) (Gd.G Ub),
       G.IsPointed (Gd.P (c j).U) (Gd.P Ub) ∧ ∀ t, G.onVertex t = (g j).onVertex t := fun j =>

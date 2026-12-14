@@ -64,18 +64,26 @@ theorem infra_11_10_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbo
   have hμω : ℵ₀ < μ := Order.succ_le_iff.mp ((le_max_left _ _).trans hμlo)
   have hlabμ : #(Σ v, Pd.fs.Lab v) < μ := Order.succ_le_iff.mp ((le_max_right _ _).trans hμlo)
   obtain ⟨τ0, hτ0, hsepμ⟩ := hsep μ hμT1 hμ
-  intro X Y0 Y1 PX P0 P1 hX hY0 hY1 f0 f1 hf0 hf1 k labs hlabs b0 b1 hfr0 hfr1
-  by_contra hsame
-  -- the systems are objects of `G_L` (aec.tex 4332), the arrows are scheme arrows (4338)
-  obtain ⟨Xw, hGX, hPX⟩ := Gb.realize μ hμ X PX hX
-  subst hGX
-  obtain rfl := eq_of_heq hPX
-  obtain ⟨Y0w, hGY0, hPY0⟩ := Gb.realize μ hμ Y0 P0 hY0
-  subst hGY0
-  obtain rfl := eq_of_heq hPY0
-  obtain ⟨Y1w, hGY1, hPY1⟩ := Gb.realize μ hμ Y1 P1 hY1
-  subst hGY1
-  obtain rfl := eq_of_heq hPY1
+  intro X Y0 Y1 PX P0 P1 hX hY0 hY1 f0X f1X hf0X hf1X k labs hlabs b0X b1X hfr0X hfr1X
+  by_contra hsameX
+  -- the systems are isomorphic to faces of objects of `G_L` (aec.tex 4332; 4428 "every object at an
+  -- input level is isomorphic to its presentation"), the arrows are scheme arrows (4338)
+  obtain ⟨Xw, φX, hφXp, hφXb, hφXo⟩ := Gb.realize μ hμ X PX hX
+  obtain ⟨Y0w, φ0, hφ0p, hφ0b, hφ0o⟩ := Gb.realize μ hμ Y0 P0 hY0
+  obtain ⟨Y1w, φ1, hφ1p, hφ1b, hφ1o⟩ := Gb.realize μ hμ Y1 P1 hY1
+  obtain ⟨f0, hc0⟩ := f0X.exists_conj φX hφXb hφXo φ0
+  obtain ⟨f1, hc1⟩ := f1X.exists_conj φX hφXb hφXo φ1
+  have hf0 := GeometricArrow.isPointed_conj hf0X hφXp hφ0p hc0
+  have hf1 := GeometricArrow.isPointed_conj hf1X hφXp hφ1p hc1
+  let b0 : ∀ i, ((Gb.G Y0w).vertex (labs i)).carrier := fun i => φ0.onVertex (labs i) (b0X i)
+  let b1 : ∀ i, ((Gb.G Y1w).vertex (labs i)).carrier := fun i => φ1.onVertex (labs i) (b1X i)
+  have hfr0 : JointlyFreshIndexed f0 labs hlabs b0 :=
+    GeometricArrow.jointlyFreshIndexed_conj hφXo hφ0o hc0 hfr0X
+  have hfr1 : JointlyFreshIndexed f1 labs hlabs b1 :=
+    GeometricArrow.jointlyFreshIndexed_conj hφXo hφ1o hc1 hfr1X
+  have hsame : ¬ SamePointedGeometricType D μ (Gb.P Y0w) (Gb.P Y1w) f0 f1 labs b0 b1 :=
+    fun h => hsameX (GeometricArrow.samePointedGeometricType_of_conj hφ0p hφ0b hφ0o hφ1p hφ1b
+      hφ1o hc0 hc1 h)
   obtain ⟨sf0, hag0⟩ := Gb.arrow_exists μ μ hμ hμ Xw Y0w (f0.toPointedSystemMap hf0)
   obtain ⟨sf1, hag1⟩ := Gb.arrow_exists μ μ hμ hμ Xw Y1w (f1.toPointedSystemMap hf1)
   have hpf0 := (Gb.permitted_iff μ μ hμ hμ Xw Y0w sf0).2 ⟨_, hag0⟩

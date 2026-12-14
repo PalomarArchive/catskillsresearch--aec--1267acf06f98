@@ -39,10 +39,15 @@ theorem infra_11_10_tb_common (K : AbstractElementaryClass.{u}) [CategoricalUnbo
       gU.IsPointed (Gb.P X) (Gb.P U) ∧ gU.RootRich μ ∧
       ∃ mU : ∀ i, ((Gb.G U).vertex (lab i)).carrier, JointlyFreshIndexed gU lab hlab mU := by
   classical
-  obtain ⟨Y, PY, g, hY, hgp, hgr⟩ := hrich (Gb.G X) (Gb.P X) (Gb.uniform μ hμ X)
-  obtain ⟨U, hGU, hPU⟩ := Gb.realize μ hμ Y PY hY
-  subst hGU
-  obtain rfl := eq_of_heq hPU
+  obtain ⟨Y, PY, g0, hY, hgp0, hgr0⟩ := hrich (Gb.G X) (Gb.P X) (Gb.uniform μ hμ X)
+  -- the extension is isomorphic to the face of an object (aec.tex 4428 "every object at an input
+  -- level is isomorphic to its presentation"); compose the extension with that isomorphism
+  obtain ⟨U, φ, hφp, -, honto⟩ := Gb.realize μ hμ Y PY hY
+  obtain ⟨g, hg⟩ := GeometricArrow.exists_comp K (Gb.G X) Y (Gb.G U) g0 φ
+  have hgp : g.IsPointed (Gb.P X) (Gb.P U) := by
+    intro t
+    rw [hg, Language.Embedding.comp_assoc, hgp0 t, hφp t]
+  have hgr : g.IsRichExtension μ := GeometricArrow.isRichExtension_comp_iso g0 φ g hg honto hgr0
   -- reserve the coordinates in the complementary pieces, which have size `μ` (Definition 11.8)
   have he : ∀ s (hs : s ∈ L), Nonempty ({i // lab i = s} ↪ g.complementaryPiece s hs) :=
     fun s hs => Cardinal.le_def _ _ |>.mp (((mk_subtype_le _).trans hι.le).trans (hgr s hs).ge)

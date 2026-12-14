@@ -38,12 +38,15 @@ theorem infra_11_12_fh_image (K : AbstractElementaryClass.{u}) (S : SystemShape.
        of the size of a basis of a flat over its lower span). `IsPieceExtension g extra` then holds
        with `extra s = Q s \ g '' piece_X s`, and `dU` is read off `b` through the face of `Z`.
      * The obstruction is the object `U` itself. `Gd.G U` is fixed by the face of `U`, so `U`
-       must come from `GLSchemeBase.realize` applied to `G'`; but `realize` only gives
-       `(face U).G = G'` and `HEq` of the pointing, not the vertex bijection `(face U).F.vertex`.
+       must come from `GLSchemeBase.realize` applied to `G'`; but `realize` only gives a pointed,
+       vertex-bijective, piece-onto arrow `G' → (face U).G` (realization up to isomorphism,
+       aec.tex 4428), not the vertex bijection `(face U).F.vertex`.
        `SchemeFacesAgree g sg (Gd.F X) (Gd.F U)` forces `F_X.vertex = F_U.vertex`, and nothing in
        `GLSchemeBase` makes the realized object share the vertex bijection of `X` (or of `Z`).
-       So for an arbitrary `Gd` the statement may be unprovable.
-     * Possible repairs: strengthen `GLSchemeBase.realize` to realize a re-pieced face of an
+       So for an arbitrary `Gd` the statement may be unprovable. (The restated Proposition 11.7
+       gives every face the vertex bijection `glVertex n`; `GLSchemeBase` does not record it.)
+     * Possible repairs: record in `GLSchemeBase` that all faces share one vertex bijection (as
+       `proposition_11_7` provides), or realize a re-pieced face of an
        existing object with the same `SchemeFace` (vertex bijection and carriers), or restate
        `FiniteHullImage` without the new object (allow the pieces of `G Z` to be re-chosen), as in
        the paper ("Call its image U", aec.tex 4528). Transport of `AllDominated` from `Z` to `U`
