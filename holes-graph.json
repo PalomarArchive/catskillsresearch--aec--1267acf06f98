@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T17:10:12Z",
+ "updated": "2026-12-14T18:49:26Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 13,
  "doneCount": 1804,
@@ -14603,7 +14603,7 @@
    "file": "AEC/Section11/infra_11_7_objects.lean",
    "status": "open",
    "blocker": null,
-   "detail": "Categorical geometric systems are the objects of the working scheme. Restated (Dec 8, interpretation): arrows are Definition 11.1's PointedSystemMap (4338 'a witnessing partition for X extends to a witnessing partition for Y'), every Def 11.1 arrow between objects is a scheme arrow, and every uniform pointed system is literally an object's face (4332 'The resulting scheme is denoted G_L').",
+   "detail": "Categorical geometric systems are the objects of the working scheme on the fixed shape glShape n; uniform pointed systems are realized up to a pointed piece-isomorphism (Stage A). Proved toward it (Stage B, sorry-free): structural pre-scheme, uniform orbit bound, aligned small systems, Lemma 11.5 chain unions over arbitrary linear orders, and eventual system reversal at each arity (infra_11_7_reversal; text.md:118 gives this step by reference to Theorem 3.11). Open: term-template clause, mixed downward closure, first route of Prop 5.8 (diagrams, saturation, naturality), exhaustion, and assembly.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
