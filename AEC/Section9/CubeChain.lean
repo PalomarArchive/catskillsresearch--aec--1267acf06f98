@@ -1,6 +1,7 @@
 module
 
 public import AEC.Section9.infra_9_3_succ
+public import AEC.Section9.infra_9_3_deletion_succ
 
 /-!
 - result: Theorem 9.3 (Finite marked systems)
@@ -26,51 +27,113 @@ open FirstOrder Cardinal
 
 variable {K : AbstractElementaryClass.{u}}
 
+namespace CubeScheme
+
+/-- The kinds of the marks of a sequence of increments `C_0 → C_1 → …`: a mark of `C_0` is a
+fixed name (its label), a layer mark keeps its kind, and a component of an axis mark has the kind
+of its position (`kindSucc`). -/
+def chainKind (C : ∀ n, CubeScheme K n) (p : ∀ n, StationaryPrescription K _ (C n).W)
+    (step : ∀ n, Increment (C n) (C (n + 1)) (p n)) :
+    ∀ n, MarkKinds (C n) ((C 0).markData.Label ⊕ ULift.{u} ℕ)
+  | 0 => fun X i => Sum.inl ((C 0).markData.lab X i)
+  | n + 1 => kindSucc (step n) (chainKind C p step n)
+
+end CubeScheme
+
 /-- **One compatible sequence of finite marked systems** (Theorem 9.3, used by Theorem 10.9:
 "Write `C_n` for its `n`-fold marked iteration with the root prescription `r`"). Every stage is a
 marked cube of the iteration over `W` and `r`, and `step n` presents `C_{n+1}` as the marked
-increment of `C_n`. -/
+increment of `C_n`. Every axis of `C_{n+1}` has an elementary deletion onto `C_n` (Theorem 9.3:
+"Composing elementary axis deletions proves the assertion for every `P_s`"), carrying the marks
+with their kinds. -/
 structure CubeChain (W : WorkingScheme K oneVertexShape) (r : StationaryPrescription K _ W) where
   C : ∀ n, CubeScheme K n
   p : ∀ n, StationaryPrescription K _ (C n).W
   marked : ∀ n, (C n).IsMarked
   iter : ∀ n, CubeScheme.IteratedIncrement W r n (C n) (p n)
   step : ∀ n, CubeScheme.Increment (C n) (C (n + 1)) (p n)
+  del : ∀ n (i : Fin (n + 1)), Nonempty (CubeScheme.AxisDeletion (C (n + 1)) (C n) i (p (n + 1))
+    (p n) (CubeScheme.chainKind C p step (n + 1)) (CubeScheme.chainKind C p step n))
 
 namespace CubeChain
 
 variable [CategoricalUnbounded K] {W : WorkingScheme K oneVertexShape}
   {r : StationaryPrescription K _ W}
 
-/-- A marked stage of the iteration at depth `n`. -/
-def Stage (W : WorkingScheme K oneVertexShape) (r : StationaryPrescription K _ W) (n : ℕ) :=
-  {x : Σ C : CubeScheme K n, StationaryPrescription K _ C.W //
-    x.1.IsMarked ∧ CubeScheme.IteratedIncrement W r n x.1 x.2}
+open CubeScheme
 
-/-- The successor stage chosen by `infra_9_3_succ_step`. -/
-noncomputable def Stage.next {n : ℕ} (s : Stage W r n) : Stage W r (n + 1) :=
-  let h := infra_9_3_succ_step K s.1.1 s.1.2 s.2.1 s.2.2
-  ⟨⟨Classical.choose h, Classical.choose (Classical.choose_spec h)⟩,
-    (Classical.choose_spec (Classical.choose_spec h)).1,
-    (Classical.choose_spec (Classical.choose_spec h)).2.2⟩
+/-- A window of the construction of a chain: two consecutive marked stages of the iteration, the
+increment between them, and an elementary deletion of every axis of the upper stage. The marks
+of the lower stage carry kinds read off from their labels. -/
+structure Window (W : WorkingScheme K oneVertexShape) (r : StationaryPrescription K _ W)
+    (L : Type u) (n : ℕ) where
+  C₀ : CubeScheme K n
+  p₀ : StationaryPrescription K _ C₀.W
+  C₁ : CubeScheme K (n + 1)
+  p₁ : StationaryPrescription K _ C₁.W
+  marked₀ : C₀.IsMarked
+  it₀ : IteratedIncrement W r n C₀ p₀
+  marked₁ : C₁.IsMarked
+  it₁ : IteratedIncrement W r (n + 1) C₁ p₁
+  step : Increment C₀ C₁ p₀
+  lift : step.lower.toSchemeProjection.LiftsPrescription p₁ p₀
+  kd₀ : MarkKinds C₀ (L ⊕ ULift.{u} ℕ)
+  hkd₀ : MarkKinds.LabelDetermined kd₀
+  del : ∀ i : Fin (n + 1), AxisDeletion C₁ C₀ i p₁ p₀ (kindSucc step kd₀) kd₀
 
-theorem Stage.next_increment {n : ℕ} (s : Stage W r n) :
-    Nonempty (CubeScheme.Increment s.1.1 s.next.1.1 s.1.2) :=
-  let h := infra_9_3_succ_step K s.1.1 s.1.2 s.2.1 s.2.2
-  (Classical.choose_spec (Classical.choose_spec h)).2.1
+/-- The next window: the successor of the upper stage is built at levels at which the deletions
+of the old axes continue (`infra_9_3_deletion_succ`); its newest axis is deleted by the lower
+layer of the increment. -/
+noncomputable def Window.next {L : Type u} {n : ℕ} (w : Window W r L n) :
+    Window W r L (n + 1) :=
+  let h := infra_9_3_deletion_succ w.marked₀ w.it₀ w.marked₁ w.it₁ w.step w.lift w.kd₀ w.hkd₀
+    w.del
+  let s := Classical.choice (infra_9_3_succ_step_at K w.C₁ w.p₁ w.marked₁ w.it₁
+    (Classical.choose h) (Classical.choose_spec h).1)
+  { C₀ := w.C₁, p₀ := w.p₁, C₁ := s.D, p₁ := s.q, marked₀ := w.marked₁, it₀ := w.it₁,
+    marked₁ := s.marked, it₁ := s.iter, step := s.step, lift := s.lift,
+    kd₀ := kindSucc w.step w.kd₀, hkd₀ := kindSucc_labelDetermined w.step w.hkd₀,
+    del := Fin.lastCases (AxisDeletion.ofLayer s.step s.lift _) fun i =>
+      Classical.choice ((Classical.choose_spec h).2 s.D s.q s.step s.marked s.iter s.lift s.sub i) }
 
-/-- The stages obtained from a zero stage by repeated marked increments. -/
-noncomputable def stages (s0 : Stage W r 0) : ∀ n, Stage W r n
-  | 0 => s0
-  | n + 1 => (stages s0 n).next
+/-- The first window over a marked zero stage, whose marks are named by their labels. -/
+noncomputable def Window.zero (C0 : CubeScheme K 0) (p0 : StationaryPrescription K _ C0.W)
+    (h0 : C0.IsMarked) (it0 : IteratedIncrement W r 0 C0 p0) :
+    Window W r C0.markData.Label 0 :=
+  let s := Classical.choice (infra_9_3_succ_step_at K C0 p0 h0 it0 C0.W.eligible h0.eligible)
+  { C₀ := C0, p₀ := p0, C₁ := s.D, p₁ := s.q, marked₀ := h0, it₀ := it0,
+    marked₁ := s.marked, it₁ := s.iter, step := s.step, lift := s.lift,
+    kd₀ := fun X i => Sum.inl (C0.markData.lab X i),
+    hkd₀ := fun _ _ _ _ h => congrArg Sum.inl h,
+    del := Fin.lastCases (AxisDeletion.ofLayer s.step s.lift _) fun i => i.elim0 }
+
+/-- The windows obtained from a marked zero stage by repeated marked increments. -/
+noncomputable def windows (C0 : CubeScheme K 0) (p0 : StationaryPrescription K _ C0.W)
+    (h0 : C0.IsMarked) (it0 : IteratedIncrement W r 0 C0 p0) :
+    ∀ n, Window W r C0.markData.Label n
+  | 0 => Window.zero C0 p0 h0 it0
+  | n + 1 => (windows C0 p0 h0 it0 n).next
+
+/-- The kinds of a chain built from windows are the kinds carried by the windows. -/
+theorem windows_kind (C0 : CubeScheme K 0) (p0 : StationaryPrescription K _ C0.W)
+    (h0 : C0.IsMarked) (it0 : IteratedIncrement W r 0 C0 p0) : ∀ n,
+    @Eq (MarkKinds (windows C0 p0 h0 it0 n).C₀ (C0.markData.Label ⊕ ULift.{u} ℕ))
+      (chainKind (fun n => (windows C0 p0 h0 it0 n).C₀) (fun n => (windows C0 p0 h0 it0 n).p₀)
+        (fun n => (windows C0 p0 h0 it0 n).step) n)
+      (windows C0 p0 h0 it0 n).kd₀
+  | 0 => rfl
+  | n + 1 => congrArg (kindSucc (windows C0 p0 h0 it0 n).step) (windows_kind C0 p0 h0 it0 n)
 
 /-- A chain built from a marked zero stage, retaining that stage definitionally. -/
 noncomputable def ofZero (C0 : CubeScheme K 0) (p0 : StationaryPrescription K _ C0.W)
-    (h0 : C0.IsMarked) (it0 : CubeScheme.IteratedIncrement W r 0 C0 p0) :
+    (h0 : C0.IsMarked) (it0 : IteratedIncrement W r 0 C0 p0) :
     CubeChain W r :=
-  let s := stages (W := W) (r := r) ⟨⟨C0, p0⟩, h0, it0⟩
-  ⟨fun n => (s n).1.1, fun n => (s n).1.2, fun n => (s n).2.1, fun n => (s n).2.2,
-    fun n => Classical.choice (Stage.next_increment (s n))⟩
+  let w := windows (W := W) (r := r) C0 p0 h0 it0
+  { C := fun n => (w n).C₀, p := fun n => (w n).p₀, marked := fun n => (w n).marked₀,
+    iter := fun n => (w n).it₀, step := fun n => (w n).step
+    del := fun n i => ⟨by
+      rw [windows_kind C0 p0 h0 it0 (n + 1), windows_kind C0 p0 h0 it0 n]
+      exact (w n).del i⟩ }
 
 @[simp] theorem ofZero_C_zero (C0 : CubeScheme K 0) (p0 : StationaryPrescription K _ C0.W)
     (h0 : C0.IsMarked) (it0 : CubeScheme.IteratedIncrement W r 0 C0 p0) :

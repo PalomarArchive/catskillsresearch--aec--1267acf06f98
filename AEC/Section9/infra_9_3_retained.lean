@@ -31,6 +31,40 @@ open FirstOrder Cardinal
 
 variable {K : AbstractElementaryClass.{u}}
 
+open CubeScheme in
+/-- **Composing elementary axis deletions** (Theorem 9.3: "Composing elementary axis deletions
+proves the assertion for every `P_s`"). Retaining the axes listed by `u` is a composite of
+elementary deletions of the chain: delete a missing axis `i`, and retain the rest along `u'`
+with `u = succAbove i ∘ u'`. Retaining every axis is the identity. -/
+theorem CubeChain.retains {W : WorkingScheme K oneVertexShape}
+    {r : StationaryPrescription K _ W} (ch : CubeChain W r) (n : ℕ) :
+    ∀ (m : ℕ) (u : Fin m ↪o Fin n), Retains (ch.C n) (ch.C m) u
+      (chainKind ch.C ch.p ch.step n) (chainKind ch.C ch.p ch.step m) := by
+  induction n with
+  | zero =>
+    intro m u
+    obtain rfl : m = 0 := Nat.eq_zero_of_le_zero (by
+      simpa using Fintype.card_le_of_injective u u.injective)
+    exact Retains.self _ u
+  | succ k ih =>
+    intro m u
+    by_cases hs : ∀ i, ∃ x, u x = i
+    · obtain rfl : m = k + 1 := by
+        simpa using Fintype.card_congr (Equiv.ofBijective u ⟨u.injective, fun i => hs i⟩)
+      exact Retains.self _ u
+    · push Not at hs
+      obtain ⟨i, hi⟩ := hs
+      choose f hf using fun x => Fin.exists_succAbove_eq (hi x)
+      have hmono : StrictMono f := fun a b hab => by
+        have h := u.strictMono hab
+        rw [← hf a, ← hf b] at h
+        exact (Fin.strictMono_succAbove i).lt_iff_lt.mp h
+      let u' : Fin m ↪o Fin k := OrderEmbedding.ofStrictMono f hmono
+      have hu : u = u'.trans (Fin.succAboveOrderEmb i) :=
+        RelEmbedding.ext fun x => (hf x).symm
+      rw [hu]
+      exact Retains.comp (ch.del k i).some.retains (ih m u')
+
 /-- **Theorem 9.3, retained axes (objects).** Retaining the axes listed by `u` takes a `C_n`
 object to a `C_m` object at the same level. Its faces are the retained faces of `X`. Its marks
 are the marks of `X` located in the retained face, with the vertex read through `u` and the same
@@ -48,24 +82,7 @@ theorem infra_9_3_retained_objects [CategoricalUnbounded K] {W : WorkingScheme K
         ∃ i, ch.kind m Y i = ch.kind n X j ∧
           u '' (CubeScheme.occOf ((ch.C m).markData.dat Y i)).1 =
             (CubeScheme.occOf ((ch.C n).markData.dat X j)).1) := by
-  /- Proof notes for a later attempt (text.md 62–84).
-     * Induct on the number of deleted axes ("Composing elementary axis deletions"). Forgetting
-       the newest axis is the lower layer `(ch.step k).lower` (`Layer`, with its comparison
-       `lower_comparison`); its marks are the lower marks `mark_lower`, with the same kinds
-       (`CubeChain.kind_lower`). This case is already formalized (`IteratedIncrement.lean`).
-     * Deleting an earlier axis `i < k` of `C_{k+1} = (C_k)^b`: apply the projection
-       `P : C_k → C_{k-1}` deleting `i` (induction) to both layers of the marked pair
-       `(L A ≤ U A, b)` (`AxisMark.pair`). The marginal of `b` over `P (L A)` is the prescribed
-       type by Proposition 9.1 (`SchemeProjection.LiftsPrescription`). All-domination of
-       `P (U A)` over `P (L A) + b` uses the nonisolation alternative of Proposition 7.3,
-       Corollary 9.2 (placing the enlarged parameter object inside the projection of an extension),
-       free extension, the exact type correspondence, and Lemma 7.2. The projected pair is then a
-       marked pair of `C_{k-1}`; `Increment.covers` of `C_k = (C_{k-1})^b` gives an object of
-       `C_k` and a marked isomorphism onto it, hence the face isomorphism `ι`.
-     * The marks: the projected pair's marks are the projected layer marks and the same mark `b`,
-       so kinds are preserved (`kind_lower`, `kind_upper`, `kind_axis`), and the marks of `X` in the
-       retained face are exactly the images (`CubeChain.mark_ext`). -/
-  sorry
+  exact ch.retains n m u X
 
 end
 end AEC
