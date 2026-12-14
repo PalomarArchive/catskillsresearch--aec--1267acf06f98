@@ -4,6 +4,7 @@ public import AEC.Section11.Proposition116Clauses
 import AEC.Section10.Results
 import AEC.Section11.Lemma115Union
 import AEC.Section11.TiledRank
+import AEC.Section11.TiledRich
 
 /-!
 - result: Proposition 11.6 (Tiled presentations)
@@ -21,35 +22,6 @@ section
 universe u
 
 open FirstOrder Cardinal
-
-/-- A sequence that escapes successive closed sets containing the base and all earlier
-entries is independent after contraction by the base. Only finite subfamilies need induction. -/
-private theorem independent_gains {α ι : Type u} [LinearOrder ι] (M : Matroid α) [M.Finitary]
-    (C : Set α) (x : ι → α) (F : ι → Set α) (base : ∀ i, C ⊆ F i)
-    (closed : ∀ i, M.closure (F i) ⊆ F i) (ground : ∀ i, x i ∈ M.E)
-    (prior : ∀ {j i}, j < i → x j ∈ F i) (fresh : ∀ i, x i ∉ F i) :
-    Function.Injective x ∧ (M.contract C).Indep (Set.range x) := by
-  classical
-  have inj : Function.Injective x := by
-    intro i j eq
-    rcases lt_trichotomy i j with h | h | h
-    · exact (fresh j (eq ▸ prior h)).elim
-    · exact h
-    · exact (fresh i (eq.symm ▸ prior h)).elim
-  have fin (s : Finset ι) : (M.contract C).Indep (x '' (s : Set ι)) := by
-    induction s using Finset.induction_on_max with
-    | empty => simp
-    | insert i s lt ih =>
-      have hF : x '' (s : Set ι) ⊆ F i := by
-        rintro _ ⟨j, hj, rfl⟩
-        exact prior (lt j hj)
-      rw [Finset.coe_insert, Set.image_insert_eq, ih.insert_indep_iff_of_notMem
-        (fun h => fresh i (hF h)), Matroid.contract_ground, Matroid.contract_closure_eq]
-      exact ⟨⟨ground i, fun h => fresh i (base i h)⟩, fun h =>
-        fresh i (closed i (M.closure_subset_closure (Set.union_subset hF (base i)) h.1))⟩
-  refine ⟨inj, Matroid.indep_of_forall_finite_subset_indep _ fun S hS hs => ?_⟩
-  obtain ⟨s, eq⟩ := (hs.preimage inj.injOn).exists_finset_coe
-  simpa only [eq, Set.image_preimage_eq_of_subset hS] using fin s
 
 set_option linter.unusedVariables false in
 /-- Proposition 11.6(1): every relative basis at an active label has cardinality `μ`. -/
