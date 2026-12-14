@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-14T04:20:30Z",
+ "updated": "2026-12-14T12:34:27Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 15,
- "doneCount": 1799,
+ "sorryCount": 14,
+ "doneCount": 1800,
  "counts": {
   "open": 8,
-  "blocked": 14,
+  "blocked": 13,
   "provisional": 50,
-  "done": 1799,
+  "done": 1800,
   "idk": 0
  },
  "goalCounts": {
@@ -19,9 +19,9 @@
  },
  "subgoalCounts": {
   "open": 8,
-  "blocked": 14,
+  "blocked": 13,
   "provisional": 34,
-  "done": 1610,
+  "done": 1611,
   "idk": 0
  },
  "legend": {
@@ -46,13 +46,13 @@
  "statusChanges": [
   {
    "id": "infra_11_6_presents",
-   "from": "blocked",
-   "to": "open"
-  },
-  {
-   "id": "infra_11_6_rank",
    "from": "open",
    "to": "done"
+  },
+  {
+   "id": "infra_11_6_rich",
+   "from": "blocked",
+   "to": "open"
   }
  ],
  "difficultyCounts": {
@@ -68,7 +68,7 @@
    "T2": 0,
    "T3": 4,
    "T4": 6,
-   "T5": 4
+   "T5": 3
   },
   "idk": {
    "T1": 0,
@@ -14224,7 +14224,6 @@
     "infra_11_6_template"
    ],
    "blockers": [
-    "infra_11_6_presents",
     "infra_11_6_rich"
    ],
    "axioms": [
@@ -14253,7 +14252,7 @@
    "label": "infra_11_6_presents",
    "section": 11,
    "file": "AEC/Section11/infra_11_6_presents.lean",
-   "status": "open",
+   "status": "done",
    "detail": "Prop 11.6: tiled orders at mu present objects of G_L uniform at mu (aec.tex 4406-4412: X_s = E(I_s); relative bases H_s independent by the circuit/buffer argument; Theorem 10.5).",
    "path": "main",
    "kind": "infra",
@@ -14261,7 +14260,7 @@
    "paper": "infra_11_6_presents",
    "sectionTitle": "Section 11",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
@@ -14275,11 +14274,9 @@
    "column": 1,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "startStep": "Blocked on the rank clause (infra_11_6_rank, itself on corollary_10_10): UniformAt μ needs relative pieces of rank μ. After that: build the tiled presentation at level μ and verify its point-set and relative-basis clauses.",
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -14338,7 +14335,7 @@
    "label": "infra_11_6_rich",
    "section": 11,
    "file": "AEC/Section11/infra_11_6_rich.lean",
-   "status": "blocked",
+   "status": "open",
    "detail": "Prop 11.6(3): simultaneous rich extension of a presentation with any pieces (aec.tex 4399, 4420; Lemma 11.4; clause (2)).",
    "path": "main",
    "kind": "infra",
@@ -14348,9 +14345,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_11_6_presents"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_11_6_arrows",
@@ -72413,8 +72408,7 @@
   }
  ],
  "frontier": [
-  "infra_11_10_tb_build",
-  "infra_11_6_presents"
+  "infra_11_10_tb_build"
  ],
  "columnCount": 9
 }
