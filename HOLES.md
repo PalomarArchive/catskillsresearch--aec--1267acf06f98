@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-14T03:47:21Z\
-**`sorry` tokens in `AEC/`:** 16 · 8 open · 15 blocked · 0 idk · 1798 done + 50 provisional · 1871 nodes.
+**Updated:** 2026-12-14T04:20:30Z\
+**`sorry` tokens in `AEC/`:** 15 · 8 open · 14 blocked · 0 idk · 1799 done + 50 provisional · 1871 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,26 +18,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `NamedChainAt.points` | provisional | done |
-| `corollary_10_10` | provisional | done |
-| `infra_10_10_assemble` | provisional | done |
-| `infra_10_10_remaining` | provisional | done |
-| `infra_10_9_assemble` | provisional | done |
-| `infra_10_9_bad_pair` | provisional | done |
-| `infra_10_9_coherent` | provisional | done |
-| `infra_10_9_colimit` | provisional | done |
-| `infra_10_9_cube_level_exists` | provisional | done |
-| `infra_10_9_named_chain` | provisional | done |
-| `infra_10_9_remaining` | provisional | done |
-| `infra_11_10_zero` | blocked | done |
-| `infra_11_10_zero_card` | blocked | done |
-| `infra_11_10_zero_ktype` | blocked | done |
-| `infra_11_13_dom_onto` | blocked | done |
-| `infra_11_6_rank` | blocked | open |
-| `infra_14_4_zero` | blocked | done |
-| `infra_9_3_deletion_succ` | open | done |
-| `infra_9_3_retained_objects` | provisional | done |
-| `theorem_10_9` | provisional | done |
+| `infra_11_6_presents` | blocked | open |
+| `infra_11_6_rank` | open | done |
 
 ## Open now
 
@@ -47,7 +29,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_11_11_free_lift` | infra | Claim 11.11 free lift | `AEC/Section11/infra_11_11_free_lift.lean` | Translate failure of freshness into a rank bound and isolate the contradiction with the fresh singleton. |  |
 | `infra_11_12_fb_product` | infra | 11.12 some a_n and d have product over X (G_L) | `AEC/Section11/infra_11_12_fb_product.lean` | Extract the witnessing chain and isolate a stage where a_n and d have the required product over X. |  |
 | `infra_11_12_fh_image` | infra | 11.12 the image U is a G_L subextension | `AEC/Section11/infra_11_12_fh_image.lean` | Decide how the re-pieced object U is obtained: GLSchemeBase.realize does not fix the face vertex bijection, so either strengthen realize (same SchemeFace, new pieces) or restate FiniteHullImage; then re-piece G Z along the Lemma 11.4 extension of the pieces of X (see proof notes). |  |
-| `infra_11_6_rank` | infra | infra_11_6_rank | `AEC/Section11/infra_11_6_rank.lean` |  |  |
+| `infra_11_6_presents` | infra | infra_11_6_presents | `AEC/Section11/infra_11_6_presents.lean` | Blocked on the rank clause (infra_11_6_rank, itself on corollary_10_10): UniformAt μ needs relative pieces of rank μ. After that: build the tiled presentation at level μ and verify its point-set and relative-basis clauses. |  |
 | `infra_12_2_step` | infra | Thm 12.2 one shape | `AEC/Section12/infra_12_2_step.lean` | State the boundary-diagram and inside-target extension substeps separately; start with the exact occurrence-tagged boundary invariant. |  |
 | `infra_12_3_above` | infra | Lem 12.3 above a threshold | `AEC/Section12/infra_12_3_above.lean` | Formalize the occurrence-tagged boundary-list conclusion before attempting the return-tree argument. |  |
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` | Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound. |  |
@@ -2084,9 +2066,9 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_5_union_system` | infra | Lemma 11.5: the componentwise union with union pieces |  |
 | done | `infra_11_5_union_upper` | infra | Lemma 11.5: the union maps by an arrow into a common upper bound |  |
 | done | `infra_11_6_arrows` | infra | infra_11_6_arrows |  |
-| provisional | `infra_11_6_assemble` | infra | proposition_11_6 assemble | `infra_11_6_presents`, `infra_11_6_rank`, `infra_11_6_rich` |
-| blocked | `infra_11_6_presents` | infra | infra_11_6_presents | `infra_11_6_rank` |
-| open | `infra_11_6_rank` | infra | infra_11_6_rank |  |
+| provisional | `infra_11_6_assemble` | infra | proposition_11_6 assemble | `infra_11_6_presents`, `infra_11_6_rich` |
+| open | `infra_11_6_presents` | infra | infra_11_6_presents |  |
+| done | `infra_11_6_rank` | infra | infra_11_6_rank |  |
 | blocked | `infra_11_6_rich` | infra | infra_11_6_rich | `infra_11_6_presents` |
 | done | `infra_11_6_strips` | infra | infra_11_6_strips |  |
 | done | `infra_11_6_template` | infra | infra_11_6_template |  |

@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-14T03:47:21Z",
+ "updated": "2026-12-14T04:20:30Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 16,
- "doneCount": 1798,
+ "sorryCount": 15,
+ "doneCount": 1799,
  "counts": {
   "open": 8,
-  "blocked": 15,
+  "blocked": 14,
   "provisional": 50,
-  "done": 1798,
+  "done": 1799,
   "idk": 0
  },
  "goalCounts": {
@@ -19,9 +19,9 @@
  },
  "subgoalCounts": {
   "open": 8,
-  "blocked": 15,
+  "blocked": 14,
   "provisional": 34,
-  "done": 1609,
+  "done": 1610,
   "idk": 0
  },
  "legend": {
@@ -45,103 +45,13 @@
  ],
  "statusChanges": [
   {
-   "id": "NamedChainAt.points",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "corollary_10_10",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_10_assemble",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_10_remaining",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_9_assemble",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_9_bad_pair",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_9_coherent",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_9_colimit",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_9_cube_level_exists",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_9_named_chain",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_9_remaining",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_11_10_zero",
-   "from": "blocked",
-   "to": "done"
-  },
-  {
-   "id": "infra_11_10_zero_card",
-   "from": "blocked",
-   "to": "done"
-  },
-  {
-   "id": "infra_11_10_zero_ktype",
-   "from": "blocked",
-   "to": "done"
-  },
-  {
-   "id": "infra_11_13_dom_onto",
-   "from": "blocked",
-   "to": "done"
-  },
-  {
-   "id": "infra_11_6_rank",
+   "id": "infra_11_6_presents",
    "from": "blocked",
    "to": "open"
   },
   {
-   "id": "infra_14_4_zero",
-   "from": "blocked",
-   "to": "done"
-  },
-  {
-   "id": "infra_9_3_deletion_succ",
+   "id": "infra_11_6_rank",
    "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_9_3_retained_objects",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "theorem_10_9",
-   "from": "provisional",
    "to": "done"
   }
  ],
@@ -150,15 +60,15 @@
    "T1": 0,
    "T2": 0,
    "T3": 0,
-   "T4": 5,
-   "T5": 3
+   "T4": 4,
+   "T5": 4
   },
   "blocked": {
    "T1": 0,
    "T2": 0,
    "T3": 4,
    "T4": 6,
-   "T5": 5
+   "T5": 4
   },
   "idk": {
    "T1": 0,
@@ -11079,7 +10989,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 2,
+   "column": 1,
    "startStep": "Write the tree-stage invariant for branch objects, witness tuples, and extension arrows before constructing rich leaves.",
    "difficulty": {
     "features": {
@@ -11181,7 +11091,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 4,
+   "column": 3,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -11237,7 +11147,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 4
+   "column": 3
   },
   {
    "id": "infra_11_10_tree_leaves",
@@ -11271,7 +11181,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 3,
+   "column": 2,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -11771,7 +11681,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 5,
+   "column": 4,
    "startStep": "Translate failure of freshness into a rank bound and isolate the contradiction with the fresh singleton."
   },
   {
@@ -11957,7 +11867,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 5,
+   "column": 4,
    "paperGoal": false,
    "paper": "11.11 a nonempty fresh tuple is a product",
    "sectionTitle": "Section 11",
@@ -12681,7 +12591,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 6,
+   "column": 5,
    "startStep": "Extract the witnessing chain and isolate a stage where a_n and d have the required product over X.",
    "difficulty": {
     "features": {
@@ -12722,7 +12632,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 6,
+   "column": 5,
    "startStep": "Decide how the re-pieced object U is obtained: GLSchemeBase.realize does not fix the face vertex bijection, so either strengthen realize (same SchemeFace, new pieces) or restate FiniteHullImage; then re-piece G Z along the Lemma 11.4 extension of the pieces of X (see proof notes).",
    "difficulty": {
     "features": {
@@ -12870,7 +12780,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 7
+   "column": 6
   },
   {
    "id": "infra_11_12_finite_chain",
@@ -12954,7 +12864,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 7
+   "column": 6
   },
   {
    "id": "infra_11_12_key_estimate",
@@ -13366,7 +13276,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 6
+   "column": 5
   },
   {
    "id": "infra_11_13_embed",
@@ -13412,7 +13322,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 7
+   "column": 6
   },
   {
    "id": "infra_11_13_enum_fresh",
@@ -14315,7 +14225,6 @@
    ],
    "blockers": [
     "infra_11_6_presents",
-    "infra_11_6_rank",
     "infra_11_6_rich"
    ],
    "axioms": [
@@ -14344,7 +14253,7 @@
    "label": "infra_11_6_presents",
    "section": 11,
    "file": "AEC/Section11/infra_11_6_presents.lean",
-   "status": "blocked",
+   "status": "open",
    "detail": "Prop 11.6: tiled orders at mu present objects of G_L uniform at mu (aec.tex 4406-4412: X_s = E(I_s); relative bases H_s independent by the circuit/buffer argument; Theorem 10.5).",
    "path": "main",
    "kind": "infra",
@@ -14354,9 +14263,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_11_6_rank"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_11_6_rank",
@@ -14365,7 +14272,7 @@
     "theorem_10_5"
    ],
    "idk": false,
-   "column": 2,
+   "column": 1,
    "axioms": [
     "propext",
     "sorryAx",
@@ -14391,7 +14298,7 @@
    "label": "infra_11_6_rank",
    "section": 11,
    "file": "AEC/Section11/infra_11_6_rank.lean",
-   "status": "open",
+   "status": "done",
    "detail": "Prop 11.6(1): every active relative piece has rank mu (aec.tex 4396, 4414: omit T_t, adjoin mu tile points; Corollary 10.10; fresh-skeleton observation 4413).",
    "path": "main",
    "kind": "infra",
@@ -14399,7 +14306,7 @@
    "paper": "infra_11_6_rank",
    "sectionTitle": "Section 11",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
@@ -14410,7 +14317,6 @@
    "column": 1,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -14452,7 +14358,7 @@
     "lemma_11_4"
    ],
    "idk": false,
-   "column": 3,
+   "column": 2,
    "axioms": [
     "propext",
     "sorryAx",
@@ -14745,7 +14651,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 4,
+   "column": 3,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -15167,7 +15073,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 8,
+   "column": 7,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -15539,7 +15445,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 8,
+   "column": 7,
    "startStep": "State the boundary-diagram and inside-target extension substeps separately; start with the exact occurrence-tagged boundary invariant."
   },
   {
@@ -15580,7 +15486,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 8,
+   "column": 7,
    "startStep": "Formalize the occurrence-tagged boundary-list conclusion before attempting the return-tree argument."
   },
   {
@@ -16073,7 +15979,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 8,
+   "column": 7,
    "startStep": "Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound."
   },
   {
@@ -16196,7 +16102,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 9,
+   "column": 8,
    "startStep": "First prove a μ-sized convex strip can avoid the old tuple supports, then state realization over the outside layout."
   },
   {
@@ -17355,7 +17261,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 9
+   "column": 8
   },
   {
    "id": "infra_14_4_assemble",
@@ -17974,7 +17880,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 10
+   "column": 9
   },
   {
    "id": "infra_14_5_remaining",
@@ -72507,7 +72413,8 @@
   }
  ],
  "frontier": [
-  "infra_11_6_rank"
+  "infra_11_10_tb_build",
+  "infra_11_6_presents"
  ],
- "columnCount": 10
+ "columnCount": 9
 }
