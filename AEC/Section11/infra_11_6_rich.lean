@@ -37,9 +37,9 @@ theorem infra_11_6_rich (K : AbstractElementaryClass.{u}) [CategoricalUnbounded 
        tile in the initial cut as well as all enlarged buffers and proper lower vertices,
        then use `TiledPresentation.cutPoints_gain` on the fresh tile positions. Total rank
        alone does not give the rank over the old piece.
-     * `infra_11_6_presents` itself needs the same rank input (`UniformAt` includes
-       `pieceRank = μ`), so `presents` should be closed first; `rich` is then the re-piecing of
-       its output plus the complementary-rank count.
+     * `infra_11_6_presents` is proved (`TiledSystem.lean`: the system `TiledSys.tsys` with
+       pieces `TiledSys.tpiece`, uniform by `infra_11_6_rank`); `rich` is the re-piecing of its
+       output at `d'` plus the complementary-rank count.
   -/
   sorry
 

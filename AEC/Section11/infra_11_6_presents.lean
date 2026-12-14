@@ -1,6 +1,8 @@
 module
 
 public import AEC.Section11.Proposition116Clauses
+public import AEC.Section11.TiledSystem
+import AEC.Section11.infra_11_6_rank
 
 /-!
 - result: Proposition 11.6 (Tiled presentations)
@@ -26,7 +28,23 @@ theorem infra_11_6_presents (K : AbstractElementaryClass.{u}) [CategoricalUnboun
     (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) {n : ℕ} {L : Set (Finset (Fin n))} (hL : Admissible n L) :
     ∀ T : PointedOrderTemplate D, ∃ μ0 : Cardinal.{u}, ∀ μ, μ0 ≤ μ → ℵ₀ ≤ μ →
       Prop116Presents T n L μ := by
-  sorry
+  /- aec.tex 4406-4410, via `TiledSystem.lean`: the vertices `X_s = E(I_s)` with their
+     intrinsic point matroids (Theorem 10.5), the pieces `H_s` chosen as bases over the relative
+     spans before any system is assembled, joint independence and disjointness by the finite move
+     (`TiledSys.transfer`), spanning by induction on labels, and uniform rank from
+     `infra_11_6_rank` applied to the assembled presentation. -/
+  intro T
+  obtain ⟨μr, hr⟩ := infra_11_6_rank K D hD hD0 hls0 hL T
+  refine ⟨max μr (max D.lam0 #T.J₀), ?_⟩
+  intro μ hμ hinf σ d hd
+  obtain ⟨hμr, hμ'⟩ := max_le_iff.mp hμ
+  obtain ⟨hlam, hJ⟩ := max_le_iff.mp hμ'
+  let X := TiledSys.tsys d hD hls0 hL μ
+  let PX : X.IsPointed D := TiledSys.tsysP d hD hls0 hL hd hinf
+  let pres : TiledPresentation T d PX := TiledSys.tsysPres d hD hls0 hL hd hinf
+  refine ⟨X, PX, ⟨rfl, fun s hs => ?_⟩, TiledSys.tobj_card_eq d hL hd hinf hJ (hls0.trans hlam),
+    ⟨pres⟩⟩
+  exact hr μ hμr hinf σ d hd X PX ⟨pres⟩ s hs _ (TiledSys.tsys_isRelBasis d hD hls0 hL hd hinf s)
 
 end
 end AEC

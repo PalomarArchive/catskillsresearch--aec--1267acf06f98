@@ -12,6 +12,8 @@ Proposition 11.6 (Tiled presentations). Let $L$ be admissible and let $\mu$ be s
 
 **Lean proof of (1).** [The rank proof](infra_11_6_rank.lean) adds one position at a time to the active tile, keeping every buffer and proper lower vertex. The new skeleton entry makes the model inclusion proper; Corollary 10.10 supplies a new point of the geometry. [Relative closedness of the old point image](TiledRank.lean) makes these points independent over the lower span. This proves the lower bound for any relative basis, including at the root and at singular $\mu$, without assuming a uniform presentation.
 
+**Lean proof of the presentation.** [The presentation proof](infra_11_6_presents.lean) builds [the tiled system](TiledSystem.lean) from the vertices $X_s = E(I_s)$ with their point matroids from Theorem 10.5. Before any system is assembled, each piece $H_s$ is chosen as a basis of $P(X_s)$ over the closure of the proper lower point sets. A finite move of tile positions into the preceding buffers carries finitely many points into one vertex $X_s$: points of vertices below $s$ stay fixed, the others land in proper lower point sets of $s$, and joint independence is preserved and reflected. The move makes distinct pieces disjoint, since $H_s$ avoids the relative span. Strong induction on finite families makes the pieces jointly independent, and strong induction on labels shows that every $P(X_t)$ is spanned by the pieces below $t$. The vertices have size $\mu$ because they contain all buffers, and (1) gives each piece rank $\mu$, so the presentation is uniform at $\mu$.
+
 **[Results.lean](Results.lean)**
 
 @import "Results.lean"
