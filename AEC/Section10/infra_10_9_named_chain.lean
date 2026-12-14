@@ -111,10 +111,11 @@ theorem infra_10_9_named_chain (K : AbstractElementaryClass.{u}) [CategoricalUnb
        Section 9 (Lemma 9.5 – Theorem 9.8 and the successor step `infra_9_3_succ_step`) is stated
        over any one-vertex root `W`; the zero cube of a named root (names and the copy of `M₀` as
        its `markData`) is still to be built (`infra_9_3_zero.lean` builds it for `B.scheme`).
-       `CubeChain.exists_of_zero` then gives the whole chain with its increments.
+       `CubeChain.ofZero` then gives the whole chain with its increments while keeping `C 0`
+       definitionally equal to the chosen zero stage.
      * `fresh`: the prescription is the singleton `r`; its entry is new (`AddsNewEntry`, by
-       Lemma 10.1 nonalgebraicity), and the zero-cube projection keeps it new (`root_fresh` in
-       `IncrementStrictness.lean`).
+       Lemma 10.1 nonalgebraicity), and the zero-cube projection keeps it new (`CubeScheme.root_fresh`
+       in `IncrementStrictness.lean`; its underlying `FreshAt` predicate is now public).
      * `one_step`: pointed categoricity at `λ` carries the base `M.X`, with the names, onto `A`;
        transporting `A < B` gives an extension realizing `r` with unchanged `P`; primeness embeds
        the all-dominated increment `M.Y` into it over the base and mark; strong maps preserve and

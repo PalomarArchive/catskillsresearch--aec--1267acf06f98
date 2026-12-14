@@ -22,7 +22,7 @@ private theorem mem_mapOcc_range {X Y : SystemObject K S} (f : SystemArrow K S X
   · rintro ⟨x, rfl⟩
     exact ⟨⟨v, x⟩, rfl⟩
 
-private def FreshAt {W : WorkingScheme K S} {μ} {hμ : μ ∈ W.eligible}
+def FreshAt {W : WorkingScheme K S} {μ} {hμ : μ ∈ W.eligible}
     {X : W.Object μ hμ} (q : TupleOver K S W hμ X) (v : S.Vertex) : Prop :=
   ∃ i, (q.val i).1 = v ∧ q.val i ∉ Set.range q.incl.mapOcc
 
@@ -65,7 +65,7 @@ namespace CubeScheme
 variable {W : WorkingScheme K oneVertexShape} {r : StationaryPrescription K _ W}
   {n : ℕ} {C : CubeScheme K n} {p : StationaryPrescription K _ C.W}
 
-private theorem root_fresh (it : IteratedIncrement W r n C p) (hr : r.AddsNewEntry) :
+theorem root_fresh (it : IteratedIncrement W r n C p) (hr : r.AddsNewEntry) :
     ∀ {μ} {hμ : μ ∈ C.W.eligible} (X : C.W.Object μ hμ), FreshAt (p.assign hμ X) ⟨∅⟩ := by
   induction it with
   | zero root lift _ _ =>
