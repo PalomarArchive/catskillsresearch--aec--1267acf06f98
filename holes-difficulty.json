@@ -8111,5 +8111,17 @@
   "score": 90,
   "tier": "T5",
   "tierName": "major"
+ },
+ "infra_9_3_deletion_succ": {
+  "score": 92,
+  "tier": "T5",
+  "tierName": "major",
+  "reason": "Inductive step of the elementary axis deletions: project the axis pair of a C₂ object by the deletion C₁ → C₀ (marginal by Prop 9.1, all-domination by Prop 7.3 nonisolation, Cor 9.2, free extension, Lemma 7.2), cover by the increment C₀ → C₁, then arrows, diagram comparison, prescription lift and marks; levels fixed before C₂ is built.",
+  "features": {
+   "hardDeclaredDeps": 6,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
  }
 }

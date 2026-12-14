@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-14T01:10:16Z\
-**`sorry` tokens in `AEC/`:** 17 · 8 open · 21 blocked · 0 idk · 1780 done + 61 provisional · 1870 nodes.
+**Updated:** 2026-12-14T02:33:34Z\
+**`sorry` tokens in `AEC/`:** 17 · 8 open · 21 blocked · 0 idk · 1779 done + 63 provisional · 1871 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,9 +16,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-| Id | Was | Now |
-|---|---|---|
-| `infra_10_9_named_chain` | open | done |
+_None._
 
 ## Open now
 
@@ -31,7 +29,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_12_2_step` | infra | Thm 12.2 one shape | `AEC/Section12/infra_12_2_step.lean` | State the boundary-diagram and inside-target extension substeps separately; start with the exact occurrence-tagged boundary invariant. |  |
 | `infra_12_3_above` | infra | Lem 12.3 above a threshold | `AEC/Section12/infra_12_3_above.lean` | Formalize the occurrence-tagged boundary-list conclusion before attempting the return-tree argument. |  |
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` | Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound. |  |
-| `infra_9_3_retained_objects` | infra | 9.3 retained-axis projections (objects) | `AEC/Section9/infra_9_3_retained.lean` | Induct on deleted axes. Newest axis = lower layer (done). Earlier axis i < k: project both layers of the marked pair (L A ≤ U A, b) by the induction projection; marginal by Prop 9.1, all-domination via Prop 7.3 nonisolation, Cor 9.2, free extension and Lemma 7.2; Increment.covers gives the C_k object. |  |
+| `infra_9_3_deletion_succ` | infra | 9.3 deleting an old axis (inductive step) | `AEC/Section9/infra_9_3_deletion_succ.lean` | For A ∈ C₂ apply del i to both layers of (step₁.axis A).pair; b sits at the root (retained). Marginal by sameGaloisType_toProj + (del i).lifts. All-domination by contradiction (Prop 7.3 alt. 2 on C₀, Cor 9.2, Thm 6.10, tied-free restriction/transitivity, Prop 9.1, same-level Lemma 7.2). Cover by step₀.covers; arrows by step₁.arrows.mp + glue_permitted. |  |
 
 ## Blocked (IDK)
 
@@ -1711,10 +1709,11 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_9_3_assemble` | infra | theorem_9_3 assemble |  |
 | done | `infra_9_3_closure` | infra | theorem_9_3: closure / packaging into the stated conclusion |  |
 | done | `infra_9_3_coherence` | infra | theorem_9_3: coherence / arrows / diagrams |  |
+| open | `infra_9_3_deletion_succ` | infra | 9.3 deleting an old axis (inductive step) |  |
 | done | `infra_9_3_key_estimate` | infra | theorem_9_3: key estimate / bound / isolation step |  |
 | done | `infra_9_3_main_construction` | infra | theorem_9_3: main construction or reduction from English |  |
 | done | `infra_9_3_remaining` | infra | infra_9_3_remaining: remaining hole upstream of infra_9_3_assemble |  |
-| open | `infra_9_3_retained_objects` | infra | 9.3 retained-axis projections (objects) |  |
+| provisional | `infra_9_3_retained_objects` | infra | 9.3 retained-axis projections (objects) | `infra_9_3_deletion_succ` |
 | done | `infra_9_3_setup` | infra | theorem_9_3: setup / hypotheses / standing conventions |  |
 | done | `infra_9_3_succ` | infra | 9.3 successor marked increment |  |
 | done | `infra_9_3_zero` | infra | 9.3 zero-axis marked scheme |  |
@@ -1924,13 +1923,13 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | provisional | `infra_10_9_coherent` | infra | 10.9 coherent finite systems | `infra_10_9_cube_level_exists` |
 | provisional | `infra_10_9_colimit` | infra | 10.9 colimit with few points | `infra_10_9_coherent` |
 | done | `infra_10_9_compare` | infra | 10.9 pointed categoricity at µ |  |
-| provisional | `infra_10_9_cube_level_exists` | infra | 10.9 marked constructions at λ | `NamedChainAt.points`, `infra_9_3_retained_objects` |
+| provisional | `infra_10_9_cube_level_exists` | infra | 10.9 marked constructions at λ | `NamedChainAt.points`, `infra_10_9_named_chain`, `infra_9_3_retained_objects` |
 | done | `infra_10_9_direct_limit` | infra | 10.9 directed colimit |  |
 | done | `infra_10_9_faces` | infra | 10.9 coherent systems from the cubes |  |
 | done | `infra_10_9_iso_preserves_points` | infra | 10.9 isomorphisms preserve |P| |  |
 | done | `infra_10_9_key_estimate` | infra | theorem_10_9: key estimate / bound / isolation step |  |
 | done | `infra_10_9_main_construction` | infra | theorem_10_9: main construction or reduction from English |  |
-| done | `infra_10_9_named_chain` | infra | 10.9 named chain at uniform λ |  |
+| provisional | `infra_10_9_named_chain` | infra | 10.9 named chain at uniform λ | `infra_9_3_deletion_succ` |
 | provisional | `infra_10_9_remaining` | infra | infra_10_9_remaining: remaining hole upstream of infra_10_9_assemble | `infra_10_9_bad_pair` |
 | done | `infra_10_9_setup` | infra | theorem_10_9: setup / hypotheses / standing conventions |  |
 | done | `infra_10_9_tower` | infra | 10.9 tower with many points |  |

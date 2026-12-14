@@ -17,7 +17,6 @@
   ],
   "NamedChainAt.points": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -1061,6 +1060,7 @@
   ],
   "infra_10_9_named_chain": [
    "propext",
+   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6866,6 +6866,12 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_9_3_deletion_succ": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_9_3_remaining": [
    "propext",
    "Classical.choice",
@@ -6873,7 +6879,6 @@
   ],
   "infra_9_3_retained_objects": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7560,7 +7565,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-14T01:10:16Z",
+ "generated": "2026-12-14T02:33:00Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",
@@ -8923,6 +8928,7 @@
   "infra_9_2_assemble": "theorem",
   "infra_9_2_remaining": "theorem",
   "infra_9_3_assemble": "theorem",
+  "infra_9_3_deletion_succ": "theorem",
   "infra_9_3_remaining": "theorem",
   "infra_9_3_retained_objects": "theorem",
   "infra_9_3_succ": "theorem",
