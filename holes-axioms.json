@@ -191,7 +191,6 @@
   ],
   "corollary_10_10": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -503,7 +502,6 @@
   ],
   "infra_10_10_assemble": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -529,7 +527,6 @@
   ],
   "infra_10_10_remaining": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -1010,25 +1007,21 @@
   ],
   "infra_10_9_assemble": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_10_9_bad_pair": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_10_9_coherent": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_10_9_colimit": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -1039,7 +1032,6 @@
   ],
   "infra_10_9_cube_level_exists": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -1060,13 +1052,11 @@
   ],
   "infra_10_9_named_chain": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_10_9_remaining": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -1153,19 +1143,16 @@
   ],
   "infra_11_10_zero": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_11_10_zero_card": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_11_10_zero_ktype": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -1379,7 +1366,6 @@
   ],
   "infra_11_13_dom_onto": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -1390,7 +1376,6 @@
   ],
   "infra_11_13_dominated": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -1770,7 +1755,6 @@
   ],
   "infra_14_4_zero": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6868,7 +6852,6 @@
   ],
   "infra_9_3_deletion_succ": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7454,7 +7437,6 @@
   ],
   "theorem_10_9": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7565,7 +7547,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-14T02:33:00Z",
+ "generated": "2026-12-14T03:47:21Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",
