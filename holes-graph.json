@@ -1,27 +1,27 @@
 {
- "updated": "2026-12-14T18:49:26Z",
+ "updated": "2026-12-14T19:50:47Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 13,
- "doneCount": 1804,
+ "sorryCount": 12,
+ "doneCount": 1808,
  "counts": {
-  "open": 8,
+  "open": 7,
   "blocked": 11,
-  "provisional": 48,
-  "done": 1804,
+  "provisional": 45,
+  "done": 1808,
   "idk": 0
  },
  "goalCounts": {
   "open": 0,
   "blocked": 0,
-  "provisional": 15,
-  "done": 190,
+  "provisional": 14,
+  "done": 191,
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 8,
+  "open": 7,
   "blocked": 11,
-  "provisional": 33,
-  "done": 1614,
+  "provisional": 31,
+  "done": 1617,
   "idk": 0
  },
  "legend": {
@@ -48,7 +48,7 @@
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 1,
+   "T3": 0,
    "T4": 4,
    "T5": 3
   },
@@ -10517,8 +10517,7 @@
     "proposition_11_7"
    ],
    "blockers": [
-    "infra_11_10_remaining",
-    "proposition_11_7"
+    "infra_11_10_remaining"
    ],
    "axioms": [
     "propext",
@@ -14415,9 +14414,9 @@
    "label": "proposition_11_7 assemble",
    "section": 11,
    "file": "AEC/Section11/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Assemble English-step tips into proposition_11_7; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into proposition_11_7; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -14436,12 +14435,9 @@
     "infra_11_pointed_system",
     "proposition_11_6"
    ],
-   "blockers": [
-    "infra_11_7_remaining"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -14601,7 +14597,7 @@
    "label": "11.7 scheme objects",
    "section": 11,
    "file": "AEC/Section11/infra_11_7_objects.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "Categorical geometric systems are the objects of the working scheme on the fixed shape glShape n; uniform pointed systems are realized up to a pointed piece-isomorphism (Stage A). Proved toward it (Stage B, sorry-free): structural pre-scheme, uniform orbit bound, aligned small systems, Lemma 11.5 chain unions over arbitrary linear orders, and eventual system reversal at each arity (infra_11_7_reversal; text.md:118 gives this step by reference to Theorem 3.11). Open: term-template clause, mixed downward closure, first route of Prop 5.8 (diagrams, saturation, naturality), exhaustion, and assembly.",
    "path": "main",
@@ -14619,7 +14615,6 @@
    ],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -14643,9 +14638,9 @@
    "label": "infra_11_7_remaining: remaining hole upstream of infra_11_7_assemble",
    "section": 11,
    "file": "AEC/Section11/infra_11_7_remaining.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Glue: English steps are separate tips; this theorem only assembles them.",
+   "detail": "Glue: English steps are separate tips; this theorem only assembles them.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -14654,9 +14649,7 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_11_7_objects"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "difficulty": {
     "score": 50,
@@ -14676,7 +14669,6 @@
    "column": 45,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -15029,8 +15021,7 @@
    "blockers": [
     "claim_11_10",
     "claim_11_12",
-    "claim_11_13",
-    "proposition_11_7"
+    "claim_11_13"
    ],
    "declKind": "theorem",
    "deps": [
@@ -56826,9 +56817,9 @@
    "label": "Prop 11.7",
    "section": 11,
    "file": "AEC/Section11/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Glue: proposition_11_7 := infra_11_7_assemble (no sorry on paper goal). RESTATED (grokbot_01 Phase 0.3), open with sorry. Honest form: hypothesis G_L categorical (GLCategoricalAt D n L) on an eligible subclass T; conclusion: working package W on a shape with vertices = Finset (Fin n), EligibleSubclass T W.eligible, objects at every eligible level, objects = pointed geometric systems of the level (both directions via SchemeFace), permitted arrows <-> pointed geometric arrows (SchemeFacesAgree). Old emptied-scheme proof retired. Blocked on proposition_11_6, Section 5-8 package.",
+   "detail": "Glue: proposition_11_7 := infra_11_7_assemble (no sorry on paper goal). RESTATED (grokbot_01 Phase 0.3), open with sorry. Honest form: hypothesis G_L categorical (GLCategoricalAt D n L) on an eligible subclass T; conclusion: working package W on a shape with vertices = Finset (Fin n), EligibleSubclass T W.eligible, objects at every eligible level, objects = pointed geometric systems of the level (both directions via SchemeFace), permitted arrows <-> pointed geometric arrows (SchemeFacesAgree). Old emptied-scheme proof retired. Blocked on proposition_11_6, Section 5-8 package.",
    "restated": true,
    "path": "main",
    "kind": "goal",
@@ -56841,12 +56832,9 @@
    "deps": [
     "infra_11_7_assemble"
    ],
-   "blockers": [
-    "infra_11_7_assemble"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],

@@ -1541,19 +1541,16 @@
   ],
   "infra_11_7_assemble": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_11_7_objects": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_11_7_remaining": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7310,7 +7307,6 @@
   ],
   "proposition_11_7": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7541,7 +7537,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-14T18:49:06Z",
+ "generated": "2026-12-14T19:50:47Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",
