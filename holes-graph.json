@@ -1,27 +1,27 @@
 {
- "updated": "2026-12-14T12:34:27Z",
+ "updated": "2026-12-14T13:48:38Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 14,
- "doneCount": 1800,
+ "sorryCount": 13,
+ "doneCount": 1804,
  "counts": {
   "open": 8,
-  "blocked": 13,
-  "provisional": 50,
-  "done": 1800,
+  "blocked": 11,
+  "provisional": 48,
+  "done": 1804,
   "idk": 0
  },
  "goalCounts": {
   "open": 0,
   "blocked": 0,
-  "provisional": 16,
-  "done": 189,
+  "provisional": 15,
+  "done": 190,
   "idk": 0
  },
  "subgoalCounts": {
   "open": 8,
-  "blocked": 13,
-  "provisional": 34,
-  "done": 1611,
+  "blocked": 11,
+  "provisional": 33,
+  "done": 1614,
   "idk": 0
  },
  "legend": {
@@ -45,29 +45,44 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_6_presents",
-   "from": "open",
+   "id": "infra_11_10_tbc_rich",
+   "from": "blocked",
+   "to": "done"
+  },
+  {
+   "id": "infra_11_6_assemble",
+   "from": "provisional",
    "to": "done"
   },
   {
    "id": "infra_11_6_rich",
+   "from": "open",
+   "to": "done"
+  },
+  {
+   "id": "infra_11_7_objects",
    "from": "blocked",
    "to": "open"
+  },
+  {
+   "id": "proposition_11_6",
+   "from": "provisional",
+   "to": "done"
   }
  ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 0,
+   "T3": 1,
    "T4": 4,
-   "T5": 4
+   "T5": 3
   },
   "blocked": {
    "T1": 0,
    "T2": 0,
-   "T3": 4,
-   "T4": 6,
+   "T3": 3,
+   "T4": 5,
    "T5": 3
   },
   "idk": {
@@ -10801,7 +10816,6 @@
    "sorryCount": 0,
    "holes": [],
    "blockers": [
-    "infra_11_10_tbc_rich",
     "infra_11_10_tree"
    ],
    "declKind": "theorem",
@@ -11066,7 +11080,7 @@
    "label": "Claim 11.10: rich extensions at categorical levels",
    "section": 11,
    "file": "AEC/Section11/infra_11_10_tbc_rich.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4498 'present any system and make a rich extension, transporting it over X using categoricity'; Prop 11.6(3) (4399) for presentations, carried along a G_L isomorphism.",
    "path": "main",
@@ -11077,9 +11091,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "proposition_11_6"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "proposition_11_6"
@@ -11087,7 +11099,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -14204,9 +14215,9 @@
    "label": "proposition_11_6 assemble",
    "section": 11,
    "file": "AEC/Section11/Proposition116.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Assemble English-step tips into proposition_11_6; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into proposition_11_6; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -14223,12 +14234,9 @@
     "infra_11_6_strips",
     "infra_11_6_template"
    ],
-   "blockers": [
-    "infra_11_6_rich"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -14335,19 +14343,20 @@
    "label": "infra_11_6_rich",
    "section": 11,
    "file": "AEC/Section11/infra_11_6_rich.lean",
-   "status": "open",
-   "detail": "Prop 11.6(3): simultaneous rich extension of a presentation with any pieces (aec.tex 4399, 4420; Lemma 11.4; clause (2)).",
+   "status": "done",
+   "detail": "Prop 11.6(3): simultaneous rich extension of a presentation with any pieces (aec.tex 4399, 4420): enlarge every tile by mu fresh points, run the clause (1) strict-growth argument over the cut keeping the old tile, extend the old piece (clause (2)) to relative bases with complementary rank mu, and combine them by Lemma 11.4.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "infra_11_6_rich",
    "sectionTitle": "Section 11",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
    "deps": [
+    "corollary_10_10",
     "infra_11_6_arrows",
     "infra_11_6_presents",
     "lemma_11_4"
@@ -14356,7 +14365,6 @@
    "column": 2,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -14371,8 +14379,7 @@
     "score": 90,
     "tier": "T5",
     "tierName": "major theorem"
-   },
-   "startStep": "Needs infra_11_6_presents (and the rank clause behind it, blocked on corollary_10_10 via infra_10_9_bad_pair). Then: enlarge the tiles (embedding d ↪ d'), take the presented system, induced arrow from infra_11_6_arrows, re-piece along the Lemma 11.4 extension, and count the fresh tile points for complementary rank μ."
+   }
   },
   {
    "id": "infra_11_6_strips",
@@ -14456,8 +14463,7 @@
     "proposition_11_6"
    ],
    "blockers": [
-    "infra_11_7_remaining",
-    "proposition_11_6"
+    "infra_11_7_remaining"
    ],
    "axioms": [
     "propext",
@@ -14621,7 +14627,7 @@
    "label": "11.7 scheme objects",
    "section": 11,
    "file": "AEC/Section11/infra_11_7_objects.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "Categorical geometric systems are the objects of the working scheme. Restated (Dec 8, interpretation): arrows are Definition 11.1's PointedSystemMap (4338 'a witnessing partition for X extends to a witnessing partition for Y'), every Def 11.1 arrow between objects is a scheme arrow, and every uniform pointed system is literally an object's face (4332 'The resulting scheme is denoted G_L').",
    "path": "main",
@@ -14632,9 +14638,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "proposition_11_6"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "proposition_11_6"
@@ -56807,9 +56811,9 @@
    "label": "Prop 11.6",
    "section": 11,
    "file": "AEC/Section11/Proposition116.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": "theorem_10_5",
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). RESTATED with all clauses (Dec 8, interpretation, not a repair): exists a pointed order template T (Theorem 2.6 + initial order carrying M0) and mu0 such that for mu >= mu0: Prop116Presents (every tiled datum at mu presents a pointed system uniform at mu, vertices of size mu), Prop116Rank (1: every relative basis of P(X_s) over D_s(X) has size mu), Prop116Rich (3: rich extension of a presentation with any pieces, to a presentation of enlarged tiles), Prop116Strips (4: mu disjoint convex substrips of size mu); Prop116Arrows (2) between any two levels >= mu0. New definitions: TiledOrders, TiledOrders.Embedding, PointedOrderTemplate, TiledPresentation (own files). aec.tex 4388-4422. Assembled from stubs infra_11_6_template/presents/rank/arrows/rich/strips.",
+   "detail": "RESTATED with all clauses (Dec 8, interpretation, not a repair): exists a pointed order template T (Theorem 2.6 + initial order carrying M0) and mu0 such that for mu >= mu0: Prop116Presents (every tiled datum at mu presents a pointed system uniform at mu, vertices of size mu), Prop116Rank (1: every relative basis of P(X_s) over D_s(X) has size mu), Prop116Rich (3: rich extension of a presentation with any pieces, to a presentation of enlarged tiles), Prop116Strips (4: mu disjoint convex substrips of size mu); Prop116Arrows (2) between any two levels >= mu0. New definitions: TiledOrders, TiledOrders.Embedding, PointedOrderTemplate, TiledPresentation (own files). aec.tex 4388-4422. Assembled from stubs infra_11_6_template/presents/rank/arrows/rich/strips.",
    "restated": true,
    "path": "main",
    "kind": "goal",
@@ -56822,12 +56826,9 @@
    "deps": [
     "infra_11_6_assemble"
    ],
-   "blockers": [
-    "infra_11_6_assemble"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -71865,6 +71866,11 @@
   },
   {
    "from": "infra_11_6_presents",
+   "to": "infra_11_6_rich",
+   "kind": "hard"
+  },
+  {
+   "from": "corollary_10_10",
    "to": "infra_11_6_rich",
    "kind": "hard"
   },

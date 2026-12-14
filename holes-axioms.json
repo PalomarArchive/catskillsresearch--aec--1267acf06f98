@@ -1125,7 +1125,6 @@
   ],
   "infra_11_10_tbc_rich": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -1512,7 +1511,6 @@
   ],
   "infra_11_6_assemble": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -1528,7 +1526,6 @@
   ],
   "infra_11_6_rich": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7308,7 +7305,6 @@
   ],
   "proposition_11_6": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7545,7 +7541,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-14T12:34:18Z",
+ "generated": "2026-12-14T13:48:35Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",
