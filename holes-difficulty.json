@@ -8111,17 +8111,5 @@
   "score": 90,
   "tier": "T5",
   "tierName": "major"
- },
- "infra_10_9_named_chain": {
-  "features": {
-   "hardDeclaredDeps": 3,
-   "sorryAxInAxioms": true,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Inputs proved: Lemma 10.8, Section 9 over any one-vertex root (9.5–9.8, CubeChain.exists_of_zero), Theorem 9.8 levels as an EligibleSubclass, set-indexed intersections, P-point preservation/reflection. Remaining: the descriptor index set and uniform λ, the named zero cube (names and copy of M₀ as markData), the fresh component, and the one-step no-new-P-points claim.",
-  "score": 100,
-  "tier": "T5",
-  "tierName": "major"
  }
 }

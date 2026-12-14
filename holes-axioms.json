@@ -1061,7 +1061,6 @@
   ],
   "infra_10_9_named_chain": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7561,7 +7560,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-14T00:53:24Z",
+ "generated": "2026-12-14T01:10:16Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",

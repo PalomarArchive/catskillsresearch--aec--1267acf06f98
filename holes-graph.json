@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-14T00:53:24Z",
+ "updated": "2026-12-14T01:10:16Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 18,
- "doneCount": 1779,
+ "sorryCount": 17,
+ "doneCount": 1780,
  "counts": {
-  "open": 9,
+  "open": 8,
   "blocked": 21,
   "provisional": 61,
-  "done": 1779,
+  "done": 1780,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 9,
+  "open": 8,
   "blocked": 21,
   "provisional": 42,
-  "done": 1593,
+  "done": 1594,
   "idk": 0
  },
  "legend": {
@@ -43,14 +43,20 @@
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed.",
   "Open tasks require a manually reviewed startStep and satisfied hard predecessors; difficulty scores only help choose among open tasks."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_10_9_named_chain",
+   "from": "open",
+   "to": "done"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
    "T2": 0,
    "T3": 0,
    "T4": 4,
-   "T5": 5
+   "T5": 4
   },
   "blocked": {
    "T1": 0,
@@ -10175,7 +10181,6 @@
    "holes": [],
    "blockers": [
     "NamedChainAt.points",
-    "infra_10_9_named_chain",
     "infra_9_3_retained_objects"
    ],
    "deps": [
@@ -10187,7 +10192,7 @@
    ],
    "idk": false,
    "column": 1,
-   "startStep": "Assembled from infra_10_9_named_chain and NamedChainAt.toCubeLevel; finish infra_10_9_named_chain and infra_9_3_retained_objects.",
+   "startStep": "The named chain is proved; the conversion to CubeLevel still needs infra_9_3_retained_objects.",
    "axioms": [
     "propext",
     "sorryAx",
@@ -10366,45 +10371,33 @@
    "label": "10.9 named chain at uniform λ",
    "section": 10,
    "file": "AEC/Section10/infra_10_9_named_chain.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
-   "detail": "A uniform λ > λ₀ (chosen before any pair) such that every proper strong pointed pair of size λ with unchanged points yields NamedChainAt: the named pointed scheme of Lemma 10.8, its CubeChain C_0 → C_1 → …, Theorem 9.8 at λ for every C_n, the copy of M₀ as root marks, the nonalgebraic (fresh) prescription component, and the one-step claim (one-step all-dominated increments add no P-points).",
+   "detail": "Choose λ before any pair by intersecting the Proposition 7.5 primeness and Theorem 9.8 exactness levels for all anchored descriptors and finite stages. A proper pair at λ matches one descriptor. The named zero cube retains its copy of M₀ and its fresh singleton; primeness embeds each all-dominated increment over the base into the transported target, so it adds no P-points.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "10.9 named chain at uniform λ",
    "sectionTitle": "Section 10",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "blockers": [],
    "deps": [
+    "general_proposition_7_5_scheme_embed",
     "infra_10_8_prescription",
     "infra_9_3_remaining",
     "infra_9_8_remaining"
    ],
    "idk": false,
    "column": 1,
-   "startStep": "Index the anchored descriptors of Lemma 10.8 by a set; intersect the Theorem 9.8 EligibleSubclasses (EligibleSubclass.iInter) for λ. From the pair, anchor r = tp(a/A) and build the named zero cube (names + copy of M₀ as markData); CubeChain.exists_of_zero; fresh from AddsNewEntry/root_fresh; one_step by pointed categoricity, primeness and infra_10_10_points_iff.",
+   "startStep": "",
    "declKind": "theorem",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
-   ],
-   "difficulty": {
-    "features": {
-     "hardDeclaredDeps": 3,
-     "sorryAxInAxioms": true,
-     "statementTokens": null,
-     "unfinishedBlockers": 0
-    },
-    "reason": "Inputs proved: Lemma 10.8, Section 9 over any one-vertex root (9.5–9.8, CubeChain.exists_of_zero), Theorem 9.8 levels as an EligibleSubclass, set-indexed intersections, P-point preservation/reflection. Remaining: the descriptor index set and uniform λ, the named zero cube (names and copy of M₀ as markData), the fresh component, and the one-step no-new-P-points claim.",
-    "score": 100,
-    "tier": "T5",
-    "tierName": "major"
-   }
+   ]
   },
   {
    "id": "infra_10_9_remaining",
@@ -72149,6 +72142,11 @@
    "kind": "hard"
   },
   {
+   "from": "general_proposition_7_5_scheme_embed",
+   "to": "infra_10_9_named_chain",
+   "kind": "hard"
+  },
+  {
    "from": "infra_9_3_remaining",
    "to": "infra_10_9_named_chain",
    "kind": "hard"
@@ -72379,7 +72377,6 @@
   }
  ],
  "frontier": [
-  "infra_10_9_named_chain",
   "infra_9_3_retained_objects"
  ],
  "columnCount": 11
