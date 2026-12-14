@@ -331,6 +331,15 @@ public import AEC.Section11.GeometricSystem
 public import AEC.Section11.JointFreshness
 public import AEC.Section11.LargestActiveLabel
 public import AEC.Section11.Results
+public import AEC.Section11.infra_11_7_prescheme
+public import AEC.Section11.infra_11_7_orbit_bound
+public import AEC.Section11.infra_11_7_aligned
+public import AEC.Section11.infra_11_7_union_partition
+public import AEC.Section11.infra_11_7_union_linear
+public import AEC.Section11.infra_11_7_profile_recur
+public import AEC.Section11.infra_11_7_profile
+public import AEC.Section11.infra_11_7_reversal_chain
+public import AEC.Section11.infra_11_7_reversal
 public import AEC.Section12.PrescribedBoundaryIso
 public import AEC.Section12.Results
 public import AEC.Section13.Adequacy

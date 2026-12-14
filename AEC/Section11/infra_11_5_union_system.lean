@@ -21,11 +21,14 @@ open FirstOrder Cardinal
 theorem infra_11_5_union_system (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))} (hL : Admissible n L) (μ : Cardinal.{u}) (hμ : D.lam0 ≤ μ)
-    (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ≤ μ)
+    (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I]
     (X : I → GeometricSystem K n L) (P : ∀ i, (X i).IsPointed D) (hX : ∀ i, (X i).UniformAt μ)
     (f : ∀ {i j : I}, i ≤ j → PointedSystemMap (P i) (P j))
     (hf : ∀ {i j k : I} (hij : i ≤ j) (hjk : j ≤ k) t,
       (f (hij.trans hjk)).onVertex t = ((f hjk).onVertex t).comp ((f hij).onVertex t))
+    (hsize : #I ≤ μ ∨ ∀ t, ∃ A : Set (Σ i, ((X i).vertex t).carrier), #A ≤ μ ∧
+      ∀ i (x : ((X i).vertex t).carrier), ∃ p, p ∈ A ∧ ∃ (k : I) (hik : i ≤ k)
+        (hpk : p.1 ≤ k), (f hik).onVertex t x = (f hpk).onVertex t p.2)
     (R : ∀ i s, s ∈ L → Set ((X i).vertex s).carrier) (hR : ∀ i, (X i).IsWitnessingPartition (R i))
     (hRf : ∀ {i j : I} (hij : i ≤ j) s (hs : s ∈ L), (f hij).onVertex s '' R i s hs ⊆ R j s hs) :
     ∃ (U : GeometricSystem K n L) (PU : U.IsPointed D) (g : ∀ i, PointedSystemMap (P i) PU),
@@ -110,11 +113,28 @@ theorem infra_11_5_union_system (K : AbstractElementaryClass.{u}) [CategoricalUn
   have haleph : aleph0 ≤ μ := (isLSBound_ls K).1.trans (hls0.trans hμ)
   have hpcard : ∀ s (hs : s ∈ L), #(piece s hs) = μ := by
     intro s hs
-    refine le_antisymm ((Cardinal.mk_iUnion_le _).trans ?_) ?_
-    · calc #I * ⨆ i, #(c s i '' R i s hs) ≤ μ * μ := by
-            refine mul_le_mul' hI (ciSup_le' fun i => ?_)
-            exact Cardinal.mk_image_le.trans (hRcard i s hs).le
-        _ = μ := Cardinal.mul_eq_self haleph
+    refine le_antisymm ?_ ?_
+    · rcases hsize with hI | hcover
+      · refine ((Cardinal.mk_iUnion_le _).trans ?_)
+        calc #I * ⨆ i, #(c s i '' R i s hs) ≤ μ * μ := by
+                refine mul_le_mul' hI (ciSup_le' fun i => ?_)
+                exact Cardinal.mk_image_le.trans (hRcard i s hs).le
+          _ = μ := Cardinal.mul_eq_self haleph
+      · obtain ⟨A, hA, hAcover⟩ := hcover s
+        let toV : A → (V s).carrier := fun p => c s p.val.1 p.val.2
+        have hsurj : Function.Surjective toV := by
+          intro y
+          obtain ⟨i, x, rfl⟩ := hjoint s y
+          obtain ⟨p, hp, k, hik, hpk, hEq⟩ := hAcover i x
+          refine ⟨⟨p, hp⟩, ?_⟩
+          dsimp [toV]
+          calc
+            c s p.1 p.2 = c s k ((f hpk).onVertex s p.2) := (hcc s hpk p.2).symm
+            _ = c s k ((f hik).onVertex s x) := congrArg (c s k) hEq.symm
+            _ = c s i x := hcc s hik x
+        have hVcard : #(V s).carrier ≤ μ :=
+          (Cardinal.mk_le_of_surjective hsurj).trans hA
+        exact (Cardinal.mk_subtype_le (fun x : (V s).carrier => x ∈ piece s hs)).trans hVcard
     · rw [← hRcard i0 s hs, ← Cardinal.mk_image_eq (c s i0).injective]
       exact Cardinal.mk_le_mk_of_subset (Set.subset_iUnion (fun i => c s i '' R i s hs) i0)
   have hPcs : ∀ t, {y | ∃ s, ∃ hs : s ∈ L, ∃ hst : s ⊆ t, ∃ z, z ∈ piece s hs ∧ le s t hst z = y}

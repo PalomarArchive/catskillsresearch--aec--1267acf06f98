@@ -25,11 +25,11 @@ theorem infra_11_5_union (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
     {L : Set (Finset (Fin n))} (hL : Admissible n L) :
     ∃ θ : Cardinal.{u}, ∀ μ, θ ≤ μ → Lemma115Union D n L μ := by
   refine ⟨D.lam0, fun μ hμ I _ _ _ hI X P hX f hf => ?_⟩
-  obtain ⟨R, hR, hRf⟩ := infra_11_5_union_pieces K D hD hls0 hL μ hμ I hI X P hX f hf
+  obtain ⟨R, hR, hRf⟩ := infra_11_5_union_pieces K D hD hls0 hL μ hμ I X P hX f hf
   obtain ⟨U, PU, g, hU, hg, hcov, hpiece⟩ :=
-    infra_11_5_union_system K D hD hls0 hL μ hμ I hI X P hX f hf R hR hRf
+    infra_11_5_union_system K D hD hls0 hL μ hμ I X P hX f hf (Or.inl hI) R hR hRf
   exact ⟨U, PU, g, hU, hg, hcov,
-    infra_11_5_union_upper K D hD hls0 hL μ hμ I hI X P hX f hf R hR hRf U PU g hU hg hcov hpiece⟩
+    infra_11_5_union_upper K D hD hls0 hL μ hμ I X P hX f hf R hR hRf U PU g hU hg hcov hpiece⟩
 
 end
 end AEC

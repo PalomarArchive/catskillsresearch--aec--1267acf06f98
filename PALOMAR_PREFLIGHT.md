@@ -66,6 +66,79 @@ the actual pointed base; it does not assume that every strong copy belongs
 to the one named-diagram class. See the
 [Section 10 formalization note](AEC/Section10/text.md#102-pointed-levels-and-change-of-base).
 
+Proposition 11.7 has a **step given by reference** in its reversal argument. It is
+not a deviation from the paper's route. The
+[English proof](AEC/Section11/text.md#113-obtaining-the-working-package-from-categoricity)
+says to choose repeated profiles at eligible levels "exactly as in Theorem 3.11"
+and to apply the shrinking of Proposition 3.9 "simultaneously to the finitely
+many tiles and buffers." It then sketches "for completeness" the contradiction
+from two orbit names `p → r` with `r ↛ p`. [Theorem 3.11](AEC/Section3/text.md#35-the-elimination-argument)
+carries out this argument only for single models. That version defines
+profiles as named arrow relations together with partial maps from records to
+orbit names, bounds them, and chooses `P⁺` failing categoricity cardinals with
+regular cofinalities by Lemma 3.10. For geometric systems, the text names the
+parts of a profile: orbit names, the arrows between them, and the partial map
+from support records to orbit names. It also asserts that these profiles form
+a bounded palette. However, two parts are left to the single-model analogy or
+sketched only:
+
+- how two eligible categoricity levels `a < µ` with a common cofinally recurring
+  profile are chosen inside the input class "closed sufficiently for the
+  preceding constructions," with `a^θ ≤ µ` and large cofinalities for the
+  orders of every tile and buffer;
+- the system-level details of the two-union contradiction: chains of aligned
+  small systems, their unions by Lemma 11.5, and categoricity of `G_L` at `a`.
+
+Lean now writes out both parts at the system level. This is **new formalization
+of an underspecified step**, and it does not deviate from the paper's route.
+[`infra_11_7_common_profile`](AEC/Section11/infra_11_7_profile.lean) produces two
+categorical levels `a < µ` with `θ⁺ ≤ a` and `a^θ ≤ µ`. These levels share a
+cofinally recurring profile: orbit names, the named arrow relation, and the
+partial map from tiled support records to names. They also come with the
+profile ordinals that the alignment theorem consumes.
+[`infra_11_7_reversal`](AEC/Section11/infra_11_7_reversal.lean) carries out the
+two-union contradiction and proves eventual reversal at each fixed arity for
+Definition 11.1 arrows. Its sole hypotheses are those of Proposition 11.7, and it
+assumes neither profile recurrence nor reversal. `infra_11_7_reversal_on` gives
+the bound for all lists of size at most σ, which is the reversal input of
+Proposition 5.8's first route. The step therefore checks out, and no
+counterexample arose. Two points of route are disclosed.
+
+- **No closure is needed here.** The pigeonhole uses only that failing
+  categorical levels would be unbounded. This step uses no closure of the input
+  class.
+- **Each round restarts its large chain.** The text runs one large chain of
+  `θ⁺ · a^θ` stages. Lean follows its own proof of Theorem 3.11 instead: each of
+  the `θ⁺` rounds uses a separate large chain of at most `a^θ` stages, starting
+  from a presentation over `H(β)`. Categoricity at `µ` makes every large stage a
+  copy of that presentation. Orbits are isomorphism classes of tuples in
+  uniform systems of the level; under categoricity these coincide with
+  automorphism orbits.
+
+[`infra_11_7_objects`](AEC/Section11/infra_11_7_objects.lean) remains a `sorry`
+hole, so `proposition_11_7` is not yet verified.
+
+Proposition 11.7 has two further obligations of a different kind.
+
+- **Steps written in English but not yet formalized.** The text spells out the
+  following steps, but Lean has not yet formalized them:
+  - the term-presentation clause assembled from Proposition 11.6;
+  - mixed downward closure;
+  - the first route of Proposition 5.8, with its diagrams, saturation and
+    naturality;
+  - the exhaustion check.
+
+  Lean's `proposition_5_8` is a residual: it reads diagrams from the package's
+  own `diagram_iso` field and does not build them from reversal and orbit
+  bounds.
+- **A routine reduction, now formalized.** Lean's chain-union clause allows
+  arbitrary linearly ordered index types. The paper's chains are ordinal-indexed
+  (Section 1, axiom (3)), and Lemma 11.5's union is a transfinite recursion.
+  Lean proves the coded union for well-ordered index orders. It then handles an
+  arbitrary chain by restricting to a well-ordered cofinal subchain
+  ([`GLPreScheme.chain_union_arrows_linear`](AEC/Section11/infra_11_7_union_linear.lean)).
+  The text does not state this standard step, and no hypothesis is added.
+
 ## Validation
 
 Build the two modules and inspect the **solution**, not the challenge:

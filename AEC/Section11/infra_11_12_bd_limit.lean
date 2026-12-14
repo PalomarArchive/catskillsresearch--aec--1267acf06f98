@@ -104,10 +104,10 @@ theorem infra_11_12_bd_limit (K : AbstractElementaryClass.{u}) (S : SystemShape.
   have hunif : ∀ j, (Gd.G (c j).U).UniformAt μ := fun j => Gd.uniform μ hW (c j).U
   -- the union, with the union of the pieces (Lemma 11.5, aec.tex 4376)
   obtain ⟨U, PU, g0, hU, hg0, hcov0, hpiece0⟩ := infra_11_5_union_system K D hD hls0 hL μ hlam0
-    J hJ (fun j => Gd.G (c j).U) (fun j => Gd.P (c j).U) hunif F hF
+    J (fun j => Gd.G (c j).U) (fun j => Gd.P (c j).U) hunif F hF (Or.inl hJ)
     (fun j => (Gd.G (c j).U).piece) (fun j => (Gd.P (c j).U).piece_witnessing) hRf
   -- the union maps into `Y` (common upper bound, aec.tex 4378)
-  obtain ⟨v0, hv0⟩ := infra_11_5_union_upper K D hD hls0 hL μ hlam0 J hJ
+  obtain ⟨v0, hv0⟩ := infra_11_5_union_upper K D hD hls0 hL μ hlam0 J
     (fun j => Gd.G (c j).U) (fun j => Gd.P (c j).U) hunif F hF
     (fun j => (Gd.G (c j).U).piece) (fun j => (Gd.P (c j).U).piece_witnessing) hRf
     U PU g0 hU hg0 hcov0 hpiece0 μ le_rfl (Gd.G Y) (Gd.P Y) (Gd.uniform μ hW Y)

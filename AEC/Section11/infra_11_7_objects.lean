@@ -32,23 +32,35 @@ public import AEC.Section11.GLShape
   `horderPush (segmentPosition eT)`; its public statement does not link the returned map to the
   returned support set. This pure-order extraction has been checked without `sorryAx`.
   Transport to small-universe copies, then use Proposition 11.6 for an actual system arrow.
-- Checked next steps: `TiledIsomorphism` lifts shared slot isomorphisms to mutually inverse
-  actual pointed arrows, matching all chosen terms across vertices. `TiledRecord` gives joint
-  records with fixed initial positions and shared slot equality/order/occupancy data.
-  `TiledRecordCode` is a `Type u` palette independent of the receiving level: its local indices
-  are subsets of the tuple's finite term occurrences, not arbitrary small types.
-  `tiled_system_orbit_bound` proves the uniform bound for Hausdorff-order presentations, using
-  an actual tuple-matching system automorphism for equal codes. `Realization.map` and
-  `Realization.exists_map_arrow` preserve a chosen record under occupancy-preserving tiled
-  embeddings. These results have been checked without `sorryAx`.
-- Still needed: transport the orbit bound to arbitrary categorical systems; unite and count
-  prescribed ordinal supports and lift `sharedShrink` to a parameter-containing small system;
-  construct system profiles including their named-arrow relation, and prove repeated-profile
-  reversal with uniform small and large chain unions. The first-route diagram construction and
-  exhaustion also remain open. No result here
-  yet supplies `WorkingScheme.diagram_iso`. Preserve realization of a chosen record, not
-  equality of independently chosen canonical records. Large cofinalities concern the index
-  ordinals of Lemma 3.10, not the eligible cardinals themselves.
+- Checked Stage B work (all compiled in targeted builds): `infra_11_7_prescheme` constructs the
+  structural pre-scheme on an eligible tail; `infra_11_7_orbit_bound` transports the uniform
+  orbit bound from tiled presentations to arbitrary categorical systems; and
+  `infra_11_7_aligned` constructs a small system containing the prescribed parameters and
+  preserving every bounded chosen record. The latter is conditional on the cofinally recurring
+  profile ordinals and Proposition 11.6 presentation/arrows.
+- `infra_11_7_union_coded` now integrates Lemma 11.5's coherent partitions, geometric union,
+  coded realization, cocone, and common-upper-bound factorization. It has both the bounded-index
+  route and the package's representative-cover bound, and a system-arrow adapter.
+  `infra_11_7_union_linear` (`GLPreScheme.chain_union_arrows_linear`) removes the well-founded
+  index assumption by restricting to a well-ordered cofinal subchain, so the union has exactly the
+  arbitrary-linear-order shape of `HasChainUnions`. `infra_11_7_union_partition` packages
+  Lemma 11.4's extension of a pointwise relatively independent partial family. No unified
+  term-template/substitution result for the pre-scheme has been proved.
+- Reversal is proved. The English text gives it by reference ("exactly as in Theorem 3.11",
+  text.md:118) and sketches the contradiction (text.md:120). `infra_11_7_common_profile`
+  (infra_11_7_profile) produces two categorical levels with a common cofinally recurring
+  system profile and the `Deltas`/`β` inputs of `infra_11_7_aligned`; `infra_11_7_reversal`
+  carries out the two-union contradiction. `infra_11_7_reversal_on` is the arity-by-arity
+  reversal input of Proposition 5.8's first route for `PointedSystemMap`s on the class `T`.
+  None of these assumes profile recurrence or reversal, and all are free of `sorryAx`. No
+  adapter restating reversal for `GLPreScheme.permitted` arrows has been written yet.
+- Still open: the first-route diagram construction (combining the orbit bound and
+  `infra_11_7_reversal_on` with mixed downward closure into `WorkingScheme.diagram_iso` and the
+  stabilized diagrams), saturation/naturality fields, mixed downward closure (text.md:122),
+  the term-template/substitution clause, exhaustion (text.md:130), and assembly into
+  `IsWorkingPackage`. Preserve realization of a chosen record, not equality of independently
+  chosen canonical records. Large cofinalities concern the index ordinals of Lemma 3.10, not
+  the eligible cardinals themselves.
 -/
 
 @[expose] public section

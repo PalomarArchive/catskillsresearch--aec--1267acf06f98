@@ -21,7 +21,7 @@ open FirstOrder Cardinal
 theorem infra_11_5_union_pieces (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))} (hL : Admissible n L) (μ : Cardinal.{u}) (hμ : D.lam0 ≤ μ)
-    (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ≤ μ)
+    (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I]
     (X : I → GeometricSystem K n L) (P : ∀ i, (X i).IsPointed D) (hX : ∀ i, (X i).UniformAt μ)
     (f : ∀ {i j : I}, i ≤ j → PointedSystemMap (P i) (P j))
     (hf : ∀ {i j k : I} (hij : i ≤ j) (hjk : j ≤ k) t,
