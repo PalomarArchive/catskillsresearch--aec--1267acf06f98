@@ -42,15 +42,13 @@ private theorem full_injective (hinj : Function.Injective P.vmap)
       obtain rfl := hinj (congrArg Sigma.fst he)
       exact congrArg (Sigma.mk v) (eq_of_heq (Sigma.mk.inj he).2)
 
-/-- In the proof of 9.3 it suffices to extend *same-level* projected isomorphisms. To
-compare bounded lists at different levels, send both whole objects to one larger level;
-the original mixed arrows need not extend, and the two targets need not be the same object. -/
-theorem comparison_of_iso_lifting (hC : IsWorkingPackage C) (hinj : Function.Injective P.vmap)
-    (lift : ∀ {μ} {hμ : μ ∈ C.eligible} (X Y : C.Object μ hμ)
-      (e : SystemArrow K S' (D.asSystem _ (P.obj X)) (D.asSystem _ (P.obj Y))),
-      D.IsStructIso (P.obj X) (P.obj Y) e →
-      ∃ (f : SystemArrow K S (C.asSystem hμ X) (C.asSystem hμ Y))
-        (hi : C.IsStructIso X Y f), P.arr X Y f (C.structural_iso X Y f hi) = e) :
+/-- To compare bounded lists at different levels, send both whole objects to one larger
+level. Only same-level reflection on the indicated tuple is needed there. -/
+theorem comparison_of_sameLevel (hC : IsWorkingPackage C) (hinj : Function.Injective P.vmap)
+    (reflects : ∀ {μ} {hμ : μ ∈ C.eligible} (X Y : C.Object μ hμ) {α : Type u}
+      (xs : P.Retained X α) (ys : P.Retained Y α), #α < μ →
+      D.DiagramEq (P.obj X) (P.obj Y) (P.proj xs) (P.proj ys) →
+        C.DiagramEq X Y (P.full xs) (P.full ys)) :
     P.Comparison := by
   have same {μ} {hμ : μ ∈ C.eligible} (X Y : C.Object μ hμ) {α : Type u}
       (xs : P.Retained X α) (ys : P.Retained Y α) (hb : #α < μ) :
@@ -66,18 +64,7 @@ theorem comparison_of_iso_lifting (hC : IsWorkingPackage C) (hinj : Function.Inj
         (P.proj xs) hb hb
       rw [show P.proj (P.carry f xs) = _ from funext (P.proj_carry f hf xs)]
       exact d
-    · intro hd
-      obtain ⟨e, he, hm⟩ := (D.diagram_iso (P.obj X) (P.obj Y) _ _ hb).mp hd
-      obtain ⟨f, hi, rfl⟩ := lift X Y e he
-      have hf := C.structural_iso X Y f hi
-      have eq : ys = P.carry f xs := by
-        have h := funext (fun i => (hm i).trans (P.proj_carry f hf xs i).symm)
-        have back (zs : P.Retained Y α) : P.unproj (P.proj zs) = zs := by
-          funext i
-          exact congrArg (Sigma.mk (zs i).1) ((P.iso Y _).symm_apply_apply _)
-        exact (back ys).symm.trans ((congrArg (P.unproj (X := Y)) h).trans (back _))
-      subst ys
-      exact (C.diagram_iso X Y _ _ hb).mpr ⟨f, hi, fun _ => rfl⟩
+    · exact reflects X Y xs ys hb
   intro μ ν hμ hν X Y α xs ys hx hy
   obtain ⟨κ, hκ, hk⟩ := C.eligible_unbounded (Order.succ (max μ ν))
   have hlt := (Order.lt_succ (max μ ν)).trans_le hκ
@@ -107,5 +94,27 @@ theorem comparison_of_iso_lifting (hC : IsWorkingPackage C) (hinj : Function.Inj
       (D.diagram_trans _ _ _ _ _ _ d py)
     exact C.diagram_trans _ _ _ _ _ _ dx
       (C.diagram_trans _ _ _ _ _ _ (hs.mpr d') (C.diagram_symm _ _ _ _ dy))
+
+/-- In particular, lifting whole same-level projected isomorphisms suffices. -/
+theorem comparison_of_iso_lifting (hC : IsWorkingPackage C) (hinj : Function.Injective P.vmap)
+    (lift : ∀ {μ} {hμ : μ ∈ C.eligible} (X Y : C.Object μ hμ)
+      (e : SystemArrow K S' (D.asSystem _ (P.obj X)) (D.asSystem _ (P.obj Y))),
+      D.IsStructIso (P.obj X) (P.obj Y) e →
+      ∃ (f : SystemArrow K S (C.asSystem hμ X) (C.asSystem hμ Y))
+        (hi : C.IsStructIso X Y f), P.arr X Y f (C.structural_iso X Y f hi) = e) :
+    P.Comparison := by
+  apply P.comparison_of_sameLevel hC hinj
+  intro μ hμ X Y α xs ys hb hd
+  obtain ⟨e, he, hm⟩ := (D.diagram_iso (P.obj X) (P.obj Y) _ _ hb).mp hd
+  obtain ⟨f, hi, rfl⟩ := lift X Y e he
+  have hf := C.structural_iso X Y f hi
+  have eq : ys = P.carry f xs := by
+    have h := funext (fun i => (hm i).trans (P.proj_carry f hf xs i).symm)
+    have back (zs : P.Retained Y α) : P.unproj (P.proj zs) = zs := by
+      funext i
+      exact congrArg (Sigma.mk (zs i).1) ((P.iso Y _).symm_apply_apply _)
+    exact (back ys).symm.trans ((congrArg (P.unproj (X := Y)) h).trans (back _))
+  subst ys
+  exact (C.diagram_iso X Y _ _ hb).mpr ⟨f, hi, fun _ => rfl⟩
 
 end AEC.SchemeProjection

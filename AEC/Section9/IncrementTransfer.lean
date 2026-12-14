@@ -124,7 +124,8 @@ theorem lower_pullOcc_ne_upper (A : D.W.Object μ hμ)
   exact Bool.false_ne_true (step.layer_vmap_inj hv).1
 
 /-- The vertical commutation of a marked arrow of the axis pairs. -/
-theorem verticalComm_of_markedArrow {A B : D.W.Object μ hμ}
+theorem verticalComm_of_markedArrow {ν : Cardinal.{u}} {hν : ν ∈ D.W.eligible}
+    {A : D.W.Object μ hμ} {B : D.W.Object ν hν}
     (a : MarkedArrow K _ C.W p (step.axis A).pair (step.axis B).pair) :
     step.VerticalComm (A := A) (B := B)
       (fun b => match b with | false => a.onX | true => a.onY) := by

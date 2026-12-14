@@ -16,8 +16,8 @@ public import AEC.Section9.FaceRestrict
 - note: the object part of the retained-axis projections, for one compatible sequence
   `C_0, C_1, …` (`CubeChain`). Retaining the axes listed by `u` gives a `C_m` object, at the same
   level, whose faces are the retained faces of `X` and whose marks are the marks of `X` located in
-  the retained face, with the vertex read through `u` and the same kind. This is the clause recorded
-  as a gap in `PALOMAR_PREFLIGHT.md` (Theorem 9.3).
+  the retained face, with the vertex read through `u` and the same kind. The chain constructor
+  proves the required elementary deletions at each finite depth.
 -/
 
 @[expose] public section

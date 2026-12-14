@@ -1,6 +1,8 @@
 module
 
-public import AEC.Section9.AxisDeletion
+public import AEC.Section9.DeletionComparison
+import AEC.Section9.DeletionPrescription
+import AEC.Section5.EligibleSubclassFamily
 
 /-!
 - result: Theorem 9.3 (Finite marked systems)
@@ -48,27 +50,29 @@ theorem infra_9_3_deletion_succ [CategoricalUnbounded K] {W : WorkingScheme K on
         step₁.lower.toSchemeProjection.LiftsPrescription p₂ p₁ → C₂.W.eligible ⊆ T →
         ∀ i : Fin (n + 1), Nonempty (AxisDeletion C₂ C₁ i.castSucc p₂ p₁
           (kindSucc step₁ (kindSucc step₀ kd₀)) (kindSucc step₀ kd₀)) := by
-  /- Proof notes (plan R2–R10, text.md 66–84).
-     * Objects: for `A ∈ C₂`, apply `del i` to both layers of the axis pair
-       `(step₁.axis A).pair` (`L A ≤ U A`, `b`). The mark `b` lies at the root
-       (`assignment_vertex_empty`), which is retained. Its marginal over `P (L A)` is
-       `p₀.assign` by forward type projection (`sameGaloisType_toProj`) and `(del i).lifts`.
-       All-domination of `P (U A)` over `P (L A) + b`: by contradiction, using the nonisolation
-       alternative of Proposition 7.3 on `C₀`, Corollary 9.2 for `del i`, free extension
-       (Theorem 6.10), restriction/transitivity of tied freeness, Proposition 9.1 for `del i`,
-       and the same-level Lemma 7.2 (`infra_72_tied_of_isolated_scheme`). Then `step₀.covers`
-       gives the `C₁` object.
-     * Arrows: `step₁.arrows.mp`, `(del i).arr` on both layers, `MarkedArrow.inverse`,
-       `Increment.glue_permitted`, `verticalComm_of_markedArrow`.
-     * Comparison: same-level reflection through the projected pair's relative isolation and
-       exact type correspondence, then `comparison_of_iso_lifting`-style transfer of levels.
-     * Lifts: the cover's marked arrow, `CommutesWithIso`, Proposition 9.1 injectivity for
-       `step₀.lower`.
-     * Marks: the cover's `markMap` and the layer deletions' marks; kinds via `kindSucc_*`.
-     * `T`: the tails of Proposition 9.1 / Corollary 9.2 for every `del i` and `step₀.lower`,
-       of Proposition 7.3 and Theorem 6.10 on `C₀`, of Lemma 8.2 on `C₁`, intersected
-       (`EligibleSubclass.inter`). -/
-  sorry
+  let R := C₁.W.eligible
+  obtain ⟨U, hU, lowerReflect⟩ := step₀.lower.toSchemeProjection.reflects_sameLevel
+    marked₁.package marked₀.package step₀.lower_comparison R marked₁.eligible
+  obtain ⟨V, hV, pointed⟩ := pointedLevels marked₁ p₁ it₁.commutesWithIso
+  have axis (i : Fin (n + 1)) := (del i).pairLevels marked₁.package marked₀.package R marked₁.eligible
+  have reflAxis (i : Fin (n + 1)) := (del i).toSchemeProjection.reflects_sameLevel
+    marked₁.package marked₀.package (del i).comparison R marked₁.eligible
+  choose T hT ready using axis
+  choose F hF reflect using reflAxis
+  let Z (j : ULift.{u} (Fin (n + 1))) := T j.down ∩ F j.down
+  have hZ := EligibleSubclass.iInter (T := Z) (fun j => (hT j.down).inter (hF j.down))
+  refine ⟨(⋂ j, Z j) ∩ (U ∩ V), hZ.inter (hU.inter hV), ?_⟩
+  intro C₂ p₂ step₁ marked₂ it₂ lift₁ sub i
+  let G : DeletionSquare (del i) step₀ step₁ it₁ :=
+    ⟨marked₁.package, marked₀.package, fun h => ready i _ ((Set.mem_iInter.mp (sub h).1 ⟨i⟩).1) _⟩
+  have rp (μ) (hμ : μ ∈ C₂.W.eligible) := reflect i μ ((Set.mem_iInter.mp (sub hμ).1 ⟨i⟩).2)
+  exact ⟨{ toSchemeProjection := G.projection
+           face := G.face
+           edge := G.edge
+           comparison := G.comparison marked₂ (fun μ hμ => pointed μ (sub hμ).2.2) rp
+           lifts := G.lifts lift₁ lift₀ it₀.commutesWithIso rp (fun μ hμ => lowerReflect μ (sub hμ).2.1)
+           images := fun A => G.images A marked₀ hkd₀
+           retained := fun A => G.retained A marked₀ hkd₀ }⟩
 
 end
 end AEC
