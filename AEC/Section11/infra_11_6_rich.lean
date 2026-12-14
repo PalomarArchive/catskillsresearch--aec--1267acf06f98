@@ -33,11 +33,10 @@ theorem infra_11_6_rich (K : AbstractElementaryClass.{u}) [CategoricalUnbounded 
        `infra_11_6_arrows` (proved). The old pieces of `X` extend to a witnessing partition of
        `Y` by `Lemma114Extend`; `Repiece.lean` re-pieces `Y` along that partition so that the
        arrow is a piece-carrying `GeometricArrow`.
-     * Not available yet: `Prop116Rich` asks for `Y.UniformAt μ` and complementary rank `μ` at
-       every active label. Both need `μ` independent fresh points over the enlarged lower base
-       (the strict-growth step), i.e. the rank clause 11.6(1) for the enlarged tiles. That clause
-       is blocked on `corollary_10_10`, whose chain still goes through `infra_10_9_bad_pair`
-       (its inputs `lemma_10_8`, `theorem_9_3`, `theorem_9_8` are now proved).
+     * `infra_11_6_rank` proves the total relative rank. For complementary rank keep the old
+       tile in the initial cut as well as all enlarged buffers and proper lower vertices,
+       then use `TiledPresentation.cutPoints_gain` on the fresh tile positions. Total rank
+       alone does not give the rank over the old piece.
      * `infra_11_6_presents` itself needs the same rank input (`UniformAt` includes
        `pieceRank = μ`), so `presents` should be closed first; `rich` is then the re-piecing of
        its output plus the complementary-rank count.

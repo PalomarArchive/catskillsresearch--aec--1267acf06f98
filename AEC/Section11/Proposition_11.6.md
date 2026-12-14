@@ -10,6 +10,8 @@ Proposition 11.6 (Tiled presentations). Let $L$ be admissible and let $\mu$ be s
 
 4. Tiles may be chosen with $\mu$ pairwise disjoint convex substrips, each of size $\mu$. Further insertions of such substrips preserve the preceding assertions and the naturalness of the underlying $K$-diagrams. No categoricity assumption about $G_L$ is used here.
 
+**Lean proof of (1).** [The rank proof](infra_11_6_rank.lean) adds one position at a time to the active tile, keeping every buffer and proper lower vertex. The new skeleton entry makes the model inclusion proper; Corollary 10.10 supplies a new point of the geometry. [Relative closedness of the old point image](TiledRank.lean) makes these points independent over the lower span. This proves the lower bound for any relative basis, including at the root and at singular $\mu$, without assuming a uniform presentation.
+
 **[Results.lean](Results.lean)**
 
 @import "Results.lean"
