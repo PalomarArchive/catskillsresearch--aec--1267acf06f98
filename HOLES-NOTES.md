@@ -5598,3 +5598,18 @@ aec.tex 4494: "At limit nodes take unions along the branch. ... The total size a
 
 ### infra_11_10_tb_branch proved (Dec 14)
 - Coherent chain of stages over WithTop J by infra_11_10_tb_engine: root tb_base, successor tb_succ (passes the level b eta), limit tb_limit along Set.Iio k (#(Iio k) <= #J + 1 < mu). Arrows are tagged with their end stages (TbTagged, none = identity); helper defs TbTagged.comp / Arr / toArr live in the same file. Every eta : J is done at its successor and stays done (TbLe is monotone in done), so the top stage has done = univ. Statement unchanged; no new hypotheses.
+
+
+
+### Handoff (Dec 14, after 814f5bab)
+Claim 11.10 is finished: tb_exchange, tb_transport, tb_succ, union_system_inf, tb_limit, tb_engine and tb_branch are proved. tb_build, tree_leaves, tree, remaining, assemble and claim_11_10 are now done (axioms: propext, Classical.choice, Quot.sound). todo/infra_11_10_tree.lean and todo/infra_11_10_zero_ktype.lean are deleted. Plan for each remaining sorry node, in paper order:
+- infra_11_11_product_pos (open, col 1). aec.tex: "Realize a finite product successively by free lifts along a chain of extensions ... Claim 11.10 then says that every jointly fresh finite tuple has this product type." Before filling, split it into stubs (its own commit):
+  (a) product_exists: induction on k with general_proposition_6_12_scheme (existence of General.IsProductTied), giving joint plus the IsFiniteProductTied chain for the singleton list. CHECK FIRST: 6.12 only gives products at levels in its own subclass T of T5, but product_pos takes an arbitrary Tail T with hfree. If mu in T does not guarantee 6.12 at mu, the stub is unprovable as stated. In that case restore sorry, record the exact statement and the reason, and see how infra_11_11_remaining picks T (it could pick T inside 6.12's subclass, an INTERPRETATION of "eventually").
+  (b) chain_fresh: each new coordinate is fresh over the preceding host by hfree (FreeLiftFresh), and pieces extend along the chain, so the whole tuple is JointlyFreshIndexed over X.
+  (c) type_transfer: Gd.fresh mu (FreshUniqueness) gives SamePointedGeometricType for b and the product tuple. Convert this to SameGaloisType of freshList.subConcat with joint; this needs the working-package bridge from equal G_L diagrams to a system isomorphism, as in the proof text "The established working package therefore gives a system isomorphism".
+  (d) assembly.
+- infra_11_11_free_lift (open, col 1): the freshness argument of Claim 11.11 (finite character, Lemma 6.9 approximations, majority estimate, rank count m > |c|). It is coarse, so decompose into stubs following the paragraphs at text.md:191-197 before filling.
+- infra_11_12_fb_product, infra_11_12_fh_image (open, col 2): read their headers. fb_product uses general_theorem_7_13_scheme and Propositions 6.12/6.13.
+- 11.13 (dominated, embed; blocked on claim_11_11 and the dom_* stubs), then infra_11_9_second (blocked on 11.10-11.13 and 11.7).
+- infra_12_2_step, infra_12_3_above, infra_12_5_raw (open, col 4); infra_12_6_above (needs lemma_12_5); infra_14_3_step (needs theorem_12_2); infra_14_5_point.
+- Finally confirm that theorem_1_2 and theorem_1_3 go done.
