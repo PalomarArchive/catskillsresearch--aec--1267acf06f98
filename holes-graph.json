@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T04:41:37Z",
+ "updated": "2026-12-15T04:42:24Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 14,
- "doneCount": 1798,
+ "sorryCount": 13,
+ "doneCount": 1799,
  "counts": {
-  "open": 8,
+  "open": 7,
   "blocked": 10,
   "provisional": 42,
-  "done": 1798,
+  "done": 1799,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 8,
+  "open": 7,
   "blocked": 10,
   "provisional": 29,
-  "done": 1606,
+  "done": 1607,
   "idk": 0
  },
  "legend": {
@@ -45,19 +45,9 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_11_product_pos",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_11_11_pp_levels",
+   "id": "infra_11_11_pp_transfer",
    "from": "open",
    "to": "done"
-  },
-  {
-   "id": "infra_11_11_pp_chain",
-   "from": "open",
-   "to": "blocked"
   }
  ],
  "difficultyCounts": {
@@ -11838,7 +11828,7 @@
    "file": "AEC/Section11/infra_11_11_pp_chain.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_11_11_pp_step. aec.tex 4462 'Realize a finite product successively by free lifts along a chain of extensions.' Induction with infra_11_11_pp_step.",
+   "detail": "aec.tex 4462 'Realize a finite product successively by free lifts along a chain of extensions.' Induction with infra_11_11_pp_step.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -11925,7 +11915,7 @@
    "label": "Claim 11.11: two jointly fresh k-tuples with the same labels have one type (Claim 11.10)",
    "section": 11,
    "file": "AEC/Section11/infra_11_11_pp_transfer.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4462 'Claim 11.10 then says that every jointly fresh finite tuple has this product type.' Gd.fresh read by infra_11_11_type_bridge.",
    "path": "main",
@@ -11944,7 +11934,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -12002,7 +11991,7 @@
    "file": "AEC/Section11/infra_11_11_product_pos.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_11_11_pp_chain, infra_11_11_pp_transfer. A nonempty jointly fresh tuple is the product of its fresh singletons. Restated (Dec 8): conclusion is the tied product General.IsFiniteProductTied of the singleton types of freshList (aec.tex 4506).",
+   "detail": "A nonempty jointly fresh tuple is the product of its fresh singletons. Restated (Dec 8): conclusion is the tied product General.IsFiniteProductTied of the singleton types of freshList (aec.tex 4506).",
    "path": "main",
    "kind": "infra",
    "sorryCount": 1,
@@ -12026,8 +12015,7 @@
     "infra_11_11_pp_transfer"
    ],
    "blockers": [
-    "infra_11_11_pp_chain",
-    "infra_11_11_pp_transfer"
+    "infra_11_11_pp_chain"
    ],
    "difficulty": {
     "score": 58,

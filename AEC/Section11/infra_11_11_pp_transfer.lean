@@ -42,7 +42,11 @@ theorem infra_11_11_pp_transfer (K : AbstractElementaryClass.{u}) (S : SystemSha
       ((freshList sf1 hf1 (Gd.F Y1) (fun j : ULift.{u} (Fin k) => labs j.down)
           (fun j => hlabs j.down) (fun j => b1 j.down)).subConcat k ULift.up)
       (Equiv.refl _) (Equiv.refl _) := by
-  sorry
+  have h := Gd.fresh μ hμ (Gd.G X) (Gd.G Y0) (Gd.G Y1) (Gd.P X) (Gd.P Y0) (Gd.P Y1)
+    (Gd.uniform μ hμ X) (Gd.uniform μ hμ Y0) (Gd.uniform μ hμ Y1) g0 g1 hp0 hp1 k
+    labs hlabs b0 b1 hfr0 hfr1
+  exact infra_11_11_type_bridge K S W Gd μ hμ X Y0 Y1 sf0 hf0 sf1 hf1 g0 g1 hp0 hp1
+    hface0 hface1 k labs hlabs b0 b1 h (fun p : (Σ _ : Fin k, PUnit.{u+1}) => p.1)
 
 end
 end AEC

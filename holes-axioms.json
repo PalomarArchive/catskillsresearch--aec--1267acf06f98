@@ -1280,7 +1280,6 @@
   ],
   "infra_11_11_pp_transfer": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7619,7 +7618,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T04:41:37Z",
+ "generated": "2026-12-15T04:42:24Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",
