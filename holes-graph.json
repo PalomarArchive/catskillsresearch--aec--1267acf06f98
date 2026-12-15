@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T08:52:06Z",
+ "updated": "2026-12-15T08:53:50Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 7,
- "doneCount": 1850,
+ "sorryCount": 6,
+ "doneCount": 1851,
  "counts": {
-  "open": 4,
+  "open": 3,
   "blocked": 3,
   "provisional": 29,
-  "done": 1850,
+  "done": 1851,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 4,
+  "open": 3,
   "blocked": 3,
   "provisional": 20,
-  "done": 1654,
+  "done": 1655,
   "idk": 0
  },
  "legend": {
@@ -45,15 +45,15 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_2_step",
+   "id": "infra_12_2_step_zero",
    "from": "open",
-   "to": "provisional"
+   "to": "done"
   }
  ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 1,
+   "T2": 0,
    "T3": 0,
    "T4": 3,
    "T5": 0
@@ -16245,8 +16245,7 @@
    "sorryCount": 0,
    "holes": [],
    "blockers": [
-    "infra_12_2_step_succ",
-    "infra_12_2_step_zero"
+    "infra_12_2_step_succ"
    ],
    "declKind": "theorem",
    "deps": [
@@ -16320,17 +16319,16 @@
    "file": "AEC/Section12/infra_12_2_step_zero.lean",
    "detail": "aec.tex 4676 \"We prove the theorem by induction on the number of axes. At zero axes it is pointed categoricity.\"; 3657 \"For n = 0 the boundary is empty.\"; 4420 \"On no axes, the first assertion is exactly the assertion that a prescribed isomorphism of the root models is an isomorphism of the systems.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 12.2 (Exact geometric boundary lifting): At zero axes it is pointed categoricity",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -72996,7 +72994,6 @@
  ],
  "frontier": [
   "infra_12_2_step_succ",
-  "infra_12_2_step_zero",
   "infra_12_3_above",
   "infra_12_5_raw"
  ],
