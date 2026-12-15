@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-15T14:29:09Z",
+ "updated": "2026-12-15T14:31:43Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 7,
+ "sorryCount": 6,
  "doneCount": 1928,
  "counts": {
-  "open": 5,
+  "open": 4,
   "blocked": 2,
-  "provisional": 31,
+  "provisional": 32,
   "done": 1928,
   "idk": 0
  },
@@ -18,9 +18,9 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 5,
+  "open": 4,
   "blocked": 2,
-  "provisional": 22,
+  "provisional": 23,
   "done": 1732,
   "idk": 0
  },
@@ -45,15 +45,15 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_2_act_unionmap",
+   "id": "infra_12_2_act_backward",
    "from": "open",
-   "to": "done"
+   "to": "provisional"
   }
  ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 1,
+   "T2": 0,
    "T3": 2,
    "T4": 1,
    "T5": 1
@@ -16906,15 +16906,15 @@
    "label": "Theorem 12.2 (Exact geometric boundary lifting): (f) backward step: a bounded match satisfying (15) extends to any requested bounded tuple of the target top; the forward step for the interchanged systems and h⁻¹",
    "section": 12,
    "file": "AEC/Section12/infra_12_2_act_backward.lean",
-   "detail": "aec.tex 4784 \"Interchanging the two systems and using h⁻¹ gives the backward step with the same invariant.\"",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 4784 \"Interchanging the two systems and using h⁻¹ gives the backward step with the same invariant.\"",
    "path": "main",
-   "status": "open",
+   "status": "provisional",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 12.2 (Exact geometric boundary lifting): (f) backward step: a bounded match satisfying (15) extends to any requested bounded tuple of the target top; the forward step for the interchanged systems and h⁻¹",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
@@ -76468,7 +76468,6 @@
   }
  ],
  "frontier": [
-  "infra_12_2_act_backward",
   "infra_12_2_act_card",
   "infra_12_2_act_chain",
   "infra_12_2_act_forward",

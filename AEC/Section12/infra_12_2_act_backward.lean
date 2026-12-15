@@ -1,6 +1,7 @@
 module
 
 public import AEC.Section12.BoundaryMatch
+public import AEC.Section12.infra_12_2_act_forward
 public import AEC.Section10.ResultsSupport
 public import AEC.Section11.infra_11_9_sc_root_iso
 
@@ -37,7 +38,11 @@ theorem infra_12_2_act_backward (K : AbstractElementaryClass.{u}) [CategoricalUn
         ∀ w : β → (Y.vertex Finset.univ).carrier, #β < μ →
           ∃ v : β → (X.vertex Finset.univ).carrier,
             BoundaryMatch SD h μ (Sum.elim a v) (Sum.elim b w) := by
-  sorry
+  obtain ⟨T, hT, hF⟩ := infra_12_2_act_forward K D hD hD0 hls0 SD hL htop
+  refine ⟨T, hT, fun μ hμ hfew X Y PX PY hXu hYu h hP α β a b hα hab w hw => ?_⟩
+  obtain ⟨v, hv⟩ := hF μ hμ hfew Y X PY PX hYu hXu h.symm
+    (PrescribedBoundaryIso.isPointed_symm hP) b a hα hab.symm w hw
+  exact ⟨v, BoundaryMatch.of_symm hv⟩
 
 end
 end AEC

@@ -39,5 +39,58 @@ def BoundaryMatch {K : AbstractElementaryClass.{u}} (SD : StableDiagram K) {n : 
         (Sum.elim b (fun i => Y.le (Finset.subset_univ _)
           (h.onFace (occ i).1.1 (occ i).1.2 (occ i).2)))
 
+
+namespace PrescribedBoundaryIso
+
+variable {K : AbstractElementaryClass.{u}} {n : ℕ} {L : Set (Finset (Fin n))}
+  {X Y : GeometricSystem K n L}
+
+/-- The inverse of a prescribed boundary isomorphism (aec.tex 4784 "using h⁻¹"). -/
+noncomputable def symm (h : PrescribedBoundaryIso K X Y) : PrescribedBoundaryIso K Y X where
+  onFace s hs := (h.onFace s hs).symm
+  onFace_strong s hs := strong_of_equiv K _ (Y.inK s)
+  comm s t hs ht hst := by
+    refine DFunLike.ext _ _ fun y => ?_
+    have H := congrArg (fun f => f ((h.onFace s hs).symm y)) (h.comm s t hs ht hst)
+    simp only [Language.Embedding.comp_apply, Language.Equiv.coe_toEmbedding,
+      Language.Equiv.apply_symm_apply] at H
+    simp only [Language.Embedding.comp_apply, Language.Equiv.coe_toEmbedding]
+    rw [← H, Language.Equiv.symm_apply_apply]
+
+@[simp] theorem symm_onFace (h : PrescribedBoundaryIso K X Y) (s : Finset (Fin n))
+    (hs : s ≠ Finset.univ) : h.symm.onFace s hs = (h.onFace s hs).symm := rfl
+
+theorem isPointed_symm {D : MinimalData K} {PX : X.IsPointed D} {PY : Y.IsPointed D}
+    {h : PrescribedBoundaryIso K X Y} (hP : h.IsPointed PX PY) : h.symm.IsPointed PY PX := by
+  intro s hs a
+  rw [symm_onFace, ← hP s hs a, Language.Equiv.symm_apply_apply]
+
+end PrescribedBoundaryIso
+
+namespace BoundaryMatch
+
+variable {K : AbstractElementaryClass.{u}} {SD : StableDiagram K} {n : ℕ}
+  {L : Set (Finset (Fin n))} {X Y : GeometricSystem K n L} {h : PrescribedBoundaryIso K X Y}
+  {μ : Cardinal.{u}} {α : Type u} {a : α → (X.vertex Finset.univ).carrier}
+  {b : α → (Y.vertex Finset.univ).carrier}
+
+/-- The invariant (15) for `h` gives it for `h⁻¹` with the two sides interchanged. -/
+theorem symm (hab : BoundaryMatch SD h μ a b) : BoundaryMatch SD h.symm μ b a := by
+  intro γ occ hlt σ hσ hσinf hY hX
+  have H := hab (fun i => ⟨(occ i).1, (h.onFace (occ i).1.1 (occ i).1.2).symm (occ i).2⟩)
+    hlt σ hσ hσinf hX hY
+  simp only [Language.Equiv.apply_symm_apply] at H
+  exact SD.symm hσ _ _ hX hY _ _ H
+
+/-- The invariant (15) for `h⁻¹` with the sides interchanged gives it for `h`. -/
+theorem of_symm (hba : BoundaryMatch SD h.symm μ b a) : BoundaryMatch SD h μ a b := by
+  intro γ occ hlt σ hσ hσinf hX hY
+  have H := hba (fun i => ⟨(occ i).1, h.onFace (occ i).1.1 (occ i).1.2 (occ i).2⟩)
+    hlt σ hσ hσinf hY hX
+  simp only [PrescribedBoundaryIso.symm_onFace, Language.Equiv.symm_apply_apply] at H
+  exact SD.symm hσ _ _ hY hX _ _ H
+
+end BoundaryMatch
+
 end
 end AEC
