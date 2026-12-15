@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-15T05:47:03Z",
+ "updated": "2026-12-15T05:53:39Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 10,
+ "sorryCount": 13,
  "doneCount": 1813,
  "counts": {
-  "open": 6,
-  "blocked": 10,
+  "open": 9,
+  "blocked": 11,
   "provisional": 41,
   "done": 1813,
   "idk": 0
@@ -18,8 +18,8 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 6,
-  "blocked": 10,
+  "open": 9,
+  "blocked": 11,
   "provisional": 28,
   "done": 1621,
   "idk": 0
@@ -43,21 +43,27 @@
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed.",
   "Open tasks require a manually reviewed startStep and satisfied hard predecessors; difficulty scores only help choose among open tasks."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_11_12_fh_image",
+   "from": "open",
+   "to": "blocked"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 0,
-   "T3": 0,
-   "T4": 3,
-   "T5": 3
+   "T2": 2,
+   "T3": 1,
+   "T4": 4,
+   "T5": 2
   },
   "blocked": {
    "T1": 0,
    "T2": 1,
    "T3": 2,
    "T4": 6,
-   "T5": 1
+   "T5": 2
   },
   "idk": {
    "T1": 0,
@@ -13111,13 +13117,93 @@
    }
   },
   {
+   "id": "infra_11_12_fh_dominated",
+   "label": "Claim 11.12: all-domination transfers along an isomorphism Z ≅ U",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_12_fh_dominated.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "AllDominated sz b gives AllDominated (sz ; k) (k b) for a scheme isomorphism k.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Claim 11.12: all-domination transfers along an isomorphism Z ≅ U",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 3,
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Relative isolation transported along a scheme isomorphism over X.",
+    "score": 60,
+    "tier": "T4",
+    "tierName": "hard"
+   }
+  },
+  {
+   "id": "infra_11_12_fh_faces",
+   "label": "Claim 11.12: face agreement is compatible with composition",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_12_fh_faces.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "h ∘ g = f when g, h, f agree with sg, sh, sg ; sh.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Claim 11.12: face agreement is compatible with composition",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 3,
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Pointwise face agreement and surjectivity of face equivalences.",
+    "score": 30,
+    "tier": "T2",
+    "tierName": "easy"
+   }
+  },
+  {
    "id": "infra_11_12_fh_image",
    "label": "11.12 the image U is a G_L subextension",
    "section": 11,
    "file": "AEC/Section11/infra_11_12_fh_image.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "aec.tex 4528 'Call its image U': re-piece Z to extend the pieces of X (object of G_L by 4332), giving X → U → Y with d in U and U all-dominated over X + d (FiniteHullImage).",
+   "detail": "TRANSITIVE-BLOCKED on infra_11_12_fh_dominated, infra_11_12_fh_faces, infra_11_12_fh_occ, infra_11_12_fh_present. aec.tex 4528 'Call its image U': re-piece Z to extend the pieces of X (object of G_L by 4332), giving X → U → Y with d in U and U all-dominated over X + d (FiniteHullImage).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -13126,9 +13212,19 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_11_12_fh_dominated",
+    "infra_11_12_fh_faces",
+    "infra_11_12_fh_occ",
+    "infra_11_12_fh_present"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_11_12_fh_dominated",
+    "infra_11_12_fh_faces",
+    "infra_11_12_fh_occ",
+    "infra_11_12_fh_present"
+   ],
    "idk": false,
    "axioms": [
     "propext",
@@ -13149,6 +13245,86 @@
     "score": 100,
     "tier": "T5",
     "tierName": "major theorem"
+   }
+  },
+  {
+   "id": "infra_11_12_fh_occ",
+   "label": "Claim 11.12: reading an occurrence through agreeing faces",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_12_fh_occ.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "sh o = occ_Y(y) gives x with occ_U(x) = o and h x = y.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Claim 11.12: reading an occurrence through agreeing faces",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 3,
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Unfold SchemeFacesAgreeP at one vertex; faces are equivalences.",
+    "score": 25,
+    "tier": "T2",
+    "tierName": "easy"
+   }
+  },
+  {
+   "id": "infra_11_12_fh_present",
+   "label": "Claim 11.12: the re-pieced hull realized as an object U ≅ Z",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_12_fh_present.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Lemma 11.4 re-piecing of Z, realized by G_L; permitted arrows both ways and a pointed arrow G_X → G_U agreeing with sz ; k.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Claim 11.12: the re-pieced hull realized as an object U ≅ Z",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 3,
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Variant of infra_11_11_pp_present exposing the inverse realization arrow.",
+    "score": 55,
+    "tier": "T3",
+    "tierName": "medium"
    }
   },
   {
@@ -72145,6 +72321,26 @@
   {
    "from": "infra_11_11_fl_some_of_indep",
    "to": "infra_11_11_free_lift",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_12_fh_present",
+   "to": "infra_11_12_fh_image",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_12_fh_dominated",
+   "to": "infra_11_12_fh_image",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_12_fh_occ",
+   "to": "infra_11_12_fh_image",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_12_fh_faces",
+   "to": "infra_11_12_fh_image",
    "kind": "hard"
   },
   {

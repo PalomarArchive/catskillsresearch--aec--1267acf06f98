@@ -1446,7 +1446,31 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_11_12_fh_dominated": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_12_fh_faces": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_11_12_fh_image": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_12_fh_occ": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_12_fh_present": [
    "propext",
    "sorryAx",
    "Classical.choice",
@@ -7676,7 +7700,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T05:47:02Z",
+ "generated": "2026-12-15T05:53:39Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",
@@ -7965,7 +7989,11 @@
   "infra_11_12_fb_contra": "theorem",
   "infra_11_12_fb_dominated": "theorem",
   "infra_11_12_fb_product": "theorem",
+  "infra_11_12_fh_dominated": "theorem",
+  "infra_11_12_fh_faces": "theorem",
   "infra_11_12_fh_image": "theorem",
+  "infra_11_12_fh_occ": "theorem",
+  "infra_11_12_fh_present": "theorem",
   "infra_11_12_fh_scheme": "theorem",
   "infra_11_12_finite": "theorem",
   "infra_11_12_finite_bound": "theorem",

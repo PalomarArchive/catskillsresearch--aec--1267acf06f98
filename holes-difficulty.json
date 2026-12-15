@@ -8267,5 +8267,53 @@
   "score": 30,
   "tier": "T2",
   "tierName": "easy"
+ },
+ "infra_11_12_fh_present": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Variant of infra_11_11_pp_present exposing the inverse realization arrow.",
+  "score": 55,
+  "tier": "T3",
+  "tierName": "medium"
+ },
+ "infra_11_12_fh_dominated": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Relative isolation transported along a scheme isomorphism over X.",
+  "score": 60,
+  "tier": "T4",
+  "tierName": "hard"
+ },
+ "infra_11_12_fh_occ": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Unfold SchemeFacesAgreeP at one vertex; faces are equivalences.",
+  "score": 25,
+  "tier": "T2",
+  "tierName": "easy"
+ },
+ "infra_11_12_fh_faces": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Pointwise face agreement and surjectivity of face equivalences.",
+  "score": 30,
+  "tier": "T2",
+  "tierName": "easy"
  }
 }
