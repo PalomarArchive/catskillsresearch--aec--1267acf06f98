@@ -7,6 +7,7 @@ public import AEC.Section14.ResultsSupport
 - source: AEC/Section14/text.md:65
 - step: Suppose κ > γ and the assertion is known at every smaller maximum.
 - excerpt: Proof. We induct on the cardinal $ κ = max_{s∈L} κ_{s}, $ proving the assertion simultaneously for all finite shapes and all assignments with that maximum. For κ = γ all pieces have size γ, so Theorem 12.2 applies at the chosen common level. Suppose κ > γ and the assertion is known at every smaller maximum.
+- note: REPAIR OF STUB DECOMPOSITION (Dec 15): `hγΔ : D.diagramBound ≤ γ` is the section's standing choice of γ (aec.tex 5188 "above all fixed point and single-model thresholds"), made in `infra_14_3_remaining`; the step applies Lemma 14.2, which needs it.
 -/
 
 @[expose] public section
@@ -23,6 +24,7 @@ open FirstOrder Cardinal
 theorem infra_14_3_step (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms)
     {γ : Cardinal.{u}} (hγ : ℵ₀ ≤ γ) (hls0 : ls K ≤ D.lam0) (hγ0 : D.lam0 < γ)
+    (hγΔ : D.diagramBound ≤ γ)
     (hγbasis : ∀ M : PointedModel K D, K.Mem M.M → γ ≤ Model.card M.M →
       ∀ Q : Set M.M.carrier,
         (∀ F : Set M.M.carrier, F.Finite → F ⊆ Q → pointIndep D M.M M.copy F) →

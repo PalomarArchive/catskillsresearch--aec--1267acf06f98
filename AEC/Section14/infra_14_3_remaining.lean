@@ -9,6 +9,10 @@ public import AEC.Section10.Results
 
 Cardinal induction for Theorem 14.3. The uniform level is the base. At a larger maximum the
 inductive step applies, using the hypothesis at every strictly smaller maximum.
+The uniform level is chosen above the fixed-diagram threshold as well (aec.tex 5188 "Choose it
+strictly above the no-growth threshold λ of Corollary 10.10, and above all fixed point and
+single-model thresholds"); REPAIR OF STUB DECOMPOSITION (Dec 15): the choice is made here and
+passed to `infra_14_3_step` as `hγΔ`, which Lemma 14.2 needs.
 -/
 
 @[expose] public section
@@ -33,8 +37,10 @@ theorem infra_14_3_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbou
           BoundaryExtendsToTop PX PY h := by
   classical
   obtain ⟨lam, hlam0, -, -, hrank⟩ := corollary_10_10 K D hD hD0 hls0
-  obtain ⟨γ, hγlam, hγ, hbase⟩ := infra_14_3_base K D hD hD0 hls0 (Order.succ lam)
-  have hlamγ : lam < γ := (Order.lt_succ lam).trans_le hγlam
+  obtain ⟨γ, hγlam, hγ, hbase⟩ := infra_14_3_base K D hD hD0 hls0
+    (max (Order.succ lam) D.diagramBound)
+  have hlamγ : lam < γ := (Order.lt_succ lam).trans_le ((le_max_left _ _).trans hγlam)
+  have hγΔ : D.diagramBound ≤ γ := (le_max_right _ _).trans hγlam
   have hγ0 : D.lam0 < γ := hlam0.trans hlamγ
   have hγbasis : ∀ M : PointedModel K D, K.Mem M.M → γ ≤ Model.card M.M →
       ∀ Q : Set M.M.carrier,
@@ -97,7 +103,7 @@ theorem infra_14_3_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbou
           (fun s hs => (hle s hs).trans_lt hsmall) h hpt
       · have hEq : A.kappa i.1 = ρ := le_antisymm (hmax i.1 i.2) (le_of_not_gt hsmall)
         by_cases hgt : γ < ρ
-        · exact infra_14_3_step K D hD hγ hls0 hγ0 hγbasis hgt hbelowLift hL A X Y PX PY hassign hmax
+        · exact infra_14_3_step K D hD hγ hls0 hγ0 hγΔ hγbasis hgt hbelowLift hL A X Y PX PY hassign hmax
             ⟨i.1, i.2, hEq⟩ h hpt
         · have hργ' : ρ = γ := le_antisymm (le_of_not_gt hgt) hργ
           exact hbase hL A (fun s hs =>

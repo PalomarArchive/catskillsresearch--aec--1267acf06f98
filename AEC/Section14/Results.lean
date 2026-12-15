@@ -134,6 +134,15 @@ INTERPRETATION (Dec 15), the fixed-diagram threshold: `hγΔ : D.diagramBound �
 diagram ∆ (aec.tex 4017), compared as stable diagrams above `t(|M₀| + ℵ₀)`; `hγΔ` is the paper's
 "above all fixed point ... thresholds", alongside the existing `hγ0` (γ > λ₀) and `hγbasis`
 (Corollary 10.10). The subcubes of the proof have roots of size at least γ, so they carry ∆.
+Audit (Dec 15): `hγΔ` cannot be removed by raising γ inside the proof. The cardinal χ is given
+with `γ ≤ χ < κ`, and the subcubes `U±` must be pointed with spanning pieces of size at most χ
+(Definition 11.1). A pointed model carries ∆ and so has size at least `D.diagramBound`
+(`MinimalData.HasDiagram.card`), while Corollary 10.10 (`hγbasis`) makes the size of `U_a` the
+size of a spanning basis, at most χ. If `γ ≤ χ < D.diagramBound ≤ κ` the conclusion is
+unsatisfiable, so the statement is only true for the section's γ, which the paper fixes above
+every fixed point threshold before stating the lemma (aec.tex 5188, quoted above). Like `hγ0` and
+`hγbasis`, `hγΔ` is that standing choice of γ, not an extra assumption; Theorem 14.3 makes the
+choice itself (`infra_14_3_remaining`).
 -/
 theorem lemma_14_2 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ}
