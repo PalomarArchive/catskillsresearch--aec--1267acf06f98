@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T15:58:03Z",
+ "updated": "2026-12-15T16:07:36Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 5,
- "doneCount": 1946,
+ "sorryCount": 4,
+ "doneCount": 1947,
  "counts": {
-  "open": 3,
+  "open": 2,
   "blocked": 2,
   "provisional": 34,
-  "done": 1946,
+  "done": 1947,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 3,
+  "open": 2,
   "blocked": 2,
   "provisional": 25,
-  "done": 1750,
+  "done": 1751,
   "idk": 0
  },
  "legend": {
@@ -45,7 +45,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_2_id_levels",
+   "id": "infra_12_2_id_bridge",
    "from": "open",
    "to": "done"
   }
@@ -55,7 +55,7 @@
    "T1": 0,
    "T2": 0,
    "T3": 0,
-   "T4": 3,
+   "T4": 2,
    "T5": 0
   },
   "blocked": {
@@ -17324,9 +17324,7 @@
     "infra_12_2_id_query_in",
     "infra_12_2_id_query_out"
    ],
-   "blockers": [
-    "infra_12_2_id_bridge"
-   ],
+   "blockers": [],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -17652,17 +17650,16 @@
    "file": "AEC/Section12/infra_12_2_id_bridge.lean",
    "detail": "aec.tex 4770 \"Choose each tile and buffer as H_i × Q, where H_i is a well-order of cardinality µ. ... Every proper face is generated on the fixed point positions, all buffers, and its designated tiles, so its chosen representations omit the top-only tile. The finite family of these designated parts is exactly a parameter layout covered by Lemma 12.5.\"; 4726 \"For well-orders H_i, put J = J_0 + Σ_{i<m} (H_i × Q), with lexicographic order on each product. For A ∈ A, let J_A consist of J_0 and the tiles whose labels belong to A.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 12.2 (Exact geometric boundary lifting): (i2) the top order of a rationally tiled datum is Lemma 12.5's order J₀ + Σ_{i<m} (H_i × ℚ) (tiles and buffers are the m tile labels), and the vertex orders of the proper faces are exactly its designated parts J_A for a finite family 𝒜",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -77308,7 +77305,6 @@
  ],
  "frontier": [
   "infra_12_2_fw_realize",
-  "infra_12_2_id_bridge",
   "infra_12_5_raw"
  ],
  "columnCount": 2

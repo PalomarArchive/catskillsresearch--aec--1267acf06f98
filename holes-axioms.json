@@ -2058,7 +2058,6 @@
   ],
   "infra_12_2_id_bridge": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -8332,7 +8331,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T15:58:02Z",
+ "generated": "2026-12-15T16:07:35Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",
