@@ -1,6 +1,7 @@
 module
 
 public import AEC.Section14.LiftStage
+public import AEC.Section2.DirectedLimit
 
 /-!
 - result: Theorem 14.3 (Exact lifting at every larger cardinal)
@@ -32,7 +33,95 @@ theorem infra_14_3_st_final {K : AbstractElementaryClass.{u}} {D : MinimalData K
     (hcovX : ∀ t (x : (X.vertex t).carrier), ∃ i y, (S i).intoX.onVertex t y = x)
     (hcovY : ∀ t (y : (Y.vertex t).carrier), ∃ i z, (S i).intoY.onVertex t z = y) :
     BoundaryExtendsToTop PX PY h := by
-  sorry
+  classical
+  obtain ⟨i0⟩ := ‹Nonempty I›
+  -- finitely many top points lie in one stage
+  have hfin : ∀ (m : ℕ) (xs : Fin m → (X.vertex Finset.univ).carrier), ∃ k, ∀ l,
+      xs l ∈ Set.range ((S k).intoX.onVertex Finset.univ) := by
+    intro m
+    induction m with
+    | zero => intro xs; exact ⟨i0, fun l => l.elim0⟩
+    | succ m ih =>
+      intro xs
+      obtain ⟨k1, hk1⟩ := ih (fun l => xs l.succ)
+      obtain ⟨i, y, hy⟩ := hcovX Finset.univ (xs 0)
+      obtain ⟨k, hk1k, hik⟩ := hdir k1 i
+      refine ⟨k, fun l => Fin.cases ?_ (fun l => ?_) l⟩
+      · exact hik.1 Finset.univ ⟨y, hy⟩
+      · exact hk1k.1 Finset.univ (hk1 l)
+  -- the union of the stage maps is well defined
+  have hval : ∀ i j (y : ((S i).UX.vertex Finset.univ).carrier)
+      (y' : ((S j).UX.vertex Finset.univ).carrier),
+      (S i).intoX.onVertex Finset.univ y = (S j).intoX.onVertex Finset.univ y' →
+      (S i).intoY.onVertex Finset.univ ((S i).top y) =
+        (S j).intoY.onVertex Finset.univ ((S j).top y') := by
+    intro i j y y' hyy
+    obtain ⟨k, hik, hjk⟩ := hdir i j
+    obtain ⟨x1, h11, h12⟩ := hik.2.2 y
+    obtain ⟨x2, h21, h22⟩ := hjk.2.2 y'
+    have hx : x1 = x2 :=
+      ((S k).intoX.onVertex Finset.univ).injective (h11.trans (hyy.trans h21.symm))
+    rw [← h12, ← h22, hx]
+  choose ix yx hyx using hcovX Finset.univ
+  let F : (X.vertex Finset.univ).carrier → (Y.vertex Finset.univ).carrier := fun x =>
+    (S (ix x)).intoY.onVertex Finset.univ ((S (ix x)).top (yx x))
+  have hF : ∀ i y, F ((S i).intoX.onVertex Finset.univ y) =
+      (S i).intoY.onVertex Finset.univ ((S i).top y) :=
+    fun i y => hval _ _ _ _ (hyx _)
+  have hinj : Function.Injective F := by
+    intro a b hab
+    obtain ⟨i, ya, rfl⟩ := hcovX _ a
+    obtain ⟨j, yb, rfl⟩ := hcovX _ b
+    rw [hF, hF] at hab
+    obtain ⟨k, hik, hjk⟩ := hdir i j
+    obtain ⟨x1, h11, h12⟩ := hik.2.2 ya
+    obtain ⟨x2, h21, h22⟩ := hjk.2.2 yb
+    rw [← h11, ← h21]
+    congr 1
+    apply (S k).top.injective
+    apply ((S k).intoY.onVertex Finset.univ).injective
+    rw [h12, h22]
+    exact hab
+  let E : Language.Embedding K.τ (X.vertex Finset.univ).carrier (Y.vertex Finset.univ).carrier :=
+    { toFun := F
+      inj' := hinj
+      map_fun' := fun {m} f xs => by
+        obtain ⟨k, hk⟩ := hfin m xs
+        choose ys hys using hk
+        have hxs : xs = (S k).intoX.onVertex Finset.univ ∘ ys := funext fun l => (hys l).symm
+        subst hxs
+        refine (congrArg F (((S k).intoX.onVertex Finset.univ).map_fun f ys).symm).trans ?_
+        rw [hF, Language.Equiv.map_fun, Language.Embedding.map_fun]
+        exact congrArg (Language.Structure.funMap f) (funext fun l => (hF k (ys l)).symm)
+      map_rel' := fun {m} r xs => by
+        obtain ⟨k, hk⟩ := hfin m xs
+        choose ys hys using hk
+        have hxs : xs = (S k).intoX.onVertex Finset.univ ∘ ys := funext fun l => (hys l).symm
+        subst hxs
+        have hc : F ∘ ((S k).intoX.onVertex Finset.univ ∘ ys) =
+            (S k).intoY.onVertex Finset.univ ∘ ((S k).top ∘ ys) := funext fun l => hF k (ys l)
+        refine (iff_of_eq (congrArg (Language.Structure.RelMap r) hc)).trans ?_
+        exact ((((S k).intoY.onVertex Finset.univ).map_rel r _).trans ((S k).top.map_rel r ys)).trans
+          (((S k).intoX.onVertex Finset.univ).map_rel r ys).symm }
+  have hsurj : Function.Surjective E := by
+    intro y
+    obtain ⟨i, z, rfl⟩ := hcovY _ y
+    refine ⟨(S i).intoX.onVertex Finset.univ ((S i).top.symm z), ?_⟩
+    show F _ = _
+    rw [hF, Language.Equiv.apply_symm_apply]
+  let e := embeddingEquivOfSurjective E hsurj
+  refine ⟨e, strong_of_equiv K e (X.inK _), fun a => ?_, fun s hs x => ?_⟩
+  · show F (PX.copy Finset.univ a) = PY.copy Finset.univ a
+    rw [← show (S i0).intoX.onVertex Finset.univ ((S i0).PUX.copy Finset.univ a) =
+        PX.copy Finset.univ a from DFunLike.congr_fun ((S i0).ptX _) a, hF, (S i0).top_pt]
+    exact DFunLike.congr_fun ((S i0).ptY _) a
+  · show F (X.le (Finset.subset_univ s) x) = Y.le (Finset.subset_univ s) (h.onFace s hs x)
+    obtain ⟨i, z, rfl⟩ := hcovX s x
+    have hc := DFunLike.congr_fun ((S i).intoX.comm (Finset.subset_univ s)) z
+    simp only [Language.Embedding.comp_apply] at hc
+    rw [show X.le (Finset.subset_univ s) ((S i).intoX.onVertex s z) =
+        (S i).intoX.onVertex Finset.univ ((S i).UX.le (Finset.subset_univ s) z) from hc.symm,
+      hF, (S i).top_face s hs z]
 
 end
 end AEC
