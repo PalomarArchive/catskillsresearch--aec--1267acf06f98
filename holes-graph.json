@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-15T09:13:48Z",
+ "updated": "2026-12-15T09:16:02Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 10,
+ "sorryCount": 11,
  "doneCount": 1853,
  "counts": {
-  "open": 8,
+  "open": 9,
   "blocked": 2,
-  "provisional": 32,
+  "provisional": 33,
   "done": 1853,
   "idk": 0
  },
@@ -18,9 +18,9 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 8,
+  "open": 9,
   "blocked": 2,
-  "provisional": 23,
+  "provisional": 24,
   "done": 1657,
   "idk": 0
  },
@@ -43,14 +43,20 @@
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed.",
   "Open tasks require a manually reviewed startStep and satisfied hard predecessors; difficulty scores only help choose among open tasks."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_12_2_step_succ",
+   "from": "open",
+   "to": "provisional"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 1,
-   "T4": 7,
-   "T5": 0
+   "T3": 2,
+   "T4": 6,
+   "T5": 1
   },
   "blocked": {
    "T1": 0,
@@ -16538,15 +16544,15 @@
    "label": "Theorem 12.2 (Exact geometric boundary lifting): The induction at a positive number of axes has two parts: preserving the joint diagrams of the entire boundary, and realizing successive extensions of a partial match inside the given target",
    "section": 12,
    "file": "AEC/Section12/infra_12_2_step_succ.lean",
-   "detail": "aec.tex 4676 \"The induction at a positive number of axes has two parts: preserving the joint diagrams of the entire boundary, and realizing successive extensions of a partial match inside the given target. The first part supplies, among other things, the missing compatibility on actual intersections.\"",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 4676 \"The induction at a positive number of axes has two parts: preserving the joint diagrams of the entire boundary, and realizing successive extensions of a partial match inside the given target. The first part supplies, among other things, the missing compatibility on actual intersections.\"",
    "path": "main",
-   "status": "open",
+   "status": "provisional",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 12.2 (Exact geometric boundary lifting): The induction at a positive number of axes has two parts: preserving the joint diagrams of the entire boundary, and realizing successive extensions of a partial match inside the given target",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
@@ -16555,8 +16561,14 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "deps": [],
-   "blockers": [],
+   "deps": [
+    "infra_12_2_succ_active",
+    "infra_12_2_succ_inactive"
+   ],
+   "blockers": [
+    "infra_12_2_succ_active",
+    "infra_12_2_succ_inactive"
+   ],
    "difficulty": {
     "score": 118,
     "tier": "T4",
@@ -16605,6 +16617,82 @@
     "score": 20,
     "tier": "T2",
     "tierName": "easy"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_12_2_succ_active",
+   "label": "Theorem 12.2 (Exact geometric boundary lifting): Suppose the top is active and exact lifting is available on fewer axes: boundary union, tiled presentations, alternating forth and back matches, union",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_2_succ_active.lean",
+   "detail": "aec.tex 4768 \"Suppose the top is active and exact lifting is available on fewer axes. Refine the uniform levels for Lemma 12.3, the working packages, and the indicated one-dimensional layout bounds. The compatible face maps have a bijective union h: $ B^{-} → B^{+}$ preserving all bounded joint K-diagrams in the tops.\"; 4786 \"Since cf(µ) \\(= \\aleph_0,\\) choose countable bounded exhaustions of both tops and alternate these two steps so that both are covered.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 12.2 (Exact geometric boundary lifting): Suppose the top is active and exact lifting is available on fewer axes: boundary union, tiled presentations, alternating forth and back matches, union",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Active top: boundary union, tiled presentations, alternating forth/back matches via Lemmas 12.3, 12.5, 12.6 specialized to the induction hypothesis, union.",
+    "score": 100,
+    "tier": "T5",
+    "tierName": "major"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_12_2_succ_inactive",
+   "label": "Theorem 12.2 (Exact geometric boundary lifting): If the top label is inactive, the top vertex is the vertex at the largest active label u, a proper face, and the prescribed map at u gives the lift",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_2_succ_inactive.lean",
+   "detail": "aec.tex 4680 \"If the top label is inactive, let u be the largest active label. It is a proper subset of the axis set, and the top vertex is $ X_{u}.$ Every vertex is the vertex at its largest active lower label, which is contained in u. Thus the map at u already gives all the comparisons in question. We may assume the top label is active.\"; 4768 \"The zero-axis and inactive-top cases were addressed above.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 12.2 (Exact geometric boundary lifting): If the top label is inactive, the top vertex is the vertex at the largest active label u, a proper face, and the prescribed map at u gives the lift",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Inactive top: the top vertex is the vertex at the largest active label (Corollary 10.10); the prescribed map there is the lift.",
+    "score": 55,
+    "tier": "T3",
+    "tierName": "medium"
    },
    "column": 1
   },
@@ -73200,6 +73288,16 @@
    "kind": "hard"
   },
   {
+   "from": "infra_12_2_succ_active",
+   "to": "infra_12_2_step_succ",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_2_succ_inactive",
+   "to": "infra_12_2_step_succ",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -73395,7 +73493,8 @@
   "infra_10_3_sem_perm",
   "infra_10_3_sem_sublist",
   "infra_10_3_sem_tower",
-  "infra_12_2_step_succ",
+  "infra_12_2_succ_active",
+  "infra_12_2_succ_inactive",
   "infra_12_3_above",
   "infra_12_5_raw"
  ],

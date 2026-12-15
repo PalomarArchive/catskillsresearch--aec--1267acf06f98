@@ -8771,5 +8771,29 @@
   "score": 65,
   "tier": "T4",
   "tierName": "hard"
+ },
+ "infra_12_2_succ_inactive": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Inactive top: the top vertex is the vertex at the largest active label (Corollary 10.10); the prescribed map there is the lift.",
+  "score": 55,
+  "tier": "T3",
+  "tierName": "medium"
+ },
+ "infra_12_2_succ_active": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Active top: boundary union, tiled presentations, alternating forth/back matches via Lemmas 12.3, 12.5, 12.6 specialized to the induction hypothesis, union.",
+  "score": 100,
+  "tier": "T5",
+  "tierName": "major"
  }
 }
