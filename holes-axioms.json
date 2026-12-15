@@ -2653,7 +2653,6 @@
   ],
   "infra_14_3_st_glue": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -8539,7 +8538,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T18:09:56Z",
+ "generated": "2026-12-15T18:14:00Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",

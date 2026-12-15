@@ -53,7 +53,7 @@ theorem infra_12_3_pf_glue (K : AbstractElementaryClass.{u}) [CategoricalUnbound
     fun s hs hsQ => Cardinal.mk_set_eq_zero_iff.mp (hfQ.2.2.2 s hs hsQ)
   obtain ⟨Z, a, b, hZ⟩ := infra_11_5_glue_system K D hD hls0 hL μ Q hQ hup X Y hX hY f _ hC hCQ hCn
   obtain ⟨PZ, hPZ⟩ :=
-    infra_11_5_glue_pointed K D hD hls0 hL μ Q hQ hup X Y hX hY f _ hC hCQ hCn PX PY hf Z a b hZ
+    infra_11_5_glue_pointed K D hD hls0 hL Q hQ hup X Y f _ hC hCn PX PY hf Z a b hZ.2
   obtain ⟨hU, hla, hlb, hab, -⟩ := hZ
   refine ⟨Z, PZ, hU, a, b, hla, hlb, hab, hPZ, fun s c => ?_⟩
   rw [← DFunLike.congr_fun (hf s) c]

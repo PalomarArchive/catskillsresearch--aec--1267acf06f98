@@ -57,20 +57,21 @@ theorem glue_pointed_equiv {K : AbstractElementaryClass.{u}} [CategoricalUnbound
     rw [hS, hB2, h2, hmap]
     rfl
 
-/-- The glued system is pointed, with the copies of `X` on the lower layer (aec.tex 4372). -/
+/-- The glued system is pointed, with the copies of `X` on the lower layer (aec.tex 4372).
+REPAIR OF STUB DECOMPOSITION (Dec 15): stated without a uniform level (the former hypotheses `X.UniformAt μ`, `Y.UniformAt μ`, `#C_s = μ` and `Z.UniformAt μ` were not used); Theorem 14.3 glues non-uniform layers (`infra_14_3_st_glue`). -/
 theorem infra_11_5_glue_pointed (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
-    {L : Set (Finset (Fin n))} (hL : Admissible n L) (μ : Cardinal.{u})
+    {L : Set (Finset (Fin n))} (hL : Admissible n L)
     (Q : Set (Finset (Fin n))) (hQ : Q ⊆ L) (hQu : UpwardClosed L Q)
-    (X Y : GeometricSystem K n L) (hX : X.UniformAt μ) (hY : Y.UniformAt μ)
+    (X Y : GeometricSystem K n L)
     (f : GeometricArrow K X Y) (C : ∀ s, s ∈ L → Set (Y.vertex s).carrier)
-    (hC : IsPieceExtension f C) (hCQ : ∀ s (hs : s ∈ L), s ∈ Q → #(C s hs) = μ)
+    (hC : IsPieceExtension f C)
     (hCn : ∀ s (hs : s ∈ L), s ∉ Q → C s hs = ∅)
     (PX : X.IsPointed D) (PY : Y.IsPointed D) (hfP : f.IsPointed PX PY)
     (Z : GeometricSystem K (n + 1) (extendFamily n L Q))
     (a : ∀ s, (X.vertex s).carrier ≃[K.τ] (Z.vertex (castUp n s)).carrier)
     (b : ∀ s, (Y.vertex s).carrier ≃[K.τ] (Z.vertex (withLast n s)).carrier)
-    (hZ : Z.UniformAt μ ∧
+    (hZ :
       (∀ {s t} (h : s ⊆ t) x, a t (X.le h x) = Z.le (castUp_mono h) (a s x)) ∧
       (∀ {s t} (h : s ⊆ t) y, b t (Y.le h y) = Z.le (withLast_mono h) (b s y)) ∧
       (∀ s x, b s (f.onVertex s x) = Z.layerMap hL hQ s (a s x)) ∧
@@ -89,7 +90,7 @@ theorem infra_11_5_glue_pointed (K : AbstractElementaryClass.{u}) [CategoricalUn
   have hcB : ∀ s, D.lam0 ≤ Model.card (Y.vertex s) := fun s => by
     have := Cardinal.mk_le_of_injective (PY.copy s).injective
     rw [← D.card_eq]; exact this
-  obtain ⟨hZu, hZle, hZleY, hZlay, hZindX, hZindY, hZinPX, hZinPY, hZpX, hZpC⟩ := hZ
+  obtain ⟨hZle, hZleY, hZlay, hZindX, hZindY, hZinPX, hZinPY, hZpX, hZpC⟩ := hZ
   have hsubU : ∀ t : Finset (Fin (n + 1)), castUp n (∅ : Finset (Fin n)) ⊆ t := fun t => by
     intro i hi; simp [castUp] at hi
   have LL : ∀ {a b c : Finset (Fin (n + 1))} (h1 : a ⊆ b) (h2 : b ⊆ c) (h3 : a ⊆ c)

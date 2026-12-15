@@ -30,7 +30,7 @@ theorem infra_11_5_glue (K : AbstractElementaryClass.{u}) [CategoricalUnbounded 
   obtain ⟨Z, a, b, hZ⟩ :=
     infra_11_5_glue_system K D hD hls0 hL μ Q hQ hQu X Y hX hY f C hC hCQ hCn
   obtain ⟨PZ, hPZ⟩ :=
-    infra_11_5_glue_pointed K D hD hls0 hL μ Q hQ hQu X Y hX hY f C hC hCQ hCn PX PY hfP Z a b hZ
+    infra_11_5_glue_pointed K D hD hls0 hL Q hQ hQu X Y f C hC hCn PX PY hfP Z a b hZ.2
   obtain ⟨hU, hla, hlb, hab, -, -, -, -, hpa, hpb⟩ := hZ
   exact ⟨Z, PZ, hU, a, b, hla, hlb, hab, hPZ, hpa, hpb⟩
 
