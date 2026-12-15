@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T12:34:10Z",
+ "updated": "2026-12-15T12:36:13Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 10,
- "doneCount": 1893,
+ "sorryCount": 9,
+ "doneCount": 1894,
  "counts": {
-  "open": 7,
+  "open": 6,
   "blocked": 3,
   "provisional": 36,
-  "done": 1893,
+  "done": 1894,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 7,
+  "open": 6,
   "blocked": 3,
   "provisional": 27,
-  "done": 1697,
+  "done": 1698,
   "idk": 0
  },
  "legend": {
@@ -45,7 +45,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_3_pf_restrict",
+   "id": "infra_12_3_pf_glue",
    "from": "open",
    "to": "done"
   }
@@ -54,7 +54,7 @@
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 2,
+   "T3": 1,
    "T4": 2,
    "T5": 3
   },
@@ -17763,17 +17763,16 @@
    "file": "AEC/Section12/infra_12_3_pf_glue.lean",
    "detail": "aec.tex 4714 \"Process all proper subsets s ⊊ a in increasing cardinality. Consider the restriction of the plus step to the axes s ∪ {k} and the corresponding restriction of R_i → R_{i+1}. On the base vertex, the prescribed map is (b_η)_s. On every other proper vertex it is either a restriction of that map or one of the upper maps already constructed at a proper subset of s. These maps commute on all indicated subfaces by construction. The restriction has at most n - 1 axes, so the induction hypothesis lifts this boundary prescription onto its upper vertex.\"; 4364 (Lemma 11.5) \"Restriction to any subset of axes preserves systems and arrows, and splitting off the last axis identifies a system of shape L' with an arrow X → Y in G_L such that the complementary piece at s has size µ for s ∈ Q and is empty for s ∉ Q.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 12.3 (Joint boundary comparisons): (d1.ii) gluing a pointed uniform step of shape Q on k axes into a pointed uniform (k+1)-axis system of shape extendFamily k L Q (Lemma 11.5 glue, with the complementary pieces as the new pieces), with layer isomorphisms respecting inclusions, the arrow and both copies",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -17899,7 +17898,6 @@
    ],
    "blockers": [
     "infra_12_3_pf_boundary",
-    "infra_12_3_pf_glue",
     "infra_12_3_pf_readoff"
    ],
    "difficulty": {
@@ -75323,7 +75321,6 @@
  "frontier": [
   "infra_12_2_succ_active",
   "infra_12_3_pf_boundary",
-  "infra_12_3_pf_glue",
   "infra_12_3_pf_readoff"
  ],
  "columnCount": 3

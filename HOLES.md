@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-15T12:34:10Z\
-**`sorry` tokens in `AEC/`:** 10 · 7 open · 3 blocked · 0 idk · 1893 done + 36 provisional · 1939 nodes.
+**Updated:** 2026-12-15T12:36:13Z\
+**`sorry` tokens in `AEC/`:** 9 · 6 open · 3 blocked · 0 idk · 1894 done + 36 provisional · 1939 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_12_3_pf_restrict` | open | done |
+| `infra_12_3_pf_glue` | open | done |
 
 ## Open now
 
@@ -26,7 +26,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 |---|---|---|---|---|---|
 | `infra_12_2_succ_active` | infra | Theorem 12.2 (Exact geometric boundary lifting): Suppose the top is active and exact lifting is available on fewer axes: boundary union, tiled presentations, alternating forth and back matches, union | `AEC/Section12/infra_12_2_succ_active.lean` |  |  |
 | `infra_12_3_pf_boundary` | infra | Lemma 12.3 (Joint boundary comparisons): (d1.iii) the boundary prescription on the glued (k+1)-axis systems: on the lower faces castUp t it is a₂ ∘ α_t ∘ a₁⁻¹ (α the restriction of b), on the proper upper faces withLast t it is b₂ ∘ β_t ∘ b₁⁻¹ (β the upper maps already built); these commute with all inclusions and preserve the copies | `AEC/Section12/infra_12_3_pf_boundary.lean` |  |  |
-| `infra_12_3_pf_glue` | infra | Lemma 12.3 (Joint boundary comparisons): (d1.ii) gluing a pointed uniform step of shape Q on k axes into a pointed uniform (k+1)-axis system of shape extendFamily k L Q (Lemma 11.5 glue, with the complementary pieces as the new pieces), with layer isomorphisms respecting inclusions, the arrow and both copies | `AEC/Section12/infra_12_3_pf_glue.lean` |  |  |
 | `infra_12_3_pf_readoff` | infra | Lemma 12.3 (Joint boundary comparisons): (d1.iv) reading off the lift: a pointed lift e of the boundary prescription of (d1.iii) gives, at the upper vertex withLast univ, the isomorphism b₂⁻¹ ∘ e ∘ b₁ of the top vertices of the two upper layers; it is strong, pointed, extends α along the two arrows and extends every β_t along the inclusions | `AEC/Section12/infra_12_3_pf_readoff.lean` |  |  |
 | `infra_12_3_up_separate` | infra | Lemma 12.3 (Joint boundary comparisons): (g) separation: with A the reference images of the splitting tests (at most χ), the 2^ϵ lists j_η(f_η), read in an object of G_L presenting R_ϵ, lie in pairwise different orbits over A | `AEC/Section12/infra_12_3_up_separate.lean` |  |  |
 | `infra_12_3_up_tree` | infra | Lemma 12.3 (Joint boundary comparisons): the tree of branch worlds and the reference chain of height ϵ < µ⁺ with invariant (14) and opposite comparisons at every splitting node, by transfinite recursion: the root X⁻, successor stages from the return transport and the plus-child boundary extension, limit stages from unions | `AEC/Section12/infra_12_3_up_tree.lean` |  |  |
@@ -2174,10 +2173,10 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_12_3_fail_reindex` | infra | Lemma 12.3 (Joint boundary comparisons): (b4) reindexing: a difference of bounded diagrams persists under a bijective reindexing of the lists (used to read the failing occurrence list as f followed by the upper test) |  |
 | done | `infra_12_3_inactive` | infra | Lemma 12.3 (Joint boundary comparisons): top label inactive: every vertex is the vertex at its largest active lower label, contained in the largest active label u, so the prescribed map at u gives all comparisons |  |
 | open | `infra_12_3_pf_boundary` | infra | Lemma 12.3 (Joint boundary comparisons): (d1.iii) the boundary prescription on the glued (k+1)-axis systems: on the lower faces castUp t it is a₂ ∘ α_t ∘ a₁⁻¹ (α the restriction of b), on the proper upper faces withLast t it is b₂ ∘ β_t ∘ b₁⁻¹ (β the upper maps already built); these commute with all inclusions and preserve the copies |  |
-| open | `infra_12_3_pf_glue` | infra | Lemma 12.3 (Joint boundary comparisons): (d1.ii) gluing a pointed uniform step of shape Q on k axes into a pointed uniform (k+1)-axis system of shape extendFamily k L Q (Lemma 11.5 glue, with the complementary pieces as the new pieces), with layer isomorphisms respecting inclusions, the arrow and both copies |  |
+| done | `infra_12_3_pf_glue` | infra | Lemma 12.3 (Joint boundary comparisons): (d1.ii) gluing a pointed uniform step of shape Q on k axes into a pointed uniform (k+1)-axis system of shape extendFamily k L Q (Lemma 11.5 glue, with the complementary pieces as the new pieces), with layer isomorphisms respecting inclusions, the arrow and both copies |  |
 | open | `infra_12_3_pf_readoff` | infra | Lemma 12.3 (Joint boundary comparisons): (d1.iv) reading off the lift: a pointed lift e of the boundary prescription of (d1.iii) gives, at the upper vertex withLast univ, the isomorphism b₂⁻¹ ∘ e ∘ b₁ of the top vertices of the two upper layers; it is strong, pointed, extends α along the two arrows and extends every β_t along the inclusions |  |
 | done | `infra_12_3_pf_restrict` | infra | Lemma 12.3 (Joint boundary comparisons): (d1.i) restriction of a pointed uniform step of shape Q to the axes ι (the axes of the face s): the restricted arrow, vertexwise the old one, is pointed and a step of shape restrictFamily ι Q |  |
-| provisional | `infra_12_3_plus_face` | infra | Lemma 12.3 (Joint boundary comparisons): (d1) the lift at one proper face s of the plus child: given coherent pointed strong maps Y_t ≃ R'_t on the faces t ⊊ s extending b along the two steps, restrict both steps to the axes of s, glue each into an (|s|+1)-axis system (Lemma 11.5), and lift the induced boundary prescription by the induction hypothesis (|s|+1 ≤ m axes); its upper vertex gives Y_s ≃ R'_s | `infra_12_3_pf_boundary`, `infra_12_3_pf_glue`, `infra_12_3_pf_readoff` |
+| provisional | `infra_12_3_plus_face` | infra | Lemma 12.3 (Joint boundary comparisons): (d1) the lift at one proper face s of the plus child: given coherent pointed strong maps Y_t ≃ R'_t on the faces t ⊊ s extending b along the two steps, restrict both steps to the axes of s, glue each into an (|s|+1)-axis system (Lemma 11.5), and lift the induced boundary prescription by the induction hypothesis (|s|+1 ≤ m axes); its upper vertex gives Y_s ≃ R'_s | `infra_12_3_pf_boundary`, `infra_12_3_pf_readoff` |
 | blocked | `infra_12_3_plus_family` | infra | Lemma 12.3 (Joint boundary comparisons): (d2) the plus boundary map: processing the proper faces in increasing cardinality with the single-face lift gives a pointed prescribed boundary isomorphism ∂Y ≃ ∂R' extending b along the two steps | `infra_12_3_plus_face` |
 | provisional | `infra_12_3_remaining` | infra | infra_12_3_remaining: remaining hole upstream of infra_12_3_assemble | `infra_12_3_above` |
 | done | `infra_12_3_ret_iso` | infra | Lemma 12.3 (Joint boundary comparisons): (c1) the return isomorphism: over a pointed uniform C receiving a pointed arrow g from X, a pointed isomorphism C ≃ X (vertexwise bijective) taking g(f) back to f, from bounded-tuple homogeneity of the working scheme G_L |  |

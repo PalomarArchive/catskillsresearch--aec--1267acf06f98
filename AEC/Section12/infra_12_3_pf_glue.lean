@@ -36,7 +36,30 @@ theorem infra_12_3_pf_glue (K : AbstractElementaryClass.{u}) [CategoricalUnbound
         (∀ s x, b s (f.onVertex s x) = Z.le (castUp_subset_withLast s) (a s x)) ∧
         (∀ s c, a s (PX.copy s c) = PZ.copy (castUp k s) c) ∧
         (∀ s c, b s (PY.copy s c) = PZ.copy (withLast k s) c) := by
-  sorry
+  have hC : IsPieceExtension f (fun s hs => f.complementaryPiece s hs) := fun s hs =>
+    ⟨Set.disjoint_sdiff_right, by
+      ext y
+      constructor
+      · rintro (h | h)
+        · exact f.extends_piece s hs h
+        · exact h.1
+      · intro hy
+        by_cases h : y ∈ f.onVertex s '' X.piece s hs
+        · exact Or.inl h
+        · exact Or.inr ⟨hy, h⟩⟩
+  have hCQ : ∀ s (hs : s ∈ L), s ∈ Q → #(f.complementaryPiece s hs) = μ :=
+    fun s hs hsQ => hfQ.2.2.1 s hs hsQ
+  have hCn : ∀ s (hs : s ∈ L), s ∉ Q → f.complementaryPiece s hs = ∅ :=
+    fun s hs hsQ => Cardinal.mk_set_eq_zero_iff.mp (hfQ.2.2.2 s hs hsQ)
+  obtain ⟨Z, a, b, hZ⟩ := infra_11_5_glue_system K D hD hls0 hL μ Q hQ hup X Y hX hY f _ hC hCQ hCn
+  obtain ⟨PZ, hPZ⟩ :=
+    infra_11_5_glue_pointed K D hD hls0 hL μ Q hQ hup X Y hX hY f _ hC hCQ hCn PX PY hf Z a b hZ
+  obtain ⟨hU, hla, hlb, hab, -⟩ := hZ
+  refine ⟨Z, PZ, hU, a, b, hla, hlb, hab, hPZ, fun s c => ?_⟩
+  rw [← DFunLike.congr_fun (hf s) c]
+  show b s (f.onVertex s (PX.copy s c)) = _
+  rw [hab, hPZ]
+  exact DFunLike.congr_fun (PZ.copy_comm (castUp_subset_withLast s)) c
 
 end
 end AEC
