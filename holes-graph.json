@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T06:50:24Z",
+ "updated": "2026-12-15T06:52:51Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 11,
- "doneCount": 1839,
+ "sorryCount": 10,
+ "doneCount": 1840,
  "counts": {
-  "open": 6,
+  "open": 5,
   "blocked": 6,
   "provisional": 37,
-  "done": 1839,
+  "done": 1840,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 6,
+  "open": 5,
   "blocked": 6,
   "provisional": 25,
-  "done": 1646,
+  "done": 1647,
   "idk": 0
  },
  "legend": {
@@ -45,7 +45,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_12_fb_descend",
+   "id": "infra_11_12_fb_swap",
    "from": "open",
    "to": "done"
   }
@@ -55,7 +55,7 @@
    "T1": 0,
    "T2": 0,
    "T3": 0,
-   "T4": 6,
+   "T4": 5,
    "T5": 0
   },
   "blocked": {
@@ -13539,8 +13539,7 @@
    "holes": [],
    "blockers": [
     "infra_11_12_fb_congr",
-    "infra_11_12_fb_local",
-    "infra_11_12_fb_swap"
+    "infra_11_12_fb_local"
    ],
    "declKind": "theorem",
    "deps": [
@@ -13580,7 +13579,7 @@
    "label": "Claim 11.12: symmetry of tied products for a fixed joint",
    "section": 11,
    "file": "AEC/Section11/infra_11_12_fb_swap.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 2688 'Binary products are symmetric, with the indicated permutation of coordinates.' REPAIR OF ENGLISH PROOF (descent route).",
    "path": "main",
@@ -13593,7 +13592,6 @@
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -73078,8 +73076,7 @@
  ],
  "frontier": [
   "infra_11_12_fb_congr",
-  "infra_11_12_fb_local",
-  "infra_11_12_fb_swap"
+  "infra_11_12_fb_local"
  ],
  "columnCount": 6
 }

@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-15T06:50:24Z\
-**`sorry` tokens in `AEC/`:** 11 · 6 open · 6 blocked · 0 idk · 1839 done + 37 provisional · 1888 nodes.
+**Updated:** 2026-12-15T06:52:51Z\
+**`sorry` tokens in `AEC/`:** 10 · 5 open · 6 blocked · 0 idk · 1840 done + 37 provisional · 1888 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_11_12_fb_descend` | open | done |
+| `infra_11_12_fb_swap` | open | done |
 
 ## Open now
 
@@ -26,7 +26,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 |---|---|---|---|---|---|
 | `infra_11_12_fb_congr` | infra | Claim 11.12: tied products depend only on Galois types | `AEC/Section11/infra_11_12_fb_congr.lean` |  |  |
 | `infra_11_12_fb_local` | infra | Claim 11.12: Proposition 6.13 on an omega-witnessing chain (d free from some V_n) | `AEC/Section11/infra_11_12_fb_local.lean` |  |  |
-| `infra_11_12_fb_swap` | infra | Claim 11.12: symmetry of tied products for a fixed joint | `AEC/Section11/infra_11_12_fb_swap.lean` |  |  |
 | `infra_12_2_step` | infra | Thm 12.2 one shape | `AEC/Section12/infra_12_2_step.lean` | State the boundary-diagram and inside-target extension substeps separately; start with the exact occurrence-tagged boundary invariant. |  |
 | `infra_12_3_above` | infra | Lem 12.3 above a threshold | `AEC/Section12/infra_12_3_above.lean` | Formalize the occurrence-tagged boundary-list conclusion before attempting the return-tree argument. |  |
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` | Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound. |  |
@@ -2045,8 +2044,8 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_12_fb_dominated` | infra | 11.12 domination makes tp(a_n/U) free from X (G_L) |  |
 | done | `infra_11_12_fb_join` | infra | Claim 11.12: a_n and d have product over V_n |  |
 | open | `infra_11_12_fb_local` | infra | Claim 11.12: Proposition 6.13 on an omega-witnessing chain (d free from some V_n) |  |
-| blocked | `infra_11_12_fb_product` | infra | 11.12 some a_n and d have product over X (G_L) | `infra_11_12_fb_congr`, `infra_11_12_fb_local`, `infra_11_12_fb_swap` |
-| open | `infra_11_12_fb_swap` | infra | Claim 11.12: symmetry of tied products for a fixed joint |  |
+| blocked | `infra_11_12_fb_product` | infra | 11.12 some a_n and d have product over X (G_L) | `infra_11_12_fb_congr`, `infra_11_12_fb_local` |
+| done | `infra_11_12_fb_swap` | infra | Claim 11.12: symmetry of tied products for a fixed joint |  |
 | done | `infra_11_12_fh_dominated` | infra | Claim 11.12: all-domination transfers along an isomorphism Z ≅ U |  |
 | done | `infra_11_12_fh_faces` | infra | Claim 11.12: face agreement is compatible with composition |  |
 | done | `infra_11_12_fh_image` | infra | 11.12 the image U is a G_L subextension |  |
