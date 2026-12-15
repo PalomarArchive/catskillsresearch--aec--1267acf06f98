@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T07:04:11Z",
+ "updated": "2026-12-15T07:06:14Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 9,
- "doneCount": 1845,
+ "sorryCount": 8,
+ "doneCount": 1846,
  "counts": {
   "open": 4,
-  "blocked": 5,
+  "blocked": 4,
   "provisional": 38,
-  "done": 1845,
+  "done": 1846,
   "idk": 0
  },
  "goalCounts": {
@@ -19,9 +19,9 @@
  },
  "subgoalCounts": {
   "open": 4,
-  "blocked": 5,
+  "blocked": 4,
   "provisional": 26,
-  "done": 1652,
+  "done": 1653,
   "idk": 0
  },
  "legend": {
@@ -45,9 +45,14 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_12_fb_congr",
+   "id": "infra_11_12_fb_local",
    "from": "open",
    "to": "done"
+  },
+  {
+   "id": "infra_11_12_fb_product",
+   "from": "blocked",
+   "to": "open"
   }
  ],
  "difficultyCounts": {
@@ -62,7 +67,7 @@
    "T1": 0,
    "T2": 0,
    "T3": 0,
-   "T4": 4,
+   "T4": 3,
    "T5": 1
   },
   "idk": {
@@ -13488,7 +13493,7 @@
    "label": "Claim 11.12: Proposition 6.13 on an omega-witnessing chain (d free from some V_n)",
    "section": 11,
    "file": "AEC/Section11/infra_11_12_fb_local.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4476 'Proposition 6.13 at the limit of cofinality omega makes the actual type tp(d/V_omega; U) free from some V_n.'",
    "path": "main",
@@ -13497,11 +13502,10 @@
    "paper": "Claim 11.12: Proposition 6.13 on an omega-witnessing chain (d free from some V_n)",
    "sectionTitle": "Section 11",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -13527,7 +13531,7 @@
    "label": "11.12 some a_n and d have product over X (G_L)",
    "section": 11,
    "file": "AEC/Section11/infra_11_12_fb_product.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "aec.tex 4528-4534: witnessing chain of Thm 7.13 inside U, Prop 6.13 at cofinality ω, base change Prop 6.12: a_n and d have product over X (General.IsProductTied).",
    "path": "main",
@@ -13538,9 +13542,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_11_12_fb_local"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "general_theorem_7_13_scheme",
@@ -13559,7 +13561,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 2,
+   "column": 1,
    "startStep": "Extract the witnessing chain and isolate a stage where a_n and d have the required product over X.",
    "difficulty": {
     "features": {
@@ -15677,7 +15679,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 3,
+   "column": 2,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -16015,7 +16017,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3,
+   "column": 2,
    "startStep": "State the boundary-diagram and inside-target extension substeps separately; start with the exact occurrence-tagged boundary invariant."
   },
   {
@@ -16056,7 +16058,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3,
+   "column": 2,
    "startStep": "Formalize the occurrence-tagged boundary-list conclusion before attempting the return-tree argument."
   },
   {
@@ -16549,7 +16551,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3,
+   "column": 2,
    "startStep": "Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound."
   },
   {
@@ -16672,7 +16674,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 4,
+   "column": 3,
    "startStep": "First prove a μ-sized convex strip can avoid the old tuple supports, then state realization over the outside layout."
   },
   {
@@ -17831,7 +17833,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 4
+   "column": 3
   },
   {
    "id": "infra_14_4_assemble",
@@ -18450,7 +18452,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 5
+   "column": 4
   },
   {
    "id": "infra_14_5_remaining",
@@ -73215,7 +73217,7 @@
   }
  ],
  "frontier": [
-  "infra_11_12_fb_local"
+  "infra_11_12_fb_product"
  ],
- "columnCount": 5
+ "columnCount": 4
 }
