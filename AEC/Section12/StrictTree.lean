@@ -1,0 +1,194 @@
+module
+
+public import AEC.Section12.UpperTree
+
+/-!
+# Coherent strict-height stages of the tree of branch worlds
+
+- result: Lemma 12.3 (Joint boundary comparisons), the stages of the tree construction
+- source: aec.tex:4706
+- step: definition (t0): the objects constructed below a height ℓ, i.e. the branch worlds C_η and reference worlds R_i at the levels i < ℓ, with the invariant (14), the reference steps and the splitting tests at the successor levels below ℓ, and coherence of the inclusions (the identity at i = j, composition along i ≤ j ≤ k), which the chain-union step at a limit level needs; the restriction of a stage to a smaller height; agreement of two stages; and the data of a new top level over a stage.
+- excerpt: aec.tex 4706 "Start with C_∅ = R_0 = X⁻ and the identity boundary map. Suppose the objects at level i have been constructed."; 4716 "At a limit level take unions along each branch and in the reference chain."; 4698 "Along a branch, these boundary maps commute with the inclusions into later branch and reference worlds. At each splitting node, the two new copies of its upper test d have the same image in the next reference boundary. Those images will be retained at all later stages."
+- note: REPAIR OF STUB DECOMPOSITION (Dec 15): bookkeeping for the transfinite recursion of `infra_12_3_up_tree`. The levels are indexed by i < ℓ (a strict height), so that the union of a chain of stages needs no case split on the top level, and a `BranchTree` of height ϵ is a stage of strict height succ ϵ. The inclusions of a stage are a coherent system ("unions along each branch", 4716, are unions of such systems). The splitting property is carried by the stage, and the root carries the given pointing of X (needed to apply the return transport, which is stated over it). Agreement of stages is equality after restriction, so that the levels of the union of a chain are well defined.
+-/
+
+@[expose] public section
+
+namespace AEC
+section
+
+universe u
+
+open FirstOrder Cardinal
+
+/-- Reindex a node along an equality of lengths. -/
+def nodeCast {a b : Ordinal.{u}} (h : a = b) (η : Set.Iio a → Bool) : Set.Iio b → Bool :=
+  fun x => η ⟨x.1, lt_of_lt_of_eq x.2 h.symm⟩
+
+/-- **A coherent stage of strict height ℓ** of the tree of branch worlds and the reference chain
+(aec.tex 4698–4716): all levels `i < ℓ`. -/
+structure StrictTree (K : AbstractElementaryClass.{u}) (D : MinimalData K) (SD : StableDiagram K)
+    {n : ℕ} (L Q : Set (Finset (Fin n))) (μ : Cardinal.{u}) (ℓ : Ordinal.{u}) {α : Type u}
+    (β : Type u) (X : GeometricSystem K n L) (PX : X.IsPointed D)
+    (f : α → (X.vertex Finset.univ).carrier) where
+  C : ∀ i : Ordinal.{u}, i < ℓ → (Set.Iio i → Bool) → GeometricSystem K n L
+  R : ∀ i : Ordinal.{u}, i < ℓ → GeometricSystem K n L
+  PC : ∀ i hi η, (C i hi η).IsPointed D
+  PR : ∀ i hi, (R i hi).IsPointed D
+  C_uniform : ∀ i hi η, (C i hi η).UniformAt μ
+  R_uniform : ∀ i hi, (R i hi).UniformAt μ
+  incC : ∀ {i j : Ordinal.{u}} (hij : i ≤ j) (hj : j < ℓ) (η : Set.Iio j → Bool),
+    GeometricArrow K (C i (hij.trans_lt hj) (branchRestrict hij η)) (C j hj η)
+  incR : ∀ {i j : Ordinal.{u}} (hij : i ≤ j) (hj : j < ℓ),
+    GeometricArrow K (R i (hij.trans_lt hj)) (R j hj)
+  incC_pointed : ∀ {i j : Ordinal.{u}} (hij : i ≤ j) (hj : j < ℓ) (η : Set.Iio j → Bool),
+    GeometricArrow.IsPointed (PC i (hij.trans_lt hj) (branchRestrict hij η)) (PC j hj η)
+      (incC hij hj η)
+  incR_pointed : ∀ {i j : Ordinal.{u}} (hij : i ≤ j) (hj : j < ℓ),
+    GeometricArrow.IsPointed (PR i (hij.trans_lt hj)) (PR j hj) (incR hij hj)
+  incC_refl : ∀ {j : Ordinal.{u}} (hj : j < ℓ) (η : Set.Iio j → Bool) (t : Finset (Fin n))
+    (x : ((C j hj η).vertex t).carrier), (incC (le_refl j) hj η).onVertex t x = x
+  incR_refl : ∀ {j : Ordinal.{u}} (hj : j < ℓ) (t : Finset (Fin n))
+    (x : ((R j hj).vertex t).carrier), (incR (le_refl j) hj).onVertex t x = x
+  incC_comp : ∀ {i j k : Ordinal.{u}} (hij : i ≤ j) (hjk : j ≤ k) (hk : k < ℓ)
+    (η : Set.Iio k → Bool) (t : Finset (Fin n))
+    (x : ((C i ((hij.trans hjk).trans_lt hk) (branchRestrict (hij.trans hjk) η)).vertex t).carrier),
+    (incC hjk hk η).onVertex t ((incC hij (hjk.trans_lt hk) (branchRestrict hjk η)).onVertex t x) =
+      (incC (hij.trans hjk) hk η).onVertex t x
+  incR_comp : ∀ {i j k : Ordinal.{u}} (hij : i ≤ j) (hjk : j ≤ k) (hk : k < ℓ)
+    (t : Finset (Fin n)) (x : ((R i ((hij.trans hjk).trans_lt hk)).vertex t).carrier),
+    (incR hjk hk).onVertex t ((incR hij (hjk.trans_lt hk)).onVertex t x) =
+      (incR (hij.trans hjk) hk).onVertex t x
+  R_step : ∀ (i : Ordinal.{u}) (hi : Order.succ i < ℓ),
+    (incR (Order.le_succ i) hi).IsStepOfShape Q μ
+  copyF : ∀ i hi η, α → ((C i hi η).vertex Finset.univ).carrier
+  copyF_inc : ∀ {i j : Ordinal.{u}} (hij : i ≤ j) (hj : j < ℓ) (η : Set.Iio j → Bool) (a : α),
+    (incC hij hj η).onVertex Finset.univ (copyF i (hij.trans_lt hj) (branchRestrict hij η) a) =
+      copyF j hj η a
+  b : ∀ i hi η, PrescribedBoundaryIso K (C i hi η) (R i hi)
+  b_pointed : ∀ i hi η, (b i hi η).IsPointed (PC i hi η) (PR i hi)
+  b_comm : ∀ {i j : Ordinal.{u}} (hij : i ≤ j) (hj : j < ℓ) (η : Set.Iio j → Bool)
+    (s : Finset (Fin n)) (hs : s ≠ Finset.univ)
+    (x : ((C i (hij.trans_lt hj) (branchRestrict hij η)).vertex s).carrier),
+    (b j hj η).onFace s hs ((incC hij hj η).onVertex s x) =
+      (incR hij hj).onVertex s ((b i (hij.trans_lt hj) (branchRestrict hij η)).onFace s hs x)
+  testFace : ∀ (i : Ordinal.{u}), Order.succ i < ℓ → (Set.Iio i → Bool) → β →
+    {s : Finset (Fin n) // s ≠ Finset.univ}
+  test : ∀ (i : Ordinal.{u}) (hi : Order.succ i < ℓ) (η : Set.Iio i → Bool) (c : Bool) (j : β),
+    ((C (Order.succ i) hi (branchSnoc η c)).vertex (testFace i hi η j).1).carrier
+  test_same : ∀ (i : Ordinal.{u}) (hi : Order.succ i < ℓ) (η : Set.Iio i → Bool) (j : β),
+    (b _ hi (branchSnoc η false)).onFace _ (testFace i hi η j).2 (test i hi η false j) =
+      (b _ hi (branchSnoc η true)).onFace _ (testFace i hi η j).2 (test i hi η true j)
+  splits : ∀ (i : Ordinal.{u}) (hi : Order.succ i < ℓ) (η : Set.Iio i → Bool),
+    TopListsDiffer SD (C _ hi (branchSnoc η false)) (C _ hi (branchSnoc η true))
+      (topTestList _ (copyF _ hi (branchSnoc η false)) (testFace i hi η) (test i hi η false))
+      (topTestList _ (copyF _ hi (branchSnoc η true)) (testFace i hi η) (test i hi η true))
+  C_root : ∀ (h : 0 < ℓ) η, C 0 h η = X
+  R_root : ∀ h : 0 < ℓ, R 0 h = X
+  PC_root : ∀ (h : 0 < ℓ) η, HEq (PC 0 h η) PX
+  PR_root : ∀ h : 0 < ℓ, HEq (PR 0 h) PX
+  copyF_root : ∀ (h : 0 < ℓ) η (a : α), HEq (copyF 0 h η a) (f a)
+  b_root : ∀ (h : 0 < ℓ) η (s : Finset (Fin n)) (hs : s ≠ Finset.univ)
+    (x : ((C 0 h η).vertex s).carrier), HEq ((b 0 h η).onFace s hs x) x
+
+variable {D : MinimalData K} {SD : StableDiagram K} {L Q : Set (Finset (Fin n))}
+  {μ : Cardinal.{u}} {α β : Type u} {X : GeometricSystem K n L} {PX : X.IsPointed D}
+  {f : α → (X.vertex Finset.univ).carrier}
+
+/-- The restriction of a stage to a smaller strict height. -/
+def StrictTree.restrict {ℓ ℓ' : Ordinal.{u}} (h : ℓ ≤ ℓ')
+    (T : StrictTree K D SD L Q μ ℓ' β X PX f) : StrictTree K D SD L Q μ ℓ β X PX f where
+  C i hi η := T.C i (hi.trans_le h) η
+  R i hi := T.R i (hi.trans_le h)
+  PC i hi η := T.PC i (hi.trans_le h) η
+  PR i hi := T.PR i (hi.trans_le h)
+  C_uniform i hi η := T.C_uniform i (hi.trans_le h) η
+  R_uniform i hi := T.R_uniform i (hi.trans_le h)
+  incC hij hj η := T.incC hij (hj.trans_le h) η
+  incR hij hj := T.incR hij (hj.trans_le h)
+  incC_pointed hij hj η := T.incC_pointed hij (hj.trans_le h) η
+  incR_pointed hij hj := T.incR_pointed hij (hj.trans_le h)
+  incC_refl hj η := T.incC_refl (hj.trans_le h) η
+  incR_refl hj := T.incR_refl (hj.trans_le h)
+  incC_comp hij hjk hk η := T.incC_comp hij hjk (hk.trans_le h) η
+  incR_comp hij hjk hk := T.incR_comp hij hjk (hk.trans_le h)
+  R_step i hi := T.R_step i (hi.trans_le h)
+  copyF i hi η := T.copyF i (hi.trans_le h) η
+  copyF_inc hij hj η := T.copyF_inc hij (hj.trans_le h) η
+  b i hi η := T.b i (hi.trans_le h) η
+  b_pointed i hi η := T.b_pointed i (hi.trans_le h) η
+  b_comm hij hj η := T.b_comm hij (hj.trans_le h) η
+  testFace i hi := T.testFace i (hi.trans_le h)
+  test i hi := T.test i (hi.trans_le h)
+  test_same i hi := T.test_same i (hi.trans_le h)
+  splits i hi := T.splits i (hi.trans_le h)
+  C_root hh := T.C_root (hh.trans_le h)
+  R_root hh := T.R_root (hh.trans_le h)
+  PC_root hh := T.PC_root (hh.trans_le h)
+  PR_root hh := T.PR_root (hh.trans_le h)
+  copyF_root hh := T.copyF_root (hh.trans_le h)
+  b_root hh := T.b_root (hh.trans_le h)
+
+theorem StrictTree.restrict_restrict {ℓ ℓ' ℓ'' : Ordinal.{u}} (h : ℓ ≤ ℓ') (h' : ℓ' ≤ ℓ'')
+    (T : StrictTree K D SD L Q μ ℓ'' β X PX f) :
+    (T.restrict h').restrict h = T.restrict (h.trans h') := rfl
+
+theorem StrictTree.restrict_self {ℓ : Ordinal.{u}} (T : StrictTree K D SD L Q μ ℓ β X PX f) :
+    T.restrict (le_refl ℓ) = T := rfl
+
+/-- Agreement of two stages: the second extends the first. -/
+def StrictTree.Agrees (a b : Σ ℓ : Ordinal.{u}, StrictTree K D SD L Q μ ℓ β X PX f) : Prop :=
+  ∃ h : a.1 ≤ b.1, b.2.restrict h = a.2
+
+/-- **The data of a new top level ℓ over a stage of strict height ℓ** (aec.tex 4706–4716): the
+branch worlds at the nodes of length ℓ, the reference world, the inclusions from all lower levels
+(coherent with the stage), the copies of f, the boundary maps (14) commuting with the
+inclusions, and, when ℓ is a successor, the reference step, the splitting tests and their
+opposite comparisons. -/
+structure StrictTree.TopData {ℓ : Ordinal.{u}} (T : StrictTree K D SD L Q μ ℓ β X PX f) where
+  C : (Set.Iio ℓ → Bool) → GeometricSystem K n L
+  R : GeometricSystem K n L
+  PC : ∀ η, (C η).IsPointed D
+  PR : R.IsPointed D
+  C_uniform : ∀ η, (C η).UniformAt μ
+  R_uniform : R.UniformAt μ
+  incC : ∀ {i : Ordinal.{u}} (hi : i < ℓ) (η : Set.Iio ℓ → Bool),
+    GeometricArrow K (T.C i hi (branchRestrict hi.le η)) (C η)
+  incR : ∀ {i : Ordinal.{u}} (hi : i < ℓ), GeometricArrow K (T.R i hi) R
+  incC_pointed : ∀ {i : Ordinal.{u}} (hi : i < ℓ) (η : Set.Iio ℓ → Bool),
+    GeometricArrow.IsPointed (T.PC i hi (branchRestrict hi.le η)) (PC η) (incC hi η)
+  incR_pointed : ∀ {i : Ordinal.{u}} (hi : i < ℓ),
+    GeometricArrow.IsPointed (T.PR i hi) PR (incR hi)
+  incC_comp : ∀ {i j : Ordinal.{u}} (hij : i ≤ j) (hj : j < ℓ) (η : Set.Iio ℓ → Bool)
+    (t : Finset (Fin n))
+    (x : ((T.C i (hij.trans_lt hj) (branchRestrict (hij.trans hj.le) η)).vertex t).carrier),
+    (incC hj η).onVertex t ((T.incC hij hj (branchRestrict hj.le η)).onVertex t x) =
+      (incC (hij.trans_lt hj) η).onVertex t x
+  incR_comp : ∀ {i j : Ordinal.{u}} (hij : i ≤ j) (hj : j < ℓ) (t : Finset (Fin n))
+    (x : ((T.R i (hij.trans_lt hj)).vertex t).carrier),
+    (incR hj).onVertex t ((T.incR hij hj).onVertex t x) = (incR (hij.trans_lt hj)).onVertex t x
+  copyF : ∀ η, α → ((C η).vertex Finset.univ).carrier
+  copyF_inc : ∀ {i : Ordinal.{u}} (hi : i < ℓ) (η : Set.Iio ℓ → Bool) (a : α),
+    (incC hi η).onVertex Finset.univ (T.copyF i hi (branchRestrict hi.le η) a) = copyF η a
+  b : ∀ η, PrescribedBoundaryIso K (C η) R
+  b_pointed : ∀ η, (b η).IsPointed (PC η) PR
+  b_comm : ∀ {i : Ordinal.{u}} (hi : i < ℓ) (η : Set.Iio ℓ → Bool) (s : Finset (Fin n))
+    (hs : s ≠ Finset.univ) (x : ((T.C i hi (branchRestrict hi.le η)).vertex s).carrier),
+    (b η).onFace s hs ((incC hi η).onVertex s x) =
+      (incR hi).onVertex s ((T.b i hi (branchRestrict hi.le η)).onFace s hs x)
+  R_step : ∀ (i : Ordinal.{u}) (h : Order.succ i = ℓ),
+    (incR (lt_of_lt_of_eq (Order.lt_succ i) h)).IsStepOfShape Q μ
+  testFace : ∀ (i : Ordinal.{u}), Order.succ i = ℓ → (Set.Iio i → Bool) → β →
+    {s : Finset (Fin n) // s ≠ Finset.univ}
+  test : ∀ (i : Ordinal.{u}) (h : Order.succ i = ℓ) (η : Set.Iio i → Bool) (c : Bool) (j : β),
+    ((C (nodeCast h (branchSnoc η c))).vertex (testFace i h η j).1).carrier
+  test_same : ∀ (i : Ordinal.{u}) (h : Order.succ i = ℓ) (η : Set.Iio i → Bool) (j : β),
+    (b (nodeCast h (branchSnoc η false))).onFace _ (testFace i h η j).2 (test i h η false j) =
+      (b (nodeCast h (branchSnoc η true))).onFace _ (testFace i h η j).2 (test i h η true j)
+  splits : ∀ (i : Ordinal.{u}) (h : Order.succ i = ℓ) (η : Set.Iio i → Bool),
+    TopListsDiffer SD (C (nodeCast h (branchSnoc η false))) (C (nodeCast h (branchSnoc η true)))
+      (topTestList _ (copyF (nodeCast h (branchSnoc η false))) (testFace i h η) (test i h η false))
+      (topTestList _ (copyF (nodeCast h (branchSnoc η true))) (testFace i h η) (test i h η true))
+
+end
+end AEC

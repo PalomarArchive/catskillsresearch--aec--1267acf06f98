@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-15T13:05:21Z",
+ "updated": "2026-12-15T13:17:44Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 5,
+ "sorryCount": 11,
  "doneCount": 1906,
  "counts": {
-  "open": 3,
-  "blocked": 2,
-  "provisional": 34,
+  "open": 8,
+  "blocked": 3,
+  "provisional": 35,
   "done": 1906,
   "idk": 0
  },
@@ -18,9 +18,9 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 3,
-  "blocked": 2,
-  "provisional": 25,
+  "open": 8,
+  "blocked": 3,
+  "provisional": 26,
   "done": 1710,
   "idk": 0
  },
@@ -43,18 +43,29 @@
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed.",
   "Open tasks require a manually reviewed startStep and satisfied hard predecessors; difficulty scores only help choose among open tasks."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_12_3_up_tree",
+   "from": "open",
+   "to": "provisional"
+  },
+  {
+   "id": "infra_12_3_tree_zorn",
+   "from": "open",
+   "to": "blocked"
+  }
+ ],
  "difficultyCounts": {
   "open": {
-   "T1": 0,
-   "T2": 0,
-   "T3": 0,
-   "T4": 1,
-   "T5": 2
+   "T1": 1,
+   "T2": 1,
+   "T3": 2,
+   "T4": 3,
+   "T5": 1
   },
   "blocked": {
    "T1": 0,
-   "T2": 0,
+   "T2": 1,
    "T3": 0,
    "T4": 2,
    "T5": 0
@@ -18280,6 +18291,284 @@
    "column": 1
   },
   {
+   "id": "infra_12_3_tree_extend",
+   "label": "Lemma 12.3 (Joint boundary comparisons): (t3b) adding a top level: a stage of strict height ℓ > 0 together with the data of a new top level ℓ extends to a stage of strict height succ ℓ restricting to it",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_3_tree_extend.lean",
+   "detail": "aec.tex 4706 \"Start with C_∅ = R_0 = X⁻ and the identity boundary map. Suppose the objects at level i have been constructed.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 12.3 (Joint boundary comparisons): (t3b) adding a top level: a stage of strict height ℓ > 0 together with the data of a new top level ℓ extends to a stage of strict height succ ℓ restricting to it",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Case split i < l or i = l in every field (dite), restriction equality by dif_pos (aec.tex 4706).",
+    "score": 55,
+    "tier": "T3",
+    "tierName": "routine construction"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_12_3_tree_limit",
+   "label": "Lemma 12.3 (Joint boundary comparisons): (t2) a limit level ℓ (ℓ.card < µ) over a stage of strict height ℓ: unions along each branch and in the reference chain (the chain-union property over Iio ℓ), with the union of the boundary maps (well defined by commutation and injectivity, onto by the cover clause); no reference step or test is needed at a limit",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_3_tree_limit.lean",
+   "detail": "aec.tex 4716 \"At a limit level take unions along each branch and in the reference chain. The lower-dimensional working scheme has the chain and common-upper-bound properties, and these unions have size µ. The boundary maps also form unions. Thus the invariant persists.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 12.3 (Joint boundary comparisons): (t2) a limit level ℓ (ℓ.card < µ) over a stage of strict height ℓ: unions along each branch and in the reference chain (the chain-union property over Iio ℓ), with the union of the boundary maps (well defined by commutation and injectivity, onto by the cover clause); no reference step or test is needed at a limit",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Chain unions over Iio l and the union of boundary isomorphisms (aec.tex 4716).",
+    "score": 75,
+    "tier": "T4",
+    "tierName": "hard"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_12_3_tree_out",
+   "label": "Lemma 12.3 (Joint boundary comparisons): (t4) a stage of strict height succ ϵ (levels i < succ ϵ, i.e. i ≤ ϵ) is a BranchTree of height ϵ with the splitting property: reindex the bounds along Order.lt_succ_iff",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_3_tree_out.lean",
+   "detail": "aec.tex 4698 \"We construct a binary tree of branch worlds C_η in G_L, for η ∈ ≤ϵ2, and a single increasing reference chain (R_i: i ≤ ϵ) in that scheme.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 12.3 (Joint boundary comparisons): (t4) a stage of strict height succ ϵ (levels i < succ ϵ, i.e. i ≤ ϵ) is a BranchTree of height ϵ with the splitting property: reindex the bounds along Order.lt_succ_iff",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Reindex the bounds i <= eps as i < succ eps (Order.lt_succ_iff); field by field (aec.tex 4698).",
+    "score": 20,
+    "tier": "T1",
+    "tierName": "easy"
+   },
+   "column": 2
+  },
+  {
+   "id": "infra_12_3_tree_root",
+   "label": "Lemma 12.3 (Joint boundary comparisons): (t3a) the root stage of strict height 1: C_∅ = R_0 = X⁻ with the copy f and the identity boundary map",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_3_tree_root.lean",
+   "detail": "aec.tex 4706 \"Start with C_∅ = R_0 = X⁻ and the identity boundary map. Suppose the objects at level i have been constructed.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 12.3 (Joint boundary comparisons): (t3a) the root stage of strict height 1: C_∅ = R_0 = X⁻ with the copy f and the identity boundary map",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Constant stage at X with identity arrows and identity boundary map (aec.tex 4706).",
+    "score": 30,
+    "tier": "T2",
+    "tierName": "easy"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_12_3_tree_succ",
+   "label": "Lemma 12.3 (Joint boundary comparisons): (t1) the successor level i+1 over a stage of strict height i+1: the reference step R_i → R_{i+1} is the minus child of the return transport over R_i (arrow from X⁻ = R_0); the two children of each C_η are the return transport over C_η (arrow from C_∅ = X⁻); their boundary maps onto ∂R_{i+1} come from the plus-child boundary extension; the upper test and the opposite comparisons are those of the children",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_3_tree_succ.lean",
+   "detail": "aec.tex 4706 \"Choose a reference step R_i → R_{i+1} of shape Q.\"; 4710 \"Use the return isomorphism ... to transport the two children ... over C_η\"; 4714 \"extend b_η ... to boundary maps of both children onto ∂R_{i+1}, under which the two copies of the test have the same image.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 12.3 (Joint boundary comparisons): (t1) the successor level i+1 over a stage of strict height i+1: the reference step R_i → R_{i+1} is the minus child of the return transport over R_i (arrow from X⁻ = R_0); the two children of each C_η are the return transport over C_η (arrow from C_∅ = X⁻); their boundary maps onto ∂R_{i+1} come from the plus-child boundary extension; the upper test and the opposite comparisons are those of the children",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Return transport, plus-child boundary extension and node reindexing along branchSnoc (aec.tex 4706-4714).",
+    "score": 75,
+    "tier": "T4",
+    "tierName": "hard"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_12_3_tree_union",
+   "label": "Lemma 12.3 (Joint boundary comparisons): (t3c) a nonempty chain of stages (ordered by agreement), of bounded heights, has an upper bound: the stage of strict height the supremum of the heights whose level i is that of any member of height > i",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_3_tree_union.lean",
+   "detail": "aec.tex 4716 \"take unions along each branch and in the reference chain\"; 4698 \"Those images will be retained at all later stages.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 12.3 (Joint boundary comparisons): (t3c) a nonempty chain of stages (ordered by agreement), of bounded heights, has an upper bound: the stage of strict height the supremum of the heights whose level i is that of any member of height > i",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Levels taken from members of larger height; agreement substitutes restrictions (aec.tex 4716).",
+    "score": 55,
+    "tier": "T3",
+    "tierName": "routine construction"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_12_3_tree_zorn",
+   "label": "Lemma 12.3 (Joint boundary comparisons): (t3) the recursion: a stage of strict height succ ϵ exists, by Zorn's lemma on stages of strict heights in [1, succ ϵ] ordered by agreement (chains: unions; a maximal stage of height ℓ ≤ ϵ would extend by a successor or limit top level)",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_3_tree_zorn.lean",
+   "detail": "TRANSITIVE-BLOCKED on infra_12_3_tree_extend, infra_12_3_tree_limit, infra_12_3_tree_root, infra_12_3_tree_succ, infra_12_3_tree_union. aec.tex 4706 \"Suppose the objects at level i have been constructed.\"; 4716 \"Thus the invariant persists.\"",
+   "path": "main",
+   "status": "blocked",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 12.3 (Joint boundary comparisons): (t3) the recursion: a stage of strict height succ ϵ exists, by Zorn's lemma on stages of strict heights in [1, succ ϵ] ordered by agreement (chains: unions; a maximal stage of height ℓ ≤ ϵ would extend by a successor or limit top level)",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_12_3_tree_extend",
+    "infra_12_3_tree_limit",
+    "infra_12_3_tree_root",
+    "infra_12_3_tree_succ",
+    "infra_12_3_tree_union"
+   ],
+   "blockers": [
+    "infra_12_3_tree_extend",
+    "infra_12_3_tree_limit",
+    "infra_12_3_tree_root",
+    "infra_12_3_tree_succ",
+    "infra_12_3_tree_union"
+   ],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Zorn on stages ordered by agreement; root, union, successor and limit extension (aec.tex 4706, 4716).",
+    "score": 40,
+    "tier": "T2",
+    "tierName": "moderate"
+   },
+   "column": 2
+  },
+  {
    "id": "infra_12_3_up_count",
    "label": "Lemma 12.3 (Joint boundary comparisons): (h) the count: 2^ϵ lists of length at most σ in pairwise different orbits over at most χ parameters contradict the bound χ of Lemma 6.1",
    "section": 12,
@@ -18596,15 +18885,15 @@
    "label": "Lemma 12.3 (Joint boundary comparisons): the tree of branch worlds and the reference chain of height ϵ < µ⁺ with invariant (14) and opposite comparisons at every splitting node, by transfinite recursion: the root X⁻, successor stages from the return transport and the plus-child boundary extension, limit stages from unions",
    "section": 12,
    "file": "AEC/Section12/infra_12_3_up_tree.lean",
-   "detail": "aec.tex 4698 \"We construct a binary tree of branch worlds C_η in G_L, for η ∈ ≤ϵ2, and a single increasing reference chain (R_i: i ≤ ϵ) in that scheme.\"; 4706 \"Start with C_∅ = R_0 = X⁻ and the identity boundary map. Suppose the objects at level i have been constructed.\"; 4716 \"Thus the invariant persists. No assertion that a limit inclusion is itself a step of shape Q is needed. At its next successor stage a fresh step of that shape is available over the union by categoricity.\"",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 4698 \"We construct a binary tree of branch worlds C_η in G_L, for η ∈ ≤ϵ2, and a single increasing reference chain (R_i: i ≤ ϵ) in that scheme.\"; 4706 \"Start with C_∅ = R_0 = X⁻ and the identity boundary map. Suppose the objects at level i have been constructed.\"; 4716 \"Thus the invariant persists. No assertion that a limit inclusion is itself a step of shape Q is needed. At its next successor stage a fresh step of that shape is available over the union by categoricity.\"",
    "path": "main",
-   "status": "open",
+   "status": "provisional",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 12.3 (Joint boundary comparisons): the tree of branch worlds and the reference chain of height ϵ < µ⁺ with invariant (14) and opposite comparisons at every splitting node, by transfinite recursion: the root X⁻, successor stages from the return transport and the plus-child boundary extension, limit stages from unions",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
@@ -18613,8 +18902,14 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "deps": [],
-   "blockers": [],
+   "deps": [
+    "infra_12_3_tree_out",
+    "infra_12_3_tree_zorn"
+   ],
+   "blockers": [
+    "infra_12_3_tree_out",
+    "infra_12_3_tree_zorn"
+   ],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -18750,7 +19045,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1,
+   "column": 2,
    "startStep": "Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound."
   },
   {
@@ -18839,7 +19134,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2,
+   "column": 3,
    "startStep": "First prove a μ-sized convex strip can avoid the old tuple supports, then state realization over the outside layout."
   },
   {
@@ -75367,6 +75662,41 @@
    "kind": "hard"
   },
   {
+   "from": "infra_12_3_tree_extend",
+   "to": "infra_12_3_tree_zorn",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_3_tree_limit",
+   "to": "infra_12_3_tree_zorn",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_3_tree_out",
+   "to": "infra_12_3_up_tree",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_3_tree_root",
+   "to": "infra_12_3_tree_zorn",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_3_tree_succ",
+   "to": "infra_12_3_tree_zorn",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_3_tree_union",
+   "to": "infra_12_3_tree_zorn",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_3_tree_zorn",
+   "to": "infra_12_3_up_tree",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -75558,8 +75888,11 @@
  ],
  "frontier": [
   "infra_12_2_succ_active",
-  "infra_12_3_up_tree",
-  "infra_12_5_raw"
+  "infra_12_3_tree_extend",
+  "infra_12_3_tree_limit",
+  "infra_12_3_tree_root",
+  "infra_12_3_tree_succ",
+  "infra_12_3_tree_union"
  ],
- "columnCount": 2
+ "columnCount": 3
 }

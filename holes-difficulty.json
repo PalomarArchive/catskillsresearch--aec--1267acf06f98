@@ -9371,5 +9371,89 @@
   "score": 45,
   "tier": "T3",
   "tierName": "medium"
+ },
+ "infra_12_3_tree_out": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Reindex the bounds i <= eps as i < succ eps (Order.lt_succ_iff); field by field (aec.tex 4698).",
+  "score": 20,
+  "tier": "T1",
+  "tierName": "easy"
+ },
+ "infra_12_3_tree_root": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Constant stage at X with identity arrows and identity boundary map (aec.tex 4706).",
+  "score": 30,
+  "tier": "T2",
+  "tierName": "easy"
+ },
+ "infra_12_3_tree_extend": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Case split i < l or i = l in every field (dite), restriction equality by dif_pos (aec.tex 4706).",
+  "score": 55,
+  "tier": "T3",
+  "tierName": "routine construction"
+ },
+ "infra_12_3_tree_succ": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Return transport, plus-child boundary extension and node reindexing along branchSnoc (aec.tex 4706-4714).",
+  "score": 75,
+  "tier": "T4",
+  "tierName": "hard"
+ },
+ "infra_12_3_tree_limit": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Chain unions over Iio l and the union of boundary isomorphisms (aec.tex 4716).",
+  "score": 75,
+  "tier": "T4",
+  "tierName": "hard"
+ },
+ "infra_12_3_tree_union": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Levels taken from members of larger height; agreement substitutes restrictions (aec.tex 4716).",
+  "score": 55,
+  "tier": "T3",
+  "tierName": "routine construction"
+ },
+ "infra_12_3_tree_zorn": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Zorn on stages ordered by agreement; root, union, successor and limit extension (aec.tex 4706, 4716).",
+  "score": 40,
+  "tier": "T2",
+  "tierName": "moderate"
  }
 }
