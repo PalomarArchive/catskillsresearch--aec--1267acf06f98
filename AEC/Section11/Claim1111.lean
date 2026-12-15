@@ -4,6 +4,7 @@ public import AEC.Section11.ResultsSupport
 public import AEC.Section7.GeneralVocabulary
 public import AEC.Section11.Claim1110
 public import AEC.Section11.GLSchemeBase
+public import AEC.Section11.JointFreshSome
 
 /-!
 # Claim 11.11 — the three clauses
@@ -98,7 +99,16 @@ variable (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] (S : SystemS
   (W : WorkingScheme K S) {D : MinimalData K} {n : ℕ} {L : Set (Finset (Fin n))}
   (Gd : GLSchemeData W D n L)
 
-/-- The free lift of a fresh singleton at an active label stays fresh (in `G_L`). -/
+/-- The free lift of a fresh singleton at an active label stays fresh (in `G_L`): aec.tex 4637
+"The free lift of p^X_s along an arrow X → V is fresh over V."
+
+**INTERPRETATION (Dec 15).** The conclusion is Definition 11.8 as stated (`JointlyFreshSome`,
+aec.tex 4608 "a sublist of the complementary pieces for some such extension of the pieces of X"),
+not freshness against the named pieces of the arbitrary host `q.host`: a free lift's coordinate
+need not be a member of a basis chosen for its host beforehand (aec.tex 4332 "The basis partition
+witnesses the definition; it is not named in the system structure"). The type `p^X_s` is still
+presented by a realization fresh against the named pieces of `p.host` (Claim 11.10 makes every
+fresh realization have that type). -/
 abbrev FreeLiftFresh (T : Set Cardinal.{u}) (hT : Tail W.eligible T) : Prop :=
   ∀ μ (hμ : μ ∈ T) (X V : W.Object μ (Tail.mem hT hμ))
     (f : SystemArrow K S (W.asSystem _ X) (W.asSystem _ V))
@@ -121,7 +131,7 @@ abbrev FreeLiftFresh (T : Set Cardinal.{u}) (hT : Tail W.eligible T) : Prop :=
           ((Gd.F p.host).carrier ((p.val (ep.symm PUnit.unit)).1)
             ((p.val (ep.symm PUnit.unit)).2)))) →
     ∃ hvt : (Gd.F q.host).vertex ((q.val (e (ep.symm PUnit.unit))).1) = s,
-      JointlyFreshIndexed geoVQ (fun _ : PUnit.{u+1} => s) (fun _ => hs)
+      JointlyFreshSome geoVQ (fun _ : PUnit.{u+1} => s) (fun _ => hs)
         (fun _ => castCarrier hvt
           ((Gd.F q.host).carrier ((q.val (e (ep.symm PUnit.unit))).1)
             ((q.val (e (ep.symm PUnit.unit))).2)))

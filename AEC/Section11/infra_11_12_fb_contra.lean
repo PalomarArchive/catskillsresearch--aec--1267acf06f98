@@ -82,7 +82,7 @@ theorem infra_11_12_fb_contra (K : AbstractElementaryClass.{u}) (S : SystemShape
       funext fun _ => hval hvt
     convert hfr1 using 1
     exact this
-  obtain ⟨hv', ⟨extra', hdisj, -, hmem⟩, -⟩ :=
+  obtain ⟨hv', ⟨-, -, extra', hdisj, -, hmem⟩, -⟩ :=
     hfresh μ hμ X U sg hsg (singleOver sg hsg (seqOcc K S W Gd hs a k))
       (selfTuple W U (seqOcc K S W Gd hs a k)) (Equiv.refl _) (Equiv.refl _) s hs g g idG
       hgP hgP hidP hk hagg hagg hidA hpre

@@ -8183,5 +8183,17 @@
   "score": 20,
   "tier": "T2",
   "tierName": "easy"
+ },
+ "infra_11_11_pp_refresh": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Re-piece the host by the given witnessing partition, realize it, carry the complementary pieces by the realizing bijections.",
+  "score": 40,
+  "tier": "T3",
+  "tierName": "medium"
  }
 }

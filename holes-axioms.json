@@ -1263,6 +1263,7 @@
   ],
   "infra_11_11_pp_chain": [
    "propext",
+   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -1278,6 +1279,7 @@
   ],
   "infra_11_11_pp_lift": [
    "propext",
+   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -1296,8 +1298,15 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_11_11_pp_refresh": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_11_11_pp_step": [
    "propext",
+   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -1308,11 +1317,13 @@
   ],
   "infra_11_11_product": [
    "propext",
+   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_11_11_product_pos": [
    "propext",
+   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7639,7 +7650,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T05:26:06Z",
+ "generated": "2026-12-15T05:32:00Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",
@@ -7899,6 +7910,7 @@
   "infra_11_11_pp_present": "theorem",
   "infra_11_11_pp_prod_extend": "theorem",
   "infra_11_11_pp_push": "theorem",
+  "infra_11_11_pp_refresh": "theorem",
   "infra_11_11_pp_step": "theorem",
   "infra_11_11_pp_transfer": "theorem",
   "infra_11_11_product": "theorem",

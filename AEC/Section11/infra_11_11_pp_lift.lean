@@ -4,13 +4,15 @@ public import AEC.Section11.infra_11_11_pp_levels
 public import AEC.Section11.Claim1111
 public import AEC.Section11.infra_11_11_pp_push
 public import AEC.Section11.infra_11_11_pp_present
+public import AEC.Section11.infra_11_11_pp_refresh
+public import AEC.Section11.infra_11_11_type_bridge
 
 /-!
 - result: Claim 11.11, internal lemma
 - source: aec.tex:4462
 - step: The assertion just proved puts each new coordinate in a complementary piece over the preceding system.
 - excerpt: aec.tex 4462 "Realize a finite product successively by free lifts along a chain of extensions. The assertion just proved puts each new coordinate in a complementary piece over the preceding system."
-- note: proved (Dec 15). REPAIR OF STUB DECOMPOSITION (Dec 15): split into `infra_11_11_pp_present` and `infra_11_11_pp_push`, and takes `hD`, `hls0` (passed down from `infra_11_11_remaining` through `product`, `product_pos`, `pp_chain`, `pp_step`; not a new paper hypothesis). Reason: `hlift` gives a tied free lift `qB` whose inclusion `Y' → qB.host` is permitted, i.e. an arrow of Definition 11.1 (aec.tex 4280 "a witnessing partition for X extends to a witnessing partition for Y"), but `FreeLiftFresh` reads freshness against the named pieces and needs a piece-carrying `GeometricArrow`. Route: `cases qB`, `subst` its level; `pp_present` re-presents the host (pieces re-chosen by Lemma 11.4); `pp_push` moves the tied free lift there; `hfree` (the first assertion of Claim 11.11) gives freshness of its value `d`; the reindexing `PUnit ≃ qB.idx` is handled pointwise on the anchored lists.
+- note: proved (Dec 15). REPAIR OF STUB DECOMPOSITION (Dec 15): split into `infra_11_11_pp_present` and `infra_11_11_pp_push`, and takes `hD`, `hls0` (passed down from `infra_11_11_remaining` through `product`, `product_pos`, `pp_chain`, `pp_step`; not a new paper hypothesis). Reason: `hlift` gives a tied free lift `qB` whose inclusion `Y' → qB.host` is permitted, i.e. an arrow of Definition 11.1 (aec.tex 4280 "a witnessing partition for X extends to a witnessing partition for Y"), but `FreeLiftFresh` reads freshness against the named pieces and needs a piece-carrying `GeometricArrow`. Route: `cases qB`, `subst` its level; `pp_present` re-presents the host (pieces re-chosen by Lemma 11.4); `pp_push` moves the tied free lift there; `hfree` (the first assertion of Claim 11.11) gives freshness of its value for some extension of the pieces (Definition 11.8, `JointlyFreshSome`; INTERPRETATION Dec 15, see `FreeLiftFresh`); `pp_refresh` re-presents the host by that extension and `pp_push` moves the lift again, giving the named-piece freshness of `d`; the reindexing `PUnit ≃ qB.idx` is handled pointwise on the anchored lists.
 -/
 
 @[expose] public section
@@ -74,7 +76,7 @@ theorem infra_11_11_pp_lift (K : AbstractElementaryClass.{u}) (S : SystemShape.{
     subst h
     rfl
   -- the first assertion of Claim 11.11: the free lift is fresh over Y'
-  obtain ⟨hvt, hfr⟩ := hfree μ hμ X Y' sf' hsf' _
+  obtain ⟨hvt, hsome⟩ := hfree μ hμ X Y' sf' hsf' _
     ⟨μ, hν, H', SystemArrow.comp incl k, W.comp _ _ hincl hk, idx,
       fun i => ⟨(val i).1, k.onVertex (val i).1 (val i).2⟩⟩ eB (Equiv.refl _) s hs geo' geo geo''
     hpt' hpt hpt'' htf' hface' hface hface'' ⟨(Gd.F Y).vertex.apply_symm_apply s, by
@@ -97,27 +99,46 @@ theorem infra_11_11_pp_lift (K : AbstractElementaryClass.{u}) (S : SystemShape.{
       exact heq_of_eq (((Gd.F H').carrier w).symm_apply_apply x)
     exact Sigma.ext ((Gd.F H').vertex.symm_apply_apply v)
       (key _ _ ((Gd.F H').vertex.symm_apply_apply v))
-  refine ⟨H', SystemArrow.comp incl k, W.comp _ _ hincl hk, geo'', hpt'', hface'', _, hfr, ?_⟩
+  -- re-present H' by the extension of the pieces in which the value is fresh (Definition 11.8)
+  obtain ⟨Y1, k1, hk1, geo1, φ1, hpt1, hface1, hag1, hfr1⟩ :=
+    infra_11_11_pp_refresh K S W Gd μ hμe Y' H' (SystemArrow.comp incl k) geo'' hpt'' hface''
+      _ _ _ hsome
+  have htf'' := infra_11_11_pp_push (q := ⟨μ, hν, H', SystemArrow.comp incl k,
+    W.comp _ _ hincl hk, idx, fun i => ⟨(val i).1, k.onVertex (val i).1 (val i).2⟩⟩) Y1 k1 hk1
+    le_rfl hidx htf'
+  refine ⟨Y1, SystemArrow.comp (SystemArrow.comp incl k) k1,
+    W.comp _ _ (W.comp _ _ hincl hk) hk1, geo1, hpt1, hface1, _, hfr1, ?_⟩
   -- the tied free lift, reindexed along PUnit ≃ idx pointwise on the anchored lists
   intro seq ι Z Z0 h1 h2 h3 hmove
-  have hd := htf' seq Z Z0 h1 h2 h3 hmove
-  have key : W.DiagramEq (X := Y) (Y := H') (typeJoint (p := asTuple sf hsf (fun _ : PUnit.{u+1} =>
+  have hd := htf'' seq Z Z0 h1 h2 h3 hmove
+  have key : W.DiagramEq (X := Y) (Y := Y1) (typeJoint (p := asTuple sf hsf (fun _ : PUnit.{u+1} =>
         (Gd.F Y).toOccurrence (⟨s, hs, a⟩ : Coordinate (Gd.G Y)))) Z0)
-      (General.infra_612_anchored eB (SystemArrow.comp incl k)
-        (fun i => ⟨(val i).1, k.onVertex (val i).1 (val i).2⟩) Z) := hd
-  have heq : General.infra_612_anchored (Equiv.refl PUnit.{u+1}) (SystemArrow.comp incl k)
-      (fun _ : PUnit.{u+1} => (Gd.F H').toOccurrence (⟨s, hs, castCarrier hvt
+      (General.infra_612_anchored eB (SystemArrow.comp (SystemArrow.comp incl k) k1)
+        (fun i => ⟨(val i).1, k1.onVertex (val i).1 (k.onVertex (val i).1 (val i).2)⟩) Z) := hd
+  have heq : General.infra_612_anchored (Equiv.refl PUnit.{u+1})
+      (SystemArrow.comp (SystemArrow.comp incl k) k1)
+      (fun _ : PUnit.{u+1} => (Gd.F Y1).toOccurrence (⟨s, hs, φ1 s (castCarrier hvt
         ((Gd.F H').carrier (⟨(val (eB PUnit.unit)).1,
           k.onVertex (val (eB PUnit.unit)).1 (val (eB PUnit.unit)).2⟩ :
             Occurrence K S (W.asSystem hμe H')).1 (⟨(val (eB PUnit.unit)).1,
           k.onVertex (val (eB PUnit.unit)).1 (val (eB PUnit.unit)).2⟩ :
-            Occurrence K S (W.asSystem hμe H')).2)⟩ : Coordinate (Gd.G H'))) Z =
-      General.infra_612_anchored eB (SystemArrow.comp incl k)
-        (fun i => ⟨(val i).1, k.onVertex (val i).1 (val i).2⟩) Z := by
+            Occurrence K S (W.asSystem hμe H')).2))⟩ : Coordinate (Gd.G Y1))) Z =
+      General.infra_612_anchored eB (SystemArrow.comp (SystemArrow.comp incl k) k1)
+        (fun i => ⟨(val i).1, k1.onVertex (val i).1 (k.onVertex (val i).1 (val i).2)⟩) Z := by
     funext t
     rcases t with i | j
     · cases i
-      exact hocc _ hvt
+      have hm := infra_11_11_occ_map (Gd.F H') (Gd.F Y1) k1 φ1 hag1 ⟨s, hs, castCarrier hvt
+        ((Gd.F H').carrier (⟨(val (eB PUnit.unit)).1,
+          k.onVertex (val (eB PUnit.unit)).1 (val (eB PUnit.unit)).2⟩ :
+            Occurrence K S (W.asSystem hμe H')).1 (⟨(val (eB PUnit.unit)).1,
+          k.onVertex (val (eB PUnit.unit)).1 (val (eB PUnit.unit)).2⟩ :
+            Occurrence K S (W.asSystem hμe H')).2)⟩
+      have ho := hocc (⟨(val (eB PUnit.unit)).1,
+          k.onVertex (val (eB PUnit.unit)).1 (val (eB PUnit.unit)).2⟩ :
+            Occurrence K S (W.asSystem hμe H')) hvt
+      exact hm.symm.trans (congrArg (fun o' : Occurrence K S (W.asSystem hμe H') =>
+        (⟨o'.1, k1.onVertex o'.1 o'.2⟩ : Occurrence K S (W.asSystem hμe Y1))) ho)
     · rfl
   rw [← heq] at key
   exact key
