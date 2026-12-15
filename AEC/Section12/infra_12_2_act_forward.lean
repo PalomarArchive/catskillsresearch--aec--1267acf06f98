@@ -10,13 +10,14 @@ public import AEC.Section12.infra_12_2_fw_local
 public import AEC.Section12.infra_12_2_fw_pad
 public import AEC.Section12.infra_12_2_fw_ident
 public import AEC.Section12.infra_12_2_fw_realize
+public import AEC.Section12.infra_12_2_act_card
 
 /-!
 - result: Theorem 12.2 (Exact geometric boundary lifting)
 - source: aec.tex:4778
 - step: (e) forward step: a bounded match satisfying (15) extends to any requested bounded tuple of the source top, by a tuple of the actual target top (tiled presentations with a top-only tile, Lemma 6.4's padded clause at the Lemma 12.5 bound, realization by Lemma 12.6 in an unoccupied convex substrip).
 - excerpt: aec.tex 4778 "For a forward step, enlarge a⁻ to a requested bounded tuple v⁻ in the source top. Prescribe its joint comparisons with B⁺ by transport along h, and prescribe the actual values a⁺ for the old coordinates."; 4784 "Apply Lemma 12.6 to this substrip. It realizes the placed comparison by a tuple v⁺ inside the actual target, retaining a⁺ and satisfying (15) for the larger tuple. This completes the forward step."
-- note: stub (Dec 15), REPAIR OF STUB DECOMPOSITION: piece of `infra_12_2_succ_active` (fewer-axis lifting on one common class `infra_12_2_act_fewer`, top cardinality `infra_12_2_act_card`, the empty match `infra_12_2_act_match_empty`, the forward step `infra_12_2_act_forward`, the backward step `infra_12_2_act_backward`, the alternating chain `infra_12_2_act_chain`, the union map `infra_12_2_act_unionmap` with atomic preservation `infra_12_2_act_atomic`, and the assembly); no hypothesis beyond `infra_12_2_succ_active`'s own. Split (Dec 15, REPAIR OF STUB DECOMPOSITION) into `infra_12_2_fw_datum`, `infra_12_2_fw_present` (with `infra_12_2_fw_present_transport`), `infra_12_2_fw_strip`, `infra_12_2_fw_local`, `infra_12_2_fw_pad`, `infra_12_2_fw_ident`, `infra_12_2_fw_realize`; the assembly below is proved: fix a concatenation order of the active labels, take the tiled datum, present the target, represent the old target tuple, choose a strip avoiding its positions, and chain local possibility, placement, identification and realization.
+- note: stub (Dec 15), REPAIR OF STUB DECOMPOSITION: piece of `infra_12_2_succ_active` (fewer-axis lifting on one common class `infra_12_2_act_fewer`, top cardinality `infra_12_2_act_card`, the empty match `infra_12_2_act_match_empty`, the forward step `infra_12_2_act_forward`, the backward step `infra_12_2_act_backward`, the alternating chain `infra_12_2_act_chain`, the union map `infra_12_2_act_unionmap` with atomic preservation `infra_12_2_act_atomic`, and the assembly); no hypothesis beyond `infra_12_2_succ_active`'s own. Split (Dec 15, REPAIR OF STUB DECOMPOSITION) into `infra_12_2_fw_datum`, `infra_12_2_fw_present` (with `infra_12_2_fw_present_transport`), `infra_12_2_fw_strip`, `infra_12_2_fw_local`, `infra_12_2_fw_pad`, `infra_12_2_fw_ident`, `infra_12_2_fw_realize`; the assembly below is proved (Dec 15, REPAIR OF STUB DECOMPOSITION: it also supplies the top cardinalities from `infra_12_2_act_card` to `infra_12_2_fw_ident`): fix a concatenation order of the active labels, take the tiled datum, present the target, represent the old target tuple, choose a strip avoiding its positions, and chain local possibility, placement, identification and realization.
 -/
 
 @[expose] public section
@@ -50,9 +51,10 @@ theorem infra_12_2_act_forward (K : AbstractElementaryClass.{u}) [CategoricalUnb
   obtain ⟨T3, hT3, hpad⟩ := infra_12_2_fw_pad K D SD Tm hL htop
   obtain ⟨T4, hT4, hid⟩ := infra_12_2_fw_ident K D SD Tm hL htop
   obtain ⟨T5, hT5, hreal⟩ := infra_12_2_fw_realize K D SD Tm
-  refine ⟨eligibleTail ((((T1 ∩ T2) ∩ T3) ∩ T4) ∩ T5) (Order.succ aleph0),
-    ((((hT1.inter hT2).inter hT3).inter hT4).inter hT5).tail _, ?_⟩
-  rintro μ ⟨⟨⟨⟨⟨hμ1, hμ2⟩, hμ3⟩, hμ4⟩, hμ5⟩, hμω⟩ hfew X Y PX PY hXu hYu h hPt α β a b ha hab
+  obtain ⟨T6, hT6, hcard⟩ := infra_12_2_act_card K D hD hD0 hls0 hL
+  refine ⟨eligibleTail (((((T1 ∩ T2) ∩ T3) ∩ T4) ∩ T5) ∩ T6) (Order.succ aleph0),
+    (((((hT1.inter hT2).inter hT3).inter hT4).inter hT5).inter hT6).tail _, ?_⟩
+  rintro μ ⟨⟨⟨⟨⟨⟨hμ1, hμ2⟩, hμ3⟩, hμ4⟩, hμ5⟩, hμ6⟩, hμω⟩ hfew X Y PX PY hXu hYu h hPt α β a b ha hab
     v hv
   have hμ0 : aleph0 < μ := Order.succ_le_iff.mp hμω
   obtain ⟨hJ₀, hpresμ⟩ := hpres μ hμ1
@@ -78,7 +80,8 @@ theorem infra_12_2_act_forward (K : AbstractElementaryClass.{u}) [CategoricalUnb
   have hpad' := hpad μ hμ3 σ' d hdAt hdRat hdTop hdcard X Y PX PY hXu hYu h hPt pY pX a b ha hab
     v hv rb hrb (fun occ hlt => hloc μ hμ2 X Y PX PY hXu hYu h hPt a b hab v occ hlt)
   obtain ⟨Jstar, _, _, incl, zStar, hold, hplace⟩ :=
-    hid μ hμ4 σ' d hdAt hdRat hdTop hdcard X Y PX PY hXu hYu h hPt pY a b ha hab v hv rb hrb hpad'
+    hid μ hμ4 σ' d hdAt hdRat hdTop hdcard X Y PX PY hXu hYu (hcard μ hμ6 X PX hXu)
+      (hcard μ hμ6 Y PY hYu) h hPt pY a b ha hab v hv rb hrb hpad'
   -- realization by Lemma 12.6 (aec.tex 4784)
   exact hreal μ hμ5 σ' htop d hdcard X Y PX PY h pY a b v ha hv rb hrb V hVc hVcard hVtop hrbV
     incl zStar hold hplace

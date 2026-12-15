@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-15T15:38:21Z",
+ "updated": "2026-12-15T15:50:08Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 5,
+ "sorryCount": 10,
  "doneCount": 1941,
  "counts": {
-  "open": 3,
+  "open": 8,
   "blocked": 2,
-  "provisional": 33,
+  "provisional": 34,
   "done": 1941,
   "idk": 0
  },
@@ -18,9 +18,9 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 3,
+  "open": 8,
   "blocked": 2,
-  "provisional": 24,
+  "provisional": 25,
   "done": 1745,
   "idk": 0
  },
@@ -43,12 +43,18 @@
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed.",
   "Open tasks require a manually reviewed startStep and satisfied hard predecessors; difficulty scores only help choose among open tasks."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_12_2_fw_ident",
+   "from": "open",
+   "to": "provisional"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 0,
-   "T3": 0,
+   "T2": 2,
+   "T3": 3,
    "T4": 3,
    "T5": 0
   },
@@ -17293,15 +17299,15 @@
    "label": "Theorem 12.2 (Exact geometric boundary lifting): (f6) identification at the Lemma 12.5 bound: if placements exist at every bounded test size, one placement has the prescribed comparison on every bounded query (Lemma 12.5 with the old tuple as fixed data)",
    "section": 12,
    "file": "AEC/Section12/infra_12_2_fw_ident.lean",
-   "detail": "aec.tex 4782 \"Choose the test size at least the bound from Lemma 12.5, including the old tuple as fixed data. Any two such outputs agree on that bound, so the lemma identifies their full placed comparisons. Fix one output. For any bounded query choose another output at a test size including that query; their equality proves that the fixed output also has the prescribed value there. Thus a bounded tuple v* has the required placed comparison on every bounded query, with the previous coordinate equalities included.\"",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 4782 \"Choose the test size at least the bound from Lemma 12.5, including the old tuple as fixed data. Any two such outputs agree on that bound, so the lemma identifies their full placed comparisons. Fix one output. For any bounded query choose another output at a test size including that query; their equality proves that the fixed output also has the prescribed value there. Thus a bounded tuple v* has the required placed comparison on every bounded query, with the previous coordinate equalities included.\"",
    "path": "main",
-   "status": "open",
+   "status": "provisional",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 12.2 (Exact geometric boundary lifting): (f6) identification at the Lemma 12.5 bound: if placements exist at every bounded test size, one placement has the prescribed comparison on every bounded query (Lemma 12.5 with the old tuple as fixed data)",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
@@ -17310,8 +17316,22 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "deps": [],
-   "blockers": [],
+   "deps": [
+    "infra_12_2_id_agree",
+    "infra_12_2_id_back",
+    "infra_12_2_id_bridge",
+    "infra_12_2_id_levels",
+    "infra_12_2_id_query_in",
+    "infra_12_2_id_query_out"
+   ],
+   "blockers": [
+    "infra_12_2_id_agree",
+    "infra_12_2_id_back",
+    "infra_12_2_id_bridge",
+    "infra_12_2_id_levels",
+    "infra_12_2_id_query_in",
+    "infra_12_2_id_query_out"
+   ],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -17553,6 +17573,234 @@
     "score": 50,
     "tier": "T3",
     "tierName": "moderate"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_12_2_id_agree",
+   "label": "Theorem 12.2 (Exact geometric boundary lifting): (i5) two outputs with the placed comparison through a test size have the same natural diagram jointly with every boundary query of that size (they both have the joint K-diagram of the source tuple with the query)",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_2_id_agree.lean",
+   "detail": "aec.tex 4782 \"Choose the test size at least the bound from Lemma 12.5, including the old tuple as fixed data. Any two such outputs agree on that bound, so the lemma identifies their full placed comparisons.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 12.2 (Exact geometric boundary lifting): (i5) two outputs with the placed comparison through a test size have the same natural diagram jointly with every boundary query of that size (they both have the joint K-diagram of the source tuple with the query)",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Both outputs have the joint K-diagram of the source tuple with the query: SD.symm/trans and Definition 4.4 by amalgamation, relevelled to every infinite bound (aec.tex 4782).",
+    "score": 35,
+    "tier": "T2",
+    "tierName": "easy"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_12_2_id_back",
+   "label": "Theorem 12.2 (Exact geometric boundary lifting): (i6) transfer of the prescribed value: if a second output has the placed comparison at a boundary query and the same natural diagram as the first jointly with it, the first output has the prescribed joint K-diagram there",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_2_id_back.lean",
+   "detail": "aec.tex 4782 \"Fix one output. For any bounded query choose another output at a test size including that query; their equality proves that the fixed output also has the prescribed value there.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 12.2 (Exact geometric boundary lifting): (i6) transfer of the prescribed value: if a second output has the placed comparison at a boundary query and the same natural diagram as the first jointly with it, the first output has the prescribed joint K-diagram there",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Natural diagram match with the second output plus its placed comparison gives the first output's placed comparison (SameNaturalDiagram.same, SD.trans; aec.tex 4782).",
+    "score": 30,
+    "tier": "T2",
+    "tierName": "easy"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_12_2_id_bridge",
+   "label": "Theorem 12.2 (Exact geometric boundary lifting): (i2) the top order of a rationally tiled datum is Lemma 12.5's order J₀ + Σ_{i<m} (H_i × ℚ) (tiles and buffers are the m tile labels), and the vertex orders of the proper faces are exactly its designated parts J_A for a finite family 𝒜",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_2_id_bridge.lean",
+   "detail": "aec.tex 4770 \"Choose each tile and buffer as H_i × Q, where H_i is a well-order of cardinality µ. ... Every proper face is generated on the fixed point positions, all buffers, and its designated tiles, so its chosen representations omit the top-only tile. The finite family of these designated parts is exactly a parameter layout covered by Lemma 12.5.\"; 4726 \"For well-orders H_i, put J = J_0 + Σ_{i<m} (H_i × Q), with lexicographic order on each product. For A ∈ A, let J_A consist of J_0 and the tiles whose labels belong to A.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 12.2 (Exact geometric boundary lifting): (i2) the top order of a rationally tiled datum is Lemma 12.5's order J₀ + Σ_{i<m} (H_i × ℚ) (tiles and buffers are the m tile labels), and the vertex orders of the proper faces are exactly its designated parts J_A for a finite family 𝒜",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Order isomorphism from the tiled datum's top order J0 + Σ_t (B_t + T_t) to Lemma 12.5's J0 + Σ_{i<m} (H_i × ℚ) (buffers and tiles as 2k labels in concatenation order), with each proper face's vertex order exactly a designated part (aec.tex 4770, 4726).",
+    "score": 85,
+    "tier": "T4",
+    "tierName": "hard"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_12_2_id_levels",
+   "label": "Theorem 12.2 (Exact geometric boundary lifting): (i1) levels: an eligible class of levels above a given cardinal, closed under the diagram threshold and under a given cardinal bound in two arguments (the testing bound of Lemma 12.5)",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_2_id_levels.lean",
+   "detail": "aec.tex 4728 \"There is a monotone cardinal bound g_A(σ, τ), depending also on E and J_0, with the following property whenever |J| = µ and µ is a sufficiently closed level above the input cardinals, |J_0|, and this bound.\"; 4770 \"Use its testing bound for this layout in the following placement and realization arguments.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 12.2 (Exact geometric boundary lifting): (i1) levels: an eligible class of levels above a given cardinal, closed under the diagram threshold and under a given cardinal bound in two arguments (the testing bound of Lemma 12.5)",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Eligible class above a cardinal closed under t and a two-argument cardinal bound (aec.tex 4728): a countable tower of suprema, as in infra_12_2_pad_levels.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_12_2_id_query_in",
+   "label": "Theorem 12.2 (Exact geometric boundary lifting): (i4) every term of a designated part J_A that is the vertex order of a proper face, read in the top, is the transport along h of a boundary occurrence",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_2_id_query_in.lean",
+   "detail": "aec.tex 4770 \"The finite family of these designated parts is exactly a parameter layout covered by Lemma 12.5.\"; 4778 \"Prescribe its joint comparisons with B⁺ by transport along h\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 12.2 (Exact geometric boundary lifting): (i4) every term of a designated part J_A that is the vertex order of a proper face, read in the top, is the transport along h of a boundary occurrence",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "A term of a designated part pulls back to a term over the face's vertex order; its value is the transport along h of a face element (aec.tex 4770, 4778).",
+    "score": 45,
+    "tier": "T3",
+    "tierName": "medium"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_12_2_id_query_out",
+   "label": "Theorem 12.2 (Exact geometric boundary lifting): (i3) every boundary occurrence of the target, read in the top through the tiled presentation, is represented by a term of a designated part J_A whose vertex order contains the face's",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_2_id_query_out.lean",
+   "detail": "aec.tex 4770 \"Every proper face is generated on the fixed point positions, all buffers, and its designated tiles, so its chosen representations omit the top-only tile.\"; 4728 \"Let B be the union of the designated term sets E(J_A), with the term representations inherited from E. Occurrences may retain their designated-part tags.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 12.2 (Exact geometric boundary lifting): (i3) every boundary occurrence of the target, read in the top through the tiled presentation, is represented by a term of a designated part J_A whose vertex order contains the face's",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "A boundary occurrence read in the top is E(I_s ⊆ I) of a term over I_s (tiled presentation comm, realize_surjective); push its positions into the designated part (aec.tex 4770).",
+    "score": 45,
+    "tier": "T3",
+    "tierName": "medium"
    },
    "column": 1
   },
@@ -76849,6 +77097,36 @@
    "kind": "hard"
   },
   {
+   "from": "infra_12_2_id_agree",
+   "to": "infra_12_2_fw_ident",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_2_id_back",
+   "to": "infra_12_2_fw_ident",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_2_id_bridge",
+   "to": "infra_12_2_fw_ident",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_2_id_levels",
+   "to": "infra_12_2_fw_ident",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_2_id_query_in",
+   "to": "infra_12_2_fw_ident",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_2_id_query_out",
+   "to": "infra_12_2_fw_ident",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -77039,8 +77317,13 @@
   }
  ],
  "frontier": [
-  "infra_12_2_fw_ident",
   "infra_12_2_fw_realize",
+  "infra_12_2_id_agree",
+  "infra_12_2_id_back",
+  "infra_12_2_id_bridge",
+  "infra_12_2_id_levels",
+  "infra_12_2_id_query_in",
+  "infra_12_2_id_query_out",
   "infra_12_5_raw"
  ],
  "columnCount": 2

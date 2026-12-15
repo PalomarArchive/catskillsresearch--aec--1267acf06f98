@@ -1,0 +1,49 @@
+module
+
+public import AEC.Section12.OrderPlacementRel
+public import AEC.Section12.PlacedMatch
+public import AEC.Section11.TiledPresentation
+
+/-!
+- result: Theorem 12.2 (Exact geometric boundary lifting)
+- source: aec.tex:4782
+- step: (i5) two outputs with the placed comparison through a test size have the same natural diagram jointly with every boundary query of that size (they both have the joint K-diagram of the source tuple with the query).
+- excerpt: aec.tex 4782 "Choose the test size at least the bound from Lemma 12.5, including the old tuple as fixed data. Any two such outputs agree on that bound, so the lemma identifies their full placed comparisons."
+- note: stub (Dec 15), REPAIR OF STUB DECOMPOSITION: piece of `infra_12_2_fw_ident` (levels closed under the Lemma 12.5 bound `infra_12_2_id_levels`, the tiled order as Lemma 12.5's rationally tiled order `infra_12_2_id_bridge`, boundary occurrences as designated-part terms `infra_12_2_id_query_out`, designated-part terms as boundary occurrences `infra_12_2_id_query_in`, agreement of two outputs on a bounded query `infra_12_2_id_agree`, transfer of the prescribed value `infra_12_2_id_back`, and the assembly, which amalgamates the two enlargements over J and applies Lemma 12.5); no hypothesis beyond `infra_12_2_fw_ident`'s own, except the outputs of the earlier steps of the same proof.
+-/
+
+@[expose] public section
+
+namespace AEC
+section
+
+universe u
+
+set_option linter.unusedVariables false
+
+open FirstOrder Cardinal
+
+theorem infra_12_2_id_agree {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K]
+    {D : MinimalData K} (SD : StableDiagram K) (Tm : PointedOrderTemplate D) {n : ℕ}
+    {L : Set (Finset (Fin n))} {σ' : ActiveLabel L ↪ ℕ} (d : TiledOrders Tm.J₀ σ')
+    {X Y : GeometricSystem K n L} {PY : Y.IsPointed D} (h : PrescribedBoundaryIso K X Y)
+    (pY : TiledPresentation Tm d PY) (μ : Cardinal.{u}) {ζ : Type u}
+    (x : ζ → (X.vertex Finset.univ).carrier) {J₁ J₂ : Type u} [LinearOrder J₁] [Nonempty J₁]
+    [LinearOrder J₂] [Nonempty J₂] (incl₁ : d.Vertex Finset.univ ↪o J₁)
+    (incl₂ : d.Vertex Finset.univ ↪o J₂) (z₁ : ζ → SupportTerm Tm.E.lab Tm.E.arity J₁)
+    (z₂ : ζ → SupportTerm Tm.E.lab Tm.E.arity J₂) (κ : Cardinal.{u})
+    (h₁ : PlacedMatch SD h μ Tm.E incl₁ (pY.iso Finset.univ) x z₁ κ)
+    (h₂ : PlacedMatch SD h μ Tm.E incl₂ (pY.iso Finset.univ) x z₂ κ)
+    {γ : Type u} (occ : γ → Σ s : {s : Finset (Fin n) // s ≠ Finset.univ}, (X.vertex s.1).carrier)
+    (rq : γ → SupportTerm Tm.E.lab Tm.E.arity (d.Vertex Finset.univ))
+    (hrq : ∀ i, Tm.E.realize (rq i) = pY.iso Finset.univ
+      (Y.le (Finset.subset_univ _) (h.onFace (occ i).1.1 (occ i).1.2 (occ i).2)))
+    (hγ : #γ ≤ κ) (hlt : #(ζ ⊕ γ) < μ)
+    (hX : SD.t (#(ζ ⊕ γ) ⊔ aleph0) ≤ Model.card (X.vertex Finset.univ))
+    (hJ : SD.t (#(ζ ⊕ γ) ⊔ aleph0) ≤ Model.card (Tm.E.obj (d.Vertex Finset.univ))) :
+    Tm.E.NatDiagAll SD (Sum.elim z₁ (fun i => SupportTerm.along incl₁ (rq i)))
+      (Sum.elim z₂ (fun i => SupportTerm.along incl₂ (rq i))) := by
+  sorry
+
+end
+end AEC

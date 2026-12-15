@@ -9779,5 +9779,77 @@
   "score": 60,
   "tier": "T3",
   "tierName": "medium"
+ },
+ "infra_12_2_id_levels": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Eligible class above a cardinal closed under t and a two-argument cardinal bound (aec.tex 4728): a countable tower of suprema, as in infra_12_2_pad_levels.",
+  "score": 50,
+  "tier": "T3",
+  "tierName": "medium"
+ },
+ "infra_12_2_id_bridge": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Order isomorphism from the tiled datum's top order J0 + Σ_t (B_t + T_t) to Lemma 12.5's J0 + Σ_{i<m} (H_i × ℚ) (buffers and tiles as 2k labels in concatenation order), with each proper face's vertex order exactly a designated part (aec.tex 4770, 4726).",
+  "score": 85,
+  "tier": "T4",
+  "tierName": "hard"
+ },
+ "infra_12_2_id_query_out": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "A boundary occurrence read in the top is E(I_s ⊆ I) of a term over I_s (tiled presentation comm, realize_surjective); push its positions into the designated part (aec.tex 4770).",
+  "score": 45,
+  "tier": "T3",
+  "tierName": "medium"
+ },
+ "infra_12_2_id_query_in": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "A term of a designated part pulls back to a term over the face's vertex order; its value is the transport along h of a face element (aec.tex 4770, 4778).",
+  "score": 45,
+  "tier": "T3",
+  "tierName": "medium"
+ },
+ "infra_12_2_id_agree": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Both outputs have the joint K-diagram of the source tuple with the query: SD.symm/trans and Definition 4.4 by amalgamation, relevelled to every infinite bound (aec.tex 4782).",
+  "score": 35,
+  "tier": "T2",
+  "tierName": "easy"
+ },
+ "infra_12_2_id_back": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Natural diagram match with the second output plus its placed comparison gives the first output's placed comparison (SameNaturalDiagram.same, SD.trans; aec.tex 4782).",
+  "score": 30,
+  "tier": "T2",
+  "tierName": "easy"
  }
 }
