@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T16:48:25Z",
+ "updated": "2026-12-15T16:50:04Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 9,
- "doneCount": 1957,
+ "sorryCount": 8,
+ "doneCount": 1958,
  "counts": {
-  "open": 4,
+  "open": 3,
   "blocked": 5,
   "provisional": 37,
-  "done": 1957,
+  "done": 1958,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 4,
+  "open": 3,
   "blocked": 5,
   "provisional": 28,
-  "done": 1761,
+  "done": 1762,
   "idk": 0
  },
  "legend": {
@@ -45,7 +45,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_5_reduce",
+   "id": "infra_12_5_embed",
    "from": "open",
    "to": "done"
   }
@@ -54,7 +54,7 @@
   "open": {
    "T1": 1,
    "T2": 2,
-   "T3": 1,
+   "T3": 0,
    "T4": 0,
    "T5": 0
   },
@@ -20492,17 +20492,16 @@
    "file": "AEC/Section12/infra_12_5_embed.lean",
    "detail": "aec.tex 4744 \"If two valid vectors satisfy α_{i,u} ≤ β_{i,u} at every coordinate, embed the shorter ordinal interval into the longer one at each coordinate, and send each full rational fiber by the identity on its rational coordinate. Together with the identity on F, these maps give an order embedding of the two configurations, fixing the candidate supports and the old frozen data. Every old position stays in its tile\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 12.5 (Testing on rationally tiled parameter orders): coordinatewise domination of valid vectors gives a colour-preserving order embedding of the configurations fixing the frozen data: embed the shorter ordinal interval into the longer one and the identity on each rational fibre",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -20995,7 +20994,6 @@
     "infra_12_5_witness"
    ],
    "blockers": [
-    "infra_12_5_embed",
     "infra_12_5_witness"
    ],
    "difficulty": {
@@ -78114,7 +78112,6 @@
   }
  ],
  "frontier": [
-  "infra_12_5_embed",
   "infra_12_5_witness"
  ],
  "columnCount": 4
