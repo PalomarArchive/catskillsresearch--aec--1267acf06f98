@@ -1,7 +1,6 @@
 module
 
 public import AEC.Section8.Lemma82PointedGeneralSupport
-public import AEC.Section8.infra_82_prop75_baf_arbitrary
 
 /-!
 # Parent module (assemble + paper goals)

@@ -37,69 +37,6 @@ theorem OrderSaturated.mono {κ κ' : Cardinal.{u}} (hle : κ ≤ κ') {J : Type
     (h : OrderSaturated κ' J) : OrderSaturated κ J :=
   fun A B hA hB hAB => h A B (hA.trans_le hle) (hB.trans_le hle) hAB
 
-/-- **Extension through order saturation.**  If `J` is `κ`-order-saturated (`κ` infinite) and
-`H` is a well-order of size `< κ`, every order embedding of a subset of `H` into `J` extends
-to an order embedding of all of `H`: the recursion along `H` realizes, at each new position,
-the cut over the earlier images and the prescribed values. -/
-theorem extend_strictMono {κ : Cardinal.{u}} (hκ : aleph0 ≤ κ) {J H : Type u}
-    [LinearOrder J] [LinearOrder H] [WellFoundedLT H] (hJ : OrderSaturated κ J)
-    (hH : #H < κ) (D : Set H) (f : D → J) (hf : StrictMono f) :
-    ∃ g : H → J, StrictMono g ∧ ∀ d : D, g d = f d := by
-  classical
-  have hκ0 : (0 : Cardinal) < κ := aleph0_pos.trans_le hκ
-  have : Nonempty J := by
-    obtain ⟨x, -⟩ := hJ ∅ ∅ (by simpa using hκ0) (by simpa using hκ0) (by simp)
-    exact ⟨x⟩
-  let Good : ∀ h : H, (∀ h' : H, h' < h → J) → J → Prop := fun h prev x =>
-    (∀ h' (hh : h' < h), prev h' hh < x) ∧ (∀ d : D, (d : H) < h → f d < x) ∧
-      (∀ d : D, h < d → x < f d)
-  let step : ∀ h : H, (∀ h' : H, h' < h → J) → J := fun h prev =>
-    if hD : h ∈ D then f ⟨h, hD⟩
-    else if hx : ∃ x, Good h prev x then hx.choose else Classical.arbitrary J
-  let g : H → J := (wellFounded_lt (α := H)).fix step
-  have hg : ∀ h, g h = step h (fun h' _ => g h') := fun h =>
-    (wellFounded_lt (α := H)).fix_eq step h
-  have spec : ∀ h : H, (∀ h' < h, g h' < g h) ∧ (∀ d : D, (d : H) < h → f d < g h) ∧
-      (∀ d : D, h < d → g h < f d) ∧ (∀ hD : h ∈ D, g h = f ⟨h, hD⟩) := by
-    intro h
-    induction h using WellFoundedLT.induction with
-    | _ h ih =>
-      by_cases hD : h ∈ D
-      · have hgh : g h = f ⟨h, hD⟩ := by rw [hg]; simp [step, hD]
-        refine ⟨?_, ?_, ?_, fun _ => hgh⟩
-        · intro h' hh
-          rw [hgh]
-          exact (ih h' hh).2.2.1 ⟨h, hD⟩ hh
-        · intro d hd
-          rw [hgh]
-          exact hf (show d < ⟨h, hD⟩ from hd)
-        · intro d hd
-          rw [hgh]
-          exact hf (show (⟨h, hD⟩ : D) < d from hd)
-      · let A : Set J := Set.range (fun h' : Set.Iio h => g h'.1) ∪
-          Set.range (fun d : {d : D // (d : H) < h} => f d.1)
-        let B : Set J := Set.range (fun d : {d : D // h < (d : H)} => f d.1)
-        have hA : #A < κ := by
-          refine (mk_union_le _ _).trans_lt (add_lt_of_lt hκ ?_ ?_)
-          · exact mk_range_le.trans_lt ((mk_subtype_le _).trans_lt hH)
-          · exact mk_range_le.trans_lt
-              (((mk_subtype_le _).trans (mk_subtype_le _)).trans_lt hH)
-        have hB : #B < κ := mk_range_le.trans_lt
-          (((mk_subtype_le _).trans (mk_subtype_le _)).trans_lt hH)
-        have hAB : ∀ a ∈ A, ∀ b ∈ B, a < b := by
-          rintro a ha b ⟨d2, rfl⟩
-          rcases ha with ⟨h', rfl⟩ | ⟨d1, rfl⟩
-          · exact (ih h'.1 h'.2).2.2.1 d2.1 (lt_trans h'.2 d2.2)
-          · exact hf (Subtype.coe_lt_coe.mp (lt_trans d1.2 d2.2))
-        obtain ⟨x, hxA, hxB⟩ := hJ A B hA hB hAB
-        have hx : ∃ x, Good h (fun h' _ => g h') x :=
-          ⟨x, fun h' hh => hxA _ (Or.inl ⟨⟨h', hh⟩, rfl⟩),
-            fun d hd => hxA _ (Or.inr ⟨⟨d, hd⟩, rfl⟩), fun d hd => hxB _ ⟨⟨d, hd⟩, rfl⟩⟩
-        have hgh : g h = hx.choose := by rw [hg]; simp only [step, hD, hx, dite_true, dite_false]
-        have hspec := hx.choose_spec
-        rw [← hgh] at hspec
-        exact ⟨hspec.1, hspec.2.1, hspec.2.2, fun h => absurd h hD⟩
-  refine ⟨g, fun a b hab => (spec b).1 a hab, fun d => (spec d).2.2.2 d.2⟩
 
 /-- **Saturation of a lexicographic product with a complete well-order.**  If `I` is a
 well-order with a top element and `J₀` is `κ`-order-saturated, then `I ×ₗ J₀` is
@@ -548,64 +485,6 @@ theorem IsGap.mono {ν ν' : Cardinal.{u}} (hle : ν ≤ ν') {J : Type u} [Line
     (h : IsGap ν' A) : IsGap ν A :=
   ⟨h.1, fun S hS hc => h.2.1 S hS (hc.trans_le hle), fun S hS hc => h.2.2 S hS (hc.trans_le hle)⟩
 
-theorem IsGap.nonempty {ν : Cardinal.{u}} (hν : 0 < ν) {J : Type u} [LinearOrder J] {A : Set J}
-    (h : IsGap ν A) : A.Nonempty := by
-  obtain ⟨a, ha, -⟩ := h.2.1 ∅ (Set.empty_subset _) (by simpa using hν)
-  exact ⟨a, ha⟩
-
-theorem IsGap.compl_nonempty {ν : Cardinal.{u}} (hν : 0 < ν) {J : Type u} [LinearOrder J]
-    {A : Set J} (h : IsGap ν A) : Aᶜ.Nonempty := by
-  obtain ⟨a, ha, -⟩ := h.2.2 ∅ (Set.empty_subset _) (by simpa using hν)
-  exact ⟨a, ha⟩
-
-/-- **A `ν⁺`-order-saturated order has a `ν`-gap, for regular `ν`** (the genuine gap where Lemma 8.3
-inserts the strip).  Take a strictly increasing sequence `a : ν.ord.ToType → J` (the recursion of
-`extend_strictMono`, each step a cut over fewer than `ν` earlier points), and let `A` be the lower set
-it generates.  A set of fewer than `ν` points of `A` is bounded by some `a h₀`, since `ν` is regular
-(the index set has cofinality `ν`).  For fewer than `ν` points `S'` of `Aᶜ`, the cut
-`(range a, S')` has size at most `ν < ν⁺` and is realized by `x` with `a h < x < s'`; `x ∉ A` since the
-sequence has no last term.  Only saturation is used. -/
-theorem infra_83_exists_gap {ν : Cardinal.{u}} (hν : ν.IsRegular) {J : Type u} [LinearOrder J]
-    (hJ : OrderSaturated (Order.succ ν) J) : ∃ A : Set J, IsGap ν A := by
-  classical
-  have hν0 : ℵ₀ ≤ ν := hν.aleph0_le
-  have hsν : ν < Order.succ ν := Order.lt_succ_of_not_isMax (not_isMax ν)
-  haveI : WellFoundedLT ν.ord.ToType := inferInstance
-  obtain ⟨a, ha, -⟩ := extend_strictMono (κ := Order.succ ν) (hν0.trans hsν.le) hJ
-    (H := ν.ord.ToType) (by simpa using hsν) (∅ : Set ν.ord.ToType)
-    (fun d => (d.2.elim : J)) (fun x => x.2.elim)
-  have hcof : Order.cof ν.ord.ToType = ν := by
-    rw [Ordinal.cof_toType, hν.cof_ord]
-  have hbdd : ∀ S : Set ν.ord.ToType, #S < ν → ∃ h₀, ∀ s ∈ S, s < h₀ := by
-    intro S hS
-    by_contra hcon
-    push Not at hcon
-    have hcof' : IsCofinal S := fun x => by
-      obtain ⟨s, hs, hxs⟩ := hcon x
-      exact ⟨s, hs, hxs⟩
-    have := Order.cof_le hcof'
-    rw [hcof] at this
-    exact absurd this (not_le.2 hS)
-  set A : Set J := {x | ∃ h, x ≤ a h} with hA
-  have hAout : ∀ x, x ∉ A ↔ ∀ h, a h < x := fun x => by
-    simp only [hA, Set.mem_ofPred_eq, not_exists, not_le]
-  refine ⟨A, ?_, ?_, ?_⟩
-  · intro x y hxy ⟨h, hy⟩
-    exact ⟨h, hxy.trans hy⟩
-  · intro S hSA hS
-    choose h hh using fun s : S => hSA s.2
-    have hr : #(Set.range h) ≤ #S := Cardinal.mk_range_le
-    obtain ⟨h₀, hh₀⟩ := hbdd (Set.range h) (hr.trans_lt hS)
-    exact ⟨a h₀, ⟨h₀, le_rfl⟩, fun s hs =>
-      (hh ⟨s, hs⟩).trans_lt (ha (hh₀ _ ⟨⟨s, hs⟩, rfl⟩))⟩
-  · intro S hSA hS
-    have hrange : #(Set.range a) ≤ ν := by
-      simpa using Cardinal.mk_range_le (f := a)
-    obtain ⟨x, hx1, hx2⟩ := hJ (Set.range a) S (hrange.trans_lt hsν) (hS.trans hsν)
-      (by
-        rintro _ ⟨h, rfl⟩ s hs
-        exact (hAout s).1 (hSA hs) h)
-    refine ⟨x, (hAout x).2 fun h => hx1 _ ⟨h, rfl⟩, hx2⟩
 
 end OrderSat83
 end AEC

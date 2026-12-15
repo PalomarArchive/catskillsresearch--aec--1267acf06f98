@@ -2,12 +2,13 @@ module
 
 public import AEC.Section8.Lemma84Layout
 public import AEC.Section8.infra_84_layout_type_general
-public import AEC.Section8.infra_84_local_real_general
-public import AEC.Section8.infra_84_placed_general
-public import AEC.Section8.infra_84_layout_bound_general
 public import AEC.Section7.infra_72_testing_tail
 public import AEC.Section8.infra_84_questioned_C_factor_general
 public import AEC.Section8.infra_84_questioned_bounded_separation_general
+public import AEC.Section5.PackageClauses
+public import AEC.Section5.NamedWorkingScheme
+public import AEC.Section6.General615
+public import AEC.Section8.Lemma84Route
 
 /-!
 - result: Lemma 8.4 (Testing beside an isolated small upper object)

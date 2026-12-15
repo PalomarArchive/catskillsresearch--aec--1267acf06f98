@@ -49,11 +49,6 @@ def RemoveArityLevels83 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
       AllDominated f hf p.idx b ∧ SameGaloisType p (asTuple f hf b) (Equiv.refl _) (Equiv.refl _)) ∧
   (∀ μ (hμ : μ ∈ W.eligible), μ ∈ T → GaloisTransAt83 W μ hμ)
 
-theorem RemoveArityLevels83.mono {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    {W : WorkingScheme K S} {P : StationaryPrescription K S W} {T R : Set Cardinal.{u}}
-    (h : RemoveArityLevels83 W P T) (hRT : R ⊆ T) : RemoveArityLevels83 W P R :=
-  ⟨fun μ hμ => h.1 μ (hRT hμ), fun μ hμ hμR => h.2.1 μ hμ (hRT hμR),
-    fun μ hμ hμR => h.2.2 μ hμ (hRT hμR)⟩
 
 /-- The arity-removal levels inside any eligible subclass: the finite-realization class
 (`infra_82_finite_realization`), Galois transitivity (`infra_79s_galois_trans`) and countable

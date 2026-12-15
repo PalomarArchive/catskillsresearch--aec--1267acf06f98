@@ -35,37 +35,6 @@ def lsW (K : AbstractElementaryClass.{u}) : Language.{u, u} where
 /-- The expanded language `τ(K) + lsW K`. -/
 abbrev lsLang (K : AbstractElementaryClass.{u}) : Language.{u, u} := K.τ.sum (lsW K)
 
-/-- Code a witness symbol by its arity and index. -/
-def lsWCode : (lsW K).Symbols → ULift.{u} ℕ × Enum K
-  | Sum.inl ⟨0, f⟩ => PEmpty.elim f
-  | Sum.inl ⟨n + 1, η⟩ => (ULift.up n, η)
-  | Sum.inr ⟨_, r⟩ => PEmpty.elim r
-
-theorem lsWCode_injective : Function.Injective (lsWCode (K := K)) := by
-  rintro (⟨_ | n, f⟩ | ⟨_, r⟩) (⟨_ | m, g⟩ | ⟨_, r'⟩) h
-  all_goals first
-    | exact PEmpty.elim f
-    | exact PEmpty.elim g
-    | exact PEmpty.elim r
-    | exact PEmpty.elim r'
-    | skip
-  simp only [lsWCode, Prod.mk.injEq, ULift.up.injEq] at h
-  obtain ⟨rfl, rfl⟩ := h
-  rfl
-
-/-- **The witness language has at most `LS(K)` symbols.** -/
-theorem lsW_card_le : (lsW K).card ≤ ls K := by
-  have hall : aleph0 ≤ ls K := (isLSBound_ls K).1
-  calc (lsW K).card ≤ #(ULift.{u} ℕ × Enum K) := mk_le_of_injective lsWCode_injective
-    _ = aleph0 * ls K := by rw [mk_prod, enum_card]; simp
-    _ = ls K := aleph0_mul_eq hall
-
-/-- **The expanded language has at most `LS(K)` symbols.** -/
-theorem lsLang_card_le : (lsLang K).card ≤ ls K := by
-  have hall : aleph0 ≤ ls K := (isLSBound_ls K).1
-  have hτ : K.τ.card ≤ ls K := le_trans le_self_add (isLSBound_ls K).2.1
-  rw [Language.card_sum, lift_id, lift_id]
-  exact (add_le_add hτ lsW_card_le).trans (by rw [add_eq_max hall, max_self])
 
 section Pull
 
@@ -241,33 +210,6 @@ def LSClosed (N : Type u) [(lsLang K).Structure N] : Prop :=
     ∀ A : (lsLang K).Substructure N, (A : Set N).Nonempty →
       K.Strong (redEmb (lsInl K) A.subtype)
 
-/-- The witness expansion of `M ∈ K`. -/
-@[instance_reducible]
-noncomputable def lsStr {M : Model K.τ} (hM : K.Mem M) [DecidableEq M.carrier] :
-    (lsLang K).Structure M.carrier :=
-  @Language.sumStructure _ _ _ M.str (witStr (chosenHull hM))
-
-/-- The witness expansion expands `M`: its `τ(K)`-reduct is `M`. -/
-theorem lsStr_reduct {M : Model K.τ} (hM : K.Mem M) [DecidableEq M.carrier] :
-    @LHom.reduct _ _ (lsInl K) M.carrier (lsStr hM) = M.str := rfl
-
-/-- **Lemma 8.3 (LS witness expansion).**  Every `M ∈ K` has an expansion by `LS(K)`-many
-functions of each positive arity in which every nonempty substructure has a strong reduct. -/
-theorem exists_ls_expansion (M : Model K.τ) (hM : K.Mem M) :
-    ∃ str : (lsLang K).Structure M.carrier,
-      @LHom.reduct _ _ (lsInl K) M.carrier str = M.str ∧ @LSClosed K M.carrier str := by
-  classical
-  refine ⟨lsStr hM, rfl, hM, fun A hA => ?_⟩
-  let _ := lsStr hM
-  have : Nonempty (red (lsInl K) A).carrier := hA.to_subtype
-  refine strong_of_witness_closed (chosenHull hM) (A := red (lsInl K) A) (redEmb (lsInl K) A.subtype)
-    fun n η x => ?_
-  exact ⟨⟨_, A.fun_mem (Sum.inr η : (lsLang K).Functions (n + 1)) (fun i => (x i).1)
-    (fun i => (x i).2)⟩, rfl⟩
-
-/-- In LS-closed expansions the term hull of every nonempty finite tuple has strong reduct. -/
-theorem hullStrong_lsClosed : HullStrong (lsInl K) (fun N _ => LSClosed (K := K) N) :=
-  hullStrong_of_substructures (lsInl K) fun _ _ h A hA => h.2 A hA
 
 end Expansion
 

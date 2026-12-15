@@ -7,12 +7,13 @@ public import AEC.Section5.Results
 public import AEC.Section5.TermTemplate
 public import AEC.Section6.Results
 public import AEC.Section5.SingleModelScheme
-public import AEC.Section8.ReflectSingle
 public import AEC.Section8.Lemma82Steps
 public import AEC.Section8.Lemma83Steps
 public import AEC.Section8.Lemma84Steps
-public import AEC.Section8.Lemma85Steps
 public import AEC.Section8.Theorem86Steps
+public import AEC.Section7.RetractionPair
+public import AEC.Section7.Results
+public import AEC.Section7.Lemma72Mixed
 
 @[expose] public section
 
@@ -25,42 +26,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-/-- **Lemma 8.2(5), mixed-level comparison (clause data).** English: comparisons of bounded pair
-tuples are preserved and reflected when two pairs at one common small level map to two pairs at a
-common larger eligible level. -/
-def Lemma82MixedReflection {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (P : StationaryPrescription K S W) : Prop :=
-  ∃ T, ∃ _hT : Tail W.eligible T,
-    ∀ (M₁ M₂ N₁ N₂ : MarkedPair K S W P)
-      (f₁ : MarkedArrow K S W P M₁ N₁) (f₂ : MarkedArrow K S W P M₂ N₂),
-      M₁.μ ∈ T → M₁.μ = M₂.μ → N₁.μ ∈ T → N₁.μ = N₂.μ → M₁.μ < N₁.μ →
-      ∀ {ι : Type u} (t₁ : ι → Occurrence K S (W.asSystem M₁.hμ M₁.Y))
-        (t₂ : ι → Occurrence K S (W.asSystem M₂.hμ M₂.Y)), #ι < M₁.μ →
-        ∀ σ : M₁.bIdx ≃ M₂.bIdx,
-        (PairOrbitEq M₁ M₂ σ t₁ t₂ ↔
-          PairOrbitEq N₁ N₂ (f₁.markMap.symm.trans (σ.trans f₂.markMap))
-            (fun i => f₁.onY.mapOcc (t₁ i)) (fun i => f₂.onY.mapOcc (t₂ i)))
-
-class HasLemma82MixedReflection {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (P : StationaryPrescription K S W) : Prop where
-  holds : Lemma82MixedReflection W P
-
-/-- **Lemma 8.2(5), mixed-level comparison (general scheme).** From a `HasLemma82MixedReflection`
-instance. -/
-theorem infra_82_mixed_reflection_generic {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    [HasLemma82MixedReflection W P] : Lemma82MixedReflection W P :=
-  HasLemma82MixedReflection.holds
-
-/-- **Lemma 8.2(5), mixed-level comparison.** English: comparisons of bounded pair tuples are
-preserved and reflected across a level jump. Proved for `W := P.scheme` by mixed saturation,
-small-level diagram homogeneity, and the pair isomorphism test (`infra_82_comparison_single`; the
-`DiagramEq` proof route of Lemma 8.2 l.34, not cross-level `both_off` Galois transport). -/
-theorem infra_82_mixed_reflection {K : AbstractElementaryClass.{u}}
-    (P : SingleModelData K) (Pr : StationaryPrescription K oneVertexShape P.scheme)
-    (hiso : Pr.CommutesWithIso) (hTA : Pr.TiedAlong) :
-    Lemma82MixedReflection P.scheme Pr :=
-  infra_82_comparison_single P Pr hiso hTA
 
 /-- **The conclusion of Lemma 8.3** (restated cycle 101 to the English; stated once, used by
 `lemma_8_3` and by the single-scheme tip `infra_83_lemma_8_3_full_single`). English: "There is a
@@ -120,58 +85,6 @@ def Lemma83Conclusion {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
             (∀ v, Function.Bijective (arr.onX.onVertex v)) ∧
             ∀ v, Function.Bijective (arr.onY.onVertex v))
 
-/-- **`Lemma83Conclusion` with the tail recorded inside `R`.** The same statement, together with
-`T ⊆ R`; the single-scheme proofs build the tail inside `infra_615_closed P` (`infra_83_closed_tail`),
-which Lemma 8.4 needs. -/
-def Lemma83ConclusionIn {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (P : StationaryPrescription K S W) (R : Set Cardinal.{u}) : Prop :=
-  ∃ F : TermTemplate K S.doubled, ∃ T, ∃ _hT : Tail W.eligible T,
-    ∃ val : (I : Type u) → [LinearOrder I] → [WellFoundedLT I] → [Nonempty I] →
-        #I ∈ T → MarkedPair K S W P,
-    ∃ eX : (I : Type u) → [LinearOrder I] → [WellFoundedLT I] → [Nonempty I] →
-        (hI : #I ∈ T) → ∀ v, ((F.present I).obj (Sum.inl v)).carrier ≃[K.τ]
-          ((W.asSystem (val I hI).hμ (val I hI).X).obj v).carrier,
-    ∃ eY : (I : Type u) → [LinearOrder I] → [WellFoundedLT I] → [Nonempty I] →
-        (hI : #I ∈ T) → ∀ v, ((F.present I).obj (Sum.inr v)).carrier ≃[K.τ]
-          ((W.asSystem (val I hI).hμ (val I hI).Y).obj v).carrier,
-      -- the tail lies in `R` (the proofs build it inside `infra_78_closedTail ∩ infra_615_closed`)
-      T ⊆ R ∧
-      -- (1) the values are the marked pairs (edge and specified maps carried over)
-      (∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T),
-        (val I hI).μ = #I ∧
-        (∀ v x, (val I hI).incl.onVertex v (eX I hI v x) =
-          eY I hI v ((F.present I).edge
-            (show S.doubled.specified (Sum.inl v) (Sum.inr v) from rfl) x)) ∧
-        (∀ i j (h : S.specified i j) x,
-          (W.asSystem (val I hI).hμ (val I hI).X).edge h (eX I hI i x) =
-            eX I hI j ((F.present I).edge
-              (show S.doubled.specified (Sum.inl i) (Sum.inl j) from h) x)) ∧
-        (∀ i j (h : S.specified i j) x,
-          (W.asSystem (val I hI).hμ (val I hI).Y).edge h (eY I hI i x) =
-            eY I hI j ((F.present I).edge
-              (show S.doubled.specified (Sum.inr i) (Sum.inr j) from h) x))) ∧
-      -- (2) order embeddings give marked arrows, equal to `F^b(f)` under the presentations
-      (∀ (I J : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I]
-          [LinearOrder J] [WellFoundedLT J] [Nonempty J] (f : I ↪o J)
-          (hI : #I ∈ T) (hJ : #J ∈ T),
-        ∃ arr : MarkedArrow K S W P (val I hI) (val J hJ),
-          (∀ v x, arr.onX.onVertex v (eX I hI v x) =
-            eX J hJ v ((F.onOrder f).onVertex (Sum.inl v) x)) ∧
-          (∀ v x, arr.onY.onVertex v (eY I hI v x) =
-            eY J hJ v ((F.onOrder f).onVertex (Sum.inr v) x))) ∧
-      -- (3) every marked pair at a tail level is isomorphic, as a marked pair, to a value
-      (∀ M : MarkedPair K S W P, M.μ ∈ T →
-        ∃ (I : Type u) (_ : LinearOrder I) (_ : WellFoundedLT I) (_ : Nonempty I)
-          (hI : #I ∈ T), #I = M.μ ∧
-          ∃ arr : MarkedArrow K S W P M (val I hI),
-            (∀ v, Function.Bijective (arr.onX.onVertex v)) ∧
-            ∀ v, Function.Bijective (arr.onY.onVertex v))
-
-theorem Lemma83ConclusionIn.toConclusion {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    {W : WorkingScheme K S} {P : StationaryPrescription K S W} {R : Set Cardinal.{u}}
-    (h : Lemma83ConclusionIn W P R) : Lemma83Conclusion W P := by
-  obtain ⟨F, T, hT, val, eX, eY, -, h1, h2, h3⟩ := h
-  exact ⟨F, T, hT, val, eX, eY, h1, h2, h3⟩
 
 /-- Two-part testing on a specified class of levels. -/
 def Lemma84TestingOn {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}

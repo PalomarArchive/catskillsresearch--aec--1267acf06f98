@@ -262,7 +262,6 @@ theorem gSystemImage_trans {I J P : Type u} [LinearOrder I] [LinearOrder J] [Lin
     exact ⟨y, hy, rfl⟩
 
 
-
 theorem gSystemComponent_apply {I J : Type u} [LinearOrder I] [LinearOrder J] [Nonempty I]
     [Nonempty J] (f : I ↪o J) (s : (F.system I).ι)
     (x : ((F.system I).obj s).carrier) :
@@ -373,15 +372,6 @@ theorem limMap_canon (I : Type u) [LinearOrder I] [Nonempty I] (s : (F.system I)
     (η.cocone_strong I) (fun h => η.cocone_compat I h))).2 s
 
 
-/-- A componentwise surjective (hence bijective) `PiecesHom` induces bijective maps of the EM
-values. -/
-theorem limMap_bijective (I : Type u) [LinearOrder I] [Nonempty I]
-    (h : ∀ k, Function.Surjective (η.app k)) : Function.Bijective (η.limMap I) := by
-  refine ⟨(η.limMap I).injective, fun y => ?_⟩
-  obtain ⟨s, z, rfl⟩ := (G.limit I).joint y
-  obtain ⟨x, rfl⟩ := h _ z
-  exact ⟨(F.limit I).canon s x, congrFun (congrArg (⇑) (η.limMap_canon I s)) x⟩
-
 /-- The induced maps are natural in the index order: `η_J ∘ F(f) = G(f) ∘ η_I`. -/
 theorem limMap_natural {I J : Type u} [LinearOrder I] [LinearOrder J] [Nonempty I] [Nonempty J]
     (f : I ↪o J) :
@@ -404,19 +394,6 @@ theorem limMap_natural {I J : Type u} [LinearOrder I] [LinearOrder J] [Nonempty 
 
 end PiecesHom
 
-/-- Section 2's pieces form a `FinPieces` functor; `F.system` is then Section 2's `emSystem`. -/
-noncomputable def section2Pieces (K : AbstractElementaryClass.{u}) [ArbitrarilyLarge K] :
-    FinPieces K where
-  obj k := pieceSucc (K := K) k
-  mem k := pieceSucc_mem k
-  map e := arityMapSucc (K := K) e
-  map_refl k := arityMapSucc_refl k
-  map_trans e f := arityMapSucc_trans e f
-  strong e := arityMapSucc_strong e
-
-theorem section2Pieces_system (K : AbstractElementaryClass.{u}) [ArbitrarilyLarge K]
-    (I : Type u) [LinearOrder I] [Nonempty I] :
-    (section2Pieces K).system I = emSystem (K := K) I := rfl
 
 end EM83
 end AEC

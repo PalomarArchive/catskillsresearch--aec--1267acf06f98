@@ -1,10 +1,12 @@
 module
 
 public import AEC.Section8.ComponentwiseIso
-public import AEC.Section8.MarkedPairExistsGeneral
 public import AEC.Section5.Results
 public import AEC.Section7.Results
 public import AEC.Section7.infra_75_iso_arbitrary
+public import AEC.Section8.MarkedPair
+public import AEC.Section7.GeneralIsolation
+public import AEC.Section6.Results
 
 @[expose] public section
 
@@ -311,107 +313,6 @@ theorem infra_82_pointed_necessity {K : AbstractElementaryClass.{u}} {S : System
       · exact hmap i
       · exact arr.preserves_mark j
 
-/-- Path A: Prop 7.5 clause-2 iso via `infra_75_iso` (every eligible level). -/
-theorem infra_82_prop75_iso_pathA {K : AbstractElementaryClass.{u}}
-    (P₀ : SingleModelData K)
-    (P : StationaryPrescription K oneVertexShape P₀.scheme)
-    (_hpack : IsWorkingPackage P₀.scheme) {DD : DistinguishedData P₀.scheme} (_harr : Section8Arrows P₀.scheme DD)
-    (_hiso : P.CommutesWithIso)
-    {μ : Cardinal.{u}} {hμ : μ ∈ P₀.eligible}
-    {X Y Y₂ : P₀.scheme.Object μ hμ}
-    (incl : SystemArrow K oneVertexShape (P₀.scheme.asSystem hμ X)
-      (P₀.scheme.asSystem hμ Y))
-    (hincl : P₀.scheme.permitted (X := X) (Y := Y) incl)
-    (incl₂ : SystemArrow K oneVertexShape (P₀.scheme.asSystem hμ X)
-      (P₀.scheme.asSystem hμ Y₂))
-    (hincl₂ : P₀.scheme.permitted (X := X) (Y := Y₂) incl₂)
-    {bIdx : Type u}
-    (b : bIdx → Occurrence K oneVertexShape (P₀.scheme.asSystem hμ Y))
-    (b₂ : bIdx → Occurrence K oneVertexShape (P₀.scheme.asSystem hμ Y₂))
-    (hb : #bIdx < μ)
-    (hAll : AllDominated incl hincl bIdx b)
-    (hAll₂ : AllDominated incl₂ hincl₂ bIdx b₂)
-    (hGal : SameGaloisType (asTuple incl hincl b) (asTuple incl₂ hincl₂ b₂)
-      (Equiv.refl bIdx) (Equiv.refl bIdx)) :
-    ∃ φ : SystemArrow K oneVertexShape (P₀.scheme.asSystem hμ Y)
-      (P₀.scheme.asSystem hμ Y₂),
-      P₀.scheme.IsStructIso (X := Y) (Y := Y₂) φ ∧
-      SystemArrow.comp incl φ = incl₂ ∧
-      ∀ i, φ.mapOcc (b i) = b₂ i := by
-  obtain ⟨φ, hφ, hc, hv⟩ :=
-    infra_75_iso hμ X Y Y₂ incl hincl incl₂ hincl₂ b b₂ hb hAll hAll₂ hGal
-  refine ⟨φ, hφ, hc, fun i => ?_⟩
-  refine Sigma.ext ?_ (heq_of_eq (hv i))
-  exact Subsingleton.elim _ _
-
-/-- Prop 7.5 clause-2 iso for the Path A working scheme (Lean’s Prop 7.5 engine).
-Same scope as `general_75_iso` / `infra_75_iso`: one-vertex `SingleModelData` schemes.
-Arbitrary-shape schemes: paper leaf `infra_75_iso_arbitrary`. -/
-theorem infra_82_prop75_iso_general {K : AbstractElementaryClass.{u}}
-    (P₀ : SingleModelData K)
-    (P : StationaryPrescription K oneVertexShape P₀.scheme)
-    (hpack : IsWorkingPackage P₀.scheme) {DD : DistinguishedData P₀.scheme} (harr : Section8Arrows P₀.scheme DD)
-    (hiso : P.CommutesWithIso)
-    {μ : Cardinal.{u}} {hμ : μ ∈ P₀.eligible}
-    {X Y Y₂ : P₀.scheme.Object μ hμ}
-    (incl : SystemArrow K oneVertexShape (P₀.scheme.asSystem hμ X)
-      (P₀.scheme.asSystem hμ Y))
-    (hincl : P₀.scheme.permitted (X := X) (Y := Y) incl)
-    (incl₂ : SystemArrow K oneVertexShape (P₀.scheme.asSystem hμ X)
-      (P₀.scheme.asSystem hμ Y₂))
-    (hincl₂ : P₀.scheme.permitted (X := X) (Y := Y₂) incl₂)
-    {bIdx : Type u}
-    (b : bIdx → Occurrence K oneVertexShape (P₀.scheme.asSystem hμ Y))
-    (b₂ : bIdx → Occurrence K oneVertexShape (P₀.scheme.asSystem hμ Y₂))
-    (hb : #bIdx < μ)
-    (hAll : AllDominated incl hincl bIdx b)
-    (hAll₂ : AllDominated incl₂ hincl₂ bIdx b₂)
-    (hGal : SameGaloisType (asTuple incl hincl b) (asTuple incl₂ hincl₂ b₂)
-      (Equiv.refl bIdx) (Equiv.refl bIdx)) :
-    ∃ φ : SystemArrow K oneVertexShape (P₀.scheme.asSystem hμ Y)
-      (P₀.scheme.asSystem hμ Y₂),
-      P₀.scheme.IsStructIso (X := Y) (Y := Y₂) φ ∧
-      SystemArrow.comp incl φ = incl₂ ∧
-      ∀ i, φ.mapOcc (b i) = b₂ i :=
-  infra_82_prop75_iso_pathA P₀ P hpack harr hiso incl hincl incl₂ hincl₂ b b₂
-    hb hAll hAll₂ hGal
-
-/-- Section 8 packaging around Prop 7.5(2): empty shape via `diagram_iso`; nonempty
-uses a per-level clause-2 hyp (first conjunct of `infra_75_iso_arbitrary` on a closed
-tail). Stationary-prescription / Section 8 arrow law are not part of Prop 7.5. -/
-theorem infra_82_prop75_iso_arbitrary {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}} (W : WorkingScheme K S)
-    {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
-    {X Y Y₂ : W.Object μ hμ}
-    (incl : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y))
-    (incl₂ : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y₂))
-    {bIdx : Type u}
-    (b : bIdx → Occurrence K S (W.asSystem hμ Y))
-    (b₂ : bIdx → Occurrence K S (W.asSystem hμ Y₂))
-    (hbaf : Nonempty S.Vertex →
-      ∃ φ : SystemArrow K S (W.asSystem hμ Y) (W.asSystem hμ Y₂),
-        W.IsStructIso (X := Y) (Y := Y₂) φ ∧
-        SystemArrow.comp incl φ = incl₂ ∧
-        ∀ i, φ.mapOcc (b i) = b₂ i) :
-    ∃ φ : SystemArrow K S (W.asSystem hμ Y) (W.asSystem hμ Y₂),
-      W.IsStructIso (X := Y) (Y := Y₂) φ ∧
-      SystemArrow.comp incl φ = incl₂ ∧
-      ∀ i, φ.mapOcc (b i) = b₂ i := by
-  by_cases hv : Nonempty S.Vertex
-  · exact hbaf hv
-  · let φ : SystemArrow K S (W.asSystem hμ Y) (W.asSystem hμ Y₂) :=
-      ⟨fun v => (hv ⟨v⟩).elim, fun v => (hv ⟨v⟩).elim, fun {i} _ _ => (hv ⟨i⟩).elim⟩
-    have hφ : W.IsStructIso (X := Y) (Y := Y₂) φ := by
-      have hz : #(PEmpty.{u + 1}) < μ := by
-        rw [Cardinal.mk_eq_zero]
-        exact Cardinal.aleph0_pos.trans_le (W.eligible_infinite μ hμ)
-      obtain ⟨ψ, hψ, -⟩ :=
-        (W.diagram_iso Y Y₂ (fun i : PEmpty.{u + 1} => i.elim)
-          (fun i : PEmpty.{u + 1} => i.elim) hz).1 (W.diagram_empty Y Y₂)
-      have hEq : φ = ψ := SystemArrow.ext fun v => (hv ⟨v⟩).elim
-      exact hEq ▸ hψ
-    refine ⟨φ, hφ, SystemArrow.ext fun v => (hv ⟨v⟩).elim,
-      fun i => (hv ⟨(b i).1⟩).elim⟩
 
 /-- Sufficiency half of the pointed pair-isomorphism test (← direction).
 Takes the mark-retention half of Prop 7.5(2) at the pair level (`h75`, from the
@@ -504,19 +405,6 @@ theorem infra_82_pointed_sufficiency_general {K : AbstractElementaryClass.{u}}
     refine ⟨⟨e, φ, he, hφPerm, hcomm, σ, hmark⟩, rfl, rfl,
       fun v => (hv ⟨v⟩).elim, hmap⟩
 
-/-- Empty / base-valued prescriptions yield marked pairs at every eligible level. -/
-theorem infra_82_exists_of_empty_mark {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (hempty : ∀ μ (hμ : μ ∈ W.eligible) (X : W.Object μ hμ), IsEmpty (P.assign hμ X).idx) :
-    ∃ T, ∃ hT : Tail W.eligible T,
-      ∀ μ (hμ : μ ∈ T) (X : W.Object μ (Tail.mem hT hμ)),
-        ∃ M : MarkedPair K S W P, M.μ = μ ∧
-          ∃ e : SystemArrow K S (W.asSystem _ X) (W.asSystem _ M.X),
-            W.permitted (X := X) (Y := M.X) e ∧ ∀ v, Function.Bijective (e.onVertex v) := by
-  let hT : Tail W.eligible W.eligible := ⟨fun _ h => h, W.eligible_unbounded⟩
-  refine ⟨W.eligible, hT, fun μ hμ X => ?_⟩
-  exact infra_82_marked_pair_of_base_values W P (Tail.mem hT hμ) X
-    fun i => (hempty μ (Tail.mem hT hμ) X).elim i
 
 /-- Glue `SameGaloisType t p` through an `exists_level_copy`-style witness of `p`, whose left
 host-map is `refl` on `p.host` and whose right host-map `hj : Y → p.host` satisfies
@@ -584,19 +472,6 @@ theorem infra_82_level_copy_witness {K : AbstractElementaryClass.{u}} {S : Syste
     refine ⟨A, f, hf, b, p.incl, p.incl_arrow, fun w => (hv ⟨w⟩).elim,
       fun i => (hv ⟨(p.val i).1⟩).elim⟩
 
-/-- Transport a Galois equality into `p` along a same-level copy of `p`. -/
-theorem infra_82_sgt_after_level_copy {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    {W : WorkingScheme K S} (hdown : HasMixedDownward W)
-    {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {A : W.Object μ hμ}
-    {t : TupleOver K S W hμ A} {p : TupleOver K S W hμ A} {ι : Type u}
-    {e1 : t.idx ≃ ι} {e2 : p.idx ≃ ι}
-    (h : SameGaloisType t p e1 e2) (hp : #p.idx ≤ μ) :
-    ∃ (Y : W.Object μ hμ) (f : SystemArrow K S (W.asSystem hμ A) (W.asSystem hμ Y))
-      (hf : W.permitted (X := A) (Y := Y) f)
-      (b : p.idx → Occurrence K S (W.asSystem hμ Y)),
-      SameGaloisType t (asTuple f hf b) e1 e2 := by
-  obtain ⟨Y, f, hf, b, hj, hhj, hcomm, hval⟩ := infra_82_level_copy_witness hdown p hp
-  exact ⟨Y, f, hf, b, infra_82_sgt_trans_level_copy h Y f hf b hj hhj hcomm hval⟩
 
 /-- Finite index of a stationary prescription (via `arity`). -/
 theorem infra_82_assign_idx_le {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}

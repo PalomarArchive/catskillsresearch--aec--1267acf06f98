@@ -1,11 +1,15 @@
 module
 
 public import AEC.Section8.ComponentwiseIso
-public import AEC.Section8.ReflectSingle
 public import AEC.Section8.Lemma82PointedGeneral
-public import AEC.Section8.MarkedPairExistsGeneral
 public import AEC.Section5.Results
 public import AEC.Section7.GeneralPackage
+public import AEC.Section8.MarkedPair
+public import AEC.Section7.RetractionPair
+public import AEC.Section7.Results
+public import AEC.Section7.Lemma72Mixed
+public import AEC.Section7.GeneralIsolation
+public import AEC.Section6.Results
 
 /-!
 # Lemma 8.2 English proof-step stubs

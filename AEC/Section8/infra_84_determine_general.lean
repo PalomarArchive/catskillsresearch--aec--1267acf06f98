@@ -3,8 +3,9 @@ module
 public import AEC.Section8.Lemma84Layout
 public import AEC.Section8.infra_84_tail
 public import AEC.Section8.infra_84_small_witness_general
-public import AEC.Section8.infra_84_layout_bound_general
 public import AEC.Section8.infra_84_thin_scheme_general
+public import AEC.Section7.infra_72_testing_tail
+public import AEC.Section8.Lemma84Route
 
 /-!
 - result: Lemma 8.4 (Testing beside an isolated small upper object)

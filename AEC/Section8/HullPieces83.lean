@@ -172,27 +172,6 @@ theorem hullMap_comp {P : Type u} [L.Structure P] {ι'' : Type} {v'' : ι'' → 
 
 end HullMap
 
-/-- **Witnesses of the coherent types.**  Every extracted type is realized by an injective
-tuple in an admitted structure. -/
-theorem tp_witness {P : ∀ (M : Type u) [L.Structure M], Prop}
-    {c : (m : ℕ) → 0 < m → TpColor L m}
-    (hc : ∀ (n : ℕ) (κ : Cardinal.{u}), Joint (TpSample P) n c κ) {m : ℕ} (hm : 0 < m) :
-    ∃ (M : Type u) (_ : L.Structure M), P M ∧ ∃ v : Fin m → M, Function.Injective v ∧
-      tpCode v = c m hm := by
-  obtain ⟨S, ⟨M, inst, hP, base, hinj, hcol⟩, hκ, hhom⟩ := hc m (m : Cardinal.{u})
-  obtain ⟨s, hs⟩ : ∃ s : Finset S.α, s.card = m := by
-    obtain ⟨t, ht⟩ := Cardinal.le_mk_iff_exists_set.mp hκ
-    have hfin : t.Finite :=
-      Cardinal.lt_aleph0_iff_set_finite.mp (by rw [ht]; exact Cardinal.natCast_lt_aleph0)
-    refine ⟨hfin.toFinset, ?_⟩
-    have h1 : #(↥(hfin.toFinset : Set S.α)) = (hfin.toFinset.card : Cardinal) :=
-      Cardinal.mk_coe_finset
-    rw [Set.Finite.coe_toFinset, ht] at h1
-    exact_mod_cast h1.symm
-  refine ⟨M, inst, hP, fun i => base (s.orderEmbOfFin hs i),
-    hinj.comp (s.orderEmbOfFin hs).injective, ?_⟩
-  rw [← hcol m s hs]
-  exact hhom m hm le_rfl s hs
 
 /-- A realization of a type by an injective tuple in an admitted structure. -/
 structure TpWit (P : ∀ (M : Type u) [L.Structure M], Prop) {m : ℕ} (c : TpColor L m) where
@@ -209,67 +188,11 @@ section Pieces
 
 variable {P : ∀ (M : Type u) [L.Structure M], Prop} {c : (m : ℕ) → 0 < m → TpColor L m}
 
-theorem tpWit_nonempty (hc : ∀ (n : ℕ) (κ : Cardinal.{u}), Joint (TpSample P) n c κ)
-    {m : ℕ} (hm : 0 < m) : Nonempty (TpWit P (c m hm)) := by
-  obtain ⟨M, inst, hP, v, hv, htp⟩ := tp_witness hc hm
-  exact ⟨⟨M, inst, hP, v, hv, htp⟩⟩
-
-/-- The chosen witness at arity `k + 1`. -/
-noncomputable def wit (hc : ∀ (n : ℕ) (κ : Cardinal.{u}), Joint (TpSample P) n c κ) (k : ℕ) :
-    TpWit P (c (k + 1) (Nat.succ_pos k)) :=
-  Classical.choice (tpWit_nonempty hc (Nat.succ_pos k))
 
 variable (hc : ∀ (n : ℕ) (κ : Cardinal.{u}), Joint (TpSample P) n c κ)
   (hcoh : ∀ {m m' : ℕ} (hm' : 0 < m') (hm : 0 < m) (f : Fin m' ↪o Fin m),
     c m' hm' = tpRes f (c m hm))
 
-/-- The piece at arity `k + 1`: the term hull of the witness tuple. -/
-abbrev tpPiece (k : ℕ) : Type u := Hull (L := L) (wit hc k).v
-
-include hcoh in
-theorem tpPiece_tp {k l : ℕ} (e : Fin (k + 1) ↪o Fin (l + 1)) :
-    tpCode (L := L) (wit hc k).v = tpCode ((wit hc l).v ∘ e) := by
-  calc tpCode (L := L) (wit hc k).v = c (k + 1) (Nat.succ_pos k) := (wit hc k).tp
-    _ = tpRes e (c (l + 1) (Nat.succ_pos l)) := hcoh (Nat.succ_pos k) (Nat.succ_pos l) e
-    _ = tpRes e (tpCode (L := L) (wit hc l).v) := by rw [(wit hc l).tp]
-    _ = tpCode ((wit hc l).v ∘ e) := tpRes_tpCode e _
-
-include hcoh in
-/-- The piece map along an increasing map of positions. -/
-noncomputable def tpPieceMap {k l : ℕ} (e : Fin (k + 1) ↪o Fin (l + 1)) :
-    tpPiece hc k ↪[L] tpPiece hc l :=
-  hullMapEmb e (tpPiece_tp hc hcoh e)
-
-theorem tpPieceMap_refl (k : ℕ) (x : tpPiece hc k) :
-    tpPieceMap hc hcoh (RelEmbedding.refl (α := Fin (k + 1)) (· ≤ ·)) x = x :=
-  hullMap_id _ (tpPiece_tp hc hcoh (k := k) (l := k) (RelEmbedding.refl (· ≤ ·))) x
-
-theorem tpPieceMap_trans {k l n : ℕ} (e : Fin (k + 1) ↪o Fin (l + 1))
-    (e' : Fin (l + 1) ↪o Fin (n + 1)) (x : tpPiece hc k) :
-    tpPieceMap hc hcoh (e.trans e') x = tpPieceMap hc hcoh e' (tpPieceMap hc hcoh e x) :=
-  (hullMap_comp (⇑e) (⇑e') (tpPiece_tp hc hcoh e) (tpPiece_tp hc hcoh e')
-    (tpPiece_tp hc hcoh (e.trans e')) x).symm
-
-/-- Each piece embeds in its witness structure, an admitted sample structure. -/
-noncomputable def tpPieceEmb (k : ℕ) : tpPiece hc k ↪[L] (wit hc k).M := hullEmb _
-
-/-- **Pieces from coherent types.**  For any class of `L`-structures with arbitrarily large
-members there are coherent types and, for each positive arity, an `L`-structure (the term
-hull of a realizing tuple in an admitted structure, embedded there) with `L`-embeddings
-along increasing maps of positions, functorial in those maps. -/
-theorem tp_pieces_exist
-    (hlarge : ∀ κ : Cardinal.{u}, ∃ (M : Type u) (_ : L.Structure M), P M ∧ κ ≤ #M) :
-    ∃ (c : (m : ℕ) → 0 < m → TpColor L m) (hc : ∀ (n : ℕ) (κ : Cardinal.{u}),
-        Joint (TpSample P) n c κ)
-      (hcoh : ∀ {m m' : ℕ} (hm' : 0 < m') (hm : 0 < m) (f : Fin m' ↪o Fin m),
-        c m' hm' = tpRes f (c m hm)),
-      (∀ k (x : tpPiece hc k), tpPieceMap hc hcoh (RelEmbedding.refl (α := Fin (k + 1)) (· ≤ ·)) x = x) ∧
-      (∀ {k l n : ℕ} (e : Fin (k + 1) ↪o Fin (l + 1)) (e' : Fin (l + 1) ↪o Fin (n + 1))
-        (x : tpPiece hc k),
-        tpPieceMap hc hcoh (e.trans e') x = tpPieceMap hc hcoh e' (tpPieceMap hc hcoh e x)) := by
-  obtain ⟨c, hc, hcoh⟩ := tp_coherent_colors hlarge
-  exact ⟨c, hc, hcoh, fun k x => tpPieceMap_refl hc hcoh k x,
-    fun e e' x => tpPieceMap_trans hc hcoh e e' x⟩
 
 end Pieces
 

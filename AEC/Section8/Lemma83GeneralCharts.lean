@@ -173,16 +173,6 @@ noncomputable def chPoint (t : Fin 3) {I : Type u} [LinearOrder I] [Nonempty I]
     (k : ℕ) (p : G Hc t k) (q : Fin (k + 1) → I) (hq : StrictMono q) : Ch Hc t I := by
   exact chPointAt Hc t (chSupport k q hq) p (chSupportCoord q hq)
 
-/-- For a fixed position list, finite-stage chart points preserve their order. -/
-theorem chPoint_strictMono (t : Fin 3) {I : Type u} [LinearOrder I] [Nonempty I]
-    (k : ℕ) (q : Fin (k + 1) → I) (hq : StrictMono q) :
-    StrictMono (fun p : G Hc t k => chPoint Hc t k p q hq) := by
-  intro p p' hpp'
-  unfold chPoint
-  exact (OCol83.iota (OCol83.phiH (hG Hc t) I)
-    (OCol83.phiH_comp (hG Hc t) (hG_comp Hc t) I)
-    (OCol83.phiH_id (hG Hc t) (hG_id Hc t) I) (chSupport k q hq)).strictMono
-      ((hG Hc t (chSupportCoord q hq)).strictMono hpp')
 
 /-- A nonempty finite support has the expected successor cardinality. -/
 theorem chCardSuccPred {I : Type u} [LinearOrder I] (U : OCol83.Idx I) :
@@ -224,18 +214,6 @@ noncomputable def chPointMap (t : Fin 3) {I : Type u} [LinearOrder I] [Nonempty 
       (OCol83.phiH_comp (hG Hc t) (hG_comp Hc t) I)
       (OCol83.phiH_id (hG Hc t) (hG_id Hc t) I) (chSupport k q hq))
 
-@[simp] theorem chPointMap_apply (t : Fin 3) {I : Type u} [LinearOrder I] [Nonempty I]
-    (k : ℕ) (q : Fin (k + 1) → I) (hq : StrictMono q) (p : G Hc t k) :
-    chPointMap Hc t k q hq p = chPoint Hc t k p q hq := rfl
-
-/-- Mapping an increasing list maps its support by `imageIndex`. -/
-theorem chSupport_map {I I' : Type u} [LinearOrder I] [LinearOrder I']
-    (f : I ↪o I') (k : ℕ) (q : Fin (k + 1) → I) (hq : StrictMono q) :
-    imageIndex f (chSupport k q hq) =
-      chSupport k (f ∘ q) (f.strictMono.comp hq) := by
-  apply Subtype.ext
-  ext x
-  simp [chSupport, imageIndex, Function.comp_apply]
 
 /-- The increasing list gives the canonical positions of its entries in its finite support. -/
 theorem chSupport_pos {I : Type u} [LinearOrder I] {k : ℕ}
@@ -1039,11 +1017,6 @@ noncomputable def Fb (Hc : Hulls83G SL) (XY : XYTrans83G Hc)
         have := congrArg (fun e => (W.template.onOrder e).onVertex v x) (hfun.2 _ _ _ f g).2
         exact this.trans (W.template.onOrder_comp _ _ v x)
 
-/-- The edge of the pair template is the inclusion. -/
-theorem Fb_edge (Hc : Hulls83G SL) (XY : XYTrans83G Hc) hfun
-    (I : Type u) [LinearOrder I] [Nonempty I] (v : S.Vertex) x :
-    ((Fb Hc XY hfun).present I).edge
-      (show S.doubled.specified (Sum.inl v) (Sum.inr v) from rfl) x = XY.ι I v x := rfl
 
 end Charts83G
 end AEC

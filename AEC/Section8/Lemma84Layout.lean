@@ -377,11 +377,6 @@ def Infra84Built.markT' {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
   ⟨F.μ, F.hμ, F.Tt', SystemArrow.comp B.jAH F.cT', W.comp B.jAH F.cT' B.hjAH F.hcT',
     F.M.bIdx, fun j => F.uT'.mapOcc (F.iso.onY.mapOcc (F.M.b j))⟩
 
-/-- The mark read in layout (8), over `A_{H'}`. This is the tuple in `hfree`. -/
-def Infra84Built.markUH {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    {W : WorkingScheme K S} {P : StationaryPrescription K S W}
-    {F : Infra84Frame W P} (B : Infra84Built F) : TupleOver K S W B.base.hμ B.AH :=
-  ⟨F.M.μ, F.M.hμ, B.UH, B.layA, B.hlayA, F.M.bIdx, fun j => B.layU.mapOcc (F.M.b j)⟩
 
 /-- The `T` and `T'` readings of "the marginal of `b` over `A_{H'}` is the prescribed type."
 The layout reading is `Infra84Built.hfree`. -/

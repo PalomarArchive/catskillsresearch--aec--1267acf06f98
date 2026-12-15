@@ -18,9 +18,6 @@ def ComponentwiseIso (W : WorkingScheme K S) : Prop :=
     (f : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y)),
     W.IsStructIso X Y f ↔ W.permitted X Y f ∧ ∀ v, Function.Bijective (f.onVertex v)
 
-theorem IsOrdinaryScheme.componentwiseIso (h : IsOrdinaryScheme W) : ComponentwiseIso W :=
-  fun X Y f => ⟨fun hf => ⟨W.structural_iso X Y f hf, W.isStructIso_bijective X Y f hf⟩,
-    fun hf => (h X Y f).2 hf.2⟩
 
 /-- Both inclusions carry the common base's labelled data *onto* the data in their targets.
 The commuting triangle therefore fixes their correspondence, even for repeated entries. -/

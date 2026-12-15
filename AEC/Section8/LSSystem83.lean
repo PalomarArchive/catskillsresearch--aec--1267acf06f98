@@ -114,12 +114,6 @@ theorem subInclFactor_comp (t s : {t : Finset α // t.Nonempty})
     (subIncl ch base s).comp (subInclFactor ch base t s hsub hlt) = subIncl ch base t :=
   factorEmbedding_comp _ _ _
 
-theorem subInclFactor_strong (t s : {t : Finset α // t.Nonempty})
-    (hsub : t.1 ⊆ s.1) (hlt : t.1.card < s.1.card) :
-    K.Strong (subInclFactor ch base t s hsub hlt) :=
-  K.coherence (subInclFactor ch base t s hsub hlt) (subIncl ch base t) (subIncl ch base s)
-    (subIncl_strong ch base t) (subIncl_strong ch base s)
-    (subInclFactor_comp ch base t s hsub hlt)
 
 /-- Finitely many smaller hulls, each of size at most `LS(K)`, still have size at most `LS(K)`. -/
 theorem subModel_card (s : {t : Finset α // t.Nonempty}) :
@@ -191,31 +185,6 @@ theorem sysMap_spec (t s : {t : Finset α // t.Nonempty}) (hts : t.1 ⊆ s.1) (x
     subIncl ch base s (sysMap ch base t s hts x) = subIncl ch base t x :=
   congrFun (congrArg (⇑) (factorEmbedding_comp _ _ (subIncl_covers_sub ch base t s hts))) x
 
-/-- **The finite-subset LS system** as a directed system of models of `K`. -/
-noncomputable def lsSystem [Nonempty α] : DirectedSystem K.τ where
-  ι := {t : Finset α // t.Nonempty}
-  nonempty := ⟨⟨{Classical.arbitrary α}, Finset.singleton_nonempty _⟩⟩
-  rel t s := t.1 ⊆ s.1
-  refl t := Finset.Subset.refl _
-  trans h h' := h.trans h'
-  directed t s := ⟨⟨t.1 ∪ s.1, t.2.mono Finset.subset_union_left⟩,
-    Finset.subset_union_left, Finset.subset_union_right⟩
-  obj t := subModel ch base t
-  map {t s} h := sysMap ch base t s h
-  map_refl t := by
-    ext x
-    exact (subIncl ch base t).injective (sysMap_spec ch base t t _ x)
-  map_trans {t s r} h h' := by
-    ext x
-    apply (subIncl ch base r).injective
-    rw [sysMap_spec]
-    simp only [Language.Embedding.comp_apply]
-    rw [sysMap_spec, sysMap_spec]
-
-theorem lsSystem_strong [Nonempty α] {t s : (lsSystem ch base).ι}
-    (h : (lsSystem ch base).rel t s) : K.Strong ((lsSystem ch base).map h) :=
-  K.coherence _ (subIncl ch base t) (subIncl ch base s) (subIncl_strong ch base t)
-    (subIncl_strong ch base s) (by ext x; exact sysMap_spec ch base t s h x)
 
 end System
 
@@ -259,35 +228,6 @@ theorem strong_of_directed_cover (S : DirectedSystem K.τ) (hmem : ∀ i, K.Mem 
   rw [this]
   exact K.strong_trans _ _ he hf
 
-open Classical in
-/-- **Hull-closed submodels are strong.**  If a model `A` embedded in `M ∈ K` contains (through
-the embedding) the LS hull `N_s` of every nonempty finite set `s` of its elements, then the
-embedding is strong.  Closure under LS witness functions is exactly this condition. -/
-theorem strong_of_hull_closed {A : Model K.τ} [Nonempty A.carrier]
-    (incl : A.carrier ↪[K.τ] M.carrier)
-    (hcl : ∀ (s : {t : Finset A.carrier // t.Nonempty}) (x : (subModel ch incl s).carrier),
-      ∃ a, incl a = subIncl ch incl s x) :
-    K.Strong incl := by
-  let S := lsSystem ch incl
-  let g : ∀ s : S.ι, (S.obj s).carrier ↪[K.τ] A.carrier := fun s =>
-    factorEmbedding (subIncl ch incl s) incl (hcl s)
-  have hg : ∀ s, incl.comp (g s) = subIncl ch incl s := fun s =>
-    factorEmbedding_comp _ _ (hcl s)
-  refine strong_of_directed_cover S (fun s => subModel_mem ch incl s)
-    (fun h => lsSystem_strong ch incl h) (mem_of_ch ch) incl g (fun s => by rw [hg]; exact subIncl_strong ch incl s)
-    (fun {s t} hst => ?_) (fun a => ?_)
-  · ext x
-    apply incl.injective
-    have h1 := congrFun (congrArg (⇑) (hg t)) (S.map hst x)
-    have h2 := congrFun (congrArg (⇑) (hg s)) x
-    exact h1.trans ((sysMap_spec ch incl s t hst x).trans h2.symm)
-  · let s : S.ι := ⟨{a}, Finset.singleton_nonempty a⟩
-    have hmem : incl a ∈ (subHull ch incl s).1 := by
-      rw [subHull_eq ch incl s]
-      exact Or.inl ⟨a, Finset.mem_singleton_self a, rfl⟩
-    obtain ⟨x, hx⟩ := subIncl_covers ch incl s hmem
-    refine ⟨s, x, incl.injective ?_⟩
-    exact (congrFun (congrArg (⇑) (hg s)) x).trans hx
 
 end LS83
 end AEC

@@ -240,163 +240,6 @@ theorem stage_mark_type (hW : IsWorkingPackage W) (i : I)
     (r := P.assign (C.pair i).hμ (C.pair i).X)
     (C.level i).symm rfl (P.assign_level _ _) ht (C.pair i).realizes⟩
 
-/-- A stage-sized all-dominated pair embeds into the comparison object when its mark
-has the same type there over the stage base. The union-base comparison supplies that
-stage type by restricting its witnessing amalgam. -/
-theorem pair_embeds_to_comparison [CategoricalUnbounded K]
-    (hW : IsWorkingPackage W) (T5 : Set Cardinal.{u})
-    (hT5 : EligibleSubclass W.eligible T5) :
-    ∃ R, EligibleSubclass T5 R ∧
-      ∀ (hμR : μ ∈ R) (hμ : μ ∈ W.eligible)
-        (M : MarkedPair K S W P)
-        (hlevel : M.μ = μ)
-        (lX : SystemArrow K S (W.asSystem M.hμ M.X) (W.asSystem hμ U.X))
-        (hlX : W.permitted (X := M.X) (Y := U.X) lX)
-        (lY : SystemArrow K S (W.asSystem M.hμ M.Y) (W.asSystem hμ U.Y))
-        (hlY : W.permitted (X := M.Y) (Y := U.Y) lY)
-        (hsq : SystemArrow.comp M.incl lY = SystemArrow.comp lX U.incl)
-        (σ : M.bIdx ≃ (C.pair C.origin).bIdx)
-        (hmark : ∀ k, lY.mapOcc (M.b k) = U.mark (σ k))
-        (B : W.Object μ hμ)
-        (j : SystemArrow K S (W.asSystem hμ U.X) (W.asSystem hμ B))
-        (hj : W.permitted (X := U.X) (Y := B) j)
-        (b : (C.pair C.origin).bIdx → Occurrence K S (W.asSystem hμ B)),
-        SameGaloisType (asTuple U.incl U.incl_arrow U.mark)
-          (asTuple j hj b) (Equiv.refl _) (Equiv.refl _) →
-        ∃ f : SystemArrow K S (W.asSystem M.hμ M.Y) (W.asSystem hμ B),
-          W.permitted (X := M.Y) (Y := B) f ∧
-          SystemArrow.comp M.incl f = SystemArrow.comp lX j ∧
-          ∀ k, f.mapOcc (M.b k) = b (σ k) := by
-  obtain ⟨R, hR, hEmbed⟩ :=
-    general_proposition_7_5_scheme_embed W hW T5 hT5
-  refine ⟨R, hR, ?_⟩
-  intro hμR hμW M hlevel lX hlX lY hlY hsq σ hmark B j hj b hGal
-  cases hlevel
-  have hμM : M.μ ∈ R := hμR
-  have hμW' : M.μ ∈ W.eligible := M.hμ
-  have hlen : #M.bIdx < M.μ := by
-    have hfin : Finite M.bIdx := Finite.of_equiv _ (M.realEq.trans (P.arity _ _)).symm
-    exact (Cardinal.lt_aleph0_of_finite _).trans_le (W.eligible_infinite M.μ hμW')
-  let p := asTuple M.incl M.incl_arrow M.b
-  let g := SystemArrow.comp lX j
-  have hg : W.permitted (X := M.X) (Y := B) g := W.comp lX j hlX hj
-  let b' : M.bIdx → Occurrence K S (W.asSystem hμW B) := fun k => b (σ k)
-  have hStage : SameGaloisType p (asTuple g hg b') (Equiv.refl _) (Equiv.refl _) := by
-    obtain ⟨ρ, hρ, Z, f₁, f₂, hf₁, hf₂, hbase, hval⟩ := hGal
-    change SystemArrow K S (W.asSystem hμW U.Y) (W.asSystem hρ Z) at f₁
-    change SystemArrow K S (W.asSystem hμW B) (W.asSystem hρ Z) at f₂
-    have hbase' : ∀ v,
-        (f₁.onVertex v).comp (U.incl.onVertex v) =
-          (f₂.onVertex v).comp (j.onVertex v) := by
-      exact hbase
-    have hval' : ∀ k,
-        f₁.mapOcc (U.mark k) = f₂.mapOcc (b k) := by
-      intro k
-      change
-        (⟨(U.mark k).1, f₁.onVertex (U.mark k).1 (U.mark k).2⟩ :
-          Occurrence K S (W.asSystem hρ Z)) =
-        ⟨(b k).1, f₂.onVertex (b k).1 (b k).2⟩
-      exact hval k
-    refine ⟨ρ, hρ, Z, SystemArrow.comp lY f₁, f₂,
-      W.comp lY f₁ hlY hf₁, hf₂, ?_, ?_⟩
-    · intro v
-      have hArrow :
-          SystemArrow.comp (SystemArrow.comp M.incl lY) f₁ =
-            SystemArrow.comp (SystemArrow.comp lX j) f₂ := by
-        calc
-          _ = SystemArrow.comp (SystemArrow.comp lX U.incl) f₁ := by rw [hsq]
-          _ = SystemArrow.comp lX (SystemArrow.comp U.incl f₁) :=
-            SystemArrow.comp_assoc _ _ _
-          _ = SystemArrow.comp lX (SystemArrow.comp j f₂) := by
-            exact congrArg (SystemArrow.comp lX) (SystemArrow.ext hbase')
-          _ = _ := (SystemArrow.comp_assoc _ _ _).symm
-      exact congrArg (fun q => q.onVertex v) hArrow
-    · intro k
-      change (SystemArrow.comp lY f₁).mapOcc (M.b k) =
-        f₂.mapOcc (b (σ k))
-      rw [SystemArrow.mapOcc_comp, hmark k, hval' (σ k)]
-  obtain ⟨f, hf, hcomm, hpres⟩ :=
-    hEmbed M.μ hμM hμW' M.X M.Y p M.incl M.incl_arrow M.b rfl hlen
-      M.dominated (SameGaloisType.refl p) M.μ hμW B g hg b' le_rfl hStage
-  exact ⟨f, hf, hcomm, hpres⟩
-
-/-- Apply Proposition 7.5 to a chain stage, using the comparison object's mark
-type over the whole union base and restricting its witnessing amalgam to that stage. -/
-theorem stage_embeds_to_comparison [CategoricalUnbounded K]
-    (hW : IsWorkingPackage W) (T5 : Set Cardinal.{u})
-    (hT5 : EligibleSubclass W.eligible T5) :
-    ∃ R, EligibleSubclass T5 R ∧
-      ∀ (hμR : μ ∈ R) (B : W.Object μ C.eligible)
-        (j : SystemArrow K S (W.asSystem C.eligible U.X) (W.asSystem C.eligible B))
-        (hj : W.permitted (X := U.X) (Y := B) j)
-        (b : (C.pair C.origin).bIdx → Occurrence K S (W.asSystem C.eligible B)),
-        SameGaloisType (asTuple U.incl U.incl_arrow U.mark)
-          (asTuple j hj b) (Equiv.refl _) (Equiv.refl _) →
-        ∀ i, ∃ f : SystemArrow K S
-            (W.asSystem (C.pair i).hμ (C.pair i).Y) (W.asSystem C.eligible B),
-          W.permitted (X := (C.pair i).Y) (Y := B) f ∧
-          SystemArrow.comp (C.pair i).incl f =
-            SystemArrow.comp (U.legX i) j ∧
-          ∀ k, f.mapOcc ((C.pair i).b k) = b (C.markEquiv i k) := by
-  obtain ⟨R, hR, hPair⟩ :=
-    pair_embeds_to_comparison (C := C) (U := U) hW T5 hT5
-  refine ⟨R, hR, ?_⟩
-  intro hμR B j hj b hGal i
-  exact hPair hμR C.eligible (C.pair i) (C.level i)
-    (U.legX i) (U.legX_arrow i) (U.legY i) (U.legY_arrow i) (U.square i)
-    (C.markEquiv i) (U.preserves_mark i) B j hj b hGal
-
-/-- A tuple already contained in a stage has a comparison realization with the
-same marked joint type over that stage's base. This does not yet identify its
-type over the full union base. -/
-theorem stage_tuple_type_at_stage [CategoricalUnbounded K]
-    (hW : IsWorkingPackage W) (T5 : Set Cardinal.{u})
-    (hT5 : EligibleSubclass W.eligible T5) :
-    ∃ R, EligibleSubclass T5 R ∧
-      ∀ (hμR : μ ∈ R) (B : W.Object μ C.eligible)
-        (j : SystemArrow K S (W.asSystem C.eligible U.X) (W.asSystem C.eligible B))
-        (hj : W.permitted (X := U.X) (Y := B) j)
-        (b : (C.pair C.origin).bIdx → Occurrence K S (W.asSystem C.eligible B)),
-        SameGaloisType (asTuple U.incl U.incl_arrow U.mark)
-          (asTuple j hj b) (Equiv.refl _) (Equiv.refl _) →
-        ∀ (i : I) (α : Type u)
-          (dᵢ : α → Occurrence K S
-            (W.asSystem (C.pair i).hμ (C.pair i).Y)),
-        ∃ d' : α → Occurrence K S (W.asSystem C.eligible B),
-          SameGaloisType
-            (asTuple (C.pair i).incl (C.pair i).incl_arrow
-              (seqJoint (C.pair i).b dᵢ))
-            (⟨μ, C.eligible, B, SystemArrow.comp (U.legX i) j,
-              W.comp (U.legX i) j (U.legX_arrow i) hj,
-              (C.pair C.origin).bIdx ⊕ α,
-              seqJoint (X := W.asSystem C.eligible B)
-                b d'⟩ :
-              TupleOver K S W (C.pair i).hμ (C.pair i).X)
-            (Equiv.sumCongr (C.markEquiv i) (Equiv.refl _)) (Equiv.refl _) := by
-  obtain ⟨R, hR, hStage⟩ :=
-    stage_embeds_to_comparison (C := C) (U := U) hW T5 hT5
-  refine ⟨R, hR, ?_⟩
-  intro hμR B j hj b hGal i α dᵢ
-  obtain ⟨f, hf, hcomm, hmark⟩ := hStage hμR B j hj b hGal i
-  let d' : α → Occurrence K S (W.asSystem C.eligible B) := fun a => f.mapOcc (dᵢ a)
-  let g := SystemArrow.comp (U.legX i) j
-  have hg : W.permitted (X := (C.pair i).X) (Y := B) g :=
-    W.comp (U.legX i) j (U.legX_arrow i) hj
-  have hid : W.permitted (X := B) (Y := B)
-      (SystemArrow.refl (W.asSystem C.eligible B)) :=
-    W.structural_iso B B _ (W.isStructIso_refl B)
-  refine ⟨d', ?_⟩
-  refine ⟨μ, C.eligible, B, f, SystemArrow.refl _, hf, hid, ?_, ?_⟩
-  · intro v
-    exact congrArg (fun q => q.onVertex v) hcomm
-  · intro x
-    cases x with
-    | inl k =>
-      change f.mapOcc ((C.pair i).b ((C.markEquiv i).symm k)) = b k
-      rw [hmark, Equiv.apply_symm_apply]
-    | inr a =>
-      change f.mapOcc (dᵢ a) = f.mapOcc (dᵢ a)
-      rfl
 
 /-- A realization of one joint type over the entire union base, with the
 comparison mark fixed (including its coordinate order). -/
@@ -452,37 +295,6 @@ theorem dominated_of_transfer (hW : IsWorkingPackage W)
     AllDominated U.incl U.incl_arrow _ U.mark :=
   fun α d hα => U.isolated_of_transferred_tuple hW hap hd hα (ht α d hα)
 
-theorem realizes_of_transfer (hW : IsWorkingPackage W)
-    (hap : General.AmalgamationAt W C.eligible)
-    {B : W.Object μ C.eligible}
-    {j : SystemArrow K S (W.asSystem C.eligible U.X) (W.asSystem C.eligible B)}
-    {hj : W.permitted (X := U.X) (Y := B) j}
-    {b : (C.pair C.origin).bIdx → Occurrence K S (W.asSystem C.eligible B)}
-    (e : (C.pair C.origin).bIdx ≃ (P.assign C.eligible U.X).idx)
-    (hr : SameGaloisType (asTuple j hj b) (P.assign C.eligible U.X) e (Equiv.refl _))
-    (ht : U.TransfersTo B j hj b) :
-    SameGaloisType (asTuple U.incl U.incl_arrow U.mark)
-      (P.assign C.eligible U.X) e (Equiv.refl _) := by
-  have hz : #PEmpty.{u + 1} < μ := by
-    rw [Cardinal.mk_pempty]
-    exact (Cardinal.aleph0_pos.trans_le (W.eligible_infinite μ C.eligible))
-  obtain ⟨d, hd⟩ := ht PEmpty (fun i => i.elim) hz
-  have hm : SameGaloisType (asTuple U.incl U.incl_arrow U.mark) (asTuple j hj b) e e := by
-    obtain ⟨ρ, hρ, H, g, g', hg, hg', hs, hv⟩ := hd
-    exact ⟨ρ, hρ, H, g, g', hg, hg', hs, fun i => hv (Sum.inl (e.symm i))⟩
-  exact General.isolation_trans hW hap rfl rfl (P.assign_level _ _) hm hr
-
-theorem hasUnion_of_transfer (hW : IsWorkingPackage W)
-    (hap : General.AmalgamationAt W C.eligible)
-    {B : W.Object μ C.eligible}
-    {j : SystemArrow K S (W.asSystem C.eligible U.X) (W.asSystem C.eligible B)}
-    {hj : W.permitted (X := U.X) (Y := B) j}
-    {b : (C.pair C.origin).bIdx → Occurrence K S (W.asSystem C.eligible B)}
-    (hr : ∃ e, SameGaloisType (asTuple j hj b) (P.assign C.eligible U.X) e (Equiv.refl _))
-    (hd : AllDominated j hj _ b) (ht : U.TransfersTo B j hj b) : C.HasUnion := by
-  obtain ⟨e, he⟩ := hr
-  exact C.hasUnion_of_raw U ⟨e, U.realizes_of_transfer hW hap e he ht⟩
-    (U.dominated_of_transfer hW hap hd ht)
 
 end MarkedChain85.RawUnion
 
@@ -517,18 +329,6 @@ theorem infra_85_union_mark_subclass [CategoricalUnbounded K]
   subst ν
   exact (hap μ hμ).1
 
-/-- The common finite mark of every raw union realizes the prescription on a
-tail. This does not use domination of the union. -/
-theorem infra_85_union_mark [CategoricalUnbounded K]
-    (hW : IsWorkingPackage W) (hTA : P.TiedAlongGeneral)
-    (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
-    ∃ R, ∃ _hR : Tail W.eligible R, R ⊆ T5 ∧
-      ∀ μ, μ ∈ R → ∀ (I : Type u) [LinearOrder I] [Nonempty I]
-        (C : MarkedChain85 W P μ I) (U : C.RawUnion),
-        ∃ e, SameGaloisType (asTuple U.incl U.incl_arrow U.mark)
-          (P.assign C.eligible U.X) e (Equiv.refl _) := by
-  obtain ⟨R, hR, mark⟩ := infra_85_union_mark_subclass hW hTA T5 hT5
-  exact ⟨R, ⟨hR.1.trans hT5.1, hR.2.1⟩, hR.1, mark⟩
 
 /-- Theorem 7.9 supplies the all-dominated comparison object with the same finite
 mark type as the raw union. It does not yet identify tuples extending the mark. -/
@@ -553,19 +353,6 @@ theorem infra_85_comparison_object [CategoricalUnbounded K]
   exact hex μ hμ U.X (asTuple U.incl U.incl_arrow U.mark) rfl
     (Or.inl (by change Finite (C.pair C.origin).bIdx; infer_instance))
 
-/-- Once domination is established on an eligible subclass, the finite mark
-continuity theorem supplies the other semantic clause on a further tail. -/
-theorem infra_85_of_domination [CategoricalUnbounded K]
-    (hW : IsWorkingPackage W) (hTA : P.TiedAlongGeneral)
-    (hdom : ∃ R, EligibleSubclass W.eligible R ∧
-      ∀ μ, μ ∈ R → ∀ (I : Type u) [LinearOrder I] [Nonempty I]
-        (C : MarkedChain85 W P μ I) (U : C.RawUnion),
-        AllDominated U.incl U.incl_arrow _ U.mark) :
-    Lemma85Conclusion W P := by
-  obtain ⟨R, hR, hdom⟩ := hdom
-  obtain ⟨T, hT, hsub, hm⟩ := infra_85_union_mark hW hTA R hR
-  exact infra_85_of_raw_union hW.1 T hT
-    (fun μ hμ I _ _ C U => ⟨hm μ hμ I C U, hdom μ (hsub hμ) I C U⟩)
 
 /-- The data needed at the final limit of the small-pair construction. Neither
 small-pair chain closure nor isolation of the source union is assumed. -/

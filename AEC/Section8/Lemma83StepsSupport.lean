@@ -30,64 +30,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-/-- Two identical copies of a system object, as an object of the doubled shape. -/
-def infra_83_doubledObjectGeneral {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (X : SystemObject K S) : SystemObject K S.doubled where
-  obj
-    | .inl v => X.obj v
-    | .inr v => X.obj v
-  inK
-    | .inl v => X.inK v
-    | .inr v => X.inK v
-  edge {i j} h :=
-    match i, j with
-    | .inl i, .inl j => X.edge h
-    | .inr i, .inr j => X.edge h
-    | .inl i, .inr j => by
-        change i = j at h; subst h
-        exact Language.Embedding.refl K.τ _
-    | .inr _, .inl _ => nomatch h
-  edge_strong {i j} h :=
-    match i, j with
-    | .inl i, .inl j => X.edge_strong h
-    | .inr i, .inr j => X.edge_strong h
-    | .inl i, .inr j => by
-        change i = j at h; subst h
-        exact K.strong_refl _ (X.inK i)
-    | .inr _, .inl _ => nomatch h
-
-/-- Lift a system arrow to the doubled shape (same map on both copies). -/
-def infra_83_doubledArrowGeneral {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    {X Y : SystemObject K S} (f : SystemArrow K S X Y) :
-    SystemArrow K S.doubled (infra_83_doubledObjectGeneral X) (infra_83_doubledObjectGeneral Y) where
-  onVertex
-    | .inl v => f.onVertex v
-    | .inr v => f.onVertex v
-  onVertex_strong
-    | .inl v => f.onVertex_strong v
-    | .inr v => f.onVertex_strong v
-  comm {i j} h := by
-    match i, j with
-    | .inl i, .inl j => exact f.comm h
-    | .inr i, .inr j => exact f.comm h
-    | .inl i, .inr j =>
-        change i = j at h; subst h
-        exact Language.Embedding.ext fun _ => rfl
-    | .inr _, .inl _ => exact nomatch h
-
-/-- Double a term template to the marked-pair shape (general `S`). -/
-def infra_83_doubledTemplateGeneral {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (F : TermTemplate K S) : TermTemplate K S.doubled where
-  present I _ _ := infra_83_doubledObjectGeneral (F.present I)
-  onOrder f := infra_83_doubledArrowGeneral (F.onOrder f)
-  onOrder_id v x :=
-    match v with
-    | .inl v => F.onOrder_id v x
-    | .inr v => F.onOrder_id v x
-  onOrder_comp f g v x :=
-    match v with
-    | .inl v => F.onOrder_comp f g v x
-    | .inr v => F.onOrder_comp f g v x
 
 /-- English (Lemma 8.3 proof): "The remaining pre-closure properties. ... Mixed
 reflection makes these comparisons independent of the eligible level. ... An

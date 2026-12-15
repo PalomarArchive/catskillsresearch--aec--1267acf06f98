@@ -61,41 +61,6 @@ theorem infra_82_positional_iso_extension
     ⟨fun i => i.elim, infra_82_sgt_pempty_of_marks e he σ hmark⟩
   exact ⟨a, haX, haσ, haY⟩
 
-/-- Every marked pair on a refined Infra86 level has a positional isomorphism to its
-canonical representative. The base isomorphism is the one supplied by `presentIso`. -/
-theorem Infra86Ready.canonicalPair_covers_positional
-    {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    [CategoricalUnbounded K]
-    {W : WorkingScheme K S} {P : StationaryPrescription K S W}
-    {DD : DistinguishedData W} {source : Infra84TailData W P DD}
-    {R T : Set Cardinal.{u}} (ready : Infra86Ready W P source R T)
-    (hR : EligibleSubclass W.eligible R) (hW : IsWorkingPackage W)
-    (harr : Section8Arrows W DD) (hiso : P.CommutesWithIso)
-    (hcompIso : ComponentwiseIso W)
-    (hElig : EligibleSubclass W.eligible W.eligible) :
-    ∃ (Tpoint Tamalg : Set Cardinal.{u})
-      (_hpoint : EligibleSubclass W.eligible Tpoint)
-      (_hamalg : EligibleSubclass W.eligible Tamalg),
-      Tpoint ⊆ T ∧ Tamalg ⊆ T ∧
-      (∀ μ, μ ∈ Tamalg → ∀ hμ : μ ∈ W.eligible, General.AmalgamationAt W hμ) ∧
-      (∀ (hTpoint : Tpoint ⊆ T) (hTamalg : Tamalg ⊆ T)
-        {μ : Cardinal.{u}} (hμ : μ ∈ Tpoint ∩ Tamalg)
-        (M : MarkedPair K S W P) (hM : M.μ = μ),
-        let N := ready.canonicalPair hR (hTpoint hμ.1)
-        ∃ a : MarkedArrow K S W P M N,
-          a.markMap = M.realEq.trans
-            (((P.arity M.hμ M.X).trans (P.arity N.hμ N.X).symm).trans N.realEq.symm) ∧
-          (∀ v, Function.Bijective (a.onX.onVertex v)) ∧
-          ∀ v, Function.Bijective (a.onY.onVertex v)) := by
-  obtain ⟨U, V, hu, hv, su, sv, am, lift⟩ := infra_82_positional_iso_extension
-    (ready.subclass.trans hR) hW harr hiso hcompIso hElig
-  refine ⟨U, V, hu, hv, su, sv, am, ?_⟩
-  intro sub _ μ hμ M hM N
-  have hl := hM.trans (ready.canonicalPair_level hR (sub hμ.1)).symm
-  obtain ⟨f, hf, _⟩ := source.presentIso M N
-    (hM.symm ▸ ready.template_levels (sub hμ.1)) hl
-  obtain ⟨a, he, hs, hy⟩ := lift M N (hM.symm ▸ hμ) hl f.onX f.onX_arrow hf
-  exact ⟨a, hs, fun v => he ▸ hf v, hy⟩
 
 end
 end AEC

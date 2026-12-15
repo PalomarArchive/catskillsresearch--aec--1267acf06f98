@@ -265,21 +265,5 @@ theorem hasUnion_of_raw (U : C.RawUnion)
 
 end MarkedChain85
 
-/-- All chain and common-upper-bound clauses follow once the raw union's two
-semantic obligations have been proved on one tail. -/
-theorem infra_85_of_raw_union (hW : HasChainUnions W) (T : Set Cardinal.{u})
-    (hT : Tail W.eligible T)
-    (hsem : ∀ μ, μ ∈ T → ∀ (I : Type u) [LinearOrder I] [Nonempty I]
-      (C : MarkedChain85 W P μ I) (U : C.RawUnion),
-      (∃ e, SameGaloisType (asTuple U.incl U.incl_arrow U.mark)
-        (P.assign C.eligible U.X) e (Equiv.refl _)) ∧
-      AllDominated U.incl U.incl_arrow _ U.mark) :
-    Lemma85Conclusion W P := by
-  refine ⟨T, hT, ?_⟩
-  intro μ hμ I _ _ M hM step hid hcomp hsizeX hsizeY
-  let C : MarkedChain85 W P μ I := ⟨M, hM, step, hid, hcomp, hsizeX, hsizeY⟩
-  obtain ⟨U⟩ := C.rawUnion_nonempty hW
-  obtain ⟨hr, hd⟩ := hsem μ hμ I C U
-  exact C.hasUnion_of_raw U hr hd
 
 end AEC
