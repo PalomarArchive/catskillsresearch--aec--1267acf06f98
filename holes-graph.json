@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-15T18:43:43Z",
+ "updated": "2026-12-15T18:53:10Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 1,
+ "sorryCount": 9,
  "doneCount": 2015,
  "counts": {
-  "open": 1,
-  "blocked": 0,
-  "provisional": 17,
+  "open": 6,
+  "blocked": 3,
+  "provisional": 18,
   "done": 2015,
   "idk": 0
  },
@@ -18,9 +18,9 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 1,
-  "blocked": 0,
-  "provisional": 12,
+  "open": 6,
+  "blocked": 3,
+  "provisional": 13,
   "done": 1815,
   "idk": 0
  },
@@ -43,26 +43,20 @@
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed.",
   "Open tasks require a manually reviewed startStep and satisfied hard predecessors; difficulty scores only help choose among open tasks."
  ],
- "statusChanges": [
-  {
-   "id": "infra_14_3_st_final",
-   "from": "open",
-   "to": "done"
-  }
- ],
+ "statusChanges": [],
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 0,
-   "T3": 0,
-   "T4": 1,
+   "T2": 2,
+   "T3": 4,
+   "T4": 0,
    "T5": 0
   },
   "blocked": {
    "T1": 0,
    "T2": 0,
    "T3": 0,
-   "T4": 0,
+   "T4": 3,
    "T5": 0
   },
   "idk": {
@@ -22383,16 +22377,130 @@
    }
   },
   {
-   "id": "infra_14_3_st_chain",
-   "label": "Theorem 14.3 (Exact lifting at every larger cardinal): Let δ = cf(κ). We construct continuous chains of subsystems and compatible full system isomorphisms",
+   "id": "infra_14_3_st_ch_bound",
+   "label": "Theorem 14.3 (Exact lifting at every larger cardinal): Choose a cardinal χ < κ which bounds γ, all retained piece sizes, all old vertex sizes, and the next requested enumeration segments",
    "section": 14,
-   "file": "AEC/Section14/infra_14_3_st_chain.lean",
-   "detail": "Let δ = cf(κ). Choose an increasing sequence $ (α_{i}: i < $ δ) of ordinals below κ, cofinal in κ, and fix enumerations of every growing vertex on each side by κ. We construct continuous chains of subsystems ... and compatible full system isomorphisms $ f_{i}: U_{i^{−}} ≃ U_{i^{+}}. $",
+   "file": "AEC/Section14/infra_14_3_st_ch_bound.lean",
+   "detail": "Choose a cardinal χ < κ which bounds γ, all retained piece sizes, all old vertex sizes, and the next requested enumeration segments.",
    "path": "main",
    "status": "open",
    "kind": "infra",
    "paperGoal": false,
-   "paper": "Theorem 14.3 (Exact lifting at every larger cardinal): Let δ = cf(κ). We construct continuous chains of subsystems and compatible full system isomorphisms",
+   "paper": "Theorem 14.3 (Exact lifting at every larger cardinal): Choose a cardinal χ < κ which bounds γ, all retained piece sizes, all old vertex sizes, and the next requested enumeration segments",
+   "sectionTitle": "Section 14",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "A finite family of cardinals below an infinite κ, and γ, have a common bound below κ (aec.tex 5264).",
+    "score": 20,
+    "tier": "T2",
+    "tierName": "easy"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_14_3_st_ch_cofinal",
+   "label": "Theorem 14.3 (Exact lifting at every larger cardinal): Let δ = cf(κ). Choose an increasing sequence (α_i : i < δ) of ordinals below κ, cofinal in κ",
+   "section": 14,
+   "file": "AEC/Section14/infra_14_3_st_ch_cofinal.lean",
+   "detail": "Let δ = cf(κ). Choose an increasing sequence $ (α_{i}: i < $ δ) of ordinals below κ, cofinal in κ",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 14.3 (Exact lifting at every larger cardinal): Let δ = cf(κ). Choose an increasing sequence (α_i : i < δ) of ordinals below κ, cofinal in κ",
+   "sectionTitle": "Section 14",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Cofinal well-ordered subchain of κ.ord.ToType of type cf(κ) via regular_cofinal_subchain and cof_toType; no maximum (aec.tex 5256).",
+    "score": 40,
+    "tier": "T3",
+    "tierName": "medium"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_14_3_st_ch_cover",
+   "label": "Theorem 14.3 (Exact lifting at every larger cardinal): Finally take the unions over i < δ. The requested enumeration segments are cofinal, so these unions are the two original systems",
+   "section": 14,
+   "file": "AEC/Section14/infra_14_3_st_ch_cover.lean",
+   "detail": "Finally take the unions over i < δ. The requested enumeration segments are cofinal, so these unions are the two original systems.",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 14.3 (Exact lifting at every larger cardinal): Finally take the unions over i < δ. The requested enumeration segments are cofinal, so these unions are the two original systems",
+   "sectionTitle": "Section 14",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Directedness of a linear chain and covering of every vertex by the successor requests below a cofinal α (aec.tex 5284).",
+    "score": 40,
+    "tier": "T3",
+    "tierName": "medium"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_14_3_st_ch_init",
+   "label": "Theorem 14.3 (Exact lifting at every larger cardinal): For the initial stage, choose χ < κ bounding γ, the retained pieces, and the sizes of the requested initial enumeration segments",
+   "section": 14,
+   "file": "AEC/Section14/infra_14_3_st_ch_init.lean",
+   "detail": "For the initial stage, choose χ < κ bounding γ, the retained pieces, and the sizes of the requested initial enumeration segments. Apply Lemma 14.2 on both sides. ... The induction hypothesis at that maximum supplies $ f_{0}. $",
+   "path": "main",
+   "status": "blocked",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 14.3 (Exact lifting at every larger cardinal): For the initial stage, choose χ < κ bounding γ, the retained pieces, and the sizes of the requested initial enumeration segments",
    "sectionTitle": "Section 14",
    "verified": false,
    "sorryCount": 1,
@@ -22405,13 +22513,268 @@
    ],
    "declKind": "theorem",
    "deps": [
+    "infra_14_3_st_ch_bound"
+   ],
+   "blockers": [
+    "infra_14_3_st_ch_bound"
+   ],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Initial stage: choose χ, then infra_14_3_st_initial with the requests, and the chain-step bookkeeping (aec.tex 5262).",
+    "score": 60,
+    "tier": "T4",
+    "tierName": "hard"
+   },
+   "column": 2
+  },
+  {
+   "id": "infra_14_3_st_ch_limit",
+   "label": "Theorem 14.3 (Exact lifting at every larger cardinal): At a nonzero limit i < δ, take componentwise unions and put f_i = ⋃_{j<i} f_j",
+   "section": 14,
+   "file": "AEC/Section14/infra_14_3_st_ch_limit.lean",
+   "detail": "At a nonzero limit $ i < \\delta $, take componentwise unions and put $ f_{i} = \\bigcup_{j<i} f_{j} $. ... At a limit their sizes are the same cardinal sum of the initial piece and the previously added disjoint pieces.",
+   "path": "main",
+   "status": "blocked",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 14.3 (Exact lifting at every larger cardinal): At a nonzero limit i < δ, take componentwise unions and put f_i = ⋃_{j<i} f_j",
+   "sectionTitle": "Section 14",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_14_3_st_ch_bound"
+   ],
+   "blockers": [
+    "infra_14_3_st_ch_bound"
+   ],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Limit stage: infra_14_3_st_limit with ρ from infra_14_3_st_card_incr and the vertex bound from infra_14_3_st_card_cof (aec.tex 5272-5282).",
+    "score": 65,
+    "tier": "T4",
+    "tierName": "hard"
+   },
+   "column": 2
+  },
+  {
+   "id": "infra_14_3_st_ch_rec",
+   "label": "Theorem 14.3 (Exact lifting at every larger cardinal): We construct continuous chains of subsystems ... and compatible full system isomorphisms",
+   "section": 14,
+   "file": "AEC/Section14/infra_14_3_st_ch_rec.lean",
+   "detail": "Let δ = cf(κ). ... We construct continuous chains of subsystems $ (U_{i^{-}}: i < $ δ), $ (U_{i^{+}}: i < $ δ), and compatible full system isomorphisms $ f_{i}: U_{i^{-}} ≃ U_{i^{+}}. $",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 14.3 (Exact lifting at every larger cardinal): We construct continuous chains of subsystems ... and compatible full system isomorphisms",
+   "sectionTitle": "Section 14",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Well-founded recursion with history on a WellFoundedLT order (choice of successor values, WellFounded.fix), aec.tex 5256.",
+    "score": 35,
+    "tier": "T3",
+    "tierName": "medium"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_14_3_st_ch_reqsize",
+   "label": "Theorem 14.3 (Exact lifting at every larger cardinal): the next requested enumeration segments",
+   "section": 14,
+   "file": "AEC/Section14/infra_14_3_st_ch_reqsize.lean",
+   "detail": "Choose a cardinal χ < κ which bounds γ, all retained piece sizes, all old vertex sizes, and the next requested enumeration segments.",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 14.3 (Exact lifting at every larger cardinal): the next requested enumeration segments",
+   "sectionTitle": "Section 14",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "A finite union of images of an initial segment of κ.ord.ToType has size < κ (aec.tex 5264).",
+    "score": 25,
+    "tier": "T2",
+    "tierName": "easy"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_14_3_st_ch_succ",
+   "label": "Theorem 14.3 (Exact lifting at every larger cardinal): Suppose U_i± and f_i are given. Choose a cardinal χ < κ which bounds γ, all retained piece sizes, all old vertex sizes, and the next requested enumeration segments",
+   "section": 14,
+   "file": "AEC/Section14/infra_14_3_st_ch_succ.lean",
+   "detail": "Suppose $ U_{i^{±}} $ and $ f_{i} $ are given. Choose a cardinal χ < κ which bounds γ, all retained piece sizes, all old vertex sizes, and the next requested enumeration segments. ... This is the required $ f_{i+1}. $",
+   "path": "main",
+   "status": "blocked",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 14.3 (Exact lifting at every larger cardinal): Suppose U_i± and f_i are given. Choose a cardinal χ < κ which bounds γ, all retained piece sizes, all old vertex sizes, and the next requested enumeration segments",
+   "sectionTitle": "Section 14",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_14_3_st_ch_bound"
+   ],
+   "blockers": [
+    "infra_14_3_st_ch_bound"
+   ],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Successor stage: choose χ, then infra_14_3_st_succ over the last stage, and the chain-step bookkeeping (aec.tex 5264-5270).",
+    "score": 55,
+    "tier": "T4",
+    "tierName": "hard"
+   },
+   "column": 2
+  },
+  {
+   "id": "infra_14_3_st_ch_vert",
+   "label": "Theorem 14.3 (Exact lifting at every larger cardinal): fix enumerations of every growing vertex on each side by κ",
+   "section": 14,
+   "file": "AEC/Section14/infra_14_3_st_ch_vert.lean",
+   "detail": "Choose an increasing sequence $ (α_{i}: i < $ δ) of ordinals below κ, cofinal in κ, and fix enumerations of every growing vertex on each side by κ.",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 14.3 (Exact lifting at every larger cardinal): fix enumerations of every growing vertex on each side by κ",
+   "sectionTitle": "Section 14",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Every vertex has size ≤ κ and is nonempty, giving surjective enumerations by κ (aec.tex 5256).",
+    "score": 40,
+    "tier": "T3",
+    "tierName": "medium"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_14_3_st_chain",
+   "label": "Theorem 14.3 (Exact lifting at every larger cardinal): Let δ = cf(κ). We construct continuous chains of subsystems and compatible full system isomorphisms",
+   "section": 14,
+   "file": "AEC/Section14/infra_14_3_st_chain.lean",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Let δ = cf(κ). Choose an increasing sequence $ (α_{i}: i < $ δ) of ordinals below κ, cofinal in κ, and fix enumerations of every growing vertex on each side by κ. We construct continuous chains of subsystems ... and compatible full system isomorphisms $ f_{i}: U_{i^{−}} ≃ U_{i^{+}}. $",
+   "path": "main",
+   "status": "provisional",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 14.3 (Exact lifting at every larger cardinal): Let δ = cf(κ). We construct continuous chains of subsystems and compatible full system isomorphisms",
+   "sectionTitle": "Section 14",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
     "infra_14_3_st_card_cof",
     "infra_14_3_st_card_incr",
+    "infra_14_3_st_ch_cofinal",
+    "infra_14_3_st_ch_cover",
+    "infra_14_3_st_ch_init",
+    "infra_14_3_st_ch_limit",
+    "infra_14_3_st_ch_rec",
+    "infra_14_3_st_ch_reqsize",
+    "infra_14_3_st_ch_succ",
+    "infra_14_3_st_ch_vert",
     "infra_14_3_st_initial",
     "infra_14_3_st_limit",
     "infra_14_3_st_succ"
    ],
-   "blockers": [],
+   "blockers": [
+    "infra_14_3_st_ch_cofinal",
+    "infra_14_3_st_ch_cover",
+    "infra_14_3_st_ch_init",
+    "infra_14_3_st_ch_limit",
+    "infra_14_3_st_ch_rec",
+    "infra_14_3_st_ch_reqsize",
+    "infra_14_3_st_ch_succ",
+    "infra_14_3_st_ch_vert"
+   ],
    "column": 1,
    "difficulty": {
     "features": {
@@ -79137,6 +79500,61 @@
    "kind": "hard"
   },
   {
+   "from": "infra_14_3_st_ch_bound",
+   "to": "infra_14_3_st_ch_init",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_14_3_st_ch_bound",
+   "to": "infra_14_3_st_ch_limit",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_14_3_st_ch_bound",
+   "to": "infra_14_3_st_ch_succ",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_14_3_st_ch_cofinal",
+   "to": "infra_14_3_st_chain",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_14_3_st_ch_cover",
+   "to": "infra_14_3_st_chain",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_14_3_st_ch_init",
+   "to": "infra_14_3_st_chain",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_14_3_st_ch_limit",
+   "to": "infra_14_3_st_chain",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_14_3_st_ch_rec",
+   "to": "infra_14_3_st_chain",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_14_3_st_ch_reqsize",
+   "to": "infra_14_3_st_chain",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_14_3_st_ch_succ",
+   "to": "infra_14_3_st_chain",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_14_3_st_ch_vert",
+   "to": "infra_14_3_st_chain",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -79327,7 +79745,12 @@
   }
  ],
  "frontier": [
-  "infra_14_3_st_chain"
+  "infra_14_3_st_ch_bound",
+  "infra_14_3_st_ch_cofinal",
+  "infra_14_3_st_ch_cover",
+  "infra_14_3_st_ch_rec",
+  "infra_14_3_st_ch_reqsize",
+  "infra_14_3_st_ch_vert"
  ],
- "columnCount": 1
+ "columnCount": 2
 }

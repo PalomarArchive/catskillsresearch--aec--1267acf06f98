@@ -2,9 +2,14 @@ module
 
 public import AEC.Section14.infra_14_3_st_initial
 public import AEC.Section14.infra_14_3_st_succ
-public import AEC.Section14.infra_14_3_st_limit
-public import AEC.Section14.infra_14_3_st_card_cof
-public import AEC.Section14.infra_14_3_st_card_incr
+public import AEC.Section14.infra_14_3_st_ch_rec
+public import AEC.Section14.infra_14_3_st_ch_cofinal
+public import AEC.Section14.infra_14_3_st_ch_vert
+public import AEC.Section14.infra_14_3_st_ch_reqsize
+public import AEC.Section14.infra_14_3_st_ch_init
+public import AEC.Section14.infra_14_3_st_ch_succ
+public import AEC.Section14.infra_14_3_st_ch_limit
+public import AEC.Section14.infra_14_3_st_ch_cover
 
 /-!
 - result: Theorem 14.3 (Exact lifting at every larger cardinal)
@@ -12,7 +17,7 @@ public import AEC.Section14.infra_14_3_st_card_incr
 - step: Let δ = cf(κ). We construct continuous chains of subsystems and compatible full system isomorphisms.
 - excerpt: Let δ = cf(κ). Choose an increasing sequence $ (α_{i}: i < $ δ) of ordinals below κ, cofinal in κ, and fix enumerations of every growing vertex on each side by κ. We construct continuous chains of subsystems ... and compatible full system isomorphisms $ f_{i}: U_{i^{−}} ≃ U_{i^{+}}. $
 
-The transfinite construction (aec.tex 5256–5282). Assembly (to be written) by recursion on i < cf(κ) from `infra_14_3_st_initial`, `infra_14_3_st_succ`, `infra_14_3_st_limit`, with the size checks `infra_14_3_st_card_cof` and `infra_14_3_st_card_incr`; the requests at stage i are the first α_i elements of every vertex on each side. The conclusion is the directed family of stages covering every vertex of both systems (aec.tex 5284 "these unions are the two original systems"), read off by `infra_14_3_st_final`.
+The transfinite construction (aec.tex 5256–5282). Assembly by recursion with history (`infra_14_3_st_ch_rec`) along the index order of `infra_14_3_st_ch_cofinal` (type cf(κ)): an initial index takes `infra_14_3_st_ch_init`, an index with a last predecessor `infra_14_3_st_ch_succ`, a limit index `infra_14_3_st_ch_limit`; initial and successor indices i request the enumeration values (`infra_14_3_st_ch_vert`) below α_i (`infra_14_3_st_ch_reqsize`), limit indices request nothing; `infra_14_3_st_ch_cover` reads off the chain. REPAIR OF STUB DECOMPOSITION (Dec 15): split into these stubs. The conclusion is the directed family of stages covering every vertex of both systems (aec.tex 5284 "these unions are the two original systems"), read off by `infra_14_3_st_final`.
 -/
 
 @[expose] public section
@@ -65,12 +70,91 @@ theorem infra_14_3_st_chain (K : AbstractElementaryClass.{u}) [CategoricalUnboun
       (∀ i j, ∃ k, (S i).Le (S k) ∧ (S j).Le (S k)) ∧
       (∀ t (x : (X.vertex t).carrier), ∃ i y, (S i).intoX.onVertex t y = x) ∧
       ∀ t (y : (Y.vertex t).carrier), ∃ i z, (S i).intoY.onVertex t z = y := by
-  have := @infra_14_3_st_initial.{u}
-  have := @infra_14_3_st_succ.{u}
-  have := @infra_14_3_st_limit.{u}
-  have := @infra_14_3_st_card_cof.{u}
-  have := @infra_14_3_st_card_incr.{u}
-  sorry
+  have hκ0 : ℵ₀ < κ := hγ.trans_lt hκ
+  obtain ⟨J, _, _, _, α, hα, hcof, hnomax, hIio⟩ := infra_14_3_st_ch_cofinal hκ0.le
+  obtain ⟨hvX, hvY⟩ := infra_14_3_st_ch_vert K D hD hγ hls0 hγ0 hγΔ hγbasis hκ ih hL A X Y PX PY
+    hassign hmax hreach h hpt htop HX HY hcard hspanX hspanY hbasX hbasY hface
+  choose eX heX using hvX
+  choose eY heY using hvY
+  classical
+  -- initial and successor indices request the segment below α_i; limit indices nothing
+  let seg : J → Set κ.ord.ToType := fun i =>
+    if (∃ j, j < i ∧ ∀ k, k < i → k ≤ j) ∨ (∀ k, ¬ k < i) then Set.Iio (α i) else ∅
+  have hseg : ∀ i, seg i ⊆ Set.Iio (α i) := by
+    intro i
+    by_cases hc : (∃ j, j < i ∧ ∀ k, k < i → k ≤ j) ∨ (∀ k, ¬ k < i)
+    · simp only [seg, hc, ↓reduceIte]; exact subset_rfl
+    · simp only [seg, hc, ↓reduceIte]; exact Set.empty_subset _
+  let reqX : J → ∀ t : Finset (Fin n), Set (X.vertex t).carrier := fun i t => eX t '' seg i
+  let reqY : J → ∀ t : Finset (Fin n), Set (Y.vertex t).carrier := fun i t => eY t '' seg i
+  have hsX : ∀ i, #(Σ t, {x // x ∈ reqX i t}) < κ := fun i =>
+    infra_14_3_st_ch_reqsize hκ0 (fun t => (X.vertex t).carrier) eX (α i) (seg i) (hseg i)
+  have hsY : ∀ i, #(Σ t, {x // x ∈ reqY i t}) < κ := fun i =>
+    infra_14_3_st_ch_reqsize hκ0 (fun t => (Y.vertex t).carrier) eY (α i) (seg i) (hseg i)
+  obtain ⟨Fs, hF⟩ := infra_14_3_st_ch_rec (σ := LiftStage D PX PY h HX HY A κ)
+    (fun (i : J) c b => LiftStage.ChainStep c b (reqX i) (reqY i)) (fun i c hc => by
+      by_cases hemp : ∀ k, ¬ k < i
+      · haveI : IsEmpty {j // j < i} := ⟨fun x => hemp x.1 x.2⟩
+        exact infra_14_3_st_ch_init K D hD hγ hls0 hγ0 hγΔ hγbasis hκ ih hL A X Y PX PY hassign hmax
+          hreach h hpt htop HX HY hcard hspanX hspanY hbasX hbasY hface (reqX i) (reqY i) (hsX i)
+          (hsY i) {j // j < i} c
+      · by_cases hmx : ∃ m : {j // j < i}, ∀ x : {j // j < i}, x ≤ m
+        · obtain ⟨m, hm⟩ := hmx
+          have hm' : ∀ x, (c x).Le (c m) := by
+            intro x
+            rcases (hm x).lt_or_eq with hlt | heq
+            · exact (hc m).1 ⟨x.1, hlt⟩
+            · rw [heq]; exact LiftStage.Le.refl _
+          exact infra_14_3_st_ch_succ K D hD hγ hls0 hγ0 hγΔ hγbasis hκ ih hL A X Y PX PY hassign hmax
+            hreach h hpt htop HX HY hcard hspanX hspanY hbasX hbasY hface (reqX i) (reqY i) (hsX i)
+            (hsY i) {j // j < i} c m hm' (hc m).2.2.2.1
+        · have hne : ∃ k, k < i := by
+            by_contra hn
+            exact hemp fun k hk => hn ⟨k, hk⟩
+          obtain ⟨k0, hk0⟩ := hne
+          haveI : Nonempty {j // j < i} := ⟨⟨k0, hk0⟩⟩
+          have hnot : ¬ ((∃ j, j < i ∧ ∀ k, k < i → k ≤ j) ∨ (∀ k, ¬ k < i)) := by
+            rintro (⟨j, hj, hjk⟩ | h')
+            · exact hmx ⟨⟨j, hj⟩, fun x => hjk x.1 x.2⟩
+            · exact hemp h'
+          have hrX : reqX i = fun _ => ∅ := funext fun t => by
+            simp only [reqX, seg, hnot, ↓reduceIte, Set.image_empty]
+          have hrY : reqY i = fun _ => ∅ := funext fun t => by
+            simp only [reqY, seg, hnot, ↓reduceIte, Set.image_empty]
+          rw [hrX, hrY]
+          refine infra_14_3_st_ch_limit K D hD hγ hls0 hγ0 hγΔ hγbasis hκ ih hL A X Y PX PY hassign hmax
+            hreach h hpt htop HX HY hcard hspanX hspanY hbasX hbasY hface {j // j < i} (hIio i) c
+            (fun x y hxy => ?_) (fun x => (hc x).2.2.2.1) (fun x => ?_)
+          · rcases hxy.lt_or_eq with hlt | heq
+            · exact (hc y).1 ⟨x.1, hlt⟩
+            · rw [heq]; exact LiftStage.Le.refl _
+          · exact LiftStage.UniformOver.of_reindex
+              (c := fun y : {k : J // k < x.1} => c ⟨y.1, y.2.trans x.2⟩)
+              (c' := fun y : {y // y < x} => c y.1) (b := c x)
+              (fun y => ⟨⟨⟨y.1, y.2.trans x.2⟩, y.2⟩, rfl⟩) (fun y => ⟨⟨y.1.1, y.2⟩, rfl⟩)
+              (hc x).2.2.2.2)
+  have hle : ∀ i j, i ≤ j → (Fs i).Le (Fs j) := by
+    intro i j hij
+    rcases hij.lt_or_eq with hlt | heq
+    · exact (hF j).1 ⟨i, hlt⟩
+    · rw [heq]; exact LiftStage.Le.refl _
+  have hreqX' : ∀ i, (∃ j, j < i ∧ ∀ k, k < i → k ≤ j) → ∀ t a, a < α i →
+      eX t a ∈ Set.range ((Fs i).intoX.onVertex t) := by
+    intro i hi t a ha
+    refine (hF i).2.1 t _ ⟨a, ?_, rfl⟩
+    have hc : (∃ j, j < i ∧ ∀ k, k < i → k ≤ j) ∨ (∀ k, ¬ k < i) := Or.inl hi
+    simp only [seg, hc, ↓reduceIte]
+    exact ha
+  have hreqY' : ∀ i, (∃ j, j < i ∧ ∀ k, k < i → k ≤ j) → ∀ t a, a < α i →
+      eY t a ∈ Set.range ((Fs i).intoY.onVertex t) := by
+    intro i hi t a ha
+    refine (hF i).2.2.1 t _ ⟨a, ?_, rfl⟩
+    have hc : (∃ j, j < i ∧ ∀ k, k < i → k ≤ j) ∨ (∀ k, ¬ k < i) := Or.inl hi
+    simp only [seg, hc, ↓reduceIte]
+    exact ha
+  obtain ⟨hdir, hcX, hcY⟩ :=
+    infra_14_3_st_ch_cover J hnomax α hα hcof eX eY heX heY Fs hle hreqX' hreqY'
+  exact ⟨J, inferInstance, Fs, hdir, hcX, hcY⟩
 
 end
 end AEC

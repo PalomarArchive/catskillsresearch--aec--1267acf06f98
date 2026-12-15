@@ -10375,10 +10375,10 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "Transfinite recursion on i < cf κ with enumeration requests, successor and limit stages and the size checks (aec.tex 5256–5282).",
-  "score": 70,
-  "tier": "T4",
-  "tierName": "hard"
+  "reason": "Assembly: recursion with history over the cf(κ) index order, case split initial/successor/limit index, request segments, then the covering stub (aec.tex 5256–5284).",
+  "score": 25,
+  "tier": "T2",
+  "tierName": "easy"
  },
  "infra_14_3_st_lim_union": {
   "features": {
@@ -10425,6 +10425,114 @@
   },
   "reason": "chain_lift on the stage tops with factor embeddings; surjective by covering; faces and pointedness from the stages (aec.tex 5272).",
   "score": 45,
+  "tier": "T3",
+  "tierName": "medium"
+ },
+ "infra_14_3_st_ch_rec": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Well-founded recursion with history on a WellFoundedLT order (choice of successor values, WellFounded.fix), aec.tex 5256.",
+  "score": 35,
+  "tier": "T3",
+  "tierName": "medium"
+ },
+ "infra_14_3_st_ch_cofinal": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Cofinal well-ordered subchain of κ.ord.ToType of type cf(κ) via regular_cofinal_subchain and cof_toType; no maximum (aec.tex 5256).",
+  "score": 40,
+  "tier": "T3",
+  "tierName": "medium"
+ },
+ "infra_14_3_st_ch_vert": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Every vertex has size ≤ κ and is nonempty, giving surjective enumerations by κ (aec.tex 5256).",
+  "score": 40,
+  "tier": "T3",
+  "tierName": "medium"
+ },
+ "infra_14_3_st_ch_bound": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "A finite family of cardinals below an infinite κ, and γ, have a common bound below κ (aec.tex 5264).",
+  "score": 20,
+  "tier": "T2",
+  "tierName": "easy"
+ },
+ "infra_14_3_st_ch_reqsize": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "A finite union of images of an initial segment of κ.ord.ToType has size < κ (aec.tex 5264).",
+  "score": 25,
+  "tier": "T2",
+  "tierName": "easy"
+ },
+ "infra_14_3_st_ch_init": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Initial stage: choose χ, then infra_14_3_st_initial with the requests, and the chain-step bookkeeping (aec.tex 5262).",
+  "score": 60,
+  "tier": "T4",
+  "tierName": "hard"
+ },
+ "infra_14_3_st_ch_succ": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Successor stage: choose χ, then infra_14_3_st_succ over the last stage, and the chain-step bookkeeping (aec.tex 5264-5270).",
+  "score": 55,
+  "tier": "T4",
+  "tierName": "hard"
+ },
+ "infra_14_3_st_ch_limit": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Limit stage: infra_14_3_st_limit with ρ from infra_14_3_st_card_incr and the vertex bound from infra_14_3_st_card_cof (aec.tex 5272-5282).",
+  "score": 65,
+  "tier": "T4",
+  "tierName": "hard"
+ },
+ "infra_14_3_st_ch_cover": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Directedness of a linear chain and covering of every vertex by the successor requests below a cofinal α (aec.tex 5284).",
+  "score": 40,
   "tier": "T3",
   "tierName": "medium"
  }

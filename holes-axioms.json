@@ -2623,6 +2623,58 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_14_3_st_ch_bound": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_14_3_st_ch_cofinal": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_14_3_st_ch_cover": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_14_3_st_ch_init": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_14_3_st_ch_limit": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_14_3_st_ch_rec": [
+   "propext",
+   "sorryAx"
+  ],
+  "infra_14_3_st_ch_reqsize": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_14_3_st_ch_succ": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_14_3_st_ch_vert": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_14_3_st_chain": [
    "propext",
    "sorryAx",
@@ -8553,7 +8605,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T18:43:43Z",
+ "generated": "2026-12-15T18:53:09Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",
@@ -9079,6 +9131,15 @@
   "infra_14_3_remaining": "theorem",
   "infra_14_3_st_card_cof": "theorem",
   "infra_14_3_st_card_incr": "theorem",
+  "infra_14_3_st_ch_bound": "theorem",
+  "infra_14_3_st_ch_cofinal": "theorem",
+  "infra_14_3_st_ch_cover": "theorem",
+  "infra_14_3_st_ch_init": "theorem",
+  "infra_14_3_st_ch_limit": "theorem",
+  "infra_14_3_st_ch_rec": "theorem",
+  "infra_14_3_st_ch_reqsize": "theorem",
+  "infra_14_3_st_ch_succ": "theorem",
+  "infra_14_3_st_ch_vert": "theorem",
   "infra_14_3_st_chain": "theorem",
   "infra_14_3_st_cubes": "theorem",
   "infra_14_3_st_ext_assign": "theorem",
