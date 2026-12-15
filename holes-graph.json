@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T15:00:44Z",
+ "updated": "2026-12-15T15:03:15Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 8,
- "doneCount": 1934,
+ "sorryCount": 7,
+ "doneCount": 1935,
  "counts": {
-  "open": 6,
+  "open": 5,
   "blocked": 2,
   "provisional": 33,
-  "done": 1934,
+  "done": 1935,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 6,
+  "open": 5,
   "blocked": 2,
   "provisional": 24,
-  "done": 1738,
+  "done": 1739,
   "idk": 0
  },
  "legend": {
@@ -45,7 +45,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_2_fw_present",
+   "id": "infra_12_2_fw_local",
    "from": "open",
    "to": "done"
   }
@@ -55,7 +55,7 @@
    "T1": 0,
    "T2": 0,
    "T3": 1,
-   "T4": 4,
+   "T4": 3,
    "T5": 1
   },
   "blocked": {
@@ -17083,7 +17083,6 @@
    ],
    "blockers": [
     "infra_12_2_fw_ident",
-    "infra_12_2_fw_local",
     "infra_12_2_fw_pad",
     "infra_12_2_fw_realize",
     "infra_12_2_fw_strip"
@@ -17342,17 +17341,16 @@
    "file": "AEC/Section12/infra_12_2_fw_local.lean",
    "detail": "aec.tex 4778–4780 \"Every bounded local request is possible in the target top. To see this, collect all its boundary parameters into one bounded list. The invariant matches that list jointly with a⁻. Bounded diagram homogeneity, or the equivalent saturation clause, then realizes the requested extension v⁻ over its target copy and the actual old tuple.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 12.2 (Exact geometric boundary lifting): (f4) local possibility: for a match satisfying (15), a bounded request v and one bounded boundary list, some tuple of the actual target top realizes the transported joint comparison over the list and the old tuple",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -76865,7 +76863,6 @@
  ],
  "frontier": [
   "infra_12_2_fw_ident",
-  "infra_12_2_fw_local",
   "infra_12_2_fw_pad",
   "infra_12_2_fw_realize",
   "infra_12_2_fw_strip",

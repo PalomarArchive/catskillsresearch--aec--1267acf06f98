@@ -2,6 +2,10 @@ module
 
 public import AEC.Section12.BoundaryMatch
 public import AEC.Section10.ResultsSupport
+public import AEC.Section12.infra_12_2_act_card
+public import AEC.Section12.infra_12_2_act_tclosed
+public import AEC.Section4.Prop43BAF
+public import AEC.Section2.DirectedLimit
 
 /-!
 - result: Theorem 12.2 (Exact geometric boundary lifting)
@@ -24,14 +28,14 @@ open FirstOrder Cardinal
 
 theorem infra_12_2_fw_local (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
-    (SD : StableDiagram K) {n : ℕ} {L : Set (Finset (Fin n))} (hL : Admissible n L) :
+    (SD : StableDiagram K) {n : ℕ} {L : Set (Finset (Fin (n + 1)))} (hL : Admissible (n + 1) L) :
     ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
-      ∀ μ ∈ T, ∀ (X Y : GeometricSystem K n L) (PX : X.IsPointed D) (PY : Y.IsPointed D),
+      ∀ μ ∈ T, ∀ (X Y : GeometricSystem K (n + 1) L) (PX : X.IsPointed D) (PY : Y.IsPointed D),
         X.UniformAt μ → Y.UniformAt μ →
         ∀ h : PrescribedBoundaryIso K X Y, h.IsPointed PX PY →
         ∀ {α β : Type u} (a : α → (X.vertex Finset.univ).carrier)
           (b : α → (Y.vertex Finset.univ).carrier), BoundaryMatch SD h μ a b →
-        ∀ (v : β → (X.vertex Finset.univ).carrier) {γ : Type u} (occ : γ → Σ s : {s : Finset (Fin n) // s ≠ Finset.univ}, (X.vertex s.1).carrier),
+        ∀ (v : β → (X.vertex Finset.univ).carrier) {γ : Type u} (occ : γ → Σ s : {s : Finset (Fin (n + 1)) // s ≠ Finset.univ}, (X.vertex s.1).carrier),
           #((α ⊕ β) ⊕ γ) < μ →
           ∃ c : β → (Y.vertex Finset.univ).carrier,
             ∀ (σ : Cardinal.{u}) (hσ : #((α ⊕ β) ⊕ γ) ≤ σ) (hσinf : aleph0 ≤ σ)
@@ -40,7 +44,37 @@ theorem infra_12_2_fw_local (K : AbstractElementaryClass.{u}) [CategoricalUnboun
               SD.same hσ (X.inK Finset.univ) (Y.inK Finset.univ) hX hY
                 (Sum.elim (Sum.elim a v) (fun i => X.le (Finset.subset_univ _) (occ i).2))
                 (Sum.elim (Sum.elim b c) (fun i => Y.le (Finset.subset_univ _) (h.onFace (occ i).1.1 (occ i).1.2 (occ i).2))) := by
-  sorry
+  classical
+  haveI : ArbitrarilyLarge K := arbitrarilyLarge_of_categoricalUnbounded K
+  obtain ⟨Tc, hTc, hcard⟩ := infra_12_2_act_card K D hD hD0 hls0 hL
+  refine ⟨_, ((hTc.inter (infra_12_2_act_tclosed SD)).tail
+    (Order.succ (ls K ⊔ aleph0))).countableCofinality, ?_⟩
+  rintro μ ⟨⟨⟨hμc, hμt⟩, hμl⟩, hcof⟩ X Y PX PY hXu hYu h hPt α β a b hab v γ occ hlt
+  have hlμ : ls K ⊔ aleph0 < μ := Order.succ_le_iff.mp hμl
+  have hω : aleph0 < μ := le_sup_right.trans_lt hlμ
+  have hls : ls K < μ := le_sup_left.trans_lt hlμ
+  have hXc : Model.card (X.vertex Finset.univ) = μ := hcard μ hμc X PX hXu
+  have hYc : Model.card (Y.vertex Finset.univ) = μ := hcard μ hμc Y PY hYu
+  -- the boundary parameters of the request with the old tuple form one bounded list
+  have hαγ : #(α ⊕ γ) < μ :=
+    (Cardinal.mk_le_of_injective (f := Sum.map (Sum.inl : α → α ⊕ β) (id : γ → γ))
+      (Sum.map_injective.2 ⟨Sum.inl_injective, Function.injective_id⟩)).trans_lt hlt
+  have hσ0 : #(α ⊕ γ) ⊔ aleph0 < μ := max_lt hαγ hω
+  have htσ : SD.t (#(α ⊕ γ) ⊔ aleph0) ≤ μ := (hμt _ hσ0).le
+  -- the invariant matches that list jointly with the old tuple (15)
+  have H := hab occ hαγ (#(α ⊕ γ) ⊔ aleph0) le_sup_left le_sup_right
+    (htσ.trans_eq hXc.symm) (htσ.trans_eq hYc.symm)
+  -- bounded diagram homogeneity (Proposition 4.3) gives an isomorphism of the tops over it
+  obtain ⟨e, he⟩ := (prop43_hull_back_and_forth K SD μ hls hcof (fun σ _ hσ => hμt σ hσ)).2
+    (X.vertex Finset.univ) (Y.vertex Finset.univ) _ _ (X.inK _) (Y.inK _) hαγ hXc hYc
+    ⟨_, le_sup_left, le_sup_right, _, _, H⟩
+  refine ⟨fun j => e (v j), fun σ hσ hσinf hX hY => ?_⟩
+  refine SD.of_strong hσ (X.inK _) (Y.inK _) hX hY _ _ e.toEmbedding hσinf
+    (strong_of_equiv K e (X.inK _)) ?_
+  rintro ((i | j) | k)
+  · simpa using he (Sum.inl i)
+  · rfl
+  · simpa using he (Sum.inr k)
 
 end
 end AEC
