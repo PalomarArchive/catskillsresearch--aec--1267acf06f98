@@ -37,7 +37,7 @@ theorem infra_11_12_fh_image (K : AbstractElementaryClass.{u}) (S : SystemShape.
   classical
   have hTT : EligibleSubclass T T := ⟨subset_rfl, hTe.2.1, hTe.2.2⟩
   refine ⟨T, hTT, hT, ?_⟩
-  intro μ hμ X Z Y sf hsf sz hsz sk hsk f hf hcomp ι d b hb hbd
+  intro μ hμ X Z Y sf hsf sz hsz sk hsk f hf hcomp ι d b hι hb hbd
   obtain ⟨U, k, hk, kinv, hkinv, geo, hl, hr, hgeoP, hgeoF⟩ :=
     infra_11_12_fh_present K S W Gd hD hls0 μ (Tail.mem hT hμ) X Z sz hsz
   have hsh := W.comp kinv sk hkinv hsk
@@ -67,7 +67,8 @@ theorem infra_11_12_fh_image (K : AbstractElementaryClass.{u}) (S : SystemShape.
   · have heq : (fun i => (Gd.F U).occOf (d i).1 (dU i)) = fun i => k.mapOcc (b i) :=
       funext hdU1
     rw [heq]
-    exact infra_11_12_fh_dominated sz hsz k hk kinv hkinv hl hr b hb
+    exact infra_11_12_fh_dominated sz hsz k hk kinv hkinv hl hr b
+      (hι.trans_le (W.eligible_infinite μ (Tail.mem hT hμ))) hb
 
 end
 end AEC

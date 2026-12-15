@@ -39,7 +39,7 @@ theorem infra_11_12_finite_hull (K : AbstractElementaryClass.{u}) (S : SystemSha
   refine ⟨T3, EligibleSubclass.trans hE3 hE2, hT3, ?_⟩
   intro μ hμ X Y sf hsf f hfa ι d hd
   obtain ⟨Z, sz, hsz, sk, hsk, b, hcomp, hdom, hb⟩ := hsch μ (hE3.1 hμ) X Y sf hsf d hd
-  exact himg μ hμ X Z Y sf hsf sz hsz sk hsk f hfa hcomp d b hdom hb
+  exact himg μ hμ X Z Y sf hsf sz hsz sk hsk f hfa hcomp d b hd hdom hb
 
 end
 end AEC

@@ -135,7 +135,13 @@ abbrev FiniteHullScheme (T : Set Cardinal.{u}) (hT : Tail W.eligible T) : Prop :
 /-- Geometric half of the hull step: "Call its image U" (aec.tex 4528). The embedded hull, with a
 chosen partition extending the pieces of `X`, is a subextension `X → U → Y` of `G_L` containing `d`
 and all-dominated over `X + d`. Interpretation: `U` is the object of `G_L` (aec.tex 4332, every
-pointed uniform system is an object) on the system of `Z` with pieces extending those of `X`. -/
+pointed uniform system is an object) on the system of `Z` with pieces extending those of `X`.
+
+**INTERPRETATION (Dec 15).** The tuple is finite (`#ι < ℵ₀`), as in the first assertion of Claim
+11.12, aec.tex 4524: "A finite tuple d of Y is contained in a subextension X → U → Y whose
+complementary pieces have finite sizes." The only caller (`infra_11_12_finite_hull`) has it; it
+bounds the lists whose diagrams the isomorphism Z ≅ U must preserve (`diagram_preserved` is
+stated for bounded lists). -/
 abbrev FiniteHullImage (T : Set Cardinal.{u}) (hT : Tail W.eligible T) : Prop :=
   ∀ μ (hμ : μ ∈ T) (X Z Y : W.Object μ (Tail.mem hT hμ))
     (sf : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y))
@@ -147,7 +153,8 @@ abbrev FiniteHullImage (T : Set Cardinal.{u}) (hT : Tail W.eligible T) : Prop :=
     SchemeFacesAgreeP f sf (Gd.F X) (Gd.F Y) → SystemArrow.comp sz sk = sf →
     ∀ {ι : Type u} (d : ι → Σ t : Finset (Fin n), ((Gd.G Y).vertex t).carrier)
       (b : ι → Occurrence K S (W.asSystem _ Z)),
-      AllDominated sz hsz ι b → (∀ i, sk.mapOcc (b i) = (Gd.F Y).occOf (d i).1 (d i).2) →
+      #ι < ℵ₀ → AllDominated sz hsz ι b →
+      (∀ i, sk.mapOcc (b i) = (Gd.F Y).occOf (d i).1 (d i).2) →
       ∃ (U : W.Object μ (Tail.mem hT hμ))
         (sg : SystemArrow K S (W.asSystem _ X) (W.asSystem _ U))
         (hsg : W.permitted (X := X) (Y := U) sg)

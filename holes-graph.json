@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T05:57:56Z",
+ "updated": "2026-12-15T06:01:20Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 10,
- "doneCount": 1816,
+ "sorryCount": 9,
+ "doneCount": 1819,
  "counts": {
-  "open": 6,
-  "blocked": 11,
+  "open": 5,
+  "blocked": 9,
   "provisional": 41,
-  "done": 1816,
+  "done": 1819,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 6,
-  "blocked": 11,
+  "open": 5,
+  "blocked": 9,
   "provisional": 28,
-  "done": 1624,
+  "done": 1627,
   "idk": 0
  },
  "legend": {
@@ -45,8 +45,18 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_12_fh_present",
+   "id": "infra_11_12_fh_dominated",
    "from": "open",
+   "to": "done"
+  },
+  {
+   "id": "infra_11_12_fh_image",
+   "from": "blocked",
+   "to": "done"
+  },
+  {
+   "id": "infra_11_12_finite_hull",
+   "from": "blocked",
    "to": "done"
   }
  ],
@@ -55,15 +65,15 @@
    "T1": 0,
    "T2": 0,
    "T3": 0,
-   "T4": 4,
+   "T4": 3,
    "T5": 2
   },
   "blocked": {
    "T1": 0,
    "T2": 1,
-   "T3": 2,
+   "T3": 1,
    "T4": 6,
-   "T5": 2
+   "T5": 1
   },
   "idk": {
    "T1": 0,
@@ -13121,7 +13131,7 @@
    "label": "Claim 11.12: all-domination transfers along an isomorphism Z ≅ U",
    "section": 11,
    "file": "AEC/Section11/infra_11_12_fh_dominated.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "AllDominated sz b gives AllDominated (sz ; k) (k b) for a scheme isomorphism k.",
    "path": "main",
@@ -13138,7 +13148,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -13200,7 +13209,7 @@
    "label": "11.12 the image U is a G_L subextension",
    "section": 11,
    "file": "AEC/Section11/infra_11_12_fh_image.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4528 'Call its image U': re-piece Z to extend the pieces of X (object of G_L by 4332), giving X → U → Y with d in U and U all-dominated over X + d (FiniteHullImage).",
    "path": "main",
@@ -13211,9 +13220,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_11_12_fh_dominated"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_11_12_fh_dominated",
@@ -13224,7 +13231,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -13380,8 +13386,7 @@
    "sorryCount": 0,
    "holes": [],
    "blockers": [
-    "infra_11_12_finite_bound",
-    "infra_11_12_finite_hull"
+    "infra_11_12_finite_bound"
    ],
    "declKind": "theorem",
    "deps": [
@@ -13500,7 +13505,7 @@
    "label": "Claim 11.12 finite hull",
    "section": 11,
    "file": "AEC/Section11/infra_11_12_finite_hull.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "Glue Dec 8: fh_scheme (hull + Prop 7.5 embedding) then fh_image (the image U as a G_L subextension).",
    "path": "main",
@@ -13511,9 +13516,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_11_12_fh_image"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_11_12_fh_image",
@@ -13522,7 +13525,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],

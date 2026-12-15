@@ -1448,7 +1448,6 @@
   ],
   "infra_11_12_fh_dominated": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -1459,7 +1458,6 @@
   ],
   "infra_11_12_fh_image": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -1497,7 +1495,6 @@
   ],
   "infra_11_12_finite_hull": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7697,7 +7694,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T05:57:56Z",
+ "generated": "2026-12-15T06:01:20Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",
