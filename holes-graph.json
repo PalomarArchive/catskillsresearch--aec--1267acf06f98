@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T16:53:07Z",
+ "updated": "2026-12-15T16:54:49Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 6,
- "doneCount": 1960,
+ "sorryCount": 5,
+ "doneCount": 1961,
  "counts": {
-  "open": 3,
+  "open": 2,
   "blocked": 3,
   "provisional": 37,
-  "done": 1960,
+  "done": 1961,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 3,
+  "open": 2,
   "blocked": 3,
   "provisional": 28,
-  "done": 1764,
+  "done": 1765,
   "idk": 0
  },
  "legend": {
@@ -46,11 +46,6 @@
  "statusChanges": [
   {
    "id": "infra_12_5_bound",
-   "from": "blocked",
-   "to": "open"
-  },
-  {
-   "id": "infra_12_5_small",
    "from": "open",
    "to": "done"
   }
@@ -59,7 +54,7 @@
   "open": {
    "T1": 1,
    "T2": 1,
-   "T3": 1,
+   "T3": 0,
    "T4": 0,
    "T5": 0
   },
@@ -20380,17 +20375,16 @@
    "file": "AEC/Section12/infra_12_5_bound.lean",
    "detail": "aec.tex 4748 \"Bound this cardinal over the set of witnesses and then over the set of frozen records. ... Increase the bound to dominate the input cardinals and take monotone majorants in σ and τ. This defines the required g_A independently of the level. Taking the same supremum over a fixed set of bounded descriptors proves the last uniformity assertion.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 12.5 (Testing on rationally tiled parameter orders): the uniform bound: supremum over frozen records of size at most ζ and over the descriptors (m, 𝒜), increased to dominate |E| and ℵ₀, monotone in ζ",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -20809,7 +20803,6 @@
    "sorryCount": 0,
    "holes": [],
    "blockers": [
-    "infra_12_5_bound",
     "infra_12_5_cat",
     "infra_12_5_query_in",
     "infra_12_5_query_out"
