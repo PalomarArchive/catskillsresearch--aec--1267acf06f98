@@ -32,7 +32,26 @@ theorem infra_12_2_fw_present (K : AbstractElementaryClass.{u}) [CategoricalUnbo
         ∀ (σ : ActiveLabel L ↪ ℕ) (d : TiledOrders Tm.J₀ σ), d.IsAt μ →
         ∀ (Y : GeometricSystem K n L) (PY : Y.IsPointed D), Y.UniformAt μ →
           Nonempty (TiledPresentation Tm d PY) := by
-  sorry
+  classical
+  obtain ⟨Tm, μ0, hall, -⟩ := proposition_11_6 K D hD hD0 hls0 hL
+  obtain ⟨T9, hT9, h119⟩ := theorem_11_9 K D hD hD0 hls0 hL
+  obtain ⟨Tr, hTr, hroot⟩ := infra_11_9_sc_root_iso K D hD hD0 hls0 hL
+  refine ⟨Tm, eligibleTail (T9 ∩ Tr) (Order.succ (μ0 ⊔ #Tm.J₀ ⊔ aleph0)),
+    (hT9.inter hTr).tail _, ?_⟩
+  rintro μ ⟨⟨hμ9, hμr⟩, hμt⟩
+  have hlt : μ0 ⊔ #Tm.J₀ ⊔ aleph0 < μ := Order.succ_le_iff.mp hμt
+  have hμ0 : μ0 ≤ μ := (le_sup_left.trans le_sup_left).trans hlt.le
+  have hJ : #Tm.J₀ < μ := (le_sup_right.trans le_sup_left).trans_lt hlt
+  have hω : aleph0 ≤ μ := le_sup_right.trans hlt.le
+  refine ⟨hJ, fun σ d hd Y PY hYu => ?_⟩
+  obtain ⟨P, PP, hPu, -, ⟨pP⟩⟩ := (hall μ hμ0 hω).1 σ d hd
+  obtain ⟨e0, he0⟩ := hroot μ hμr P Y PP PY hPu hYu
+  have hpc : ∀ s (hs : s ∈ L), #(P.piece s hs) = #(Y.piece s hs) := fun s hs => by
+    rw [P.piece_card, Y.piece_card, hPu.2 s hs, hYu.2 s hs]
+  let e : ∀ s (hs : s ∈ L), s ≠ ∅ → P.piece s hs ≃ Y.piece s hs :=
+    fun s hs _ => Classical.choice (Cardinal.eq.1 (hpc s hs))
+  obtain ⟨f, hfb, -, -⟩ := (h119 μ hμ9).1 P Y PP PY hPu hYu e0 he0 e
+  exact infra_12_2_fw_present_transport Tm d f hfb pP
 
 end
 end AEC

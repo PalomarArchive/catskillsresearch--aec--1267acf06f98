@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T14:59:22Z",
+ "updated": "2026-12-15T15:00:44Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 9,
- "doneCount": 1933,
+ "sorryCount": 8,
+ "doneCount": 1934,
  "counts": {
-  "open": 7,
+  "open": 6,
   "blocked": 2,
   "provisional": 33,
-  "done": 1933,
+  "done": 1934,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 7,
+  "open": 6,
   "blocked": 2,
   "provisional": 24,
-  "done": 1737,
+  "done": 1738,
   "idk": 0
  },
  "legend": {
@@ -45,7 +45,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_2_fw_datum",
+   "id": "infra_12_2_fw_present",
    "from": "open",
    "to": "done"
   }
@@ -54,7 +54,7 @@
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 2,
+   "T3": 1,
    "T4": 4,
    "T5": 1
   },
@@ -17085,7 +17085,6 @@
     "infra_12_2_fw_ident",
     "infra_12_2_fw_local",
     "infra_12_2_fw_pad",
-    "infra_12_2_fw_present",
     "infra_12_2_fw_realize",
     "infra_12_2_fw_strip"
    ],
@@ -17419,17 +17418,16 @@
    "file": "AEC/Section12/infra_12_2_fw_present.lean",
    "detail": "aec.tex 4770 \"Use Proposition 11.6 and geometric categoricity to present the two systems by tiled presentations.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 12.2 (Exact geometric boundary lifting): (f2) presentation: at a sufficiently closed level every pointed system uniform at µ has a tiled presentation over every tiled datum at µ of one fixed pointed template (Proposition 11.6 and Theorem 11.9(1)), and the template's initial order is below µ",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -76869,7 +76867,6 @@
   "infra_12_2_fw_ident",
   "infra_12_2_fw_local",
   "infra_12_2_fw_pad",
-  "infra_12_2_fw_present",
   "infra_12_2_fw_realize",
   "infra_12_2_fw_strip",
   "infra_12_5_raw"
