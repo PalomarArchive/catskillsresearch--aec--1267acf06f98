@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T09:46:13Z",
+ "updated": "2026-12-15T09:47:19Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 8,
- "doneCount": 1860,
+ "sorryCount": 7,
+ "doneCount": 1861,
  "counts": {
   "open": 5,
-  "blocked": 3,
+  "blocked": 2,
   "provisional": 34,
-  "done": 1860,
+  "done": 1861,
   "idk": 0
  },
  "goalCounts": {
@@ -19,9 +19,9 @@
  },
  "subgoalCounts": {
   "open": 5,
-  "blocked": 3,
+  "blocked": 2,
   "provisional": 25,
-  "done": 1664,
+  "done": 1665,
   "idk": 0
  },
  "legend": {
@@ -45,27 +45,27 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_2_succ_inactive",
-   "from": "open",
-   "to": "provisional"
+   "id": "infra_12_2_inactive_bij",
+   "from": "blocked",
+   "to": "open"
   },
   {
-   "id": "infra_12_2_inactive_bij",
+   "id": "infra_12_2_inactive_points",
    "from": "open",
-   "to": "blocked"
+   "to": "done"
   }
  ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 0,
-   "T3": 1,
+   "T2": 1,
+   "T3": 0,
    "T4": 2,
    "T5": 2
   },
   "blocked": {
    "T1": 0,
-   "T2": 1,
+   "T2": 0,
    "T3": 0,
    "T4": 2,
    "T5": 0
@@ -16577,9 +16577,9 @@
    "label": "Theorem 12.2 (Exact geometric boundary lifting): above Corollary 10.10's threshold, the inclusion of the vertex at the largest active lower label is a bijection (Corollary 10.10, no growth)",
    "section": 12,
    "file": "AEC/Section12/infra_12_2_inactive_bij.lean",
-   "detail": "TRANSITIVE-BLOCKED on infra_12_2_inactive_points. aec.tex 4680 \"If the top label is inactive, let u be the largest active label. It is a proper subset of the axis set, and the top vertex is $ X_{u}.$ Every vertex is the vertex at its largest active lower label, which is contained in u. Thus the map at u already gives all the comparisons in question.\"; 5196 \"All these ranks are at least $\\gamma $, so Corollary 10.10 shows that the same formula gives \\(\\|X_t\\|\\). It also shows that an inactive vertex equals $ X\\_{a\\_L(t)}$.\"",
+   "detail": "aec.tex 4680 \"If the top label is inactive, let u be the largest active label. It is a proper subset of the axis set, and the top vertex is $ X_{u}.$ Every vertex is the vertex at its largest active lower label, which is contained in u. Thus the map at u already gives all the comparisons in question.\"; 5196 \"All these ranks are at least $\\gamma $, so Corollary 10.10 shows that the same formula gives \\(\\|X_t\\|\\). It also shows that an inactive vertex equals $ X\\_{a\\_L(t)}$.\"",
    "path": "main",
-   "status": "blocked",
+   "status": "open",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 12.2 (Exact geometric boundary lifting): above Corollary 10.10's threshold, the inclusion of the vertex at the largest active lower label is a bijection (Corollary 10.10, no growth)",
@@ -16597,9 +16597,7 @@
    "deps": [
     "infra_12_2_inactive_points"
    ],
-   "blockers": [
-    "infra_12_2_inactive_points"
-   ],
+   "blockers": [],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -16612,7 +16610,7 @@
     "tier": "T2",
     "tierName": "easy"
    },
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_12_2_inactive_points",
@@ -16621,17 +16619,16 @@
    "file": "AEC/Section12/infra_12_2_inactive_points.lean",
    "detail": "aec.tex 4680 \"If the top label is inactive, let u be the largest active label. It is a proper subset of the axis set, and the top vertex is $ X_{u}.$ Every vertex is the vertex at its largest active lower label, which is contained in u. Thus the map at u already gives all the comparisons in question.\"; 5196 \"All these ranks are at least $\\gamma $, so Corollary 10.10 shows that the same formula gives \\(\\|X_t\\|\\). It also shows that an inactive vertex equals $ X\\_{a\\_L(t)}$.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 12.2 (Exact geometric boundary lifting): the point set of a vertex is the image of the point set of the vertex at its largest active lower label (pieces below t lie below that label; relative closedness, Theorem 10.5)",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -16859,7 +16856,7 @@
     "tier": "T5",
     "tierName": "major"
    },
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_12_2_succ_inactive",
@@ -16941,7 +16938,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2,
+   "column": 1,
    "startStep": "Formalize the occurrence-tagged boundary-list conclusion before attempting the return-tree argument."
   },
   {
@@ -17118,7 +17115,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2,
+   "column": 1,
    "startStep": "Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound."
   },
   {
@@ -17207,7 +17204,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3,
+   "column": 2,
    "startStep": "First prove a μ-sized convex strip can avoid the old tuple supports, then state realization over the outside layout."
   },
   {
@@ -18191,7 +18188,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3
+   "column": 2
   },
   {
    "id": "infra_14_4_assemble",
@@ -73726,7 +73723,10 @@
  ],
  "frontier": [
   "infra_10_3_sem_perm_swap",
-  "infra_12_2_inactive_points"
+  "infra_12_2_inactive_bij",
+  "infra_12_2_succ_active",
+  "infra_12_3_above",
+  "infra_12_5_raw"
  ],
- "columnCount": 3
+ "columnCount": 2
 }

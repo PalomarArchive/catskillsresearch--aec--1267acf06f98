@@ -32,7 +32,35 @@ theorem infra_12_2_inactive_points (K : AbstractElementaryClass.{u}) [Categorica
     (hcard : D.lam0 ≤ Model.card (X.vertex a)) :
     ∀ y, InPointSet D (X.vertex t) (PX.copy t) y ↔
       ∃ x, InPointSet D (X.vertex a) (PX.copy a) x ∧ X.le ha.2.1 x = y := by
-  sorry
+  intro y
+  constructor
+  · intro hy
+    have hy1 : y ∈ X.inP t := by
+      rw [PX.inP_eq]
+      exact hy
+    rw [X.span_lower] at hy1
+    have hind : X.indep t = pointIndep D (X.vertex t) (PX.copy t) :=
+      funext fun S => propext (PX.indep_eq t S)
+    rw [hind, pointClosureOf_pointIndep D hD _ _ (X.inK t)] at hy1
+    have hsub : X.lower t ⊆ X.le ha.2.1 '' {x | InPointSet D (X.vertex a) (PX.copy a) x} := by
+      rintro _ ⟨s, hs, hst, z, hz, rfl⟩
+      have hsa : s ⊆ a := ha.2.2 s hs hst
+      refine ⟨X.le hsa z, inPointSet_map D (X.le hsa) (X.le_strong hsa) (PX.copy_comm hsa)
+        (PX.piece_inPoint hD hls0 hs hz), ?_⟩
+      exact (congrArg (fun e => e z) (X.le_trans hsa ha.2.1)).symm
+    have h' : InPointSet D (X.vertex t) (PX.copy t) y ∧
+        InClosure (pointIndep D (X.vertex t) (PX.copy t)) (X.lower t) y := by
+      simpa [pointClosure] using hy1
+    have hy2 : y ∈ pointClosure D (X.vertex t) (PX.copy t)
+        (X.le ha.2.1 '' {x | InPointSet D (X.vertex a) (PX.copy a) x}) := by
+      simpa [pointClosure] using And.intro h'.1 (InClosure.mono hsub h'.2)
+    have hct : D.lam0 ≤ Model.card (X.vertex t) :=
+      hcard.trans (Cardinal.mk_le_of_injective (X.le ha.2.1).injective)
+    exact infra_10_5_rel_closed K D hD (X.vertex t) (PX.copy t) (X.inK t) (PX.copy_strong t) hct
+      hls0 (X.vertex a) (PX.copy a) (X.le ha.2.1) (X.inK a) (PX.copy_strong a) (X.le_strong _)
+      (PX.copy_comm _) hcard hy2
+  · rintro ⟨x, hx, rfl⟩
+    exact inPointSet_map D (X.le ha.2.1) (X.le_strong _) (PX.copy_comm _) hx
 
 
 end
