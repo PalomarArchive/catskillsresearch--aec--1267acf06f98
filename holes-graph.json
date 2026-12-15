@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T09:47:19Z",
+ "updated": "2026-12-15T09:48:13Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 7,
- "doneCount": 1861,
+ "sorryCount": 6,
+ "doneCount": 1863,
  "counts": {
-  "open": 5,
+  "open": 4,
   "blocked": 2,
-  "provisional": 34,
-  "done": 1861,
+  "provisional": 33,
+  "done": 1863,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 5,
+  "open": 4,
   "blocked": 2,
-  "provisional": 25,
-  "done": 1665,
+  "provisional": 24,
+  "done": 1667,
   "idk": 0
  },
  "legend": {
@@ -46,19 +46,19 @@
  "statusChanges": [
   {
    "id": "infra_12_2_inactive_bij",
-   "from": "blocked",
-   "to": "open"
+   "from": "open",
+   "to": "done"
   },
   {
-   "id": "infra_12_2_inactive_points",
-   "from": "open",
+   "id": "infra_12_2_succ_inactive",
+   "from": "provisional",
    "to": "done"
   }
  ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 1,
+   "T2": 0,
    "T3": 0,
    "T4": 2,
    "T5": 2
@@ -16579,17 +16579,16 @@
    "file": "AEC/Section12/infra_12_2_inactive_bij.lean",
    "detail": "aec.tex 4680 \"If the top label is inactive, let u be the largest active label. It is a proper subset of the axis set, and the top vertex is $ X_{u}.$ Every vertex is the vertex at its largest active lower label, which is contained in u. Thus the map at u already gives all the comparisons in question.\"; 5196 \"All these ranks are at least $\\gamma $, so Corollary 10.10 shows that the same formula gives \\(\\|X_t\\|\\). It also shows that an inactive vertex equals $ X\\_{a\\_L(t)}$.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 12.2 (Exact geometric boundary lifting): above Corollary 10.10's threshold, the inclusion of the vertex at the largest active lower label is a bijection (Corollary 10.10, no growth)",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -16766,8 +16765,7 @@
     "infra_12_2_succ_inactive"
    ],
    "blockers": [
-    "infra_12_2_succ_active",
-    "infra_12_2_succ_inactive"
+    "infra_12_2_succ_active"
    ],
    "difficulty": {
     "score": 118,
@@ -16863,9 +16861,9 @@
    "label": "Theorem 12.2 (Exact geometric boundary lifting): If the top label is inactive, the top vertex is the vertex at the largest active label u, a proper face, and the prescribed map at u gives the lift",
    "section": 12,
    "file": "AEC/Section12/infra_12_2_succ_inactive.lean",
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 4680 \"If the top label is inactive, let u be the largest active label. It is a proper subset of the axis set, and the top vertex is $ X_{u}.$ Every vertex is the vertex at its largest active lower label, which is contained in u. Thus the map at u already gives all the comparisons in question. We may assume the top label is active.\"; 4768 \"The zero-axis and inactive-top cases were addressed above.\"",
+   "detail": "aec.tex 4680 \"If the top label is inactive, let u be the largest active label. It is a proper subset of the axis set, and the top vertex is $ X_{u}.$ Every vertex is the vertex at its largest active lower label, which is contained in u. Thus the map at u already gives all the comparisons in question. We may assume the top label is active.\"; 4768 \"The zero-axis and inactive-top cases were addressed above.\"",
    "path": "main",
-   "status": "provisional",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 12.2 (Exact geometric boundary lifting): If the top label is inactive, the top vertex is the vertex at the largest active label u, a proper face, and the prescribed map at u gives the lift",
@@ -16875,7 +16873,6 @@
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -16883,9 +16880,7 @@
    "deps": [
     "infra_12_2_inactive_bij"
    ],
-   "blockers": [
-    "infra_12_2_inactive_bij"
-   ],
+   "blockers": [],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -73723,7 +73718,6 @@
  ],
  "frontier": [
   "infra_10_3_sem_perm_swap",
-  "infra_12_2_inactive_bij",
   "infra_12_2_succ_active",
   "infra_12_3_above",
   "infra_12_5_raw"

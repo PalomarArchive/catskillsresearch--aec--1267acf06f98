@@ -28,7 +28,12 @@ theorem infra_12_2_inactive_bij (K : AbstractElementaryClass.{u}) [CategoricalUn
       ∀ {n : ℕ} {L : Set (Finset (Fin n))} (X : GeometricSystem K n L) (PX : X.IsPointed D)
         {t a : Finset (Fin n)} (ha : IsLargestActive L t a),
         lam ≤ Model.card (X.vertex a) → Function.Bijective (X.le ha.2.1) := by
-  sorry
+  obtain ⟨lam, hlam, hbij, -, -⟩ := corollary_10_10 K D hD hD0 hls0
+  refine ⟨lam, hlam, ?_⟩
+  intro n L X PX t a ha hca
+  exact hbij ⟨X.vertex a, PX.copy a, PX.copy_strong a, PX.copy_delta a⟩
+    ⟨X.vertex t, PX.copy t, PX.copy_strong t, PX.copy_delta t⟩ (X.le ha.2.1) (X.le_strong _)
+    (PX.copy_comm _) hca (infra_12_2_inactive_points K D hD hls0 PX ha (hlam.le.trans hca))
 
 
 end

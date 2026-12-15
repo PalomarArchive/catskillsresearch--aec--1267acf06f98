@@ -1916,7 +1916,6 @@
   ],
   "infra_12_2_inactive_bij": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -1956,7 +1955,6 @@
   ],
   "infra_12_2_succ_inactive": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7922,7 +7920,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T09:47:19Z",
+ "generated": "2026-12-15T09:48:12Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",
