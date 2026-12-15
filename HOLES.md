@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-15T04:12:42Z\
-**`sorry` tokens in `AEC/`:** 13 · 7 open · 13 blocked · 0 idk · 1787 done + 45 provisional · 1852 nodes.
+**Updated:** 2026-12-15T04:19:26Z\
+**`sorry` tokens in `AEC/`:** 13 · 7 open · 13 blocked · 0 idk · 1788 done + 45 provisional · 1853 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,9 +16,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-| Id | Was | Now |
-|---|---|---|
-| `infra_11_10_tb_succ` | open | done |
+_None._
 
 ## Open now
 
@@ -2053,6 +2051,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_5_union` | infra | Lemma 11.5: chain unions and common upper bound |  |
 | done | `infra_11_5_union_pieces` | infra | Lemma 11.5: compatible witnessing partitions along a chain |  |
 | done | `infra_11_5_union_system` | infra | Lemma 11.5: the componentwise union with union pieces |  |
+| done | `infra_11_5_union_system_inf` | infra | Lemma 11.5: unions of same-level chains at any infinite level (copy without the λ₀ bound) |  |
 | done | `infra_11_5_union_upper` | infra | Lemma 11.5: the union maps by an arrow into a common upper bound |  |
 | done | `infra_11_6_arrows` | infra | infra_11_6_arrows |  |
 | done | `infra_11_6_assemble` | infra | proposition_11_6 assemble |  |

@@ -1,6 +1,7 @@
 module
 
 public import AEC.Section11.infra_11_10_tb_stage
+public import AEC.Section11.infra_11_5_union_system_inf
 
 /-!
 - result: Claim 11.10, internal lemma

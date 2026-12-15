@@ -1556,6 +1556,11 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_11_5_union_system_inf": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_11_5_union_upper": [
    "propext",
    "Classical.choice",
@@ -7594,7 +7599,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T04:12:42Z",
+ "generated": "2026-12-15T04:19:26Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",
@@ -7902,6 +7907,7 @@
   "infra_11_5_union": "theorem",
   "infra_11_5_union_pieces": "theorem",
   "infra_11_5_union_system": "theorem",
+  "infra_11_5_union_system_inf": "theorem",
   "infra_11_5_union_upper": "theorem",
   "infra_11_6_arrows": "theorem",
   "infra_11_6_assemble": "theorem",

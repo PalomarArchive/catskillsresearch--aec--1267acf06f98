@@ -5578,3 +5578,8 @@ aec.tex 4494: "Transport the two witness extensions along this isomorphism to fo
 ### infra_11_10_tb_succ proved (Dec 14)
 
 aec.tex 4494: "Transport the two witness extensions along this isomorphism to form the children of V." If η has already been passed, use `tb_le_refl`. Otherwise `tb_transport` with c = b η gives the child V'. The new stage composes the scheme arrows (`W.comp`) and the geometric arrows (`exists_comp`; the face agreements compose through the casts). Its complementary pieces over X are the old ones carried forward plus the new ones (`tb_fresh_stack`). The marks are `if p.1 = η then m' p.2 else kg (a.m p)`, and they are distinct because the old and new complementary pieces are disjoint. Old diagrams move along the permitted child arrow as in `tb_leaf_rich`.
+
+
+### infra_11_5_union_system_inf added (Dec 14)
+
+REPAIR OF STUB DECOMPOSITION, for the limit step of Claim 11.10. aec.tex 4362 (Lemma 11.5): "Same-level chains of total size the level have unions in G_L". `infra_11_5_union_system` assumes `D.lam0 ≤ μ`, but `infra_11_10_tb_build` has no such hypothesis, and it does not follow from the frame: a uniform level only fixes the piece sizes. The bound was used for two things only. One is large vertices, which a pointed system already has through its copies of M₀ (`D.card_eq`). The other is `ℵ₀ ≤ μ`, which holds because eligible levels are infinite (aec.tex 2088, Convention 5.1). `infra_11_5_union_system_inf` is a copy of that proof with `ℵ₀ ≤ μ` in place of `λ₀ ≤ μ`, with provenance in the file note. The original is unchanged.
