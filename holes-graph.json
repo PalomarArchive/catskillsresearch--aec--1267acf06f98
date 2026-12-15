@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T11:32:50Z",
+ "updated": "2026-12-15T11:33:57Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 12,
- "doneCount": 1880,
+ "sorryCount": 11,
+ "doneCount": 1881,
  "counts": {
-  "open": 10,
+  "open": 9,
   "blocked": 2,
   "provisional": 34,
-  "done": 1880,
+  "done": 1881,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 10,
+  "open": 9,
   "blocked": 2,
   "provisional": 25,
-  "done": 1684,
+  "done": 1685,
   "idk": 0
  },
  "legend": {
@@ -45,14 +45,14 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_3_up_count",
+   "id": "infra_12_3_up_leaf",
    "from": "open",
    "to": "done"
   }
  ],
  "difficultyCounts": {
   "open": {
-   "T1": 1,
+   "T1": 0,
    "T2": 0,
    "T3": 0,
    "T4": 3,
@@ -17352,7 +17352,6 @@
    ],
    "blockers": [
     "infra_12_3_up_failing",
-    "infra_12_3_up_leaf",
     "infra_12_3_up_limit",
     "infra_12_3_up_plus",
     "infra_12_3_up_return",
@@ -17664,17 +17663,16 @@
    "file": "AEC/Section12/infra_12_3_up_leaf.lean",
    "detail": "aec.tex 4718 \"At a leaf, apply the induction hypothesis once more, this time to the (n - 1)-axis worlds C_η and R_ϵ, with the boundary prescription b_η. Obtain a full isomorphism j_η: C_η ≃ R_ϵ.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 12.3 (Joint boundary comparisons): (f) leaf isomorphisms: the induction hypothesis on the (n - 1)-axis worlds C_η and R_ϵ with the boundary prescription b_η gives a full isomorphism j_η : C_η ≃ R_ϵ",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -74768,7 +74766,6 @@
  "frontier": [
   "infra_12_2_succ_active",
   "infra_12_3_up_failing",
-  "infra_12_3_up_leaf",
   "infra_12_3_up_limit",
   "infra_12_3_up_plus",
   "infra_12_3_up_return",
