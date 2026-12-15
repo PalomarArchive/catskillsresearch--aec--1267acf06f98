@@ -2007,6 +2007,24 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_12_3_act_lower": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_12_3_act_upper": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_12_3_act_zero": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_12_3_active": [
    "propext",
    "sorryAx",
@@ -7972,7 +7990,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T11:03:52Z",
+ "generated": "2026-12-15T11:09:55Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",
@@ -8374,6 +8392,9 @@
   "infra_12_2_succ_active": "theorem",
   "infra_12_2_succ_inactive": "theorem",
   "infra_12_3_above": "theorem",
+  "infra_12_3_act_lower": "theorem",
+  "infra_12_3_act_upper": "theorem",
+  "infra_12_3_act_zero": "theorem",
   "infra_12_3_active": "theorem",
   "infra_12_3_assemble": "theorem",
   "infra_12_3_inactive": "theorem",

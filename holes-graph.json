@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-15T11:03:52Z",
+ "updated": "2026-12-15T11:09:59Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 5,
+ "sorryCount": 7,
  "doneCount": 1876,
  "counts": {
-  "open": 3,
+  "open": 5,
   "blocked": 2,
-  "provisional": 32,
+  "provisional": 33,
   "done": 1876,
   "idk": 0
  },
@@ -18,9 +18,9 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 3,
+  "open": 5,
   "blocked": 2,
-  "provisional": 23,
+  "provisional": 24,
   "done": 1680,
   "idk": 0
  },
@@ -43,12 +43,18 @@
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed.",
   "Open tasks require a manually reviewed startStep and satisfied hard predecessors; difficulty scores only help choose among open tasks."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_12_3_active",
+   "from": "open",
+   "to": "provisional"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 0,
-   "T3": 0,
+   "T2": 1,
+   "T3": 1,
    "T4": 1,
    "T5": 2
   },
@@ -17273,16 +17279,16 @@
    "startStep": "Formalize the occurrence-tagged boundary-list conclusion before attempting the return-tree argument."
   },
   {
-   "id": "infra_12_3_active",
-   "label": "Lemma 12.3 (Joint boundary comparisons): top label active: split off the last axis k, read both systems as steps of shape Q in G_L on a, and refute a failing comparison by the binary tree of branch worlds and the orbit bound of Lemma 6.1",
+   "id": "infra_12_3_act_lower",
+   "label": "Lemma 12.3 (Joint boundary comparisons): no upper test: every occurrence lies on a lower face (not containing the last axis k); the base isomorphism e on the lower top and the strong inclusions give equality",
    "section": 12,
-   "file": "AEC/Section12/infra_12_3_active.lean",
-   "detail": "aec.tex 4680 \"We may assume the top label is active.\"; 4682 \"Write the axis set as a ∪ \\{k\\}, with k last and \\textbar a\\textbar{} = n - 1. Splitting off k writes the two systems as $X^{-} \\longrightarrow Y^{-}, X^{+} \\longrightarrow Y^{+}$ in the scheme $ G_{L}$ on a.\"; \"If joint comparison fails, choose bounded lists f from $ X^{-}$ and $ d^{-}$ from the proper vertices of $ Y^{-}$ witnessing failure\"; \"We construct a binary tree of branch worlds $ C_{η}$ in $ G_{L},$ for η ∈ ≤ϵ2, and a single increasing reference chain $ (R_{i}: i ≤$ ϵ)\"",
+   "file": "AEC/Section12/infra_12_3_act_lower.lean",
+   "detail": "aec.tex 4694 \"If there is no upper test $ d^{-},$ the base isomorphism and the strong arrows already give equality, so this case cannot witness failure.\"; 4690 \"All occurrences from the lower layer may be included in f\"",
    "path": "main",
    "status": "open",
    "kind": "infra",
    "paperGoal": false,
-   "paper": "Lemma 12.3 (Joint boundary comparisons): top label active: split off the last axis k, read both systems as steps of shape Q in G_L on a, and refute a failing comparison by the binary tree of branch worlds and the orbit bound of Lemma 6.1",
+   "paper": "Lemma 12.3 (Joint boundary comparisons): no upper test: every occurrence lies on a lower face (not containing the last axis k); the base isomorphism e on the lower top and the strong inclusions give equality",
    "sectionTitle": "Section 12",
    "verified": false,
    "sorryCount": 1,
@@ -17296,6 +17302,128 @@
    "declKind": "theorem",
    "deps": [],
    "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "No upper test: transport along the lower-top isomorphism e and strong inclusions (aec.tex 4694).",
+    "score": 45,
+    "tier": "T3",
+    "tierName": "medium"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_12_3_act_upper",
+   "label": "Lemma 12.3 (Joint boundary comparisons): upper test present: split off the last axis k (X⁻ → Y⁻, X⁺ → Y⁺, steps of shape Q in G_L on a), take failing lists (13) f from X⁻ and d⁻ from the proper upper vertices, build the binary tree of branch worlds and the reference chain with boundary maps (14), lift at the leaves by the induction hypothesis, and contradict the orbit bound of Lemma 6.1",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_3_act_upper.lean",
+   "detail": "aec.tex 4682 \"Write the axis set as a ∪ \\{k\\}, with k last and \\textbar a\\textbar{} = n - 1. Splitting off k writes the two systems as $X^{-} \\longrightarrow Y^{-}, X^{+} \\longrightarrow Y^{+}$ in the scheme $ G_{L}$ on a.\"; 4690 \"If joint comparison fails, choose bounded lists f from $ X^{-}$ and $ d^{-}$ from the proper vertices of $ Y^{-}$ witnessing failure\"; 4698 \"We construct a binary tree of branch worlds\"; 4720 \"Consequently the $ 2^{ϵ}$ lists $ j_{η} (f_{η}) $ lie in different orbits over A. This contradicts the bound χ.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 12.3 (Joint boundary comparisons): upper test present: split off the last axis k (X⁻ → Y⁻, X⁺ → Y⁺, steps of shape Q in G_L on a), take failing lists (13) f from X⁻ and d⁻ from the proper upper vertices, build the binary tree of branch worlds and the reference chain with boundary maps (14), lift at the leaves by the induction hypothesis, and contradict the orbit bound of Lemma 6.1",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Upper test present: split off k, failing lists (13), tree of branch worlds with boundary maps (14), leaf lifts, orbit count (aec.tex 4682-4720); split next.",
+    "score": 95,
+    "tier": "T5",
+    "tierName": "major"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_12_3_act_zero",
+   "label": "Lemma 12.3 (Joint boundary comparisons): zero axes: the boundary is empty, so the only boundary list is empty; its diagrams in the two tops agree by pointed categoricity",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_3_act_zero.lean",
+   "detail": "aec.tex 4676 \"We prove the theorem by induction on the number of axes. At zero axes it is pointed categoricity.\"; 4680 \"We may assume the top label is active.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 12.3 (Joint boundary comparisons): zero axes: the boundary is empty, so the only boundary list is empty; its diagrams in the two tops agree by pointed categoricity",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Zero axes: empty boundary list; compare the two tops by pointed categoricity (aec.tex 4676).",
+    "score": 40,
+    "tier": "T2",
+    "tierName": "easy"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_12_3_active",
+   "label": "Lemma 12.3 (Joint boundary comparisons): top label active: split off the last axis k, read both systems as steps of shape Q in G_L on a, and refute a failing comparison by the binary tree of branch worlds and the orbit bound of Lemma 6.1",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_3_active.lean",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 4680 \"We may assume the top label is active.\"; 4682 \"Write the axis set as a ∪ \\{k\\}, with k last and \\textbar a\\textbar{} = n - 1. Splitting off k writes the two systems as $X^{-} \\longrightarrow Y^{-}, X^{+} \\longrightarrow Y^{+}$ in the scheme $ G_{L}$ on a.\"; \"If joint comparison fails, choose bounded lists f from $ X^{-}$ and $ d^{-}$ from the proper vertices of $ Y^{-}$ witnessing failure\"; \"We construct a binary tree of branch worlds $ C_{η}$ in $ G_{L},$ for η ∈ ≤ϵ2, and a single increasing reference chain $ (R_{i}: i ≤$ ϵ)\"",
+   "path": "main",
+   "status": "provisional",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 12.3 (Joint boundary comparisons): top label active: split off the last axis k, read both systems as steps of shape Q in G_L on a, and refute a failing comparison by the binary tree of branch worlds and the orbit bound of Lemma 6.1",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_12_3_act_lower",
+    "infra_12_3_act_upper",
+    "infra_12_3_act_zero"
+   ],
+   "blockers": [
+    "infra_12_3_act_lower",
+    "infra_12_3_act_upper",
+    "infra_12_3_act_zero"
+   ],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -73988,6 +74116,21 @@
    "kind": "hard"
   },
   {
+   "from": "infra_12_3_act_lower",
+   "to": "infra_12_3_active",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_3_act_upper",
+   "to": "infra_12_3_active",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_3_act_zero",
+   "to": "infra_12_3_active",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -74179,7 +74322,9 @@
  ],
  "frontier": [
   "infra_12_2_succ_active",
-  "infra_12_3_active",
+  "infra_12_3_act_lower",
+  "infra_12_3_act_upper",
+  "infra_12_3_act_zero",
   "infra_12_5_raw"
  ],
  "columnCount": 2
