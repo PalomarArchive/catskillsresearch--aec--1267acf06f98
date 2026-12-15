@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T13:23:48Z",
+ "updated": "2026-12-15T13:32:00Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 8,
- "doneCount": 1908,
+ "sorryCount": 7,
+ "doneCount": 1909,
  "counts": {
-  "open": 6,
+  "open": 5,
   "blocked": 2,
   "provisional": 36,
-  "done": 1908,
+  "done": 1909,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 6,
+  "open": 5,
   "blocked": 2,
   "provisional": 27,
-  "done": 1712,
+  "done": 1713,
   "idk": 0
  },
  "legend": {
@@ -45,16 +45,16 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_3_tree_zorn",
-   "from": "blocked",
-   "to": "provisional"
+   "id": "infra_12_3_tree_union",
+   "from": "open",
+   "to": "done"
   }
  ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 2,
+   "T3": 1,
    "T4": 3,
    "T5": 1
   },
@@ -18480,17 +18480,16 @@
    "file": "AEC/Section12/infra_12_3_tree_union.lean",
    "detail": "aec.tex 4716 \"take unions along each branch and in the reference chain\"; 4698 \"Those images will be retained at all later stages.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 12.3 (Joint boundary comparisons): (t3c) a nonempty chain of stages (ordered by agreement), of bounded heights, has an upper bound: the stage of strict height the supremum of the heights whose level i is that of any member of height > i",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -18543,8 +18542,7 @@
    "blockers": [
     "infra_12_3_tree_extend",
     "infra_12_3_tree_limit",
-    "infra_12_3_tree_succ",
-    "infra_12_3_tree_union"
+    "infra_12_3_tree_succ"
    ],
    "difficulty": {
     "features": {
@@ -75882,7 +75880,6 @@
   "infra_12_3_tree_extend",
   "infra_12_3_tree_limit",
   "infra_12_3_tree_succ",
-  "infra_12_3_tree_union",
   "infra_12_5_raw"
  ],
  "columnCount": 2

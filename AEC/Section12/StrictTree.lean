@@ -136,6 +136,36 @@ theorem StrictTree.restrict_restrict {ℓ ℓ' ℓ'' : Ordinal.{u}} (h : ℓ ≤
 theorem StrictTree.restrict_self {ℓ : Ordinal.{u}} (T : StrictTree K D SD L Q μ ℓ β X PX f) :
     T.restrict (le_refl ℓ) = T := rfl
 
+/-- Two stages of the same height are equal when their data agree pointwise (the propositional
+fields then agree by proof irrelevance). -/
+theorem StrictTree.ext_pt {ℓ : Ordinal.{u}} {T1 T2 : StrictTree K D SD L Q μ ℓ β X PX f}
+    (hC : ∀ i hi η, T1.C i hi η = T2.C i hi η) (hR : ∀ i hi, T1.R i hi = T2.R i hi)
+    (hPC : ∀ i hi η, HEq (T1.PC i hi η) (T2.PC i hi η))
+    (hPR : ∀ i hi, HEq (T1.PR i hi) (T2.PR i hi))
+    (hincC : ∀ (i j : Ordinal.{u}) (hij : i ≤ j) (hj : j < ℓ) η,
+      HEq (T1.incC hij hj η) (T2.incC hij hj η))
+    (hincR : ∀ (i j : Ordinal.{u}) (hij : i ≤ j) (hj : j < ℓ),
+      HEq (T1.incR hij hj) (T2.incR hij hj))
+    (hcopy : ∀ i hi η, HEq (T1.copyF i hi η) (T2.copyF i hi η))
+    (hb : ∀ i hi η, HEq (T1.b i hi η) (T2.b i hi η))
+    (htf : ∀ i hi, T1.testFace i hi = T2.testFace i hi)
+    (htest : ∀ i hi η c j, HEq (T1.test i hi η c j) (T2.test i hi η c j)) : T1 = T2 := by
+  obtain ⟨C1, R1, PC1, PR1, _, _, inc1, incR1, _, _, _, _, _, _, _, cp1, _, b1, _, _, tf1, ts1,
+    _, _, _, _, _, _, _, _⟩ := T1
+  obtain ⟨C2, R2, PC2, PR2, _, _, inc2, incR2, _, _, _, _, _, _, _, cp2, _, b2, _, _, tf2, ts2,
+    _, _, _, _, _, _, _, _⟩ := T2
+  obtain rfl : C1 = C2 := by funext i hi η; exact hC i hi η
+  obtain rfl : R1 = R2 := by funext i hi; exact hR i hi
+  obtain rfl : PC1 = PC2 := by funext i hi η; exact eq_of_heq (hPC i hi η)
+  obtain rfl : PR1 = PR2 := by funext i hi; exact eq_of_heq (hPR i hi)
+  obtain rfl : @inc1 = @inc2 := by funext i j hij hj η; exact eq_of_heq (hincC i j hij hj η)
+  obtain rfl : @incR1 = @incR2 := by funext i j hij hj; exact eq_of_heq (hincR i j hij hj)
+  obtain rfl : cp1 = cp2 := by funext i hi η; exact eq_of_heq (hcopy i hi η)
+  obtain rfl : b1 = b2 := by funext i hi η; exact eq_of_heq (hb i hi η)
+  obtain rfl : tf1 = tf2 := by funext i hi; exact htf i hi
+  obtain rfl : ts1 = ts2 := by funext i hi η c j; exact eq_of_heq (htest i hi η c j)
+  rfl
+
 /-- Agreement of two stages: the second extends the first. -/
 def StrictTree.Agrees (a b : Σ ℓ : Ordinal.{u}, StrictTree K D SD L Q μ ℓ β X PX f) : Prop :=
   ∃ h : a.1 ≤ b.1, b.2.restrict h = a.2
