@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T13:02:03Z",
+ "updated": "2026-12-15T13:04:09Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 6,
- "doneCount": 1904,
+ "sorryCount": 5,
+ "doneCount": 1906,
  "counts": {
-  "open": 4,
+  "open": 3,
   "blocked": 2,
-  "provisional": 35,
-  "done": 1904,
+  "provisional": 34,
+  "done": 1906,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 4,
+  "open": 3,
   "blocked": 2,
-  "provisional": 26,
-  "done": 1708,
+  "provisional": 25,
+  "done": 1710,
   "idk": 0
  },
  "legend": {
@@ -45,8 +45,13 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_3_sep_params",
+   "id": "infra_12_3_sep_bridge",
    "from": "open",
+   "to": "done"
+  },
+  {
+   "id": "infra_12_3_up_separate",
+   "from": "provisional",
    "to": "done"
   }
  ],
@@ -55,7 +60,7 @@
    "T1": 0,
    "T2": 0,
    "T3": 0,
-   "T4": 2,
+   "T4": 1,
    "T5": 2
   },
   "blocked": {
@@ -17351,7 +17356,6 @@
     "infra_12_3_up_tree"
    ],
    "blockers": [
-    "infra_12_3_up_separate",
     "infra_12_3_up_tree"
    ],
    "difficulty": {
@@ -18071,17 +18075,16 @@
    "file": "AEC/Section12/infra_12_3_sep_bridge.lean",
    "detail": "aec.tex 4718 \"At a leaf, apply the induction hypothesis once more ... Obtain a full isomorphism j_η: C_η ≃ R_ϵ. Let A be the list of all reference images of the splitting tests. Its length is at most χ, since there were at most χ splitting nodes and each test had length at most σ.\"; 4720 \"For two different leaves, use their first splitting node. The associated test has the same image in A on both branches, whereas its comparison with the images of f is opposite. Arrow preservation of diagrams carries this distinction to the leaves, and j_η preserves it in R_ϵ. Consequently the 2^ϵ lists j_η(f_η) lie in different orbits over A.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 12.3 (Joint boundary comparisons): (g5) reading the orbits at the top vertex: an equality of working-scheme diagrams over the presented object U of lists of top-vertex occurrences is implemented by a strong self-embedding of the top vertex of its G_L presentation matching the lists (Definition 5.2 diagram_iso, structural isomorphisms are permitted, permitted arrows are Definition 11.1 arrows)",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -18560,9 +18563,9 @@
    "label": "Lemma 12.3 (Joint boundary comparisons): (g) separation: with A the reference images of the splitting tests (at most χ), the 2^ϵ lists j_η(f_η), read in an object of G_L presenting R_ϵ, lie in pairwise different orbits over A",
    "section": 12,
    "file": "AEC/Section12/infra_12_3_up_separate.lean",
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 4718 \"Let A be the list of all reference images of the splitting tests. Its length is at most χ, since there were at most χ splitting nodes and each test had length at most σ.\"; 4720 \"For two different leaves, use their first splitting node. The associated test has the same image in A on both branches, whereas its comparison with the images of f is opposite. Arrow preservation of diagrams carries this distinction to the leaves, and j_η preserves it in R_ϵ. Consequently the 2^ϵ lists j_η (f_η) lie in different orbits over A.\"",
+   "detail": "aec.tex 4718 \"Let A be the list of all reference images of the splitting tests. Its length is at most χ, since there were at most χ splitting nodes and each test had length at most σ.\"; 4720 \"For two different leaves, use their first splitting node. The associated test has the same image in A on both branches, whereas its comparison with the images of f is opposite. Arrow preservation of diagrams carries this distinction to the leaves, and j_η preserves it in R_ϵ. Consequently the 2^ϵ lists j_η (f_η) lie in different orbits over A.\"",
    "path": "main",
-   "status": "provisional",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 12.3 (Joint boundary comparisons): (g) separation: with A the reference images of the splitting tests (at most χ), the 2^ϵ lists j_η(f_η), read in an object of G_L presenting R_ϵ, lie in pairwise different orbits over A",
@@ -18572,7 +18575,6 @@
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -18585,9 +18587,7 @@
     "infra_12_3_sep_params",
     "infra_12_3_sep_transfer"
    ],
-   "blockers": [
-    "infra_12_3_sep_bridge"
-   ],
+   "blockers": [],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -75569,7 +75569,6 @@
  ],
  "frontier": [
   "infra_12_2_succ_active",
-  "infra_12_3_sep_bridge",
   "infra_12_3_up_tree",
   "infra_12_5_raw"
  ],

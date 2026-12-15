@@ -50,7 +50,25 @@ theorem infra_12_3_sep_bridge {K : AbstractElementaryClass.{u}} {S : SystemShape
     (h : W.DiagramEq (X := U) (Y := U) (fun k => Gb.topOcc U (u k)) (fun k => Gb.topOcc U (v k))) :
     ∃ e : Language.Embedding K.τ ((Gb.G U).vertex Finset.univ).carrier
         ((Gb.G U).vertex Finset.univ).carrier, K.Strong e ∧ ∀ k, e (u k) = v k := by
-  sorry
+  obtain ⟨d, hd, hdm⟩ := (W.diagram_iso U U _ _ hγ).mp h
+  obtain ⟨φ, hφ⟩ := (Gb.permitted_iff μ μ hμ hμ U U d).mp (W.structural_iso U U d hd)
+  refine ⟨φ.onVertex Finset.univ, φ.onVertex_strong _, fun k => ?_⟩
+  have hcast : ∀ {a b : Finset (Fin n)} (q : a = b) (z : ((Gb.G U).vertex b).carrier),
+      φ.onVertex a (castCarrier q.symm z) = castCarrier q.symm (φ.onVertex b z) := by
+    intro a b q z
+    subst q
+    rfl
+  let w := (Gb.F U).vertex.symm Finset.univ
+  have p : (Gb.F U).vertex w = Finset.univ := (Gb.F U).vertex.apply_symm_apply Finset.univ
+  have e1 : ((Gb.F U).carrier w).symm (castCarrier p.symm (v k)) =
+      d.onVertex w (((Gb.F U).carrier w).symm (castCarrier p.symm (u k))) :=
+    eq_of_heq (Sigma.mk.inj (hdm k)).2
+  obtain ⟨hw, hφw⟩ := hφ w
+  have e2 := congrArg ((Gb.F U).carrier w) e1
+  rw [Equiv.apply_symm_apply ((Gb.F U).carrier w), hφw, Equiv.apply_symm_apply ((Gb.F U).carrier w)] at e2
+  have e3 : castCarrier p.symm (v k) = castCarrier p.symm (φ.onVertex Finset.univ (u k)) :=
+    e2.trans (hcast p (u k))
+  exact (castCarrier_injective _ e3).symm
 
 end
 end AEC
