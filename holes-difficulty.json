@@ -8123,5 +8123,65 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   }
+ },
+ "infra_11_11_pp_lift": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Assembly: Theorem 6.10 lift, re-present its host, push the lift, apply the first assertion of Claim 11.11.",
+  "score": 45,
+  "tier": "T3",
+  "tierName": "medium"
+ },
+ "infra_11_11_pp_step": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Assembly of pp_lift, pp_fresh_extend and pp_prod_extend.",
+  "score": 30,
+  "tier": "T2",
+  "tierName": "easy"
+ },
+ "infra_11_11_pp_chain": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Induction on the tuple length through pp_step.",
+  "score": 25,
+  "tier": "T2",
+  "tierName": "easy"
+ },
+ "infra_11_11_pp_present": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Lemma 11.4 piece exchange on the re-pieced systems, realize the re-pieced host, compose face agreements.",
+  "score": 60,
+  "tier": "T3",
+  "tierName": "medium"
+ },
+ "infra_11_11_pp_push": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Diagram preservation along a permitted arrow, pointwise on the anchored lists.",
+  "score": 20,
+  "tier": "T2",
+  "tierName": "easy"
  }
 }

@@ -36,7 +36,7 @@ theorem infra_11_11_remaining (K : AbstractElementaryClass.{u}) (S : SystemShape
   have hTe : EligibleSubclass W.eligible T := EligibleSubclass.trans hsub0 hTe0
   have hT : Tail W.eligible T := ⟨hTe.1, hTe.2.1⟩
   have hfree : FreeLiftFresh K S W Gd T hT := hfree0.mono hsub0.1
-  have hprod := infra_11_11_product K S W hpack Gd T hT hfree hlift
+  have hprod := infra_11_11_product K S W hpack Gd hD hls0 T hT hfree hlift
   obtain ⟨T', hsub, hT', hdom⟩ :=
     infra_11_11_dominated K S W hpack Gd T hTe hT hprod
   exact ⟨T', EligibleSubclass.trans hsub hTe, hT', hfree.mono hsub.1, hprod.mono hsub.1,

@@ -24,6 +24,7 @@ open FirstOrder Cardinal
 theorem infra_11_11_pp_chain (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
     (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalUnbounded K] {n : ℕ}
     {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L)
+    (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
     (T : Set Cardinal.{u}) (hT : Tail W.eligible T)
     (hfree : FreeLiftFresh K S W Gd T hT) (hlift : TiedLiftLevels W T)
     (μ : Cardinal.{u}) (hμ : μ ∈ T) (X Y : W.Object μ (Tail.mem hT hμ))
@@ -43,7 +44,7 @@ theorem infra_11_11_pp_chain (K : AbstractElementaryClass.{u}) (S : SystemShape.
     exact ⟨Y, sf, hsf, geo, hpt, hface, b, hfr, ⟨fun p => Fin.elim0 p.1⟩⟩
   | succ k ih =>
     intro labs hlabs b hfr
-    exact infra_11_11_pp_step K S W hpack Gd T hT hfree hlift μ hμ X Y sf hsf geo k labs hlabs b
+    exact infra_11_11_pp_step K S W hpack Gd hD hls0 T hT hfree hlift μ hμ X Y sf hsf geo k labs hlabs b
       hpt hface hfr (ih _ _ _ (hfr.comp Fin.castSucc (Fin.castSucc_injective k)))
 
 end

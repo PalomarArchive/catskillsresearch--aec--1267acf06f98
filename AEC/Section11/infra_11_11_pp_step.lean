@@ -28,6 +28,7 @@ open FirstOrder Cardinal
 theorem infra_11_11_pp_step (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
     (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalUnbounded K] {n : ℕ}
     {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L)
+    (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
     (T : Set Cardinal.{u}) (hT : Tail W.eligible T)
     (hfree : FreeLiftFresh K S W Gd T hT) (hlift : TiedLiftLevels W T)
     (μ : Cardinal.{u}) (hμ : μ ∈ T) (X Y : W.Object μ (Tail.mem hT hμ))
@@ -46,7 +47,7 @@ theorem infra_11_11_pp_step (K : AbstractElementaryClass.{u}) (S : SystemShape.{
   have hinj1 : Function.Injective (fun _ : PUnit.{u+1} => Fin.last k) :=
     fun _ _ _ => Subsingleton.elim _ _
   obtain ⟨Y'', g, hg, geo'', hpt'', hface'', d, hd, hl⟩ :=
-    infra_11_11_pp_lift K S W hpack Gd T hT hfree hlift μ hμ X Y sf hsf geo hpt hface Y' sf' hsf'
+    infra_11_11_pp_lift K S W hpack Gd hD hls0 T hT hfree hlift μ hμ X Y sf hsf geo hpt hface Y' sf' hsf'
       geo' hpt' hface' (labs (Fin.last k)) (hlabs _) (b (Fin.last k))
       (hfr.comp (fun _ : PUnit.{u+1} => Fin.last k) hinj1)
   refine ⟨Y'', SystemArrow.comp sf' g, W.comp sf' g hsf' hg, geo'.compArrow geo'', fun t => ?_,

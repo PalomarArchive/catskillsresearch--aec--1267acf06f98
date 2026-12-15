@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-15T04:53:04Z",
+ "updated": "2026-12-15T05:12:22Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 11,
+ "sorryCount": 13,
  "doneCount": 1801,
  "counts": {
-  "open": 7,
-  "blocked": 11,
+  "open": 8,
+  "blocked": 12,
   "provisional": 42,
   "done": 1801,
   "idk": 0
@@ -18,8 +18,8 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 7,
-  "blocked": 11,
+  "open": 8,
+  "blocked": 12,
   "provisional": 29,
   "done": 1609,
   "idk": 0
@@ -43,19 +43,35 @@
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed.",
   "Open tasks require a manually reviewed startStep and satisfied hard predecessors; difficulty scores only help choose among open tasks."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_11_11_pp_lift",
+   "from": "open",
+   "to": "blocked"
+  },
+  {
+   "id": "infra_11_11_pp_present",
+   "from": "done",
+   "to": "open"
+  },
+  {
+   "id": "infra_11_11_pp_push",
+   "from": "done",
+   "to": "open"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 0,
-   "T3": 0,
+   "T2": 1,
+   "T3": 1,
    "T4": 4,
    "T5": 2
   },
   "blocked": {
    "T1": 0,
-   "T2": 0,
-   "T3": 3,
+   "T2": 2,
+   "T3": 4,
    "T4": 5,
    "T5": 1
   },
@@ -11756,7 +11772,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 4,
+   "column": 5,
    "startStep": "Translate failure of freshness into a rank bound and isolate the contradiction with the fresh singleton."
   },
   {
@@ -11845,7 +11861,19 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 3
+   "column": 4,
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Induction on the tuple length through pp_step.",
+    "score": 25,
+    "tier": "T2",
+    "tierName": "easy"
+   }
   },
   {
    "id": "infra_11_11_pp_fresh_extend",
@@ -11908,9 +11936,9 @@
    "label": "Claim 11.11: tied free lift of the next fresh singleton is a fresh coordinate over the preceding extension",
    "section": 11,
    "file": "AEC/Section11/infra_11_11_pp_lift.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "aec.tex 4462 'The assertion just proved puts each new coordinate in a complementary piece over the preceding system.' hlift + hfree + permitted_iff.",
+   "detail": "TRANSITIVE-BLOCKED on infra_11_11_pp_present, infra_11_11_pp_push. aec.tex 4462 'The assertion just proved puts each new coordinate in a complementary piece over the preceding system.' hlift + hfree + permitted_iff.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -11919,10 +11947,15 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_11_11_pp_present",
+    "infra_11_11_pp_push"
+   ],
    "declKind": "theorem",
    "deps": [
-    "infra_11_11_pp_levels"
+    "infra_11_11_pp_levels",
+    "infra_11_11_pp_present",
+    "infra_11_11_pp_push"
    ],
    "idk": false,
    "axioms": [
@@ -11931,7 +11964,61 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 1
+   "column": 2,
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Assembly: Theorem 6.10 lift, re-present its host, push the lift, apply the first assertion of Claim 11.11.",
+    "score": 45,
+    "tier": "T3",
+    "tierName": "medium"
+   }
+  },
+  {
+   "id": "infra_11_11_pp_present",
+   "label": "Claim 11.11: re-present the host of an arrow so it carries the named pieces of the source",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_11_pp_present.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 4462; 4280 (Definition 11.1 arrows extend some witnessing partition). Lemma 11.4 exchange (tb_exchange) + Gd.realize + Gd.arrow_exists.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Claim 11.11: re-present the host of an arrow so it carries the named pieces of the source",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [
+    "infra_11_10_tb_exchange"
+   ],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 1,
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Lemma 11.4 piece exchange on the re-pieced systems, realize the re-pieced host, compose face agreements.",
+    "score": 60,
+    "tier": "T3",
+    "tierName": "medium"
+   }
   },
   {
    "id": "infra_11_11_pp_prod_extend",
@@ -11959,6 +12046,46 @@
     "Quot.sound"
    ],
    "column": 1
+  },
+  {
+   "id": "infra_11_11_pp_push",
+   "label": "Claim 11.11: a tied free lift stays tied free when its host is pushed along a permitted arrow",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_11_pp_push.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 4462. diagram_preserved + diagram_trans on the anchored lists.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Claim 11.11: a tied free lift stays tied free when its host is pushed along a permitted arrow",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 1,
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Diagram preservation along a permitted arrow, pointwise on the anchored lists.",
+    "score": 20,
+    "tier": "T2",
+    "tierName": "easy"
+   }
   },
   {
    "id": "infra_11_11_pp_step",
@@ -11993,7 +12120,19 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 2
+   "column": 3,
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Assembly of pp_lift, pp_fresh_extend and pp_prod_extend.",
+    "score": 30,
+    "tier": "T2",
+    "tierName": "easy"
+   }
   },
   {
    "id": "infra_11_11_pp_transfer",
@@ -12083,7 +12222,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 4,
+   "column": 5,
    "paperGoal": false,
    "paper": "11.11 a nonempty fresh tuple is a product",
    "sectionTitle": "Section 11",
@@ -12703,7 +12842,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 5,
+   "column": 6,
    "startStep": "Extract the witnessing chain and isolate a stage where a_n and d have the required product over X.",
    "difficulty": {
     "features": {
@@ -12744,7 +12883,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 5,
+   "column": 6,
    "startStep": "Decide how the re-pieced object U is obtained: GLSchemeBase.realize does not fix the face vertex bijection, so either strengthen realize (same SchemeFace, new pieces) or restate FiniteHullImage; then re-piece G Z along the Lemma 11.4 extension of the pieces of X (see proof notes).",
    "difficulty": {
     "features": {
@@ -12892,7 +13031,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 6
+   "column": 7
   },
   {
    "id": "infra_11_12_finite_chain",
@@ -12976,7 +13115,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 6
+   "column": 7
   },
   {
    "id": "infra_11_12_remaining",
@@ -13213,7 +13352,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 5
+   "column": 6
   },
   {
    "id": "infra_11_13_embed",
@@ -13259,7 +13398,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 6
+   "column": 7
   },
   {
    "id": "infra_11_13_enum_fresh",
@@ -14601,7 +14740,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 7,
+   "column": 8,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -14939,7 +15078,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 7,
+   "column": 8,
    "startStep": "State the boundary-diagram and inside-target extension substeps separately; start with the exact occurrence-tagged boundary invariant."
   },
   {
@@ -14980,7 +15119,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 7,
+   "column": 8,
    "startStep": "Formalize the occurrence-tagged boundary-list conclusion before attempting the return-tree argument."
   },
   {
@@ -15473,7 +15612,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 7,
+   "column": 8,
    "startStep": "Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound."
   },
   {
@@ -15596,7 +15735,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 8,
+   "column": 9,
    "startStep": "First prove a μ-sized convex strip can avoid the old tuple supports, then state realization over the outside layout."
   },
   {
@@ -16755,7 +16894,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 8
+   "column": 9
   },
   {
    "id": "infra_14_4_assemble",
@@ -17374,7 +17513,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 9
+   "column": 10
   },
   {
    "id": "infra_14_5_remaining",
@@ -71706,6 +71845,21 @@
    "kind": "hard"
   },
   {
+   "from": "infra_11_11_pp_present",
+   "to": "infra_11_11_pp_lift",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_11_pp_push",
+   "to": "infra_11_11_pp_lift",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_10_tb_exchange",
+   "to": "infra_11_11_pp_present",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -71896,7 +72050,8 @@
   }
  ],
  "frontier": [
-  "infra_11_11_pp_lift"
+  "infra_11_11_pp_present",
+  "infra_11_11_pp_push"
  ],
- "columnCount": 9
+ "columnCount": 10
 }

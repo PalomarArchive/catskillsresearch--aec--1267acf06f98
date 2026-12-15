@@ -1283,8 +1283,20 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_11_11_pp_present": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_11_11_pp_prod_extend": [
    "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_11_pp_push": [
+   "propext",
+   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7634,7 +7646,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T04:53:04Z",
+ "generated": "2026-12-15T05:12:22Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",
@@ -7891,7 +7903,9 @@
   "infra_11_11_pp_fresh_extend": "theorem",
   "infra_11_11_pp_levels": "theorem",
   "infra_11_11_pp_lift": "theorem",
+  "infra_11_11_pp_present": "theorem",
   "infra_11_11_pp_prod_extend": "theorem",
+  "infra_11_11_pp_push": "theorem",
   "infra_11_11_pp_step": "theorem",
   "infra_11_11_pp_transfer": "theorem",
   "infra_11_11_product": "theorem",
