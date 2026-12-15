@@ -32,7 +32,18 @@ theorem infra_12_2_rl_layout {K : AbstractElementaryClass.{u}} {D : MinimalData 
       (∀ o, Tm.E.realize (q0 o) =
         pY.iso Finset.univ (Y.le (Finset.subset_univ _) (h.onFace o.1.1 o.1.2 o.2))) ∧
       ∀ o k, d.tileOf ((q0 o).pos k).1 ≠ some (topSlot σ' htop) := by
-  sorry
+  classical
+  have hrep : ∀ o : (Σ s : {s : Finset (Fin n) // s ≠ Finset.univ}, (X.vertex s.1).carrier),
+      ∃ r : SupportTerm Tm.E.lab Tm.E.arity (d.Vertex o.1.1),
+        Tm.E.realize r = pY.iso o.1.1 (h.onFace o.1.1 o.1.2 o.2) :=
+    fun o => Tm.E.realize_surjective _
+  choose r hr using hrep
+  refine ⟨fun o => SupportTerm.along (d.incl (Finset.subset_univ o.1.1)) (r o), fun o => ?_,
+    fun o k hk => ?_⟩
+  · rw [← Tm.E.realize_along, hr]
+    exact (pY.comm _ _).symm
+  · have hret : (topSlot σ' htop).1 ⊆ o.1.1 := ((r o).pos k).2 (topSlot σ' htop) hk
+    exact o.1.2 (Finset.univ_subset_iff.mp hret)
 
 end
 end AEC

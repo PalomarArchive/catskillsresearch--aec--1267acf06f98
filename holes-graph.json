@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T16:12:19Z",
+ "updated": "2026-12-15T16:14:36Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 6,
- "doneCount": 1947,
+ "sorryCount": 5,
+ "doneCount": 1948,
  "counts": {
-  "open": 4,
+  "open": 3,
   "blocked": 2,
   "provisional": 35,
-  "done": 1947,
+  "done": 1948,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 4,
+  "open": 3,
   "blocked": 2,
   "provisional": 26,
-  "done": 1751,
+  "done": 1752,
   "idk": 0
  },
  "legend": {
@@ -45,15 +45,15 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_2_fw_realize",
+   "id": "infra_12_2_rl_layout",
    "from": "open",
-   "to": "provisional"
+   "to": "done"
   }
  ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 1,
+   "T2": 0,
    "T3": 2,
    "T4": 1,
    "T5": 0
@@ -17523,7 +17523,6 @@
    ],
    "blockers": [
     "infra_12_2_rl_bound",
-    "infra_12_2_rl_layout",
     "infra_12_2_rl_match"
    ],
    "difficulty": {
@@ -18116,17 +18115,16 @@
    "file": "AEC/Section12/infra_12_2_rl_layout.lean",
    "detail": "aec.tex 4770 \"Every proper face is generated on the fixed point positions, all buffers, and its designated tiles, so its chosen representations omit the top-only tile.\"; 4784 \"All boundary supports avoid the top-only tile\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 12.2 (Exact geometric boundary lifting): (r1) the boundary layout: every boundary occurrence, read in the target top, has a representing term whose positions lie in its face's vertex order, hence outside the top-only tile",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -77442,7 +77440,6 @@
  ],
  "frontier": [
   "infra_12_2_rl_bound",
-  "infra_12_2_rl_layout",
   "infra_12_2_rl_match",
   "infra_12_5_raw"
  ],
