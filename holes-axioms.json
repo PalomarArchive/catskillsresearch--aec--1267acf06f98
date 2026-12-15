@@ -1131,7 +1131,6 @@
   ],
   "infra_11_10_tb_exchange": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7597,7 +7596,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T03:54:44Z",
+ "generated": "2026-12-15T04:02:38Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",

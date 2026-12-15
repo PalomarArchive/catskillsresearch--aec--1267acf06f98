@@ -5563,3 +5563,8 @@ Open Claim 11.10 tree stubs and the plan for each:
 Nodes with their own sorry outside the tree (from `grep`): 11.9 `infra_11_9_second`; 11.11 `infra_11_11_product_pos`, `infra_11_11_free_lift`; 11.12 `infra_11_12_fb_product`, `infra_11_12_fh_image`; Section 12 `infra_12_2_step`, `infra_12_3_above`, `infra_12_5_raw`, `infra_12_6_above`; Section 14 `infra_14_3_step`, `infra_14_5_point`. Provisional nodes need no work and turn done when their dependencies are proved.
 
 Next leaf: `infra_11_10_tb_exchange`.
+
+
+### infra_11_10_tb_exchange proved (Dec 14)
+
+aec.tex 4360: "Replacing H_s by any basis of the same flat over its lower span". Closure algebra in the point matroids, with no use of `Lemma114Replace`: along the pointed arrow g each vertex matroid of X is the comap of Y's (`PointedSystemEmb.mat_comap`), so the images of two witnessing partitions of X (R and the named pieces) have the same closure at every vertex of Y. Hence, at each t, the closure of g(R below t) ∪ (extra below t) is P(Y_t) (Equation (12) for the new family). At the top vertex, the complementary pieces are independent after contracting g(named pieces); contracting a set and contracting its closure differ only by deleting loops (`contract_closure_eq_contract_delete`), so they stay independent after contracting g(R). This gives independence of the union and its disjointness from g(R), which yields the label-disjointness and the second conclusion. LargeVertices of both systems comes from the copies of M₀ (`D.card_eq`), as in `infra_11_10_li_root`.

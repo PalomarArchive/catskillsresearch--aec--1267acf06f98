@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T03:55:27Z",
+ "updated": "2026-12-15T04:02:38Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 16,
- "doneCount": 1784,
+ "sorryCount": 15,
+ "doneCount": 1785,
  "counts": {
   "open": 8,
-  "blocked": 15,
+  "blocked": 14,
   "provisional": 45,
-  "done": 1784,
+  "done": 1785,
   "idk": 0
  },
  "goalCounts": {
@@ -19,9 +19,9 @@
  },
  "subgoalCounts": {
   "open": 8,
-  "blocked": 15,
+  "blocked": 14,
   "provisional": 31,
-  "done": 1593,
+  "done": 1594,
   "idk": 0
  },
  "legend": {
@@ -43,7 +43,18 @@
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed.",
   "Open tasks require a manually reviewed startStep and satisfied hard predecessors; difficulty scores only help choose among open tasks."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_11_10_tb_exchange",
+   "from": "open",
+   "to": "done"
+  },
+  {
+   "id": "infra_11_10_tb_transport",
+   "from": "blocked",
+   "to": "open"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
@@ -10838,7 +10849,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 4,
+   "column": 3,
    "startStep": "Coherent-chain recursion (cf. infra_78_coherent_chain_engine) over WithTop J."
   },
   {
@@ -10872,7 +10883,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 5,
+   "column": 4,
    "startStep": "Write the tree-stage invariant for branch objects, witness tuples, and extension arrows before constructing rich leaves.",
    "difficulty": {
     "features": {
@@ -10919,7 +10930,7 @@
    "label": "Claim 11.10: exchange of chosen basis pieces",
    "section": 11,
    "file": "AEC/Section11/infra_11_10_tb_exchange.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "For a pointed arrow g : X → Y with complementary pieces and any witnessing partition R of X, g(R) ∪ extra is a witnessing partition of Y (aec.tex 4494 'Extend chosen basis pieces'; Lemma 11.4).",
    "path": "main",
@@ -10936,7 +10947,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -11113,7 +11123,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 3,
+   "column": 2,
    "startStep": "infra_11_5_union_system, Gb.realize, as in infra_11_12_bd_limit."
   },
   {
@@ -11176,7 +11186,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 3,
+   "column": 2,
    "startStep": "transport for c = b η, fresh_stack, diagram preservation of old levels."
   },
   {
@@ -11184,7 +11194,7 @@
    "label": "Claim 11.10: transport of a witness to a child of V",
    "section": 11,
    "file": "AEC/Section11/infra_11_10_tb_transport.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "A child of the node V for the witness c: an extension V → V' with complementary pieces, a fresh marked tuple and the diagram of b^c with f (aec.tex 4494).",
    "path": "main",
@@ -11195,9 +11205,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_11_10_tb_exchange"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_11_10_tb_exchange",
@@ -11210,7 +11218,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 2,
+   "column": 1,
    "startStep": "Return iso, then X → Y c; repiece by the exchange lemma; realize as an object of G_L."
   },
   {
@@ -11296,7 +11304,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 7
+   "column": 6
   },
   {
    "id": "infra_11_10_tree_leaves",
@@ -11330,7 +11338,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 6,
+   "column": 5,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -11757,7 +11765,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 8,
+   "column": 7,
    "startStep": "Translate failure of freshness into a rank bound and isolate the contradiction with the fresh singleton."
   },
   {
@@ -11875,7 +11883,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 8,
+   "column": 7,
    "paperGoal": false,
    "paper": "11.11 a nonempty fresh tuple is a product",
    "sectionTitle": "Section 11",
@@ -12492,7 +12500,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 9,
+   "column": 8,
    "startStep": "Extract the witnessing chain and isolate a stage where a_n and d have the required product over X.",
    "difficulty": {
     "features": {
@@ -12533,7 +12541,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 9,
+   "column": 8,
    "startStep": "Decide how the re-pieced object U is obtained: GLSchemeBase.realize does not fix the face vertex bijection, so either strengthen realize (same SchemeFace, new pieces) or restate FiniteHullImage; then re-piece G Z along the Lemma 11.4 extension of the pieces of X (see proof notes).",
    "difficulty": {
     "features": {
@@ -12681,7 +12689,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 10
+   "column": 9
   },
   {
    "id": "infra_11_12_finite_chain",
@@ -12765,7 +12773,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 10
+   "column": 9
   },
   {
    "id": "infra_11_12_remaining",
@@ -13002,7 +13010,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 9
+   "column": 8
   },
   {
    "id": "infra_11_13_embed",
@@ -13048,7 +13056,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 10
+   "column": 9
   },
   {
    "id": "infra_11_13_enum_fresh",
@@ -14361,7 +14369,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 11,
+   "column": 10,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -14699,7 +14707,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 11,
+   "column": 10,
    "startStep": "State the boundary-diagram and inside-target extension substeps separately; start with the exact occurrence-tagged boundary invariant."
   },
   {
@@ -14740,7 +14748,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 11,
+   "column": 10,
    "startStep": "Formalize the occurrence-tagged boundary-list conclusion before attempting the return-tree argument."
   },
   {
@@ -15233,7 +15241,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 11,
+   "column": 10,
    "startStep": "Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound."
   },
   {
@@ -15356,7 +15364,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 12,
+   "column": 11,
    "startStep": "First prove a μ-sized convex strip can avoid the old tuple supports, then state realization over the outside layout."
   },
   {
@@ -16515,7 +16523,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 12
+   "column": 11
   },
   {
    "id": "infra_14_4_assemble",
@@ -17134,7 +17142,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 13
+   "column": 12
   },
   {
    "id": "infra_14_5_remaining",
@@ -71581,7 +71589,7 @@
   }
  ],
  "frontier": [
-  "infra_11_10_tb_exchange"
+  "infra_11_10_tb_transport"
  ],
- "columnCount": 13
+ "columnCount": 12
 }

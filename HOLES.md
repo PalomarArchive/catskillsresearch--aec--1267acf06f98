@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-15T03:55:27Z\
-**`sorry` tokens in `AEC/`:** 16 · 8 open · 15 blocked · 0 idk · 1784 done + 45 provisional · 1852 nodes.
+**Updated:** 2026-12-15T04:02:38Z\
+**`sorry` tokens in `AEC/`:** 15 · 8 open · 14 blocked · 0 idk · 1785 done + 45 provisional · 1852 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,14 +16,17 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-_None._
+| Id | Was | Now |
+|---|---|---|
+| `infra_11_10_tb_exchange` | open | done |
+| `infra_11_10_tb_transport` | blocked | open |
 
 ## Open now
 
 | Node | Kind | Label | File | Start here | Blocked by |
 |---|---|---|---|---|---|
-| `infra_11_10_tb_exchange` | infra | Claim 11.10: exchange of chosen basis pieces | `AEC/Section11/infra_11_10_tb_exchange.lean` | Show each g(R_s) ∪ extra_s is a relative basis (matroid contraction, closures equal), then infra_11_4_assemble. |  |
 | `infra_11_10_tb_limit` | infra | Claim 11.10: limit step of a branch | `AEC/Section11/infra_11_10_tb_limit.lean` | infra_11_5_union_system, Gb.realize, as in infra_11_12_bd_limit. |  |
+| `infra_11_10_tb_transport` | infra | Claim 11.10: transport of a witness to a child of V | `AEC/Section11/infra_11_10_tb_transport.lean` | Return iso, then X → Y c; repiece by the exchange lemma; realize as an object of G_L. |  |
 | `infra_11_11_free_lift` | infra | Claim 11.11 free lift | `AEC/Section11/infra_11_11_free_lift.lean` | Translate failure of freshness into a rank bound and isolate the contradiction with the fresh singleton. |  |
 | `infra_11_12_fb_product` | infra | 11.12 some a_n and d have product over X (G_L) | `AEC/Section11/infra_11_12_fb_product.lean` | Extract the witnessing chain and isolate a stage where a_n and d have the required product over X. |  |
 | `infra_11_12_fh_image` | infra | 11.12 the image U is a G_L subextension | `AEC/Section11/infra_11_12_fh_image.lean` | Decide how the re-pieced object U is obtained: GLSchemeBase.realize does not fix the face vertex bijection, so either strengthen realize (same SchemeFace, new pieces) or restate FiniteHullImage; then re-piece G Z along the Lemma 11.4 extension of the pieces of X (see proof notes). |  |
@@ -1970,7 +1973,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | blocked | `infra_11_10_tb_branch` | infra | Claim 11.10: the whole branch | `infra_11_10_tb_limit`, `infra_11_10_tb_succ` |
 | blocked | `infra_11_10_tb_build` | infra | Claim 11.10: tree of extensions and rich leaves | `infra_11_10_tb_branch` |
 | done | `infra_11_10_tb_common` | infra | Claim 11.10: common system U with reserved coordinates |  |
-| open | `infra_11_10_tb_exchange` | infra | Claim 11.10: exchange of chosen basis pieces |  |
+| done | `infra_11_10_tb_exchange` | infra | Claim 11.10: exchange of chosen basis pieces |  |
 | done | `infra_11_10_tb_fresh_stack` | infra | Claim 11.10: complementary pieces stack along a composite |  |
 | done | `infra_11_10_tb_le_refl` | infra | Claim 11.10: identity arrow of a stage |  |
 | done | `infra_11_10_tb_le_trans` | infra | Claim 11.10: composition of arrows of stages |  |
@@ -1979,7 +1982,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | open | `infra_11_10_tb_limit` | infra | Claim 11.10: limit step of a branch |  |
 | done | `infra_11_10_tb_return_iso` | infra | Claim 11.10: return isomorphism V ≃ X fixing f |  |
 | blocked | `infra_11_10_tb_succ` | infra | Claim 11.10: successor step of a branch | `infra_11_10_tb_transport` |
-| blocked | `infra_11_10_tb_transport` | infra | Claim 11.10: transport of a witness to a child of V | `infra_11_10_tb_exchange` |
+| open | `infra_11_10_tb_transport` | infra | Claim 11.10: transport of a witness to a child of V |  |
 | done | `infra_11_10_tbc_rich` | infra | Claim 11.10: rich extensions at categorical levels |  |
 | blocked | `infra_11_10_tree` | infra | Claim 11.10 extension tree | `infra_11_10_tree_leaves` |
 | blocked | `infra_11_10_tree_leaves` | infra | Claim 11.10: tree, rich leaves, leaf isomorphisms onto U | `infra_11_10_tb_build` |
