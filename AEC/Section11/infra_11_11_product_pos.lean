@@ -1,11 +1,13 @@
 module
 
-public import AEC.Section11.Claim1111
+public import AEC.Section11.infra_11_11_pp_chain
+public import AEC.Section11.infra_11_11_pp_transfer
 
 /-!
 - result: Claim 11.11 (Free lifts preserve freshness)
 - source: AEC/Section11/text.md:200
 - step: Claim 11.10 then says that every jointly fresh finite tuple has this product type.
+- note: REPAIR OF STUB DECOMPOSITION (Dec 14): takes `hlift : TiedLiftLevels W T` (Theorem 6.10 free lifts exist at the levels; aec.tex 2773 "We use the refinements of the eligible levels required in Section 6."), and is assembled from `infra_11_11_pp_chain` (the product realized by a chain of free lifts, jointly fresh) and `infra_11_11_pp_transfer` (Claim 11.10: same type as b).
 - excerpt: Realize a finite product successively by free lifts along a chain of extensions. The assertion just proved puts each new coordinate in a complementary piece over the preceding system. Extending pieces along the chain makes the whole tuple jointly fresh over X. Claim 11.10 then says that every jointly fresh finite tuple has this product type.
 -/
 
@@ -24,7 +26,7 @@ theorem infra_11_11_product_pos (K : AbstractElementaryClass.{u}) (S : SystemSha
     (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalUnbounded K] {n : ℕ}
     {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L)
     (T : Set Cardinal.{u}) (hT : Tail W.eligible T)
-    (hfree : FreeLiftFresh K S W Gd T hT)
+    (hfree : FreeLiftFresh K S W Gd T hT) (hlift : TiedLiftLevels W T)
     (μ : Cardinal.{u}) (hμ : μ ∈ T) (X Y : W.Object μ (Tail.mem hT hμ))
     (sf : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y))
     (hsf : W.permitted (X := X) (Y := Y) sf)
