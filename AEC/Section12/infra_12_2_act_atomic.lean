@@ -32,7 +32,22 @@ theorem infra_12_2_act_atomic {K : AbstractElementaryClass.{u}} (SD : StableDiag
         Language.Structure.funMap f (fun i => ys (is i)) = ys j) ∧
     ∀ {k : ℕ} (R : K.τ.Relations k) (is : Fin k → α),
       Language.Structure.RelMap R (fun i => xs (is i)) ↔ Language.Structure.RelMap R (fun i => ys (is i)) := by
-  sorry
+  obtain ⟨A, ι, ρ, hA, hAc, hι, hρ, hhit, -⟩ :=
+    SD.exists_common_hull hα hσ le_rfl hls hM hN hMc hNc hMc hNc xs ys hs ∅ (by simp)
+  choose c hc using hhit
+  have hxs : ∀ i, xs i = ι (c i) := fun i => (hc i).1.symm
+  have hys : ∀ i, ys i = ρ (c i) := fun i => (hc i).2.symm
+  refine ⟨fun f is j => ?_, fun R is => ?_⟩
+  · have h1 := ι.map_fun f (fun i => c (is i))
+    have h2 := ρ.map_fun f (fun i => c (is i))
+    simp only [Function.comp_def] at h1 h2
+    simp only [hxs, hys]
+    rw [← h1, ← h2, ι.injective.eq_iff, ρ.injective.eq_iff]
+  · have h1 := ι.map_rel R (fun i => c (is i))
+    have h2 := ρ.map_rel R (fun i => c (is i))
+    simp only [Function.comp_def] at h1 h2
+    simp only [hxs, hys]
+    rw [h1, h2]
 
 end
 end AEC

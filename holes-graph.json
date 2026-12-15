@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T14:25:13Z",
+ "updated": "2026-12-15T14:26:53Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 9,
- "doneCount": 1926,
+ "sorryCount": 8,
+ "doneCount": 1927,
  "counts": {
   "open": 6,
-  "blocked": 3,
+  "blocked": 2,
   "provisional": 31,
-  "done": 1926,
+  "done": 1927,
   "idk": 0
  },
  "goalCounts": {
@@ -19,9 +19,9 @@
  },
  "subgoalCounts": {
   "open": 6,
-  "blocked": 3,
+  "blocked": 2,
   "provisional": 22,
-  "done": 1730,
+  "done": 1731,
   "idk": 0
  },
  "legend": {
@@ -45,23 +45,28 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_2_act_match_empty",
+   "id": "infra_12_2_act_atomic",
    "from": "open",
    "to": "done"
+  },
+  {
+   "id": "infra_12_2_act_unionmap",
+   "from": "blocked",
+   "to": "open"
   }
  ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 2,
-   "T3": 2,
+   "T2": 1,
+   "T3": 3,
    "T4": 1,
    "T5": 1
   },
   "blocked": {
    "T1": 0,
    "T2": 0,
-   "T3": 1,
+   "T3": 0,
    "T4": 2,
    "T5": 0
   },
@@ -16871,17 +16876,16 @@
    "file": "AEC/Section12/infra_12_2_act_atomic.lean",
    "detail": "aec.tex 4786 \"The union map is onto and preserves every atomic formula and its negation, because any finite tuple occurs in a stage.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 12.2 (Exact geometric boundary lifting): equal bounded K-diagrams preserve every atomic formula and its negation (equalities, function values, relations) on the matched tuples",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -16938,7 +16942,7 @@
     "tier": "T2",
     "tierName": "moderate"
    },
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_12_2_act_card",
@@ -16976,7 +16980,7 @@
     "tier": "T3",
     "tierName": "moderate"
    },
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_12_2_act_chain",
@@ -17014,7 +17018,7 @@
     "tier": "T3",
     "tierName": "moderate"
    },
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_12_2_act_fewer",
@@ -17089,7 +17093,7 @@
     "tier": "T5",
     "tierName": "major"
    },
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_12_2_act_match_empty",
@@ -17135,7 +17139,7 @@
    "file": "AEC/Section12/infra_12_2_act_unionmap.lean",
    "detail": "aec.tex 4786 \"The union map is onto and preserves every atomic formula and its negation, because any finite tuple occurs in a stage. It is therefore a K-isomorphism of the tops; the same map criterion also supplies strongness directly. Equality tests in (15) show that its restriction to each proper face is the prescribed h_s.\"",
    "path": "main",
-   "status": "blocked",
+   "status": "open",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 12.2 (Exact geometric boundary lifting): (g') the union map: a matched family covering both tops whose finite parts satisfy (15) is a K-isomorphism of the tops restricting to the prescribed h_s on every proper face",
@@ -17153,9 +17157,7 @@
    "deps": [
     "infra_12_2_act_atomic"
    ],
-   "blockers": [
-    "infra_12_2_act_atomic"
-   ],
+   "blockers": [],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -17168,7 +17170,7 @@
     "tier": "T3",
     "tierName": "moderate"
    },
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_12_2_assemble",
@@ -19562,7 +19564,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2,
+   "column": 1,
    "startStep": "Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound."
   },
   {
@@ -19651,7 +19653,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3,
+   "column": 2,
    "startStep": "First prove a μ-sized convex strip can avoid the old tuple supports, then state realization over the outside layout."
   },
   {
@@ -20635,7 +20637,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3
+   "column": 2
   },
   {
    "id": "infra_14_4_assemble",
@@ -76473,7 +76475,12 @@
   }
  ],
  "frontier": [
-  "infra_12_2_act_atomic"
+  "infra_12_2_act_backward",
+  "infra_12_2_act_card",
+  "infra_12_2_act_chain",
+  "infra_12_2_act_forward",
+  "infra_12_2_act_unionmap",
+  "infra_12_5_raw"
  ],
- "columnCount": 3
+ "columnCount": 2
 }
