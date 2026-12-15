@@ -9527,5 +9527,101 @@
   "score": 20,
   "tier": "T1",
   "tierName": "easy"
+ },
+ "infra_12_2_act_fewer": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Finite intersection of the induction hypothesis's eligible classes over the finitely many shapes on fewer axes (aec.tex 4768, 4815).",
+  "score": 30,
+  "tier": "T2",
+  "tierName": "moderate"
+ },
+ "infra_12_2_act_card": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Top of a pointed uniform system has size µ: model cardinality equals basis cardinality above the Corollary 10.10 threshold (aec.tex 4258, 5188).",
+  "score": 55,
+  "tier": "T3",
+  "tierName": "moderate"
+ },
+ "infra_12_2_act_match_empty": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Invariant (15) for the empty match: Lemma 12.3 reindexed along PEmpty ⊕ γ ≃ γ (aec.tex 4776).",
+  "score": 25,
+  "tier": "T2",
+  "tierName": "moderate"
+ },
+ "infra_12_2_act_forward": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Forward step: tiled presentations with a top-only tile, Lemma 6.4 padded placement at the Lemma 12.5 bound, Lemma 12.6 realization in an unoccupied strip (aec.tex 4778–4784).",
+  "score": 150,
+  "tier": "T5",
+  "tierName": "major"
+ },
+ "infra_12_2_act_backward": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Backward step: the forward step for the interchanged systems with h⁻¹; symmetry of the invariant (15) (aec.tex 4784).",
+  "score": 40,
+  "tier": "T2",
+  "tierName": "moderate"
+ },
+ "infra_12_2_act_chain": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Back-and-forth chain over countable bounded exhaustions of two tops of size µ, cf µ = ℵ₀ (aec.tex 4786).",
+  "score": 70,
+  "tier": "T3",
+  "tierName": "moderate"
+ },
+ "infra_12_2_act_atomic": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Equal stable diagrams preserve atomic formulas: common strong hull (Prop 4.2) and embeddings preserve atomic formulas (aec.tex 4786).",
+  "score": 35,
+  "tier": "T2",
+  "tierName": "moderate"
+ },
+ "infra_12_2_act_unionmap": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Union of a covering matched family is a K-isomorphism restricting to the face maps, by equality tests in (15) (aec.tex 4786).",
+  "score": 50,
+  "tier": "T3",
+  "tierName": "moderate"
  }
 }

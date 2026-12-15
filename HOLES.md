@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-15T14:13:25Z\
-**`sorry` tokens in `AEC/`:** 4 · 2 open · 2 blocked · 0 idk · 1924 done + 30 provisional · 1958 nodes.
+**Updated:** 2026-12-15T14:21:23Z\
+**`sorry` tokens in `AEC/`:** 11 · 8 open · 3 blocked · 0 idk · 1924 done + 31 provisional · 1966 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,13 +16,22 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-_None._
+| Id | Was | Now |
+|---|---|---|
+| `infra_12_2_succ_active` | open | provisional |
+| `infra_12_2_act_unionmap` | open | blocked |
 
 ## Open now
 
 | Node | Kind | Label | File | Start here | Blocked by |
 |---|---|---|---|---|---|
-| `infra_12_2_succ_active` | infra | Theorem 12.2 (Exact geometric boundary lifting): Suppose the top is active and exact lifting is available on fewer axes: boundary union, tiled presentations, alternating forth and back matches, union | `AEC/Section12/infra_12_2_succ_active.lean` |  |  |
+| `infra_12_2_act_atomic` | infra | Theorem 12.2 (Exact geometric boundary lifting): equal bounded K-diagrams preserve every atomic formula and its negation (equalities, function values, relations) on the matched tuples | `AEC/Section12/infra_12_2_act_atomic.lean` |  |  |
+| `infra_12_2_act_backward` | infra | Theorem 12.2 (Exact geometric boundary lifting): (f) backward step: a bounded match satisfying (15) extends to any requested bounded tuple of the target top; the forward step for the interchanged systems and h⁻¹ | `AEC/Section12/infra_12_2_act_backward.lean` |  |  |
+| `infra_12_2_act_card` | infra | Theorem 12.2 (Exact geometric boundary lifting): the top of a pointed system uniform at a sufficiently closed level µ has cardinality µ | `AEC/Section12/infra_12_2_act_card.lean` |  |  |
+| `infra_12_2_act_chain` | infra | Theorem 12.2 (Exact geometric boundary lifting): (g) the alternating chain: at a level of countable cofinality, countable bounded exhaustions of both tops and alternating forward and backward steps give one matched family covering both tops, every finite part of which satisfies (15) | `AEC/Section12/infra_12_2_act_chain.lean` |  |  |
+| `infra_12_2_act_fewer` | infra | Theorem 12.2 (Exact geometric boundary lifting): (a) the fewer-axis lifting classes, finitely many shapes, refined to one common eligible class | `AEC/Section12/infra_12_2_act_fewer.lean` |  |  |
+| `infra_12_2_act_forward` | infra | Theorem 12.2 (Exact geometric boundary lifting): (e) forward step: a bounded match satisfying (15) extends to any requested bounded tuple of the source top, by a tuple of the actual target top (tiled presentations with a top-only tile, Lemma 6.4's padded clause at the Lemma 12.5 bound, realization by Lemma 12.6 in an unoccupied convex substrip) | `AEC/Section12/infra_12_2_act_forward.lean` |  |  |
+| `infra_12_2_act_match_empty` | infra | Theorem 12.2 (Exact geometric boundary lifting): (d) the invariant (15) holds for the empty match, by Lemma 12.3 | `AEC/Section12/infra_12_2_act_match_empty.lean` |  |  |
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` | Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound. |  |
 
 ## Blocked (IDK)
@@ -2145,6 +2154,14 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
+| open | `infra_12_2_act_atomic` | infra | Theorem 12.2 (Exact geometric boundary lifting): equal bounded K-diagrams preserve every atomic formula and its negation (equalities, function values, relations) on the matched tuples |  |
+| open | `infra_12_2_act_backward` | infra | Theorem 12.2 (Exact geometric boundary lifting): (f) backward step: a bounded match satisfying (15) extends to any requested bounded tuple of the target top; the forward step for the interchanged systems and h⁻¹ |  |
+| open | `infra_12_2_act_card` | infra | Theorem 12.2 (Exact geometric boundary lifting): the top of a pointed system uniform at a sufficiently closed level µ has cardinality µ |  |
+| open | `infra_12_2_act_chain` | infra | Theorem 12.2 (Exact geometric boundary lifting): (g) the alternating chain: at a level of countable cofinality, countable bounded exhaustions of both tops and alternating forward and backward steps give one matched family covering both tops, every finite part of which satisfies (15) |  |
+| open | `infra_12_2_act_fewer` | infra | Theorem 12.2 (Exact geometric boundary lifting): (a) the fewer-axis lifting classes, finitely many shapes, refined to one common eligible class |  |
+| open | `infra_12_2_act_forward` | infra | Theorem 12.2 (Exact geometric boundary lifting): (e) forward step: a bounded match satisfying (15) extends to any requested bounded tuple of the source top, by a tuple of the actual target top (tiled presentations with a top-only tile, Lemma 6.4's padded clause at the Lemma 12.5 bound, realization by Lemma 12.6 in an unoccupied convex substrip) |  |
+| open | `infra_12_2_act_match_empty` | infra | Theorem 12.2 (Exact geometric boundary lifting): (d) the invariant (15) holds for the empty match, by Lemma 12.3 |  |
+| blocked | `infra_12_2_act_unionmap` | infra | Theorem 12.2 (Exact geometric boundary lifting): (g') the union map: a matched family covering both tops whose finite parts satisfy (15) is a K-isomorphism of the tops restricting to the prescribed h_s on every proper face | `infra_12_2_act_atomic` |
 | provisional | `infra_12_2_assemble` | infra | theorem_12_2 assemble | `infra_12_2_remaining` |
 | done | `infra_12_2_inactive_bij` | infra | Theorem 12.2 (Exact geometric boundary lifting): above Corollary 10.10's threshold, the inclusion of the vertex at the largest active lower label is a bijection (Corollary 10.10, no growth) |  |
 | done | `infra_12_2_inactive_points` | infra | Theorem 12.2 (Exact geometric boundary lifting): the point set of a vertex is the image of the point set of the vertex at its largest active lower label (pieces below t lie below that label; relative closedness, Theorem 10.5) |  |
@@ -2152,7 +2169,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | provisional | `infra_12_2_step` | infra | Thm 12.2 one shape | `infra_12_2_step_succ` |
 | provisional | `infra_12_2_step_succ` | infra | Theorem 12.2 (Exact geometric boundary lifting): The induction at a positive number of axes has two parts: preserving the joint diagrams of the entire boundary, and realizing successive extensions of a partial match inside the given target | `infra_12_2_succ_active` |
 | done | `infra_12_2_step_zero` | infra | Theorem 12.2 (Exact geometric boundary lifting): At zero axes it is pointed categoricity |  |
-| open | `infra_12_2_succ_active` | infra | Theorem 12.2 (Exact geometric boundary lifting): Suppose the top is active and exact lifting is available on fewer axes: boundary union, tiled presentations, alternating forth and back matches, union |  |
+| provisional | `infra_12_2_succ_active` | infra | Theorem 12.2 (Exact geometric boundary lifting): Suppose the top is active and exact lifting is available on fewer axes: boundary union, tiled presentations, alternating forth and back matches, union | `infra_12_2_act_backward`, `infra_12_2_act_card`, `infra_12_2_act_chain`, `infra_12_2_act_fewer`, `infra_12_2_act_forward`, `infra_12_2_act_match_empty`, `infra_12_2_act_unionmap` |
 | done | `infra_12_2_succ_inactive` | infra | Theorem 12.2 (Exact geometric boundary lifting): If the top label is inactive, the top vertex is the vertex at the largest active label u, a proper face, and the prescribed map at u gives the lift |  |
 | done | `infra_12_3_above` | infra | Lem 12.3 above a threshold |  |
 | done | `infra_12_3_act_lower` | infra | Lemma 12.3 (Joint boundary comparisons): no upper test: every occurrence lies on a lower face (not containing the last axis k); the base isomorphism e on the lower top and the strong inclusions give equality |  |

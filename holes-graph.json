@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-15T14:13:25Z",
+ "updated": "2026-12-15T14:21:23Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 4,
+ "sorryCount": 11,
  "doneCount": 1924,
  "counts": {
-  "open": 2,
-  "blocked": 2,
-  "provisional": 30,
+  "open": 8,
+  "blocked": 3,
+  "provisional": 31,
   "done": 1924,
   "idk": 0
  },
@@ -18,9 +18,9 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 2,
-  "blocked": 2,
-  "provisional": 21,
+  "open": 8,
+  "blocked": 3,
+  "provisional": 22,
   "done": 1728,
   "idk": 0
  },
@@ -43,19 +43,30 @@
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed.",
   "Open tasks require a manually reviewed startStep and satisfied hard predecessors; difficulty scores only help choose among open tasks."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_12_2_succ_active",
+   "from": "open",
+   "to": "provisional"
+  },
+  {
+   "id": "infra_12_2_act_unionmap",
+   "from": "open",
+   "to": "blocked"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 0,
-   "T3": 0,
+   "T2": 4,
+   "T3": 2,
    "T4": 1,
    "T5": 1
   },
   "blocked": {
    "T1": 0,
    "T2": 0,
-   "T3": 0,
+   "T3": 1,
    "T4": 2,
    "T5": 0
   },
@@ -16859,6 +16870,314 @@
    "blockers": []
   },
   {
+   "id": "infra_12_2_act_atomic",
+   "label": "Theorem 12.2 (Exact geometric boundary lifting): equal bounded K-diagrams preserve every atomic formula and its negation (equalities, function values, relations) on the matched tuples",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_2_act_atomic.lean",
+   "detail": "aec.tex 4786 \"The union map is onto and preserves every atomic formula and its negation, because any finite tuple occurs in a stage.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 12.2 (Exact geometric boundary lifting): equal bounded K-diagrams preserve every atomic formula and its negation (equalities, function values, relations) on the matched tuples",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Equal stable diagrams preserve atomic formulas: common strong hull (Prop 4.2) and embeddings preserve atomic formulas (aec.tex 4786).",
+    "score": 35,
+    "tier": "T2",
+    "tierName": "moderate"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_12_2_act_backward",
+   "label": "Theorem 12.2 (Exact geometric boundary lifting): (f) backward step: a bounded match satisfying (15) extends to any requested bounded tuple of the target top; the forward step for the interchanged systems and h⁻¹",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_2_act_backward.lean",
+   "detail": "aec.tex 4784 \"Interchanging the two systems and using h⁻¹ gives the backward step with the same invariant.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 12.2 (Exact geometric boundary lifting): (f) backward step: a bounded match satisfying (15) extends to any requested bounded tuple of the target top; the forward step for the interchanged systems and h⁻¹",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Backward step: the forward step for the interchanged systems with h⁻¹; symmetry of the invariant (15) (aec.tex 4784).",
+    "score": 40,
+    "tier": "T2",
+    "tierName": "moderate"
+   },
+   "column": 2
+  },
+  {
+   "id": "infra_12_2_act_card",
+   "label": "Theorem 12.2 (Exact geometric boundary lifting): the top of a pointed system uniform at a sufficiently closed level µ has cardinality µ",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_2_act_card.lean",
+   "detail": "aec.tex 4258 \"At an eligible uniform level µ, all vertices have size µ.\"; 4786 \"Since cf(µ) = ℵ0, choose countable bounded exhaustions of both tops\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 12.2 (Exact geometric boundary lifting): the top of a pointed system uniform at a sufficiently closed level µ has cardinality µ",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Top of a pointed uniform system has size µ: model cardinality equals basis cardinality above the Corollary 10.10 threshold (aec.tex 4258, 5188).",
+    "score": 55,
+    "tier": "T3",
+    "tierName": "moderate"
+   },
+   "column": 2
+  },
+  {
+   "id": "infra_12_2_act_chain",
+   "label": "Theorem 12.2 (Exact geometric boundary lifting): (g) the alternating chain: at a level of countable cofinality, countable bounded exhaustions of both tops and alternating forward and backward steps give one matched family covering both tops, every finite part of which satisfies (15)",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_2_act_chain.lean",
+   "detail": "aec.tex 4786 \"Since cf(µ) = ℵ0, choose countable bounded exhaustions of both tops and alternate these two steps so that both are covered.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 12.2 (Exact geometric boundary lifting): (g) the alternating chain: at a level of countable cofinality, countable bounded exhaustions of both tops and alternating forward and backward steps give one matched family covering both tops, every finite part of which satisfies (15)",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Back-and-forth chain over countable bounded exhaustions of two tops of size µ, cf µ = ℵ₀ (aec.tex 4786).",
+    "score": 70,
+    "tier": "T3",
+    "tierName": "moderate"
+   },
+   "column": 2
+  },
+  {
+   "id": "infra_12_2_act_fewer",
+   "label": "Theorem 12.2 (Exact geometric boundary lifting): (a) the fewer-axis lifting classes, finitely many shapes, refined to one common eligible class",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_2_act_fewer.lean",
+   "detail": "aec.tex 4768 \"Suppose the top is active and exact lifting is available on fewer axes. Refine the uniform levels for Lemma 12.3, the working packages, and the indicated one-dimensional layout bounds.\"; 4815 \"For a fixed finite shape the dimension induction used only its finitely many proper restrictions.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 12.2 (Exact geometric boundary lifting): (a) the fewer-axis lifting classes, finitely many shapes, refined to one common eligible class",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Finite intersection of the induction hypothesis's eligible classes over the finitely many shapes on fewer axes (aec.tex 4768, 4815).",
+    "score": 30,
+    "tier": "T2",
+    "tierName": "moderate"
+   },
+   "column": 2
+  },
+  {
+   "id": "infra_12_2_act_forward",
+   "label": "Theorem 12.2 (Exact geometric boundary lifting): (e) forward step: a bounded match satisfying (15) extends to any requested bounded tuple of the source top, by a tuple of the actual target top (tiled presentations with a top-only tile, Lemma 6.4's padded clause at the Lemma 12.5 bound, realization by Lemma 12.6 in an unoccupied convex substrip)",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_2_act_forward.lean",
+   "detail": "aec.tex 4778 \"For a forward step, enlarge a⁻ to a requested bounded tuple v⁻ in the source top. Prescribe its joint comparisons with B⁺ by transport along h, and prescribe the actual values a⁺ for the old coordinates.\"; 4784 \"Apply Lemma 12.6 to this substrip. It realizes the placed comparison by a tuple v⁺ inside the actual target, retaining a⁺ and satisfying (15) for the larger tuple. This completes the forward step.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 12.2 (Exact geometric boundary lifting): (e) forward step: a bounded match satisfying (15) extends to any requested bounded tuple of the source top, by a tuple of the actual target top (tiled presentations with a top-only tile, Lemma 6.4's padded clause at the Lemma 12.5 bound, realization by Lemma 12.6 in an unoccupied convex substrip)",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Forward step: tiled presentations with a top-only tile, Lemma 6.4 padded placement at the Lemma 12.5 bound, Lemma 12.6 realization in an unoccupied strip (aec.tex 4778–4784).",
+    "score": 150,
+    "tier": "T5",
+    "tierName": "major"
+   },
+   "column": 2
+  },
+  {
+   "id": "infra_12_2_act_match_empty",
+   "label": "Theorem 12.2 (Exact geometric boundary lifting): (d) the invariant (15) holds for the empty match, by Lemma 12.3",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_2_act_match_empty.lean",
+   "detail": "aec.tex 4776 \"It includes the equality comparisons needed for a partial injection, and initially holds with the empty tuple by Lemma 12.3.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 12.2 (Exact geometric boundary lifting): (d) the invariant (15) holds for the empty match, by Lemma 12.3",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Invariant (15) for the empty match: Lemma 12.3 reindexed along PEmpty ⊕ γ ≃ γ (aec.tex 4776).",
+    "score": 25,
+    "tier": "T2",
+    "tierName": "moderate"
+   },
+   "column": 2
+  },
+  {
+   "id": "infra_12_2_act_unionmap",
+   "label": "Theorem 12.2 (Exact geometric boundary lifting): (g') the union map: a matched family covering both tops whose finite parts satisfy (15) is a K-isomorphism of the tops restricting to the prescribed h_s on every proper face",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_2_act_unionmap.lean",
+   "detail": "TRANSITIVE-BLOCKED on infra_12_2_act_atomic. aec.tex 4786 \"The union map is onto and preserves every atomic formula and its negation, because any finite tuple occurs in a stage. It is therefore a K-isomorphism of the tops; the same map criterion also supplies strongness directly. Equality tests in (15) show that its restriction to each proper face is the prescribed h_s.\"",
+   "path": "main",
+   "status": "blocked",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 12.2 (Exact geometric boundary lifting): (g') the union map: a matched family covering both tops whose finite parts satisfy (15) is a K-isomorphism of the tops restricting to the prescribed h_s on every proper face",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_12_2_act_atomic"
+   ],
+   "blockers": [
+    "infra_12_2_act_atomic"
+   ],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Union of a covering matched family is a K-isomorphism restricting to the face maps, by equality tests in (15) (aec.tex 4786).",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "moderate"
+   },
+   "column": 2
+  },
+  {
    "id": "infra_12_2_assemble",
    "label": "theorem_12_2 assemble",
    "section": 12,
@@ -17154,15 +17473,15 @@
    "label": "Theorem 12.2 (Exact geometric boundary lifting): Suppose the top is active and exact lifting is available on fewer axes: boundary union, tiled presentations, alternating forth and back matches, union",
    "section": 12,
    "file": "AEC/Section12/infra_12_2_succ_active.lean",
-   "detail": "aec.tex 4768 \"Suppose the top is active and exact lifting is available on fewer axes. Refine the uniform levels for Lemma 12.3, the working packages, and the indicated one-dimensional layout bounds. The compatible face maps have a bijective union h: $ B^{-} → B^{+}$ preserving all bounded joint K-diagrams in the tops.\"; 4786 \"Since cf(µ) \\(= \\aleph_0,\\) choose countable bounded exhaustions of both tops and alternate these two steps so that both are covered.\"",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 4768 \"Suppose the top is active and exact lifting is available on fewer axes. Refine the uniform levels for Lemma 12.3, the working packages, and the indicated one-dimensional layout bounds. The compatible face maps have a bijective union h: $ B^{-} → B^{+}$ preserving all bounded joint K-diagrams in the tops.\"; 4786 \"Since cf(µ) \\(= \\aleph_0,\\) choose countable bounded exhaustions of both tops and alternate these two steps so that both are covered.\"",
    "path": "main",
-   "status": "open",
+   "status": "provisional",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 12.2 (Exact geometric boundary lifting): Suppose the top is active and exact lifting is available on fewer axes: boundary union, tiled presentations, alternating forth and back matches, union",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
@@ -17171,8 +17490,24 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "deps": [],
-   "blockers": [],
+   "deps": [
+    "infra_12_2_act_backward",
+    "infra_12_2_act_card",
+    "infra_12_2_act_chain",
+    "infra_12_2_act_fewer",
+    "infra_12_2_act_forward",
+    "infra_12_2_act_match_empty",
+    "infra_12_2_act_unionmap"
+   ],
+   "blockers": [
+    "infra_12_2_act_backward",
+    "infra_12_2_act_card",
+    "infra_12_2_act_chain",
+    "infra_12_2_act_fewer",
+    "infra_12_2_act_forward",
+    "infra_12_2_act_match_empty",
+    "infra_12_2_act_unionmap"
+   ],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -19236,7 +19571,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1,
+   "column": 2,
    "startStep": "Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound."
   },
   {
@@ -19325,7 +19660,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2,
+   "column": 3,
    "startStep": "First prove a μ-sized convex strip can avoid the old tuple supports, then state realization over the outside layout."
   },
   {
@@ -20309,7 +20644,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2
+   "column": 3
   },
   {
    "id": "infra_14_4_assemble",
@@ -75917,6 +76252,46 @@
    "kind": "hard"
   },
   {
+   "from": "infra_12_2_act_atomic",
+   "to": "infra_12_2_act_unionmap",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_2_act_backward",
+   "to": "infra_12_2_succ_active",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_2_act_card",
+   "to": "infra_12_2_succ_active",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_2_act_chain",
+   "to": "infra_12_2_succ_active",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_2_act_fewer",
+   "to": "infra_12_2_succ_active",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_2_act_forward",
+   "to": "infra_12_2_succ_active",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_2_act_match_empty",
+   "to": "infra_12_2_succ_active",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_2_act_unionmap",
+   "to": "infra_12_2_succ_active",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -76107,8 +76482,7 @@
   }
  ],
  "frontier": [
-  "infra_12_2_succ_active",
-  "infra_12_5_raw"
+  "infra_12_2_act_atomic"
  ],
- "columnCount": 2
+ "columnCount": 3
 }

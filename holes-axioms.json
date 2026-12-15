@@ -1951,6 +1951,54 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_12_2_act_atomic": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_12_2_act_backward": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_12_2_act_card": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_12_2_act_chain": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_12_2_act_fewer": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_12_2_act_forward": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_12_2_act_match_empty": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_12_2_act_unionmap": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_12_2_assemble": [
    "propext",
    "sorryAx",
@@ -8192,7 +8240,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T14:13:25Z",
+ "generated": "2026-12-15T14:21:14Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",
@@ -8584,6 +8632,14 @@
   "infra_11_9_sc_transport": "theorem",
   "infra_11_9_sc_union": "theorem",
   "infra_11_9_second": "theorem",
+  "infra_12_2_act_atomic": "theorem",
+  "infra_12_2_act_backward": "theorem",
+  "infra_12_2_act_card": "theorem",
+  "infra_12_2_act_chain": "theorem",
+  "infra_12_2_act_fewer": "theorem",
+  "infra_12_2_act_forward": "theorem",
+  "infra_12_2_act_match_empty": "theorem",
+  "infra_12_2_act_unionmap": "theorem",
   "infra_12_2_assemble": "theorem",
   "infra_12_2_inactive_bij": "theorem",
   "infra_12_2_inactive_points": "theorem",

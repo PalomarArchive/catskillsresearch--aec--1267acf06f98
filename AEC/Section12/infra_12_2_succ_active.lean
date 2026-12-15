@@ -1,16 +1,21 @@
 module
 
-public import AEC.Section12.ResultsSupport
+public import AEC.Section12.infra_12_2_act_fewer
+public import AEC.Section12.infra_12_2_act_card
+public import AEC.Section12.infra_12_2_act_match_empty
+public import AEC.Section12.infra_12_2_act_forward
+public import AEC.Section12.infra_12_2_act_backward
+public import AEC.Section12.infra_12_2_act_chain
+public import AEC.Section12.infra_12_2_act_unionmap
 public import AEC.Section12.StepOfShape
-public import AEC.Section10.ResultsSupport
-public import AEC.Section11.infra_11_9_sc_root_iso
+public import AEC.Section4.Results
 
 /-!
 - result: Theorem 12.2 (Exact geometric boundary lifting)
 - source: aec.tex:4768
 - step: Suppose the top is active and exact lifting is available on fewer axes: boundary union, tiled presentations, alternating forth and back matches, union.
-- excerpt: aec.tex 4768 "Suppose the top is active and exact lifting is available on fewer axes. Refine the uniform levels for Lemma 12.3, the working packages, and the indicated one-dimensional layout bounds. The compatible face maps have a bijective union h: $ B^{-} → B^{+}$ preserving all bounded joint K-diagrams in the tops."; 4786 "Since cf(µ) \(= \aleph_0,\) choose countable bounded exhaustions of both tops and alternate these two steps so that both are covered."
-- note: REPAIR OF STUB DECOMPOSITION (Dec 15): active-top case of `infra_12_2_step_succ`. Next split (once Section 12's occurrence-tagged diagrams, tiled presentations and Lemmas 12.5/12.6 specialized to `ih` exist as definitions): boundary union (4768), tiled presentations with a top-only tile (4770), forward step (4778–4784), backward step by symmetry (4784), union of the alternating chain (4786).
+- excerpt: aec.tex 4768 "Suppose the top is active and exact lifting is available on fewer axes. Refine the uniform levels for Lemma 12.3, the working packages, and the indicated one-dimensional layout bounds. The compatible face maps have a bijective union h: $ B^{-} → B^{+}$ preserving all bounded joint K-diagrams in the tops."; 4786 "Since cf(µ) \(= \aleph_0,\) choose countable bounded exhaustions of both tops and alternate these two steps so that both are covered. ... It is consequently an isomorphism of the whole geometric systems."
+- note: REPAIR OF STUB DECOMPOSITION (Dec 15): active-top case of `infra_12_2_step_succ`. Split (Dec 15) into `infra_12_2_act_fewer` (one class for the finitely many fewer-axis shapes), `infra_12_2_act_card` (tops of size µ), `infra_12_2_act_match_empty` (invariant (15) for the empty match, Lemma 12.3), `infra_12_2_act_forward` (forward step), `infra_12_2_act_backward` (backward step), `infra_12_2_act_chain` (the alternating chain, cf µ = ℵ₀) and `infra_12_2_act_unionmap` (its union is a K-isomorphism restricting to h_s); the assembly (here, proved) intersects the classes, refines to countable cofinality above `SD.t (ls K + ℵ₀)`, and extends the union map by the prescribed face maps. The stable diagrams are Proposition 4.2's.
 -/
 
 @[expose] public section
@@ -32,38 +37,60 @@ theorem infra_12_2_succ_active (K : AbstractElementaryClass.{u}) [CategoricalUnb
     {L : Set (Finset (Fin (n + 1)))} (hL : Admissible (n + 1) L) (htop : Finset.univ ∈ L) :
     ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
       ∀ μ ∈ T, ExactBoundaryLiftingAt D (n + 1) L μ := by
-  /- Proof notes for a later attempt:
-     * Re-assessed (Dec 11): a massive project. It is the induction step for Theorem 12.2 and
-       needs the occurrence-tagged boundary comparison (Lemma 12.3, `infra_12_3_above`) and
-       testing on tiled orders (`infra_12_5_raw`), both open and massive, specialized to the
-       induction hypothesis `ih`. Nothing in Section 12 beyond placeholders is available; treat
-       12.2, 12.3, 12.5, 12.6 as one development.
-     * The boundary-diagram and inside-target extension arguments are separate
-       substeps; the former needs occurrence-tagged lists from multiple faces.
-     * Restated (Dec 11) to the paper's form: the good levels are an unbounded
-       class closed under strictly increasing countable suprema
-       (`EligibleSubclass Set.univ T`), not a tail `∃ θ, ∀ μ ≥ θ`; the hypotheses
-       `D.LamClosed` and `ls K ≤ D.lam0` (levels above Corollary 10.10) were added.
-       `infra_14_3_base` intersects these closed classes over all shapes
-       (`exists_mem_iInter_eligible`). The proof must also refine to levels
-       uniform for the one-dimensional scheme and tiling bounds.
-     * `ExactBoundaryLiftingAt` requires more than a top equivalence: it must
-       preserve the pointed copies, the prescribed boundary maps, and every
-       inclusion square. Compatibility of repeated boundary occurrences is
-       part of the diagram argument, not an automatic consequence of facewise
-       extensions.
-     * Do not use the global Lemmas 12.3, 12.5, and 12.6 as hard prerequisites
-       here. Their assembly depends transitively on Theorem 12.2, so those
-       edges make a cycle. The induction step needs versions specialized to
-       this `ih` (or a mutually proved package), not the global conclusions.
-     * Any step-local testing/realization statements must expose the fewer-axis
-       lifting hypothesis explicitly so the induction closes without circular
-       reliance on the theorem being proved.
-     * The current supporting module contains only placeholder `True` lemmas
-       for the setup, construction, estimate, coherence, and closure steps;
-       none supplies the occurrence-tagged comparison or target realization.
-  -/
-  sorry
+  classical
+  obtain ⟨SD⟩ := proposition_4_2 K
+  obtain ⟨T1, hT1, h1⟩ := infra_12_2_act_fewer D n ih
+  obtain ⟨T2, hT2, h2⟩ := infra_12_2_act_card K D hD hD0 hls0 hL
+  obtain ⟨T3, hT3, h3⟩ := infra_12_2_act_match_empty K D hD hD0 hls0 SD hL
+  obtain ⟨T4, hT4, h4⟩ := infra_12_2_act_forward K D hD hD0 hls0 SD hL htop
+  obtain ⟨T5, hT5, h5⟩ := infra_12_2_act_backward K D hD hD0 hls0 SD hL htop
+  have hT0 : EligibleSubclass Set.univ (T1 ∩ T2 ∩ T3 ∩ T4 ∩ T5) :=
+    (((hT1.inter hT2).inter hT3).inter hT4).inter hT5
+  refine ⟨_, ((hT0.tail (Order.succ (SD.t (ls K + aleph0))))).countableCofinality, ?_⟩
+  rintro μ ⟨⟨⟨⟨⟨⟨m1, m2⟩, m3⟩, m4⟩, m5⟩, hμt⟩, hcof⟩
+  have hσ : aleph0 ≤ ls K + aleph0 := le_add_left le_rfl
+  have htμ : SD.t (ls K + aleph0) < μ := (Order.lt_succ _).trans_le hμt
+  have hlsμ : ls K + aleph0 < μ := (sigma_lt_t SD hσ).trans htμ
+  intro X Y PX PY hXu hYu h hP
+  have hfew := h1 μ m1
+  have hXc := h2 μ m2 X PX hXu
+  have hYc := h2 μ m2 Y PY hYu
+  obtain ⟨ι, a, b, ha, hb, hm⟩ := infra_12_2_act_chain SD h μ hcof hXc hYc
+    (h3 μ m3 hfew X Y PX PY hXu hYu h hP)
+    (fun a b hα hab v hv => h4 μ m4 hfew X Y PX PY hXu hYu h hP a b hα hab v hv)
+    (fun a b hα hab w hw => h5 μ m5 hfew X Y PX PY hXu hYu h hP a b hα hab w hw)
+  obtain ⟨E, hE⟩ := infra_12_2_act_unionmap SD h μ hlsμ
+    (by rw [Model.card, hXc]; exact htμ.le) (by rw [Model.card, hYc]; exact htμ.le) a b ha hb hm
+  let e : ∀ t, (X.vertex t).carrier ≃[K.τ] (Y.vertex t).carrier := fun t =>
+    if ht : t = Finset.univ then ht ▸ E else h.onFace t ht
+  have e_univ : e Finset.univ = E := by simp [e]
+  have e_ne : ∀ t (ht : t ≠ Finset.univ), e t = h.onFace t ht := fun t ht => by simp [e, ht]
+  have hne : (∅ : Finset (Fin (n + 1))) ≠ Finset.univ := Finset.univ_nonempty.ne_empty.symm
+  refine ⟨e, fun t => ?_, fun t x => ?_, fun s hs x => by rw [e_ne s hs], fun s t hst x => ?_⟩
+  · by_cases ht : t = Finset.univ
+    · subst ht; rw [e_univ]; exact strong_of_equiv K E (X.inK _)
+    · rw [e_ne t ht]; exact h.onFace_strong t ht
+  · by_cases ht : t = Finset.univ
+    · subst ht
+      rw [e_univ]
+      have hx : PX.copy Finset.univ x = X.le (Finset.subset_univ ∅) (PX.copy ∅ x) := by
+        rw [← PX.copy_comm (Finset.subset_univ ∅)]; rfl
+      have hy : PY.copy Finset.univ x = Y.le (Finset.subset_univ ∅) (PY.copy ∅ x) := by
+        rw [← PY.copy_comm (Finset.subset_univ ∅)]; rfl
+      rw [hx, hy, hE ∅ hne, hP ∅ hne x]
+    · rw [e_ne t ht]; exact hP t ht x
+  · by_cases ht : t = Finset.univ
+    · subst ht
+      rw [e_univ]
+      by_cases hs : s = Finset.univ
+      · subst hs
+        have h1 : X.le hst = Language.Embedding.refl K.τ _ := X.le_refl _
+        have h2 : Y.le hst = Language.Embedding.refl K.τ _ := Y.le_refl _
+        rw [h1, h2, e_univ]; rfl
+      · rw [e_ne s hs]; exact hE s hs x
+    · have hs : s ≠ Finset.univ := fun hs => ht (Finset.univ_subset_iff.mp (hs ▸ hst))
+      rw [e_ne t ht, e_ne s hs]
+      exact congrArg (fun f => f x) (h.comm s t hs ht hst)
 
 end
 end AEC

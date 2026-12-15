@@ -1,0 +1,43 @@
+module
+
+public import AEC.Section12.BoundaryMatch
+public import AEC.Section10.ResultsSupport
+public import AEC.Section11.infra_11_9_sc_root_iso
+
+/-!
+- result: Theorem 12.2 (Exact geometric boundary lifting)
+- source: aec.tex:4784
+- step: (f) backward step: a bounded match satisfying (15) extends to any requested bounded tuple of the target top; the forward step for the interchanged systems and h⁻¹.
+- excerpt: aec.tex 4784 "Interchanging the two systems and using h⁻¹ gives the backward step with the same invariant."
+- note: stub (Dec 15), REPAIR OF STUB DECOMPOSITION: piece of `infra_12_2_succ_active` (fewer-axis lifting on one common class `infra_12_2_act_fewer`, top cardinality `infra_12_2_act_card`, the empty match `infra_12_2_act_match_empty`, the forward step `infra_12_2_act_forward`, the backward step `infra_12_2_act_backward`, the alternating chain `infra_12_2_act_chain`, the union map `infra_12_2_act_unionmap` with atomic preservation `infra_12_2_act_atomic`, and the assembly); no hypothesis beyond `infra_12_2_succ_active`'s own.
+-/
+
+@[expose] public section
+
+namespace AEC
+section
+
+universe u
+
+set_option linter.unusedVariables false
+
+open FirstOrder Cardinal
+
+theorem infra_12_2_act_backward (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) (SD : StableDiagram K) {n : ℕ}
+    {L : Set (Finset (Fin (n + 1)))} (hL : Admissible (n + 1) L) (htop : Finset.univ ∈ L) :
+    ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
+      ∀ μ ∈ T, (∀ m < n + 1, ∀ L' : Set (Finset (Fin m)), Admissible m L' →
+          ExactBoundaryLiftingAt D m L' μ) →
+      ∀ (X Y : GeometricSystem K (n + 1) L) (PX : X.IsPointed D) (PY : Y.IsPointed D),
+        X.UniformAt μ → Y.UniformAt μ →
+        ∀ h : PrescribedBoundaryIso K X Y, h.IsPointed PX PY →
+        ∀ {α β : Type u} (a : α → (X.vertex Finset.univ).carrier)
+          (b : α → (Y.vertex Finset.univ).carrier), #α < μ → BoundaryMatch SD h μ a b →
+        ∀ w : β → (Y.vertex Finset.univ).carrier, #β < μ →
+          ∃ v : β → (X.vertex Finset.univ).carrier,
+            BoundaryMatch SD h μ (Sum.elim a v) (Sum.elim b w) := by
+  sorry
+
+end
+end AEC
