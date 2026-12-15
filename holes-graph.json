@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-15T09:48:13Z",
+ "updated": "2026-12-15T09:57:23Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 6,
+ "sorryCount": 8,
  "doneCount": 1863,
  "counts": {
-  "open": 4,
+  "open": 6,
   "blocked": 2,
-  "provisional": 33,
+  "provisional": 34,
   "done": 1863,
   "idk": 0
  },
@@ -18,9 +18,9 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 4,
+  "open": 6,
   "blocked": 2,
-  "provisional": 24,
+  "provisional": 25,
   "done": 1667,
   "idk": 0
  },
@@ -45,19 +45,14 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_2_inactive_bij",
+   "id": "infra_10_3_sem_perm_swap",
    "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_12_2_succ_inactive",
-   "from": "provisional",
-   "to": "done"
+   "to": "provisional"
   }
  ],
  "difficultyCounts": {
   "open": {
-   "T1": 0,
+   "T1": 2,
    "T2": 0,
    "T3": 0,
    "T4": 2,
@@ -6353,15 +6348,15 @@
    "label": "Definition 10.3 (products of copies of p₀): binary symmetry of products inside a size-λ₀ section: the last two entries of a product of copies of p₀ may be exchanged (Proposition 6.12, \"Binary products are symmetric\")",
    "section": 10,
    "file": "AEC/Section10/infra_10_3_sem_perm_swap.lean",
-   "detail": "aec.tex 3963 \"Products are permutation invariant, so independence is a property of the underlying finite set.\"; 2688 (Proposition 6.12) \"Binary products are symmetric, with the indicated permutation of coordinates. Finite products associate, are permutation invariant, and commute with coordinate projections.\"",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 3963 \"Products are permutation invariant, so independence is a property of the underlying finite set.\"; 2688 (Proposition 6.12) \"Binary products are symmetric, with the indicated permutation of coordinates. Finite products associate, are permutation invariant, and commute with coordinate projections.\"",
    "path": "main",
-   "status": "open",
+   "status": "provisional",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Definition 10.3 (products of copies of p₀): binary symmetry of products inside a size-λ₀ section: the last two entries of a product of copies of p₀ may be exchanged (Proposition 6.12, \"Binary products are symmetric\")",
    "sectionTitle": "Section 10",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
@@ -6370,8 +6365,16 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "deps": [],
-   "blockers": [],
+   "deps": [
+    "infra_10_3_swap_head",
+    "infra_10_3_swap_inv",
+    "infra_10_3_swap_tail"
+   ],
+   "blockers": [
+    "infra_10_3_swap_head",
+    "infra_10_3_swap_inv",
+    "infra_10_3_swap_tail"
+   ],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -6572,6 +6575,120 @@
     "score": 40,
     "tier": "T3",
     "tierName": "medium"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_10_3_swap_head",
+   "label": "Definition 10.3 (products of copies of p₀): the first entry of a swapped pair: if `z` is outside a size-λ₀ model holding the copy of M₀, `xs` and `y`, then `xs ++ [z]` is a product of copies of p₀ (the same amalgam witnesses it)",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_3_swap_head.lean",
+   "detail": "aec.tex 3963 \"Products are permutation invariant, so independence is a property of the underlying finite set.\"; 2688 (Proposition 6.12) \"Binary products are symmetric, with the indicated permutation of coordinates.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Definition 10.3 (products of copies of p₀): the first entry of a swapped pair: if `z` is outside a size-λ₀ model holding the copy of M₀, `xs` and `y`, then `xs ++ [z]` is a product of copies of p₀ (the same amalgam witnesses it)",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Reuse the amalgam witness for z with a weaker membership condition.",
+    "score": 10,
+    "tier": "T1",
+    "tierName": "trivial"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_10_3_swap_inv",
+   "label": "Definition 10.3 (products of copies of p₀): inversion of the last step of a product of copies of p₀: a product `xs ++ [x]` comes from a product `xs`, a realization `x` of p₀, and (for nonempty `xs`) the amalgam witness that `x` is outside a size-λ₀ model holding the copy of M₀ and `xs`",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_3_swap_inv.lean",
+   "detail": "aec.tex 3963 \"Products are permutation invariant, so independence is a property of the underlying finite set.\"; 2688 (Proposition 6.12) \"Binary products are symmetric, with the indicated permutation of coordinates.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Definition 10.3 (products of copies of p₀): inversion of the last step of a product of copies of p₀: a product `xs ++ [x]` comes from a product `xs`, a realization `x` of p₀, and (for nonempty `xs`) the amalgam witness that `x` is outside a size-λ₀ model holding the copy of M₀ and `xs`",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Inversion of the last snoc step of SemProductIn; List.append_inj'.",
+    "score": 15,
+    "tier": "T1",
+    "tierName": "trivial"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_10_3_swap_tail",
+   "label": "Definition 10.3 (products of copies of p₀): symmetry for the last two entries: if `y` is freely realized over the earlier entries `l`, and `z` is outside a size-λ₀ model holding the copy of M₀, `l` and `y`, then `y` is outside some size-λ₀ model holding the copy of M₀, `l` and `z` (in an amalgam with the section)",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_3_swap_tail.lean",
+   "detail": "aec.tex 3963 \"Products are permutation invariant, so independence is a property of the underlying finite set.\"; 2688 (Proposition 6.12) \"Binary products are symmetric, with the indicated permutation of coordinates.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Definition 10.3 (products of copies of p₀): symmetry for the last two entries: if `y` is freely realized over the earlier entries `l`, and `z` is outside a size-λ₀ model holding the copy of M₀, `l` and `y`, then `y` is outside some size-λ₀ model holding the copy of M₀, `l` and `z` (in an amalgam with the section)",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Binary symmetry of free realizations of p0 (Proposition 6.12 clauses 3-4); needs a bridge from size-lambda0 models to tied products in the single-model scheme.",
+    "score": 90,
+    "tier": "T5",
+    "tierName": "major"
    },
    "column": 1
   },
@@ -73527,6 +73644,21 @@
    "kind": "hard"
   },
   {
+   "from": "infra_10_3_swap_head",
+   "to": "infra_10_3_sem_perm_swap",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_3_swap_inv",
+   "to": "infra_10_3_sem_perm_swap",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_3_swap_tail",
+   "to": "infra_10_3_sem_perm_swap",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -73717,7 +73849,9 @@
   }
  ],
  "frontier": [
-  "infra_10_3_sem_perm_swap",
+  "infra_10_3_swap_head",
+  "infra_10_3_swap_inv",
+  "infra_10_3_swap_tail",
   "infra_12_2_succ_active",
   "infra_12_3_above",
   "infra_12_5_raw"

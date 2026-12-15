@@ -8855,5 +8855,41 @@
   "score": 20,
   "tier": "T2",
   "tierName": "easy"
+ },
+ "infra_10_3_swap_inv": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Inversion of the last snoc step of SemProductIn; List.append_inj'.",
+  "score": 15,
+  "tier": "T1",
+  "tierName": "trivial"
+ },
+ "infra_10_3_swap_head": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Reuse the amalgam witness for z with a weaker membership condition.",
+  "score": 10,
+  "tier": "T1",
+  "tierName": "trivial"
+ },
+ "infra_10_3_swap_tail": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Binary symmetry of free realizations of p0 (Proposition 6.12 clauses 3-4); needs a bridge from size-lambda0 models to tied products in the single-model scheme.",
+  "score": 90,
+  "tier": "T5",
+  "tierName": "major"
  }
 }
