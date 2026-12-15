@@ -2496,7 +2496,6 @@
   ],
   "infra_12_6_ab_close": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -8462,7 +8461,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T17:18:25Z",
+ "generated": "2026-12-15T17:20:50Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",

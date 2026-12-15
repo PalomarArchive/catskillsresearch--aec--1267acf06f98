@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T17:18:26Z",
+ "updated": "2026-12-15T17:20:51Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 8,
- "doneCount": 1974,
+ "sorryCount": 7,
+ "doneCount": 1975,
  "counts": {
-  "open": 5,
+  "open": 4,
   "blocked": 3,
   "provisional": 29,
-  "done": 1974,
+  "done": 1975,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 5,
+  "open": 4,
   "blocked": 3,
   "provisional": 22,
-  "done": 1776,
+  "done": 1777,
   "idk": 0
  },
  "legend": {
@@ -45,7 +45,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_6_ab_shrink",
+   "id": "infra_12_6_ab_close",
    "from": "open",
    "to": "done"
   }
@@ -54,7 +54,7 @@
   "open": {
    "T1": 0,
    "T2": 2,
-   "T3": 3,
+   "T3": 2,
    "T4": 0,
    "T5": 0
   },
@@ -21021,17 +21021,16 @@
    "file": "AEC/Section12/infra_12_6_ab_close.lean",
    "detail": "aec.tex 4756 \"By Lemma 6.14, there is a bounded S ⊆ J \\ V containing the supports of the fixed old entries and the point such that the following holds. Given a list Q of at most χ positions in J \\ V and at most χ positions R in S, one can move Q to a list in S, preserving all order comparisons and equalities relative to R and T*, as well as its side of V.\"; 4758 \"the witnesses can be chosen through χ⁺ stages inside a set of size at most 2^λ\".",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 12.6 (Realization using an unoccupied strip): support closure (Lemma 6.14) in J*: a bounded S ⊆ J \\ V containing the old supports such that any ≤ χ positions of J \\ V move into S over ≤ χ positions of S and over T*, with their side of V",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -21338,7 +21337,6 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_12_6_ab_close",
     "infra_12_6_ab_extend",
     "infra_12_6_ab_levels",
     "infra_12_6_ab_pattern_strip",
