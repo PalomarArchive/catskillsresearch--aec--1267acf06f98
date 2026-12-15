@@ -8479,7 +8479,7 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "Galois transitivity for p and the joint; for q, transport tied freeness along a Galois equality of the source (infra_79s_tied_congr).",
+  "reason": "Free lift y2 of q-prime over p.host (6.10 existence); tied freeness depends only on the Galois type of the source (prove from the definition, maybe a separate stub); 6.12 uniqueness; Galois transitivity through p.join y2 at level mu. See HOLES-NOTES handoff after 2987cd12.",
   "score": 60,
   "tier": "T4",
   "tierName": "hard"
