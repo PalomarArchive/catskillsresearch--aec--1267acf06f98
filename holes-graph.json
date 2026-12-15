@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T05:32:00Z",
+ "updated": "2026-12-15T05:34:18Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 11,
- "doneCount": 1803,
+ "sorryCount": 10,
+ "doneCount": 1809,
  "counts": {
-  "open": 7,
-  "blocked": 12,
-  "provisional": 42,
-  "done": 1803,
+  "open": 6,
+  "blocked": 8,
+  "provisional": 41,
+  "done": 1809,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 7,
-  "blocked": 12,
-  "provisional": 29,
-  "done": 1611,
+  "open": 6,
+  "blocked": 8,
+  "provisional": 28,
+  "done": 1617,
   "idk": 0
  },
  "legend": {
@@ -45,28 +45,48 @@
  ],
  "statusChanges": [
   {
+   "id": "infra_11_11_pp_chain",
+   "from": "blocked",
+   "to": "done"
+  },
+  {
    "id": "infra_11_11_pp_lift",
-   "from": "open",
-   "to": "blocked"
+   "from": "blocked",
+   "to": "done"
   },
   {
    "id": "infra_11_11_pp_refresh",
-   "from": "done",
-   "to": "open"
+   "from": "open",
+   "to": "done"
+  },
+  {
+   "id": "infra_11_11_pp_step",
+   "from": "blocked",
+   "to": "done"
+  },
+  {
+   "id": "infra_11_11_product",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_11_11_product_pos",
+   "from": "blocked",
+   "to": "done"
   }
  ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 1,
+   "T3": 0,
    "T4": 4,
    "T5": 2
   },
   "blocked": {
    "T1": 0,
-   "T2": 2,
-   "T3": 4,
+   "T2": 0,
+   "T3": 2,
    "T4": 5,
    "T5": 1
   },
@@ -11767,7 +11787,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 5,
+   "column": 1,
    "startStep": "Translate failure of freshness into a rank bound and isolate the contradiction with the fresh singleton."
   },
   {
@@ -11831,7 +11851,7 @@
    "label": "Claim 11.11: the product chain by induction on k",
    "section": 11,
    "file": "AEC/Section11/infra_11_11_pp_chain.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4462 'Realize a finite product successively by free lifts along a chain of extensions.' Induction with infra_11_11_pp_step.",
    "path": "main",
@@ -11842,9 +11862,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_11_11_pp_step"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_11_11_pp_step"
@@ -11852,7 +11870,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -11931,9 +11948,9 @@
    "label": "Claim 11.11: tied free lift of the next fresh singleton is a fresh coordinate over the preceding extension",
    "section": 11,
    "file": "AEC/Section11/infra_11_11_pp_lift.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_11_11_pp_refresh. aec.tex 4462 'The assertion just proved puts each new coordinate in a complementary piece over the preceding system.' hlift + hfree + permitted_iff.",
+   "detail": "aec.tex 4462 'The assertion just proved puts each new coordinate in a complementary piece over the preceding system.' hlift + hfree + permitted_iff.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -11942,9 +11959,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_11_11_pp_refresh"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_11_11_pp_levels",
@@ -11955,7 +11970,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -12085,7 +12099,7 @@
    "label": "Claim 11.11: a list fresh for some extension of the pieces is fresh against the named pieces of a re-presented host",
    "section": 11,
    "file": "AEC/Section11/infra_11_11_pp_refresh.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4608 (Definition 11.8 'for some such extension of the pieces of X'), 4332. repiece + Gd.realize + Gd.arrow_exists.",
    "path": "main",
@@ -12102,7 +12116,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -12125,7 +12138,7 @@
    "label": "Claim 11.11: one free-lift link of the product chain",
    "section": 11,
    "file": "AEC/Section11/infra_11_11_pp_step.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4462 'Realize a finite product successively by free lifts along a chain of extensions. The assertion just proved puts each new coordinate in a complementary piece over the preceding system.'",
    "path": "main",
@@ -12136,9 +12149,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_11_11_pp_lift"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_11_11_pp_fresh_extend",
@@ -12149,7 +12160,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -12201,9 +12211,9 @@
    "label": "Claim 11.11 finite product",
    "section": 11,
    "file": "AEC/Section11/infra_11_11_product.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). The empty tuple is the empty product. A nonempty jointly fresh tuple is a separate tip.",
+   "detail": "The empty tuple is the empty product. A nonempty jointly fresh tuple is a separate tip.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -12212,9 +12222,7 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_11_11_product_pos"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_11_11_product_pos",
@@ -12223,7 +12231,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -12246,7 +12253,7 @@
    "label": "11.11 a nonempty fresh tuple is a product",
    "section": 11,
    "file": "AEC/Section11/infra_11_11_product_pos.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "A nonempty jointly fresh tuple is the product of its fresh singletons. Restated (Dec 8): conclusion is the tied product General.IsFiniteProductTied of the singleton types of freshList (aec.tex 4506).",
    "path": "main",
@@ -12262,7 +12269,6 @@
    "verified": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -12271,9 +12277,7 @@
     "infra_11_11_pp_chain",
     "infra_11_11_pp_transfer"
    ],
-   "blockers": [
-    "infra_11_11_pp_chain"
-   ],
+   "blockers": [],
    "difficulty": {
     "score": 58,
     "tier": "T3",
@@ -12331,8 +12335,7 @@
    "sorryCount": 0,
    "holes": [],
    "blockers": [
-    "infra_11_11_free_lift",
-    "infra_11_11_product"
+    "infra_11_11_free_lift"
    ],
    "declKind": "theorem",
    "difficulty": {
@@ -12875,7 +12878,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 6,
+   "column": 2,
    "startStep": "Extract the witnessing chain and isolate a stage where a_n and d have the required product over X.",
    "difficulty": {
     "features": {
@@ -12916,7 +12919,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 6,
+   "column": 2,
    "startStep": "Decide how the re-pieced object U is obtained: GLSchemeBase.realize does not fix the face vertex bijection, so either strengthen realize (same SchemeFace, new pieces) or restate FiniteHullImage; then re-piece G Z along the Lemma 11.4 extension of the pieces of X (see proof notes).",
    "difficulty": {
     "features": {
@@ -13064,7 +13067,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 7
+   "column": 3
   },
   {
    "id": "infra_11_12_finite_chain",
@@ -13148,7 +13151,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 7
+   "column": 3
   },
   {
    "id": "infra_11_12_remaining",
@@ -13385,7 +13388,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 6
+   "column": 2
   },
   {
    "id": "infra_11_13_embed",
@@ -13431,7 +13434,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 7
+   "column": 3
   },
   {
    "id": "infra_11_13_enum_fresh",
@@ -14773,7 +14776,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 8,
+   "column": 4,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -15111,7 +15114,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 8,
+   "column": 4,
    "startStep": "State the boundary-diagram and inside-target extension substeps separately; start with the exact occurrence-tagged boundary invariant."
   },
   {
@@ -15152,7 +15155,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 8,
+   "column": 4,
    "startStep": "Formalize the occurrence-tagged boundary-list conclusion before attempting the return-tree argument."
   },
   {
@@ -15645,7 +15648,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 8,
+   "column": 4,
    "startStep": "Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound."
   },
   {
@@ -15768,7 +15771,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 9,
+   "column": 5,
    "startStep": "First prove a μ-sized convex strip can avoid the old tuple supports, then state realization over the outside layout."
   },
   {
@@ -16927,7 +16930,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 9
+   "column": 5
   },
   {
    "id": "infra_14_4_assemble",
@@ -17546,7 +17549,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 10
+   "column": 6
   },
   {
    "id": "infra_14_5_remaining",
@@ -72088,7 +72091,7 @@
   }
  ],
  "frontier": [
-  "infra_11_11_pp_refresh"
+  "infra_11_11_free_lift"
  ],
- "columnCount": 10
+ "columnCount": 6
 }
