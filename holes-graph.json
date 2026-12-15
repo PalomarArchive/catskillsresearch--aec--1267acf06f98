@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T05:13:44Z",
+ "updated": "2026-12-15T05:23:36Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 12,
- "doneCount": 1802,
+ "sorryCount": 11,
+ "doneCount": 1803,
  "counts": {
   "open": 7,
-  "blocked": 12,
+  "blocked": 11,
   "provisional": 42,
-  "done": 1802,
+  "done": 1803,
   "idk": 0
  },
  "goalCounts": {
@@ -19,9 +19,9 @@
  },
  "subgoalCounts": {
   "open": 7,
-  "blocked": 12,
+  "blocked": 11,
   "provisional": 29,
-  "done": 1610,
+  "done": 1611,
   "idk": 0
  },
  "legend": {
@@ -45,7 +45,12 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_11_pp_push",
+   "id": "infra_11_11_pp_lift",
+   "from": "blocked",
+   "to": "open"
+  },
+  {
+   "id": "infra_11_11_pp_present",
    "from": "open",
    "to": "done"
   }
@@ -61,7 +66,7 @@
   "blocked": {
    "T1": 0,
    "T2": 2,
-   "T3": 4,
+   "T3": 3,
    "T4": 5,
    "T5": 1
   },
@@ -11762,7 +11767,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 5,
+   "column": 4,
    "startStep": "Translate failure of freshness into a rank bound and isolate the contradiction with the fresh singleton."
   },
   {
@@ -11851,7 +11856,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 4,
+   "column": 3,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -11926,7 +11931,7 @@
    "label": "Claim 11.11: tied free lift of the next fresh singleton is a fresh coordinate over the preceding extension",
    "section": 11,
    "file": "AEC/Section11/infra_11_11_pp_lift.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "aec.tex 4462 'The assertion just proved puts each new coordinate in a complementary piece over the preceding system.' hlift + hfree + permitted_iff.",
    "path": "main",
@@ -11937,9 +11942,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_11_11_pp_present"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_11_11_pp_levels",
@@ -11953,7 +11956,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 2,
+   "column": 1,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -11972,7 +11975,7 @@
    "label": "Claim 11.11: re-present the host of an arrow so it carries the named pieces of the source",
    "section": 11,
    "file": "AEC/Section11/infra_11_11_pp_present.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4462; 4280 (Definition 11.1 arrows extend some witnessing partition). Lemma 11.4 exchange (tb_exchange) + Gd.realize + Gd.arrow_exists.",
    "path": "main",
@@ -11991,7 +11994,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -12108,7 +12110,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 3,
+   "column": 2,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -12210,7 +12212,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 5,
+   "column": 4,
    "paperGoal": false,
    "paper": "11.11 a nonempty fresh tuple is a product",
    "sectionTitle": "Section 11",
@@ -12830,7 +12832,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 6,
+   "column": 5,
    "startStep": "Extract the witnessing chain and isolate a stage where a_n and d have the required product over X.",
    "difficulty": {
     "features": {
@@ -12871,7 +12873,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 6,
+   "column": 5,
    "startStep": "Decide how the re-pieced object U is obtained: GLSchemeBase.realize does not fix the face vertex bijection, so either strengthen realize (same SchemeFace, new pieces) or restate FiniteHullImage; then re-piece G Z along the Lemma 11.4 extension of the pieces of X (see proof notes).",
    "difficulty": {
     "features": {
@@ -13019,7 +13021,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 7
+   "column": 6
   },
   {
    "id": "infra_11_12_finite_chain",
@@ -13103,7 +13105,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 7
+   "column": 6
   },
   {
    "id": "infra_11_12_remaining",
@@ -13340,7 +13342,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 6
+   "column": 5
   },
   {
    "id": "infra_11_13_embed",
@@ -13386,7 +13388,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 7
+   "column": 6
   },
   {
    "id": "infra_11_13_enum_fresh",
@@ -14728,7 +14730,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 8,
+   "column": 7,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -15066,7 +15068,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 8,
+   "column": 7,
    "startStep": "State the boundary-diagram and inside-target extension substeps separately; start with the exact occurrence-tagged boundary invariant."
   },
   {
@@ -15107,7 +15109,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 8,
+   "column": 7,
    "startStep": "Formalize the occurrence-tagged boundary-list conclusion before attempting the return-tree argument."
   },
   {
@@ -15600,7 +15602,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 8,
+   "column": 7,
    "startStep": "Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound."
   },
   {
@@ -15723,7 +15725,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 9,
+   "column": 8,
    "startStep": "First prove a μ-sized convex strip can avoid the old tuple supports, then state realization over the outside layout."
   },
   {
@@ -16882,7 +16884,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 9
+   "column": 8
   },
   {
    "id": "infra_14_4_assemble",
@@ -17501,7 +17503,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 10
+   "column": 9
   },
   {
    "id": "infra_14_5_remaining",
@@ -72038,7 +72040,7 @@
   }
  ],
  "frontier": [
-  "infra_11_11_pp_present"
+  "infra_11_11_pp_lift"
  ],
- "columnCount": 10
+ "columnCount": 9
 }
