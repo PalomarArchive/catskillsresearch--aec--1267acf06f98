@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T17:27:59Z",
+ "updated": "2026-12-15T17:30:19Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 3,
- "doneCount": 1979,
+ "sorryCount": 2,
+ "doneCount": 1980,
  "counts": {
   "open": 1,
-  "blocked": 2,
+  "blocked": 1,
   "provisional": 29,
-  "done": 1979,
+  "done": 1980,
   "idk": 0
  },
  "goalCounts": {
@@ -19,9 +19,9 @@
  },
  "subgoalCounts": {
   "open": 1,
-  "blocked": 2,
+  "blocked": 1,
   "provisional": 22,
-  "done": 1781,
+  "done": 1782,
   "idk": 0
  },
  "legend": {
@@ -45,24 +45,29 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_6_ab_pattern_strip",
+   "id": "infra_12_6_ab_extend",
    "from": "open",
    "to": "done"
+  },
+  {
+   "id": "infra_12_6_above",
+   "from": "blocked",
+   "to": "open"
   }
  ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 1,
-   "T4": 0,
+   "T3": 0,
+   "T4": 1,
    "T5": 0
   },
   "blocked": {
    "T1": 0,
    "T2": 0,
    "T3": 0,
-   "T4": 2,
+   "T4": 1,
    "T5": 0
   },
   "idk": {
@@ -21058,17 +21063,16 @@
    "file": "AEC/Section12/infra_12_6_ab_extend.lean",
    "detail": "aec.tex 4766 \"This proves equality on tests of size at most χ. Both tuples have placed comparisons over the original permitted layout, so its testing bound gives equality on every bounded test, as asserted.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 12.6 (Realization using an unoccupied strip): the layout's testing bound extends equality on tests of size at most g(σ, 0) to every bounded test",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -21319,7 +21323,7 @@
    "label": "Lem 12.6 above a threshold",
    "section": 12,
    "file": "AEC/Section12/infra_12_6_above.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "An unoccupied convex strip realizes a placed comparison inside the original presentation.",
    "path": "main",
@@ -21330,9 +21334,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_12_6_ab_extend"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_12_6_ab_close",
@@ -21362,7 +21364,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2,
+   "column": 1,
    "startStep": "First prove a μ-sized convex strip can avoid the old tuple supports, then state realization over the outside layout."
   },
   {
@@ -78408,7 +78410,7 @@
   }
  ],
  "frontier": [
-  "infra_12_6_ab_extend"
+  "infra_12_6_above"
  ],
- "columnCount": 2
+ "columnCount": 1
 }

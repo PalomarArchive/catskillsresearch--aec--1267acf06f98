@@ -37,7 +37,27 @@ theorem infra_12_6_ab_extend (K : AbstractElementaryClass.{u}) [CategoricalUnbou
       SameNaturalDiagram K E D κ h
         (Sum.elim t (fun k => SupportTerm.along incl (q0 (q k))))
         (Sum.elim s (fun k => SupportTerm.along incl (q0 (q k)))) := by
-  sorry
+  intro ι q κ h hκ hκμ
+  have key : ∀ {γ : Type u} {κ1 κ2 : Cardinal.{u}} (_e : κ1 = κ2) (h1 : #γ ≤ κ1) (h2 : #γ ≤ κ2)
+      {X Y : γ → SupportTerm E.lab E.arity Istar},
+      SameNaturalDiagram K E D κ1 h1 X Y → SameNaturalDiagram K E D κ2 h2 X Y := by
+    rintro γ _ _ rfl h1 h2 X Y hh
+    exact hh
+  let c : PEmpty.{u+1} → SupportTerm E.lab E.arity J := PEmpty.elim
+  have eqv : ∀ (ι : Type u), #((α ⊕ PEmpty.{u+1}) ⊕ ι) = #(α ⊕ ι) := fun ι =>
+    Cardinal.mk_congr (Equiv.sumCongr (Equiv.sumEmpty α PEmpty) (Equiv.refl ι))
+  have h0 : (0 : Cardinal.{u}) < μ := lt_of_le_of_lt bot_le hσμ
+  have hadd : σ + 0 + g σ 0 = σ + g σ 0 := by rw [add_zero]
+  have hfin := hg incl σ 0 hσ hα (by simp) hσμ h0 t s c ?_ q κ ((eqv ι).le.trans h) hκ hκμ
+  · have h3 := SameNaturalDiagram.comp hκ hfin h (Sum.map Sum.inl id)
+    convert h3 using 2 <;> (rename_i x; rcases x with x | x <;> rfl)
+  · intro ι' q' hq' h'
+    have h2 : #(α ⊕ ι') ≤ σ + g σ 0 := (eqv ι').symm.le.trans (h'.trans_eq hadd)
+    have h4 := hsmall q' hq' h2
+    have h5 := SameNaturalDiagram.comp (hσ.trans le_self_add) h4 (h'.trans_eq hadd)
+      (Sum.elim (Sum.elim Sum.inl PEmpty.elim) Sum.inr)
+    refine key hadd.symm (h'.trans_eq hadd) h' ?_
+    convert h5 using 2 <;> (rename_i x; rcases x with (x | x) | x <;> first | rfl | exact x.elim)
 
 end
 end AEC
