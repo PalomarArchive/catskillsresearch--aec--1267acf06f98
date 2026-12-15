@@ -1,27 +1,27 @@
 {
- "updated": "2026-12-15T08:45:25Z",
+ "updated": "2026-12-15T08:46:26Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 7,
- "doneCount": 1864,
+ "sorryCount": 6,
+ "doneCount": 1870,
  "counts": {
-  "open": 4,
+  "open": 3,
   "blocked": 3,
-  "provisional": 33,
-  "done": 1864,
+  "provisional": 28,
+  "done": 1870,
   "idk": 0
  },
  "goalCounts": {
   "open": 0,
   "blocked": 0,
-  "provisional": 10,
-  "done": 195,
+  "provisional": 9,
+  "done": 196,
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 4,
+  "open": 3,
   "blocked": 3,
-  "provisional": 23,
-  "done": 1669,
+  "provisional": 19,
+  "done": 1674,
   "idk": 0
  },
  "legend": {
@@ -43,12 +43,43 @@
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed.",
   "Open tasks require a manually reviewed startStep and satisfied hard predecessors; difficulty scores only help choose among open tasks."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_11_9_assemble",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_11_9_remaining",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_11_9_sc_root_card",
+   "from": "open",
+   "to": "done"
+  },
+  {
+   "id": "infra_11_9_sc_root_iso",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_11_9_second",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "theorem_11_9",
+   "from": "provisional",
+   "to": "done"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 1,
+   "T3": 0,
    "T4": 3,
    "T5": 0
   },
@@ -15466,9 +15497,9 @@
    "label": "theorem_11_9 assemble",
    "section": 11,
    "file": "AEC/Section11/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Assemble English-step tips into theorem_11_9; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into theorem_11_9; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -15483,12 +15514,9 @@
     "infra_11_pointed_system",
     "lemma_11_5"
    ],
-   "blockers": [
-    "infra_11_9_remaining"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -15572,9 +15600,9 @@
    "label": "infra_11_9_remaining: remaining hole upstream of infra_11_9_assemble",
    "section": 11,
    "file": "AEC/Section11/infra_11_9_remaining.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Glue: English steps are separate tips; this theorem only assembles them. Restated (Dec 8, interpretation): EligibleSubclass levels, induction on Admissible; proved from first_zero, first_step, second.",
+   "detail": "Glue: English steps are separate tips; this theorem only assembles them. Restated (Dec 8, interpretation): EligibleSubclass levels, induction on Admissible; proved from first_zero, first_step, second.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -15583,9 +15611,7 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_11_9_second"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "difficulty": {
     "score": 50,
@@ -15607,7 +15633,6 @@
    "column": 55,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -15887,17 +15912,16 @@
    "file": "AEC/Section11/infra_11_9_sc_root_card.lean",
    "detail": "aec.tex 4316 \"All model sizes exceed the threshold of Corollary 10.10. ... At an eligible uniform level µ, all vertices have size µ.\"; 4146 \"for every pointed model M with ‖M‖ > λ, |P(M)| = rk(P(M)) = ‖M‖\".",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 11.9 (Classification with prescribed basis maps): the root of a pointed system uniform at a level above the threshold of Corollary 10.10 has size the level",
    "sectionTitle": "Section 11",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -15923,9 +15947,9 @@
    "label": "Theorem 11.9 (Classification with prescribed basis maps): the root isomorphism behind \"In particular G_L is categorical\": two pointed systems uniform at an eligible level have root models isomorphic over the indicated copy of M_0",
    "section": 11,
    "file": "AEC/Section11/infra_11_9_sc_root_iso.lean",
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 4413 \"If X, Y ∈ G_L, an isomorphism e_∅ : X_∅ ≃ Y_∅ and arbitrary bijections between the chosen nonroot pieces of X and Y extend to a system isomorphism X ≃ Y. In particular G_L is categorical at these levels.\"; 4017 \"Proposition 10.6 (Pointed working levels). At all sufficiently closed levels µ ..., models with a distinguished strong copy of M_0 whose enumeration has diagram ∆ form a categorical working scheme.\"",
+   "detail": "aec.tex 4413 \"If X, Y ∈ G_L, an isomorphism e_∅ : X_∅ ≃ Y_∅ and arbitrary bijections between the chosen nonroot pieces of X and Y extend to a system isomorphism X ≃ Y. In particular G_L is categorical at these levels.\"; 4017 \"Proposition 10.6 (Pointed working levels). At all sufficiently closed levels µ ..., models with a distinguished strong copy of M_0 whose enumeration has diagram ∆ form a categorical working scheme.\"",
    "path": "main",
-   "status": "provisional",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 11.9 (Classification with prescribed basis maps): the root isomorphism behind \"In particular G_L is categorical\": two pointed systems uniform at an eligible level have root models isomorphic over the indicated copy of M_0",
@@ -15935,7 +15959,6 @@
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -15943,9 +15966,7 @@
    "deps": [
     "infra_11_9_sc_root_card"
    ],
-   "blockers": [
-    "infra_11_9_sc_root_card"
-   ],
+   "blockers": [],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -16078,9 +16099,9 @@
    "label": "Theorem 11.9 second assertion from the first",
    "section": 11,
    "file": "AEC/Section11/infra_11_9_second.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 4553 'Refine the levels using Proposition 11.7'; 4555–4557 back-and-forth with Claims 11.12 and 11.13 over countable exhaustions. Levels: categoricity ∩ Claim 11.10 (EligibleSubclass) fed to Prop 11.7, then Claim 11.13's class (contains 11.11's, 7.9/7.13's) and Claim 11.12's threshold.",
+   "detail": "aec.tex 4553 'Refine the levels using Proposition 11.7'; 4555–4557 back-and-forth with Claims 11.12 and 11.13 over countable exhaustions. Levels: categoricity ∩ Claim 11.10 (EligibleSubclass) fed to Prop 11.7, then Claim 11.13's class (contains 11.11's, 7.9/7.13's) and Claim 11.12's threshold.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -16089,9 +16110,7 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_11_9_sc_root_iso"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "claim_11_10",
@@ -16107,7 +16126,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -16173,8 +16191,7 @@
     "theorem_11_9"
    ],
    "blockers": [
-    "infra_12_2_remaining",
-    "theorem_11_9"
+    "infra_12_2_remaining"
    ],
    "axioms": [
     "propext",
@@ -58723,9 +58740,9 @@
    "label": "Thm 11.9",
    "section": 11,
    "file": "AEC/Section11/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Glue: theorem_11_9 := infra_11_9_assemble (no sorry on paper goal). RESTATED (grokbot_01 Phase 0.10), open with sorry. Honest form: pointed systems for D (+standing hyps); unbounded class T of levels; (1) a pointed iso e0 of roots and bijections of the nonroot pieces EXTEND to a pointed vertexwise-bijective arrow (old Lean only asked for some bijections, exists e, True); (2) for pointed X->Y, X->Z and bijections of complementary pieces, a pointed iso Y ~_X Z realizing them. Old arbitrary-systems form false (AEC.Audit.theorem_11_9_arbitrary_false). Blocked on claims 11.10-11.13, proposition_11_7.",
+   "detail": "Glue: theorem_11_9 := infra_11_9_assemble (no sorry on paper goal). RESTATED (grokbot_01 Phase 0.10), open with sorry. Honest form: pointed systems for D (+standing hyps); unbounded class T of levels; (1) a pointed iso e0 of roots and bijections of the nonroot pieces EXTEND to a pointed vertexwise-bijective arrow (old Lean only asked for some bijections, exists e, True); (2) for pointed X->Y, X->Z and bijections of complementary pieces, a pointed iso Y ~_X Z realizing them. Old arbitrary-systems form false (AEC.Audit.theorem_11_9_arbitrary_false). Blocked on claims 11.10-11.13, proposition_11_7.",
    "restated": true,
    "path": "main",
    "kind": "goal",
@@ -58738,12 +58755,9 @@
    "deps": [
     "infra_11_9_assemble"
    ],
-   "blockers": [
-    "infra_11_9_assemble"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -73714,7 +73728,6 @@
   }
  ],
  "frontier": [
-  "infra_11_9_sc_root_card",
   "infra_12_2_step",
   "infra_12_3_above",
   "infra_12_5_raw"

@@ -1773,7 +1773,6 @@
   ],
   "infra_11_9_assemble": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -1789,7 +1788,6 @@
   ],
   "infra_11_9_remaining": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -1830,13 +1828,11 @@
   ],
   "infra_11_9_sc_root_card": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_11_9_sc_root_iso": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -1857,7 +1853,6 @@
   ],
   "infra_11_9_second": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7726,7 +7721,6 @@
   ],
   "theorem_11_9": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7831,7 +7825,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T08:45:24Z",
+ "generated": "2026-12-15T08:46:25Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",

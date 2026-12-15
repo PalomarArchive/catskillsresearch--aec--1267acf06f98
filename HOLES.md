@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-15T08:45:25Z\
-**`sorry` tokens in `AEC/`:** 7 · 4 open · 3 blocked · 0 idk · 1864 done + 33 provisional · 1904 nodes.
+**Updated:** 2026-12-15T08:46:26Z\
+**`sorry` tokens in `AEC/`:** 6 · 3 open · 3 blocked · 0 idk · 1870 done + 28 provisional · 1904 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,13 +16,19 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-_None._
+| Id | Was | Now |
+|---|---|---|
+| `infra_11_9_assemble` | provisional | done |
+| `infra_11_9_remaining` | provisional | done |
+| `infra_11_9_sc_root_card` | open | done |
+| `infra_11_9_sc_root_iso` | provisional | done |
+| `infra_11_9_second` | provisional | done |
+| `theorem_11_9` | provisional | done |
 
 ## Open now
 
 | Node | Kind | Label | File | Start here | Blocked by |
 |---|---|---|---|---|---|
-| `infra_11_9_sc_root_card` | infra | Theorem 11.9 (Classification with prescribed basis maps): the root of a pointed system uniform at a level above the threshold of Corollary 10.10 has size the level | `AEC/Section11/infra_11_9_sc_root_card.lean` |  |  |
 | `infra_12_2_step` | infra | Thm 12.2 one shape | `AEC/Section12/infra_12_2_step.lean` | State the boundary-diagram and inside-target extension substeps separately; start with the exact occurrence-tagged boundary invariant. |  |
 | `infra_12_3_above` | infra | Lem 12.3 above a threshold | `AEC/Section12/infra_12_3_above.lean` | Formalize the occurrence-tagged boundary-list conclusion before attempting the return-tree argument. |  |
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` | Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound. |  |
@@ -222,7 +228,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `stationary_free_extension_exists` | Infra: free-lift existence | `AEC/Section6/StationaryFreeExtension.lean` |  |
 | done | `theorem_10_5` | Thm 10.5 | `AEC/Section10/Results.lean` |  |
 | done | `theorem_10_9` | Thm 10.9 | `AEC/Section10/Results.lean` |  |
-| provisional | `theorem_11_9` | Thm 11.9 | `AEC/Section11/Results.lean` | `infra_11_9_assemble` |
+| done | `theorem_11_9` | Thm 11.9 | `AEC/Section11/Results.lean` |  |
 | provisional | `theorem_12_2` | Thm 12.2 | `AEC/Section12/Results.lean` | `infra_12_2_assemble` |
 | done | `theorem_13_5` | Thm 13.5 | `AEC/Section13/Results.lean` |  |
 | provisional | `theorem_14_3` | Thm 14.3 | `AEC/Section14/Results.lean` | `infra_14_3_assemble` |
@@ -2099,10 +2105,10 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_7_assemble` | infra | proposition_11_7 assemble |  |
 | done | `infra_11_7_objects` | infra | 11.7 scheme objects |  |
 | done | `infra_11_7_remaining` | infra | infra_11_7_remaining: remaining hole upstream of infra_11_7_assemble |  |
-| provisional | `infra_11_9_assemble` | infra | theorem_11_9 assemble | `infra_11_9_remaining` |
+| done | `infra_11_9_assemble` | infra | theorem_11_9 assemble |  |
 | done | `infra_11_9_first_step` | infra | Theorem 11.9 first assertion at the next axis |  |
 | done | `infra_11_9_first_zero` | infra | Theorem 11.9 first assertion, no axes |  |
-| provisional | `infra_11_9_remaining` | infra | infra_11_9_remaining: remaining hole upstream of infra_11_9_assemble | `infra_11_9_second` |
+| done | `infra_11_9_remaining` | infra | infra_11_9_remaining: remaining hole upstream of infra_11_9_assemble |  |
 | done | `infra_11_9_sc_back` | infra | Theorem 11.9 (Classification with prescribed basis maps): a back step: the forth step with the two targets interchanged |  |
 | done | `infra_11_9_sc_categorical` | infra | Theorem 11.9 (Classification with prescribed basis maps): the first assertion with a root isomorphism gives categoricity of G_L at the level |  |
 | done | `infra_11_9_sc_core` | infra | Theorem 11.9 (Classification with prescribed basis maps): the back-and-forth: alternating forth and back steps along the two exhaustions, then the union |  |
@@ -2110,25 +2116,25 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_9_sc_forth` | infra | Theorem 11.9 (Classification with prescribed basis maps): a forth step: the next bounded list of the first target is taken into a larger stage |  |
 | done | `infra_11_9_sc_init` | infra | Theorem 11.9 (Classification with prescribed basis maps): the initial stage: X itself, with the identity |  |
 | done | `infra_11_9_sc_reflect` | infra | Theorem 11.9 (Classification with prescribed basis maps): an arrow of G_L carrying the pieces of U into the pieces of Y reflects them: an element sent into a piece of Y lies in the piece of U with that label |  |
-| open | `infra_11_9_sc_root_card` | infra | Theorem 11.9 (Classification with prescribed basis maps): the root of a pointed system uniform at a level above the threshold of Corollary 10.10 has size the level |  |
-| provisional | `infra_11_9_sc_root_iso` | infra | Theorem 11.9 (Classification with prescribed basis maps): the root isomorphism behind "In particular G_L is categorical": two pointed systems uniform at an eligible level have root models isomorphic over the indicated copy of M_0 | `infra_11_9_sc_root_card` |
+| done | `infra_11_9_sc_root_card` | infra | Theorem 11.9 (Classification with prescribed basis maps): the root of a pointed system uniform at a level above the threshold of Corollary 10.10 has size the level |  |
+| done | `infra_11_9_sc_root_iso` | infra | Theorem 11.9 (Classification with prescribed basis maps): the root isomorphism behind "In particular G_L is categorical": two pointed systems uniform at an eligible level have root models isomorphic over the indicated copy of M_0 |  |
 | done | `infra_11_9_sc_scheme` | infra | Theorem 11.9 (Classification with prescribed basis maps): refine the levels: Proposition 11.7 gives G_L as a working package, Claim 11.10 its fresh types, Claims 11.12 and 11.13 their clauses, on levels of countable cofinality |  |
 | done | `infra_11_9_sc_transport` | infra | Theorem 11.9 (Classification with prescribed basis maps): transport to G_L: the second assertion for arbitrary pointed systems follows from the same assertion for objects of G_L with their faces |  |
 | done | `infra_11_9_sc_union` | infra | Theorem 11.9 (Classification with prescribed basis maps): the union of the coherent isomorphisms of an exhausting chain of stages is a system isomorphism over X realizing the prescribed bijections |  |
-| provisional | `infra_11_9_second` | infra | Theorem 11.9 second assertion from the first | `infra_11_9_sc_root_iso` |
+| done | `infra_11_9_second` | infra | Theorem 11.9 second assertion from the first |  |
 | done | `infra_11_pointed_system` | infra | Pointed geometric systems |  |
 | done | `lemma_11_2` | goal | Lem 11.2 |  |
 | done | `lemma_11_4` | goal | Thm 11.4 |  |
 | done | `lemma_11_5` | goal | Thm 11.5 |  |
 | done | `proposition_11_6` | goal | Prop 11.6 |  |
 | done | `proposition_11_7` | goal | Prop 11.7 |  |
-| provisional | `theorem_11_9` | goal | Thm 11.9 | `infra_11_9_assemble` |
+| done | `theorem_11_9` | goal | Thm 11.9 |  |
 
 ### Section 12
 
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
-| provisional | `infra_12_2_assemble` | infra | theorem_12_2 assemble | `infra_12_2_remaining`, `theorem_11_9` |
+| provisional | `infra_12_2_assemble` | infra | theorem_12_2 assemble | `infra_12_2_remaining` |
 | done | `infra_12_2_closure` | infra | theorem_12_2: closure / packaging into the stated conclusion |  |
 | done | `infra_12_2_coherence` | infra | theorem_12_2: coherence / arrows / diagrams |  |
 | done | `infra_12_2_key_estimate` | infra | theorem_12_2: key estimate / bound / isolation step |  |
