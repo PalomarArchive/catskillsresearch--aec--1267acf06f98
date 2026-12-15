@@ -2073,7 +2073,6 @@
   ],
   "infra_12_3_ret_iso": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -2110,7 +2109,6 @@
   ],
   "infra_12_3_up_return": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -8078,7 +8076,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T12:09:25Z",
+ "generated": "2026-12-15T12:13:45Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",
