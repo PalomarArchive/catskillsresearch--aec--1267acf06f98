@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T14:26:53Z",
+ "updated": "2026-12-15T14:29:09Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 8,
- "doneCount": 1927,
+ "sorryCount": 7,
+ "doneCount": 1928,
  "counts": {
-  "open": 6,
+  "open": 5,
   "blocked": 2,
   "provisional": 31,
-  "done": 1927,
+  "done": 1928,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 6,
+  "open": 5,
   "blocked": 2,
   "provisional": 22,
-  "done": 1731,
+  "done": 1732,
   "idk": 0
  },
  "legend": {
@@ -45,21 +45,16 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_2_act_atomic",
+   "id": "infra_12_2_act_unionmap",
    "from": "open",
    "to": "done"
-  },
-  {
-   "id": "infra_12_2_act_unionmap",
-   "from": "blocked",
-   "to": "open"
   }
  ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
    "T2": 1,
-   "T3": 3,
+   "T3": 2,
    "T4": 1,
    "T5": 1
   },
@@ -17139,17 +17134,16 @@
    "file": "AEC/Section12/infra_12_2_act_unionmap.lean",
    "detail": "aec.tex 4786 \"The union map is onto and preserves every atomic formula and its negation, because any finite tuple occurs in a stage. It is therefore a K-isomorphism of the tops; the same map criterion also supplies strongness directly. Equality tests in (15) show that its restriction to each proper face is the prescribed h_s.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 12.2 (Exact geometric boundary lifting): (g') the union map: a matched family covering both tops whose finite parts satisfy (15) is a K-isomorphism of the tops restricting to the prescribed h_s on every proper face",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -17498,8 +17492,7 @@
     "infra_12_2_act_backward",
     "infra_12_2_act_card",
     "infra_12_2_act_chain",
-    "infra_12_2_act_forward",
-    "infra_12_2_act_unionmap"
+    "infra_12_2_act_forward"
    ],
    "difficulty": {
     "features": {
@@ -76479,7 +76472,6 @@
   "infra_12_2_act_card",
   "infra_12_2_act_chain",
   "infra_12_2_act_forward",
-  "infra_12_2_act_unionmap",
   "infra_12_5_raw"
  ],
  "columnCount": 2

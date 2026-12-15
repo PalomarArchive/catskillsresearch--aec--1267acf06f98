@@ -1992,7 +1992,6 @@
   ],
   "infra_12_2_act_unionmap": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -8237,7 +8236,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T14:26:52Z",
+ "generated": "2026-12-15T14:29:08Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",

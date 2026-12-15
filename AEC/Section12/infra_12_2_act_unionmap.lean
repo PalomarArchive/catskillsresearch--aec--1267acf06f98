@@ -32,8 +32,79 @@ theorem infra_12_2_act_unionmap {K : AbstractElementaryClass.{u}} (SD : StableDi
     ∃ e : (X.vertex Finset.univ).carrier ≃[K.τ] (Y.vertex Finset.univ).carrier,
       ∀ (s : Finset (Fin n)) (hs : s ≠ Finset.univ) (x : (X.vertex s).carrier),
         e (X.le (Finset.subset_univ s) x) = Y.le (Finset.subset_univ s) (h.onFace s hs x) := by
-  have := @infra_12_2_act_atomic.{u}
-  sorry
+  classical
+  have hσ0 : aleph0 ≤ ls K + aleph0 := le_add_left le_rfl
+  have hls : ls K ≤ ls K + aleph0 := le_add_right le_rfl
+  -- the joint diagram of a finite part of the family with a finite occurrence list
+  have hS : ∀ (F : Set ι) (hF : F.Finite) {γ : Type u} [Finite γ]
+      (occ : γ → Σ s : {s : Finset (Fin n) // s ≠ Finset.univ}, (X.vertex s.1).carrier),
+      ∃ hc : #(↥F ⊕ γ) ≤ ls K + aleph0,
+        SD.same hc (X.inK Finset.univ) (Y.inK Finset.univ) hXc hYc
+          (Sum.elim (fun i : F => a i) (fun i => X.le (Finset.subset_univ _) (occ i).2))
+          (Sum.elim (fun i : F => b i) (fun i => Y.le (Finset.subset_univ _)
+            (h.onFace (occ i).1.1 (occ i).1.2 (occ i).2))) := by
+    intro F hF γ _ occ
+    haveI := hF.to_subtype
+    have hfin : #(↥F ⊕ γ) < aleph0 := Cardinal.mk_lt_aleph0
+    exact ⟨hfin.le.trans hσ0, hm F hF occ (hfin.trans_le (hσ0.trans hμ.le)) _ _ hσ0 hXc hYc⟩
+  -- equality tests in (15)
+  have heq : ∀ i j, a i = a j ↔ b i = b j := by
+    intro i j
+    obtain ⟨hc, H⟩ := hS {i, j} (Set.toFinite _) (γ := PEmpty.{u + 1}) PEmpty.elim
+    have := SD.preserves_atomic hc _ _ hXc hYc _ _ H (Sum.inl ⟨i, by simp⟩) (Sum.inl ⟨j, by simp⟩)
+    simpa using this
+  let ia : (X.vertex Finset.univ).carrier → ι := fun x => Classical.choose (ha x)
+  have hia : ∀ x, a (ia x) = x := fun x => Classical.choose_spec (ha x)
+  let e0 : (X.vertex Finset.univ).carrier → (Y.vertex Finset.univ).carrier := fun x => b (ia x)
+  have he0 : ∀ i, e0 (a i) = b i := fun i => (heq _ _).1 (hia (a i))
+  have hinj : Function.Injective e0 := by
+    intro x x' hxx'
+    rw [← hia x, ← hia x']
+    exact (heq _ _).2 hxx'
+  have hsurj : Function.Surjective e0 := by
+    intro y
+    obtain ⟨i, rfl⟩ := hb y
+    exact ⟨a i, he0 i⟩
+  have hfun : ∀ {k : ℕ} (f : K.τ.Functions k) (xs : Fin k → (X.vertex Finset.univ).carrier),
+      e0 (Language.Structure.funMap f xs) = Language.Structure.funMap f (fun l => e0 (xs l)) := by
+    intro k f xs
+    let is : Fin k → ι := fun l => ia (xs l)
+    let j := ia (Language.Structure.funMap f xs)
+    let F : Set ι := Set.range is ∪ {j}
+    obtain ⟨hc, H⟩ := hS F ((Set.finite_range is).union (Set.finite_singleton j))
+      (γ := PEmpty.{u + 1}) PEmpty.elim
+    have hA := (infra_12_2_act_atomic SD hc hσ0 hls _ _ hXc hYc _ _ H).1 f
+      (fun l => Sum.inl ⟨is l, by simp [F]⟩) (Sum.inl ⟨j, by simp [F]⟩)
+    simp only [Sum.elim_inl] at hA
+    have hxs : (fun l => a (is l)) = xs := funext fun l => hia (xs l)
+    rw [hxs, hia] at hA
+    exact (hA.1 rfl).symm
+  have hrel : ∀ {k : ℕ} (R : K.τ.Relations k) (xs : Fin k → (X.vertex Finset.univ).carrier),
+      Language.Structure.RelMap R (fun l => e0 (xs l)) ↔ Language.Structure.RelMap R xs := by
+    intro k R xs
+    let is : Fin k → ι := fun l => ia (xs l)
+    obtain ⟨hc, H⟩ := hS (Set.range is) (Set.finite_range is) (γ := PEmpty.{u + 1}) PEmpty.elim
+    have hA := (infra_12_2_act_atomic SD hc hσ0 hls _ _ hXc hYc _ _ H).2 R
+      (fun l => Sum.inl ⟨is l, by simp⟩)
+    simp only [Sum.elim_inl] at hA
+    have hxs : (fun l => a (is l)) = xs := funext fun l => hia (xs l)
+    rw [hxs] at hA
+    exact hA.symm
+  let φ : (X.vertex Finset.univ).carrier ↪[K.τ] (Y.vertex Finset.univ).carrier :=
+    { toFun := e0
+      inj' := hinj
+      map_fun' := fun {k} f xs => hfun f xs
+      map_rel' := fun {k} R xs => hrel R xs }
+  refine ⟨embeddingEquivOfSurjective φ hsurj, fun s hs x => ?_⟩
+  show e0 _ = _
+  -- the equality test between a family member and a boundary occurrence
+  obtain ⟨i, hi⟩ := ha (X.le (Finset.subset_univ s) x)
+  obtain ⟨hc, H⟩ := hS {i} (Set.finite_singleton i) (γ := PUnit.{u + 1})
+    (fun _ => ⟨⟨s, hs⟩, x⟩)
+  have := SD.preserves_atomic hc _ _ hXc hYc _ _ H (Sum.inl ⟨i, rfl⟩) (Sum.inr PUnit.unit)
+  simp only [Sum.elim_inl, Sum.elim_inr] at this
+  rw [← hi, he0]
+  exact this.1 hi
 
 end
 end AEC
