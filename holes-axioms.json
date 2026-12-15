@@ -2078,7 +2078,6 @@
   ],
   "infra_12_3_pf_readoff": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -8110,7 +8109,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T12:36:12Z",
+ "generated": "2026-12-15T12:37:41Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",

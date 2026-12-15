@@ -65,7 +65,17 @@ theorem infra_12_3_pf_readoff (K : AbstractElementaryClass.{u}) [CategoricalUnbo
       (∀ x, βt (f1.onVertex Finset.univ x) = f2.onVertex Finset.univ (α Finset.univ x)) ∧
       ∀ t (ht : t ≠ Finset.univ) y,
         βt (Y1.le (Finset.subset_univ t) y) = Y2.le (Finset.subset_univ t) (β t ht y) := by
-  sorry
+  let βt : (Y1.vertex Finset.univ).carrier ≃[K.τ] (Y2.vertex Finset.univ).carrier :=
+    (b2 Finset.univ).symm.comp ((e (withLast k Finset.univ)).comp (b1 Finset.univ))
+  have hβt : ∀ y, βt y = (b2 Finset.univ).symm (e (withLast k Finset.univ) (b1 Finset.univ y)) :=
+    fun y => rfl
+  refine ⟨βt, strong_of_equiv K βt (Y1.inK _), fun c => ?_, fun x => ?_, fun t ht y => ?_⟩
+  · rw [hβt, hpb1, he, ← hpb2]
+    exact (b2 _).symm_apply_apply _
+  · rw [hβt, hab1, hec, heh _ (castUp_ne_univ _), hcast, ← hab2]
+    exact (b2 _).symm_apply_apply _
+  · rw [hβt, hb1, hec, heh _ (withLast_ne_univ ht), hwith, ← hb2]
+    exact (b2 _).symm_apply_apply _
 
 end
 end AEC

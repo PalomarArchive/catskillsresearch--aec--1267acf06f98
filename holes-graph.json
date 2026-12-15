@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T12:36:13Z",
+ "updated": "2026-12-15T12:37:41Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 9,
- "doneCount": 1894,
+ "sorryCount": 8,
+ "doneCount": 1895,
  "counts": {
-  "open": 6,
+  "open": 5,
   "blocked": 3,
   "provisional": 36,
-  "done": 1894,
+  "done": 1895,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 6,
+  "open": 5,
   "blocked": 3,
   "provisional": 27,
-  "done": 1698,
+  "done": 1699,
   "idk": 0
  },
  "legend": {
@@ -45,7 +45,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_3_pf_glue",
+   "id": "infra_12_3_pf_readoff",
    "from": "open",
    "to": "done"
   }
@@ -54,7 +54,7 @@
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 1,
+   "T3": 0,
    "T4": 2,
    "T5": 3
   },
@@ -17800,17 +17800,16 @@
    "file": "AEC/Section12/infra_12_3_pf_readoff.lean",
    "detail": "aec.tex 4714 \"Process all proper subsets s ⊊ a in increasing cardinality. Consider the restriction of the plus step to the axes s ∪ {k} and the corresponding restriction of R_i → R_{i+1}. On the base vertex, the prescribed map is (b_η)_s. On every other proper vertex it is either a restriction of that map or one of the upper maps already constructed at a proper subset of s. These maps commute on all indicated subfaces by construction. The restriction has at most n - 1 axes, so the induction hypothesis lifts this boundary prescription onto its upper vertex.\"; 4364 (Lemma 11.5) \"Restriction to any subset of axes preserves systems and arrows, and splitting off the last axis identifies a system of shape L' with an arrow X → Y in G_L such that the complementary piece at s has size µ for s ∈ Q and is empty for s ∉ Q.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 12.3 (Joint boundary comparisons): (d1.iv) reading off the lift: a pointed lift e of the boundary prescription of (d1.iii) gives, at the upper vertex withLast univ, the isomorphism b₂⁻¹ ∘ e ∘ b₁ of the top vertices of the two upper layers; it is strong, pointed, extends α along the two arrows and extends every β_t along the inclusions",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -17897,8 +17896,7 @@
     "infra_12_3_pf_restrict"
    ],
    "blockers": [
-    "infra_12_3_pf_boundary",
-    "infra_12_3_pf_readoff"
+    "infra_12_3_pf_boundary"
    ],
    "difficulty": {
     "features": {
@@ -75320,8 +75318,7 @@
  ],
  "frontier": [
   "infra_12_2_succ_active",
-  "infra_12_3_pf_boundary",
-  "infra_12_3_pf_readoff"
+  "infra_12_3_pf_boundary"
  ],
  "columnCount": 3
 }
