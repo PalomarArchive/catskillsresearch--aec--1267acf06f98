@@ -8916,6 +8916,42 @@
   "tier": "T5",
   "tierName": "major"
  },
+ "infra_12_3_act_zero": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Zero axes: empty boundary list; compare the two tops by pointed categoricity (aec.tex 4676).",
+  "score": 40,
+  "tier": "T2",
+  "tierName": "easy"
+ },
+ "infra_12_3_act_lower": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "No upper test: transport along the lower-top isomorphism e and strong inclusions (aec.tex 4694).",
+  "score": 45,
+  "tier": "T3",
+  "tierName": "medium"
+ },
+ "infra_12_3_act_upper": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Upper test present: split off k, failing lists (13), tree of branch worlds with boundary maps (14), leaf lifts, orbit count (aec.tex 4682-4720); split next.",
+  "score": 95,
+  "tier": "T5",
+  "tierName": "major"
+ },
  "infra_10_3_swap_code": {
   "features": {
    "hardDeclaredDeps": 0,
