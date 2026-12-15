@@ -108,7 +108,11 @@ not freshness against the named pieces of the arbitrary host `q.host`: a free li
 need not be a member of a basis chosen for its host beforehand (aec.tex 4332 "The basis partition
 witnesses the definition; it is not named in the system structure"). The type `p^X_s` is still
 presented by a realization fresh against the named pieces of `p.host` (Claim 11.10 makes every
-fresh realization have that type). -/
+fresh realization have that type). 
+
+**INTERPRETATION (Dec 15, levels).** The type and its free lift are hosted at the level of `X` and `V`
+(`p.ν = μ`, `q.ν = μ`): aec.tex 2773 "All objects and extensions in a displayed type are at one
+eligible level, unless a change of level is stated." Both callers supply `rfl`. -/
 abbrev FreeLiftFresh (T : Set Cardinal.{u}) (hT : Tail W.eligible T) : Prop :=
   ∀ μ (hμ : μ ∈ T) (X V : W.Object μ (Tail.mem hT hμ))
     (f : SystemArrow K S (W.asSystem _ X) (W.asSystem _ V))
@@ -119,6 +123,7 @@ abbrev FreeLiftFresh (T : Set Cardinal.{u}) (hT : Tail W.eligible T) : Prop :=
     (s : Finset (Fin n)) (hs : s ∈ L)
     (geoXV : GeometricArrow K (Gd.G X) (Gd.G V)) (geoXP : GeometricArrow K (Gd.G X) (Gd.G p.host))
     (geoVQ : GeometricArrow K (Gd.G V) (Gd.G q.host)),
+    p.ν = μ → q.ν = μ →
     geoXV.IsPointed (Gd.P X) (Gd.P V) → geoXP.IsPointed (Gd.P X) (Gd.P p.host) →
     geoVQ.IsPointed (Gd.P V) (Gd.P q.host) →
     General.IsTiedFree f p q e →

@@ -333,12 +333,13 @@ theorem claim_11_10 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
   infra_11_10_assemble K D hD hD0 hls0 hL
 theorem infra_11_11_assemble (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
     (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalUnbounded K] {n : ℕ}
-    {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) :
+    {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+    (hT5 : ∃ T5 : Set Cardinal.{u}, EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass W.eligible T ∧ ∃ hT : Tail W.eligible T,
       FreeLiftFresh K S W Gd T hT ∧
       FiniteFreshProduct K S W Gd T hT ∧
       BoundedFreshHull K S W Gd T hT := by
-  exact infra_11_11_remaining K S W hpack Gd hD hls0
+  exact infra_11_11_remaining K S W hpack Gd hD hls0 hT5
 /-- **Claim 11.11** (Free lifts preserve freshness). The free lift of the fresh singleton type
 at an active label, along an arrow `X → V`, is fresh over `V`. A finite jointly fresh tuple
 has the product of those singleton types. A bounded jointly fresh list has one type, fixed by
@@ -354,23 +355,29 @@ pointed geometric systems by the scheme's faces, arrows the pointed geometric ar
 11.7, Claim 11.10 at its levels), as in the paper (aec.tex 4482 "Refine the levels using
 Proposition 11.7 ... The rest of the proof is given in four claims"; 4504 "the unique fresh
 singleton type given by the claim"). It was stated for an arbitrary working scheme with arbitrary
-face bijections, where the uniqueness of fresh singleton types has no source. -/
+face bijections, where the uniqueness of fresh singleton types has no source. 
+
+**INTERPRETATION (Dec 15).** Takes `hT5`, an eligible subclass of the levels, as `claim_11_10`
+does: aec.tex 2773 "We retain the eligible-subclass hypothesis of Convention 5.3"; without it no
+eligible subclass exists. -/
 theorem claim_11_11 (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
     (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalUnbounded K] {n : ℕ}
-    {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) :
+    {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+    (hT5 : ∃ T5 : Set Cardinal.{u}, EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass W.eligible T ∧ ∃ hT : Tail W.eligible T,
       FreeLiftFresh K S W Gd T hT ∧
       FiniteFreshProduct K S W Gd T hT ∧
       BoundedFreshHull K S W Gd T hT :=
-  infra_11_11_assemble K S W hpack Gd hD hls0
+  infra_11_11_assemble K S W hpack Gd hD hls0 hT5
 theorem infra_11_12_assemble (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
     (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalUnbounded K] {n : ℕ}
     {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L)
-    (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) :
+    (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+    (hT5 : ∃ T5 : Set Cardinal.{u}, EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass W.eligible T ∧ ∃ hT : Tail W.eligible T,
       FiniteRankCost K S W Gd T hT ∧ BoundedRankCost K S W Gd T hT ∧
         ChosenRankCost K S W Gd T hT := by
-  exact infra_11_12_remaining K S W hpack Gd hD hls0
+  exact infra_11_12_remaining K S W hpack Gd hD hls0 hT5
 /-- **Claim 11.12** (Bounded rank cost and chosen coordinates). Let `X → Y` be an arrow. A finite
 tuple `d` of `Y` is contained in a subextension `X → U → Y` whose complementary pieces are finite;
 for a bounded `d` their total size is at most `max(|d|, ℵ₀)`; if a complementary partition of
@@ -383,22 +390,28 @@ subclass of refined levels, for scheme objects and arrows with their pointed fac
 (`FiniteRankCost`, `BoundedRankCost`, `ChosenRankCost`, `AEC/Section11/Claim1112.lean`). The
 subextension `X → U → Y` is one of scheme arrows whose faces are pointed and `U → Y` reflects the
 chosen pieces (`GLSubextension`). The former statement quantified over all levels above a
-threshold with only `GLCategoricalAt`, not over the levels of `G_L`. -/
+threshold with only `GLCategoricalAt`, not over the levels of `G_L`. 
+
+**INTERPRETATION (Dec 15).** Takes `hT5`, an eligible subclass of the levels, as `claim_11_10`
+does: aec.tex 2773 "We retain the eligible-subclass hypothesis of Convention 5.3"; without it no
+eligible subclass exists. -/
 theorem claim_11_12 (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
     (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalUnbounded K] {n : ℕ}
     {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L)
-    (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) :
+    (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+    (hT5 : ∃ T5 : Set Cardinal.{u}, EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass W.eligible T ∧ ∃ hT : Tail W.eligible T,
       FiniteRankCost K S W Gd T hT ∧ BoundedRankCost K S W Gd T hT ∧
         ChosenRankCost K S W Gd T hT :=
-  infra_11_12_assemble K S W hpack Gd hD hls0
+  infra_11_12_assemble K S W hpack Gd hD hls0 hT5
 theorem infra_11_13_assemble (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
     (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalUnbounded K] {n : ℕ}
     {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L)
-    (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) :
+    (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
+    (hT5 : ∃ T5 : Set Cardinal.{u}, EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass W.eligible T ∧ ∃ hT : Tail W.eligible T,
       ComplementsAllDominated K S W Gd T hT ∧ ComplementsEmbed K S W Gd T hT := by
-  exact infra_11_13_remaining K S W hpack Gd hD hD0 hls0
+  exact infra_11_13_remaining K S W hpack Gd hD hD0 hls0 hT5
 /-- **Claim 11.13** (Primeness over bounded complementary pieces). If `X → U` has a bounded list
 `b` enumerating all its complementary pieces, then `U` is all-dominated over `X + b`. It embeds
 over `X` into any extension realizing a prescribed matching of these coordinates.
@@ -412,14 +425,19 @@ bijections `SchemeFace`, and its embedding clause asked for a piece-preserving `
 `U → Y`; the paper's embedding is an arrow of `G_L` ("embeds over X", Definition 11.1 arrows,
 4338, partitions not named), here a permitted scheme arrow. The enumeration lists each
 complementary coordinate once (`EnumeratesComplements`). The former statement for arbitrary
-geometric systems was false (`AEC.Audit.claim_11_13_false`). -/
+geometric systems was false (`AEC.Audit.claim_11_13_false`). 
+
+**INTERPRETATION (Dec 15).** Takes `hT5`, an eligible subclass of the levels, as `claim_11_10`
+does: aec.tex 2773 "We retain the eligible-subclass hypothesis of Convention 5.3"; without it no
+eligible subclass exists. -/
 theorem claim_11_13 (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
     (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalUnbounded K] {n : ℕ}
     {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L)
-    (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) :
+    (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
+    (hT5 : ∃ T5 : Set Cardinal.{u}, EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass W.eligible T ∧ ∃ hT : Tail W.eligible T,
       ComplementsAllDominated K S W Gd T hT ∧ ComplementsEmbed K S W Gd T hT :=
-  infra_11_13_assemble K S W hpack Gd hD hD0 hls0
+  infra_11_13_assemble K S W hpack Gd hD hD0 hls0 hT5
 
 end
 end AEC

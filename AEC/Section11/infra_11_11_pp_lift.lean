@@ -78,7 +78,7 @@ theorem infra_11_11_pp_lift (K : AbstractElementaryClass.{u}) (S : SystemShape.{
   -- the first assertion of Claim 11.11: the free lift is fresh over Y'
   obtain ⟨hvt, hsome⟩ := hfree μ hμ X Y' sf' hsf' _
     ⟨μ, hν, H', SystemArrow.comp incl k, W.comp _ _ hincl hk, idx,
-      fun i => ⟨(val i).1, k.onVertex (val i).1 (val i).2⟩⟩ eB (Equiv.refl _) s hs geo' geo geo''
+      fun i => ⟨(val i).1, k.onVertex (val i).1 (val i).2⟩⟩ eB (Equiv.refl _) s hs geo' geo geo'' rfl rfl
     hpt' hpt hpt'' htf' hface' hface hface'' ⟨(Gd.F Y).vertex.apply_symm_apply s, by
       refine cast (congrArg (JointlyFreshIndexed geo (fun _ : PUnit.{u+1} => s) (fun _ => hs))
         (funext fun _ => ?_)) hfa

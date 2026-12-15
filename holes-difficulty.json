@@ -8251,7 +8251,7 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "Lemma 6.9 support-copy and majority argument with a common index, diagram equality to structural isomorphism; to be split further.",
+  "reason": "Assembly: Lemma 6.9 (infra_69s_exists_seq), majority, greedy choice, push, iso of diagrams.",
   "score": 95,
   "tier": "T5",
   "tierName": "major"
@@ -8313,6 +8313,114 @@
   },
   "reason": "Pointwise face agreement and surjectivity of face equivalences.",
   "score": 30,
+  "tier": "T2",
+  "tierName": "easy"
+ },
+ "infra_11_11_fl_iso_of_diag": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "W.diagram_iso, structural_iso, permitted_iff; bijectivity through the face carriers.",
+  "score": 35,
+  "tier": "T2",
+  "tierName": "easy"
+ },
+ "infra_11_11_fl_majority": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "infra_610s_ta_move for Z0, IsTiedFree on Z0, few_exceptions on Z0, chain the diagram equalities.",
+  "score": 45,
+  "tier": "T3",
+  "tierName": "medium"
+ },
+ "infra_11_11_fl_value_diag": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "IsTiedFree on the empty query (isMove by diagram_preserved), restrict the joint to the tuple summand.",
+  "score": 40,
+  "tier": "T3",
+  "tierName": "medium"
+ },
+ "infra_11_11_fl_point_map": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "As hinP in infra_11_11_fl_iso_closure: pointIndep_map_iff on singletons.",
+  "score": 15,
+  "tier": "T2",
+  "tierName": "easy"
+ },
+ "infra_11_11_fl_closure_reflect": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Vertexwise bijective pointed map: independence iff, relative spans correspond; pull back the finite witness.",
+  "score": 40,
+  "tier": "T3",
+  "tierName": "medium"
+ },
+ "infra_11_11_fl_fresh_free": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Piece is a relative basis (infra_11_4_piece_relbasis); g[P(X_s)] lies in cl(g[H_s(X)] ∪ D_s(Y)); x is a piece element outside g[H_s(X)].",
+  "score": 55,
+  "tier": "T3",
+  "tierName": "medium"
+ },
+ "infra_11_11_fl_indep_insert": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Matroid contract by D_s: insert an element outside the closure of an independent set.",
+  "score": 40,
+  "tier": "T3",
+  "tierName": "medium"
+ },
+ "infra_11_11_fl_choose": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Induction on m with fl_indep_insert; countably many bad indices at each step, fewer than #I.",
+  "score": 45,
+  "tier": "T3",
+  "tierName": "medium"
+ },
+ "infra_11_11_fl_push_indep": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "infra_11_4_criterion_fwd for the pointed geometric arrow (pieces are witnessing partitions).",
+  "score": 35,
   "tier": "T2",
   "tierName": "easy"
  }

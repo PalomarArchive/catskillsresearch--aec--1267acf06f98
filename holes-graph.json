@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-15T06:01:53Z",
+ "updated": "2026-12-15T06:13:06Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 9,
+ "sorryCount": 18,
  "doneCount": 1819,
  "counts": {
   "open": 5,
@@ -11752,7 +11752,7 @@
      "statementTokens": null,
      "unfinishedBlockers": 0
     },
-    "reason": "Lemma 6.9 support-copy and majority argument with a common index, diagram equality to structural isomorphism; to be split further.",
+    "reason": "Assembly: Lemma 6.9 (infra_69s_exists_seq), majority, greedy choice, push, iso of diagrams.",
     "score": 95,
     "tier": "T5",
     "tierName": "major"

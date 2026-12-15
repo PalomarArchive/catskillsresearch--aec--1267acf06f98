@@ -25,16 +25,17 @@ open FirstOrder Cardinal
 
 theorem infra_11_11_free_lift (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
     (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalUnbounded K] {n : ℕ}
-    {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) :
+    {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+    (hT5 : ∃ T5 : Set Cardinal.{u}, EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass W.eligible T ∧ ∃ hT : Tail W.eligible T, FreeLiftFresh K S W Gd T hT := by
   -- assembly (REPAIR OF STUB DECOMPOSITION, Dec 15): the coordinate of the free lift is
   -- independent over cl(P(V_s) ∪ D_s(Y)) (infra_11_11_fl_indep, aec.tex 4650-4656), hence fresh
   -- for some extension of the pieces (infra_11_11_fl_some_of_indep, aec.tex 4608, Lemma 11.4).
-  obtain ⟨T, hTe, hT, hind⟩ := infra_11_11_fl_indep K S W Gd hpack hD hls0
+  obtain ⟨T, hTe, hT, hind⟩ := infra_11_11_fl_indep K S W Gd hpack hD hls0 hT5
   refine ⟨T, hTe, hT, ?_⟩
-  intro μ hμ X V f hf p q e ep s hs geoXV geoXP geoVQ h1 h2 h3 h4 h5 h6 h7 h8
+  intro μ hμ X V f hf p q e ep s hs geoXV geoXP geoVQ hpν hqν h1 h2 h3 h4 h5 h6 h7 h8
   obtain ⟨hvt, hx, hncl⟩ :=
-    hind μ hμ X V f hf p q e ep s hs geoXV geoXP geoVQ h1 h2 h3 h4 h5 h6 h7 h8
+    hind μ hμ X V f hf p q e ep s hs geoXV geoXP geoVQ hpν hqν h1 h2 h3 h4 h5 h6 h7 h8
   exact ⟨hvt, infra_11_11_fl_some_of_indep K hD hls0 (Gd.P V) (Gd.P q.host) geoVQ h3 s hs _ hx hncl⟩
 
 end

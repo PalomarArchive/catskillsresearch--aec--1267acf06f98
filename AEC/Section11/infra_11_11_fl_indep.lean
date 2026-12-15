@@ -39,6 +39,7 @@ abbrev FreeLiftIndep (T : Set Cardinal.{u}) (hT : Tail W.eligible T) : Prop :=
     (s : Finset (Fin n)) (hs : s ∈ L)
     (geoXV : GeometricArrow K (Gd.G X) (Gd.G V)) (geoXP : GeometricArrow K (Gd.G X) (Gd.G p.host))
     (geoVQ : GeometricArrow K (Gd.G V) (Gd.G q.host)),
+    p.ν = μ → q.ν = μ →
     geoXV.IsPointed (Gd.P X) (Gd.P V) → geoXP.IsPointed (Gd.P X) (Gd.P p.host) →
     geoVQ.IsPointed (Gd.P V) (Gd.P q.host) →
     General.IsTiedFree f p q e →
@@ -58,12 +59,13 @@ abbrev FreeLiftIndep (T : Set Cardinal.{u}) (hT : Tail W.eligible T) : Prop :=
           ((q.val (e (ep.symm PUnit.unit))).2)))
 
 theorem infra_11_11_fl_indep (hpack : IsWorkingPackage W) (hD : D.ProductAxioms)
-    (hls0 : ls K ≤ D.lam0) :
+    (hls0 : ls K ≤ D.lam0)
+    (hT5 : ∃ T5 : Set Cardinal.{u}, EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass W.eligible T ∧ ∃ hT : Tail W.eligible T, FreeLiftIndep K S W Gd T hT := by
-  obtain ⟨T, hTe, hT, hA⟩ := infra_11_11_fl_approx K S W Gd hpack hD hls0
+  obtain ⟨T, hTe, hT, hA⟩ := infra_11_11_fl_approx K S W Gd hpack hD hls0 hT5
   refine ⟨T, hTe, hT, ?_⟩
-  intro μ hμ X V f hf p q e ep s hs geoXV geoXP geoVQ h1 h2 h3 h4 h5 h6 h7 h8
-  obtain ⟨hvt, hP, hrest⟩ := hA μ hμ X V f hf p q e ep s hs geoXV geoXP geoVQ h1 h2 h3 h4 h5 h6 h7 h8
+  intro μ hμ X V f hf p q e ep s hs geoXV geoXP geoVQ hpν hqν h1 h2 h3 h4 h5 h6 h7 h8
+  obtain ⟨hvt, hP, hrest⟩ := hA μ hμ X V f hf p q e ep s hs geoXV geoXP geoVQ hpν hqν h1 h2 h3 h4 h5 h6 h7 h8
   refine ⟨hvt, hP, fun hcl => ?_⟩
   obtain ⟨j, c, hc, hcl'⟩ := infra_11_11_fl_finite_char geoVQ s _ hcl
   obtain ⟨a, hinj, hind, hE⟩ := hrest j c hc hcl'

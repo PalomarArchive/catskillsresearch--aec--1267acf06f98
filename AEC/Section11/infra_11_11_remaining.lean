@@ -26,12 +26,13 @@ open FirstOrder Cardinal
 /-- Remaining hole extracted from `infra_11_11_assemble`. -/
 theorem infra_11_11_remaining (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
     (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalUnbounded K] {n : ℕ}
-    {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) :
+    {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+    (hT5 : ∃ T5 : Set Cardinal.{u}, EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass W.eligible T ∧ ∃ hT : Tail W.eligible T,
       FreeLiftFresh K S W Gd T hT ∧
       FiniteFreshProduct K S W Gd T hT ∧
       BoundedFreshHull K S W Gd T hT := by
-  obtain ⟨T0, hTe0, hT0, hfree0⟩ := infra_11_11_free_lift K S W hpack Gd hD hls0
+  obtain ⟨T0, hTe0, hT0, hfree0⟩ := infra_11_11_free_lift K S W hpack Gd hD hls0 hT5
   obtain ⟨T, hsub0, hlift⟩ := infra_11_11_pp_levels W hpack T0 hTe0
   have hTe : EligibleSubclass W.eligible T := EligibleSubclass.trans hsub0 hTe0
   have hT : Tail W.eligible T := ⟨hTe.1, hTe.2.1⟩
