@@ -7,7 +7,7 @@ public import AEC.Section11.infra_11_4_criterion_fwd
 - source: aec.tex:4454
 - step: a pointed geometric arrow carries a finite set independent over D_s to one independent over D_s.
 - excerpt: aec.tex 4454 "Since X → V is an arrow, this tuple remains independent modulo D_s(V)."; 4338 "each finite tuple from P(X_t) independent over D_t(X) remains independent over D_t(Y)"
-- note: stub (Dec 15), REPAIR OF STUB DECOMPOSITION: split of `infra_11_11_fl_approx` (see HOLES-NOTES "infra_11_11_fl_approx split").
+- note: proved (Dec 15). Stub (Dec 15), REPAIR OF STUB DECOMPOSITION: split of `infra_11_11_fl_approx` (see HOLES-NOTES "infra_11_11_fl_approx split").
 -/
 
 @[expose] public section
@@ -28,7 +28,18 @@ theorem infra_11_11_fl_push_indep (K : AbstractElementaryClass.{u}) [Categorical
     (PV : V.IsPointed D) (g : GeometricArrow K X V) (hg : g.IsPointed PX PV)
     (s : Finset (Fin n)) (F : Set (X.vertex s).carrier) (hF : F.Finite) (h : X.IndepOver s F) :
     V.IndepOver s (g.onVertex s '' F) := by
-  sorry
+  have hX : X.LargeVertices D := fun t => by
+    rw [← D.card_eq]; exact Cardinal.mk_le_of_injective (PX.copy t).injective
+  have hV : V.LargeVertices D := fun t => by
+    rw [← D.card_eq]; exact Cardinal.mk_le_of_injective (PV.copy t).injective
+  let e : PointedSystemEmb PX PV :=
+    { onVertex := g.onVertex
+      onVertex_strong := g.onVertex_strong
+      comm := g.comm
+      pointed := hg }
+  have harr : e.IsArrow :=
+    ⟨X.piece, V.piece, PX.piece_witnessing, PV.piece_witnessing, g.extends_piece⟩
+  exact infra_11_4_criterion_fwd K D hD hls0 X V PX PV hX hV e harr s F hF h
 
 end
 end AEC
