@@ -6192,3 +6192,28 @@ Assembly plan for `infra_12_6_above` (paper order 4756–4766):
 6. For a test q (#ι ≤ g σ' 0), r := q0 ∘ q: move its positions (Σ k, Fin) with p := positions of z lying in S (hmove); pos' k b; r' k := ⟨label, pos' k, mono from SameOrderDiagram⟩. Chain with `SameNaturalDiagram.trans` (different index orders allowed): (z, r) ~ (z, r') by `infra_12_6_ab_pattern_strip`; (z, r') ~ (z*, along incl ∘ r') from the realize output (`SameNaturalDiagram.relevel` to the subfamily α ⊕ ι → α ⊕ γ, then `SameNaturalDiagram.along` W → J and J' → J*, `SupportTerm.along_restrict`); (z*, along incl ∘ r') ~ (z*, along incl ∘ r) by `infra_12_6_ab_pattern` (symm).
 7. `infra_12_6_ab_extend` with t := along incl ∘ z, s := z*, converting with `sameNaturalDiagram_along_iff` (e := incl, e' := refl, `SupportTerm.along_refl`).
 * Proved the assembly `infra_12_6_above` (4756–4766), following the plan in the handoff above: levels; σ' = max σ ℵ₀ and χ = σ' + g(σ', 0); T* the positions of z*; S0 the supports of the retained old entries; S from `infra_12_6_ab_close`; W = S ∪ V and J' = J ∪ supp z* of cardinality µ; z from `infra_12_6_ab_realize` over all terms on S (bounded by `infra_12_6_ab_terms_card`), so retained entries keep their given representations; for a test of size ≤ g(σ', 0) the chain D(z, q) = D(z, q') = D(z*, q') = D(z*, q) (`infra_12_6_ab_pattern_strip`, the realization releveled to the moved query, `infra_12_6_ab_pattern`); then `infra_12_6_ab_extend`. Lemma 12.6 has no sorry left. No departure beyond the proof-route interpretations recorded at the split.
+
+### infra_14_3_step strength recheck and handoff (Dec 15, after f84cc3d9)
+
+Board at f84cc3d9: 1 sorry (`infra_14_3_step`, now open), 1995 done, 16 provisional, 0 problems. theorem_12_2, lemma_12_6, lemma_12_3, lemma_12_5 are sorryAx-free and done. theorem_1_2, theorem_1_3, theorem_14_3, corollary_14_4, theorem_14_5 and their assemblies are provisional, waiting only on `infra_14_3_step`.
+
+Strength recheck of `infra_14_3_step` (both directions), against aec.tex 5250 "Theorem 14.3 (Exact lifting at every larger cardinal). For every finite allowed shape and every monotone assignment (κ_s : s ∈ L) of cardinals at least γ, any prescribed boundary isomorphism between two systems with that assignment extends to an isomorphism of their tops." and 5252 "We induct on the cardinal κ = max_{s∈L} κ_s, proving the assertion simultaneously for all finite shapes and all assignments with that maximum. ... Suppose κ > γ and the assertion is known at every smaller maximum.":
+* induction hypothesis `ih`: every shape, every assignment ≥ γ with all κ_s < κ (= "known at every smaller maximum", simultaneous in the number of axes as 5272 requires: "since it is simultaneous in the number of axes and its maximum decreased") — matches, not stronger;
+* conclusion: every shape and assignment with max = κ (`_hmax`, `_hreach`), pointed systems and pointed h, conclusion `BoundaryExtendsToTop` — matches the theorem's conclusion for that maximum, not weaker;
+* `hγΔ`, `hγbasis`, `hγ0`, `hls0`: the section's standing choice of γ (5188 "above all fixed point and single-model thresholds"; already recorded as INTERPRETATION / REPAIR OF STUB DECOMPOSITION) and Lemma 14.2's inputs — no extra paper hypothesis.
+Verdict: matches; no restatement.
+
+Suggested smallest-stub split for `infra_14_3_step` (5254–5280), to be done before any fill:
+(a) inactive top: the prescribed map gives the conclusion (5254 "an inactive top equals a proper active vertex"; reuse the Theorem 12.2 inactive case);
+(b) the growing label set Q = {s : κ_s = κ} is upward closed (5266);
+(c) the enlarged shape L' = L ∪ {s ∪ {k} : s ∈ Q} on n+1 axes is admissible, and its assignment (old sizes, χ on new labels) is monotone, ≥ γ, with max < κ (5268);
+(d) initial stage: Lemma 14.2 on both sides at χ < κ, then ih gives f₀ (5262);
+(e) successor stage: Lemma 14.2 extension part (exactly χ new coordinates on Q, none elsewhere) (5264);
+(f) the two layers U_i → U_{i+1} as one system of shape L' with the boundary prescription f_i ∪ h_t, commuting on subfaces (5268–5270);
+(g) ih on L' gives f_{i+1} extending f_i and h_t (5270);
+(h) limit stage: componentwise unions are systems (strong submodels by the AEC union axiom, pieces independent by finite character, spanning), f_i = ⋃_{j<i} f_j (5272–5274);
+(i) cardinal bounds at proper stages: successor κ = τ⁺ (χ = τ), regular limit, singular (5276–5280);
+(j) equal piece sizes on the two sides at every stage (5282);
+(k) final union: cofinal enumeration segments give the original systems; ⋃ f_i is the top isomorphism (5284);
+(l) assembly (transfinite recursion on i < cf κ).
+Likely missing Lean infrastructure: adding an axis to a geometric system (two-layer system of shape L'), and unions of continuous chains of pointed geometric systems; check Section 11/12/13 for existing pieces (e.g. `ChainUnionAt`, `PlusBoundaryExt` in Section12/UpperTree.lean) before writing new ones.

@@ -2,7 +2,7 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-15T17:38:20Z\
+**Updated:** 2026-12-15T17:39:21Z\
 **`sorry` tokens in `AEC/`:** 1 · 1 open · 0 blocked · 0 idk · 1995 done + 16 provisional · 2012 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
@@ -16,23 +16,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-| Id | Was | Now |
-|---|---|---|
-| `infra_12_2_act_backward` | provisional | done |
-| `infra_12_2_act_forward` | provisional | done |
-| `infra_12_2_assemble` | provisional | done |
-| `infra_12_2_fw_realize` | provisional | done |
-| `infra_12_2_remaining` | provisional | done |
-| `infra_12_2_step` | provisional | done |
-| `infra_12_2_step_succ` | provisional | done |
-| `infra_12_2_succ_active` | provisional | done |
-| `infra_12_6_above` | open | done |
-| `infra_12_6_assemble` | provisional | done |
-| `infra_12_6_remaining` | provisional | done |
-| `infra_14_3_base` | provisional | done |
-| `infra_14_3_step` | blocked | open |
-| `lemma_12_6` | provisional | done |
-| `theorem_12_2` | provisional | done |
+_None._
 
 ## Open now
 
