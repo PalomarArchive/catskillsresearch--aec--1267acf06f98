@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-15T09:37:07Z\
-**`sorry` tokens in `AEC/`:** 7 · 5 open · 2 blocked · 0 idk · 1860 done + 32 provisional · 1899 nodes.
+**Updated:** 2026-12-15T09:39:56Z\
+**`sorry` tokens in `AEC/`:** 7 · 5 open · 2 blocked · 0 idk · 1860 done + 33 provisional · 1900 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,13 +18,13 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_10_3_sem_sublist` | open | done |
+| `infra_10_3_sem_perm` | open | provisional |
 
 ## Open now
 
 | Node | Kind | Label | File | Start here | Blocked by |
 |---|---|---|---|---|---|
-| `infra_10_3_sem_perm` | infra | Definition 10.3 (products of copies of p₀): product clause (perm): products are permutation invariant | `AEC/Section10/infra_10_3_sem_perm.lean` |  |  |
+| `infra_10_3_sem_perm_swap` | infra | Definition 10.3 (products of copies of p₀): binary symmetry of products inside a size-λ₀ section: the last two entries of a product of copies of p₀ may be exchanged (Proposition 6.12, "Binary products are symmetric") | `AEC/Section10/infra_10_3_sem_perm_swap.lean` |  |  |
 | `infra_12_2_succ_active` | infra | Theorem 12.2 (Exact geometric boundary lifting): Suppose the top is active and exact lifting is available on fewer axes: boundary union, tiled presentations, alternating forth and back matches, union | `AEC/Section12/infra_12_2_succ_active.lean` |  |  |
 | `infra_12_2_succ_inactive` | infra | Theorem 12.2 (Exact geometric boundary lifting): If the top label is inactive, the top vertex is the vertex at the largest active label u, a proper face, and the prescribed map at u gives the lift | `AEC/Section12/infra_12_2_succ_inactive.lean` |  |  |
 | `infra_12_3_above` | infra | Lem 12.3 above a threshold | `AEC/Section12/infra_12_3_above.lean` | Formalize the occurrence-tagged boundary-list conclusion before attempting the return-tree argument. |  |
@@ -1822,7 +1822,8 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_10_3_data` | infra | Definition 10.3 (products of copies of p₀): the minimal type of Proposition 10.2, whose realizations do not depend on the section: strong maps over M₀ preserve and reflect them |  |
 | done | `infra_10_3_sem_map_strong` | infra | Definition 10.3 (products of copies of p₀): product clause (map_strong): strong embeddings over M₀ preserve and reflect products |  |
 | done | `infra_10_3_sem_nodup` | infra | Definition 10.3 (products of copies of p₀): product clause (nodup): a product of copies of p₀ has distinct entries |  |
-| open | `infra_10_3_sem_perm` | infra | Definition 10.3 (products of copies of p₀): product clause (perm): products are permutation invariant |  |
+| provisional | `infra_10_3_sem_perm` | infra | Definition 10.3 (products of copies of p₀): product clause (perm): products are permutation invariant | `infra_10_3_sem_perm_swap` |
+| open | `infra_10_3_sem_perm_swap` | infra | Definition 10.3 (products of copies of p₀): binary symmetry of products inside a size-λ₀ section: the last two entries of a product of copies of p₀ may be exchanged (Proposition 6.12, "Binary products are symmetric") |  |
 | done | `infra_10_3_sem_step` | infra | Definition 10.3 (products of copies of p₀): product clause (step): a realization of p₀ outside a size-λ₀ section extends a product there |  |
 | done | `infra_10_3_sem_sublist` | infra | Definition 10.3 (products of copies of p₀): product clause (sublist): a sublist of a product is a product (coordinate projection) |  |
 | done | `infra_10_3_sem_tower` | infra | Definition 10.3 (products of copies of p₀): product clause (tower): a product xs ++ [x] in a size-λ₀ section is realized with x outside a size-λ₀ model holding M₀ and xs, inside an amalgam of size λ₀ |  |

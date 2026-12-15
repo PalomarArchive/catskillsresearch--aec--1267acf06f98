@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-15T09:37:07Z",
+ "updated": "2026-12-15T09:39:56Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 7,
  "doneCount": 1860,
  "counts": {
   "open": 5,
   "blocked": 2,
-  "provisional": 32,
+  "provisional": 33,
   "done": 1860,
   "idk": 0
  },
@@ -20,7 +20,7 @@
  "subgoalCounts": {
   "open": 5,
   "blocked": 2,
-  "provisional": 23,
+  "provisional": 24,
   "done": 1664,
   "idk": 0
  },
@@ -45,9 +45,9 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_10_3_sem_sublist",
+   "id": "infra_10_3_sem_perm",
    "from": "open",
-   "to": "done"
+   "to": "provisional"
   }
  ],
  "difficultyCounts": {
@@ -55,8 +55,8 @@
    "T1": 0,
    "T2": 0,
    "T3": 1,
-   "T4": 3,
-   "T5": 1
+   "T4": 2,
+   "T5": 2
   },
   "blocked": {
    "T1": 0,
@@ -6306,12 +6306,54 @@
    "label": "Definition 10.3 (products of copies of p₀): product clause (perm): products are permutation invariant",
    "section": 10,
    "file": "AEC/Section10/infra_10_3_sem_perm.lean",
-   "detail": "aec.tex 3963 \"Products are permutation invariant, so independence is a property of the underlying finite set.\"; 2688 (Proposition 6.12) \"Finite products associate, are permutation invariant, and commute with coordinate projections.\"",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 3963 \"Products are permutation invariant, so independence is a property of the underlying finite set.\"; 2688 (Proposition 6.12) \"Finite products associate, are permutation invariant, and commute with coordinate projections.\"",
+   "path": "main",
+   "status": "provisional",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Definition 10.3 (products of copies of p₀): product clause (perm): products are permutation invariant",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_10_3_sem_perm_swap"
+   ],
+   "blockers": [
+    "infra_10_3_sem_perm_swap"
+   ],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Permutation invariance of products of copies of p0 (Proposition 6.12 symmetry and Proposition 10.2 uniqueness).",
+    "score": 80,
+    "tier": "T4",
+    "tierName": "hard"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_10_3_sem_perm_swap",
+   "label": "Definition 10.3 (products of copies of p₀): binary symmetry of products inside a size-λ₀ section: the last two entries of a product of copies of p₀ may be exchanged (Proposition 6.12, \"Binary products are symmetric\")",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_3_sem_perm_swap.lean",
+   "detail": "aec.tex 3963 \"Products are permutation invariant, so independence is a property of the underlying finite set.\"; 2688 (Proposition 6.12) \"Binary products are symmetric, with the indicated permutation of coordinates. Finite products associate, are permutation invariant, and commute with coordinate projections.\"",
    "path": "main",
    "status": "open",
    "kind": "infra",
    "paperGoal": false,
-   "paper": "Definition 10.3 (products of copies of p₀): product clause (perm): products are permutation invariant",
+   "paper": "Definition 10.3 (products of copies of p₀): binary symmetry of products inside a size-λ₀ section: the last two entries of a product of copies of p₀ may be exchanged (Proposition 6.12, \"Binary products are symmetric\")",
    "sectionTitle": "Section 10",
    "verified": false,
    "sorryCount": 1,
@@ -6332,10 +6374,10 @@
      "statementTokens": null,
      "unfinishedBlockers": 0
     },
-    "reason": "Permutation invariance of products of copies of p0 (Proposition 6.12 symmetry and Proposition 10.2 uniqueness).",
-    "score": 80,
-    "tier": "T4",
-    "tierName": "hard"
+    "reason": "Binary symmetry of products of copies of p0 (Proposition 6.12 symmetry clause); needs a bridge from SemProductIn to the general-scheme IsProductTied at level lambda0.",
+    "score": 90,
+    "tier": "T5",
+    "tierName": "major"
    },
    "column": 1
   },
@@ -73389,6 +73431,11 @@
    "kind": "hard"
   },
   {
+   "from": "infra_10_3_sem_perm_swap",
+   "to": "infra_10_3_sem_perm",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -73579,7 +73626,7 @@
   }
  ],
  "frontier": [
-  "infra_10_3_sem_perm",
+  "infra_10_3_sem_perm_swap",
   "infra_12_2_succ_active",
   "infra_12_2_succ_inactive",
   "infra_12_3_above",

@@ -8819,5 +8819,17 @@
   "score": 25,
   "tier": "T2",
   "tierName": "easy"
+ },
+ "infra_10_3_sem_perm_swap": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Binary symmetry of products of copies of p0 (Proposition 6.12 symmetry clause); needs a bridge from SemProductIn to the general-scheme IsProductTied at level lambda0.",
+  "score": 90,
+  "tier": "T5",
+  "tierName": "major"
  }
 }
