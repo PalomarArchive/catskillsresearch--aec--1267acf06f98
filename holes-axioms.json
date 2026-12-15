@@ -2532,7 +2532,6 @@
   ],
   "infra_12_6_ab_shrink": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -8463,7 +8462,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T17:15:53Z",
+ "generated": "2026-12-15T17:18:25Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",

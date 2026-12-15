@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-15T17:15:54Z\
-**`sorry` tokens in `AEC/`:** 9 · 6 open · 3 blocked · 0 idk · 1973 done + 29 provisional · 2011 nodes.
+**Updated:** 2026-12-15T17:18:26Z\
+**`sorry` tokens in `AEC/`:** 8 · 5 open · 3 blocked · 0 idk · 1974 done + 29 provisional · 2011 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_12_6_ab_side` | open | done |
+| `infra_12_6_ab_shrink` | open | done |
 
 ## Open now
 
@@ -29,7 +29,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_12_6_ab_levels` | infra | Lemma 12.6 (Realization using an unoccupied strip): the sufficiently closed levels: an eligible class of μ above ls K, categorical, closed under the diagram threshold t, under 2^λ (strong limit), and under the testing bound g | `AEC/Section12/infra_12_6_ab_levels.lean` |  |  |
 | `infra_12_6_ab_pattern` | infra | Lemma 12.6 (Realization using an unoccupied strip): moving query positions while keeping every comparison with the positions of a fixed tuple and among themselves gives the same natural diagram jointly with that tuple | `AEC/Section12/infra_12_6_ab_pattern.lean` |  |  |
 | `infra_12_6_ab_realize` | infra | Lemma 12.6 (Realization using an unoccupied strip): realization inside a presentation of cardinality µ: z* is matched, jointly with a bounded list of terms on A, by a tuple of E(A), when E(A) and E(B) ⊇ E(A) both have the categoricity cardinality µ; entries equal to list terms are retained | `AEC/Section12/infra_12_6_ab_realize.lean` |  |  |
-| `infra_12_6_ab_shrink` | infra | Lemma 12.6 (Realization using an unoccupied strip): J together with the supports of z* has cardinality µ | `AEC/Section12/infra_12_6_ab_shrink.lean` |  |  |
 
 ## Blocked (IDK)
 
@@ -2264,9 +2263,9 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | open | `infra_12_6_ab_pattern` | infra | Lemma 12.6 (Realization using an unoccupied strip): moving query positions while keeping every comparison with the positions of a fixed tuple and among themselves gives the same natural diagram jointly with that tuple |  |
 | blocked | `infra_12_6_ab_pattern_strip` | infra | Lemma 12.6 (Realization using an unoccupied strip): for z with positions in S ∪ V, a query moved outside V keeping its comparisons with the positions of z in S and its side of V has the same natural diagram jointly with z | `infra_12_6_ab_pattern` |
 | open | `infra_12_6_ab_realize` | infra | Lemma 12.6 (Realization using an unoccupied strip): realization inside a presentation of cardinality µ: z* is matched, jointly with a bounded list of terms on A, by a tuple of E(A), when E(A) and E(B) ⊇ E(A) both have the categoricity cardinality µ; entries equal to list terms are retained |  |
-| open | `infra_12_6_ab_shrink` | infra | Lemma 12.6 (Realization using an unoccupied strip): J together with the supports of z* has cardinality µ |  |
+| done | `infra_12_6_ab_shrink` | infra | Lemma 12.6 (Realization using an unoccupied strip): J together with the supports of z* has cardinality µ |  |
 | done | `infra_12_6_ab_side` | infra | Lemma 12.6 (Realization using an unoccupied strip): a position outside the convex strip V lies on one side of all of V |  |
-| blocked | `infra_12_6_above` | infra | Lem 12.6 above a threshold | `infra_12_6_ab_close`, `infra_12_6_ab_extend`, `infra_12_6_ab_levels`, `infra_12_6_ab_pattern_strip`, `infra_12_6_ab_realize`, `infra_12_6_ab_shrink` |
+| blocked | `infra_12_6_above` | infra | Lem 12.6 above a threshold | `infra_12_6_ab_close`, `infra_12_6_ab_extend`, `infra_12_6_ab_levels`, `infra_12_6_ab_pattern_strip`, `infra_12_6_ab_realize` |
 | provisional | `infra_12_6_assemble` | infra | lemma_12_6 assemble | `infra_12_6_remaining` |
 | provisional | `infra_12_6_remaining` | infra | infra_12_6_remaining: remaining hole upstream of infra_12_6_assemble | `infra_12_6_above` |
 | done | `lemma_12_3` | goal | Lem 12.3 |  |
