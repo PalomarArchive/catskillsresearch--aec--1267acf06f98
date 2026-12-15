@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T16:36:41Z",
+ "updated": "2026-12-15T16:38:43Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 15,
- "doneCount": 1951,
+ "sorryCount": 14,
+ "doneCount": 1952,
  "counts": {
-  "open": 8,
+  "open": 7,
   "blocked": 7,
   "provisional": 37,
-  "done": 1951,
+  "done": 1952,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 8,
+  "open": 7,
   "blocked": 7,
   "provisional": 28,
-  "done": 1755,
+  "done": 1756,
   "idk": 0
  },
  "legend": {
@@ -45,20 +45,15 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_5_exc_card",
+   "id": "infra_12_5_frozen_iff",
    "from": "open",
    "to": "done"
-  },
-  {
-   "id": "infra_12_5_freeze_card",
-   "from": "blocked",
-   "to": "open"
   }
  ],
  "difficultyCounts": {
   "open": {
    "T1": 1,
-   "T2": 5,
+   "T2": 4,
    "T3": 2,
    "T4": 0,
    "T5": 0
@@ -20687,17 +20682,17 @@
    "file": "AEC/Section12/infra_12_5_frozen_iff.lean",
    "detail": "aec.tex 4738 \"Call an old fiber exceptional if it contains a position of T\"; 4740 \"Freeze the entire initial order J₀, every rational position of every exceptional fiber, and all positions of T.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 12.5 (Testing on rationally tiled parameter orders): an old position lies in F exactly when it lies in J₀ or in an exceptional fibre (a fibre containing a position of S is exceptional)",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
+    "Classical.choice",
     "Quot.sound"
    ],
    "declKind": "theorem",
@@ -20968,8 +20963,7 @@
     "infra_12_5_frozen_iff"
    ],
    "blockers": [
-    "infra_12_5_exc_cut",
-    "infra_12_5_frozen_iff"
+    "infra_12_5_exc_cut"
    ],
    "difficulty": {
     "features": {
@@ -78133,7 +78127,6 @@
  "frontier": [
   "infra_12_5_embed",
   "infra_12_5_exc_cut",
-  "infra_12_5_frozen_iff",
   "infra_12_5_witness"
  ],
  "columnCount": 4

@@ -2459,7 +2459,7 @@
   ],
   "infra_12_5_frozen_iff": [
    "propext",
-   "sorryAx",
+   "Classical.choice",
    "Quot.sound"
   ],
   "infra_12_5_query_in": [
@@ -8433,7 +8433,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T16:36:41Z",
+ "generated": "2026-12-15T16:38:42Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",
