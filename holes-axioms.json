@@ -2079,7 +2079,6 @@
   ],
   "infra_12_3_ret_transport": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -8079,7 +8078,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T12:06:24Z",
+ "generated": "2026-12-15T12:09:25Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",

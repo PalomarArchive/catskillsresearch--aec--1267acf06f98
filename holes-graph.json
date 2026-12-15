@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T12:06:27Z",
+ "updated": "2026-12-15T12:09:25Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 9,
- "doneCount": 1889,
+ "sorryCount": 8,
+ "doneCount": 1890,
  "counts": {
-  "open": 7,
+  "open": 6,
   "blocked": 2,
   "provisional": 35,
-  "done": 1889,
+  "done": 1890,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 7,
+  "open": 6,
   "blocked": 2,
   "provisional": 26,
-  "done": 1693,
+  "done": 1694,
   "idk": 0
  },
  "legend": {
@@ -45,9 +45,9 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_3_up_return",
+   "id": "infra_12_3_ret_transport",
    "from": "open",
-   "to": "provisional"
+   "to": "done"
   }
  ],
  "difficultyCounts": {
@@ -55,7 +55,7 @@
    "T1": 0,
    "T2": 0,
    "T3": 0,
-   "T4": 2,
+   "T4": 1,
    "T5": 5
   },
   "blocked": {
@@ -17808,17 +17808,16 @@
    "file": "AEC/Section12/infra_12_3_ret_transport.lean",
    "detail": "aec.tex 4708 \"For each η ∈ i2, an isomorphism X⁻ ≃ C_η can be chosen to take f to f_η. Indeed arrows along the branch preserve its bounded diagram, and equality of bounded diagrams in the working scheme is implemented by an isomorphism. Transport the minus and plus extensions along this return isomorphism, using e on the plus base. They give children C_{η⌢0} and C_{η⌢1} over C_η, with opposite comparisons to f_η and with the given identification between their proper upper vertices.\"; 4360 \"Replacing H_s by any basis of the same flat over its lower span\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 12.3 (Joint boundary comparisons): (c2) transport of the children along the return isomorphism: precomposing the two child arrows with ψ : C ≃ X (re-piecing each child by the exchanged pieces, Lemma 11.4) gives children of C for the copy g(f) of f, with the same tests, identification and opposite comparisons",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -18056,8 +18055,7 @@
     "infra_12_3_ret_transport"
    ],
    "blockers": [
-    "infra_12_3_ret_iso",
-    "infra_12_3_ret_transport"
+    "infra_12_3_ret_iso"
    ],
    "difficulty": {
     "features": {
@@ -75056,7 +75054,6 @@
  "frontier": [
   "infra_12_2_succ_active",
   "infra_12_3_ret_iso",
-  "infra_12_3_ret_transport",
   "infra_12_3_up_plus",
   "infra_12_3_up_separate",
   "infra_12_3_up_tree",

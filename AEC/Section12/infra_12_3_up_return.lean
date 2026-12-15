@@ -37,7 +37,7 @@ theorem infra_12_3_up_return (K : AbstractElementaryClass.{u}) [CategoricalUnbou
     ⟨subset_rfl, fun κ => ⟨κ, le_rfl, trivial⟩, ⟨fun _ _ _ => trivial⟩⟩
   refine ⟨Set.univ, hUniv, fun μ _ hμ α β X PX hX f ch0 hα C PC hC g hg => ?_⟩
   obtain ⟨ψ, hψb, hψf⟩ := infra_12_3_ret_iso hD hls0 W Gb hμ PX PC hX hC g hg f hα
-  exact infra_12_3_ret_transport K hD hls0 SD (W.eligible_infinite μ hμ) f ch0 g ψ hψb hψf
+  exact infra_12_3_ret_transport K hD hls0 SD (W.eligible_infinite μ hμ) hC f ch0 g ψ hψb hψf
 
 end
 end AEC
