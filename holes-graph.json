@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T13:44:56Z",
+ "updated": "2026-12-15T13:46:17Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 6,
- "doneCount": 1911,
+ "sorryCount": 5,
+ "doneCount": 1913,
  "counts": {
-  "open": 4,
+  "open": 3,
   "blocked": 2,
-  "provisional": 37,
-  "done": 1911,
+  "provisional": 36,
+  "done": 1913,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 4,
+  "open": 3,
   "blocked": 2,
-  "provisional": 28,
-  "done": 1715,
+  "provisional": 27,
+  "done": 1717,
   "idk": 0
  },
  "legend": {
@@ -45,7 +45,12 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_3_tree_succ_ref",
+   "id": "infra_12_3_tree_succ",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_12_3_tree_succ_children",
    "from": "open",
    "to": "done"
   }
@@ -53,7 +58,7 @@
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 1,
+   "T2": 0,
    "T3": 0,
    "T4": 2,
    "T5": 1
@@ -18439,9 +18444,9 @@
    "label": "Lemma 12.3 (Joint boundary comparisons): (t1) the successor level i+1 over a stage of strict height i+1: the reference step R_i → R_{i+1} is the minus child of the return transport over R_i (arrow from X⁻ = R_0); the two children of each C_η are the return transport over C_η (arrow from C_∅ = X⁻); their boundary maps onto ∂R_{i+1} come from the plus-child boundary extension; the upper test and the opposite comparisons are those of the children",
    "section": 12,
    "file": "AEC/Section12/infra_12_3_tree_succ.lean",
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 4706 \"Choose a reference step R_i → R_{i+1} of shape Q.\"; 4710 \"Use the return isomorphism ... to transport the two children ... over C_η\"; 4714 \"extend b_η ... to boundary maps of both children onto ∂R_{i+1}, under which the two copies of the test have the same image.\"",
+   "detail": "aec.tex 4706 \"Choose a reference step R_i → R_{i+1} of shape Q.\"; 4710 \"Use the return isomorphism ... to transport the two children ... over C_η\"; 4714 \"extend b_η ... to boundary maps of both children onto ∂R_{i+1}, under which the two copies of the test have the same image.\"",
    "path": "main",
-   "status": "provisional",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 12.3 (Joint boundary comparisons): (t1) the successor level i+1 over a stage of strict height i+1: the reference step R_i → R_{i+1} is the minus child of the return transport over R_i (arrow from X⁻ = R_0); the two children of each C_η are the return transport over C_η (arrow from C_∅ = X⁻); their boundary maps onto ∂R_{i+1} come from the plus-child boundary extension; the upper test and the opposite comparisons are those of the children",
@@ -18451,7 +18456,6 @@
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -18460,9 +18464,7 @@
     "infra_12_3_tree_succ_children",
     "infra_12_3_tree_succ_ref"
    ],
-   "blockers": [
-    "infra_12_3_tree_succ_children"
-   ],
+   "blockers": [],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -18484,17 +18486,16 @@
    "file": "AEC/Section12/infra_12_3_tree_succ_children.lean",
    "detail": "aec.tex 4710 \"For each η ∈ 2, an isomorphism X⁻ ≃ C_η can be chosen to take f to f_η. ... Transport the minus and plus extensions along this return isomorphism, using e on the plus base. They give children ... over C_η, with opposite comparisons to f_η and with the given identification between their proper upper vertices.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 12.3 (Joint boundary comparisons): (t1b) the two children of a branch world C_η at level i, for its copy f_η of f: the return transport over C_η along the arrow X⁻ = C_∅ → C_η, which carries f to f_η",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -18619,8 +18620,7 @@
     "infra_12_3_tree_union"
    ],
    "blockers": [
-    "infra_12_3_tree_limit",
-    "infra_12_3_tree_succ"
+    "infra_12_3_tree_limit"
    ],
    "difficulty": {
     "features": {
@@ -75966,7 +75966,6 @@
  "frontier": [
   "infra_12_2_succ_active",
   "infra_12_3_tree_limit",
-  "infra_12_3_tree_succ_children",
   "infra_12_5_raw"
  ],
  "columnCount": 2

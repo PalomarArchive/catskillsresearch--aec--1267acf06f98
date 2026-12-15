@@ -28,7 +28,23 @@ theorem infra_12_3_tree_succ_children (K : AbstractElementaryClass.{u}) (D : Min
     {ℓ : Ordinal.{u}} (T : StrictTree K D SD L Q μ ℓ β X PX f) (i : Ordinal.{u}) (hi : i < ℓ)
     (η : Set.Iio i → Bool) :
     Nonempty (BranchChildren D SD Q μ β (T.PC i hi η) (T.copyF i hi η)) := by
-  sorry
+  have key : ∀ (Z : GeometricSystem K m L) (PZ : Z.IsPointed D), Z = X → HEq PZ PX →
+      ∀ (cz : α → (Z.vertex Finset.univ).carrier), (∀ a, HEq (cz a) (f a)) →
+      ∀ {W : GeometricSystem K m L} {PW : W.IsPointed D} (g : GeometricArrow K Z W),
+      g.IsPointed PZ PW → ∃ g' : GeometricArrow K X W, g'.IsPointed PX PW ∧
+        ∀ a, g'.onVertex Finset.univ (f a) = g.onVertex Finset.univ (cz a) := by
+    rintro Z PZ rfl hP cz hc W PW g hg
+    obtain rfl := eq_of_heq hP
+    obtain rfl : cz = f := funext fun a => eq_of_heq (hc a)
+    exact ⟨g, hg, fun a => rfl⟩
+  have h0 : (0 : Ordinal.{u}) < ℓ := lt_of_le_of_lt (zero_le : (0 : Ordinal.{u}) ≤ i) hi
+  obtain ⟨g, hg, hgf⟩ := key _ _ (T.C_root h0 _) (T.PC_root h0 _) _ (T.copyF_root h0 _)
+    (T.incC (zero_le : (0 : Ordinal.{u}) ≤ i) hi η) (T.incC_pointed _ hi η)
+  have hn := hret (T.C i hi η) (T.PC i hi η) (T.C_uniform i hi η) g hg
+  have hfun : (fun a => g.onVertex Finset.univ (f a)) = T.copyF i hi η :=
+    funext fun a => (hgf a).trans (T.copyF_inc _ hi η a)
+  rw [hfun] at hn
+  exact hn
 
 end
 end AEC
