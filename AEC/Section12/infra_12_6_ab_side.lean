@@ -24,7 +24,14 @@ open FirstOrder Cardinal
 
 theorem infra_12_6_ab_side {J : Type u} [LinearOrder J] {V : Set J} (hV : V.OrdConnected)
     {x : J} (hx : x ∉ V) : (∀ w ∈ V, x < w) ∨ (∀ w ∈ V, w < x) := by
-  sorry
+  by_cases h₁ : ∀ w ∈ V, x < w
+  · exact Or.inl h₁
+  · refine Or.inr fun w₂ hw₂ => ?_
+    obtain ⟨w₁, hw₁, hlt⟩ : ∃ w₁ ∈ V, ¬ x < w₁ := by simpa using h₁
+    rcases lt_or_ge w₂ x with h | h
+    · exact h
+    · have h₁' : w₁ ≤ x := not_lt.mp hlt
+      exact absurd (hV.out hw₁ hw₂ ⟨h₁', h⟩) hx
 
 end
 end AEC
