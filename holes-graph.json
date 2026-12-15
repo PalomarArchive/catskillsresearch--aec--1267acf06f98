@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T18:01:07Z",
+ "updated": "2026-12-15T18:02:29Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 14,
- "doneCount": 1998,
+ "sorryCount": 13,
+ "doneCount": 1999,
  "counts": {
-  "open": 11,
+  "open": 10,
   "blocked": 3,
   "provisional": 17,
-  "done": 1998,
+  "done": 1999,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 11,
+  "open": 10,
   "blocked": 3,
   "provisional": 12,
-  "done": 1798,
+  "done": 1799,
   "idk": 0
  },
  "legend": {
@@ -46,7 +46,7 @@
  "statusChanges": [],
  "difficultyCounts": {
   "open": {
-   "T1": 2,
+   "T1": 1,
    "T2": 3,
    "T3": 4,
    "T4": 2,
@@ -22660,17 +22660,16 @@
    "file": "AEC/Section14/infra_14_3_st_init_assign.lean",
    "detail": "For the initial stage, choose χ < κ bounding γ, the retained pieces, and the sizes of the requested initial enumeration segments. Apply Lemma 14.2 on both sides. This gives systems with the same piece sizes and maximum below κ, whose proper-face maps are the restrictions of the given prescription.",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 14.3 (Exact lifting at every larger cardinal): This gives systems with the same piece sizes and maximum below κ",
    "sectionTitle": "Section 14",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -22719,8 +22718,7 @@
     "infra_14_3_st_restrict"
    ],
    "blockers": [
-    "infra_14_3_st_cubes",
-    "infra_14_3_st_init_assign"
+    "infra_14_3_st_cubes"
    ],
    "column": 2,
    "difficulty": {
@@ -79179,7 +79177,6 @@
   "infra_14_3_st_ext_assign",
   "infra_14_3_st_final",
   "infra_14_3_st_glue",
-  "infra_14_3_st_init_assign",
   "infra_14_3_st_layer_bdry",
   "infra_14_3_st_succ_cubes",
   "infra_14_3_st_upclosed"

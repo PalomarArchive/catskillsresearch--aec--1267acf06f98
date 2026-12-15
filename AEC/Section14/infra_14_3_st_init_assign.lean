@@ -29,7 +29,32 @@ theorem infra_14_3_st_init_assign {n : ℕ} {L : Set (Finset (Fin n))} {γ κ χ
       (∀ s, s ∈ L → A.kappa s < κ → A0.kappa s = A.kappa s) ∧
       (∀ s, s ∈ L → A.kappa s = κ → A0.kappa s = χ) ∧
       ∀ s, s ∈ L → A0.kappa s < κ := by
-  sorry
+  classical
+  refine ⟨{ kappa := fun s => if A.kappa s < κ then A.kappa s else χ
+            lower := fun s hs => ?_
+            mono := fun s t hs ht hst => ?_ }, ?_, ?_, ?_⟩
+  · show γ ≤ (if A.kappa s < κ then A.kappa s else χ)
+    split_ifs
+    · exact A.lower s hs
+    · exact hχ
+  · show (if A.kappa s < κ then A.kappa s else χ) ≤ (if A.kappa t < κ then A.kappa t else χ)
+    have hm := A.mono s t hs ht hst
+    split_ifs with h1 h2 h2
+    · exact hm
+    · exact hsmall s hs h1
+    · exact absurd (hm.trans_lt h2) h1
+    · exact le_rfl
+  · intro s hs h1
+    show (if A.kappa s < κ then A.kappa s else χ) = A.kappa s
+    exact ite_eq_left h1
+  · intro s hs h1
+    show (if A.kappa s < κ then A.kappa s else χ) = χ
+    exact ite_eq_right (by rw [h1]; exact lt_irrefl κ)
+  · intro s hs
+    show (if A.kappa s < κ then A.kappa s else χ) < κ
+    split_ifs with h1
+    · exact h1
+    · exact hχκ
 
 end
 end AEC
