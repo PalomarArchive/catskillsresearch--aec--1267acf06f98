@@ -5712,3 +5712,7 @@ Fix (scripts only; statusChanges untouched):
 - The first real run also registered three proved theorems whose files have headers but were never on the board: infra_84_questioned_C_factor_general, infra_84_questioned_bounded_separation_general (Section 8) and infra_9_5_base_iso (Section 9). All three are sorry-free and show done.
 - Still by hand: difficulty entries (holes-difficulty.json is a separate heuristic input). Header files declaring defs not on the board: NaturalPresentationT, AxisDeletion, CubeChain (left as they are).
 
+
+### infra_11_12_fb_source_congr (stub, Dec 15)
+
+REPAIR OF STUB DECOMPOSITION: step (b) of the fb_congr plan is its own node, AEC/Section11/infra_11_12_fb_source_congr.lean: tied freeness of a lift depends only on the Galois type of the tuple it lifts (IsTiedFreeMixed f q' y e' and SameGaloisType q q' eq refl give IsTiedFreeMixed f q y (eq.trans e')). aec.tex 2688: "realize $ q^{B} $ in a further extension. The joint type of $ (x, y) $ over $ A $, denoted $ p \otimes q $, is independent of all choices." It reached the board through the header mechanism (no catalog hand edit).

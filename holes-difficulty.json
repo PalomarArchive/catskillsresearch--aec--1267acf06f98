@@ -8483,5 +8483,17 @@
   "score": 60,
   "tier": "T4",
   "tierName": "hard"
+ },
+ "infra_11_12_fb_source_congr": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Tied freeness transfers along a Galois-type equality of the source: infra_79s_tiedFreeMixed_left_congr with hD from infra_79s_diagramEq_of_sameGalois (as in infra_79s_tied_congr).",
+  "score": 25,
+  "tier": "T2",
+  "tierName": "easy"
  }
 }

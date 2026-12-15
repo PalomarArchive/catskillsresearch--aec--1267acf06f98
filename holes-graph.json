@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-15T06:58:48Z",
+ "updated": "2026-12-15T07:00:50Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 10,
+ "sorryCount": 11,
  "doneCount": 1843,
  "counts": {
   "open": 5,
-  "blocked": 5,
+  "blocked": 6,
   "provisional": 38,
   "done": 1843,
   "idk": 0
@@ -19,7 +19,7 @@
  },
  "subgoalCounts": {
   "open": 5,
-  "blocked": 5,
+  "blocked": 6,
   "provisional": 26,
   "done": 1650,
   "idk": 0
@@ -45,39 +45,24 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_12_finite_bound",
-   "from": "blocked",
-   "to": "provisional"
-  },
-  {
-   "id": "infra_84_questioned_C_factor_general",
+   "id": "infra_11_12_fb_congr",
    "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_84_questioned_bounded_separation_general",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_9_5_base_iso",
-   "from": "open",
-   "to": "done"
+   "to": "blocked"
   }
  ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 0,
+   "T2": 1,
    "T3": 0,
-   "T4": 5,
+   "T4": 4,
    "T5": 0
   },
   "blocked": {
    "T1": 0,
    "T2": 0,
    "T3": 0,
-   "T4": 4,
+   "T4": 5,
    "T5": 1
   },
   "idk": {
@@ -13318,9 +13303,9 @@
    "label": "Claim 11.12: tied products depend only on Galois types",
    "section": 11,
    "file": "AEC/Section11/infra_11_12_fb_congr.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "aec.tex 2688 'The joint type of (x, y) over A, denoted p (x) q, is independent of all choices.'",
+   "detail": "TRANSITIVE-BLOCKED on infra_11_12_fb_source_congr. aec.tex 2688 'The joint type of (x, y) over A, denoted p (x) q, is independent of all choices.'",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -13336,8 +13321,12 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "deps": [],
-   "blockers": [],
+   "deps": [
+    "infra_11_12_fb_source_congr"
+   ],
+   "blockers": [
+    "infra_11_12_fb_source_congr"
+   ],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -13350,7 +13339,7 @@
     "tier": "T4",
     "tierName": "hard"
    },
-   "column": 1
+   "column": 2
   },
   {
    "id": "infra_11_12_fb_contra",
@@ -13534,7 +13523,7 @@
     "tier": "T4",
     "tierName": "hard"
    },
-   "column": 1
+   "column": 2
   },
   {
    "id": "infra_11_12_fb_product",
@@ -13574,7 +13563,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 2,
+   "column": 3,
    "startStep": "Extract the witnessing chain and isolate a stage where a_n and d have the required product over X.",
    "difficulty": {
     "features": {
@@ -13588,6 +13577,44 @@
     "tier": "T4",
     "tierName": "hard"
    }
+  },
+  {
+   "id": "infra_11_12_fb_source_congr",
+   "label": "Claim 11.12: tied freeness of a lift depends only on the Galois type of the tuple it lifts: a lift of q' tied free over A is a tied free lift of every q with the same Galois type over A",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_12_fb_source_congr.lean",
+   "detail": "aec.tex 2688 \"realize $ q^{B} $ in a further extension. The joint type of $ (x, y) $ over $ A $, denoted $ p \\otimes q $, is independent of all choices.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Claim 11.12: tied freeness of a lift depends only on the Galois type of the tuple it lifts: a lift of q' tied free over A is a tied free lift of every q with the same Galois type over A",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Tied freeness transfers along a Galois-type equality of the source: infra_79s_tiedFreeMixed_left_congr with hD from infra_79s_diagramEq_of_sameGalois (as in infra_79s_tied_congr).",
+    "score": 25,
+    "tier": "T2",
+    "tierName": "easy"
+   },
+   "column": 1
   },
   {
    "id": "infra_11_12_fb_swap",
@@ -15655,7 +15682,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 3,
+   "column": 4,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -15993,7 +16020,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3,
+   "column": 4,
    "startStep": "State the boundary-diagram and inside-target extension substeps separately; start with the exact occurrence-tagged boundary invariant."
   },
   {
@@ -16034,7 +16061,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3,
+   "column": 4,
    "startStep": "Formalize the occurrence-tagged boundary-list conclusion before attempting the return-tree argument."
   },
   {
@@ -16527,7 +16554,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3,
+   "column": 4,
    "startStep": "Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound."
   },
   {
@@ -16650,7 +16677,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 4,
+   "column": 5,
    "startStep": "First prove a μ-sized convex strip can avoid the old tuple supports, then state realization over the outside layout."
   },
   {
@@ -17809,7 +17836,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 4
+   "column": 5
   },
   {
    "id": "infra_14_4_assemble",
@@ -18428,7 +18455,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 5
+   "column": 6
   },
   {
    "id": "infra_14_5_remaining",
@@ -72998,6 +73025,11 @@
    "kind": "hard"
   },
   {
+   "from": "infra_11_12_fb_source_congr",
+   "to": "infra_11_12_fb_congr",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -73188,8 +73220,7 @@
   }
  ],
  "frontier": [
-  "infra_11_12_fb_congr",
-  "infra_11_12_fb_local"
+  "infra_11_12_fb_source_congr"
  ],
- "columnCount": 5
+ "columnCount": 6
 }

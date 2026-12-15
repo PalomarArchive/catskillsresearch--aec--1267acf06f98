@@ -1506,6 +1506,12 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_11_12_fb_source_congr": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_11_12_fb_swap": [
    "propext",
    "Classical.choice",
@@ -7772,7 +7778,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T06:58:45Z",
+ "generated": "2026-12-15T07:00:48Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",
@@ -8074,6 +8080,7 @@
   "infra_11_12_fb_join": "theorem",
   "infra_11_12_fb_local": "theorem",
   "infra_11_12_fb_product": "theorem",
+  "infra_11_12_fb_source_congr": "theorem",
   "infra_11_12_fb_swap": "theorem",
   "infra_11_12_fh_dominated": "theorem",
   "infra_11_12_fh_faces": "theorem",

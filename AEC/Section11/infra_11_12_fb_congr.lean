@@ -1,6 +1,7 @@
 module
 
 public import AEC.Section11.Claim1112
+public import AEC.Section11.infra_11_12_fb_source_congr
 
 /-!
 - result: Claim 11.12, internal lemma
