@@ -1,0 +1,32 @@
+module
+
+public import AEC.Section10.SemProduct
+public import AEC.Section10.ResultsSupport
+
+/-!
+- result: Definition 10.3 (products of copies of p₀)
+- source: aec.tex:3963
+- step: product clause (nodup): a product of copies of p₀ has distinct entries.
+- excerpt: aec.tex 3961 "A finite ordered list of distinct points in $ P(M) $ is independent if its type over $ M\_0 $ ... is the product of the corresponding copies of $ p\_0 $."
+- note: REPAIR OF STUB DECOMPOSITION (Dec 15): one of the six product clauses of Definition 10.3 (`MinimalData.ProductAxioms`), proved for the products `MinimalData.SemProduct` built as in Proposition 6.12, so that Theorem 14.5 has minimal data with the product clauses (`infra_14_5_point_data`).
+-/
+
+@[expose] public section
+
+namespace AEC
+section
+
+universe u
+
+set_option linter.unusedVariables false
+
+open FirstOrder Cardinal
+
+theorem infra_10_3_sem_nodup (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+    (D : MinimalData K) (hD0 : D.LamClosed) :
+    ∀ (M : Model K.τ) (f : Language.Embedding K.τ D.M0.carrier M.carrier) (xs : List M.carrier),
+      D.SemProduct M f xs → xs.Nodup := by
+  sorry
+
+end
+end AEC

@@ -3,13 +3,21 @@ module
 public import AEC.Section14.ResultsSupport
 public import AEC.Section1.LoewenheimSkolem
 public import AEC.Section10.ResultsSupport
+public import AEC.Section10.Results
+public import AEC.Section10.SemProduct
+public import AEC.Section10.infra_10_3_sem_nodup
+public import AEC.Section10.infra_10_3_sem_perm
+public import AEC.Section10.infra_10_3_sem_sublist
+public import AEC.Section10.infra_10_3_sem_map_strong
+public import AEC.Section10.infra_10_3_sem_step
+public import AEC.Section10.infra_10_3_sem_tower
 
 /-!
 - result: Theorem 14.5 (Categoricity on a tail)
 - source: aec.tex:5298
 - step: Choose γ as above.
 - excerpt: aec.tex 5298 "Proof. All preceding constructions were made for this fixed AEC under the hypothesis of unbounded categoricity. Choose γ as above."; the minimal data is that of Proposition 10.2 at "a sufficiently closed single-model level λ₀", with the product clauses of Definition 10.3.
-- note: REPAIR OF STUB DECOMPOSITION (Dec 15): the choice of the minimal data in `infra_14_5_point`. Open: Proposition 10.2 (`infra_10_2_remaining`) supplies `D.LamClosed`, but nothing in the repo constructs `MinimalData.ProductAxioms` (the product clauses of Definition 10.3 are carried as a hypothesis everywhere), so the data with both is not yet available.
+- note: REPAIR OF STUB DECOMPOSITION (Dec 15): the choice of the minimal data in `infra_14_5_point`. Proposition 10.2 (`proposition_10_2`) supplies the level, `M₀`, `p₀` and `D.LamClosed`. The paper does not assume the product clauses: Definition 10.3 constructs the products ("A finite ordered list of distinct points in $ P(M) $ is independent if its type over $ M\_0 $, computed in such a section, is the product of the corresponding copies of $ p\_0 $", aec.tex 3961) and states their properties (3963). So the data is Proposition 10.2's with its products replaced by `MinimalData.SemProduct` (Definition 10.3, built as in Proposition 6.12), and the six clauses of `MinimalData.ProductAxioms` are the stubs `infra_10_3_sem_nodup`, `_perm`, `_sublist`, `_map_strong`, `_step`, `_tower` (Section 10). Its assembly is here.
 -/
 
 @[expose] public section
@@ -25,7 +33,15 @@ open FirstOrder Cardinal
 
 theorem infra_14_5_point_data (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] :
     ∃ D : MinimalData K, D.ProductAxioms ∧ D.LamClosed := by
-  sorry
+  obtain ⟨D, -, hD0⟩ := proposition_10_2 K
+  let D' : MinimalData K :=
+    { D with
+      productCopies := D.SemProduct
+      singleton := MinimalData.SemProduct.singleton_iff D
+      empty := fun M f => MinimalData.SemProduct.nil }
+  exact ⟨D', ⟨infra_10_3_sem_nodup K D hD0, infra_10_3_sem_perm K D hD0,
+    infra_10_3_sem_sublist K D hD0, infra_10_3_sem_map_strong K D hD0,
+    infra_10_3_sem_step K D hD0, infra_10_3_sem_tower K D hD0⟩, hD0⟩
 
 end
 end AEC

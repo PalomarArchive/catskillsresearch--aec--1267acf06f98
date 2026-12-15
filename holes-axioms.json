@@ -636,6 +636,42 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_10_3_sem_map_strong": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_10_3_sem_nodup": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_10_3_sem_perm": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_10_3_sem_step": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_10_3_sem_sublist": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_10_3_sem_tower": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_10_4_assemble": [
    "propext",
    "Classical.choice",
@@ -7847,7 +7883,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T09:04:27Z",
+ "generated": "2026-12-15T09:09:53Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",
@@ -7976,6 +8012,12 @@
   "infra_10_2_transport": "theorem",
   "infra_10_2_type": "theorem",
   "infra_10_2_union": "theorem",
+  "infra_10_3_sem_map_strong": "theorem",
+  "infra_10_3_sem_nodup": "theorem",
+  "infra_10_3_sem_perm": "theorem",
+  "infra_10_3_sem_step": "theorem",
+  "infra_10_3_sem_sublist": "theorem",
+  "infra_10_3_sem_tower": "theorem",
   "infra_10_4_assemble": "theorem",
   "infra_10_4_indep_to_omit": "theorem",
   "infra_10_4_omit_to_indep": "theorem",

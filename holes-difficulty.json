@@ -8687,5 +8687,77 @@
   "score": 40,
   "tier": "T3",
   "tierName": "medium"
+ },
+ "infra_10_3_sem_nodup": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Distinct entries: the new entry lies outside a model holding the earlier ones.",
+  "score": 25,
+  "tier": "T2",
+  "tierName": "easy"
+ },
+ "infra_10_3_sem_perm": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Permutation invariance of products of copies of p0 (Proposition 6.12 symmetry and Proposition 10.2 uniqueness).",
+  "score": 80,
+  "tier": "T4",
+  "tierName": "hard"
+ },
+ "infra_10_3_sem_sublist": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Products commute with coordinate projections (Proposition 6.12).",
+  "score": 75,
+  "tier": "T4",
+  "tierName": "hard"
+ },
+ "infra_10_3_sem_map_strong": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Strong maps over M0 preserve and reflect products (invariance of realizes and of the amalgam witness).",
+  "score": 70,
+  "tier": "T4",
+  "tierName": "hard"
+ },
+ "infra_10_3_sem_step": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Extension of a product by a realization outside a size-lambda0 section; from map_strong and the snoc constructor.",
+  "score": 35,
+  "tier": "T3",
+  "tierName": "medium"
+ },
+ "infra_10_3_sem_tower": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Shrink the amalgam witness of a product to size lambda0 (LS axiom).",
+  "score": 60,
+  "tier": "T3",
+  "tierName": "medium"
  }
 }

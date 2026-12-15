@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-15T09:04:28Z",
+ "updated": "2026-12-15T09:10:00Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 6,
+ "sorryCount": 11,
  "doneCount": 1852,
  "counts": {
-  "open": 4,
+  "open": 9,
   "blocked": 2,
-  "provisional": 30,
+  "provisional": 31,
   "done": 1852,
   "idk": 0
  },
@@ -18,9 +18,9 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 4,
+  "open": 9,
   "blocked": 2,
-  "provisional": 21,
+  "provisional": 22,
   "done": 1656,
   "idk": 0
  },
@@ -43,13 +43,19 @@
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed.",
   "Open tasks require a manually reviewed startStep and satisfied hard predecessors; difficulty scores only help choose among open tasks."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_14_5_point_data",
+   "from": "open",
+   "to": "provisional"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 0,
-   "T3": 0,
-   "T4": 4,
+   "T2": 1,
+   "T3": 2,
+   "T4": 6,
    "T5": 0
   },
   "blocked": {
@@ -6180,6 +6186,234 @@
    ],
    "idk": false,
    "column": 10
+  },
+  {
+   "id": "infra_10_3_sem_map_strong",
+   "label": "Definition 10.3 (products of copies of p₀): product clause (map_strong): strong embeddings over M₀ preserve and reflect products",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_3_sem_map_strong.lean",
+   "detail": "aec.tex 3963 \"The embeddings into that section preserve their types over $ M_{0}.$ ... Strong embeddings over $ M_{0}$ preserve and reflect both membership in P and finite independence.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Definition 10.3 (products of copies of p₀): product clause (map_strong): strong embeddings over M₀ preserve and reflect products",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Strong maps over M0 preserve and reflect products (invariance of realizes and of the amalgam witness).",
+    "score": 70,
+    "tier": "T4",
+    "tierName": "hard"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_10_3_sem_nodup",
+   "label": "Definition 10.3 (products of copies of p₀): product clause (nodup): a product of copies of p₀ has distinct entries",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_3_sem_nodup.lean",
+   "detail": "aec.tex 3961 \"A finite ordered list of distinct points in $ P(M) $ is independent if its type over $ M\\_0 $ ... is the product of the corresponding copies of $ p\\_0 $.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Definition 10.3 (products of copies of p₀): product clause (nodup): a product of copies of p₀ has distinct entries",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Distinct entries: the new entry lies outside a model holding the earlier ones.",
+    "score": 25,
+    "tier": "T2",
+    "tierName": "easy"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_10_3_sem_perm",
+   "label": "Definition 10.3 (products of copies of p₀): product clause (perm): products are permutation invariant",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_3_sem_perm.lean",
+   "detail": "aec.tex 3963 \"Products are permutation invariant, so independence is a property of the underlying finite set.\"; 2688 (Proposition 6.12) \"Finite products associate, are permutation invariant, and commute with coordinate projections.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Definition 10.3 (products of copies of p₀): product clause (perm): products are permutation invariant",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Permutation invariance of products of copies of p0 (Proposition 6.12 symmetry and Proposition 10.2 uniqueness).",
+    "score": 80,
+    "tier": "T4",
+    "tierName": "hard"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_10_3_sem_step",
+   "label": "Definition 10.3 (products of copies of p₀): product clause (step): a realization of p₀ outside a size-λ₀ section extends a product there",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_3_sem_step.lean",
+   "detail": "aec.tex 2688 (Proposition 6.12) \"realize $ p $ in an extension $ B \\ge A $ and then realize $ q^{B} $ in a further extension\"; 3941 (Proposition 10.2) \"there is exactly one nonalgebraic extension of $ p_{0}.$ This extension is its free lift.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Definition 10.3 (products of copies of p₀): product clause (step): a realization of p₀ outside a size-λ₀ section extends a product there",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Extension of a product by a realization outside a size-lambda0 section; from map_strong and the snoc constructor.",
+    "score": 35,
+    "tier": "T3",
+    "tierName": "medium"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_10_3_sem_sublist",
+   "label": "Definition 10.3 (products of copies of p₀): product clause (sublist): a sublist of a product is a product (coordinate projection)",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_3_sem_sublist.lean",
+   "detail": "aec.tex 2688 (Proposition 6.12) \"Finite products associate, are permutation invariant, and commute with coordinate projections.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Definition 10.3 (products of copies of p₀): product clause (sublist): a sublist of a product is a product (coordinate projection)",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Products commute with coordinate projections (Proposition 6.12).",
+    "score": 75,
+    "tier": "T4",
+    "tierName": "hard"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_10_3_sem_tower",
+   "label": "Definition 10.3 (products of copies of p₀): product clause (tower): a product xs ++ [x] in a size-λ₀ section is realized with x outside a size-λ₀ model holding M₀ and xs, inside an amalgam of size λ₀",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_3_sem_tower.lean",
+   "detail": "aec.tex 3967 \"an identification of two copies of that type is witnessed in an amalgam\"; 2688 (Proposition 6.12) \"realize $ p $ in an extension $ B \\ge A $ and then realize $ q^{B} $ in a further extension. The joint type of $ (x, y) $ over $ A $, denoted $ p \\otimes q $, is independent of all choices.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Definition 10.3 (products of copies of p₀): product clause (tower): a product xs ++ [x] in a size-λ₀ section is realized with x outside a size-λ₀ model holding M₀ and xs, inside an amalgam of size λ₀",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Shrink the amalgam witness of a product to size lambda0 (LS axiom).",
+    "score": 60,
+    "tier": "T3",
+    "tierName": "medium"
+   },
+   "column": 1
   },
   {
    "id": "infra_10_4_assemble",
@@ -18260,15 +18494,15 @@
    "label": "Theorem 14.5 (Categoricity on a tail): Choose γ as above",
    "section": 14,
    "file": "AEC/Section14/infra_14_5_point_data.lean",
-   "detail": "aec.tex 5298 \"Proof. All preceding constructions were made for this fixed AEC under the hypothesis of unbounded categoricity. Choose γ as above.\"; the minimal data is that of Proposition 10.2 at \"a sufficiently closed single-model level λ₀\", with the product clauses of Definition 10.3.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 5298 \"Proof. All preceding constructions were made for this fixed AEC under the hypothesis of unbounded categoricity. Choose γ as above.\"; the minimal data is that of Proposition 10.2 at \"a sufficiently closed single-model level λ₀\", with the product clauses of Definition 10.3.",
    "path": "main",
-   "status": "open",
+   "status": "provisional",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 14.5 (Categoricity on a tail): Choose γ as above",
    "sectionTitle": "Section 14",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
@@ -18277,8 +18511,22 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "deps": [],
-   "blockers": [],
+   "deps": [
+    "infra_10_3_sem_map_strong",
+    "infra_10_3_sem_nodup",
+    "infra_10_3_sem_perm",
+    "infra_10_3_sem_step",
+    "infra_10_3_sem_sublist",
+    "infra_10_3_sem_tower"
+   ],
+   "blockers": [
+    "infra_10_3_sem_map_strong",
+    "infra_10_3_sem_nodup",
+    "infra_10_3_sem_perm",
+    "infra_10_3_sem_step",
+    "infra_10_3_sem_sublist",
+    "infra_10_3_sem_tower"
+   ],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -72885,6 +73133,36 @@
    "kind": "hard"
   },
   {
+   "from": "infra_10_3_sem_map_strong",
+   "to": "infra_14_5_point_data",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_3_sem_nodup",
+   "to": "infra_14_5_point_data",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_3_sem_perm",
+   "to": "infra_14_5_point_data",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_3_sem_step",
+   "to": "infra_14_5_point_data",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_3_sem_sublist",
+   "to": "infra_14_5_point_data",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_3_sem_tower",
+   "to": "infra_14_5_point_data",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -73075,10 +73353,15 @@
   }
  ],
  "frontier": [
+  "infra_10_3_sem_map_strong",
+  "infra_10_3_sem_nodup",
+  "infra_10_3_sem_perm",
+  "infra_10_3_sem_step",
+  "infra_10_3_sem_sublist",
+  "infra_10_3_sem_tower",
   "infra_12_2_step_succ",
   "infra_12_3_above",
-  "infra_12_5_raw",
-  "infra_14_5_point_data"
+  "infra_12_5_raw"
  ],
  "columnCount": 2
 }
