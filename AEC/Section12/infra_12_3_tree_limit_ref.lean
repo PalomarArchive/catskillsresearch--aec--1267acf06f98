@@ -32,7 +32,13 @@ theorem infra_12_3_tree_limit_ref (K : AbstractElementaryClass.{u}) (D : Minimal
       (∀ k k' (h : k ≤ k') t x, (g k').onVertex t ((T.refInc h).onVertex t x) =
         (g k).onVertex t x) ∧
       ∀ t (y : (U.vertex t).carrier), ∃ k x, (g k).onVertex t x = y := by
-  sorry
+  have hℓ0 : (0 : Ordinal.{u}) < ℓ := pos_iff_ne_zero.2 hℓ.ne_bot
+  haveI : Nonempty ℓ.ToType := ⟨Ordinal.ToType.mk ⟨0, hℓ0⟩⟩
+  have hI : #ℓ.ToType < μ := by rw [Cardinal.mk_toType]; exact hcard
+  exact hlim ℓ.ToType hI T.refC T.refPC
+    (fun k => T.R_uniform _ _) (fun i j h => T.refInc h)
+    (fun i j h => T.incR_pointed _ _)
+    (fun i j k hij hjk t x => T.incR_comp (limIdx_le hij) (limIdx_le hjk) (limIdx_lt k) t x)
 
 end
 end AEC

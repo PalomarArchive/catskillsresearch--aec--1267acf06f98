@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T14:02:11Z",
+ "updated": "2026-12-15T14:03:31Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 5,
- "doneCount": 1916,
+ "sorryCount": 4,
+ "doneCount": 1924,
  "counts": {
-  "open": 3,
+  "open": 2,
   "blocked": 2,
-  "provisional": 37,
-  "done": 1916,
+  "provisional": 30,
+  "done": 1924,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 3,
+  "open": 2,
   "blocked": 2,
-  "provisional": 28,
-  "done": 1720,
+  "provisional": 21,
+  "done": 1728,
   "idk": 0
  },
  "legend": {
@@ -45,19 +45,49 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_3_tree_limit_branch",
-   "from": "open",
+   "id": "infra_12_3_above",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_12_3_act_upper",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_12_3_active",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_12_3_remaining",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_12_3_tree_limit",
+   "from": "provisional",
    "to": "done"
   },
   {
    "id": "infra_12_3_tree_limit_ref",
-   "from": "blocked",
-   "to": "open"
+   "from": "open",
+   "to": "done"
+  },
+  {
+   "id": "infra_12_3_tree_zorn",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_12_3_up_tree",
+   "from": "provisional",
+   "to": "done"
   }
  ],
  "difficultyCounts": {
   "open": {
-   "T1": 1,
+   "T1": 0,
    "T2": 0,
    "T3": 0,
    "T4": 1,
@@ -17242,9 +17272,9 @@
    "label": "Lem 12.3 above a threshold",
    "section": 12,
    "file": "AEC/Section12/infra_12_3_above.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Fewer-axis exact lifting makes a boundary isomorphism preserve bounded diagrams in the two tops.",
+   "detail": "Fewer-axis exact lifting makes a boundary isomorphism preserve bounded diagrams in the two tops.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -17253,9 +17283,7 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_12_3_active"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_12_3_active",
@@ -17264,7 +17292,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -17327,9 +17354,9 @@
    "label": "Lemma 12.3 (Joint boundary comparisons): upper test present: split off the last axis k (X⁻ → Y⁻, X⁺ → Y⁺, steps of shape Q in G_L on a), take failing lists (13) f from X⁻ and d⁻ from the proper upper vertices, build the binary tree of branch worlds and the reference chain with boundary maps (14), lift at the leaves by the induction hypothesis, and contradict the orbit bound of Lemma 6.1",
    "section": 12,
    "file": "AEC/Section12/infra_12_3_act_upper.lean",
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 4682 \"Write the axis set as a ∪ \\{k\\}, with k last and \\textbar a\\textbar{} = n - 1. Splitting off k writes the two systems as $X^{-} \\longrightarrow Y^{-}, X^{+} \\longrightarrow Y^{+}$ in the scheme $ G_{L}$ on a.\"; 4690 \"If joint comparison fails, choose bounded lists f from $ X^{-}$ and $ d^{-}$ from the proper vertices of $ Y^{-}$ witnessing failure\"; 4698 \"We construct a binary tree of branch worlds\"; 4720 \"Consequently the $ 2^{ϵ}$ lists $ j_{η} (f_{η}) $ lie in different orbits over A. This contradicts the bound χ.\"",
+   "detail": "aec.tex 4682 \"Write the axis set as a ∪ \\{k\\}, with k last and \\textbar a\\textbar{} = n - 1. Splitting off k writes the two systems as $X^{-} \\longrightarrow Y^{-}, X^{+} \\longrightarrow Y^{+}$ in the scheme $ G_{L}$ on a.\"; 4690 \"If joint comparison fails, choose bounded lists f from $ X^{-}$ and $ d^{-}$ from the proper vertices of $ Y^{-}$ witnessing failure\"; 4698 \"We construct a binary tree of branch worlds\"; 4720 \"Consequently the $ 2^{ϵ}$ lists $ j_{η} (f_{η}) $ lie in different orbits over A. This contradicts the bound χ.\"",
    "path": "main",
-   "status": "provisional",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 12.3 (Joint boundary comparisons): upper test present: split off the last axis k (X⁻ → Y⁻, X⁺ → Y⁺, steps of shape Q in G_L on a), take failing lists (13) f from X⁻ and d⁻ from the proper upper vertices, build the binary tree of branch worlds and the reference chain with boundary maps (14), lift at the leaves by the induction hypothesis, and contradict the orbit bound of Lemma 6.1",
@@ -17339,7 +17366,6 @@
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -17355,9 +17381,7 @@
     "infra_12_3_up_separate",
     "infra_12_3_up_tree"
    ],
-   "blockers": [
-    "infra_12_3_up_tree"
-   ],
+   "blockers": [],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -17414,9 +17438,9 @@
    "label": "Lemma 12.3 (Joint boundary comparisons): top label active: split off the last axis k, read both systems as steps of shape Q in G_L on a, and refute a failing comparison by the binary tree of branch worlds and the orbit bound of Lemma 6.1",
    "section": 12,
    "file": "AEC/Section12/infra_12_3_active.lean",
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 4680 \"We may assume the top label is active.\"; 4682 \"Write the axis set as a ∪ \\{k\\}, with k last and \\textbar a\\textbar{} = n - 1. Splitting off k writes the two systems as $X^{-} \\longrightarrow Y^{-}, X^{+} \\longrightarrow Y^{+}$ in the scheme $ G_{L}$ on a.\"; \"If joint comparison fails, choose bounded lists f from $ X^{-}$ and $ d^{-}$ from the proper vertices of $ Y^{-}$ witnessing failure\"; \"We construct a binary tree of branch worlds $ C_{η}$ in $ G_{L},$ for η ∈ ≤ϵ2, and a single increasing reference chain $ (R_{i}: i ≤$ ϵ)\"",
+   "detail": "aec.tex 4680 \"We may assume the top label is active.\"; 4682 \"Write the axis set as a ∪ \\{k\\}, with k last and \\textbar a\\textbar{} = n - 1. Splitting off k writes the two systems as $X^{-} \\longrightarrow Y^{-}, X^{+} \\longrightarrow Y^{+}$ in the scheme $ G_{L}$ on a.\"; \"If joint comparison fails, choose bounded lists f from $ X^{-}$ and $ d^{-}$ from the proper vertices of $ Y^{-}$ witnessing failure\"; \"We construct a binary tree of branch worlds $ C_{η}$ in $ G_{L},$ for η ∈ ≤ϵ2, and a single increasing reference chain $ (R_{i}: i ≤$ ϵ)\"",
    "path": "main",
-   "status": "provisional",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 12.3 (Joint boundary comparisons): top label active: split off the last axis k, read both systems as steps of shape Q in G_L on a, and refute a failing comparison by the binary tree of branch worlds and the orbit bound of Lemma 6.1",
@@ -17426,7 +17450,6 @@
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -17436,9 +17459,7 @@
     "infra_12_3_act_upper",
     "infra_12_3_act_zero"
    ],
-   "blockers": [
-    "infra_12_3_act_upper"
-   ],
+   "blockers": [],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -17475,12 +17496,10 @@
     "theorem_12_2"
    ],
    "blockers": [
-    "infra_12_3_remaining",
     "theorem_12_2"
    ],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -17955,9 +17974,9 @@
    "label": "infra_12_3_remaining: remaining hole upstream of infra_12_3_assemble",
    "section": 12,
    "file": "AEC/Section12/infra_12_3_remaining.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). §12.3 assemble residual; English steps not ported.",
+   "detail": "§12.3 assemble residual; English steps not ported.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -17966,9 +17985,7 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_12_3_above"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "difficulty": {
     "score": 50,
@@ -17988,7 +18005,6 @@
    "column": 1,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -18332,9 +18348,9 @@
    "label": "Lemma 12.3 (Joint boundary comparisons): (t2) a limit level ℓ (ℓ.card < µ) over a stage of strict height ℓ: unions along each branch and in the reference chain (the chain-union property over Iio ℓ), with the union of the boundary maps (well defined by commutation and injectivity, onto by the cover clause); no reference step or test is needed at a limit",
    "section": 12,
    "file": "AEC/Section12/infra_12_3_tree_limit.lean",
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 4716 \"At a limit level take unions along each branch and in the reference chain. The lower-dimensional working scheme has the chain and common-upper-bound properties, and these unions have size µ. The boundary maps also form unions. Thus the invariant persists.\"",
+   "detail": "aec.tex 4716 \"At a limit level take unions along each branch and in the reference chain. The lower-dimensional working scheme has the chain and common-upper-bound properties, and these unions have size µ. The boundary maps also form unions. Thus the invariant persists.\"",
    "path": "main",
-   "status": "provisional",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 12.3 (Joint boundary comparisons): (t2) a limit level ℓ (ℓ.card < µ) over a stage of strict height ℓ: unions along each branch and in the reference chain (the chain-union property over Iio ℓ), with the union of the boundary maps (well defined by commutation and injectivity, onto by the cover clause); no reference step or test is needed at a limit",
@@ -18344,7 +18360,6 @@
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -18352,9 +18367,7 @@
    "deps": [
     "infra_12_3_tree_limit_ref"
    ],
-   "blockers": [
-    "infra_12_3_tree_limit_ref"
-   ],
+   "blockers": [],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -18491,17 +18504,16 @@
    "file": "AEC/Section12/infra_12_3_tree_limit_ref.lean",
    "detail": "aec.tex 4716 \"At a limit i ≤ ϵ, take unions along each branch and in the reference chain. The lower-dimensional working scheme has the chain and common-upper-bound properties, and these unions have size µ. The coherent boundary maps have unions which are onto the reference boundary: each previous reference vertex was already the image of the corresponding branch vertex. Thus the invariant persists.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 12.3 (Joint boundary comparisons): (t2d) the union of the reference chain: the reference worlds R_i (i < ℓ, indexed by ℓ.ToType) with the coherent inclusions of the stage have a pointed uniform union (the chain-union property; fewer than μ levels since ℓ.card < µ)",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -18754,9 +18766,9 @@
    "label": "Lemma 12.3 (Joint boundary comparisons): (t3) the recursion: a stage of strict height succ ϵ exists, by Zorn's lemma on stages of strict heights in [1, succ ϵ] ordered by agreement (chains: unions; a maximal stage of height ℓ ≤ ϵ would extend by a successor or limit top level)",
    "section": 12,
    "file": "AEC/Section12/infra_12_3_tree_zorn.lean",
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 4706 \"Suppose the objects at level i have been constructed.\"; 4716 \"Thus the invariant persists.\"",
+   "detail": "aec.tex 4706 \"Suppose the objects at level i have been constructed.\"; 4716 \"Thus the invariant persists.\"",
    "path": "main",
-   "status": "provisional",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 12.3 (Joint boundary comparisons): (t3) the recursion: a stage of strict height succ ϵ exists, by Zorn's lemma on stages of strict heights in [1, succ ϵ] ordered by agreement (chains: unions; a maximal stage of height ℓ ≤ ϵ would extend by a successor or limit top level)",
@@ -18766,7 +18778,6 @@
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -18778,9 +18789,7 @@
     "infra_12_3_tree_succ",
     "infra_12_3_tree_union"
    ],
-   "blockers": [
-    "infra_12_3_tree_limit"
-   ],
+   "blockers": [],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -19112,9 +19121,9 @@
    "label": "Lemma 12.3 (Joint boundary comparisons): the tree of branch worlds and the reference chain of height ϵ < µ⁺ with invariant (14) and opposite comparisons at every splitting node, by transfinite recursion: the root X⁻, successor stages from the return transport and the plus-child boundary extension, limit stages from unions",
    "section": 12,
    "file": "AEC/Section12/infra_12_3_up_tree.lean",
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 4698 \"We construct a binary tree of branch worlds C_η in G_L, for η ∈ ≤ϵ2, and a single increasing reference chain (R_i: i ≤ ϵ) in that scheme.\"; 4706 \"Start with C_∅ = R_0 = X⁻ and the identity boundary map. Suppose the objects at level i have been constructed.\"; 4716 \"Thus the invariant persists. No assertion that a limit inclusion is itself a step of shape Q is needed. At its next successor stage a fresh step of that shape is available over the union by categoricity.\"",
+   "detail": "aec.tex 4698 \"We construct a binary tree of branch worlds C_η in G_L, for η ∈ ≤ϵ2, and a single increasing reference chain (R_i: i ≤ ϵ) in that scheme.\"; 4706 \"Start with C_∅ = R_0 = X⁻ and the identity boundary map. Suppose the objects at level i have been constructed.\"; 4716 \"Thus the invariant persists. No assertion that a limit inclusion is itself a step of shape Q is needed. At its next successor stage a fresh step of that shape is available over the union by categoricity.\"",
    "path": "main",
-   "status": "provisional",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 12.3 (Joint boundary comparisons): the tree of branch worlds and the reference chain of height ϵ < µ⁺ with invariant (14) and opposite comparisons at every splitting node, by transfinite recursion: the root X⁻, successor stages from the return transport and the plus-child boundary extension, limit stages from unions",
@@ -19124,7 +19133,6 @@
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -19133,9 +19141,7 @@
     "infra_12_3_tree_out",
     "infra_12_3_tree_zorn"
    ],
-   "blockers": [
-    "infra_12_3_tree_zorn"
-   ],
+   "blockers": [],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -58555,7 +58561,6 @@
    ],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -76144,7 +76149,6 @@
  ],
  "frontier": [
   "infra_12_2_succ_active",
-  "infra_12_3_tree_limit_ref",
   "infra_12_5_raw"
  ],
  "columnCount": 2
