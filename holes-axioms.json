@@ -1958,7 +1958,6 @@
   ],
   "infra_12_2_act_backward": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -1979,7 +1978,6 @@
   ],
   "infra_12_2_act_forward": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -2000,7 +1998,6 @@
   ],
   "infra_12_2_assemble": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -2036,7 +2033,6 @@
   ],
   "infra_12_2_fw_realize": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -2107,7 +2103,6 @@
   ],
   "infra_12_2_remaining": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -2128,13 +2123,11 @@
   ],
   "infra_12_2_step": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_12_2_step_succ": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -2145,7 +2138,6 @@
   ],
   "infra_12_2_succ_active": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -2541,19 +2533,16 @@
   ],
   "infra_12_6_above": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_12_6_assemble": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_12_6_remaining": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -2615,7 +2604,6 @@
   ],
   "infra_14_3_base": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7996,7 +7984,6 @@
   ],
   "lemma_12_6": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -8362,7 +8349,6 @@
   ],
   "theorem_12_2": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -8461,7 +8447,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T17:34:43Z",
+ "generated": "2026-12-15T17:38:19Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",

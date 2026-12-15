@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-15T17:34:44Z\
-**`sorry` tokens in `AEC/`:** 2 · 1 open · 1 blocked · 0 idk · 1981 done + 29 provisional · 2012 nodes.
+**Updated:** 2026-12-15T17:38:20Z\
+**`sorry` tokens in `AEC/`:** 1 · 1 open · 0 blocked · 0 idk · 1995 done + 16 provisional · 2012 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,13 +16,29 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-_None._
+| Id | Was | Now |
+|---|---|---|
+| `infra_12_2_act_backward` | provisional | done |
+| `infra_12_2_act_forward` | provisional | done |
+| `infra_12_2_assemble` | provisional | done |
+| `infra_12_2_fw_realize` | provisional | done |
+| `infra_12_2_remaining` | provisional | done |
+| `infra_12_2_step` | provisional | done |
+| `infra_12_2_step_succ` | provisional | done |
+| `infra_12_2_succ_active` | provisional | done |
+| `infra_12_6_above` | open | done |
+| `infra_12_6_assemble` | provisional | done |
+| `infra_12_6_remaining` | provisional | done |
+| `infra_14_3_base` | provisional | done |
+| `infra_14_3_step` | blocked | open |
+| `lemma_12_6` | provisional | done |
+| `theorem_12_2` | provisional | done |
 
 ## Open now
 
 | Node | Kind | Label | File | Start here | Blocked by |
 |---|---|---|---|---|---|
-| `infra_12_6_above` | infra | Lem 12.6 above a threshold | `AEC/Section12/infra_12_6_above.lean` | First prove a μ-sized convex strip can avoid the old tuple supports, then state realization over the outside layout. |  |
+| `infra_14_3_step` | infra | Thm 14.3 cardinal step | `AEC/Section14/infra_14_3_step.lean` |  |  |
 
 ## Blocked (IDK)
 
@@ -146,7 +162,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `lemma_11_5` | Thm 11.5 | `AEC/Section11/Results.lean` |  |
 | done | `lemma_12_3` | Lem 12.3 | `AEC/Section12/Results.lean` |  |
 | done | `lemma_12_5` | Lem 12.5 | `AEC/Section12/Results.lean` |  |
-| provisional | `lemma_12_6` | Lem 12.6 | `AEC/Section12/Results.lean` | `infra_12_6_assemble` |
+| done | `lemma_12_6` | Lem 12.6 | `AEC/Section12/Results.lean` |  |
 | done | `lemma_13_2` | Thm 13.2 | `AEC/Section13/Results.lean` |  |
 | done | `lemma_13_3` | Thm 13.3 | `AEC/Section13/Results.lean` |  |
 | done | `lemma_13_4` | Thm 13.4 | `AEC/Section13/Results.lean` |  |
@@ -220,7 +236,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `theorem_10_5` | Thm 10.5 | `AEC/Section10/Results.lean` |  |
 | done | `theorem_10_9` | Thm 10.9 | `AEC/Section10/Results.lean` |  |
 | done | `theorem_11_9` | Thm 11.9 | `AEC/Section11/Results.lean` |  |
-| provisional | `theorem_12_2` | Thm 12.2 | `AEC/Section12/Results.lean` | `infra_12_2_assemble` |
+| done | `theorem_12_2` | Thm 12.2 | `AEC/Section12/Results.lean` |  |
 | done | `theorem_13_5` | Thm 13.5 | `AEC/Section13/Results.lean` |  |
 | provisional | `theorem_14_3` | Thm 14.3 | `AEC/Section14/Results.lean` | `infra_14_3_assemble` |
 | provisional | `theorem_14_5` | Thm 14.5 | `AEC/Section14/Results.lean` | `infra_14_5_assemble` |
@@ -2145,22 +2161,22 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
 | done | `infra_12_2_act_atomic` | infra | Theorem 12.2 (Exact geometric boundary lifting): equal bounded K-diagrams preserve every atomic formula and its negation (equalities, function values, relations) on the matched tuples |  |
-| provisional | `infra_12_2_act_backward` | infra | Theorem 12.2 (Exact geometric boundary lifting): (f) backward step: a bounded match satisfying (15) extends to any requested bounded tuple of the target top; the forward step for the interchanged systems and h⁻¹ |  |
+| done | `infra_12_2_act_backward` | infra | Theorem 12.2 (Exact geometric boundary lifting): (f) backward step: a bounded match satisfying (15) extends to any requested bounded tuple of the target top; the forward step for the interchanged systems and h⁻¹ |  |
 | done | `infra_12_2_act_card` | infra | Theorem 12.2 (Exact geometric boundary lifting): the top of a pointed system uniform at a sufficiently closed level µ has cardinality µ |  |
 | done | `infra_12_2_act_chain` | infra | Theorem 12.2 (Exact geometric boundary lifting): (g) the alternating chain: at a level of countable cofinality, countable bounded exhaustions of both tops and alternating forward and backward steps give one matched family covering both tops, every finite part of which satisfies (15) |  |
 | done | `infra_12_2_act_fewer` | infra | Theorem 12.2 (Exact geometric boundary lifting): (a) the fewer-axis lifting classes, finitely many shapes, refined to one common eligible class |  |
-| provisional | `infra_12_2_act_forward` | infra | Theorem 12.2 (Exact geometric boundary lifting): (e) forward step: a bounded match satisfying (15) extends to any requested bounded tuple of the source top, by a tuple of the actual target top (tiled presentations with a top-only tile, Lemma 6.4's padded clause at the Lemma 12.5 bound, realization by Lemma 12.6 in an unoccupied convex substrip) | `infra_12_2_fw_realize` |
+| done | `infra_12_2_act_forward` | infra | Theorem 12.2 (Exact geometric boundary lifting): (e) forward step: a bounded match satisfying (15) extends to any requested bounded tuple of the source top, by a tuple of the actual target top (tiled presentations with a top-only tile, Lemma 6.4's padded clause at the Lemma 12.5 bound, realization by Lemma 12.6 in an unoccupied convex substrip) |  |
 | done | `infra_12_2_act_match_empty` | infra | Theorem 12.2 (Exact geometric boundary lifting): (d) the invariant (15) holds for the empty match, by Lemma 12.3 |  |
 | done | `infra_12_2_act_tclosed` | infra | Theorem 12.2 (Exact geometric boundary lifting): the levels closed under the stable-diagram threshold t (every bounded tuple's diagram is computed below µ) form an eligible class |  |
 | done | `infra_12_2_act_unionmap` | infra | Theorem 12.2 (Exact geometric boundary lifting): (g') the union map: a matched family covering both tops whose finite parts satisfy (15) is a K-isomorphism of the tops restricting to the prescribed h_s on every proper face |  |
-| provisional | `infra_12_2_assemble` | infra | theorem_12_2 assemble | `infra_12_2_remaining` |
+| done | `infra_12_2_assemble` | infra | theorem_12_2 assemble |  |
 | done | `infra_12_2_fw_datum` | infra | Theorem 12.2 (Exact geometric boundary lifting): (f1) the tiled datum: over the initial order J₀ there are tiles and buffers H_i × ℚ with H_i a well-order of cardinality µ, dense of size µ, the top-only tile of order type µ·µ, and the whole order of cardinality µ |  |
 | done | `infra_12_2_fw_ident` | infra | Theorem 12.2 (Exact geometric boundary lifting): (f6) identification at the Lemma 12.5 bound: if placements exist at every bounded test size, one placement has the prescribed comparison on every bounded query (Lemma 12.5 with the old tuple as fixed data) |  |
 | done | `infra_12_2_fw_local` | infra | Theorem 12.2 (Exact geometric boundary lifting): (f4) local possibility: for a match satisfying (15), a bounded request v and one bounded boundary list, some tuple of the actual target top realizes the transported joint comparison over the list and the old tuple |  |
 | done | `infra_12_2_fw_pad` | infra | Theorem 12.2 (Exact geometric boundary lifting): (f5) padded placement at one test size: from locally possible prescriptions on every bounded boundary list, Lemma 6.4's padded-order clause gives, for each bounded test size κ, a placement of the requested tuple in an enlargement of the target's E-order, keeping the old tuple fixed, with the prescribed comparison on every boundary query of size at most κ |  |
 | done | `infra_12_2_fw_present` | infra | Theorem 12.2 (Exact geometric boundary lifting): (f2) presentation: at a sufficiently closed level every pointed system uniform at µ has a tiled presentation over every tiled datum at µ of one fixed pointed template (Proposition 11.6 and Theorem 11.9(1)), and the template's initial order is below µ |  |
 | done | `infra_12_2_fw_present_transport` | infra | Theorem 12.2 (Exact geometric boundary lifting): (f2a) a tiled presentation transports along a pointed system isomorphism (bijective on every vertex) to the target system |  |
-| provisional | `infra_12_2_fw_realize` | infra | Theorem 12.2 (Exact geometric boundary lifting): (f7) realization: a placement with the prescribed comparison on every bounded query, retaining the old tuple whose representations avoid an unoccupied convex strip of cardinality µ in the top-only tile, is realized by Lemma 12.6 by a tuple of the actual target top satisfying (15) for the larger tuple |  |
+| done | `infra_12_2_fw_realize` | infra | Theorem 12.2 (Exact geometric boundary lifting): (f7) realization: a placement with the prescribed comparison on every bounded query, retaining the old tuple whose representations avoid an unoccupied convex strip of cardinality µ in the top-only tile, is realized by Lemma 12.6 by a tuple of the actual target top satisfying (15) for the larger tuple |  |
 | done | `infra_12_2_fw_strip` | infra | Theorem 12.2 (Exact geometric boundary lifting): (f3) unoccupied strip: in the top-only tile (order type µ·µ times ℚ) some convex substrip of cardinality µ avoids any given set of fewer than µ positions |  |
 | done | `infra_12_2_id_agree` | infra | Theorem 12.2 (Exact geometric boundary lifting): (i5) two outputs with the placed comparison through a test size have the same natural diagram jointly with every boundary query of that size (they both have the joint K-diagram of the source tuple with the query) |  |
 | done | `infra_12_2_id_back` | infra | Theorem 12.2 (Exact geometric boundary lifting): (i6) transfer of the prescribed value: if a second output has the placed comparison at a boundary query and the same natural diagram as the first jointly with it, the first output has the prescribed joint K-diagram there |  |
@@ -2174,14 +2190,14 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_12_2_pad_levels` | infra | Theorem 12.2 (Exact geometric boundary lifting): (p1) levels: an eligible class of levels µ > LS(K), ℵ₀ closed under the diagram threshold t and under the σ⁺ profile-count recursion of Lemma 6.4 at every bounded σ and test size |  |
 | done | `infra_12_2_pad_local` | infra | Theorem 12.2 (Exact geometric boundary lifting): (p2) local possibility read in the E-order: for each bounded list of boundary parameters and old coordinates, the local possibility hypothesis gives terms over J whose joint natural diagram with the parameters' representing terms equals that of the representing terms of the source tuple with the source parameters |  |
 | done | `infra_12_2_pad_match` | infra | Theorem 12.2 (Exact geometric boundary lifting): (p4) the placed comparison from natural diagrams: if, for every boundary query of size at most κ, the placed tuple with the query's representing terms has the natural diagram of the representing terms of the source tuple with the source query, then the placed tuple has the prescribed placed comparison through κ |  |
-| provisional | `infra_12_2_remaining` | infra | infra_12_2_remaining: remaining hole upstream of infra_12_2_assemble | `infra_12_2_step` |
+| done | `infra_12_2_remaining` | infra | infra_12_2_remaining: remaining hole upstream of infra_12_2_assemble |  |
 | done | `infra_12_2_rl_bound` | infra | Theorem 12.2 (Exact geometric boundary lifting): (r2) the testing bound of Lemma 12.5 for the boundary layout: a permitted parameter layout given by representing terms of the boundary occurrences has the testing bound of Lemma 12.5 (Definition of a layout testing bound used by Lemma 12.6) |  |
 | done | `infra_12_2_rl_layout` | infra | Theorem 12.2 (Exact geometric boundary lifting): (r1) the boundary layout: every boundary occurrence, read in the target top, has a representing term whose positions lie in its face's vertex order, hence outside the top-only tile |  |
 | done | `infra_12_2_rl_match` | infra | Theorem 12.2 (Exact geometric boundary lifting): (r3) the realized tuple satisfies (15): a tuple of E(J) retaining the old representations and having the natural diagram of the placement jointly with every bounded boundary query, read in the target top through the tiled presentation, satisfies (15) for the larger tuple |  |
-| provisional | `infra_12_2_step` | infra | Thm 12.2 one shape | `infra_12_2_step_succ` |
-| provisional | `infra_12_2_step_succ` | infra | Theorem 12.2 (Exact geometric boundary lifting): The induction at a positive number of axes has two parts: preserving the joint diagrams of the entire boundary, and realizing successive extensions of a partial match inside the given target | `infra_12_2_succ_active` |
+| done | `infra_12_2_step` | infra | Thm 12.2 one shape |  |
+| done | `infra_12_2_step_succ` | infra | Theorem 12.2 (Exact geometric boundary lifting): The induction at a positive number of axes has two parts: preserving the joint diagrams of the entire boundary, and realizing successive extensions of a partial match inside the given target |  |
 | done | `infra_12_2_step_zero` | infra | Theorem 12.2 (Exact geometric boundary lifting): At zero axes it is pointed categoricity |  |
-| provisional | `infra_12_2_succ_active` | infra | Theorem 12.2 (Exact geometric boundary lifting): Suppose the top is active and exact lifting is available on fewer axes: boundary union, tiled presentations, alternating forth and back matches, union | `infra_12_2_act_backward`, `infra_12_2_act_forward` |
+| done | `infra_12_2_succ_active` | infra | Theorem 12.2 (Exact geometric boundary lifting): Suppose the top is active and exact lifting is available on fewer axes: boundary union, tiled presentations, alternating forth and back matches, union |  |
 | done | `infra_12_2_succ_inactive` | infra | Theorem 12.2 (Exact geometric boundary lifting): If the top label is inactive, the top vertex is the vertex at the largest active label u, a proper face, and the prescribed map at u gives the lift |  |
 | done | `infra_12_3_above` | infra | Lem 12.3 above a threshold |  |
 | done | `infra_12_3_act_lower` | infra | Lemma 12.3 (Joint boundary comparisons): no upper test: every occurrence lies on a lower face (not containing the last axis k); the base isomorphism e on the lower top and the strong inclusions give equality |  |
@@ -2260,13 +2276,13 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_12_6_ab_shrink` | infra | Lemma 12.6 (Realization using an unoccupied strip): J together with the supports of z* has cardinality µ |  |
 | done | `infra_12_6_ab_side` | infra | Lemma 12.6 (Realization using an unoccupied strip): a position outside the convex strip V lies on one side of all of V |  |
 | done | `infra_12_6_ab_terms_card` | infra | Lemma 12.6 (Realization using an unoccupied strip): the support terms over an order X number at most max(#labels, #X, ℵ₀) |  |
-| open | `infra_12_6_above` | infra | Lem 12.6 above a threshold |  |
-| provisional | `infra_12_6_assemble` | infra | lemma_12_6 assemble | `infra_12_6_remaining` |
-| provisional | `infra_12_6_remaining` | infra | infra_12_6_remaining: remaining hole upstream of infra_12_6_assemble | `infra_12_6_above` |
+| done | `infra_12_6_above` | infra | Lem 12.6 above a threshold |  |
+| done | `infra_12_6_assemble` | infra | lemma_12_6 assemble |  |
+| done | `infra_12_6_remaining` | infra | infra_12_6_remaining: remaining hole upstream of infra_12_6_assemble |  |
 | done | `lemma_12_3` | goal | Lem 12.3 |  |
 | done | `lemma_12_5` | goal | Lem 12.5 |  |
-| provisional | `lemma_12_6` | goal | Lem 12.6 | `infra_12_6_assemble` |
-| provisional | `theorem_12_2` | goal | Thm 12.2 | `infra_12_2_assemble` |
+| done | `lemma_12_6` | goal | Lem 12.6 |  |
+| done | `theorem_12_2` | goal | Thm 12.2 |  |
 
 ### Section 13
 
@@ -2299,14 +2315,14 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_14_2_su_union` | infra | Lem 14.2 subcubes: strong ω-union |  |
 | done | `infra_14_2_subcubes` | infra | Lem 14.2 subcubes |  |
 | provisional | `infra_14_3_assemble` | infra | theorem_14_3 assemble | `infra_14_3_remaining` |
-| provisional | `infra_14_3_base` | infra | Thm 14.3 uniform base |  |
+| done | `infra_14_3_base` | infra | Thm 14.3 uniform base |  |
 | done | `infra_14_3_closure` | infra | theorem_14_3: closure / packaging into the stated conclusion |  |
 | done | `infra_14_3_coherence` | infra | theorem_14_3: coherence / arrows / diagrams |  |
 | done | `infra_14_3_key_estimate` | infra | theorem_14_3: key estimate / bound / isolation step |  |
 | done | `infra_14_3_main_construction` | infra | theorem_14_3: main construction or reduction from English |  |
-| provisional | `infra_14_3_remaining` | infra | infra_14_3_remaining: remaining hole upstream of infra_14_3_assemble | `infra_14_3_base`, `infra_14_3_step` |
+| provisional | `infra_14_3_remaining` | infra | infra_14_3_remaining: remaining hole upstream of infra_14_3_assemble | `infra_14_3_step` |
 | done | `infra_14_3_setup` | infra | theorem_14_3: setup / hypotheses / standing conventions |  |
-| blocked | `infra_14_3_step` | infra | Thm 14.3 cardinal step | `theorem_12_2` |
+| open | `infra_14_3_step` | infra | Thm 14.3 cardinal step |  |
 | provisional | `infra_14_4_assemble` | infra | corollary_14_4 assemble | `infra_14_4_remaining`, `theorem_14_3` |
 | done | `infra_14_4_basis` | infra | 14.4 a basis of the point geometry of a pointed model |  |
 | done | `infra_14_4_closure` | infra | corollary_14_4: closure / packaging into the stated conclusion |  |

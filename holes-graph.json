@@ -1,27 +1,27 @@
 {
- "updated": "2026-12-15T17:34:44Z",
+ "updated": "2026-12-15T17:38:20Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 2,
- "doneCount": 1981,
+ "sorryCount": 1,
+ "doneCount": 1995,
  "counts": {
   "open": 1,
-  "blocked": 1,
-  "provisional": 29,
-  "done": 1981,
+  "blocked": 0,
+  "provisional": 16,
+  "done": 1995,
   "idk": 0
  },
  "goalCounts": {
   "open": 0,
   "blocked": 0,
-  "provisional": 7,
-  "done": 198,
+  "provisional": 5,
+  "done": 200,
   "idk": 0
  },
  "subgoalCounts": {
   "open": 1,
-  "blocked": 1,
-  "provisional": 22,
-  "done": 1783,
+  "blocked": 0,
+  "provisional": 11,
+  "done": 1795,
   "idk": 0
  },
  "legend": {
@@ -43,7 +43,83 @@
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed.",
   "Open tasks require a manually reviewed startStep and satisfied hard predecessors; difficulty scores only help choose among open tasks."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_12_2_act_backward",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_12_2_act_forward",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_12_2_assemble",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_12_2_fw_realize",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_12_2_remaining",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_12_2_step",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_12_2_step_succ",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_12_2_succ_active",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_12_6_above",
+   "from": "open",
+   "to": "done"
+  },
+  {
+   "id": "infra_12_6_assemble",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_12_6_remaining",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_14_3_base",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_14_3_step",
+   "from": "blocked",
+   "to": "open"
+  },
+  {
+   "id": "lemma_12_6",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "theorem_12_2",
+   "from": "provisional",
+   "to": "done"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
@@ -56,7 +132,7 @@
    "T1": 0,
    "T2": 0,
    "T3": 0,
-   "T4": 1,
+   "T4": 0,
    "T5": 0
   },
   "idk": {
@@ -16900,9 +16976,9 @@
    "label": "Theorem 12.2 (Exact geometric boundary lifting): (f) backward step: a bounded match satisfying (15) extends to any requested bounded tuple of the target top; the forward step for the interchanged systems and h⁻¹",
    "section": 12,
    "file": "AEC/Section12/infra_12_2_act_backward.lean",
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 4784 \"Interchanging the two systems and using h⁻¹ gives the backward step with the same invariant.\"",
+   "detail": "aec.tex 4784 \"Interchanging the two systems and using h⁻¹ gives the backward step with the same invariant.\"",
    "path": "main",
-   "status": "provisional",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 12.2 (Exact geometric boundary lifting): (f) backward step: a bounded match satisfying (15) extends to any requested bounded tuple of the target top; the forward step for the interchanged systems and h⁻¹",
@@ -16912,7 +16988,6 @@
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -17049,9 +17124,9 @@
    "label": "Theorem 12.2 (Exact geometric boundary lifting): (e) forward step: a bounded match satisfying (15) extends to any requested bounded tuple of the source top, by a tuple of the actual target top (tiled presentations with a top-only tile, Lemma 6.4's padded clause at the Lemma 12.5 bound, realization by Lemma 12.6 in an unoccupied convex substrip)",
    "section": 12,
    "file": "AEC/Section12/infra_12_2_act_forward.lean",
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 4778 \"For a forward step, enlarge a⁻ to a requested bounded tuple v⁻ in the source top. Prescribe its joint comparisons with B⁺ by transport along h, and prescribe the actual values a⁺ for the old coordinates.\"; 4784 \"Apply Lemma 12.6 to this substrip. It realizes the placed comparison by a tuple v⁺ inside the actual target, retaining a⁺ and satisfying (15) for the larger tuple. This completes the forward step.\"",
+   "detail": "aec.tex 4778 \"For a forward step, enlarge a⁻ to a requested bounded tuple v⁻ in the source top. Prescribe its joint comparisons with B⁺ by transport along h, and prescribe the actual values a⁺ for the old coordinates.\"; 4784 \"Apply Lemma 12.6 to this substrip. It realizes the placed comparison by a tuple v⁺ inside the actual target, retaining a⁺ and satisfying (15) for the larger tuple. This completes the forward step.\"",
    "path": "main",
-   "status": "provisional",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 12.2 (Exact geometric boundary lifting): (e) forward step: a bounded match satisfying (15) extends to any requested bounded tuple of the source top, by a tuple of the actual target top (tiled presentations with a top-only tile, Lemma 6.4's padded clause at the Lemma 12.5 bound, realization by Lemma 12.6 in an unoccupied convex substrip)",
@@ -17061,7 +17136,6 @@
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -17075,9 +17149,7 @@
     "infra_12_2_fw_realize",
     "infra_12_2_fw_strip"
    ],
-   "blockers": [
-    "infra_12_2_fw_realize"
-   ],
+   "blockers": [],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -17210,9 +17282,9 @@
    "label": "theorem_12_2 assemble",
    "section": 12,
    "file": "AEC/Section12/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Assemble English-step tips into theorem_12_2; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into theorem_12_2; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -17226,12 +17298,9 @@
     "infra_12_2_remaining",
     "theorem_11_9"
    ],
-   "blockers": [
-    "infra_12_2_remaining"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -17491,9 +17560,9 @@
    "label": "Theorem 12.2 (Exact geometric boundary lifting): (f7) realization: a placement with the prescribed comparison on every bounded query, retaining the old tuple whose representations avoid an unoccupied convex strip of cardinality µ in the top-only tile, is realized by Lemma 12.6 by a tuple of the actual target top satisfying (15) for the larger tuple",
    "section": 12,
    "file": "AEC/Section12/infra_12_2_fw_realize.lean",
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 4784 \"Apply Lemma 12.6 to this substrip. It realizes the placed comparison by a tuple v⁺ inside the actual target, retaining a⁺ and satisfying (15) for the larger tuple. This completes the forward step.\"",
+   "detail": "aec.tex 4784 \"Apply Lemma 12.6 to this substrip. It realizes the placed comparison by a tuple v⁺ inside the actual target, retaining a⁺ and satisfying (15) for the larger tuple. This completes the forward step.\"",
    "path": "main",
-   "status": "provisional",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 12.2 (Exact geometric boundary lifting): (f7) realization: a placement with the prescribed comparison on every bounded query, retaining the old tuple whose representations avoid an unoccupied convex strip of cardinality µ in the top-only tile, is realized by Lemma 12.6 by a tuple of the actual target top satisfying (15) for the larger tuple",
@@ -17503,7 +17572,6 @@
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -18020,9 +18088,9 @@
    "label": "infra_12_2_remaining: remaining hole upstream of infra_12_2_assemble",
    "section": 12,
    "file": "AEC/Section12/infra_12_2_remaining.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). §12.2 assemble residual; English steps not ported.",
+   "detail": "§12.2 assemble residual; English steps not ported.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -18031,9 +18099,7 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_12_2_step"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "difficulty": {
     "score": 50,
@@ -18053,7 +18119,6 @@
    "column": 1,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -18175,9 +18240,9 @@
    "label": "Thm 12.2 one shape",
    "section": 12,
    "file": "AEC/Section12/infra_12_2_step.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Exact lifting on fewer axes gives exact lifting for one shape above a threshold.",
+   "detail": "Exact lifting on fewer axes gives exact lifting for one shape above a threshold.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -18186,9 +18251,7 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_12_2_step_succ"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_12_2_step_succ",
@@ -18197,7 +18260,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -18221,9 +18283,9 @@
    "label": "Theorem 12.2 (Exact geometric boundary lifting): The induction at a positive number of axes has two parts: preserving the joint diagrams of the entire boundary, and realizing successive extensions of a partial match inside the given target",
    "section": 12,
    "file": "AEC/Section12/infra_12_2_step_succ.lean",
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 4676 \"The induction at a positive number of axes has two parts: preserving the joint diagrams of the entire boundary, and realizing successive extensions of a partial match inside the given target. The first part supplies, among other things, the missing compatibility on actual intersections.\"",
+   "detail": "aec.tex 4676 \"The induction at a positive number of axes has two parts: preserving the joint diagrams of the entire boundary, and realizing successive extensions of a partial match inside the given target. The first part supplies, among other things, the missing compatibility on actual intersections.\"",
    "path": "main",
-   "status": "provisional",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 12.2 (Exact geometric boundary lifting): The induction at a positive number of axes has two parts: preserving the joint diagrams of the entire boundary, and realizing successive extensions of a partial match inside the given target",
@@ -18233,7 +18295,6 @@
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -18242,9 +18303,7 @@
     "infra_12_2_succ_active",
     "infra_12_2_succ_inactive"
    ],
-   "blockers": [
-    "infra_12_2_succ_active"
-   ],
+   "blockers": [],
    "difficulty": {
     "score": 118,
     "tier": "T4",
@@ -18301,9 +18360,9 @@
    "label": "Theorem 12.2 (Exact geometric boundary lifting): Suppose the top is active and exact lifting is available on fewer axes: boundary union, tiled presentations, alternating forth and back matches, union",
    "section": 12,
    "file": "AEC/Section12/infra_12_2_succ_active.lean",
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 4768 \"Suppose the top is active and exact lifting is available on fewer axes. Refine the uniform levels for Lemma 12.3, the working packages, and the indicated one-dimensional layout bounds. The compatible face maps have a bijective union h: $ B^{-} → B^{+}$ preserving all bounded joint K-diagrams in the tops.\"; 4786 \"Since cf(µ) \\(= \\aleph_0,\\) choose countable bounded exhaustions of both tops and alternate these two steps so that both are covered.\"",
+   "detail": "aec.tex 4768 \"Suppose the top is active and exact lifting is available on fewer axes. Refine the uniform levels for Lemma 12.3, the working packages, and the indicated one-dimensional layout bounds. The compatible face maps have a bijective union h: $ B^{-} → B^{+}$ preserving all bounded joint K-diagrams in the tops.\"; 4786 \"Since cf(µ) \\(= \\aleph_0,\\) choose countable bounded exhaustions of both tops and alternate these two steps so that both are covered.\"",
    "path": "main",
-   "status": "provisional",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 12.2 (Exact geometric boundary lifting): Suppose the top is active and exact lifting is available on fewer axes: boundary union, tiled presentations, alternating forth and back matches, union",
@@ -18313,7 +18372,6 @@
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -18328,10 +18386,7 @@
     "infra_12_2_act_tclosed",
     "infra_12_2_act_unionmap"
    ],
-   "blockers": [
-    "infra_12_2_act_backward",
-    "infra_12_2_act_forward"
-   ],
+   "blockers": [],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -21349,7 +21404,7 @@
    "label": "Lem 12.6 above a threshold",
    "section": 12,
    "file": "AEC/Section12/infra_12_6_above.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "An unoccupied convex strip realizes a placed comparison inside the original presentation.",
    "path": "main",
@@ -21358,7 +21413,7 @@
    "paper": "Lem 12.6 above a threshold",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
@@ -21375,7 +21430,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -21399,9 +21453,9 @@
    "label": "lemma_12_6 assemble",
    "section": 12,
    "file": "AEC/Section12/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Assemble English-step tips into lemma_12_6; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into lemma_12_6; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -21415,12 +21469,9 @@
     "lemma_12_5",
     "lemma_6_14"
    ],
-   "blockers": [
-    "infra_12_6_remaining"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -21444,9 +21495,9 @@
    "label": "infra_12_6_remaining: remaining hole upstream of infra_12_6_assemble",
    "section": 12,
    "file": "AEC/Section12/infra_12_6_remaining.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). §12.6 assemble residual; English steps not ported.",
+   "detail": "§12.6 assemble residual; English steps not ported.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -21455,9 +21506,7 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_12_6_above"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "difficulty": {
     "score": 50,
@@ -21477,7 +21526,6 @@
    "column": 1,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -22081,9 +22129,9 @@
    "label": "Thm 14.3 uniform base",
    "section": 14,
    "file": "AEC/Section14/infra_14_3_base.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). At one common uniform level, Theorem 12.2 extends a prescribed boundary isomorphism to the top for every finite shape.",
+   "detail": "At one common uniform level, Theorem 12.2 extends a prescribed boundary isomorphism to the top for every finite shape.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -22098,7 +22146,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -22269,7 +22316,6 @@
    "sorryCount": 0,
    "holes": [],
    "blockers": [
-    "infra_14_3_base",
     "infra_14_3_step"
    ],
    "declKind": "theorem",
@@ -22337,7 +22383,7 @@
    "label": "Thm 14.3 cardinal step",
    "section": 14,
    "file": "AEC/Section14/infra_14_3_step.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "Above the uniform level, a chain of subcubes and one extra axis lift the boundary isomorphism at the next maximum.",
    "path": "main",
@@ -22348,9 +22394,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "theorem_12_2"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "theorem_12_2"
@@ -60647,9 +60691,9 @@
    "label": "Lem 12.6",
    "section": 12,
    "file": "AEC/Section12/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Glue: lemma_12_6 := infra_12_6_assemble (no sorry on paper goal). RESTATED (grokbot_01 Phase 0.11), open with sorry. Honest form: unbounded class T of levels; J of size mu with convex strip V (OrdConnected, #V = mu); old entries with representations avoiding V are retained; conclusion: one z in E(J) with the same natural diagram as z* jointly with EVERY bounded list q of terms with positions in J \\\\ V. Old form (no strip) false (AEC.Audit.lemma_12_6_false). Pointedness of E not represented. Blocked on Lemma 6.14 support closure, lemma_12_5.",
+   "detail": "Glue: lemma_12_6 := infra_12_6_assemble (no sorry on paper goal). RESTATED (grokbot_01 Phase 0.11), open with sorry. Honest form: unbounded class T of levels; J of size mu with convex strip V (OrdConnected, #V = mu); old entries with representations avoiding V are retained; conclusion: one z in E(J) with the same natural diagram as z* jointly with EVERY bounded list q of terms with positions in J \\\\ V. Old form (no strip) false (AEC.Audit.lemma_12_6_false). Pointedness of E not represented. Blocked on Lemma 6.14 support closure, lemma_12_5.",
    "restated": true,
    "path": "main",
    "kind": "goal",
@@ -60662,12 +60706,9 @@
    "deps": [
     "infra_12_6_assemble"
    ],
-   "blockers": [
-    "infra_12_6_assemble"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -62950,9 +62991,9 @@
    "label": "Thm 12.2",
    "section": 12,
    "file": "AEC/Section12/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Glue: theorem_12_2 := infra_12_2_assemble (no sorry on paper goal). RESTATED (grokbot_01 Phase 0.11), open with sorry. Honest form: pointed systems for D (+standing hyps), pointed PrescribedBoundaryIso, unbounded class T of uniform levels; conclusion ExactBoundaryLiftingAt (pointed vertexwise isos commuting with inclusions, = h on proper faces). Old arbitrary form false (AEC.Audit.theorem_12_2_arbitrary_false). Blocked on lemma_12_3, lemma_12_6, theorem_11_9.",
+   "detail": "Glue: theorem_12_2 := infra_12_2_assemble (no sorry on paper goal). RESTATED (grokbot_01 Phase 0.11), open with sorry. Honest form: pointed systems for D (+standing hyps), pointed PrescribedBoundaryIso, unbounded class T of uniform levels; conclusion ExactBoundaryLiftingAt (pointed vertexwise isos commuting with inclusions, = h on proper faces). Old arbitrary form false (AEC.Audit.theorem_12_2_arbitrary_false). Blocked on lemma_12_3, lemma_12_6, theorem_11_9.",
    "restated": true,
    "path": "main",
    "kind": "goal",
@@ -62965,12 +63006,9 @@
    "deps": [
     "infra_12_2_assemble"
    ],
-   "blockers": [
-    "infra_12_2_assemble"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -78442,7 +78480,7 @@
   }
  ],
  "frontier": [
-  "infra_12_6_above"
+  "infra_14_3_step"
  ],
  "columnCount": 1
 }
