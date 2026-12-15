@@ -27,7 +27,6 @@ ABSTRACT_OUTRO = (
     "The paper quotes the original language throughout and adds the Lean translation "
     "alongside."
 )
-ABSTRACT_WIP = r"\textbf{Work in Progress: currently 56 holes.}"
 
 
 def load_tex_builder():
@@ -88,7 +87,6 @@ def build_title_page(barx, _abstract_latex: str, *, repo_url: str) -> str:
     if paper_tex:
         segments.append(paper_tex)
     segments.append(ABSTRACT_OUTRO)
-    segments.append(ABSTRACT_WIP)
     body = " ".join(segments)
     if body.strip():
         abstract_block = f"\n\\begin{{abstract}}\n{body}\n\\end{{abstract}}\n"

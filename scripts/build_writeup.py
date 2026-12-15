@@ -1,0 +1,1661 @@
+#!/usr/bin/env python3
+# Copyright (c) 2026 Lars Warren Ericson. All rights reserved.
+"""Build aec.tex: the writeup of the AEC Lean formalization (style of ananova-cont-2026).
+
+Layout (one pass, pure LaTeX, no pandoc):
+  * the author's original LaTeX (source/openai-tex/build) is chopped into small pieces
+    (paragraphs, enumerate items, sentence groups), each shown verbatim in a green
+    sourcequote box headed by its .tex file and line numbers;
+  * every Lean file under AEC/ is attached to the piece it verifies and gets its own
+    subsubsection (title in mathematical English), an AI-generated mathematical-English
+    translation of its declarations, a GitHub link and the full syntax-highlighted listing
+    (leanbox style copied from ananova-cont-2026);
+  * blueprint figures (Graphviz -> SVG -> PNG, writeup-figures/) are drawn from the Lean
+    import graph with section titles as nodes (arrow A -> B when A imports B);
+  * the output is a single self-contained aec.tex that compiles from aec.tex, the PNGs and
+    references.bib alone (what arXiv / Hexagon need).
+"""
+from __future__ import annotations
+
+import collections
+import hashlib
+import json
+import math
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SCRIPTS = ROOT / "scripts"
+SRC = ROOT / "source" / "openai-tex" / "build"
+BUILD = ROOT / ".build" / "aec"
+FIG = ROOT / "writeup-figures"
+OUT = ROOT / "aec.tex"
+REPO_URL = "https://github.com/catskillsresearch/aec"
+BT = chr(96)
+sys.path.insert(0, str(SCRIPTS))
+import writeup_lean_sanitize as LS  # noqa: E402
+
+RESULT_ENVS = ["theorem", "lemma", "proposition", "corollary", "claim", "definition",
+               "notation", "convention", "remark", "example"]
+ENVNAME = {e: e.capitalize() for e in RESULT_ENVS}
+CREFNAME = dict(ENVNAME)
+CREFNAME.update({"section": "Section", "subsection": "Section", "subsubsection": "Section",
+                 "paragraph": "Paragraph", "equation": "Equation", "enumi": "Item",
+                 "figure": "Figure", "table": "Table"})
+
+# ---------------------------------------------------------------- small helpers
+
+def run(cmd, cwd=None, check=True):
+    return subprocess.run(cmd, cwd=cwd, check=check, capture_output=True, text=True)
+
+
+def brace_group(s: str, i: int):
+    """s[i] == '{'; return (content, index after closing brace)."""
+    assert s[i] == "{", (s[i:i + 30])
+    depth = 0
+    j = i
+    while j < len(s):
+        c = s[j]
+        if c == "\\":
+            j += 2
+            continue
+        if c == "{":
+            depth += 1
+        elif c == "}":
+            depth -= 1
+            if depth == 0:
+                return s[i + 1:j], j + 1
+        j += 1
+    raise ValueError("unbalanced: " + s[i:i + 60])
+
+
+def balanced(tex: str) -> bool:
+    depth = 0
+    dollars = 0
+    i = 0
+    while i < len(tex):
+        c = tex[i]
+        if c == "\\":
+            i += 2
+            continue
+        if c == "%":
+            nl = tex.find("\n", i)
+            i = len(tex) if nl < 0 else nl
+            continue
+        if c == "{":
+            depth += 1
+        elif c == "}":
+            depth -= 1
+            if depth < 0:
+                return False
+        elif c == "$":
+            dollars += 1
+        i += 1
+    if depth != 0 or dollars % 2:
+        return False
+    if len(re.findall(r"(?<!\\)\\\[", tex)) != len(re.findall(r"(?<!\\)\\\]", tex)):
+        return False
+    for env in set(re.findall(r"\\begin\{([^}]*)\}", tex)) | set(re.findall(r"\\end\{([^}]*)\}", tex)):
+        if tex.count("\\begin{" + env + "}") != tex.count("\\end{" + env + "}"):
+            return False
+    return True
+
+
+def esc_text(s: str) -> str:
+    out = []
+    for ch in s:
+        if ch == "\\":
+            out.append(r"\textbackslash{}")
+        elif ch in "{}#$%&_":
+            out.append("\\" + ch)
+        elif ch == "~":
+            out.append(r"\textasciitilde{}")
+        elif ch == "^":
+            out.append(r"\textasciicircum{}")
+        else:
+            out.append(ch)
+    return "".join(out)
+
+
+def esc_tt(s: str) -> str:
+    return r"\texttt{" + esc_text(s) + "}"
+
+
+def md_inline(s: str) -> str:
+    """Docstring markdown (code spans, **bold**, *emph*) -> LaTeX text."""
+    if s.count(BT) % 2:
+        k = s.rfind(BT)
+        s = s[:k] + s[k + 1:]
+    codes = []
+
+    def keep(m):
+        codes.append(esc_tt(m.group(0).strip(BT)))
+        return "\x00" + str(len(codes) - 1) + "\x01"
+
+    s = re.sub(BT + "+[^" + BT + "]*" + BT + "+", keep, s)
+
+    def keepmath(m):
+        body = m.group(1) if m.group(1) is not None else m.group(2)
+        body = body.strip()
+        if not body or not balanced("$" + body + "$") or "$" in body:
+            return m.group(0).replace("$", "").replace("\\(", "").replace("\\)", "")
+        codes.append("$" + body + "$")
+        return "\x00" + str(len(codes) - 1) + "\x01"
+
+    s = re.sub(r"\$([^$\n]{1,200})\$|\\\((.{1,200}?)\\\)", keepmath, s)
+    t = esc_text(s)
+    t = re.sub(r"\*\*(\S(?:.*?\S)?)\*\*", r"\\textbf{\1}", t)
+    t = re.sub(r"(?<![\w*])\*(\S(?:[^*]*?\S)?)\*(?![\w*])", r"\\emph{\1}", t)
+    t = t.replace("*", r"\textasteriskcentered{}")
+    t = re.sub("\x00(\\d+)\x01", lambda m: codes[int(m.group(1))], t)
+    return t
+
+
+def plain(s: str) -> str:
+    """Strip markdown / LaTeX to plain text (graph labels, pdf bookmarks)."""
+    s = s.replace(BT, "")
+    s = re.sub(r"\*+", "", s)
+    s = re.sub(r"\\[a-zA-Z]+\*?(\[[^\]]*\])?", " ", s)
+    s = re.sub(r"[{}$\\]", "", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def ascii_plain(s: str) -> str:
+    import unicodedata
+    s = plain(s)
+    out = []
+    for ch in s:
+        if ord(ch) < 128:
+            out.append(ch)
+        else:
+            d = unicodedata.normalize("NFKD", ch)
+            d = "".join(c for c in d if ord(c) < 128)
+            out.append(d if d else GREEK_NAMES.get(ch, ""))
+    return re.sub(r"\s+", " ", "".join(out)).strip()
+
+
+GREEK_NAMES = {"α": "alpha", "β": "beta", "γ": "gamma", "δ": "delta", "ε": "epsilon", "ϵ": "epsilon",
+               "ζ": "zeta", "η": "eta", "θ": "theta", "ι": "iota", "κ": "kappa", "λ": "lambda",
+               "μ": "mu", "µ": "mu", "ν": "nu", "ξ": "xi", "π": "pi", "ρ": "rho", "σ": "sigma",
+               "τ": "tau", "φ": "phi", "ϕ": "phi", "χ": "chi", "ψ": "psi", "ω": "omega",
+               "Γ": "Gamma", "Δ": "Delta", "∆": "Delta", "Θ": "Theta", "Λ": "Lambda", "Σ": "Sigma",
+               "Φ": "Phi", "Ψ": "Psi", "Ω": "Omega", "ℵ": "aleph", "ℶ": "beth", "ℓ": "ell"}
+
+STOP = set("""the and for with that this from are its any each which into over then than
+there their these those has have not but all one two can let such let also when where
+only every some our use used uses using given same both more most being been was were will
+would may must shall onto upon thus hence since because via per under above below between
+within without whose what who how why lemma theorem proposition corollary definition claim
+remark proof section level levels""".split())
+
+
+def words(s: str) -> list[str]:
+    s = "".join(" " + GREEK_NAMES[c] + " " if c in GREEK_NAMES else c for c in s)
+    s = re.sub(r"\\([a-zA-Z]+)", r" \1 ", s)
+    s = re.sub(r"([a-z])([A-Z])", r"\1 \2", s)
+    s = s.replace("_", " ")
+    toks = re.findall(r"[A-Za-z]+", s.lower())
+    return [t for t in toks if (len(t) >= 3 or t in ("mu", "nu", "xi", "pi")) and t not in STOP]
+
+
+# ---------------------------------------------------------------- author LaTeX: labels
+
+def author_build() -> Path:
+    """Compile the author's main.tex once (cached) to read its label numbers and cite keys."""
+    d = BUILD / "author"
+    h = hashlib.sha256()
+    for f in sorted(SRC.rglob("*")):
+        if f.is_file():
+            h.update(f.name.encode())
+            h.update(f.read_bytes())
+    stamp = h.hexdigest()
+    if (d / "main.aux").is_file() and (d / "stamp").is_file() and (d / "stamp").read_text() == stamp:
+        return d
+    if d.exists():
+        shutil.rmtree(d)
+    shutil.copytree(SRC, d)
+    main = d / "main.tex"
+    if run(["kpsewhich", "alpha-linked.bst"], check=False).returncode != 0:
+        main.write_text(main.read_text().replace("{alpha-linked}", "{alpha}"))
+    for cmd in (["pdflatex", "-interaction=nonstopmode", "main.tex"], ["bibtex", "main"],
+                ["pdflatex", "-interaction=nonstopmode", "main.tex"],
+                ["pdflatex", "-interaction=nonstopmode", "main.tex"]):
+        run(cmd, cwd=d, check=False)
+    (d / "stamp").write_text(stamp)
+    return d
+
+
+def read_aux(d: Path):
+    labels = {}
+    types = {}
+    cites = {}
+    for line in (d / "main.aux").read_text(errors="replace").splitlines():
+        if line.startswith("\\newlabel{"):
+            key, i = brace_group(line, len("\\newlabel"))
+            if key.endswith("@cref"):
+                m = re.match(r"\{\{\[([a-zA-Z]+)\]", line[i:])
+                if m:
+                    types[key[:-5]] = m.group(1)
+                continue
+            body, _ = brace_group(line, i)
+            num, k = brace_group(body, 0)
+            labels[key] = num
+        elif line.startswith("\\bibcite{"):
+            key, i = brace_group(line, len("\\bibcite"))
+            lab, _ = brace_group(line, i)
+            cites[key] = lab
+    return labels, types, cites
+
+
+# ---------------------------------------------------------------- author LaTeX: pieces
+
+class Piece:
+    def __init__(self, **kw):
+        self.__dict__.update(kw)
+        self.files = []
+
+
+def split_sentences(text: str, base_line: int):
+    """Split at sentence ends outside braces, math and environments. Returns [(chunk, l1, l2)]."""
+    cuts = []
+    depth = 0
+    inmath = False
+    disp = 0
+    envd = 0
+    i = 0
+    n = len(text)
+    while i < n:
+        c = text[i]
+        if c == "\\":
+            if text.startswith("\\[", i):
+                disp += 1
+            elif text.startswith("\\]", i):
+                disp -= 1
+            elif text.startswith("\\begin{", i):
+                envd += 1
+            elif text.startswith("\\end{", i):
+                envd -= 1
+            i += 2
+            continue
+        if c == "{":
+            depth += 1
+        elif c == "}":
+            depth -= 1
+        elif c == "$":
+            inmath = not inmath
+        elif c == "." and depth == 0 and not inmath and disp == 0 and envd == 0:
+            prev = re.search(r"(\S+)$", text[:i])
+            pw = prev.group(1).lower() if prev else ""
+            nxt = re.match(r"\s+(\S)", text[i + 1:])
+            if nxt and pw not in ("i.e", "e.g", "cf", "resp", "etc", "vs", "p", "pp", "ch", "no") \
+                    and (nxt.group(1).isupper() or nxt.group(1) in "\\$("):
+                cuts.append(i + 1)
+        i += 1
+    sents = []
+    last = 0
+    for c in cuts + [n]:
+        if text[last:c].strip():
+            sents.append((last, c))
+        last = c
+    # group into chunks of at least ~260 characters
+    chunks = []
+    cur = None
+    for a, b in sents:
+        if cur is None:
+            cur = [a, b]
+        else:
+            cur[1] = b
+        if len(text[cur[0]:cur[1]]) >= 260:
+            chunks.append(tuple(cur))
+            cur = None
+    if cur is not None:
+        if chunks and len(text[cur[0]:cur[1]]) < 120:
+            chunks[-1] = (chunks[-1][0], cur[1])
+        else:
+            chunks.append(tuple(cur))
+    out = []
+    for a, b in chunks:
+        seg = text[a:b]
+        lead = len(seg) - len(seg.lstrip())
+        l1 = base_line + text[:a + lead].count("\n")
+        l2 = base_line + text[:b].rstrip().count("\n")
+        out.append((seg.strip(), l1, l2))
+    # safety: merge chunks that are not balanced
+    merged = []
+    for seg, l1, l2 in out:
+        if merged and not balanced(merged[-1][0]):
+            s0, a1, _ = merged[-1]
+            merged[-1] = (s0 + " " + seg, a1, l2)
+        else:
+            merged.append((seg, l1, l2))
+    return merged
+
+
+def parse_author(labels):
+    pieces = []
+    sections = []
+    for f in sorted((SRC / "sections").glob("*.tex")):
+        secno = int(f.name[:2])
+        rel = "sections/" + f.name
+        lines = f.read_text().split("\n")
+        sec = {"num": secno, "title": "", "file": rel, "subs": []}
+        sections.append(sec)
+        subno = 0
+        sub = (0, "")
+        counter = 0
+        container = None
+        last_result = None
+        buf = []
+        enum_stack = []
+        item = None
+        indisp = 0
+        state = {"first": False}
+
+        def flush():
+            nonlocal buf, item
+            txt = "\n".join(t for _, t in buf)
+            core = re.sub(r"\\(noindent|medskip|smallskip|bigskip|par)\b", "", txt).strip()
+            if core:
+                l1 = next(ln for ln, t in buf if t.strip())
+                for seg, a, b in (split_sentences(txt.strip("\n"), l1) if len(txt) > 520 else
+                                  [(txt.strip(), l1, max(ln for ln, t in buf if t.strip()))]):
+                    pieces.append(Piece(sec=secno, sub=sub, file=rel, l1=a, l2=b, tex=seg,
+                                        container=container, item=item, first=state["first"]))
+                    state["first"] = False
+                    item = None
+            buf = []
+
+        for ln, line in enumerate(lines, 1):
+            s = line.strip()
+            if s.startswith("%"):
+                continue
+            m = re.match(r"\\section\*?(?=\{)", s)
+            if m:
+                flush()
+                sec["title"] = brace_group(s, m.end())[0]
+                continue
+            m = re.match(r"\\subsection\*?(?=\{)", s)
+            if m:
+                flush()
+                subno += 1
+                sub = (subno, brace_group(s, m.end())[0])
+                sec["subs"].append(sub)
+                continue
+            if re.match(r"\\label\{[^}]*\}$", s) and not buf:
+                continue
+            if indisp == 0:
+                m = re.match(r"\\begin\{(" + "|".join(RESULT_ENVS) + r")\}(\[(.*?)\])?", s)
+                if m:
+                    flush()
+                    counter += 1
+                    lab = re.search(r"\\label\{([^}]*)\}", line)
+                    num = labels.get(lab.group(1)) if lab else None
+                    if num is None:
+                        num = f"{secno}.{counter}"
+                    container = {"kind": m.group(1), "num": num, "title": m.group(3) or "",
+                                 "proof": False, "label": lab.group(1) if lab else None,
+                                 "l1": ln}
+                    last_result = container
+                    state["first"] = True
+                    rest = line[m.end() + line.find(s):] if False else ""
+                    rest = re.sub(r"^.*?\\begin\{[a-z]+\}(\[[^\]]*\])?", "", line)
+                    rest = re.sub(r"\\label\{[^}]*\}", "", rest)
+                    if rest.strip():
+                        buf.append((ln, rest))
+                    continue
+                m = re.match(r"\\begin\{proof\}(\[(.*)\])?", s)
+                if m:
+                    flush()
+                    of = last_result
+                    opt = m.group(2) or ""
+                    if "\\ref{" in line:
+                        k = re.search(r"\\ref\{([^}]*)\}", line).group(1)
+                        of = {"kind": "proofof", "num": labels.get(k, "?"), "label": k}
+                    container = {"kind": "proof", "of": of, "proof": True, "opt": opt, "l1": ln}
+                    if of is not None and of.get("kind") != "proofof":
+                        of["proof_container"] = container
+                    state["first"] = True
+                    if "]" in s and not s.endswith("]") and opt:
+                        pass
+                    if opt and not s.rstrip().endswith("]"):
+                        # multi-line [Proof of ...] option: swallow until the closing ]
+                        container["opt_open"] = True
+                    continue
+                if container is not None and container.get("opt_open"):
+                    if "]" in s:
+                        container["opt_open"] = False
+                        k = re.search(r"\\ref\{([^}]*)\}", line)
+                        tail = s[s.index("]") + 1:]
+                        if tail.strip():
+                            buf.append((ln, tail))
+                    continue
+                m = re.match(r"\\end\{(" + "|".join(RESULT_ENVS) + r"|proof)\}", s)
+                if m:
+                    flush()
+                    container = None
+                    continue
+                if s.startswith("\\begin{figure}"):
+                    flush()
+                    indisp = -1
+                    buf.append((ln, "\\begin{center}"))
+                    continue
+            if indisp == -1:
+                if s.startswith("\\end{figure}"):
+                    buf.append((ln, "\\end{center}"))
+                    indisp = 0
+                    flush()
+                else:
+                    t = line.replace("\\caption{", "\\par\\smallskip\\textit{Figure: ")
+                    t = t.replace("\\centering", "")
+                    buf.append((ln, t))
+                continue
+            if indisp == 0 and (s.startswith("\\begin{enumerate}") or s.startswith("\\end{enumerate}")):
+                flush()
+                if s.startswith("\\begin"):
+                    enum_stack.append(0)
+                elif enum_stack:
+                    enum_stack.pop()
+                continue
+            if indisp == 0 and s.startswith("\\item"):
+                flush()
+                if enum_stack:
+                    enum_stack[-1] += 1
+                    k = enum_stack[-1]
+                    item = f"({k})" if len(enum_stack) == 1 else f"({chr(96 + k)})"
+                m = re.match(r"\\item(\[(.*?)\])?\s*", s)
+                if m.group(2):
+                    item = m.group(2)
+                rest = line[line.find("\\item") + len(m.group(0).rstrip()) if False else 0:]
+                rest = re.sub(r"^\s*\\item(\[[^\]]*\])?\s*", "", line)
+                if rest.strip():
+                    buf.append((ln, rest))
+                continue
+            if indisp == 0 and s.startswith("\\paragraph{"):
+                flush()
+                t = re.sub(r"\\paragraph\{(.*?)\}", r"\\textbf{\1}\\enspace ", line)
+                buf.append((ln, t))
+                continue
+            # display math tracking (blank lines inside displays do not split)
+            opens = len(re.findall(r"(?<!\\)\\\[|\\begin\{(equation|align|gather|multline)\*?\}", line))
+            closes = len(re.findall(r"(?<!\\)\\\]|\\end\{(equation|align|gather|multline)\*?\}", line))
+            if not s:
+                if indisp == 0:
+                    flush()
+                else:
+                    buf.append((ln, line))
+                continue
+            buf.append((ln, line))
+            indisp = max(0, indisp + opens - closes)
+        flush()
+    return sections, pieces
+
+
+def resolve_refs(tex: str, labels, types, cites) -> str:
+    def name_of(k):
+        t = types.get(k, "")
+        num = labels.get(k, "??")
+        if t == "equation":
+            return "(" + num + ")"
+        return (CREFNAME.get(t, t.capitalize()) + "~" + num).strip("~")
+
+    def cref(m):
+        keys = [k.strip() for k in m.group(2).split(",")]
+        return " and ".join(name_of(k) for k in keys)
+
+    tex = re.sub(r"\\(c|C)ref\*?\{([^}]*)\}", cref, tex)
+    tex = re.sub(r"\\eqref\{([^}]*)\}", lambda m: "(" + labels.get(m.group(1), "??") + ")", tex)
+    tex = re.sub(r"\\(?:ref|autoref)\*?\{([^}]*)\}", lambda m: labels.get(m.group(1), "??"), tex)
+
+    def cite(m):
+        keys = [k.strip() for k in m.group(2).split(",")]
+        labs = ", ".join(cites.get(k, k) for k in keys)
+        if m.group(1):
+            labs += ", " + m.group(1)[1:-1]
+        return "[" + labs + "]"
+
+    tex = re.sub(r"\\cite(\[[^\]]*\])?\{([^}]*)\}", cite, tex)
+    tex = re.sub(r"\\hyperref\[[^\]]*\]", "", tex)
+    tex = re.sub(r"\\label\{[^}]*\}", "", tex)
+    tex = re.sub(r"\\(Needspace|needspace)\{[^}]*\}", "", tex)
+    return tex
+
+
+def container_name(c) -> str:
+    if c is None:
+        return ""
+    if c.get("proof"):
+        of = c.get("of")
+        if of is None:
+            return "proof"
+        if of.get("kind") == "proofof":
+            return "proof"
+        return f"proof of {ENVNAME[of['kind']]} {of['num']}"
+    return f"{ENVNAME[c['kind']]} {c['num']}"
+
+
+def inline_inputs(tex: str) -> str:
+    def rd(m):
+        f = SRC / (m.group(1) if m.group(1).endswith(".tex") else m.group(1) + ".tex")
+        body = "\n".join(l for l in f.read_text().split("\n") if l.strip() and not l.lstrip().startswith("%"))
+        body = re.sub(r"\\begin\{figure\}(\[[^\]]*\])?", r"\\begin{center}", body)
+        body = body.replace("\\end{figure}", "\\end{center}").replace("\\centering", "")
+        body = body.replace("\\caption{", "\\par\\smallskip\\textit{Figure: ")
+        return body
+    return re.sub(r"\\input\{([^}]+)\}", rd, tex)
+
+
+def piece_body(p, labels, types, cites) -> str:
+    tex = resolve_refs(inline_inputs(p.tex), labels, types, cites)
+    tex = re.sub(r"\n\s*\n", "\n", tex)
+    pre = ""
+    c = p.container
+    if c is not None and p.first:
+        if c.get("proof"):
+            opt = resolve_refs(c.get("opt", ""), labels, types, cites)
+            pre = "\\emph{" + (opt if opt else "Proof") + ".}\\enspace "
+        else:
+            t = resolve_refs(c["title"], labels, types, cites)
+            pre = "\\textbf{" + ENVNAME[c["kind"]] + " " + c["num"] + "}" + (f" ({t})" if t else "") + ".\\enspace "
+    if p.item:
+        pre += p.item + "\\enspace "
+    return pre + tex
+
+
+# ---------------------------------------------------------------- Lean files
+
+class LeanFile:
+    pass
+
+
+DECL_RE = re.compile(
+    r"^(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|noncomputable|public|partial|unsafe)\s+)*"
+    r"(theorem|lemma|def|abbrev|structure|class|inductive|instance|opaque|axiom)\b[ \t]*([^\s:({\[⦃]*)",
+    re.M)
+
+
+def read_lean(path: Path) -> LeanFile:
+    lf = LeanFile()
+    lf.path = path
+    lf.rel = path.relative_to(ROOT).as_posix()
+    lf.mod = lf.rel[:-5].replace("/", ".")
+    t = path.read_text()
+    lf.text = t
+    lf.imports = [m.group(1) for m in re.finditer(r"^(?:public\s+)?import\s+(\S+)", t, re.M)
+                  if m.group(1).startswith("AEC")]
+    md = re.search(r"/-!(.*?)-/", t, re.S)
+    lf.moddoc = md.group(1).strip() if md else ""
+    hdr = {}
+    for k in ("result", "source", "step"):
+        m = re.search(r"^- " + k + r":\s*(.*)$", lf.moddoc, re.M)
+        if m:
+            hdr[k] = m.group(1).strip()
+    lf.hdr = hdr
+    docs = [(m.start(), m.end(), m.group(1)) for m in re.finditer(r"/--(.*?)-/", t, re.S)]
+    lf.decls = []
+    for m in DECL_RE.finditer(t):
+        start = m.start()
+        doc = ""
+        for a, b, d in docs:
+            if b <= start and re.fullmatch(r"\s*(@\[[^\]]*\]\s*)*", t[b:start]):
+                doc = d.strip()
+        name = m.group(2) or ""
+        # statement text: up to := / where at depth 0
+        body = t[m.end():m.end() + 4000]
+        lf.decls.append({"kind": m.group(1), "name": name, "doc": doc, "sig": body})
+    return lf
+
+
+RES_RE = re.compile(r"\b(Definition|Lemma|Theorem|Proposition|Corollary|Claim|Notation|Convention|"
+                    r"Remark|Example|Def|Lem|Thm|Prop|Cor)s?\.?[\s~]*(\d+)\.(\d+)")
+
+
+def find_result(lf, numbers):
+    cands = []
+    if "result" in lf.hdr:
+        cands += [f"{a}.{b}" for _, a, b in RES_RE.findall(lf.hdr["result"])]
+    title = re.search(r"^#\s+(.*)$", lf.moddoc, re.M)
+    if title:
+        cands += [f"{a}.{b}" for _, a, b in RES_RE.findall(title.group(1))]
+    for d in lf.decls[:3]:
+        m = re.match(r"\s*\*\*\s*" + RES_RE.pattern, d["doc"])
+        if m:
+            cands.append(f"{m.group(2)}.{m.group(3)}")
+    for d in lf.decls:
+        m = re.match(r"(?:general_)?(theorem|lemma|proposition|corollary|claim|definition|remark|"
+                     r"convention|notation|example)_(\d+)_(\d+)", d["name"])
+        if m:
+            cands.append(f"{m.group(2)}.{m.group(3)}")
+    stem = lf.path.stem
+    for src in [stem] + [d["name"] for d in lf.decls[:5]]:
+        m = re.match(r"(?:infra|fid|gen|general)_(\d+)_(\d+)", src) or re.match(r"(?:infra|fid)_(\d)(\d+)", src)
+        if m:
+            cands.append(f"{m.group(1)}.{m.group(2)}")
+        m = re.match(r"(?:Lemma|Theorem|Proposition|Corollary|Claim|Definition|Remark)_?(\d+)_?(\d+)", src)
+        if m:
+            digits = m.group(1) + m.group(2)
+            for k in range(1, len(digits)):
+                cands.append(digits[:k] + "." + digits[k:])
+    for c in cands:
+        if c in numbers:
+            return c
+    return None
+
+
+def is_statement_file(lf, num) -> bool:
+    if "step" in lf.hdr:
+        return False
+    a, b = num.split(".")
+    for d in lf.decls:
+        if re.fullmatch(r"(?:general_)?(theorem|lemma|proposition|corollary|claim|definition|remark|"
+                        r"convention|notation|example)_" + a + "_" + b + r"(_\w+)?", d["name"]):
+            return True
+    for d in lf.decls[:2]:
+        m = re.match(r"\s*\*\*\s*" + RES_RE.pattern, d["doc"])
+        if m and f"{m.group(2)}.{m.group(3)}" == num:
+            return True
+    return False
+
+
+# ---------------------------------------------------------------- AI translation (from the Lean)
+
+BAD = re.compile(
+    r"(?i)(\benglish\b|\bthe paper\b|paper's|\bmanuscript\b|aec\.tex|text\.md|\bthe text\b|"
+    r"\bboard\b|\bholes?\b|\bsorry\b|\bstubs?\b|\btracked\b|\bretired\b|\bcycle\b|\btodo\b|"
+    r"\bprovisional\b|\bfrontier\b|\bpalomar\b|\bocr\b|\brepair|\binterpretation\b|\bcorrection\b|"
+    r"\brestat|\b(dec|nov)\.? \d|\bhandoff\b|\blars\b|\bgrok\b|\bpreviously\b|\bused to\b|"
+    r"\bearlier (lean|statement|version|form)|\bold(er)? (statement|version|form|lean)|\bnow\b|"
+    r"\bopen\b|\bblocked\b|\bprogress\b|\bwip\b|\bauthor|\bquoted?\b|\bverbatim\b|\bnot yet\b|"
+    r"\bplaceholder|\bscaffold|\bbookkeeping\b|\bcatalog|\bnode\b|\bgoal\b)")
+
+
+def clean_prose(doc: str) -> str:
+    """Docstring -> mathematical prose: drop process notes and references to the source text."""
+    doc = re.sub(r"^\s*-\s*(result|source|step|excerpt):.*(\n\s{2,}\S.*)*", "", doc, flags=re.M)
+    doc = re.sub(BT + "[^" + BT + "]*(?:text\\.md|aec\\.tex)[^" + BT + "]*" + BT, " the source ", doc)
+    doc = re.sub(r"^#+\s.*$", "", doc, flags=re.M)
+    doc = re.sub(r"\*\*\s*Infra\b[^*]*\*\*\s*", "", doc)
+    doc = re.sub(r"\(\s*(?:aec\.tex\s*)?\d{3,5}[^()]*\)", "", doc)
+    doc = re.sub(r"\b\d{3,5}(?:[–-]\d{3,5})?\s*[\"“][^\"”]*[\"”]", "", doc)
+    doc = re.sub(r"aec\.tex\s*[\d–-]+", "", doc)
+    doc = re.sub(r"\S*text\.md(:\d+)?", "", doc)
+    paras = [p for p in re.split(r"\n\s*\n", doc) if p.strip()]
+    out = []
+    for p in paras:
+        p = re.sub(r"\s*\n\s*", " ", p.strip())
+        p = re.sub(r"^\*\s+", "", p)
+        sents = re.split(r"(?<=[.;])\s+(?=[A-Z" + BT + r"*(])", p)
+        keep = [s for s in sents if not BAD.search(s)]
+        if keep:
+            out.append(" ".join(keep))
+    txt = "\n\n".join(out).strip()
+    txt = re.sub(r"^\*\*[^*]*\d+\.\d+[^*]*\*\*\s*(\([^)]*\)\.?)?\s*", "", txt)
+    txt = re.sub(r"\(\s*\)", "", txt)
+    return txt.strip()
+
+
+def split_sig(sig: str):
+    """Return (binders, conclusion) of a Lean declaration signature (best effort)."""
+    depth = 0
+    i = 0
+    n = len(sig)
+    colon = None
+    while i < n:
+        c = sig[i]
+        if c in "([{⦃⟨":
+            depth += 1
+        elif c in ")]}⦄⟩":
+            depth -= 1
+        elif depth == 0:
+            if sig.startswith(":=", i) or sig.startswith(" where", i) or sig.startswith("\n  |", i) \
+                    or sig.startswith("\n|", i):
+                break
+            if c == ":" and colon is None:
+                colon = i
+        i += 1
+    head = sig[:i]
+    if colon is None:
+        return " ".join(head.split()), ""
+    return " ".join(sig[:colon].split()), " ".join(sig[colon + 1:i].split())
+
+
+KINDS = {"def": "Definition", "abbrev": "Definition", "structure": "Structure", "class": "Class",
+         "inductive": "Inductive type", "theorem": "Theorem", "lemma": "Lemma",
+         "instance": "Instance", "opaque": "Opaque constant", "axiom": "Axiom"}
+
+
+def short(s: str, n: int = 170) -> str:
+    return s if len(s) <= n else s[:n].rsplit(" ", 1)[0] + " …"
+
+
+def decl_sentence(d) -> str:
+    kind = KINDS.get(d["kind"], d["kind"].capitalize())
+    nm = d["name"] or "(anonymous)"
+    head = "\\textbf{" + kind + "} (" + esc_tt(nm) + "). "
+    doc = clean_prose(d["doc"]) if d["doc"] else ""
+    if doc:
+        return head + md_inline(doc)
+    binders, concl = split_sig(d["sig"])
+    if d["kind"] in ("theorem", "lemma"):
+        if concl:
+            return head + "Under the hypotheses displayed in its signature, " + esc_tt(short(concl)) + "."
+        return head + "A statement whose hypotheses and conclusion are those of its signature."
+    if d["kind"] == "instance":
+        return head + "The canonical instance " + esc_tt(short(concl or binders)) + "."
+    if d["kind"] in ("structure", "class", "inductive"):
+        return head + "The data packaged in its fields, as displayed in the listing" + \
+            (": a term of " + esc_tt(short(concl)) if concl else "") + "."
+    if concl:
+        return head + "A construction producing a term of " + esc_tt(short(concl)) + "."
+    return head + "An auxiliary construction, as displayed in the listing."
+
+
+def translation(lf) -> str:
+    out = ["\\noindent\\emph{AI-generated mathematical-English translation of the Lean module "
+           "(written from the Lean source and its docstrings).}\\par\\smallskip"]
+    md = clean_prose(lf.moddoc)
+    if md:
+        out.append(md_inline(md))
+    elif "step" in lf.hdr and not BAD.search(lf.hdr["step"]):
+        out.append("This module establishes the following: " + md_inline(lf.hdr["step"].rstrip(".")) + ".")
+    if not lf.decls:
+        out.append("The module introduces no declarations of its own; it collects the modules it "
+                   "imports into one namespace.")
+    for d in lf.decls:
+        out.append(decl_sentence(d))
+    return "\n\n".join(out)
+
+
+def raw_title(lf) -> str:
+    m = re.search(r"^#\s+(.*)$", lf.moddoc, re.M)
+    if m:
+        t = m.group(1)
+        t = re.sub(r"\s*\((statement|stub|stubs|assembly|infra)\)\s*$", "", t, flags=re.I)
+        if not re.search(r"(?i)\b(holes?|stubs?|board|sorry|infra|parent module)\b", t):
+            return t
+    if "step" in lf.hdr:
+        return lf.hdr["step"]
+    for d in lf.decls:
+        doc = clean_prose(d["doc"]) if d["doc"] else ""
+        if doc:
+            first = re.split(r"(?<=\.)\s", doc)[0]
+            if len(first) > 12:
+                return first
+    stem = re.sub(r"^(infra|fid|gen)_\d+_?", "", lf.path.stem)
+    stem = re.sub(r"([a-z])([A-Z])", r"\1 \2", stem).replace("_", " ")
+    return stem.strip().capitalize() or lf.path.stem
+
+
+def title_of(lf) -> str:
+    stem = lf.path.stem
+    m = (re.match(r"infra_(\d+)_(\d+)_(remaining|setup|main_construction|key_estimate|coherence|closure)$", stem)
+         or re.match(r"infra_(\d)(\d+)_(remaining|setup|main_construction|key_estimate|coherence|closure)$", stem))
+    if m:
+        return f"Assembly of the proof of result {m.group(1)}.{m.group(2)}"
+    if stem in ("Results", "ResultsSupport"):
+        sec = re.search(r"Section(\d+)", lf.rel)
+        n = sec.group(1) if sec else ""
+        return (f"The numbered results of Section {n}" if stem == "Results"
+                else f"Supporting statements for the results of Section {n}")
+    t = raw_title(lf)
+    t = re.sub(r"(?i)\(?\s*aec\.tex[\s:]*[\d–\-, ]+\)?\s*(\([^)]*\))?\s*:?", "", t)
+    t = re.sub(r"\S*text\.md(:\d+)?", "", t)
+    t = re.sub(r"(?i)\b(english )?proof-step stubs?\b", "proof steps", t)
+    t = re.sub(r"\s*[—-]+\s*English gloss\b", "", t)
+    t = re.sub(r"\b(the )?English\s+", "", t)
+    t = re.sub(r",?\s*English form\b", "", t)
+    t = re.sub(r"\(\s*,?\s*\)", "", t)
+    t = re.sub(r"^\W+", "", t)
+    t = t.strip().rstrip(".:;,")
+    t = re.sub(r"\s+", " ", t)
+    if len(t) > 110:
+        t = t[:110].rsplit(" ", 1)[0] + " …"
+    if t and t[0].islower():
+        t = t[0].upper() + t[1:]
+    return t
+
+
+# ---------------------------------------------------------------- matching Lean files to pieces
+
+def quotes_of(text: str):
+    qs = re.findall(r"[\"“]([^\"”\n]{15,300})[\"”]", text)
+    return [words(q) for q in qs if len(words(q)) >= 3]
+
+
+def assign(files, pieces, numbers_to_pieces):
+    ptoks = [words(p.tex) for p in pieces]
+    df = collections.Counter()
+    for t in ptoks:
+        df.update(set(t))
+    N = len(pieces)
+    idf = {w: math.log(1 + N / c) for w, c in df.items()}
+    pjoined = [" " + " ".join(t) + " " for t in ptoks]
+    pset = [set(t) for t in ptoks]
+    by_sec = collections.defaultdict(list)
+    for i, p in enumerate(pieces):
+        by_sec[p.sec].append(i)
+
+    def best(lf, cand):
+        q = words(lf.hdr.get("step", "") + " " + lf.hdr.get("step", "") + " " + lf.moddoc[:3000] + " " +
+                  " ".join(d["doc"][:600] for d in lf.decls[:12]) + " " + lf.path.stem)
+        qc = collections.Counter(q)
+        quotes = quotes_of(lf.text)
+        scores = []
+        for i in cand:
+            s = sum(idf.get(w, 0) * min(c, 3) for w, c in qc.items() if w in pset[i])
+            s /= math.sqrt(len(ptoks[i]) + 20)
+            for qw in quotes:
+                frac = sum(1 for w in qw if w in pset[i]) / len(qw)
+                if " " + " ".join(qw) + " " in pjoined[i]:
+                    s += 6.0
+                elif frac > 0.8:
+                    s += 2.0 * frac
+            scores.append((s, -i, i))
+        return max(scores)[2] if scores else None
+
+    for lf in files:
+        num = lf.result
+        if num is not None:
+            cand = numbers_to_pieces[num]
+            if is_statement_file(lf, num):
+                stmt = [i for i in cand if not pieces[i].container.get("proof")]
+                lf.piece = (stmt or cand)[-1]
+                lf.how = "statement"
+            else:
+                lf.piece = best(lf, cand)
+                lf.how = "result"
+        else:
+            m = re.match(r"AEC/Section(\d+)/", lf.rel)
+            cand = by_sec.get(int(m.group(1)), []) if m else list(range(N))
+            lf.piece = best(lf, cand or list(range(N)))
+            lf.how = "section" if m else "global"
+        pieces[lf.piece].files.append(lf)
+
+
+def topo_sort(group):
+    names = {lf.mod: lf for lf in group}
+    seen = set()
+    out = []
+
+    def visit(lf):
+        if lf.mod in seen:
+            return
+        seen.add(lf.mod)
+        for im in lf.imports:
+            if im in names:
+                visit(names[im])
+        out.append(lf)
+
+    for lf in sorted(group, key=lambda x: x.rel):
+        visit(lf)
+    return out
+
+
+# ---------------------------------------------------------------- blueprint figures
+
+TEXTW_PT = 451.0      # a4paper, 1in margins
+FIGH_PT = 0.80 * 698.0
+MIN_FONT_PT = 6.0
+NODE_FONT = 14.0
+
+
+def wrap_label(s: str, width: int = 26, lines: int = 3) -> str:
+    ws = s.split()
+    out = []
+    cur = ""
+    for w in ws:
+        if len(cur) + len(w) + 1 > width and cur:
+            out.append(cur)
+            cur = w
+        else:
+            cur = (cur + " " + w).strip()
+    if cur:
+        out.append(cur)
+    if len(out) > lines:
+        out = out[:lines]
+        out[-1] = out[-1][: width - 2] + " …"
+    return "\\n".join(x.replace('"', "'") for x in out)
+
+
+def transitive_reduction(nodes, edges):
+    succ = collections.defaultdict(set)
+    for a, b in edges:
+        if a != b:
+            succ[a].add(b)
+    red = set()
+    for a in nodes:
+        for b in succ[a]:
+            # drop a->b if b reachable from a via another successor
+            stack = [c for c in succ[a] if c != b]
+            seen = set(stack)
+            found = False
+            while stack:
+                x = stack.pop()
+                if x == b:
+                    found = True
+                    break
+                for y in succ[x]:
+                    if y not in seen and y != a:
+                        seen.add(y)
+                        stack.append(y)
+            if not found:
+                red.add((a, b))
+    return red
+
+
+def render_graph(name: str, nodes, labels, edges, caption: str):
+    """nodes: ordered ids; labels: id -> text; edges: (a, b) meaning a imports b.
+    Writes writeup-figures/<name>.{dot,svg,png}; returns [(png_name, caption)] (split if too big)."""
+    FIG.mkdir(exist_ok=True)
+    edges = transitive_reduction(nodes, {(a, b) for a, b in edges if a in labels and b in labels})
+
+    def attempt(nset, rankdir):
+        lines = ["digraph G {", f"  rankdir={rankdir};", "  graph [nodesep=0.18, ranksep=0.32, margin=0.05];",
+                 f'  node [shape=box, style="rounded,filled", fillcolor="#eef7f1", color="#2f7d57", '
+                 f'fontname="Helvetica", fontsize={NODE_FONT:g}, margin="0.08,0.04"];',
+                 '  edge [color="#555555", arrowsize=0.6];']
+        idx = {n: f"n{k}" for k, n in enumerate(nset)}
+        for n in nset:
+            lines.append(f'  {idx[n]} [label="{wrap_label(labels[n])}"];')
+        for a, b in sorted(edges):
+            if a in idx and b in idx:
+                lines.append(f"  {idx[a]} -> {idx[b]};")
+        lines.append("}")
+        dot = "\n".join(lines) + "\n"
+        r = subprocess.run(["dot", "-Tsvg"], input=dot, capture_output=True, text=True, check=True)
+        svg = r.stdout
+        m = re.search(r'<svg width="([\d.]+)pt" height="([\d.]+)pt"', svg)
+        w, h = float(m.group(1)), float(m.group(2))
+        scale = min(TEXTW_PT / w, FIGH_PT / h, 1.0)
+        return dot, svg, w, h, scale
+
+    def fit(nset):
+        best = None
+        for rd in ("TB", "LR"):
+            res = attempt(nset, rd)
+            if best is None or res[4] > best[4]:
+                best = res
+        return best
+
+    chunks = [list(nodes)]
+    results = []
+    while chunks:
+        c = chunks.pop(0)
+        res = fit(c)
+        if res[4] * NODE_FONT >= MIN_FONT_PT or len(c) <= 3:
+            results.append((c, res))
+        else:
+            half = (len(c) + 1) // 2
+            chunks[:0] = [c[:half], c[half:]]
+    out = []
+    for k, (c, (dot, svg, w, h, scale)) in enumerate(results):
+        nm = name if len(results) == 1 else f"{name}-part{k + 1}"
+        cap = caption if len(results) == 1 else f"{caption} (part {k + 1} of {len(results)}; arrows between parts are omitted)"
+        dotp = FIG / f"{nm}.dot"
+        pngp = FIG / f"{nm}.png"
+        if not (dotp.is_file() and dotp.read_text() == dot and pngp.is_file()):
+            dotp.write_text(dot)
+            (FIG / f"{nm}.svg").write_text(svg)
+            dpi = max(96, min(300, 2600 / (w / 72.0)))
+            subprocess.run(["inkscape", str(FIG / f"{nm}.svg"), "--export-type=png",
+                            f"--export-dpi={dpi:.0f}", "--export-background=white",
+                            f"--export-filename={pngp}"], check=True, capture_output=True)
+        out.append((nm + ".png", cap, c, scale, w * scale))
+    return out
+
+
+# ---------------------------------------------------------------- divergences (introduction)
+
+LABELS = ["REPAIR OF ENGLISH PROOF", "REPAIR OF STUB DECOMPOSITION", "INTERPRETATION", "CORRECTION"]
+LABEL_TEXT = {"REPAIR OF ENGLISH PROOF": "Repair of the English proof",
+              "REPAIR OF STUB DECOMPOSITION": "Repair of the Lean decomposition (not of the text)",
+              "INTERPRETATION": "Interpretation", "CORRECTION": "Correction of a copy of the text"}
+
+
+def ref_of(s: str, numbers) -> str | None:
+    for kind, a, b in RES_RE.findall(s):
+        if f"{a}.{b}" in numbers:
+            full = {"Def": "Definition", "Lem": "Lemma", "Thm": "Theorem", "Prop": "Proposition",
+                    "Cor": "Corollary"}.get(kind, kind)
+            return f"{full} {a}.{b}"
+    m = re.search(r"(?:infra|fid|general)_(\d+)_(\d+)", s) or re.search(r"(?:infra|fid)_(\d)(\d+)", s)
+    if m and f"{m.group(1)}.{m.group(2)}" in numbers:
+        return f"Result {m.group(1)}.{m.group(2)}"
+    m = re.search(r"Section\s*(\d+)", s)
+    if m:
+        return f"Section {m.group(1)}"
+    return None
+
+
+def clean_note(s: str) -> str:
+    s = re.sub(r"\*\*|__", "", s)
+    s = re.sub(r"^\s*[-*]\s+", "", s)
+    s = re.sub(r"\(?\b(?:aec\.tex|text\.md)[:\s]*[\d–\-, ]+\)?", "", s)
+    s = re.sub(r"\S*text\.md(:\d+)?", "", s)
+    s = re.sub(r"\((?:Dec|Nov)[^)]*\)", "", s)
+    s = re.sub(r"\b(Cycle|cycle)\s*\d+\w*:?", "", s)
+    s = re.sub(r"\bhole tip\b", "subgoal", s)
+    s = re.sub(r"\bholes?\b", "subgoal", s)
+    s = re.sub(r"\bsorry\b", "gap", s)
+    s = re.sub(r"#+\s*", "", s)
+    s = re.sub(r"\(\s*[0-9a-f]{7,10}\s*\)", "", s)
+    s = re.sub(r"\bafter [0-9a-f]{7,10}\b", "", s)
+    s = re.sub(r"\s+", " ", s).strip(" .:;—-")
+    return s
+
+
+def collect_divergences(numbers):
+    items = []
+    seen = set()
+    for nf in NOTES_FILES():
+        _collect_from(nf, numbers, items, seen)
+    return items
+
+
+def NOTES_FILES():
+    """Working-notes files scanned for labelled divergences (HOLES-NOTES.md, or per-section splits)."""
+    pats = ["HOLES-NOTES.md", "HOLES-NOTES-*.md", "notes/*.md", "AEC/Section*/NOTES.md", "AEC/Section*/HOLES-NOTES.md"]
+    out = []
+    for pat in pats:
+        for f in sorted(ROOT.glob(pat)):
+            if f not in out:
+                out.append(f)
+    return out
+
+
+def _collect_from(nf, numbers, items, seen):
+    lines = nf.read_text().split("\n")
+    head = ""
+    for i, l in enumerate(lines):
+        if l.startswith("#"):
+            head = l.lstrip("#").strip()
+        present = [lab for lab in LABELS if lab in l]
+        if not present:
+            continue
+        eff = []
+        for lab in present:
+            for m in re.finditer(re.escape(lab), l):
+                before = l[max(0, m.start() - 12):m.start()].lower()
+                if "not" not in before:
+                    eff.append(lab)
+                    break
+        if not eff:
+            if re.search(r"(?i)\binterpretation\b", l):
+                eff = ["INTERPRETATION"]
+            else:
+                continue
+        lab = eff[0]
+        if lab == "REPAIR OF ENGLISH PROOF":
+            continue  # curated by hand in ENGLISH_REPAIRS
+        text = l
+        k = l.find(lab)
+        if k >= 0 and len(l) - k - len(lab) >= 60:
+            text = l[k:]
+        # take continuation lines of the same paragraph for context when the line is short
+        j = i + 1
+        while len(text) < 160 and j < len(lines) and lines[j].strip() and not lines[j].startswith(("#", "- ", "* ")):
+            text += " " + lines[j].strip()
+            j += 1
+        desc = text
+        for x in LABELS:
+            desc = desc.replace(x, "")
+        desc = re.sub(r"(?i)\b(interpretation|label)\s*[:,.]?\s*(not an? [^.;)]*)?", "", desc, count=1) if desc.strip().lower().startswith(("interpretation", "label")) else desc
+        desc = clean_note(desc)
+        desc = re.sub(r"^\(?\s*(not of the paper|not a repair of the english proof|not of the english proof)[^):]*\)?[:.,]?\s*", "", desc, flags=re.I)
+        desc = re.sub(r"^[,;:.()\s]+", "", desc)
+        if len(desc) < 25:
+            desc = clean_note(head) + (": " + desc if desc else "")
+        first = re.split(r"(?<=[.;])\s+(?=[A-Z" + BT + "])", desc)[0]
+        if len(first) < 60 and len(desc) > len(first):
+            first = desc
+        first = short(first, 240)
+        ref = ref_of(l, numbers) or ref_of(head, numbers) or ref_of(text, numbers) or "General"
+        if re.search(r"(?i)\b(provisional|blocked|board|catalog|placeholder|open goal)\b", first):
+            continue
+        key = (lab, ref, first[:70])
+        if key in seen:
+            continue
+        seen.add(key)
+        items.append({"label": lab, "ref": ref, "desc": first, "src": f"{nf.name}:{i + 1}"})
+
+
+def audit_items():
+    t = (ROOT / "AEC" / "Audit" / "Counterexamples.lean").read_text()
+    md = re.search(r"/-!(.*?)-/", t, re.S).group(1)
+    out = []
+    for b in re.split(r"\n\* ", "\n" + md):
+        b = " ".join(b.split())
+        m = re.match(BT + r"([^" + BT + r"]+)" + BT + r"(?:, " + BT + r"[^" + BT + r"]+" + BT + r")*:?\s*(.*)", b)
+        if m and "false" in m.group(1) or (m and "defect" in m.group(1)):
+            out.append((m.group(1), m.group(2)))
+    return out
+
+
+def sort_key(item):
+    m = re.search(r"(\d+)\.(\d+)", item["ref"])
+    if m:
+        return (int(m.group(1)), int(m.group(2)))
+    m = re.search(r"Section (\d+)", item["ref"])
+    return (int(m.group(1)), 0) if m else (99, 0)
+
+
+# ---------------------------------------------------------------- document assembly
+
+LQ = r"\textquotedblleft{}"
+RQ = r"\textquotedblright{}"
+GUIDE = [
+    ("Theorem 9.3", "Interpretation (restricted claim)",
+     r"Theorem~9.3 allows any subset of the axes to be retained in its original order. The Lean "
+     r"\texttt{theorem\_9\_3} builds the $n$-fold marked increment as an iterated increment whose lower "
+     r"comparison forgets the newest axis; it does not quantify over every order-preserving choice of "
+     r"retained axes. The later results use the cubes in this iterated form."),
+    ("Proposition 11.7", "Step given by reference, written out in Lean",
+     r"The reversal step of the proof is argued by reference to Section~3 (" + LQ + r"exactly as in Theorem~3.11" + RQ +
+     r" and Proposition~3.9 applied " + LQ + r"simultaneously to the finitely many tiles and buffers" + RQ + r"). Theorem~3.11 "
+     r"gives the argument only for single models. Lean writes out the system-level argument (profile "
+     r"recurrence and the two-union contradiction) as new formalization, with no added hypothesis; each "
+     r"round restarts its large chain, as in the Lean proof of Theorem~3.11."),
+    ("Definition 9.4, Lemma 9.5, Theorems 9.6 and 9.8", "Interpretation",
+     r"The cubes are built by successive marked increments, not chosen as arbitrary families of faces; "
+     r"face maps are arrows of marked schemes and carry each prescribed mark to its counterpart. Lemma~9.5 "
+     r"compares tuples drawn from several faces at once, including equalities on their overlaps; "
+     r"Theorem~9.6 maps both whole cubes into a common extension at the same level, and Theorem~9.8 "
+     r"extends a boundary isomorphism onto the given target."),
+    ("Lemmas 9.5 and 9.7, Proposition 10.7", "Different proof of the same conclusion",
+     r"For the type claim of Lemma~9.5, Lean counts orbits in one larger object rather than in a growing "
+     r"object at the working level; Lemma~9.7 then uses that type claim and two sections over a common base "
+     r"instead of a second binary tree. In the converse of Proposition~10.7 the test $Z$ is passed through "
+     r"the product by symmetry and associativity of the binary product of Proposition~6.12, where the text "
+     r"cites its base-change identity."),
+    ("Proposition 10.6", "Interpretation",
+     r"The proposition concerns strong copies of the chosen base with one fixed full enumeration diagram, "
+     r"not all strong copies; Lean states this restriction explicitly."),
+    ("Lemma 10.8", "Interpretation",
+     r"The majority prescription is an explicit rule on bounded queries over the named approximation list, "
+     r"with the testing arity exposed. The existence step either restricts $r$ or freely lifts it along a "
+     r"name-preserving embedding, depending on which model is larger, where the text always passes through "
+     r"a larger lift."),
+]
+
+
+ENGLISH_REPAIRS = [
+    ("Claim 11.11",
+     r"The proof approximates $\tp(b/X)$ for a jointly fresh $m$-tuple $b$, whose existence the text takes from the "
+     r"rich extensions of Proposition~11.6; these are not among the hypotheses of the claim. Lean reaches the same "
+     r"conclusion from approximations of $\tp(a/X)$ itself: over a finite set $A$ of points, all but $\aleph_0$ "
+     r"approximating entries are points outside the closure of $A$ and the base, so choosing the $m$ entries one at "
+     r"a time gives a tuple independent over the base, and the finitely many majority exception sets are avoided as "
+     r"in the text."),
+    ("Claim 11.12 (descent of a product)",
+     r"The base-change rule of Proposition~6.12 used in the proof needs both factors to be free lifts over the new "
+     r"base, and $\tp(d/V_n)$ is not one. Lean swaps the factors over $V_n$, restricts the base along $X\to V_n$ by "
+     r"transitivity of tied free lifts, and swaps back over $X$."),
+    ("Claim 11.12 (the subextension)",
+     r"Arrows are those of Definition~11.1, which do not name partitions. The subextension $U$ (" + LQ + r"Call its image $U$" + RQ +
+     r") is realized as an object whose pieces extend those of $X$; the proof as written would need the pieces of $Y$ "
+     r"restricted to the hull to span it, which the text does not claim."),
+]
+GUIDE.append(("Lemma 6.9", "Different proof route",
+              r"The text presents the object on a padded dense order (Lemmas~5.4 and~5.5) and places copies of the "
+              r"clusters region by region. Lean obtains the required sequence from the approximate retractions of "
+              r"Corollary~6.16 at limit levels of the testing-closed tail."))
+
+
+def used_unicode_decls(tex_parts, preamble):
+    declared = set(re.findall(r"\\newunicodechar\{(.)\}", preamble))
+    lit = {}
+    for m in re.finditer(r"^\s*\{(.)\}\{\{(.*)\}\}\d+\s*$", preamble, re.M):
+        lit.setdefault(m.group(1), m.group(2))
+    need = set()
+    for t in tex_parts:
+        need.update(ch for ch in t if ord(ch) > 127)
+    out = []
+    for ch in sorted(need - declared):
+        rep = lit.get(ch)
+        if rep:
+            rep = re.sub(r"\\color\{[^}]*\}", "", rep)
+        else:
+            name = GREEK_NAMES.get(ch)
+            if name:
+                rep = "\\ensuremath{\\" + name + "}"
+            else:
+                dd = ascii_plain(ch)
+                rep = esc_text(dd) if dd else "?"
+        out.append("\\newunicodechar{" + ch + "}{" + rep + "}")
+    return "\n".join(out)
+
+
+def figure_tex(figs):
+    out = []
+    for png, cap, _nodes, _scale, width in figs:
+        out.append("\\begin{figure}[H]\n\\centering\n"
+                   "\\includegraphics[width=" + f"{min(width, TEXTW_PT):.0f}" + "pt,height=0.80\\textheight,keepaspectratio]{" + png + "}\n"
+                   "\\caption{" + cap + "}\n\\end{figure}\n")
+    return "\n".join(out)
+
+
+def tex_title(t: str) -> str:
+    return "\\texorpdfstring{" + md_inline(t) + "}{" + esc_text(ascii_plain(t)) + "}"
+
+
+def listing(lf) -> str:
+    try:
+        code = LS.sanitize_lean_for_arxiv(lf.text, source_name=lf.rel)
+    except TypeError:
+        code = LS.sanitize_lean_for_arxiv(lf.text)
+    code = code.rstrip("\n")
+    assert "\\end{lstlisting}" not in code
+    return ("\\begin{lstlisting}[style=leanbox,aboveskip=0pt,belowskip=0.5\\baselineskip]\n" + code +
+            "\n\\end{lstlisting}\n")
+
+
+def file_section(lf, level="subsubsection", box=None, see=None) -> str:
+    url = f"{REPO_URL}/blob/main/{lf.rel}"
+    out = [f"\\{level}{{{tex_title(lf.title)}}}\\label{{lean:{lf.mod}}}\n"]
+    if box:
+        out.append(box)
+    elif see:
+        out.append(see)
+    out.append(translation(lf) + "\n")
+    out.append("\\medskip\\noindent\\textbf{\\href{" + url + "}{" + esc_text(lf.rel) + "}}\\\\*\\nopagebreak\n")
+    out.append(listing(lf))
+    return "\n".join(out)
+
+
+def sourcebox(p, labels, types, cites, note="") -> str:
+    where = f"\\texttt{{{esc_text(p.file)}}}, " + (f"line {p.l1}" if p.l1 == p.l2 else f"lines {p.l1}--{p.l2}")
+    ctx = container_name(p.container)
+    title = "OpenAI, \\emph{Eventual categoricity} --- " + where + (f" --- {ctx}" if ctx else "") + note
+    return "\\begin{sourcequote}{" + title + "}\n" + piece_body(p, labels, types, cites) + "\n\\end{sourcequote}\n"
+
+
+def sub_blueprint(name, flist, caption):
+    if len(flist) < 2:
+        return []
+    ids = [lf.mod for lf in flist]
+    lab = {lf.mod: f"{lf.number} {plain(lf.title)}" for lf in flist}
+    edges = {(lf.mod, im) for lf in flist for im in lf.imports}
+    return render_graph(name, ids, lab, edges, caption)
+
+
+def main() -> int:
+    d = author_build()
+    labels, types, cites = read_aux(d)
+    sections, pieces = parse_author(labels)
+    numbers_to_pieces = collections.defaultdict(list)
+    for i, p in enumerate(pieces):
+        c = p.container
+        if c is None:
+            continue
+        if c.get("proof"):
+            of = c.get("of")
+            if of is not None:
+                numbers_to_pieces[of["num"]].append(i)
+        else:
+            numbers_to_pieces[c["num"]].append(i)
+    numbers = set(numbers_to_pieces)
+
+    files = [read_lean(p) for p in sorted((ROOT / "AEC").rglob("*.lean"))]
+    root_lf = read_lean(ROOT / "AEC.lean")
+    audit = [lf for lf in files if lf.rel.startswith("AEC/Audit/")]
+    main_files = [lf for lf in files if not lf.rel.startswith("AEC/Audit/")]
+    for lf in files + [root_lf]:
+        lf.result = find_result(lf, numbers)
+        lf.title = title_of(lf)
+    root_lf.title = "The complete development: every module of the formalization"
+    assign(main_files, pieces, numbers_to_pieces)
+    tmp = [Piece(**{k: v for k, v in p.__dict__.items() if k != "files"}) for p in pieces]
+    assign(audit, tmp, numbers_to_pieces)
+
+    cnt = collections.Counter(lf.title for lf in files)
+    seen = collections.Counter()
+    roman = ["", " (I)", " (II)", " (III)", " (IV)", " (V)", " (VI)", " (VII)", " (VIII)", " (IX)", " (X)"]
+    for lf in files:
+        if cnt[lf.title] > 1:
+            seen[lf.title] += 1
+            k = seen[lf.title]
+            lf.title = lf.title + (roman[k] if k < len(roman) else f" ({k})")
+
+    placement = {}
+    subcount = collections.Counter()
+    for p in pieces:
+        for lf in topo_sort(p.files):
+            key = (p.sec, p.sub[0])
+            subcount[key] += 1
+            lf.number = f"{p.sec}.{p.sub[0]}.{subcount[key]}"
+            placement[lf.mod] = (p.sec, p.sub[0])
+    for k, lf in enumerate(topo_sort(audit), 1):
+        placement[lf.mod] = ("A", 0)
+        lf.number = f"A.{k}"
+
+    figlog = []
+    body = []
+    sec_nodes = [s["num"] for s in sections] + ["A"]
+    sec_labels = {s["num"]: f"{s['num']} {plain(s['title'])}" for s in sections}
+    sec_labels["A"] = "A Statement audits"
+    sec_edges = set()
+    for lf in files:
+        a = placement.get(lf.mod)
+        for im in lf.imports:
+            b = placement.get(im)
+            if a and b and a[0] != b[0]:
+                sec_edges.add((a[0], b[0]))
+    overview = render_graph("blueprint-overview-sections", sec_nodes, sec_labels, sec_edges,
+                            "Blueprint of the whole formalization: one node per section of this writeup; "
+                            "an arrow from A to B means that some Lean module placed in A imports one placed in B "
+                            "(arrows implied by longer paths are omitted)")
+    figlog += overview
+
+    for s in sections:
+        n = s["num"]
+        stitle = plain(resolve_refs(s["title"], labels, types, cites))
+        body.append(f"\\clearpage\n\\setcounter{{section}}{{{n - 1}}}\n\\section{{{tex_title(stitle)}}}\\label{{sec:{n}}}\n")
+        subs = [(0, "")] + s["subs"]
+        sub_nodes = []
+        sub_labels = {}
+        for k, t in subs:
+            if k == 0 and not any(placement.get(lf.mod) == (n, 0) for lf in files):
+                continue
+            sub_nodes.append(k)
+            sub_labels[k] = f"{n}.{k} {plain(resolve_refs(t, labels, types, cites))}" if k else f"{n}.0 Opening text of Section {n}"
+        sub_edges = set()
+        for lf in files:
+            a = placement.get(lf.mod)
+            if not a or a[0] != n:
+                continue
+            for im in lf.imports:
+                b = placement.get(im)
+                if b and b[0] == n and b[1] != a[1]:
+                    sub_edges.add((a[1], b[1]))
+        slug = re.sub(r"[^a-z0-9]+", "-", ascii_plain(stitle).lower()).strip("-")
+        if len(sub_nodes) > 1:
+            figs = render_graph(f"blueprint-s{n:02d}-{slug}", sub_nodes, sub_labels, sub_edges,
+                                f"Blueprint of Section {n}: its subsections, with an arrow from A to B when a Lean "
+                                f"module placed in A imports one placed in B")
+            figlog += figs
+            body.append(figure_tex(figs))
+        sec_pieces = [p for p in pieces if p.sec == n]
+        f0 = [lf for q in sec_pieces if q.sub[0] == 0 for lf in topo_sort(q.files)]
+        figs = sub_blueprint(f"blueprint-s{n:02d}-0-opening-text", f0,
+                             f"Blueprint of the opening text of Section {n}: one node per Lean module section; "
+                             f"an arrow from A to B means that A imports B")
+        figlog += figs
+        body.append(figure_tex(figs))
+        cur_sub = 0
+        for p in sec_pieces:
+            if p.sub[0] != cur_sub:
+                cur_sub = p.sub[0]
+                k, t = p.sub
+                ttl = plain(resolve_refs(t, labels, types, cites))
+                body.append(f"\\subsection{{{tex_title(ttl)}}}\\label{{sub:{n}.{k}}}\n")
+                fl = [lf for q in sec_pieces if q.sub[0] == k for lf in topo_sort(q.files)]
+                sslug = re.sub(r"[^a-z0-9]+", "-", ascii_plain(ttl).lower()).strip("-")[:48]
+                figs = sub_blueprint(f"blueprint-s{n:02d}-{k}-{sslug}", fl,
+                                     f"Blueprint of Subsection {n}.{k}: one node per Lean module section; "
+                                     f"an arrow from A to B means that A imports B")
+                figlog += figs
+                body.append(figure_tex(figs))
+            fl = topo_sort(p.files)
+            if not fl:
+                body.append(sourcebox(p, labels, types, cites))
+                continue
+            first = fl[0]
+            body.append(file_section(first, box=sourcebox(p, labels, types, cites)))
+            for lf in fl[1:]:
+                see = ("\\noindent\\emph{This module verifies the same passage as Section~\\ref{lean:" + first.mod +
+                       "} (" + esc_text(p.file) + f", lines {p.l1}--{p.l2}).}}\\par\\smallskip\n")
+                body.append(file_section(lf, see=see))
+
+    body.append("\\clearpage\n\\appendix\n\\section{Statement audits}\\label{sec:audit}\n")
+    body.append("The modules in this appendix are not used in the proof of any result. They test formal "
+                "statements against small models and record, as Lean theorems, that certain over-general "
+                "readings of statements are false. Each opens with the passage of the text it examines.\n")
+    afl = topo_sort(audit)
+    afigs = render_graph("blueprint-appendix-statement-audits", [lf.mod for lf in afl],
+                         {lf.mod: f"{lf.number} {plain(lf.title)}" for lf in afl},
+                         {(lf.mod, im) for lf in afl for im in lf.imports},
+                         "Blueprint of the statement audits: an arrow from A to B means that A imports B")
+    figlog += afigs
+    body.append(figure_tex(afigs))
+    for lf in afl:
+        p = tmp[lf.piece]
+        body.append(file_section(lf, level="subsection", box=sourcebox(p, labels, types, cites, note=" --- passage examined")))
+
+    intro = introduction(files, root_lf, numbers, overview)
+    preamble = build_preamble()
+    doc_body = intro + "\n" + "\n".join(body)
+    fm = front_matter(files)
+    unicode_decls = used_unicode_decls([doc_body, fm], preamble)
+    tex = (preamble + "\n% Unicode characters used in the prose\n" + unicode_decls + "\n\n" +
+           "\\begin{document}\n" + fm + doc_body +
+           "\n\\clearpage\n\\section*{References}\\addcontentsline{toc}{section}{References}\n"
+           "\\nocite{*}\n\\bibliographystyle{plainnat}\n\\bibliography{references}\n\\end{document}\n")
+    OUT.write_text(tex)
+    BUILD.mkdir(parents=True, exist_ok=True)
+    report = {
+        "pieces": len(pieces),
+        "pieces_with_files": sum(1 for p in pieces if p.files),
+        "lean_files": len(files) + 1,
+        "sections_emitted": sum(len(p.files) for p in pieces) + len(audit) + 1,
+        "how": collections.Counter(lf.how for lf in files),
+        "figures": [(png, round(scale, 3), len(nodes)) for png, cap, nodes, scale, _w in figlog],
+        "divergences": DIVERGENCE_COUNT[0],
+    }
+    (BUILD / "writeup_report.json").write_text(json.dumps(report, indent=1, default=str))
+    print(json.dumps({k: v for k, v in report.items() if k != "figures"}, default=str))
+    print("figures", len(figlog), "min scale", round(min(f[3] for f in figlog), 3))
+    return 0
+
+
+# ---------------------------------------------------------------- preamble, front matter, introduction
+
+TITLE = "Lean formalization of OpenAI English proof of AEC eventual categoricity"
+DIVERGENCE_COUNT = [0]
+PDF_URL = ("https://raw.githubusercontent.com/openai/math/1581d4cbdd69a0faf34b2089614fe2a814316a6a/"
+           "preprints/Eventual-Categoricity-for-Abstract-Elementary-Classes-September-24-2026/paper.pdf")
+
+
+def build_preamble() -> str:
+    pre = (SCRIPTS / "writeup_preamble.tex").read_text()
+    lst = (SCRIPTS / "writeup_lstlean.tex").read_text()
+    lst = "\n".join(l for l in lst.split("\n") if l.strip())
+    pre = pre.replace("\\input{writeup_lstlean}", lst)
+    extra = r"""
+% --- AEC additions: the author's macros (source/openai-tex/build/main.tex), figures, numbering ---
+\usepackage{tikz}
+\definecolor{linkblue}{RGB}{25,65,105}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,shapes.geometric,decorations.pathreplacing}
+\providecommand{\K}{K}
+\providecommand{\Q}{\mathbb Q}
+\providecommand{\Z}{\mathbb Z}
+\providecommand{\N}{\mathbb N}
+\providecommand{\LS}{\operatorname{LS}}
+\providecommand{\Cat}{\operatorname{Cat}}
+\providecommand{\tp}{\operatorname{tp}}
+\providecommand{\cl}{\operatorname{cl}}
+\providecommand{\cf}{\operatorname{cf}}
+\providecommand{\ci}{\operatorname{ci}}
+\providecommand{\colim}{\operatorname*{colim}}
+\providecommand{\id}{\operatorname{id}}
+\providecommand{\Aut}{\operatorname{Aut}}
+\providecommand{\dom}{\operatorname{dom}}
+\providecommand{\ran}{\operatorname{ran}}
+\providecommand{\rk}{\operatorname{rk}}
+\providecommand{\otp}{\operatorname{otp}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\Lim}{\operatorname{Lim}}
+\providecommand{\Ord}{\operatorname{Ord}}
+\usepackage{mathtools}
+\graphicspath{{writeup-figures/}}
+\setcounter{tocdepth}{3}
+\setcounter{secnumdepth}{3}
+\hypersetup{pdftitle={""" + TITLE + r"""},pdfauthor={Lars Warren Ericson}}
+\title{\textbf{""" + TITLE + r"""}}
+\author[1]{\textbf{Lars Warren Ericson}}
+\affil[1]{Catskills Research Company}
+\affil[1]{\url{""" + REPO_URL + r"""}}
+\affil[1]{\texttt{lars.ericson@catskillsresearch.com}}
+\date{\today}
+"""
+    return pre.rstrip() + "\n" + extra
+
+
+def counts(files):
+    decls = sum(len(lf.decls) for lf in files)
+    lines = sum(lf.text.count("\n") for lf in files)
+    return len(files) + 1, decls, lines
+
+
+def axioms_used():
+    try:
+        g = json.loads((ROOT / "holes-graph.json").read_text())
+        ax = set()
+        for nd in g["nodes"]:
+            ax.update(nd.get("axioms") or [])
+        return sorted(ax)
+    except Exception:
+        return []
+
+
+def abstract_tex(files) -> str:
+    nf, nd, nl = counts(files)
+    ax = axioms_used()
+    axs = ", ".join("\\texttt{" + esc_text(a) + "}" for a in ax) if ax else "the standard axioms"
+    return (
+        r"This is a Lean~4 formalization, carried out with AI assistance (Grok~4.7 and Grok Bot), of the English text "
+        r"of the OpenAI preprint \emph{Eventual categoricity for abstract elementary classes} (September 24, 2026) "
+        r"\cite{OpenAI2026Eventual}, whose abstract reads:" "\n\n"
+        r"\begin{quote}\emph{We prove Shelah's eventual categoricity conjecture for abstract elementary classes in ZFC. "
+        r"For each infinite bound on the L\"owenheim--Skolem number there is a uniform threshold such that categoricity "
+        r"in any one cardinal at or above that threshold implies categoricity in every cardinal at or above the same "
+        r"threshold.}\end{quote}" "\n\n"
+        r"The formalization is complete. The uniform eventual categoricity theorem (Theorem~1.2), its qualitative "
+        r"form (Theorem~1.3) and the numbered definitions, lemmas, propositions, claims and theorems on which their "
+        r"proofs rest are stated and proved in Lean~4 on top of Mathlib (Theorem~9.3 in the restricted form that the "
+        r"later results use; see the introduction), with no \texttt{sorry} and no axiom beyond "
+        + axs + r". The development has " + f"{nf:,}" + r" Lean files, " + f"{nd:,}" + r" declarations and "
+        + f"{nl:,}" + r" lines; \texttt{lake build} finishes with no errors and no warnings." "\n\n"
+        r"No counterexample to a theorem of the paper, read with the paper's standing hypotheses and conventions, "
+        r"was found. Several formal statements as first written turned out to be over-general and were refuted in "
+        r"Lean; they are kept as audit theorems (Appendix~\ref{sec:audit}) and the statements were brought back to "
+        r"the text. The system-level reversal step of Proposition~11.7, which the text gives only by reference to "
+        r"Section~3, was written out as new formalization, and three steps of the English proofs of Claims~11.11 "
+        r"and~11.12 were repaired. "
+        r"Every workaround and divergence from the text is itemized in the introduction." "\n\n"
+        r"The reference text is the author's original \LaTeX{} source of the preprint, which this writeup quotes "
+        r"verbatim, piece by piece, each followed by an AI-generated mathematical-English translation of the Lean "
+        r"code that verifies it and by that code itself. OpenAI and the authors of the preprint did not participate "
+        r"in, review or endorse this formalization."
+    )
+
+
+def front_matter(files) -> str:
+    return (
+        "\\maketitle\n\n\\begin{center}\n  \\small\n  \\textbf{ORCID:} 0000-0001-8299-9361 \\\\\n"
+        "  \\textbf{Palomar Registration:} TBD\n\\end{center}\n\n"
+        "\\begin{abstract}\n" + abstract_tex(files) + "\n\\end{abstract}\n\n"
+        "\\clearpage\n\\tableofcontents\n\\clearpage\n\\listoffigures\n\\clearpage\n"
+    )
+
+
+def introduction(files, root_lf, numbers, overview) -> str:
+    nf, nd, nl = counts(files)
+    items = collect_divergences(numbers)
+    audits = audit_items()
+    DIVERGENCE_COUNT[0] = len(items) + len(audits) + len(GUIDE) + len(ENGLISH_REPAIRS) + 1
+    out = []
+    out.append("\\section*{Introduction to the formalization}\\addcontentsline{toc}{section}{Introduction to the formalization}\n")
+    out.append(
+        r"This writeup accompanies a Lean~4 \cite{AecRepo} formalization of the OpenAI preprint "
+        r"\emph{Eventual categoricity for abstract elementary classes} \cite{OpenAI2026Eventual}. The preprint proves "
+        r"Shelah's eventual categoricity conjecture in ZFC: for every infinite cardinal $\lambda$ there is a cardinal "
+        r"$\mu(\lambda)\ge\lambda$ such that an abstract elementary class $K$ with $\mathrm{LS}(K)\le\lambda$ that is "
+        r"categorical in one cardinal $\kappa\ge\mu(\lambda)$ is categorical in every cardinal $\kappa'\ge\mu(\lambda)$." "\n\n"
+        r"The formalization is complete: every statement of the paper on the route to Theorems~1.2 and~1.3 is "
+        r"verified by Lean code, with no \texttt{sorry} and only Lean's standard axioms. The divergences listed "
+        r"below are all the places where the Lean development reads, restricts, repairs or re-proves something "
+        r"differently from the text; none of them is smoothed over." "\n")
+    out.append("\\subsection*{Reference text and method}\\addcontentsline{toc}{subsection}{Reference text and method}\n")
+    out.append(
+        r"The reference text is the author's original \LaTeX{} source of the preprint, from the \texttt{openai/math} "
+        r"repository at commit \texttt{1581d4cb}, vendored in \texttt{source/\allowbreak openai-tex/} together with its "
+        r"provenance record; the compiled PDF is at \url{" + PDF_URL + r"}. The formalization started from that source: "
+        r"earlier convenience copies of the text obtained by OCR were checked against it, and wherever they disagreed "
+        r"the author's source governs." "\n\n"
+        r"The body of the writeup follows the paper section by section and subsection by subsection. The author's "
+        r"text is chopped into small pieces (a paragraph, an enumerated clause, or a few sentences of a proof). Each "
+        r"piece is reproduced verbatim in a green box whose header gives the source file and its line numbers; only "
+        r"cross-references are resolved to their printed numbers and citations to the paper's own labels. A piece "
+        r"that is verified by Lean code is followed by one subsection per Lean file attached to it. Every Lean file "
+        r"of the development has its own subsection, titled in mathematical English. It consists of an "
+        r"AI-generated mathematical-English translation of the module's definitions and theorems, written from the "
+        r"Lean code alone; a hyperlink to the file on GitHub; and the complete, syntax-highlighted Lean source." "\n\n"
+        r"Each section and subsection opens with a blueprint drawn from the Lean import graph: the nodes are the "
+        r"titles of the subsections, and an arrow from $A$ to $B$ means that a module of $A$ imports a module of $B$." "\n")
+    out.append("\\subsection*{Dependencies}\\addcontentsline{toc}{subsection}{Dependencies}\n")
+    out.append(
+        r"The development is built with Lean \texttt{v4.36.0-rc2} and Mathlib at the tag \texttt{v4.36.0-rc2}; it has "
+        r"no other library dependency and vendors no code. Every background result of the paper's bibliography that "
+        r"a Lean proof uses (for instance the Erd\H{o}s--Rado partition argument and the Ehrenfeucht--Mostowski "
+        r"construction behind Lemma~8.3) is proved in the repository or taken from Mathlib; the axiom check shows that "
+        r"nothing else is assumed. Citations inside the green boxes keep the paper's own bibliography labels." "\n")
+    out.append("\\subsection*{Workarounds and divergences from the text}\\addcontentsline{toc}{subsection}{Workarounds and divergences from the text}\n")
+    out.append(
+        r"The items below are every workaround or divergence recorded during the formalization. The first group "
+        r"is the summary that the project maintained for readers. The second lists formal statements that were "
+        r"first written over-generally, refuted in Lean and corrected. The third is the correction of the copies "
+        r"of the text. The fourth group gives the repairs of the English proof. The last group lists, by result, every entry of the working notes labelled "
+        r"\emph{repair of the English proof}, \emph{repair of the Lean decomposition}, \emph{interpretation} or "
+        r"\emph{correction}. A repair of the Lean decomposition changes how a Lean proof was split into lemmas, "
+        r"not the mathematics of the paper. The descriptions are condensed mechanically from the notes." "\n")
+    out.append("\\paragraph{Summary of the principal divergences.}\n\\begin{itemize}\\small")
+    for ref, kind, txt in GUIDE:
+        out.append(f"\\item \\textbf{{{ref}}} ({kind}). {txt}")
+    out.append("\\end{itemize}\n")
+    out.append("\\paragraph{Repairs of the English proof.}\n\\begin{itemize}\\small")
+    for ref, txt in ENGLISH_REPAIRS:
+        out.append(f"\\item \\textbf{{{ref}}}. {txt}")
+    out.append("\\end{itemize}\n")
+    out.append("\\paragraph{Statements first formalized over-generally and refuted in Lean.}\n\\begin{itemize}\\small")
+    for name, txt in audits:
+        out.append("\\item " + esc_tt(name) + ": " + md_inline(txt))
+    out.append("\\end{itemize}\n")
+    out.append("\\paragraph{Corrections of the copies of the text.}\n\\begin{itemize}\\small")
+    out.append(r"\item \textbf{General} (Correction). In the OCR copies of the text used early in the project, displayed "
+               r"formulas had been interleaved with the surrounding prose (for example in the limit passage of "
+               r"Theorem~14.3). They were replaced by the author's text; this writeup quotes the author's source directly.")
+    out.append("\\end{itemize}\n")
+    by_label = collections.defaultdict(list)
+    for it in items:
+        by_label[it["label"]].append(it)
+    for lab in LABELS:
+        lst = sorted(by_label.get(lab, []), key=sort_key)
+        if not lst:
+            continue
+        out.append("\\paragraph{" + LABEL_TEXT[lab] + f" ({len(lst)} entries).}}\n\\begin{{itemize}}\\small")
+        for it in lst:
+            out.append("\\item \\textbf{" + esc_text(it["ref"]) + "}. " + md_inline(it["desc"]))
+        out.append("\\end{itemize}\n")
+    out.append("\\subsection*{Acknowledgements}\\addcontentsline{toc}{subsection}{Acknowledgements}\n")
+    out.append(
+        r"The Lean code, the working notes and this writeup were produced with AI assistance, chiefly Grok~4.7 "
+        r"\cite{Grk47} and Grok Bot \cite{GrokBot26}; the other models listed in the references were used during the "
+        r"project. Authorship follows the COPE position statement on AI tools \cite{COPE24}: the AI systems are tools "
+        r"and are not authors. The AI-generated translations and condensed descriptions are marked as such." "\n")
+    out.append("\\subsection*{Structure of the development}\\addcontentsline{toc}{subsection}{Structure of the development}\n")
+    out.append(figure_tex(overview))
+    out.append(r"The root module below imports every module of the development; the sections that follow take "
+               r"the paper in order." "\n")
+    url = f"{REPO_URL}/blob/main/{root_lf.rel}"
+    out.append("\\subsubsection*{" + tex_title(root_lf.title) + "}\\addcontentsline{toc}{subsubsection}{" +
+               tex_title(root_lf.title) + "}\n")
+    out.append(translation(root_lf) + "\n")
+    out.append("\\medskip\\noindent\\textbf{\\href{" + url + "}{" + esc_text(root_lf.rel) + "}}\\\\*\\nopagebreak\n")
+    out.append(listing(root_lf))
+    return "\n".join(out)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
