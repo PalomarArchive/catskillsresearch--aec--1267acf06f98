@@ -2134,7 +2134,6 @@
   ],
   "infra_12_3_sep_params": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -8137,7 +8136,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T12:59:50Z",
+ "generated": "2026-12-15T13:02:03Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",

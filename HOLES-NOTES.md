@@ -5987,3 +5987,4 @@ Board at 0c3f5d7b: 8 sorry, 1892 done, 5 open, 3 blocked, 35 provisional, 0 prob
 * `infra_12_3_sep_first` proved: the least index of Iio ϵ where the leaves differ (well-founded), below which they agree.
 * `infra_12_3_sep_transfer` proved: SD.of_strong along both maps, then symm and trans; the size bound of N from injectivity of g₀.
 * `infra_12_3_sep_node_arrow` proved: after substituting the node (κ is a variable), g is the branch inclusion at the top; copyF_inc, the inclusion's commutation, the leaf isomorphism's commutation and extension of b_η, and b_comm.
+* `infra_12_3_sep_params` proved: each node of length i < ϵ carries at most 2^|i|·|β| ≤ χ·χ = χ tests (sc.short, |β| ≤ σ < χ); ϵ ≤ χ nodes levels give ε·χ ≤ χ (mk_sigma, sum_const').

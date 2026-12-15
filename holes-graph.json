@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T12:59:51Z",
+ "updated": "2026-12-15T13:02:03Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 7,
- "doneCount": 1903,
+ "sorryCount": 6,
+ "doneCount": 1904,
  "counts": {
-  "open": 5,
+  "open": 4,
   "blocked": 2,
   "provisional": 35,
-  "done": 1903,
+  "done": 1904,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 5,
+  "open": 4,
   "blocked": 2,
   "provisional": 26,
-  "done": 1707,
+  "done": 1708,
   "idk": 0
  },
  "legend": {
@@ -45,7 +45,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_3_sep_node_arrow",
+   "id": "infra_12_3_sep_params",
    "from": "open",
    "to": "done"
   }
@@ -54,7 +54,7 @@
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 1,
+   "T3": 0,
    "T4": 2,
    "T5": 2
   },
@@ -18220,17 +18220,16 @@
    "file": "AEC/Section12/infra_12_3_sep_params.lean",
    "detail": "aec.tex 4718 \"At a leaf, apply the induction hypothesis once more ... Obtain a full isomorphism j_η: C_η ≃ R_ϵ. Let A be the list of all reference images of the splitting tests. Its length is at most χ, since there were at most χ splitting nodes and each test had length at most σ.\"; 4720 \"For two different leaves, use their first splitting node. The associated test has the same image in A on both branches, whereas its comparison with the images of f is opposite. Arrow preservation of diagrams carries this distinction to the leaves, and j_η preserves it in R_ϵ. Consequently the 2^ϵ lists j_η(f_η) lie in different orbits over A.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 12.3 (Joint boundary comparisons): (g2) the parameters: the splitting tests (one for each node of length below ϵ and each index of β) number at most χ (\"there were at most χ splitting nodes and each test had length at most σ\")",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -18587,8 +18586,7 @@
     "infra_12_3_sep_transfer"
    ],
    "blockers": [
-    "infra_12_3_sep_bridge",
-    "infra_12_3_sep_params"
+    "infra_12_3_sep_bridge"
    ],
    "difficulty": {
     "features": {
@@ -75572,7 +75570,6 @@
  "frontier": [
   "infra_12_2_succ_active",
   "infra_12_3_sep_bridge",
-  "infra_12_3_sep_params",
   "infra_12_3_up_tree",
   "infra_12_5_raw"
  ],
