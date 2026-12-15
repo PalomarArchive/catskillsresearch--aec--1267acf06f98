@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T12:41:34Z",
+ "updated": "2026-12-15T12:44:20Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 7,
- "doneCount": 1897,
+ "sorryCount": 6,
+ "doneCount": 1899,
  "counts": {
-  "open": 5,
+  "open": 4,
   "blocked": 2,
-  "provisional": 35,
-  "done": 1897,
+  "provisional": 34,
+  "done": 1899,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 5,
+  "open": 4,
   "blocked": 2,
-  "provisional": 26,
-  "done": 1701,
+  "provisional": 25,
+  "done": 1703,
   "idk": 0
  },
  "legend": {
@@ -45,19 +45,14 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_3_pf_boundary",
+   "id": "infra_12_3_plus_family",
    "from": "open",
    "to": "done"
   },
   {
-   "id": "infra_12_3_plus_face",
+   "id": "infra_12_3_up_plus",
    "from": "provisional",
    "to": "done"
-  },
-  {
-   "id": "infra_12_3_plus_family",
-   "from": "blocked",
-   "to": "open"
   }
  ],
  "difficultyCounts": {
@@ -65,7 +60,7 @@
    "T1": 0,
    "T2": 0,
    "T3": 0,
-   "T4": 2,
+   "T4": 1,
    "T5": 3
   },
   "blocked": {
@@ -17361,7 +17356,6 @@
     "infra_12_3_up_tree"
    ],
    "blockers": [
-    "infra_12_3_up_plus",
     "infra_12_3_up_separate",
     "infra_12_3_up_tree"
    ],
@@ -17925,17 +17919,16 @@
    "file": "AEC/Section12/infra_12_3_plus_family.lean",
    "detail": "aec.tex 4714 \"It remains to extend (14) to the children; merely choosing arbitrary isomorphisms of the new worlds would not suffice. First do this for the plus child. Process all proper subsets s ⊊ a in increasing cardinality. Consider the restriction of the plus step to the axes s ∪ {k} and the corresponding restriction of R_i → R_{i+1}. On the base vertex, the prescribed map is (b_η)_s. On every other proper vertex it is either a restriction of that map or one of the upper maps already constructed at a proper subset of s. These maps commute on all indicated subfaces by construction. The restriction has at most n - 1 axes, so the induction hypothesis lifts this boundary prescription onto its upper vertex. This supplies the map at s, whether that vertex is active or repeated from a smaller active one. The resulting family is the required plus boundary map.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 12.3 (Joint boundary comparisons): (d2) the plus boundary map: processing the proper faces in increasing cardinality with the single-face lift gives a pointed prescribed boundary isomorphism ∂Y ≃ ∂R' extending b along the two steps",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -18233,9 +18226,9 @@
    "label": "Lemma 12.3 (Joint boundary comparisons): (d) plus-child boundary extension: processing s ⊊ a by increasing cardinality, the induction hypothesis on the restriction to s ∪ {k} of the plus step and of the reference step lifts the boundary prescription onto the upper vertex; composing with the identification gives the minus boundary map; both extend b_η and the two test copies have equal reference images",
    "section": 12,
    "file": "AEC/Section12/infra_12_3_up_plus.lean",
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 4714 \"It remains to extend (14) to the children; merely choosing arbitrary isomorphisms of the new worlds would not suffice. First do this for the plus child. Process all proper subsets s ⊊ a in increasing cardinality. Consider the restriction of the plus step to the axes s ∪ {k} and the corresponding restriction of R_i → R_{i+1}. ... The restriction has at most n - 1 axes, so the induction hypothesis lifts this boundary prescription onto its upper vertex. ... Compose it with the given minus-to-plus boundary identification to obtain the minus boundary map. Both extend b_η, and the two copies of the test have equal reference images.\"",
+   "detail": "aec.tex 4714 \"It remains to extend (14) to the children; merely choosing arbitrary isomorphisms of the new worlds would not suffice. First do this for the plus child. Process all proper subsets s ⊊ a in increasing cardinality. Consider the restriction of the plus step to the axes s ∪ {k} and the corresponding restriction of R_i → R_{i+1}. ... The restriction has at most n - 1 axes, so the induction hypothesis lifts this boundary prescription onto its upper vertex. ... Compose it with the given minus-to-plus boundary identification to obtain the minus boundary map. Both extend b_η, and the two copies of the test have equal reference images.\"",
    "path": "main",
-   "status": "provisional",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 12.3 (Joint boundary comparisons): (d) plus-child boundary extension: processing s ⊊ a by increasing cardinality, the induction hypothesis on the restriction to s ∪ {k} of the plus step and of the reference step lifts the boundary prescription onto the upper vertex; composing with the identification gives the minus boundary map; both extend b_η and the two test copies have equal reference images",
@@ -18245,7 +18238,6 @@
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -18253,9 +18245,7 @@
    "deps": [
     "infra_12_3_plus_family"
    ],
-   "blockers": [
-    "infra_12_3_plus_family"
-   ],
+   "blockers": [],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -75322,7 +75312,6 @@
  ],
  "frontier": [
   "infra_12_2_succ_active",
-  "infra_12_3_plus_family",
   "infra_12_3_up_separate",
   "infra_12_3_up_tree",
   "infra_12_5_raw"
