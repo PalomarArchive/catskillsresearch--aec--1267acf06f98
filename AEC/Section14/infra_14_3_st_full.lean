@@ -42,10 +42,10 @@ theorem infra_14_3_st_full {K : AbstractElementaryClass.{u}} {D : MinimalData K}
     if hs : s = Finset.univ then (by subst hs; exact S.top) else h'.onFace s hs
   have hφu : φ Finset.univ = S.top := by
     show (if hs : (Finset.univ : Finset (Fin n)) = Finset.univ then _ else _) = S.top
-    rw [dif_pos rfl]
+    rw [dite_eq_left_of_eq_true (eq_self _)]
   have hφp : ∀ s (hs : s ≠ Finset.univ), φ s = h'.onFace s hs := fun s hs => by
     show (if hs : s = Finset.univ then _ else _) = _
-    rw [dif_neg hs]
+    rw [dite_eq_right_of_eq_false (eq_false hs)]
   have cX : ∀ {s t : Finset (Fin n)} (hst : s ⊆ t) (x : (S.UX.vertex s).carrier),
       S.intoX.onVertex t (S.UX.le hst x) = X.le hst (S.intoX.onVertex s x) :=
     fun hst x => DFunLike.congr_fun (S.intoX.comm hst) x
