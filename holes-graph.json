@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T14:31:43Z",
+ "updated": "2026-12-15T14:34:51Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 6,
- "doneCount": 1928,
+ "sorryCount": 5,
+ "doneCount": 1929,
  "counts": {
-  "open": 4,
+  "open": 3,
   "blocked": 2,
   "provisional": 32,
-  "done": 1928,
+  "done": 1929,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 4,
+  "open": 3,
   "blocked": 2,
   "provisional": 23,
-  "done": 1732,
+  "done": 1733,
   "idk": 0
  },
  "legend": {
@@ -45,16 +45,16 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_2_act_backward",
+   "id": "infra_12_2_act_card",
    "from": "open",
-   "to": "provisional"
+   "to": "done"
   }
  ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 2,
+   "T3": 1,
    "T4": 1,
    "T5": 1
   },
@@ -16946,17 +16946,16 @@
    "file": "AEC/Section12/infra_12_2_act_card.lean",
    "detail": "aec.tex 4258 \"At an eligible uniform level µ, all vertices have size µ.\"; 4786 \"Since cf(µ) = ℵ0, choose countable bounded exhaustions of both tops\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 12.2 (Exact geometric boundary lifting): the top of a pointed system uniform at a sufficiently closed level µ has cardinality µ",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -17490,7 +17489,6 @@
    ],
    "blockers": [
     "infra_12_2_act_backward",
-    "infra_12_2_act_card",
     "infra_12_2_act_chain",
     "infra_12_2_act_forward"
    ],
@@ -76468,7 +76466,6 @@
   }
  ],
  "frontier": [
-  "infra_12_2_act_card",
   "infra_12_2_act_chain",
   "infra_12_2_act_forward",
   "infra_12_5_raw"
