@@ -37,10 +37,16 @@ theorem infra_14_3_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbou
           BoundaryExtendsToTop PX PY h := by
   classical
   obtain ⟨lam, hlam0, -, -, hrank⟩ := corollary_10_10 K D hD hD0 hls0
+  obtain ⟨lamI, -, hbijI⟩ := infra_12_2_inactive_bij K D hD hD0 hls0
   obtain ⟨γ, hγlam, hγ, hbase⟩ := infra_14_3_base K D hD hD0 hls0
-    (max (Order.succ lam) D.diagramBound)
-  have hlamγ : lam < γ := (Order.lt_succ lam).trans_le ((le_max_left _ _).trans hγlam)
-  have hγΔ : D.diagramBound ≤ γ := (le_max_right _ _).trans hγlam
+    (max (max (Order.succ lam) D.diagramBound) lamI)
+  have hlamγ : lam < γ := (Order.lt_succ lam).trans_le
+    ((le_max_left _ _).trans ((le_max_left _ _).trans hγlam))
+  have hγΔ : D.diagramBound ≤ γ := (le_max_right _ _).trans ((le_max_left _ _).trans hγlam)
+  have hγinact : ∀ {n : ℕ} {L : Set (Finset (Fin n))} (X : GeometricSystem K n L)
+      (PX : X.IsPointed D) {t a : Finset (Fin n)} (ha : IsLargestActive L t a),
+      γ ≤ Model.card (X.vertex a) → Function.Bijective (X.le ha.2.1) :=
+    by intro n L X PX t a ha hc; exact hbijI X PX ha (((le_max_right _ _).trans hγlam).trans hc)
   have hγ0 : D.lam0 < γ := hlam0.trans hlamγ
   have hγbasis : ∀ M : PointedModel K D, K.Mem M.M → γ ≤ Model.card M.M →
       ∀ Q : Set M.M.carrier,
@@ -103,7 +109,7 @@ theorem infra_14_3_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbou
           (fun s hs => (hle s hs).trans_lt hsmall) h hpt
       · have hEq : A.kappa i.1 = ρ := le_antisymm (hmax i.1 i.2) (le_of_not_gt hsmall)
         by_cases hgt : γ < ρ
-        · exact infra_14_3_step K D hD hγ hls0 hγ0 hγΔ hγbasis hgt hbelowLift hL A X Y PX PY hassign hmax
+        · exact infra_14_3_step K D hD hγ hls0 hγ0 hγΔ hγbasis hγinact hgt hbelowLift hL A X Y PX PY hassign hmax
             ⟨i.1, i.2, hEq⟩ h hpt
         · have hργ' : ρ = γ := le_antisymm (le_of_not_gt hgt) hργ
           exact hbase hL A (fun s hs =>

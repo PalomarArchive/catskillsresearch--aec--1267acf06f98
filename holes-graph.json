@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T17:53:56Z",
+ "updated": "2026-12-15T17:56:55Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 17,
- "doneCount": 1995,
+ "sorryCount": 16,
+ "doneCount": 1996,
  "counts": {
-  "open": 14,
+  "open": 13,
   "blocked": 3,
   "provisional": 17,
-  "done": 1995,
+  "done": 1996,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 14,
+  "open": 13,
   "blocked": 3,
   "provisional": 12,
-  "done": 1795,
+  "done": 1796,
   "idk": 0
  },
  "legend": {
@@ -48,7 +48,7 @@
   "open": {
    "T1": 2,
    "T2": 5,
-   "T3": 5,
+   "T3": 4,
    "T4": 2,
    "T5": 0
   },
@@ -22624,17 +22624,16 @@
    "file": "AEC/Section14/infra_14_3_st_inactive.lean",
    "detail": "As before, an inactive top equals a proper active vertex and its prescribed map already gives the conclusion. Assume the top is active.",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 14.3 (Exact lifting at every larger cardinal): As before, an inactive top equals a proper active vertex and its prescribed map already gives the conclusion",
    "sectionTitle": "Section 14",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -23001,8 +23000,7 @@
    "holes": [],
    "blockers": [
     "infra_14_3_st_chain",
-    "infra_14_3_st_final",
-    "infra_14_3_st_inactive"
+    "infra_14_3_st_final"
    ],
    "declKind": "theorem",
    "deps": [
@@ -79187,7 +79185,6 @@
   "infra_14_3_st_final",
   "infra_14_3_st_full",
   "infra_14_3_st_glue",
-  "infra_14_3_st_inactive",
   "infra_14_3_st_init_assign",
   "infra_14_3_st_layer_bdry",
   "infra_14_3_st_restrict",
