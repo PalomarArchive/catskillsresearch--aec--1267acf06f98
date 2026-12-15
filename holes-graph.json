@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-14T19:50:47Z",
+ "updated": "2026-12-15T03:48:05Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 12,
- "doneCount": 1808,
+ "sorryCount": 22,
+ "doneCount": 1778,
  "counts": {
-  "open": 7,
-  "blocked": 11,
+  "open": 13,
+  "blocked": 16,
   "provisional": 45,
-  "done": 1808,
+  "done": 1778,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 7,
-  "blocked": 11,
+  "open": 13,
+  "blocked": 16,
   "provisional": 31,
-  "done": 1617,
+  "done": 1587,
   "idk": 0
  },
  "legend": {
@@ -50,14 +50,14 @@
    "T2": 0,
    "T3": 0,
    "T4": 4,
-   "T5": 3
+   "T5": 2
   },
   "blocked": {
    "T1": 0,
    "T2": 0,
    "T3": 3,
    "T4": 5,
-   "T5": 3
+   "T5": 4
   },
   "idk": {
    "T1": 0,
@@ -10507,12 +10507,7 @@
    "sorryCount": 0,
    "holes": [],
    "deps": [
-    "infra_11_10_closure",
-    "infra_11_10_coherence",
-    "infra_11_10_key_estimate",
-    "infra_11_10_main_construction",
     "infra_11_10_remaining",
-    "infra_11_10_setup",
     "infra_11_pointed_system",
     "proposition_11_7"
    ],
@@ -10534,108 +10529,6 @@
      "unfinishedBlockers": 0
     },
     "reason": "Assemble English-step tips into claim_11_10; paper goal is glue with no sorry.",
-    "score": 50,
-    "tier": "T3",
-    "tierName": "medium"
-   },
-   "column": 48
-  },
-  {
-   "id": "infra_11_10_closure",
-   "label": "claim_11_10: closure / packaging into the stated conclusion",
-   "section": 11,
-   "file": "AEC/Section11/Results.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "English proof-step stub for claim_11_10: closure / packaging into the stated conclusion.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "claim_11_10: closure / packaging into the stated conclusion",
-   "sectionTitle": "Section 11",
-   "verified": false,
-   "sorryCount": 1,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [],
-   "declKind": "theorem",
-   "difficulty": {
-    "features": {
-     "hardDeclaredDeps": 0,
-     "sorryAxInAxioms": true,
-     "statementTokens": null,
-     "unfinishedBlockers": 0
-    },
-    "reason": "English proof-step stub for claim_11_10: closure / packaging into the stated conclusion.",
-    "score": 50,
-    "tier": "T3",
-    "tierName": "medium"
-   },
-   "column": 48
-  },
-  {
-   "id": "infra_11_10_coherence",
-   "label": "claim_11_10: coherence / arrows / diagrams",
-   "section": 11,
-   "file": "AEC/Section11/Results.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "English proof-step stub for claim_11_10: coherence / arrows / diagrams.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "claim_11_10: coherence / arrows / diagrams",
-   "sectionTitle": "Section 11",
-   "verified": false,
-   "sorryCount": 1,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [],
-   "declKind": "theorem",
-   "difficulty": {
-    "features": {
-     "hardDeclaredDeps": 0,
-     "sorryAxInAxioms": true,
-     "statementTokens": null,
-     "unfinishedBlockers": 0
-    },
-    "reason": "English proof-step stub for claim_11_10: coherence / arrows / diagrams.",
-    "score": 50,
-    "tier": "T3",
-    "tierName": "medium"
-   },
-   "column": 48
-  },
-  {
-   "id": "infra_11_10_key_estimate",
-   "label": "claim_11_10: key estimate / bound / isolation step",
-   "section": 11,
-   "file": "AEC/Section11/Results.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "English proof-step stub for claim_11_10: key estimate / bound / isolation step.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "claim_11_10: key estimate / bound / isolation step",
-   "sectionTitle": "Section 11",
-   "verified": false,
-   "sorryCount": 1,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [],
-   "declKind": "theorem",
-   "difficulty": {
-    "features": {
-     "hardDeclaredDeps": 0,
-     "sorryAxInAxioms": true,
-     "statementTokens": null,
-     "unfinishedBlockers": 0
-    },
-    "reason": "English proof-step stub for claim_11_10: key estimate / bound / isolation step.",
     "score": 50,
     "tier": "T3",
     "tierName": "medium"
@@ -10696,40 +10589,6 @@
     "Classical.choice",
     "Quot.sound"
    ]
-  },
-  {
-   "id": "infra_11_10_main_construction",
-   "label": "claim_11_10: main construction or reduction from English",
-   "section": 11,
-   "file": "AEC/Section11/Results.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "English proof-step stub for claim_11_10: main construction or reduction from English.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "claim_11_10: main construction or reduction from English",
-   "sectionTitle": "Section 11",
-   "verified": false,
-   "sorryCount": 1,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [],
-   "declKind": "theorem",
-   "difficulty": {
-    "features": {
-     "hardDeclaredDeps": 0,
-     "sorryAxInAxioms": true,
-     "statementTokens": null,
-     "unfinishedBlockers": 0
-    },
-    "reason": "English proof-step stub for claim_11_10: main construction or reduction from English.",
-    "score": 50,
-    "tier": "T3",
-    "tierName": "medium"
-   },
-   "column": 48
   },
   {
    "id": "infra_11_10_orbit_bound",
@@ -10890,40 +10749,6 @@
    "column": 8
   },
   {
-   "id": "infra_11_10_setup",
-   "label": "claim_11_10: setup / hypotheses / standing conventions",
-   "section": 11,
-   "file": "AEC/Section11/Results.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "English proof-step stub for claim_11_10: setup / hypotheses / standing conventions.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "claim_11_10: setup / hypotheses / standing conventions",
-   "sectionTitle": "Section 11",
-   "verified": false,
-   "sorryCount": 1,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [],
-   "declKind": "theorem",
-   "difficulty": {
-    "features": {
-     "hardDeclaredDeps": 0,
-     "sorryAxInAxioms": true,
-     "statementTokens": null,
-     "unfinishedBlockers": 0
-    },
-    "reason": "English proof-step stub for claim_11_10: setup / hypotheses / standing conventions.",
-    "score": 50,
-    "tier": "T3",
-    "tierName": "medium"
-   },
-   "column": 48
-  },
-  {
    "id": "infra_11_10_strong_part",
    "label": "Claim 11.10: strong limits of an eligible subclass",
    "section": 11,
@@ -10951,17 +10776,17 @@
    "column": 8
   },
   {
-   "id": "infra_11_10_tb_build",
-   "label": "Claim 11.10: tree of extensions and rich leaves",
+   "id": "infra_11_10_tb_base",
+   "label": "Claim 11.10: root stage X",
    "section": 11,
-   "file": "AEC/Section11/infra_11_10_tb_build.lean",
+   "file": "AEC/Section11/infra_11_10_tb_base.lean",
    "status": "open",
    "blocker": null,
-   "detail": "aec.tex 4494-4496: tree of extensions of X at level µ (homogeneity return isomorphism fixing f, transport of the two witness extensions, unions at limits, basis pieces extended), rich leaf extensions (Prop 11.6): per branch a root-rich leaf with jointly fresh marked tuples whose diagrams with f are D(b^{b η}, f).",
+   "detail": "The root of a branch: X with identity arrows and no level passed (aec.tex 4494).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
-   "paper": "Claim 11.10: tree of extensions and rich leaves",
+   "paper": "Claim 11.10: root stage X",
    "sectionTitle": "Section 11",
    "verified": false,
    "sorryCount": 1,
@@ -10976,7 +10801,83 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 1,
+   "column": 3,
+   "startStep": "idArrow, empty complementary pieces."
+  },
+  {
+   "id": "infra_11_10_tb_branch",
+   "label": "Claim 11.10: the whole branch",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_10_tb_branch.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "A stage that has passed every level, by transfinite recursion from the root through successor and limit steps (aec.tex 4494).",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Claim 11.10: the whole branch",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [
+    "infra_11_10_tb_base",
+    "infra_11_10_tb_le_refl",
+    "infra_11_10_tb_le_trans",
+    "infra_11_10_tb_limit",
+    "infra_11_10_tb_succ"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_11_10_tb_base",
+    "infra_11_10_tb_le_refl",
+    "infra_11_10_tb_le_trans",
+    "infra_11_10_tb_limit",
+    "infra_11_10_tb_succ"
+   ],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 4,
+   "startStep": "Coherent-chain recursion (cf. infra_78_coherent_chain_engine) over WithTop J."
+  },
+  {
+   "id": "infra_11_10_tb_build",
+   "label": "Claim 11.10: tree of extensions and rich leaves",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_10_tb_build.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "aec.tex 4494-4496: tree of extensions of X at level µ (homogeneity return isomorphism fixing f, transport of the two witness extensions, unions at limits, basis pieces extended), rich leaf extensions (Prop 11.6): per branch a root-rich leaf with jointly fresh marked tuples whose diagrams with f are D(b^{b η}, f).",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Claim 11.10: tree of extensions and rich leaves",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [
+    "infra_11_10_tb_branch",
+    "infra_11_10_tb_leaf_rich"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_11_10_tb_branch",
+    "infra_11_10_tb_leaf_rich"
+   ],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 5,
    "startStep": "Write the tree-stage invariant for branch objects, witness tuples, and extension arrows before constructing rich leaves.",
    "difficulty": {
     "features": {
@@ -11019,6 +10920,122 @@
    "column": 8
   },
   {
+   "id": "infra_11_10_tb_exchange",
+   "label": "Claim 11.10: exchange of chosen basis pieces",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_10_tb_exchange.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "For a pointed arrow g : X → Y with complementary pieces and any witnessing partition R of X, g(R) ∪ extra is a witnessing partition of Y (aec.tex 4494 'Extend chosen basis pieces'; Lemma 11.4).",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Claim 11.10: exchange of chosen basis pieces",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 1,
+   "startStep": "Show each g(R_s) ∪ extra_s is a relative basis (matroid contraction, closures equal), then infra_11_4_assemble."
+  },
+  {
+   "id": "infra_11_10_tb_fresh_stack",
+   "label": "Claim 11.10: complementary pieces stack along a composite",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_10_tb_fresh_stack.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Pieces of X → V and of V → V' give pieces of X → V' (aec.tex 4494 'Extend chosen basis pieces at every step').",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Claim 11.10: complementary pieces stack along a composite",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 2,
+   "startStep": "Set algebra with injectivity of the vertex maps."
+  },
+  {
+   "id": "infra_11_10_tb_le_refl",
+   "label": "Claim 11.10: identity arrow of a stage",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_10_tb_le_refl.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "The identity of a stage is an arrow of stages.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Claim 11.10: identity arrow of a stage",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 2,
+   "startStep": "idArrow, SystemArrow.refl, isStructIso_refl."
+  },
+  {
+   "id": "infra_11_10_tb_le_trans",
+   "label": "Claim 11.10: composition of arrows of stages",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_10_tb_le_trans.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Arrows of stages compose.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Claim 11.10: composition of arrows of stages",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 3,
+   "startStep": "compArrow, W.comp, SystemArrow.comp associativity."
+  },
+  {
    "id": "infra_11_10_tb_leaf_iso",
    "label": "Claim 11.10: leaf isomorphism W ≃ U",
    "section": 11,
@@ -11047,6 +11064,169 @@
     "Quot.sound"
    ],
    "column": 9
+  },
+  {
+   "id": "infra_11_10_tb_leaf_rich",
+   "label": "Claim 11.10: the rich leaf",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_10_tb_leaf_rich.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "From a full stage, a root-rich extension of X with jointly fresh marks and the diagrams of every level (aec.tex 4496).",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Claim 11.10: the rich leaf",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [
+    "infra_11_10_tb_fresh_stack"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_11_10_tb_fresh_stack"
+   ],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 4,
+   "startStep": "hrich, Gb.realize, fresh_stack, diagram_preserved."
+  },
+  {
+   "id": "infra_11_10_tb_limit",
+   "label": "Claim 11.10: limit step of a branch",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_10_tb_limit.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "A coherent chain of fewer than μ stages has a stage above it (aec.tex 4494 'At limit nodes take unions along the branch'; Lemma 11.5).",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Claim 11.10: limit step of a branch",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 3,
+   "startStep": "infra_11_5_union_system, Gb.realize, as in infra_11_12_bd_limit."
+  },
+  {
+   "id": "infra_11_10_tb_return_iso",
+   "label": "Claim 11.10: return isomorphism V ≃ X fixing f",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_10_tb_return_iso.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "A permitted arrow X → V preserves the diagram of f; bounded homogeneity gives a structural isomorphism V ≃ X taking the image of f back to f (aec.tex 4494).",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Claim 11.10: return isomorphism V ≃ X fixing f",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 1,
+   "startStep": "diagram_preserved, then diagram_symm and diagram_iso at μ with #β < μ."
+  },
+  {
+   "id": "infra_11_10_tb_succ",
+   "label": "Claim 11.10: successor step of a branch",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_10_tb_succ.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "Every stage has an arrow to a stage that has passed the level η (aec.tex 4494).",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Claim 11.10: successor step of a branch",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [
+    "infra_11_10_tb_fresh_stack",
+    "infra_11_10_tb_le_refl",
+    "infra_11_10_tb_transport"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_11_10_tb_fresh_stack",
+    "infra_11_10_tb_le_refl",
+    "infra_11_10_tb_transport"
+   ],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 3,
+   "startStep": "transport for c = b η, fresh_stack, diagram preservation of old levels."
+  },
+  {
+   "id": "infra_11_10_tb_transport",
+   "label": "Claim 11.10: transport of a witness to a child of V",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_10_tb_transport.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "A child of the node V for the witness c: an extension V → V' with complementary pieces, a fresh marked tuple and the diagram of b^c with f (aec.tex 4494).",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Claim 11.10: transport of a witness to a child of V",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [
+    "infra_11_10_tb_exchange",
+    "infra_11_10_tb_return_iso"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_11_10_tb_exchange",
+    "infra_11_10_tb_return_iso"
+   ],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 2,
+   "startStep": "Return iso, then X → Y c; repiece by the exchange lemma; realize as an object of G_L."
   },
   {
    "id": "infra_11_10_tbc_rich",
@@ -11131,7 +11311,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3
+   "column": 7
   },
   {
    "id": "infra_11_10_tree_leaves",
@@ -11165,7 +11345,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 2,
+   "column": 6,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -11483,12 +11663,7 @@
    "holes": [],
    "deps": [
     "claim_11_10",
-    "infra_11_11_closure",
-    "infra_11_11_coherence",
-    "infra_11_11_key_estimate",
-    "infra_11_11_main_construction",
-    "infra_11_11_remaining",
-    "infra_11_11_setup"
+    "infra_11_11_remaining"
    ],
    "blockers": [
     "claim_11_10",
@@ -11509,74 +11684,6 @@
      "unfinishedBlockers": 0
     },
     "reason": "Assemble English-step tips into claim_11_11; paper goal is glue with no sorry.",
-    "score": 50,
-    "tier": "T3",
-    "tierName": "medium"
-   },
-   "column": 50
-  },
-  {
-   "id": "infra_11_11_closure",
-   "label": "claim_11_11: closure / packaging into the stated conclusion",
-   "section": 11,
-   "file": "AEC/Section11/Results.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "English proof-step stub for claim_11_11: closure / packaging into the stated conclusion.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "claim_11_11: closure / packaging into the stated conclusion",
-   "sectionTitle": "Section 11",
-   "verified": false,
-   "sorryCount": 1,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [],
-   "declKind": "theorem",
-   "difficulty": {
-    "features": {
-     "hardDeclaredDeps": 0,
-     "sorryAxInAxioms": true,
-     "statementTokens": null,
-     "unfinishedBlockers": 0
-    },
-    "reason": "English proof-step stub for claim_11_11: closure / packaging into the stated conclusion.",
-    "score": 50,
-    "tier": "T3",
-    "tierName": "medium"
-   },
-   "column": 50
-  },
-  {
-   "id": "infra_11_11_coherence",
-   "label": "claim_11_11: coherence / arrows / diagrams",
-   "section": 11,
-   "file": "AEC/Section11/Results.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "English proof-step stub for claim_11_11: coherence / arrows / diagrams.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "claim_11_11: coherence / arrows / diagrams",
-   "sectionTitle": "Section 11",
-   "verified": false,
-   "sorryCount": 1,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [],
-   "declKind": "theorem",
-   "difficulty": {
-    "features": {
-     "hardDeclaredDeps": 0,
-     "sorryAxInAxioms": true,
-     "statementTokens": null,
-     "unfinishedBlockers": 0
-    },
-    "reason": "English proof-step stub for claim_11_11: coherence / arrows / diagrams.",
     "score": 50,
     "tier": "T3",
     "tierName": "medium"
@@ -11665,7 +11772,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 4,
+   "column": 8,
    "startStep": "Translate failure of freshness into a rank bound and isolate the contradiction with the fresh singleton."
   },
   {
@@ -11723,74 +11830,6 @@
     "Quot.sound"
    ],
    "column": 5
-  },
-  {
-   "id": "infra_11_11_key_estimate",
-   "label": "claim_11_11: key estimate / bound / isolation step",
-   "section": 11,
-   "file": "AEC/Section11/Results.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "English proof-step stub for claim_11_11: key estimate / bound / isolation step.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "claim_11_11: key estimate / bound / isolation step",
-   "sectionTitle": "Section 11",
-   "verified": false,
-   "sorryCount": 1,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [],
-   "declKind": "theorem",
-   "difficulty": {
-    "features": {
-     "hardDeclaredDeps": 0,
-     "sorryAxInAxioms": true,
-     "statementTokens": null,
-     "unfinishedBlockers": 0
-    },
-    "reason": "English proof-step stub for claim_11_11: key estimate / bound / isolation step.",
-    "score": 50,
-    "tier": "T3",
-    "tierName": "medium"
-   },
-   "column": 50
-  },
-  {
-   "id": "infra_11_11_main_construction",
-   "label": "claim_11_11: main construction or reduction from English",
-   "section": 11,
-   "file": "AEC/Section11/Results.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "English proof-step stub for claim_11_11: main construction or reduction from English.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "claim_11_11: main construction or reduction from English",
-   "sectionTitle": "Section 11",
-   "verified": false,
-   "sorryCount": 1,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [],
-   "declKind": "theorem",
-   "difficulty": {
-    "features": {
-     "hardDeclaredDeps": 0,
-     "sorryAxInAxioms": true,
-     "statementTokens": null,
-     "unfinishedBlockers": 0
-    },
-    "reason": "English proof-step stub for claim_11_11: main construction or reduction from English.",
-    "score": 50,
-    "tier": "T3",
-    "tierName": "medium"
-   },
-   "column": 50
   },
   {
    "id": "infra_11_11_product",
@@ -11851,7 +11890,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 4,
+   "column": 8,
    "paperGoal": false,
    "paper": "11.11 a nonempty fresh tuple is a product",
    "sectionTitle": "Section 11",
@@ -11956,40 +11995,6 @@
    "idk": false
   },
   {
-   "id": "infra_11_11_setup",
-   "label": "claim_11_11: setup / hypotheses / standing conventions",
-   "section": 11,
-   "file": "AEC/Section11/Results.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "English proof-step stub for claim_11_11: setup / hypotheses / standing conventions.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "claim_11_11: setup / hypotheses / standing conventions",
-   "sectionTitle": "Section 11",
-   "verified": false,
-   "sorryCount": 1,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [],
-   "declKind": "theorem",
-   "difficulty": {
-    "features": {
-     "hardDeclaredDeps": 0,
-     "sorryAxInAxioms": true,
-     "statementTokens": null,
-     "unfinishedBlockers": 0
-    },
-    "reason": "English proof-step stub for claim_11_11: setup / hypotheses / standing conventions.",
-    "score": 50,
-    "tier": "T3",
-    "tierName": "medium"
-   },
-   "column": 50
-  },
-  {
    "id": "infra_11_11_type_bridge",
    "label": "Claim 11.11 pointed types are G_L Galois types",
    "section": 11,
@@ -12034,12 +12039,7 @@
    "holes": [],
    "deps": [
     "claim_11_11",
-    "infra_11_12_closure",
-    "infra_11_12_coherence",
-    "infra_11_12_key_estimate",
-    "infra_11_12_main_construction",
     "infra_11_12_remaining",
-    "infra_11_12_setup",
     "infra_11_pointed_system"
    ],
    "blockers": [
@@ -12325,74 +12325,6 @@
    "column": 13
   },
   {
-   "id": "infra_11_12_closure",
-   "label": "claim_11_12: closure / packaging into the stated conclusion",
-   "section": 11,
-   "file": "AEC/Section11/Results.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "English proof-step stub for claim_11_12: closure / packaging into the stated conclusion.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "claim_11_12: closure / packaging into the stated conclusion",
-   "sectionTitle": "Section 11",
-   "verified": false,
-   "sorryCount": 1,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [],
-   "declKind": "theorem",
-   "difficulty": {
-    "features": {
-     "hardDeclaredDeps": 0,
-     "sorryAxInAxioms": true,
-     "statementTokens": null,
-     "unfinishedBlockers": 0
-    },
-    "reason": "English proof-step stub for claim_11_12: closure / packaging into the stated conclusion.",
-    "score": 50,
-    "tier": "T3",
-    "tierName": "medium"
-   },
-   "column": 52
-  },
-  {
-   "id": "infra_11_12_coherence",
-   "label": "claim_11_12: coherence / arrows / diagrams",
-   "section": 11,
-   "file": "AEC/Section11/Results.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "English proof-step stub for claim_11_12: coherence / arrows / diagrams.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "claim_11_12: coherence / arrows / diagrams",
-   "sectionTitle": "Section 11",
-   "verified": false,
-   "sorryCount": 1,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [],
-   "declKind": "theorem",
-   "difficulty": {
-    "features": {
-     "hardDeclaredDeps": 0,
-     "sorryAxInAxioms": true,
-     "statementTokens": null,
-     "unfinishedBlockers": 0
-    },
-    "reason": "English proof-step stub for claim_11_12: coherence / arrows / diagrams.",
-    "score": 50,
-    "tier": "T3",
-    "tierName": "medium"
-   },
-   "column": 52
-  },
-  {
    "id": "infra_11_12_cu_indep",
    "label": "Claim 11.12 chosen: the new pieces are independent",
    "section": 11,
@@ -12575,7 +12507,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 5,
+   "column": 9,
    "startStep": "Extract the witnessing chain and isolate a stage where a_n and d have the required product over X.",
    "difficulty": {
     "features": {
@@ -12616,7 +12548,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 5,
+   "column": 9,
    "startStep": "Decide how the re-pieced object U is obtained: GLSchemeBase.realize does not fix the face vertex bijection, so either strengthen realize (same SchemeFace, new pieces) or restate FiniteHullImage; then re-piece G Z along the Lemma 11.4 extension of the pieces of X (see proof notes).",
    "difficulty": {
     "features": {
@@ -12764,7 +12696,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 6
+   "column": 10
   },
   {
    "id": "infra_11_12_finite_chain",
@@ -12848,75 +12780,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 6
-  },
-  {
-   "id": "infra_11_12_key_estimate",
-   "label": "claim_11_12: key estimate / bound / isolation step",
-   "section": 11,
-   "file": "AEC/Section11/Results.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "English proof-step stub for claim_11_12: key estimate / bound / isolation step.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "claim_11_12: key estimate / bound / isolation step",
-   "sectionTitle": "Section 11",
-   "verified": false,
-   "sorryCount": 1,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [],
-   "declKind": "theorem",
-   "difficulty": {
-    "features": {
-     "hardDeclaredDeps": 0,
-     "sorryAxInAxioms": true,
-     "statementTokens": null,
-     "unfinishedBlockers": 0
-    },
-    "reason": "English proof-step stub for claim_11_12: key estimate / bound / isolation step.",
-    "score": 50,
-    "tier": "T3",
-    "tierName": "medium"
-   },
-   "column": 52
-  },
-  {
-   "id": "infra_11_12_main_construction",
-   "label": "claim_11_12: main construction or reduction from English",
-   "section": 11,
-   "file": "AEC/Section11/Results.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "English proof-step stub for claim_11_12: main construction or reduction from English.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "claim_11_12: main construction or reduction from English",
-   "sectionTitle": "Section 11",
-   "verified": false,
-   "sorryCount": 1,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [],
-   "declKind": "theorem",
-   "difficulty": {
-    "features": {
-     "hardDeclaredDeps": 0,
-     "sorryAxInAxioms": true,
-     "statementTokens": null,
-     "unfinishedBlockers": 0
-    },
-    "reason": "English proof-step stub for claim_11_12: main construction or reduction from English.",
-    "score": 50,
-    "tier": "T3",
-    "tierName": "medium"
-   },
-   "column": 52
+   "column": 10
   },
   {
    "id": "infra_11_12_remaining",
@@ -12965,40 +12829,6 @@
    "idk": false
   },
   {
-   "id": "infra_11_12_setup",
-   "label": "claim_11_12: setup / hypotheses / standing conventions",
-   "section": 11,
-   "file": "AEC/Section11/Results.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "English proof-step stub for claim_11_12: setup / hypotheses / standing conventions.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "claim_11_12: setup / hypotheses / standing conventions",
-   "sectionTitle": "Section 11",
-   "verified": false,
-   "sorryCount": 1,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [],
-   "declKind": "theorem",
-   "difficulty": {
-    "features": {
-     "hardDeclaredDeps": 0,
-     "sorryAxInAxioms": true,
-     "statementTokens": null,
-     "unfinishedBlockers": 0
-    },
-    "reason": "English proof-step stub for claim_11_12: setup / hypotheses / standing conventions.",
-    "score": 50,
-    "tier": "T3",
-    "tierName": "medium"
-   },
-   "column": 52
-  },
-  {
    "id": "infra_11_13_assemble",
    "label": "claim_11_13 assemble",
    "section": 11,
@@ -13016,12 +12846,7 @@
    "holes": [],
    "deps": [
     "claim_11_12",
-    "infra_11_13_closure",
-    "infra_11_13_coherence",
-    "infra_11_13_key_estimate",
-    "infra_11_13_main_construction",
     "infra_11_13_remaining",
-    "infra_11_13_setup",
     "infra_11_pointed_system"
    ],
    "blockers": [
@@ -13043,74 +12868,6 @@
      "unfinishedBlockers": 0
     },
     "reason": "Assemble English-step tips into claim_11_13; paper goal is glue with no sorry.",
-    "score": 50,
-    "tier": "T3",
-    "tierName": "medium"
-   },
-   "column": 54
-  },
-  {
-   "id": "infra_11_13_closure",
-   "label": "claim_11_13: closure / packaging into the stated conclusion",
-   "section": 11,
-   "file": "AEC/Section11/Results.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "English proof-step stub for claim_11_13: closure / packaging into the stated conclusion.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "claim_11_13: closure / packaging into the stated conclusion",
-   "sectionTitle": "Section 11",
-   "verified": false,
-   "sorryCount": 1,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [],
-   "declKind": "theorem",
-   "difficulty": {
-    "features": {
-     "hardDeclaredDeps": 0,
-     "sorryAxInAxioms": true,
-     "statementTokens": null,
-     "unfinishedBlockers": 0
-    },
-    "reason": "English proof-step stub for claim_11_13: closure / packaging into the stated conclusion.",
-    "score": 50,
-    "tier": "T3",
-    "tierName": "medium"
-   },
-   "column": 54
-  },
-  {
-   "id": "infra_11_13_coherence",
-   "label": "claim_11_13: coherence / arrows / diagrams",
-   "section": 11,
-   "file": "AEC/Section11/Results.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "English proof-step stub for claim_11_13: coherence / arrows / diagrams.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "claim_11_13: coherence / arrows / diagrams",
-   "sectionTitle": "Section 11",
-   "verified": false,
-   "sorryCount": 1,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [],
-   "declKind": "theorem",
-   "difficulty": {
-    "features": {
-     "hardDeclaredDeps": 0,
-     "sorryAxInAxioms": true,
-     "statementTokens": null,
-     "unfinishedBlockers": 0
-    },
-    "reason": "English proof-step stub for claim_11_13: coherence / arrows / diagrams.",
     "score": 50,
     "tier": "T3",
     "tierName": "medium"
@@ -13260,7 +13017,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 5
+   "column": 9
   },
   {
    "id": "infra_11_13_embed",
@@ -13306,7 +13063,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 6
+   "column": 10
   },
   {
    "id": "infra_11_13_enum_fresh",
@@ -13334,74 +13091,6 @@
     "Quot.sound"
    ],
    "column": 14
-  },
-  {
-   "id": "infra_11_13_key_estimate",
-   "label": "claim_11_13: key estimate / bound / isolation step",
-   "section": 11,
-   "file": "AEC/Section11/Results.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "English proof-step stub for claim_11_13: key estimate / bound / isolation step.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "claim_11_13: key estimate / bound / isolation step",
-   "sectionTitle": "Section 11",
-   "verified": false,
-   "sorryCount": 1,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [],
-   "declKind": "theorem",
-   "difficulty": {
-    "features": {
-     "hardDeclaredDeps": 0,
-     "sorryAxInAxioms": true,
-     "statementTokens": null,
-     "unfinishedBlockers": 0
-    },
-    "reason": "English proof-step stub for claim_11_13: key estimate / bound / isolation step.",
-    "score": 50,
-    "tier": "T3",
-    "tierName": "medium"
-   },
-   "column": 54
-  },
-  {
-   "id": "infra_11_13_main_construction",
-   "label": "claim_11_13: main construction or reduction from English",
-   "section": 11,
-   "file": "AEC/Section11/Results.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "English proof-step stub for claim_11_13: main construction or reduction from English.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "claim_11_13: main construction or reduction from English",
-   "sectionTitle": "Section 11",
-   "verified": false,
-   "sorryCount": 1,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [],
-   "declKind": "theorem",
-   "difficulty": {
-    "features": {
-     "hardDeclaredDeps": 0,
-     "sorryAxInAxioms": true,
-     "statementTokens": null,
-     "unfinishedBlockers": 0
-    },
-    "reason": "English proof-step stub for claim_11_13: main construction or reduction from English.",
-    "score": 50,
-    "tier": "T3",
-    "tierName": "medium"
-   },
-   "column": 54
   },
   {
    "id": "infra_11_13_remaining",
@@ -13448,40 +13137,6 @@
     "Quot.sound"
    ],
    "idk": false
-  },
-  {
-   "id": "infra_11_13_setup",
-   "label": "claim_11_13: setup / hypotheses / standing conventions",
-   "section": 11,
-   "file": "AEC/Section11/Results.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "English proof-step stub for claim_11_13: setup / hypotheses / standing conventions.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "claim_11_13: setup / hypotheses / standing conventions",
-   "sectionTitle": "Section 11",
-   "verified": false,
-   "sorryCount": 1,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [],
-   "declKind": "theorem",
-   "difficulty": {
-    "features": {
-     "hardDeclaredDeps": 0,
-     "sorryAxInAxioms": true,
-     "statementTokens": null,
-     "unfinishedBlockers": 0
-    },
-    "reason": "English proof-step stub for claim_11_13: setup / hypotheses / standing conventions.",
-    "score": 50,
-    "tier": "T3",
-    "tierName": "medium"
-   },
-   "column": 54
   },
   {
    "id": "infra_11_4_assemble",
@@ -14426,12 +14081,7 @@
    "sorryCount": 0,
    "holes": [],
    "deps": [
-    "infra_11_7_closure",
-    "infra_11_7_coherence",
-    "infra_11_7_key_estimate",
-    "infra_11_7_main_construction",
     "infra_11_7_remaining",
-    "infra_11_7_setup",
     "infra_11_pointed_system",
     "proposition_11_6"
    ],
@@ -14450,142 +14100,6 @@
      "unfinishedBlockers": 0
     },
     "reason": "Assemble English-step tips into proposition_11_7; paper goal is glue with no sorry.",
-    "score": 50,
-    "tier": "T3",
-    "tierName": "medium"
-   },
-   "column": 46
-  },
-  {
-   "id": "infra_11_7_closure",
-   "label": "proposition_11_7: closure / packaging into the stated conclusion",
-   "section": 11,
-   "file": "AEC/Section11/Results.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "English proof-step stub for proposition_11_7: closure / packaging into the stated conclusion.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "proposition_11_7: closure / packaging into the stated conclusion",
-   "sectionTitle": "Section 11",
-   "verified": false,
-   "sorryCount": 1,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [],
-   "declKind": "theorem",
-   "difficulty": {
-    "features": {
-     "hardDeclaredDeps": 0,
-     "sorryAxInAxioms": true,
-     "statementTokens": null,
-     "unfinishedBlockers": 0
-    },
-    "reason": "English proof-step stub for proposition_11_7: closure / packaging into the stated conclusion.",
-    "score": 50,
-    "tier": "T3",
-    "tierName": "medium"
-   },
-   "column": 46
-  },
-  {
-   "id": "infra_11_7_coherence",
-   "label": "proposition_11_7: coherence / arrows / diagrams",
-   "section": 11,
-   "file": "AEC/Section11/Results.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "English proof-step stub for proposition_11_7: coherence / arrows / diagrams.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "proposition_11_7: coherence / arrows / diagrams",
-   "sectionTitle": "Section 11",
-   "verified": false,
-   "sorryCount": 1,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [],
-   "declKind": "theorem",
-   "difficulty": {
-    "features": {
-     "hardDeclaredDeps": 0,
-     "sorryAxInAxioms": true,
-     "statementTokens": null,
-     "unfinishedBlockers": 0
-    },
-    "reason": "English proof-step stub for proposition_11_7: coherence / arrows / diagrams.",
-    "score": 50,
-    "tier": "T3",
-    "tierName": "medium"
-   },
-   "column": 46
-  },
-  {
-   "id": "infra_11_7_key_estimate",
-   "label": "proposition_11_7: key estimate / bound / isolation step",
-   "section": 11,
-   "file": "AEC/Section11/Results.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "English proof-step stub for proposition_11_7: key estimate / bound / isolation step.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "proposition_11_7: key estimate / bound / isolation step",
-   "sectionTitle": "Section 11",
-   "verified": false,
-   "sorryCount": 1,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [],
-   "declKind": "theorem",
-   "difficulty": {
-    "features": {
-     "hardDeclaredDeps": 0,
-     "sorryAxInAxioms": true,
-     "statementTokens": null,
-     "unfinishedBlockers": 0
-    },
-    "reason": "English proof-step stub for proposition_11_7: key estimate / bound / isolation step.",
-    "score": 50,
-    "tier": "T3",
-    "tierName": "medium"
-   },
-   "column": 46
-  },
-  {
-   "id": "infra_11_7_main_construction",
-   "label": "proposition_11_7: main construction or reduction from English",
-   "section": 11,
-   "file": "AEC/Section11/Results.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "English proof-step stub for proposition_11_7: main construction or reduction from English.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "proposition_11_7: main construction or reduction from English",
-   "sectionTitle": "Section 11",
-   "verified": false,
-   "sorryCount": 1,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [],
-   "declKind": "theorem",
-   "difficulty": {
-    "features": {
-     "hardDeclaredDeps": 0,
-     "sorryAxInAxioms": true,
-     "statementTokens": null,
-     "unfinishedBlockers": 0
-    },
-    "reason": "English proof-step stub for proposition_11_7: main construction or reduction from English.",
     "score": 50,
     "tier": "T3",
     "tierName": "medium"
@@ -14675,40 +14189,6 @@
    "idk": false
   },
   {
-   "id": "infra_11_7_setup",
-   "label": "proposition_11_7: setup / hypotheses / standing conventions",
-   "section": 11,
-   "file": "AEC/Section11/Results.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "English proof-step stub for proposition_11_7: setup / hypotheses / standing conventions.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "proposition_11_7: setup / hypotheses / standing conventions",
-   "sectionTitle": "Section 11",
-   "verified": false,
-   "sorryCount": 1,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [],
-   "declKind": "theorem",
-   "difficulty": {
-    "features": {
-     "hardDeclaredDeps": 0,
-     "sorryAxInAxioms": true,
-     "statementTokens": null,
-     "unfinishedBlockers": 0
-    },
-    "reason": "English proof-step stub for proposition_11_7: setup / hypotheses / standing conventions.",
-    "score": 50,
-    "tier": "T3",
-    "tierName": "medium"
-   },
-   "column": 46
-  },
-  {
    "id": "infra_11_9_assemble",
    "label": "theorem_11_9 assemble",
    "section": 11,
@@ -14726,12 +14206,7 @@
    "holes": [],
    "deps": [
     "claim_11_13",
-    "infra_11_9_closure",
-    "infra_11_9_coherence",
-    "infra_11_9_key_estimate",
-    "infra_11_9_main_construction",
     "infra_11_9_remaining",
-    "infra_11_9_setup",
     "infra_11_pointed_system",
     "lemma_11_5"
    ],
@@ -14754,74 +14229,6 @@
      "unfinishedBlockers": 0
     },
     "reason": "Assemble English-step tips into theorem_11_9; paper goal is glue with no sorry.",
-    "score": 50,
-    "tier": "T3",
-    "tierName": "medium"
-   },
-   "column": 56
-  },
-  {
-   "id": "infra_11_9_closure",
-   "label": "theorem_11_9: closure / packaging into the stated conclusion",
-   "section": 11,
-   "file": "AEC/Section11/Results.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "English proof-step stub for theorem_11_9: closure / packaging into the stated conclusion.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "theorem_11_9: closure / packaging into the stated conclusion",
-   "sectionTitle": "Section 11",
-   "verified": false,
-   "sorryCount": 1,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [],
-   "declKind": "theorem",
-   "difficulty": {
-    "features": {
-     "hardDeclaredDeps": 0,
-     "sorryAxInAxioms": true,
-     "statementTokens": null,
-     "unfinishedBlockers": 0
-    },
-    "reason": "English proof-step stub for theorem_11_9: closure / packaging into the stated conclusion.",
-    "score": 50,
-    "tier": "T3",
-    "tierName": "medium"
-   },
-   "column": 56
-  },
-  {
-   "id": "infra_11_9_coherence",
-   "label": "theorem_11_9: coherence / arrows / diagrams",
-   "section": 11,
-   "file": "AEC/Section11/Results.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "English proof-step stub for theorem_11_9: coherence / arrows / diagrams.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "theorem_11_9: coherence / arrows / diagrams",
-   "sectionTitle": "Section 11",
-   "verified": false,
-   "sorryCount": 1,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [],
-   "declKind": "theorem",
-   "difficulty": {
-    "features": {
-     "hardDeclaredDeps": 0,
-     "sorryAxInAxioms": true,
-     "statementTokens": null,
-     "unfinishedBlockers": 0
-    },
-    "reason": "English proof-step stub for theorem_11_9: coherence / arrows / diagrams.",
     "score": 50,
     "tier": "T3",
     "tierName": "medium"
@@ -14887,74 +14294,6 @@
     "Quot.sound"
    ],
    "column": 16
-  },
-  {
-   "id": "infra_11_9_key_estimate",
-   "label": "theorem_11_9: key estimate / bound / isolation step",
-   "section": 11,
-   "file": "AEC/Section11/Results.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "English proof-step stub for theorem_11_9: key estimate / bound / isolation step.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "theorem_11_9: key estimate / bound / isolation step",
-   "sectionTitle": "Section 11",
-   "verified": false,
-   "sorryCount": 1,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [],
-   "declKind": "theorem",
-   "difficulty": {
-    "features": {
-     "hardDeclaredDeps": 0,
-     "sorryAxInAxioms": true,
-     "statementTokens": null,
-     "unfinishedBlockers": 0
-    },
-    "reason": "English proof-step stub for theorem_11_9: key estimate / bound / isolation step.",
-    "score": 50,
-    "tier": "T3",
-    "tierName": "medium"
-   },
-   "column": 56
-  },
-  {
-   "id": "infra_11_9_main_construction",
-   "label": "theorem_11_9: main construction or reduction from English",
-   "section": 11,
-   "file": "AEC/Section11/Results.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "English proof-step stub for theorem_11_9: main construction or reduction from English.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "theorem_11_9: main construction or reduction from English",
-   "sectionTitle": "Section 11",
-   "verified": false,
-   "sorryCount": 1,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [],
-   "declKind": "theorem",
-   "difficulty": {
-    "features": {
-     "hardDeclaredDeps": 0,
-     "sorryAxInAxioms": true,
-     "statementTokens": null,
-     "unfinishedBlockers": 0
-    },
-    "reason": "English proof-step stub for theorem_11_9: main construction or reduction from English.",
-    "score": 50,
-    "tier": "T3",
-    "tierName": "medium"
-   },
-   "column": 56
   },
   {
    "id": "infra_11_9_remaining",
@@ -15037,7 +14376,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 7,
+   "column": 11,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -15050,40 +14389,6 @@
     "tier": "T5",
     "tierName": "major theorem"
    }
-  },
-  {
-   "id": "infra_11_9_setup",
-   "label": "theorem_11_9: setup / hypotheses / standing conventions",
-   "section": 11,
-   "file": "AEC/Section11/Results.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "English proof-step stub for theorem_11_9: setup / hypotheses / standing conventions.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "theorem_11_9: setup / hypotheses / standing conventions",
-   "sectionTitle": "Section 11",
-   "verified": false,
-   "sorryCount": 1,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [],
-   "declKind": "theorem",
-   "difficulty": {
-    "features": {
-     "hardDeclaredDeps": 0,
-     "sorryAxInAxioms": true,
-     "statementTokens": null,
-     "unfinishedBlockers": 0
-    },
-    "reason": "English proof-step stub for theorem_11_9: setup / hypotheses / standing conventions.",
-    "score": 50,
-    "tier": "T3",
-    "tierName": "medium"
-   },
-   "column": 56
   },
   {
    "id": "infra_11_pointed_system",
@@ -15409,7 +14714,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 7,
+   "column": 11,
    "startStep": "State the boundary-diagram and inside-target extension substeps separately; start with the exact occurrence-tagged boundary invariant."
   },
   {
@@ -15450,7 +14755,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 7,
+   "column": 11,
    "startStep": "Formalize the occurrence-tagged boundary-list conclusion before attempting the return-tree argument."
   },
   {
@@ -15943,7 +15248,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 7,
+   "column": 11,
    "startStep": "Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound."
   },
   {
@@ -16066,7 +15371,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 8,
+   "column": 12,
    "startStep": "First prove a μ-sized convex strip can avoid the old tuple supports, then state realization over the outside layout."
   },
   {
@@ -17225,7 +16530,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 8
+   "column": 12
   },
   {
    "id": "infra_14_4_assemble",
@@ -17844,7 +17149,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 9
+   "column": 13
   },
   {
    "id": "infra_14_5_remaining",
@@ -66008,31 +65313,6 @@
    "kind": "hard"
   },
   {
-   "from": "infra_11_13_setup",
-   "to": "infra_11_13_assemble",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_11_13_main_construction",
-   "to": "infra_11_13_assemble",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_11_13_key_estimate",
-   "to": "infra_11_13_assemble",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_11_13_coherence",
-   "to": "infra_11_13_assemble",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_11_13_closure",
-   "to": "infra_11_13_assemble",
-   "kind": "hard"
-  },
-  {
    "from": "claim_11_12",
    "to": "infra_11_13_assemble",
    "kind": "hard"
@@ -66045,31 +65325,6 @@
   {
    "from": "infra_11_13_assemble",
    "to": "claim_11_13",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_11_12_setup",
-   "to": "infra_11_12_assemble",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_11_12_main_construction",
-   "to": "infra_11_12_assemble",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_11_12_key_estimate",
-   "to": "infra_11_12_assemble",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_11_12_coherence",
-   "to": "infra_11_12_assemble",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_11_12_closure",
-   "to": "infra_11_12_assemble",
    "kind": "hard"
   },
   {
@@ -66088,31 +65343,6 @@
    "kind": "hard"
   },
   {
-   "from": "infra_11_11_setup",
-   "to": "infra_11_11_assemble",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_11_11_main_construction",
-   "to": "infra_11_11_assemble",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_11_11_key_estimate",
-   "to": "infra_11_11_assemble",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_11_11_coherence",
-   "to": "infra_11_11_assemble",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_11_11_closure",
-   "to": "infra_11_11_assemble",
-   "kind": "hard"
-  },
-  {
    "from": "claim_11_10",
    "to": "infra_11_11_assemble",
    "kind": "hard"
@@ -66120,31 +65350,6 @@
   {
    "from": "infra_11_11_assemble",
    "to": "claim_11_11",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_11_10_setup",
-   "to": "infra_11_10_assemble",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_11_10_main_construction",
-   "to": "infra_11_10_assemble",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_11_10_key_estimate",
-   "to": "infra_11_10_assemble",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_11_10_coherence",
-   "to": "infra_11_10_assemble",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_11_10_closure",
-   "to": "infra_11_10_assemble",
    "kind": "hard"
   },
   {
@@ -66160,31 +65365,6 @@
   {
    "from": "infra_11_10_assemble",
    "to": "claim_11_10",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_11_9_setup",
-   "to": "infra_11_9_assemble",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_11_9_main_construction",
-   "to": "infra_11_9_assemble",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_11_9_key_estimate",
-   "to": "infra_11_9_assemble",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_11_9_coherence",
-   "to": "infra_11_9_assemble",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_11_9_closure",
-   "to": "infra_11_9_assemble",
    "kind": "hard"
   },
   {
@@ -66205,31 +65385,6 @@
   {
    "from": "infra_11_9_assemble",
    "to": "theorem_11_9",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_11_7_setup",
-   "to": "infra_11_7_assemble",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_11_7_main_construction",
-   "to": "infra_11_7_assemble",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_11_7_key_estimate",
-   "to": "infra_11_7_assemble",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_11_7_coherence",
-   "to": "infra_11_7_assemble",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_11_7_closure",
-   "to": "infra_11_7_assemble",
    "kind": "hard"
   },
   {
@@ -72186,6 +71341,71 @@
    "kind": "hard"
   },
   {
+   "from": "infra_11_10_tb_return_iso",
+   "to": "infra_11_10_tb_transport",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_10_tb_exchange",
+   "to": "infra_11_10_tb_transport",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_10_tb_transport",
+   "to": "infra_11_10_tb_succ",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_10_tb_fresh_stack",
+   "to": "infra_11_10_tb_succ",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_10_tb_le_refl",
+   "to": "infra_11_10_tb_succ",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_10_tb_le_refl",
+   "to": "infra_11_10_tb_branch",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_10_tb_le_trans",
+   "to": "infra_11_10_tb_branch",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_10_tb_base",
+   "to": "infra_11_10_tb_branch",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_10_tb_succ",
+   "to": "infra_11_10_tb_branch",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_10_tb_limit",
+   "to": "infra_11_10_tb_branch",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_10_tb_fresh_stack",
+   "to": "infra_11_10_tb_leaf_rich",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_10_tb_branch",
+   "to": "infra_11_10_tb_build",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_10_tb_leaf_rich",
+   "to": "infra_11_10_tb_build",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -72376,7 +71596,8 @@
   }
  ],
  "frontier": [
-  "infra_11_10_tb_build"
+  "infra_11_10_tb_exchange",
+  "infra_11_10_tb_return_iso"
  ],
- "columnCount": 9
+ "columnCount": 13
 }

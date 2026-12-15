@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-14T19:50:47Z\
-**`sorry` tokens in `AEC/`:** 12 · 7 open · 11 blocked · 0 idk · 1808 done + 45 provisional · 1871 nodes.
+**Updated:** 2026-12-15T03:48:05Z\
+**`sorry` tokens in `AEC/`:** 22 · 13 open · 16 blocked · 0 idk · 1778 done + 45 provisional · 1852 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -22,7 +22,13 @@ _None._
 
 | Node | Kind | Label | File | Start here | Blocked by |
 |---|---|---|---|---|---|
-| `infra_11_10_tb_build` | infra | Claim 11.10: tree of extensions and rich leaves | `AEC/Section11/infra_11_10_tb_build.lean` | Write the tree-stage invariant for branch objects, witness tuples, and extension arrows before constructing rich leaves. |  |
+| `infra_11_10_tb_base` | infra | Claim 11.10: root stage X | `AEC/Section11/infra_11_10_tb_base.lean` | idArrow, empty complementary pieces. |  |
+| `infra_11_10_tb_exchange` | infra | Claim 11.10: exchange of chosen basis pieces | `AEC/Section11/infra_11_10_tb_exchange.lean` | Show each g(R_s) ∪ extra_s is a relative basis (matroid contraction, closures equal), then infra_11_4_assemble. |  |
+| `infra_11_10_tb_fresh_stack` | infra | Claim 11.10: complementary pieces stack along a composite | `AEC/Section11/infra_11_10_tb_fresh_stack.lean` | Set algebra with injectivity of the vertex maps. |  |
+| `infra_11_10_tb_le_refl` | infra | Claim 11.10: identity arrow of a stage | `AEC/Section11/infra_11_10_tb_le_refl.lean` | idArrow, SystemArrow.refl, isStructIso_refl. |  |
+| `infra_11_10_tb_le_trans` | infra | Claim 11.10: composition of arrows of stages | `AEC/Section11/infra_11_10_tb_le_trans.lean` | compArrow, W.comp, SystemArrow.comp associativity. |  |
+| `infra_11_10_tb_limit` | infra | Claim 11.10: limit step of a branch | `AEC/Section11/infra_11_10_tb_limit.lean` | infra_11_5_union_system, Gb.realize, as in infra_11_12_bd_limit. |  |
+| `infra_11_10_tb_return_iso` | infra | Claim 11.10: return isomorphism V ≃ X fixing f | `AEC/Section11/infra_11_10_tb_return_iso.lean` | diagram_preserved, then diagram_symm and diagram_iso at μ with #β < μ. |  |
 | `infra_11_11_free_lift` | infra | Claim 11.11 free lift | `AEC/Section11/infra_11_11_free_lift.lean` | Translate failure of freshness into a rank bound and isolate the contradiction with the fresh singleton. |  |
 | `infra_11_12_fb_product` | infra | 11.12 some a_n and d have product over X (G_L) | `AEC/Section11/infra_11_12_fb_product.lean` | Extract the witnessing chain and isolate a stage where a_n and d have the required product over X. |  |
 | `infra_11_12_fh_image` | infra | 11.12 the image U is a G_L subextension | `AEC/Section11/infra_11_12_fh_image.lean` | Decide how the re-pieced object U is obtained: GLSchemeBase.realize does not fix the face vertex bijection, so either strengthen realize (same SchemeFace, new pieces) or restate FiniteHullImage; then re-piece G Z along the Lemma 11.4 extension of the pieces of X (see proof notes). |  |
@@ -1958,21 +1964,27 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | provisional | `claim_11_12` | goal | Clm 11.12 | `infra_11_12_assemble` |
 | provisional | `claim_11_13` | goal | Clm 11.13 | `infra_11_13_assemble` |
 | provisional | `infra_11_10_assemble` | infra | claim_11_10 assemble | `infra_11_10_remaining` |
-| done | `infra_11_10_closure` | infra | claim_11_10: closure / packaging into the stated conclusion |  |
-| done | `infra_11_10_coherence` | infra | claim_11_10: coherence / arrows / diagrams |  |
-| done | `infra_11_10_key_estimate` | infra | claim_11_10: key estimate / bound / isolation step |  |
 | done | `infra_11_10_li_match` | infra | infra_11_10_li_match |  |
 | done | `infra_11_10_li_root` | infra | infra_11_10_li_root |  |
-| done | `infra_11_10_main_construction` | infra | claim_11_10: main construction or reduction from English |  |
 | done | `infra_11_10_orbit_bound` | infra | Claim 11.10 orbit bound |  |
 | provisional | `infra_11_10_remaining` | infra | infra_11_10_remaining: remaining hole upstream of infra_11_10_assemble | `infra_11_10_tree` |
 | done | `infra_11_10_sep_bridge` | infra | Claim 11.10: a level-μ amalgam is a G_L type |  |
 | done | `infra_11_10_separating` | infra | Claim 11.10 bounded testing |  |
-| done | `infra_11_10_setup` | infra | claim_11_10: setup / hypotheses / standing conventions |  |
 | done | `infra_11_10_strong_part` | infra | Claim 11.10: strong limits of an eligible subclass |  |
-| open | `infra_11_10_tb_build` | infra | Claim 11.10: tree of extensions and rich leaves |  |
+| open | `infra_11_10_tb_base` | infra | Claim 11.10: root stage X |  |
+| blocked | `infra_11_10_tb_branch` | infra | Claim 11.10: the whole branch | `infra_11_10_tb_base`, `infra_11_10_tb_le_refl`, `infra_11_10_tb_le_trans`, `infra_11_10_tb_limit`, `infra_11_10_tb_succ` |
+| blocked | `infra_11_10_tb_build` | infra | Claim 11.10: tree of extensions and rich leaves | `infra_11_10_tb_branch`, `infra_11_10_tb_leaf_rich` |
 | done | `infra_11_10_tb_common` | infra | Claim 11.10: common system U with reserved coordinates |  |
+| open | `infra_11_10_tb_exchange` | infra | Claim 11.10: exchange of chosen basis pieces |  |
+| open | `infra_11_10_tb_fresh_stack` | infra | Claim 11.10: complementary pieces stack along a composite |  |
+| open | `infra_11_10_tb_le_refl` | infra | Claim 11.10: identity arrow of a stage |  |
+| open | `infra_11_10_tb_le_trans` | infra | Claim 11.10: composition of arrows of stages |  |
 | done | `infra_11_10_tb_leaf_iso` | infra | Claim 11.10: leaf isomorphism W ≃ U |  |
+| blocked | `infra_11_10_tb_leaf_rich` | infra | Claim 11.10: the rich leaf | `infra_11_10_tb_fresh_stack` |
+| open | `infra_11_10_tb_limit` | infra | Claim 11.10: limit step of a branch |  |
+| open | `infra_11_10_tb_return_iso` | infra | Claim 11.10: return isomorphism V ≃ X fixing f |  |
+| blocked | `infra_11_10_tb_succ` | infra | Claim 11.10: successor step of a branch | `infra_11_10_tb_fresh_stack`, `infra_11_10_tb_le_refl`, `infra_11_10_tb_transport` |
+| blocked | `infra_11_10_tb_transport` | infra | Claim 11.10: transport of a witness to a child of V | `infra_11_10_tb_exchange`, `infra_11_10_tb_return_iso` |
 | done | `infra_11_10_tbc_rich` | infra | Claim 11.10: rich extensions at categorical levels |  |
 | blocked | `infra_11_10_tree` | infra | Claim 11.10 extension tree | `infra_11_10_tree_leaves` |
 | blocked | `infra_11_10_tree_leaves` | infra | Claim 11.10: tree, rich leaves, leaf isomorphisms onto U | `infra_11_10_tb_build` |
@@ -1985,19 +1997,14 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_10_zk_glue` | infra | 11.10 (zero axes): glue the two amalgams over the known product at the closed level |  |
 | done | `infra_11_10_zk_transport` | infra | 11.10 (zero axes): finite independence transports along a copy-preserving isomorphism |  |
 | provisional | `infra_11_11_assemble` | infra | claim_11_11 assemble | `claim_11_10`, `infra_11_11_remaining` |
-| done | `infra_11_11_closure` | infra | claim_11_11: closure / packaging into the stated conclusion |  |
-| done | `infra_11_11_coherence` | infra | claim_11_11: coherence / arrows / diagrams |  |
 | done | `infra_11_11_dominated` | infra | Claim 11.11 dominated hull |  |
 | open | `infra_11_11_free_lift` | infra | Claim 11.11 free lift |  |
 | done | `infra_11_11_fresh_one` | infra | Claim 11.11 fresh singleton type unique |  |
 | done | `infra_11_11_fresh_pi` | infra | Claim 11.11 fresh list product-independent |  |
-| done | `infra_11_11_key_estimate` | infra | claim_11_11: key estimate / bound / isolation step |  |
-| done | `infra_11_11_main_construction` | infra | claim_11_11: main construction or reduction from English |  |
 | provisional | `infra_11_11_product` | infra | Claim 11.11 finite product | `infra_11_11_product_pos` |
 | blocked | `infra_11_11_product_pos` | infra | 11.11 a nonempty fresh tuple is a product | `claim_11_10` |
 | done | `infra_11_11_product_zero` | infra | 11.11 the empty fresh tuple is the empty product |  |
 | provisional | `infra_11_11_remaining` | infra | infra_11_11_remaining: remaining hole upstream of infra_11_11_assemble | `infra_11_11_free_lift`, `infra_11_11_product` |
-| done | `infra_11_11_setup` | infra | claim_11_11: setup / hypotheses / standing conventions |  |
 | done | `infra_11_11_type_bridge` | infra | Claim 11.11 pointed types are G_L Galois types |  |
 | provisional | `infra_11_12_assemble` | infra | claim_11_12 assemble | `claim_11_11`, `infra_11_12_remaining` |
 | done | `infra_11_12_bd_limit` | infra | Claim 11.12 bounded: limit step (unions of stages) |  |
@@ -2008,8 +2015,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_12_ch_support` | infra | Claim 11.12 chosen: finite target supports of one round |  |
 | done | `infra_11_12_ch_union` | infra | Claim 11.12 chosen: the union and its pieces |  |
 | done | `infra_11_12_chosen` | infra | Claim 11.12 chosen pieces |  |
-| done | `infra_11_12_closure` | infra | claim_11_12: closure / packaging into the stated conclusion |  |
-| done | `infra_11_12_coherence` | infra | claim_11_12: coherence / arrows / diagrams |  |
 | done | `infra_11_12_cu_indep` | infra | Claim 11.12 chosen: the new pieces are independent |  |
 | done | `infra_11_12_cu_reflect` | infra | Claim 11.12 chosen: spans reflect along the union map |  |
 | done | `infra_11_12_cu_span` | infra | Claim 11.12 chosen: span identities in both directions |  |
@@ -2022,23 +2027,15 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | blocked | `infra_11_12_finite_bound` | infra | Claim 11.12 complements are finite | `infra_11_12_fb_product` |
 | done | `infra_11_12_finite_chain` | infra | Claim 11.12 witnessing chain |  |
 | blocked | `infra_11_12_finite_hull` | infra | Claim 11.12 finite hull | `infra_11_12_fh_image` |
-| done | `infra_11_12_key_estimate` | infra | claim_11_12: key estimate / bound / isolation step |  |
-| done | `infra_11_12_main_construction` | infra | claim_11_12: main construction or reduction from English |  |
 | provisional | `infra_11_12_remaining` | infra | infra_11_12_remaining: remaining hole upstream of infra_11_12_assemble | `infra_11_12_finite` |
-| done | `infra_11_12_setup` | infra | claim_11_12: setup / hypotheses / standing conventions |  |
 | provisional | `infra_11_13_assemble` | infra | claim_11_13 assemble | `claim_11_12`, `infra_11_13_remaining` |
-| done | `infra_11_13_closure` | infra | claim_11_13: closure / packaging into the stated conclusion |  |
-| done | `infra_11_13_coherence` | infra | claim_11_13: coherence / arrows / diagrams |  |
 | done | `infra_11_13_dom_hull_embed` | infra | Claim 11.13: all-dominated hull over X + b embeds into U |  |
 | done | `infra_11_13_dom_onto` | infra | Claim 11.13: the image of the hull is all of U |  |
 | done | `infra_11_13_dom_transport` | infra | Claim 11.13: all-domination carried along an onto arrow |  |
 | blocked | `infra_11_13_dominated` | infra | Claim 11.13 all-dominated | `claim_11_11` |
 | blocked | `infra_11_13_embed` | infra | Claim 11.13 prime embedding | `claim_11_11`, `infra_11_13_dominated` |
 | done | `infra_11_13_enum_fresh` | infra | Claim 11.13: an enumeration of the complementary pieces is jointly fresh |  |
-| done | `infra_11_13_key_estimate` | infra | claim_11_13: key estimate / bound / isolation step |  |
-| done | `infra_11_13_main_construction` | infra | claim_11_13: main construction or reduction from English |  |
 | provisional | `infra_11_13_remaining` | infra | infra_11_13_remaining: remaining hole upstream of infra_11_13_assemble | `infra_11_13_dominated`, `infra_11_13_embed` |
-| done | `infra_11_13_setup` | infra | claim_11_13: setup / hypotheses / standing conventions |  |
 | done | `infra_11_4_assemble` | infra | Lemma 11.4 first assertion: relative bases form a witnessing partition |  |
 | done | `infra_11_4_criterion_fwd` | infra | Lemma 11.4: arrows preserve relative independence |  |
 | done | `infra_11_4_extend_of_preserves` | infra | Lemma 11.4: partitions extend along preserving embeddings |  |
@@ -2069,23 +2066,13 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_6_strips` | infra | infra_11_6_strips |  |
 | done | `infra_11_6_template` | infra | infra_11_6_template |  |
 | done | `infra_11_7_assemble` | infra | proposition_11_7 assemble |  |
-| done | `infra_11_7_closure` | infra | proposition_11_7: closure / packaging into the stated conclusion |  |
-| done | `infra_11_7_coherence` | infra | proposition_11_7: coherence / arrows / diagrams |  |
-| done | `infra_11_7_key_estimate` | infra | proposition_11_7: key estimate / bound / isolation step |  |
-| done | `infra_11_7_main_construction` | infra | proposition_11_7: main construction or reduction from English |  |
 | done | `infra_11_7_objects` | infra | 11.7 scheme objects |  |
 | done | `infra_11_7_remaining` | infra | infra_11_7_remaining: remaining hole upstream of infra_11_7_assemble |  |
-| done | `infra_11_7_setup` | infra | proposition_11_7: setup / hypotheses / standing conventions |  |
 | provisional | `infra_11_9_assemble` | infra | theorem_11_9 assemble | `claim_11_13`, `infra_11_9_remaining` |
-| done | `infra_11_9_closure` | infra | theorem_11_9: closure / packaging into the stated conclusion |  |
-| done | `infra_11_9_coherence` | infra | theorem_11_9: coherence / arrows / diagrams |  |
 | done | `infra_11_9_first_step` | infra | Theorem 11.9 first assertion at the next axis |  |
 | done | `infra_11_9_first_zero` | infra | Theorem 11.9 first assertion, no axes |  |
-| done | `infra_11_9_key_estimate` | infra | theorem_11_9: key estimate / bound / isolation step |  |
-| done | `infra_11_9_main_construction` | infra | theorem_11_9: main construction or reduction from English |  |
 | provisional | `infra_11_9_remaining` | infra | infra_11_9_remaining: remaining hole upstream of infra_11_9_assemble | `infra_11_9_second` |
 | blocked | `infra_11_9_second` | infra | Theorem 11.9 second assertion from the first | `claim_11_10`, `claim_11_12`, `claim_11_13` |
-| done | `infra_11_9_setup` | infra | theorem_11_9: setup / hypotheses / standing conventions |  |
 | done | `infra_11_pointed_system` | infra | Pointed geometric systems |  |
 | done | `lemma_11_2` | goal | Lem 11.2 |  |
 | done | `lemma_11_4` | goal | Thm 11.4 |  |

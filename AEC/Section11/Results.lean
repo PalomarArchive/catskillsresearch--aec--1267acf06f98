@@ -139,11 +139,6 @@ theorem infra_11_7_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnboun
         (f : PointedSystemMap (face μ hμ X).PG (face ν hν Y).PG),
         ∃ sf : SystemArrow K (glShape n) (W.asSystem hμ X) (W.asSystem hν Y),
           SchemeFacesAgreeP f sf (face μ hμ X).F (face ν hν Y).F) := by
-  have := infra_11_7_setup
-  have := infra_11_7_main_construction
-  have := infra_11_7_key_estimate
-  have := infra_11_7_coherence
-  have := infra_11_7_closure
   exact infra_11_7_remaining K D hD hD0 hls0 hL E T hT hcat
 /-- **Proposition 11.7** (Conditional working package). Fix an admissible shape `L`. If `G_L` is
 categorical at every level of an unbounded class of eligible levels, then on an unbounded further
@@ -229,11 +224,6 @@ theorem infra_11_9_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnboun
                 (∀ t, Function.Bijective (g.onVertex t)) ∧
                 (∀ t x, g.onVertex t (fY.onVertex t x) = fZ.onVertex t x) ∧
                 ∀ s (hs : s ∈ L) (y : CY s hs), g.onVertex s y.1 = (e s hs y).1) := by
-  have := infra_11_9_setup
-  have := infra_11_9_main_construction
-  have := infra_11_9_key_estimate
-  have := infra_11_9_coherence
-  have := infra_11_9_closure
   exact infra_11_9_remaining K D hD hD0 hls0 hL
 /-- **Theorem 11.9** (Classification with prescribed basis maps). For each finite admissible
 shape `L`, at all sufficiently closed uniform levels `μ`: (1) for `X, Y ∈ G_L`, an isomorphism
@@ -297,11 +287,6 @@ theorem infra_11_10_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbou
         ∀ μ ∈ T, GLCategoricalAt D n L μ → ClassifyExtend D n L μ →
           ClassifyAmalgam D 0 ({∅} : Set (Finset (Fin 0))) μ →
           FreshUniqueness K D (n := n) (L := L) μ := by
-  have := infra_11_10_setup
-  have := infra_11_10_main_construction
-  have := infra_11_10_key_estimate
-  have := infra_11_10_coherence
-  have := infra_11_10_closure
   exact infra_11_10_remaining K D hD hD0 hls0 hL
 /-- **Claim 11.10** (Uniqueness of finite fresh types). For a fixed base `X` and a finite ordered
 list of active labels, all jointly fresh tuples with those labels have the same type over `X`.
@@ -353,11 +338,6 @@ theorem infra_11_11_assemble (K : AbstractElementaryClass.{u}) (S : SystemShape.
       FreeLiftFresh K S W Gd T hT ∧
       FiniteFreshProduct K S W Gd T hT ∧
       BoundedFreshHull K S W Gd T hT := by
-  have := infra_11_11_setup
-  have := infra_11_11_main_construction
-  have := infra_11_11_key_estimate
-  have := infra_11_11_coherence
-  have := infra_11_11_closure
   exact infra_11_11_remaining K S W hpack Gd hD hls0
 /-- **Claim 11.11** (Free lifts preserve freshness). The free lift of the fresh singleton type
 at an active label, along an arrow `X → V`, is fresh over `V`. A finite jointly fresh tuple
@@ -390,11 +370,6 @@ theorem infra_11_12_assemble (K : AbstractElementaryClass.{u}) (S : SystemShape.
     ∃ T, EligibleSubclass W.eligible T ∧ ∃ hT : Tail W.eligible T,
       FiniteRankCost K S W Gd T hT ∧ BoundedRankCost K S W Gd T hT ∧
         ChosenRankCost K S W Gd T hT := by
-  have := infra_11_12_setup
-  have := infra_11_12_main_construction
-  have := infra_11_12_key_estimate
-  have := infra_11_12_coherence
-  have := infra_11_12_closure
   exact infra_11_12_remaining K S W hpack Gd hD hls0
 /-- **Claim 11.12** (Bounded rank cost and chosen coordinates). Let `X → Y` be an arrow. A finite
 tuple `d` of `Y` is contained in a subextension `X → U → Y` whose complementary pieces are finite;
@@ -423,11 +398,6 @@ theorem infra_11_13_assemble (K : AbstractElementaryClass.{u}) (S : SystemShape.
     (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) :
     ∃ T, EligibleSubclass W.eligible T ∧ ∃ hT : Tail W.eligible T,
       ComplementsAllDominated K S W Gd T hT ∧ ComplementsEmbed K S W Gd T hT := by
-  have := infra_11_13_setup
-  have := infra_11_13_main_construction
-  have := infra_11_13_key_estimate
-  have := infra_11_13_coherence
-  have := infra_11_13_closure
   exact infra_11_13_remaining K S W hpack Gd hD hD0 hls0
 /-- **Claim 11.13** (Primeness over bounded complementary pieces). If `X → U` has a bounded list
 `b` enumerating all its complementary pieces, then `U` is all-dominated over `X + b`. It embeds

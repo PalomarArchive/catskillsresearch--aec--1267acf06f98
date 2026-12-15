@@ -1107,6 +1107,18 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_11_10_tb_base": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_10_tb_branch": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_11_10_tb_build": [
    "propext",
    "sorryAx",
@@ -1118,8 +1130,62 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_11_10_tb_exchange": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_10_tb_fresh_stack": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_10_tb_le_refl": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_10_tb_le_trans": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_11_10_tb_leaf_iso": [
    "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_10_tb_leaf_rich": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_10_tb_limit": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_10_tb_return_iso": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_10_tb_succ": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_10_tb_transport": [
+   "propext",
+   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7537,7 +7603,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-14T19:50:47Z",
+ "generated": "2026-12-15T03:47:49Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",
@@ -7759,9 +7825,20 @@
   "infra_11_10_sep_bridge": "theorem",
   "infra_11_10_separating": "theorem",
   "infra_11_10_strong_part": "theorem",
+  "infra_11_10_tb_base": "theorem",
+  "infra_11_10_tb_branch": "theorem",
   "infra_11_10_tb_build": "theorem",
   "infra_11_10_tb_common": "theorem",
+  "infra_11_10_tb_exchange": "theorem",
+  "infra_11_10_tb_fresh_stack": "theorem",
+  "infra_11_10_tb_le_refl": "theorem",
+  "infra_11_10_tb_le_trans": "theorem",
   "infra_11_10_tb_leaf_iso": "theorem",
+  "infra_11_10_tb_leaf_rich": "theorem",
+  "infra_11_10_tb_limit": "theorem",
+  "infra_11_10_tb_return_iso": "theorem",
+  "infra_11_10_tb_succ": "theorem",
+  "infra_11_10_tb_transport": "theorem",
   "infra_11_10_tbc_rich": "theorem",
   "infra_11_10_tree": "theorem",
   "infra_11_10_tree_leaves": "theorem",

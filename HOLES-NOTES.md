@@ -5497,3 +5497,23 @@ Verified with `lake build AEC.Section8.infra_84_built_embed`; `#print axioms` re
 `propext`, `Classical.choice`, and `Quot.sound`. The separate `infra_84_built` theorem still has
 its own `sorry`. The board now marks this node done, marks `infra_615T_scheme_arrow_glue` done,
 and reopens `infra_84_built` now that its dependency is complete.
+
+
+### Claim 11.10 tree build: split of infra_11_10_tb_build (Dec 14)
+
+aec.tex 4490: "Choose a cardinal χ < µ large enough ... Let ϵ be the least cardinal for which 2^ϵ > χ." aec.tex 4494: "Build a tree of extensions of X at level µ. At a node V, the arrow from X preserves the diagram of f. Bounded-tuple homogeneity therefore supplies an isomorphism X ≃ V fixing f. Transport the two witness extensions along this isomorphism to form the children of V. ... At limit nodes take unions along the branch. Extend chosen basis pieces at every step. ... The total size along a branch is µ, so all unions are allowed. Notice that the return isomorphism fixing f uses diagram homogeneity, not categoricity alone." aec.tex 4496: "At every leaf make a further rich extension by Proposition 11.6".
+
+INTERPRETATION: the conclusion of `infra_11_10_tb_build` is per branch `b : treeLevels sc → Bool`, with no coherence between branches. The proof builds each branch on its own (a chain of length ε along `b`) and reads its leaf. The shared prefixes of the paper's tree are not used. The statement is unchanged. The levels are well-ordered through an equivalence with `(#(treeLevels sc)).ord.ToType`.
+
+REPAIR OF STUB DECOMPOSITION: `infra_11_10_tb_build` is now the assembly of `infra_11_10_tb_branch` and `infra_11_10_tb_leaf_rich`. The stage invariant is `AEC/Section11/infra_11_10_tb_stage.lean` (definitions only: `TbWitness`, the two witnesses as a `Bool` family; `TbDiag`, the diagram clause of the conclusion; `TbStage`; `TbLe`, an arrow of stages). New stubs, each in its own file:
+- `infra_11_10_tb_return_iso` (4494): a structural isomorphism V → X taking the image of f back to f.
+- `infra_11_10_tb_exchange` (4494, Lemma 11.4): g(R) ∪ extra is a witnessing partition of Y for any witnessing partition R of X. This is needed because the return isomorphism need not carry the named pieces of V onto those of X.
+- `infra_11_10_tb_transport` (4494): the child of V for the witness c.
+- `infra_11_10_tb_fresh_stack` (4494): complementary pieces stack along a composite.
+- `infra_11_10_tb_le_refl`, `infra_11_10_tb_le_trans`, `infra_11_10_tb_base`: identity, composition, root stage.
+- `infra_11_10_tb_succ`, `infra_11_10_tb_limit` (4494; Lemma 11.5): successor and limit steps. The limit step takes a coherent chain (geometric arrows composing) of fewer than µ stages.
+- `infra_11_10_tb_branch` (4494): a stage that has passed every level.
+- `infra_11_10_tb_leaf_rich` (4496): the rich leaf.
+No hypothesis beyond `infra_11_10_tb_build`'s own.
+
+Board hygiene: the placeholder theorems `infra_11_{7,9,10,11,12,13}_{setup,main_construction,key_estimate,coherence,closure} : True := trivial` in `AEC/Section11/ResultsSupport.lean` are deleted (obsolete goals), with their `have :=` uses in `AEC/Section11/Results.lean` and their board nodes and edges.

@@ -1,0 +1,39 @@
+module
+
+public import AEC.Section11.infra_11_10_tb_stage
+
+/-!
+- result: Claim 11.10, internal lemma
+- source: aec.tex:4494
+- step: stacking complementary pieces: pieces over X in V and over V in V' give pieces over X in V'.
+- excerpt: aec.tex 4494 "Extend chosen basis pieces at every step. Hence along every branch all marked coordinates, at their respective labels, lie in complementary pieces over the initial X."
+- note: stub (Dec 14), REPAIR OF STUB DECOMPOSITION: split of `infra_11_10_tb_build` into its smallest steps; no hypothesis beyond `infra_11_10_tb_build`'s own.
+-/
+
+@[expose] public section
+
+namespace AEC
+section
+
+universe u
+
+set_option linter.unusedVariables false
+
+open FirstOrder Cardinal
+
+/-- Complementary pieces stack along a composite (aec.tex 4494): pieces `extra` of `X → V` and
+`extra'` of `V → V'` give pieces `kg(extra) ∪ extra'` of `X → V'`, and the two parts are
+disjoint. -/
+theorem infra_11_10_tb_fresh_stack {K : AbstractElementaryClass.{u}} {n : ℕ}
+    {L : Set (Finset (Fin n))} {X V V' : GeometricSystem K n L} (g : GeometricArrow K X V)
+    (kg : GeometricArrow K V V') (gc : GeometricArrow K X V')
+    (hgc : ∀ t, (kg.onVertex t).comp (g.onVertex t) = gc.onVertex t)
+    (extra : ∀ s, s ∈ L → Set (V.vertex s).carrier)
+    (extra' : ∀ s, s ∈ L → Set (V'.vertex s).carrier)
+    (h1 : IsPieceExtension g extra) (h2 : IsPieceExtension kg extra') :
+    IsPieceExtension gc (fun s hs => kg.onVertex s '' extra s hs ∪ extra' s hs) ∧
+      ∀ s (hs : s ∈ L), Disjoint (kg.onVertex s '' extra s hs) (extra' s hs) := by
+  sorry
+
+end
+end AEC
