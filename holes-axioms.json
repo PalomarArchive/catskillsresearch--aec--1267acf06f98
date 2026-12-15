@@ -2035,6 +2035,36 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_12_3_fail_image_witness": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_12_3_fail_lists": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_12_3_fail_minus": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_12_3_fail_plus": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_12_3_fail_reindex": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_12_3_inactive": [
    "propext",
    "Classical.choice",
@@ -8043,7 +8073,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T11:40:04Z",
+ "generated": "2026-12-15T11:50:51Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",
@@ -8450,6 +8480,11 @@
   "infra_12_3_act_zero": "theorem",
   "infra_12_3_active": "theorem",
   "infra_12_3_assemble": "theorem",
+  "infra_12_3_fail_image_witness": "theorem",
+  "infra_12_3_fail_lists": "theorem",
+  "infra_12_3_fail_minus": "theorem",
+  "infra_12_3_fail_plus": "theorem",
+  "infra_12_3_fail_reindex": "theorem",
   "infra_12_3_inactive": "theorem",
   "infra_12_3_remaining": "theorem",
   "infra_12_3_up_count": "theorem",

@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-15T11:40:04Z",
+ "updated": "2026-12-15T11:50:57Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 9,
+ "sorryCount": 13,
  "doneCount": 1883,
  "counts": {
-  "open": 7,
+  "open": 11,
   "blocked": 2,
-  "provisional": 34,
+  "provisional": 35,
   "done": 1883,
   "idk": 0
  },
@@ -18,9 +18,9 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 7,
+  "open": 11,
   "blocked": 2,
-  "provisional": 25,
+  "provisional": 26,
   "done": 1687,
   "idk": 0
  },
@@ -43,14 +43,20 @@
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed.",
   "Open tasks require a manually reviewed startStep and satisfied hard predecessors; difficulty scores only help choose among open tasks."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_12_3_up_failing",
+   "from": "open",
+   "to": "provisional"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 0,
-   "T3": 0,
-   "T4": 1,
-   "T5": 6
+   "T2": 1,
+   "T3": 2,
+   "T4": 3,
+   "T5": 5
   },
   "blocked": {
    "T1": 0,
@@ -17493,6 +17499,196 @@
    "column": 60
   },
   {
+   "id": "infra_12_3_fail_image_witness",
+   "label": "Lemma 12.3 (Joint boundary comparisons): (b2) the image of a witnessing partition under a pointed system isomorphism (vertexwise strong K-isomorphisms commuting with the inclusions and the copies) is a witnessing partition; used for the e-images of the pieces of X⁻ in the lower layer of Y",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_3_fail_image_witness.lean",
+   "detail": "aec.tex 4710 \"Transport the minus and plus extensions along this return isomorphism, using e on the plus base.\"; 4684 \"The boundary prescription gives a full system isomorphism e: X⁻ ≃ X⁺\"; 4360 (Lemma 11.4) \"Replacing H_s by any basis of the same flat over its lower span\".",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 12.3 (Joint boundary comparisons): (b2) the image of a witnessing partition under a pointed system isomorphism (vertexwise strong K-isomorphisms commuting with the inclusions and the copies) is a witnessing partition; used for the e-images of the pieces of X⁻ in the lower layer of Y",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Image of a witnessing partition under a pointed system isomorphism; generalize GLObjectCode.imageWitness (aec.tex 4360).",
+    "score": 35,
+    "tier": "T3",
+    "tierName": "medium"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_12_3_fail_lists",
+   "label": "Lemma 12.3 (Joint boundary comparisons): (b5) the failing lists (13): a failure of joint comparison is read as a bounded list f of the top of X⁻ (all lower-face occurrences) followed by an upper test d⁻ in the proper upper vertices, with d⁺ = h(d⁻), whose comparisons in the tops of Y⁻ and Y⁺ differ at an infinite bound σ < µ",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_3_fail_lists.lean",
+   "detail": "aec.tex 4690 \"If joint comparison fails, choose bounded lists f from X⁻ and d⁻ from the proper vertices of Y⁻ witnessing failure, and put d⁺ = h(d⁻). All occurrences from the lower layer may be included in f; all the remaining occurrences lie in these upper proper vertices. The comparisons of (f, d⁻) in Y⁻ and (e(f), d⁺) in Y⁺ (13) differ.\"; 4694 \"Choose an infinite cardinal σ < µ bounding the lengths of the lists.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 12.3 (Joint boundary comparisons): (b5) the failing lists (13): a failure of joint comparison is read as a bounded list f of the top of X⁻ (all lower-face occurrences) followed by an upper test d⁻ in the proper upper vertices, with d⁺ = h(d⁻), whose comparisons in the tops of Y⁻ and Y⁺ differ at an infinite bound σ < µ",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Read the failing occurrence list as f on X^- followed by the upper test; move the comparison to the upper-layer tops by strong inclusions (aec.tex 4690, 4694).",
+    "score": 55,
+    "tier": "T4",
+    "tierName": "hard"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_12_3_fail_minus",
+   "label": "Lemma 12.3 (Joint boundary comparisons): (b1) the minus child: splitting off the last axis of X gives the pointed uniform lower layer X⁻, the pointed uniform upper layer Y⁻ and the layer arrow X⁻ → Y⁻, a step of shape Q whose complementary pieces are the upper pieces",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_3_fail_minus.lean",
+   "detail": "aec.tex 4682 \"Split off the last axis k. The lower layer X⁻ and the upper layer Y⁻ form an arrow X⁻ → Y⁻ of G_L\"; 4684 \"The extension adds rank µ at a fixed upward closed Q ⊆ L and add no rank at the other labels. Call such a step a step of shape Q.\"; 4372 \"put X_s = Z_s and Y_s = Z_{s∪{k}}\".",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 12.3 (Joint boundary comparisons): (b1) the minus child: splitting off the last axis of X gives the pointed uniform lower layer X⁻, the pointed uniform upper layer Y⁻ and the layer arrow X⁻ → Y⁻, a step of shape Q whose complementary pieces are the upper pieces",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Minus child: Lemma 11.5 split of X gives pointed uniform layers and the layer arrow; step of shape Q from the complementary pieces (aec.tex 4682-4684).",
+    "score": 40,
+    "tier": "T3",
+    "tierName": "medium"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_12_3_fail_plus",
+   "label": "Lemma 12.3 (Joint boundary comparisons): (b3) the plus child: Y's upper layer, re-pieced by the images of the pieces of X⁻ under e followed by Y's layer map, together with Y's upper pieces, is pointed and uniform, and X⁻ →e X⁺ → Y⁺ is a pointed step of shape Q into it",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_3_fail_plus.lean",
+   "detail": "aec.tex 4684 \"The boundary prescription gives a full system isomorphism e: X⁻ ≃ X⁺\"; 4710 \"using e on the plus base\"; 4494 \"Extend chosen basis pieces at every step\"; 4360 \"Replacing H_s by any basis of the same flat over its lower span\".",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 12.3 (Joint boundary comparisons): (b3) the plus child: Y's upper layer, re-pieced by the images of the pieces of X⁻ under e followed by Y's layer map, together with Y's upper pieces, is pointed and uniform, and X⁻ →e X⁺ → Y⁺ is a pointed step of shape Q into it",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Plus child: exchange (infra_11_10_tb_exchange) of the e-images of X^- pieces with Y's upper pieces; re-pieced Y^+ pointed, uniform; step of shape Q (aec.tex 4684, 4710).",
+    "score": 60,
+    "tier": "T4",
+    "tierName": "hard"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_12_3_fail_reindex",
+   "label": "Lemma 12.3 (Joint boundary comparisons): (b4) reindexing: a difference of bounded diagrams persists under a bijective reindexing of the lists (used to read the failing occurrence list as f followed by the upper test)",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_3_fail_reindex.lean",
+   "detail": "aec.tex 4690 \"choose bounded lists f from X⁻ and d⁻ from the proper vertices of Y⁻ witnessing failure ... All occurrences from the lower layer may be included in f; all the remaining occurrences lie in these upper proper vertices.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 12.3 (Joint boundary comparisons): (b4) reindexing: a difference of bounded diagrams persists under a bijective reindexing of the lists (used to read the failing occurrence list as f followed by the upper test)",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Bounded-diagram difference persists under bijective reindexing (same_relevel) (aec.tex 4690).",
+    "score": 25,
+    "tier": "T2",
+    "tierName": "easy"
+   },
+   "column": 1
+  },
+  {
    "id": "infra_12_3_inactive",
    "label": "Lemma 12.3 (Joint boundary comparisons): top label inactive: every vertex is the vertex at its largest active lower label, contained in the largest active label u, so the prescribed map at u gives all comparisons",
    "section": 12,
@@ -17615,15 +17811,15 @@
    "label": "Lemma 12.3 (Joint boundary comparisons): (b) failing lists (13): from a failure of joint comparison with an upper occurrence, the lower layer X⁻ (pointed, uniform), a bounded list f of its top, an upper test d⁻ in the proper upper vertices with d⁺ = h(d⁻), and the two children Y⁻, Y⁺ over X⁻ (the plus one through e) whose comparisons (13) differ",
    "section": 12,
    "file": "AEC/Section12/infra_12_3_up_failing.lean",
-   "detail": "aec.tex 4690 \"If joint comparison fails, choose bounded lists f from X⁻ and d⁻ from the proper vertices of Y⁻ witnessing failure, and put d⁺ = h(d⁻). All occurrences from the lower layer may be included in f; all the remaining occurrences lie in these upper proper vertices. The comparisons of (f, d⁻) in Y⁻ and (e(f), d⁺) in Y⁺ (13) differ.\"; 4694 \"Choose an infinite cardinal σ < µ bounding the lengths of the lists.\"",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 4690 \"If joint comparison fails, choose bounded lists f from X⁻ and d⁻ from the proper vertices of Y⁻ witnessing failure, and put d⁺ = h(d⁻). All occurrences from the lower layer may be included in f; all the remaining occurrences lie in these upper proper vertices. The comparisons of (f, d⁻) in Y⁻ and (e(f), d⁺) in Y⁺ (13) differ.\"; 4694 \"Choose an infinite cardinal σ < µ bounding the lengths of the lists.\"",
    "path": "main",
-   "status": "open",
+   "status": "provisional",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 12.3 (Joint boundary comparisons): (b) failing lists (13): from a failure of joint comparison with an upper occurrence, the lower layer X⁻ (pointed, uniform), a bounded list f of its top, an upper test d⁻ in the proper upper vertices with d⁺ = h(d⁻), and the two children Y⁻, Y⁺ over X⁻ (the plus one through e) whose comparisons (13) differ",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
@@ -17632,8 +17828,16 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "deps": [],
-   "blockers": [],
+   "deps": [
+    "infra_12_3_fail_lists",
+    "infra_12_3_fail_minus",
+    "infra_12_3_fail_plus"
+   ],
+   "blockers": [
+    "infra_12_3_fail_lists",
+    "infra_12_3_fail_minus",
+    "infra_12_3_fail_plus"
+   ],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -74564,6 +74768,21 @@
    "kind": "hard"
   },
   {
+   "from": "infra_12_3_fail_lists",
+   "to": "infra_12_3_up_failing",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_3_fail_minus",
+   "to": "infra_12_3_up_failing",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_3_fail_plus",
+   "to": "infra_12_3_up_failing",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -74755,7 +74974,11 @@
  ],
  "frontier": [
   "infra_12_2_succ_active",
-  "infra_12_3_up_failing",
+  "infra_12_3_fail_image_witness",
+  "infra_12_3_fail_lists",
+  "infra_12_3_fail_minus",
+  "infra_12_3_fail_plus",
+  "infra_12_3_fail_reindex",
   "infra_12_3_up_plus",
   "infra_12_3_up_return",
   "infra_12_3_up_separate",

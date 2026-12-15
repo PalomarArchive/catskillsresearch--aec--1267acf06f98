@@ -9055,10 +9055,10 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "(b) Failing lists (13): reindex the failing occurrence list into f on X^- and an upper test; children Y^-, Y^+ through e with repiecing (aec.tex 4690).",
-  "score": 80,
-  "tier": "T5",
-  "tierName": "major"
+  "reason": "Assembly of the failing-lists step (b) from the minus child, the plus child and the failing lists (aec.tex 4690).",
+  "score": 40,
+  "tier": "T3",
+  "tierName": "medium"
  },
  "infra_12_3_up_return": {
   "features": {
@@ -9143,5 +9143,65 @@
   "score": 15,
   "tier": "T1",
   "tierName": "trivial"
+ },
+ "infra_12_3_fail_minus": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Minus child: Lemma 11.5 split of X gives pointed uniform layers and the layer arrow; step of shape Q from the complementary pieces (aec.tex 4682-4684).",
+  "score": 40,
+  "tier": "T3",
+  "tierName": "medium"
+ },
+ "infra_12_3_fail_image_witness": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Image of a witnessing partition under a pointed system isomorphism; generalize GLObjectCode.imageWitness (aec.tex 4360).",
+  "score": 35,
+  "tier": "T3",
+  "tierName": "medium"
+ },
+ "infra_12_3_fail_plus": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Plus child: exchange (infra_11_10_tb_exchange) of the e-images of X^- pieces with Y's upper pieces; re-pieced Y^+ pointed, uniform; step of shape Q (aec.tex 4684, 4710).",
+  "score": 60,
+  "tier": "T4",
+  "tierName": "hard"
+ },
+ "infra_12_3_fail_reindex": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Bounded-diagram difference persists under bijective reindexing (same_relevel) (aec.tex 4690).",
+  "score": 25,
+  "tier": "T2",
+  "tierName": "easy"
+ },
+ "infra_12_3_fail_lists": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Read the failing occurrence list as f on X^- followed by the upper test; move the comparison to the upper-layer tops by strong inclusions (aec.tex 4690, 4694).",
+  "score": 55,
+  "tier": "T4",
+  "tierName": "hard"
  }
 }
