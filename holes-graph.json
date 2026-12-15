@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T03:53:12Z",
+ "updated": "2026-12-15T03:54:46Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 17,
- "doneCount": 1783,
+ "sorryCount": 16,
+ "doneCount": 1784,
  "counts": {
-  "open": 9,
+  "open": 8,
   "blocked": 15,
   "provisional": 45,
-  "done": 1783,
+  "done": 1784,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 9,
+  "open": 8,
   "blocked": 15,
   "provisional": 31,
-  "done": 1592,
+  "done": 1593,
   "idk": 0
  },
  "legend": {
@@ -10858,8 +10858,7 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_11_10_tb_branch",
-    "infra_11_10_tb_leaf_rich"
+    "infra_11_10_tb_branch"
    ],
    "declKind": "theorem",
    "deps": [
@@ -11063,7 +11062,7 @@
    "label": "Claim 11.10: the rich leaf",
    "section": 11,
    "file": "AEC/Section11/infra_11_10_tb_leaf_rich.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "From a full stage, a root-rich extension of X with jointly fresh marks and the diagrams of every level (aec.tex 4496).",
    "path": "main",
@@ -11082,7 +11081,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],

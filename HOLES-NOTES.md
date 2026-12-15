@@ -5537,3 +5537,8 @@ Composite scheme arrow (`W.comp`) and geometric arrow (`compArrow`); faces agree
 ### infra_11_10_tb_base proved (Dec 14)
 
 REPAIR OF STUB DECOMPOSITION: the stub now takes `hls0 : ls K ≤ D.lam0` (a hypothesis of `infra_11_10_tb_build`), only to see that vertices are nonempty (λ₀ ≥ LS(K) ≥ ℵ₀) for the unused marks of levels not yet passed. The root stage is X with identity arrows, empty complementary pieces and no level passed.
+
+
+### infra_11_10_tb_leaf_rich proved (Dec 14)
+
+aec.tex 4496: "At every leaf make a further rich extension by Proposition 11.6, so that the root has complementary rank µ over the original X_∅." `hrich` gives a rich extension of the end stage, `Gb.realize` makes it an object, and `arrow_exists` gives the scheme arrow. The complementary pieces over X are the old ones carried forward plus the new complementary pieces (`infra_11_10_tb_fresh_stack`). The root rank is µ: it contains the new root complement (rank µ) and lies in the root piece (size µ). The diagrams of every level move along the permitted arrow (`diagram_preserved`, `infra_11_11_occ_map`).

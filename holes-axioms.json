@@ -1157,7 +1157,6 @@
   ],
   "infra_11_10_tb_leaf_rich": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7598,7 +7597,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T03:53:05Z",
+ "generated": "2026-12-15T03:54:44Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",
