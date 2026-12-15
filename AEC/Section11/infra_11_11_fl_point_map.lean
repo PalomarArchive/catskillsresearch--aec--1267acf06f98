@@ -7,7 +7,7 @@ public import AEC.Section11.infra_11_11_fl_iso_closure
 - source: aec.tex:4456
 - step: a pointed system map carries points to points.
 - excerpt: aec.tex 4456 "It carries every lower vertex onto its counterpart and preserves the pointed closure"
-- note: stub (Dec 15), REPAIR OF STUB DECOMPOSITION: split of `infra_11_11_fl_approx` (see HOLES-NOTES "infra_11_11_fl_approx split").
+- note: proved (Dec 15). Stub (Dec 15), REPAIR OF STUB DECOMPOSITION: split of `infra_11_11_fl_approx` (see HOLES-NOTES "infra_11_11_fl_approx split").
 -/
 
 @[expose] public section
@@ -27,7 +27,20 @@ theorem infra_11_11_fl_point_map (K : AbstractElementaryClass.{u}) [CategoricalU
     {L : Set (Finset (Fin n))} {Y V : GeometricSystem K n L} (PY : Y.IsPointed D)
     (PV : V.IsPointed D) (E : PointedSystemMap PY PV) (t : Finset (Fin n))
     (x : (Y.vertex t).carrier) (hx : x ∈ Y.inP t) : E.onVertex t x ∈ V.inP t := by
-  sorry
+  classical
+  have hY : Y.LargeVertices D := fun t => by
+    rw [← D.card_eq]; exact Cardinal.mk_le_of_injective (PY.copy t).injective
+  have hV : V.LargeVertices D := fun t => by
+    rw [← D.card_eq]; exact Cardinal.mk_le_of_injective (PV.copy t).injective
+  have hpres : ∀ (S : Set (Y.vertex t).carrier), Y.indep t S ↔ V.indep t (E.onVertex t '' S) :=
+    fun S => by
+      rw [PY.indep_eq, PV.indep_eq]
+      exact pointIndep_map_iff K D hD _ _ (PY.copy t) (PV.copy t) (E.onVertex t) (Y.inK t)
+        (V.inK t) (PY.copy_strong t) (E.onVertex_strong t) (E.pointed t) (hY t) hls0 S
+  have h1 : Y.indep t {x} := by rw [Y.span t] at hx; exact hx.1
+  have h2 : V.indep t {E.onVertex t x} := by simpa [Set.image_singleton] using (hpres {x}).1 h1
+  rw [← PV.mat_E hD hls0 hV t]
+  exact ((PV.indep_iff hD hls0 hV t {E.onVertex t x}).1 h2).2.subset_ground (Set.mem_singleton _)
 
 end
 end AEC
