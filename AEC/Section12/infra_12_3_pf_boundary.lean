@@ -22,6 +22,35 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
+theorem castUp_toOld_eq {k : ℕ} {u : Finset (Fin (k + 1))} (h : Fin.last k ∉ u) :
+    castUp k (toOld k u) = u := by
+  ext x
+  induction x using Fin.lastCases with
+  | last => exact iff_of_false (last_not_mem_castUp _ _) h
+  | cast i =>
+    rw [castUp, show i.castSucc = Fin.castSuccEmb i from rfl, Finset.mem_map', mem_toOld]
+    rfl
+
+theorem withLast_toOld_eq {k : ℕ} {u : Finset (Fin (k + 1))} (h : Fin.last k ∈ u) :
+    withLast k (toOld k u) = u := by
+  ext x
+  induction x using Fin.lastCases with
+  | last => exact iff_of_true (last_mem_withLast _ _) h
+  | cast i =>
+    rw [withLast, Finset.mem_insert, show i.castSucc = Fin.castSuccEmb i from rfl,
+      Finset.mem_map', mem_toOld]
+    exact ⟨fun h' => h'.resolve_left (Fin.castSucc_ne_last i), Or.inr⟩
+
+theorem withLast_univ_eq (k : ℕ) : withLast k (Finset.univ : Finset (Fin k)) = Finset.univ :=
+  Finset.eq_univ_of_forall fun x => by
+    induction x using Fin.lastCases with
+    | last => exact last_mem_withLast _ _
+    | cast i => exact Finset.mem_insert_of_mem (Finset.mem_map_of_mem _ (Finset.mem_univ i))
+
+theorem toOld_ne_univ_of_last {k : ℕ} {u : Finset (Fin (k + 1))} (hl : Fin.last k ∈ u)
+    (hu : u ≠ Finset.univ) : toOld k u ≠ Finset.univ := fun h =>
+  hu (by rw [← withLast_toOld_eq hl, h, withLast_univ_eq])
+
 theorem infra_12_3_pf_boundary (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) {k : ℕ} {L Q : Set (Finset (Fin k))}
     {X1 Y1 X2 Y2 : GeometricSystem K k L} (PX1 : X1.IsPointed D) (PY1 : Y1.IsPointed D)
@@ -55,7 +84,78 @@ theorem infra_12_3_pf_boundary (K : AbstractElementaryClass.{u}) [CategoricalUnb
       (∀ s x, h.onFace (castUp k s) (castUp_ne_univ s) (a1 s x) = a2 s (α s x)) ∧
       ∀ s (hs : s ≠ Finset.univ) y,
         h.onFace (withLast k s) (withLast_ne_univ hs) (b1 s y) = b2 s (β s hs y) := by
-  sorry
+  let F : ∀ u : Finset (Fin (k + 1)), u ≠ Finset.univ →
+      (Z1.vertex u).carrier ≃[K.τ] (Z2.vertex u).carrier := fun u hu =>
+    if hl : Fin.last k ∈ u then
+      (Z2.leEquiv (withLast_toOld_eq hl)).comp ((b2 _).comp ((β _ (toOld_ne_univ_of_last hl hu)).comp
+        ((b1 _).symm.comp (Z1.leEquiv (withLast_toOld_eq hl)).symm)))
+    else
+      (Z2.leEquiv (castUp_toOld_eq hl)).comp ((a2 _).comp ((α _).comp
+        ((a1 _).symm.comp (Z1.leEquiv (castUp_toOld_eq hl)).symm)))
+  have P1 : ∀ t x, F (castUp k t) (castUp_ne_univ t) (a1 t x) = a2 t (α t x) := by
+    intro t x
+    dsimp only [F]
+    rw [dite_eq_right_of_eq_false (eq_false (last_not_mem_castUp k t))]
+    have ht' : t ⊆ toOld k (castUp k t) := (toOld_castUp t).ge
+    show Z2.le _ (a2 _ (α _ ((a1 _).symm (Z1.le _ (a1 t x))))) = _
+    rw [show Z1.le _ (a1 t x) = a1 _ (X1.le ht' x) from (ha1 ht' x).symm,
+      Language.Equiv.symm_apply_apply, hαc ht' x, ha2 ht' (α t x),
+      infra_11_5_le_le Z2 _ _ (Finset.Subset.refl _), Z2.le_refl]
+    rfl
+  have P2 : ∀ t (ht : t ≠ Finset.univ) y,
+      F (withLast k t) (withLast_ne_univ ht) (b1 t y) = b2 t (β t ht y) := by
+    intro t ht y
+    dsimp only [F]
+    rw [dite_eq_left_of_eq_true (eq_true (last_mem_withLast k t))]
+    have ht' : t ⊆ toOld k (withLast k t) := (toOld_withLast t).ge
+    show Z2.le _ (b2 _ (β _ _ ((b1 _).symm (Z1.le _ (b1 t y))))) = _
+    rw [show Z1.le _ (b1 t y) = b1 _ (Y1.le ht' y) from (hb1 ht' y).symm,
+      Language.Equiv.symm_apply_apply, hβc _ _ ht _ ht' y, hb2 ht' (β t ht y),
+      infra_11_5_le_le Z2 _ _ (Finset.Subset.refl _), Z2.le_refl]
+    rfl
+  have hwne : ∀ t, withLast k t ≠ Finset.univ → t ≠ Finset.univ := fun t hu h =>
+    hu (by rw [h, withLast_univ_eq])
+  have hcases : ∀ u : Finset (Fin (k + 1)), (∃ t, u = castUp k t) ∨ ∃ t, u = withLast k t := by
+    intro u
+    by_cases hl : Fin.last k ∈ u
+    · exact Or.inr ⟨_, (withLast_toOld_eq hl).symm⟩
+    · exact Or.inl ⟨_, (castUp_toOld_eq hl).symm⟩
+  refine ⟨{ onFace := F
+            onFace_strong := fun u hu => strong_of_equiv K _ (Z1.inK u)
+            comm := ?_ }, ?_, P1, P2⟩
+  · intro u v hu hv huv
+    ext z
+    show F v hv (Z1.le huv z) = Z2.le huv (F u hu z)
+    rcases hcases u with ⟨t, rfl⟩ | ⟨t, rfl⟩ <;> rcases hcases v with ⟨t', rfl⟩ | ⟨t', rfl⟩
+    · have h' : t ⊆ t' := castUp_subset_castUp_iff.mp huv
+      rw [← (a1 t).apply_symm_apply z]
+      generalize (a1 t).symm z = x
+      rw [show Z1.le huv (a1 t x) = a1 t' (X1.le h' x) from (ha1 h' x).symm, P1, P1, hαc h' x]
+      exact ha2 h' (α t x)
+    · have h' : t ⊆ t' := castUp_subset_withLast_iff.mp huv
+      have ht' := hwne t' hv
+      rw [← (a1 t).apply_symm_apply z]
+      generalize (a1 t).symm z = x
+      rw [P1, show Z1.le huv (a1 t x) = b1 t' (f1.onVertex t' (X1.le h' x)) by
+          rw [hab1, ha1 h' x]
+          exact (infra_11_5_le_le Z1 _ _ _ _).symm]
+      rw [P2 t' ht', hβα, hab2, hαc h' x, ha2 h' (α t x)]
+      exact infra_11_5_le_le Z2 _ _ _ _
+    · exact absurd huv (withLast_not_subset_castUp t t')
+    · have h' : t ⊆ t' := withLast_subset_withLast_iff.mp huv
+      have ht := hwne t hu
+      have ht' := hwne t' hv
+      rw [← (b1 t).apply_symm_apply z]
+      generalize (b1 t).symm z = y
+      rw [show Z1.le huv (b1 t y) = b1 t' (Y1.le h' y) from (hb1 h' y).symm, P2 t' ht', P2 t ht,
+        hβc _ _ ht ht' h' y]
+      exact hb2 h' (β t ht y)
+  · intro u hu c
+    show F u hu (PZ1.copy u c) = PZ2.copy u c
+    rcases hcases u with ⟨t, rfl⟩ | ⟨t, rfl⟩
+    · rw [← hpa1, P1, hαp, hpa2]
+    · have ht := hwne t hu
+      rw [← hpb1, P2 t ht, hβp, hpb2]
 
 end
 end AEC

@@ -2067,7 +2067,6 @@
   ],
   "infra_12_3_pf_boundary": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -2088,7 +2087,6 @@
   ],
   "infra_12_3_plus_face": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -8109,7 +8107,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T12:37:41Z",
+ "generated": "2026-12-15T12:41:33Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",

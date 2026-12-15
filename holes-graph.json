@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T12:37:41Z",
+ "updated": "2026-12-15T12:41:34Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 8,
- "doneCount": 1895,
+ "sorryCount": 7,
+ "doneCount": 1897,
  "counts": {
   "open": 5,
-  "blocked": 3,
-  "provisional": 36,
-  "done": 1895,
+  "blocked": 2,
+  "provisional": 35,
+  "done": 1897,
   "idk": 0
  },
  "goalCounts": {
@@ -19,9 +19,9 @@
  },
  "subgoalCounts": {
   "open": 5,
-  "blocked": 3,
-  "provisional": 27,
-  "done": 1699,
+  "blocked": 2,
+  "provisional": 26,
+  "done": 1701,
   "idk": 0
  },
  "legend": {
@@ -45,9 +45,19 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_3_pf_readoff",
+   "id": "infra_12_3_pf_boundary",
    "from": "open",
    "to": "done"
+  },
+  {
+   "id": "infra_12_3_plus_face",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_12_3_plus_family",
+   "from": "blocked",
+   "to": "open"
   }
  ],
  "difficultyCounts": {
@@ -62,7 +72,7 @@
    "T1": 0,
    "T2": 0,
    "T3": 0,
-   "T4": 3,
+   "T4": 2,
    "T5": 0
   },
   "idk": {
@@ -17725,17 +17735,16 @@
    "file": "AEC/Section12/infra_12_3_pf_boundary.lean",
    "detail": "aec.tex 4714 \"Process all proper subsets s ⊊ a in increasing cardinality. Consider the restriction of the plus step to the axes s ∪ {k} and the corresponding restriction of R_i → R_{i+1}. On the base vertex, the prescribed map is (b_η)_s. On every other proper vertex it is either a restriction of that map or one of the upper maps already constructed at a proper subset of s. These maps commute on all indicated subfaces by construction. The restriction has at most n - 1 axes, so the induction hypothesis lifts this boundary prescription onto its upper vertex.\"; 4364 (Lemma 11.5) \"Restriction to any subset of axes preserves systems and arrows, and splitting off the last axis identifies a system of shape L' with an arrow X → Y in G_L such that the complementary piece at s has size µ for s ∈ Q and is empty for s ∉ Q.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 12.3 (Joint boundary comparisons): (d1.iii) the boundary prescription on the glued (k+1)-axis systems: on the lower faces castUp t it is a₂ ∘ α_t ∘ a₁⁻¹ (α the restriction of b), on the proper upper faces withLast t it is b₂ ∘ β_t ∘ b₁⁻¹ (β the upper maps already built); these commute with all inclusions and preserve the copies",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -17872,9 +17881,9 @@
    "label": "Lemma 12.3 (Joint boundary comparisons): (d1) the lift at one proper face s of the plus child: given coherent pointed strong maps Y_t ≃ R'_t on the faces t ⊊ s extending b along the two steps, restrict both steps to the axes of s, glue each into an (|s|+1)-axis system (Lemma 11.5), and lift the induced boundary prescription by the induction hypothesis (|s|+1 ≤ m axes); its upper vertex gives Y_s ≃ R'_s",
    "section": 12,
    "file": "AEC/Section12/infra_12_3_plus_face.lean",
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 4714 \"It remains to extend (14) to the children; merely choosing arbitrary isomorphisms of the new worlds would not suffice. First do this for the plus child. Process all proper subsets s ⊊ a in increasing cardinality. Consider the restriction of the plus step to the axes s ∪ {k} and the corresponding restriction of R_i → R_{i+1}. On the base vertex, the prescribed map is (b_η)_s. On every other proper vertex it is either a restriction of that map or one of the upper maps already constructed at a proper subset of s. These maps commute on all indicated subfaces by construction. The restriction has at most n - 1 axes, so the induction hypothesis lifts this boundary prescription onto its upper vertex. This supplies the map at s, whether that vertex is active or repeated from a smaller active one. The resulting family is the required plus boundary map.\"",
+   "detail": "aec.tex 4714 \"It remains to extend (14) to the children; merely choosing arbitrary isomorphisms of the new worlds would not suffice. First do this for the plus child. Process all proper subsets s ⊊ a in increasing cardinality. Consider the restriction of the plus step to the axes s ∪ {k} and the corresponding restriction of R_i → R_{i+1}. On the base vertex, the prescribed map is (b_η)_s. On every other proper vertex it is either a restriction of that map or one of the upper maps already constructed at a proper subset of s. These maps commute on all indicated subfaces by construction. The restriction has at most n - 1 axes, so the induction hypothesis lifts this boundary prescription onto its upper vertex. This supplies the map at s, whether that vertex is active or repeated from a smaller active one. The resulting family is the required plus boundary map.\"",
    "path": "main",
-   "status": "provisional",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 12.3 (Joint boundary comparisons): (d1) the lift at one proper face s of the plus child: given coherent pointed strong maps Y_t ≃ R'_t on the faces t ⊊ s extending b along the two steps, restrict both steps to the axes of s, glue each into an (|s|+1)-axis system (Lemma 11.5), and lift the induced boundary prescription by the induction hypothesis (|s|+1 ≤ m axes); its upper vertex gives Y_s ≃ R'_s",
@@ -17884,7 +17893,6 @@
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -17895,9 +17903,7 @@
     "infra_12_3_pf_readoff",
     "infra_12_3_pf_restrict"
    ],
-   "blockers": [
-    "infra_12_3_pf_boundary"
-   ],
+   "blockers": [],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -17919,7 +17925,7 @@
    "file": "AEC/Section12/infra_12_3_plus_family.lean",
    "detail": "aec.tex 4714 \"It remains to extend (14) to the children; merely choosing arbitrary isomorphisms of the new worlds would not suffice. First do this for the plus child. Process all proper subsets s ⊊ a in increasing cardinality. Consider the restriction of the plus step to the axes s ∪ {k} and the corresponding restriction of R_i → R_{i+1}. On the base vertex, the prescribed map is (b_η)_s. On every other proper vertex it is either a restriction of that map or one of the upper maps already constructed at a proper subset of s. These maps commute on all indicated subfaces by construction. The restriction has at most n - 1 axes, so the induction hypothesis lifts this boundary prescription onto its upper vertex. This supplies the map at s, whether that vertex is active or repeated from a smaller active one. The resulting family is the required plus boundary map.\"",
    "path": "main",
-   "status": "blocked",
+   "status": "open",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 12.3 (Joint boundary comparisons): (d2) the plus boundary map: processing the proper faces in increasing cardinality with the single-face lift gives a pointed prescribed boundary isomorphism ∂Y ≃ ∂R' extending b along the two steps",
@@ -17937,9 +17943,7 @@
    "deps": [
     "infra_12_3_plus_face"
    ],
-   "blockers": [
-    "infra_12_3_plus_face"
-   ],
+   "blockers": [],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -17952,7 +17956,7 @@
     "tier": "T4",
     "tierName": "hard"
    },
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_12_3_remaining",
@@ -18379,7 +18383,7 @@
     "tier": "T5",
     "tierName": "major"
    },
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_12_3_up_tree",
@@ -18417,7 +18421,7 @@
     "tier": "T5",
     "tierName": "major"
    },
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_12_3_vertex_card",
@@ -18540,7 +18544,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2,
+   "column": 1,
    "startStep": "Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound."
   },
   {
@@ -18629,7 +18633,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3,
+   "column": 2,
    "startStep": "First prove a μ-sized convex strip can avoid the old tuple supports, then state realization over the outside layout."
   },
   {
@@ -75318,7 +75322,10 @@
  ],
  "frontier": [
   "infra_12_2_succ_active",
-  "infra_12_3_pf_boundary"
+  "infra_12_3_plus_family",
+  "infra_12_3_up_separate",
+  "infra_12_3_up_tree",
+  "infra_12_5_raw"
  ],
- "columnCount": 3
+ "columnCount": 2
 }
