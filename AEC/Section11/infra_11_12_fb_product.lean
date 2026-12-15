@@ -1,6 +1,12 @@
 module
 
 public import AEC.Section11.Claim1112
+public import AEC.Section11.infra_11_12_fb_local
+public import AEC.Section11.infra_11_12_fb_join
+public import AEC.Section11.infra_11_12_fb_swap
+public import AEC.Section11.infra_11_12_fb_descend
+public import AEC.Section11.infra_11_12_fb_congr
+public import AEC.Section7.infra_713s_witness
 
 /-!
 - result: Claim 11.12 (Bounded rank cost and chosen coordinates), in `G_L`
