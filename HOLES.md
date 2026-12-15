@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-15T17:01:52Z\
-**`sorry` tokens in `AEC/`:** 2 · 0 open · 2 blocked · 0 idk · 1968 done + 33 provisional · 2003 nodes.
+**Updated:** 2026-12-15T17:05:06Z\
+**`sorry` tokens in `AEC/`:** 2 · 1 open · 1 blocked · 0 idk · 1972 done + 29 provisional · 2003 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -20,7 +20,9 @@ _None._
 
 ## Open now
 
-_None._
+| Node | Kind | Label | File | Start here | Blocked by |
+|---|---|---|---|---|---|
+| `infra_12_6_above` | infra | Lem 12.6 above a threshold | `AEC/Section12/infra_12_6_above.lean` | First prove a μ-sized convex strip can avoid the old tuple supports, then state realization over the outside layout. |  |
 
 ## Blocked (IDK)
 
@@ -142,8 +144,8 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `lemma_11_2` | Lem 11.2 | `AEC/Section11/Results.lean` |  |
 | done | `lemma_11_4` | Thm 11.4 | `AEC/Section11/Results.lean` |  |
 | done | `lemma_11_5` | Thm 11.5 | `AEC/Section11/Results.lean` |  |
-| provisional | `lemma_12_3` | Lem 12.3 | `AEC/Section12/Results.lean` | `infra_12_3_assemble` |
-| provisional | `lemma_12_5` | Lem 12.5 | `AEC/Section12/Results.lean` | `infra_12_5_assemble` |
+| done | `lemma_12_3` | Lem 12.3 | `AEC/Section12/Results.lean` |  |
+| done | `lemma_12_5` | Lem 12.5 | `AEC/Section12/Results.lean` |  |
 | provisional | `lemma_12_6` | Lem 12.6 | `AEC/Section12/Results.lean` | `infra_12_6_assemble` |
 | done | `lemma_13_2` | Thm 13.2 | `AEC/Section13/Results.lean` |  |
 | done | `lemma_13_3` | Thm 13.3 | `AEC/Section13/Results.lean` |  |
@@ -504,19 +506,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `stationary_free_extension_exists` | goal | Infra: free-lift existence |  |
 | done | `theorem_6_10` | goal | Thm 6.10 |  |
 | done | `theorem_6_6` | goal | Thm 6.6 |  |
-
-### Section 7
-
-| Status | Node | Kind | Label | Blocked by |
-|---|---|---|---|---|
-| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
-| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
-| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
-| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
-| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
-| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
-| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
-| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
 
 ### Section 7
 
@@ -936,6 +925,19 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `proposition_7_8` | goal | Prop 7.8 |  |
 | done | `theorem_7_13` | goal | Thm 7.13 |  |
 | done | `theorem_7_9` | goal | Thm 7.9 |  |
+
+### Section 7
+
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
+| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
+| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
+| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
+| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
+| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
+| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
+| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
+| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
 
 ### Section 8
 
@@ -2186,7 +2188,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_12_3_act_upper` | infra | Lemma 12.3 (Joint boundary comparisons): upper test present: split off the last axis k (X⁻ → Y⁻, X⁺ → Y⁺, steps of shape Q in G_L on a), take failing lists (13) f from X⁻ and d⁻ from the proper upper vertices, build the binary tree of branch worlds and the reference chain with boundary maps (14), lift at the leaves by the induction hypothesis, and contradict the orbit bound of Lemma 6.1 |  |
 | done | `infra_12_3_act_zero` | infra | Lemma 12.3 (Joint boundary comparisons): zero axes: the boundary is empty, so the only boundary list is empty; its diagrams in the two tops agree by pointed categoricity |  |
 | done | `infra_12_3_active` | infra | Lemma 12.3 (Joint boundary comparisons): top label active: split off the last axis k, read both systems as steps of shape Q in G_L on a, and refute a failing comparison by the binary tree of branch worlds and the orbit bound of Lemma 6.1 |  |
-| provisional | `infra_12_3_assemble` | infra | lemma_12_3 assemble | `theorem_12_2` |
+| done | `infra_12_3_assemble` | infra | lemma_12_3 assemble |  |
 | done | `infra_12_3_fail_image_witness` | infra | Lemma 12.3 (Joint boundary comparisons): (b2) the image of a witnessing partition under a pointed system isomorphism (vertexwise strong K-isomorphisms commuting with the inclusions and the copies) is a witnessing partition; used for the e-images of the pieces of X⁻ in the lower layer of Y |  |
 | done | `infra_12_3_fail_lists` | infra | Lemma 12.3 (Joint boundary comparisons): (b5) the failing lists (13): a failure of joint comparison is read as a bounded list f of the top of X⁻ (all lower-face occurrences) followed by an upper test d⁻ in the proper upper vertices, with d⁺ = h(d⁻), whose comparisons in the tops of Y⁻ and Y⁺ differ at an infinite bound σ < µ |  |
 | done | `infra_12_3_fail_minus` | infra | Lemma 12.3 (Joint boundary comparisons): (b1) the minus child: splitting off the last axis of X gives the pointed uniform lower layer X⁻, the pointed uniform upper layer Y⁻ and the layer arrow X⁻ → Y⁻, a step of shape Q whose complementary pieces are the upper pieces |  |
@@ -2231,7 +2233,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_12_3_up_separate` | infra | Lemma 12.3 (Joint boundary comparisons): (g) separation: with A the reference images of the splitting tests (at most χ), the 2^ϵ lists j_η(f_η), read in an object of G_L presenting R_ϵ, lie in pairwise different orbits over A |  |
 | done | `infra_12_3_up_tree` | infra | Lemma 12.3 (Joint boundary comparisons): the tree of branch worlds and the reference chain of height ϵ < µ⁺ with invariant (14) and opposite comparisons at every splitting node, by transfinite recursion: the root X⁻, successor stages from the return transport and the plus-child boundary extension, limit stages from unions |  |
 | done | `infra_12_3_vertex_card` | infra | Lemma 12.3 (Joint boundary comparisons): every vertex of a pointed system uniform at a level µ above the Corollary 10.10 threshold has cardinality µ: its points are spanned by finitely many independent pieces of size µ, and rank equals size |  |
-| provisional | `infra_12_5_assemble` | infra | lemma_12_5 assemble | `lemma_12_3` |
+| done | `infra_12_5_assemble` | infra | lemma_12_5 assemble |  |
 | done | `infra_12_5_bound` | infra | Lemma 12.5 (Testing on rationally tiled parameter orders): the uniform bound: supremum over frozen records of size at most ζ and over the descriptors (m, 𝒜), increased to dominate |E| and ℵ₀, monotone in ζ |  |
 | done | `infra_12_5_cat` | infra | Lemma 12.5 (Testing on rationally tiled parameter orders): categoricity in unboundedly many cardinals, from the thresholds of the stabilized K-diagrams (needed to compare diagrams at different query sizes) |  |
 | done | `infra_12_5_col_mono` | infra | Lemma 12.5 (Testing on rationally tiled parameter orders): the tile colour (0 on J₀, i + 1 on tile i) is monotone on J = J₀ + Σ_{i<m} (H_i × ℚ) |  |
@@ -2249,11 +2251,11 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_12_5_slot` | infra | Lemma 12.5 (Testing on rationally tiled parameter orders): for each strict cut u of F and colour, the nonfrozen old positions in u of that colour form (horizontal positions of nonexceptional fibres of the tile in u, a well-ordered set of ordinal length α_{i,u}) × ℚ |  |
 | done | `infra_12_5_small` | infra | Lemma 12.5 (Testing on rationally tiled parameter orders): for a fixed frozen record, an unequal comparison in any valid configuration differs on designated parameter terms supported on a set of positions of bounded cardinality |  |
 | done | `infra_12_5_witness` | infra | Lemma 12.5 (Testing on rationally tiled parameter orders): Lemma 4.7 on the class of valid unequal vectors of a fixed frozen record: a set of witnesses, every valid unequal vector dominating one, with a common bound on their base orders |  |
-| blocked | `infra_12_6_above` | infra | Lem 12.6 above a threshold | `lemma_12_5` |
-| provisional | `infra_12_6_assemble` | infra | lemma_12_6 assemble | `infra_12_6_remaining`, `lemma_12_5` |
+| open | `infra_12_6_above` | infra | Lem 12.6 above a threshold |  |
+| provisional | `infra_12_6_assemble` | infra | lemma_12_6 assemble | `infra_12_6_remaining` |
 | provisional | `infra_12_6_remaining` | infra | infra_12_6_remaining: remaining hole upstream of infra_12_6_assemble | `infra_12_6_above` |
-| provisional | `lemma_12_3` | goal | Lem 12.3 | `infra_12_3_assemble` |
-| provisional | `lemma_12_5` | goal | Lem 12.5 | `infra_12_5_assemble` |
+| done | `lemma_12_3` | goal | Lem 12.3 |  |
+| done | `lemma_12_5` | goal | Lem 12.5 |  |
 | provisional | `lemma_12_6` | goal | Lem 12.6 | `infra_12_6_assemble` |
 | provisional | `theorem_12_2` | goal | Thm 12.2 | `infra_12_2_assemble` |
 

@@ -1,27 +1,27 @@
 {
- "updated": "2026-12-15T17:01:52Z",
+ "updated": "2026-12-15T17:05:06Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 2,
- "doneCount": 1968,
+ "doneCount": 1972,
  "counts": {
-  "open": 0,
-  "blocked": 2,
-  "provisional": 33,
-  "done": 1968,
+  "open": 1,
+  "blocked": 1,
+  "provisional": 29,
+  "done": 1972,
   "idk": 0
  },
  "goalCounts": {
   "open": 0,
   "blocked": 0,
-  "provisional": 9,
-  "done": 196,
+  "provisional": 7,
+  "done": 198,
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 0,
-  "blocked": 2,
-  "provisional": 24,
-  "done": 1772,
+  "open": 1,
+  "blocked": 1,
+  "provisional": 22,
+  "done": 1774,
   "idk": 0
  },
  "legend": {
@@ -49,14 +49,14 @@
    "T1": 0,
    "T2": 0,
    "T3": 0,
-   "T4": 0,
+   "T4": 1,
    "T5": 0
   },
   "blocked": {
    "T1": 0,
    "T2": 0,
    "T3": 0,
-   "T4": 2,
+   "T4": 1,
    "T5": 0
   },
   "idk": {
@@ -18597,9 +18597,9 @@
    "label": "lemma_12_3 assemble",
    "section": 12,
    "file": "AEC/Section12/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Assemble English-step tips into lemma_12_3; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into lemma_12_3; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -18610,12 +18610,9 @@
    "holes": [],
    "deps": [
     "infra_11_pointed_system",
-    "infra_12_3_remaining",
-    "theorem_12_2"
+    "infra_12_3_remaining"
    ],
-   "blockers": [
-    "theorem_12_2"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
     "Classical.choice",
@@ -20316,9 +20313,9 @@
    "label": "lemma_12_5 assemble",
    "section": 12,
    "file": "AEC/Section12/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Assemble English-step tips into lemma_12_5; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into lemma_12_5; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -20329,12 +20326,9 @@
    "holes": [],
    "deps": [
     "infra_12_5_remaining",
-    "lemma_12_3",
     "lemma_4_7"
    ],
-   "blockers": [
-    "lemma_12_3"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
     "Classical.choice",
@@ -21019,7 +21013,7 @@
    "label": "Lem 12.6 above a threshold",
    "section": 12,
    "file": "AEC/Section12/infra_12_6_above.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "An unoccupied convex strip realizes a placed comparison inside the original presentation.",
    "path": "main",
@@ -21030,9 +21024,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "lemma_12_5"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "lemma_12_5"
@@ -21081,8 +21073,7 @@
     "lemma_6_14"
    ],
    "blockers": [
-    "infra_12_6_remaining",
-    "lemma_12_5"
+    "infra_12_6_remaining"
    ],
    "axioms": [
     "propext",
@@ -60231,9 +60222,9 @@
    "label": "Lem 12.3",
    "section": 12,
    "file": "AEC/Section12/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Glue: lemma_12_3 := infra_12_3_assemble (no sorry on paper goal). RESTATED (grokbot_01 Phase 0.11), open with sorry. Honest form: pointed systems/boundary iso, uniform level in unbounded T, inductive hypothesis explicit (ExactBoundaryLiftingAt for all admissible shapes on fewer axes), occurrence-tagged boundary lists of bounded length, SD.same in the tops. Old form false (AEC.Audit.lemma_12_3_false: faces disjoint in one top, glued in the other; pointed basis-partition systems cannot do this on points). Blocked on theorem_11_9, proposition_11_7.",
+   "detail": "Glue: lemma_12_3 := infra_12_3_assemble (no sorry on paper goal). RESTATED (grokbot_01 Phase 0.11), open with sorry. Honest form: pointed systems/boundary iso, uniform level in unbounded T, inductive hypothesis explicit (ExactBoundaryLiftingAt for all admissible shapes on fewer axes), occurrence-tagged boundary lists of bounded length, SD.same in the tops. Old form false (AEC.Audit.lemma_12_3_false: faces disjoint in one top, glued in the other; pointed basis-partition systems cannot do this on points). Blocked on theorem_11_9, proposition_11_7.",
    "restated": true,
    "path": "main",
    "kind": "goal",
@@ -60246,9 +60237,7 @@
    "deps": [
     "infra_12_3_assemble"
    ],
-   "blockers": [
-    "infra_12_3_assemble"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
     "Classical.choice",
@@ -60274,9 +60263,9 @@
    "label": "Lem 12.5",
    "section": 12,
    "file": "AEC/Section12/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Glue: lemma_12_5 := infra_12_5_assemble (no sorry on paper goal). RESTATED AGAIN (grokbot_01 Phase 0.12), open with sorry. Earlier fix: iota inside the hypothesis (original false, AEC.Audit.lemma_12_5_original_false). Now: candidates t, s live in an order enlargement incl : I -> Istar (with candidates in E(I) a query could contain them); c and queries from E(I); conclusion = comparison over EVERY bounded query (old conclusion only compared (t,c) with (s,c)). Caveat: layout = all of E(I) for arbitrary I generalizes the English rationally tiled layouts; StableDiagram lacks restriction/arity-monotonicity clauses needed by the proof (Prop 4.2 calculus) - noted, not added (would require re-proving Prop 4.2's construction). Blocked on Lemma 4.7 / Prop 4.8 style domination for tiled vectors.",
+   "detail": "Glue: lemma_12_5 := infra_12_5_assemble (no sorry on paper goal). RESTATED AGAIN (grokbot_01 Phase 0.12), open with sorry. Earlier fix: iota inside the hypothesis (original false, AEC.Audit.lemma_12_5_original_false). Now: candidates t, s live in an order enlargement incl : I -> Istar (with candidates in E(I) a query could contain them); c and queries from E(I); conclusion = comparison over EVERY bounded query (old conclusion only compared (t,c) with (s,c)). Caveat: layout = all of E(I) for arbitrary I generalizes the English rationally tiled layouts; StableDiagram lacks restriction/arity-monotonicity clauses needed by the proof (Prop 4.2 calculus) - noted, not added (would require re-proving Prop 4.2's construction). Blocked on Lemma 4.7 / Prop 4.8 style domination for tiled vectors.",
    "restated": true,
    "path": "main",
    "kind": "goal",
@@ -60289,9 +60278,7 @@
    "deps": [
     "infra_12_5_assemble"
    ],
-   "blockers": [
-    "infra_12_5_assemble"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
     "Classical.choice",
@@ -71095,11 +71082,6 @@
    "kind": "hard"
   },
   {
-   "from": "lemma_12_3",
-   "to": "infra_12_5_assemble",
-   "kind": "hard"
-  },
-  {
    "from": "lemma_4_7",
    "to": "infra_12_5_assemble",
    "kind": "hard"
@@ -71111,11 +71093,6 @@
   },
   {
    "from": "infra_11_pointed_system",
-   "to": "infra_12_3_assemble",
-   "kind": "hard"
-  },
-  {
-   "from": "theorem_12_2",
    "to": "infra_12_3_assemble",
    "kind": "hard"
   },
@@ -78076,6 +78053,8 @@
    "note": "The m = 0 branch."
   }
  ],
- "frontier": [],
+ "frontier": [
+  "infra_12_6_above"
+ ],
  "columnCount": 1
 }
