@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T18:58:54Z",
+ "updated": "2026-12-15T18:59:51Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 5,
- "doneCount": 2019,
+ "sorryCount": 4,
+ "doneCount": 2020,
  "counts": {
-  "open": 5,
+  "open": 4,
   "blocked": 0,
   "provisional": 18,
-  "done": 2019,
+  "done": 2020,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 5,
+  "open": 4,
   "blocked": 0,
   "provisional": 13,
-  "done": 1819,
+  "done": 1820,
   "idk": 0
  },
  "legend": {
@@ -45,30 +45,15 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_14_3_st_ch_bound",
+   "id": "infra_14_3_st_ch_reqsize",
    "from": "open",
    "to": "done"
-  },
-  {
-   "id": "infra_14_3_st_ch_init",
-   "from": "blocked",
-   "to": "open"
-  },
-  {
-   "id": "infra_14_3_st_ch_limit",
-   "from": "blocked",
-   "to": "open"
-  },
-  {
-   "id": "infra_14_3_st_ch_succ",
-   "from": "blocked",
-   "to": "open"
   }
  ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 1,
+   "T2": 0,
    "T3": 1,
    "T4": 3,
    "T5": 0
@@ -22633,17 +22618,16 @@
    "file": "AEC/Section14/infra_14_3_st_ch_reqsize.lean",
    "detail": "Choose a cardinal χ < κ which bounds γ, all retained piece sizes, all old vertex sizes, and the next requested enumeration segments.",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 14.3 (Exact lifting at every larger cardinal): the next requested enumeration segments",
    "sectionTitle": "Section 14",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -22782,7 +22766,6 @@
     "infra_14_3_st_ch_cover",
     "infra_14_3_st_ch_init",
     "infra_14_3_st_ch_limit",
-    "infra_14_3_st_ch_reqsize",
     "infra_14_3_st_ch_succ"
    ],
    "column": 1,
@@ -79758,7 +79741,6 @@
   "infra_14_3_st_ch_cover",
   "infra_14_3_st_ch_init",
   "infra_14_3_st_ch_limit",
-  "infra_14_3_st_ch_reqsize",
   "infra_14_3_st_ch_succ"
  ],
  "columnCount": 1

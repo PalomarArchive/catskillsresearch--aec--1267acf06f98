@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-15T18:58:54Z\
-**`sorry` tokens in `AEC/`:** 5 · 5 open · 0 blocked · 0 idk · 2019 done + 18 provisional · 2042 nodes.
+**Updated:** 2026-12-15T18:59:51Z\
+**`sorry` tokens in `AEC/`:** 4 · 4 open · 0 blocked · 0 idk · 2020 done + 18 provisional · 2042 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,10 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_14_3_st_ch_bound` | open | done |
-| `infra_14_3_st_ch_init` | blocked | open |
-| `infra_14_3_st_ch_limit` | blocked | open |
-| `infra_14_3_st_ch_succ` | blocked | open |
+| `infra_14_3_st_ch_reqsize` | open | done |
 
 ## Open now
 
@@ -30,7 +27,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_14_3_st_ch_cover` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): Finally take the unions over i < δ. The requested enumeration segments are cofinal, so these unions are the two original systems | `AEC/Section14/infra_14_3_st_ch_cover.lean` |  |  |
 | `infra_14_3_st_ch_init` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): For the initial stage, choose χ < κ bounding γ, the retained pieces, and the sizes of the requested initial enumeration segments | `AEC/Section14/infra_14_3_st_ch_init.lean` |  |  |
 | `infra_14_3_st_ch_limit` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): At a nonzero limit i < δ, take componentwise unions and put f_i = ⋃_{j<i} f_j | `AEC/Section14/infra_14_3_st_ch_limit.lean` |  |  |
-| `infra_14_3_st_ch_reqsize` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): the next requested enumeration segments | `AEC/Section14/infra_14_3_st_ch_reqsize.lean` |  |  |
 | `infra_14_3_st_ch_succ` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): Suppose U_i± and f_i are given. Choose a cardinal χ < κ which bounds γ, all retained piece sizes, all old vertex sizes, and the next requested enumeration segments | `AEC/Section14/infra_14_3_st_ch_succ.lean` |  |  |
 
 ## Blocked (IDK)
@@ -2323,10 +2319,10 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | open | `infra_14_3_st_ch_init` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): For the initial stage, choose χ < κ bounding γ, the retained pieces, and the sizes of the requested initial enumeration segments |  |
 | open | `infra_14_3_st_ch_limit` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): At a nonzero limit i < δ, take componentwise unions and put f_i = ⋃_{j<i} f_j |  |
 | done | `infra_14_3_st_ch_rec` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): We construct continuous chains of subsystems ... and compatible full system isomorphisms |  |
-| open | `infra_14_3_st_ch_reqsize` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): the next requested enumeration segments |  |
+| done | `infra_14_3_st_ch_reqsize` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): the next requested enumeration segments |  |
 | open | `infra_14_3_st_ch_succ` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): Suppose U_i± and f_i are given. Choose a cardinal χ < κ which bounds γ, all retained piece sizes, all old vertex sizes, and the next requested enumeration segments |  |
 | done | `infra_14_3_st_ch_vert` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): fix enumerations of every growing vertex on each side by κ |  |
-| provisional | `infra_14_3_st_chain` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): Let δ = cf(κ). We construct continuous chains of subsystems and compatible full system isomorphisms | `infra_14_3_st_ch_cover`, `infra_14_3_st_ch_init`, `infra_14_3_st_ch_limit`, `infra_14_3_st_ch_reqsize`, `infra_14_3_st_ch_succ` |
+| provisional | `infra_14_3_st_chain` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): Let δ = cf(κ). We construct continuous chains of subsystems and compatible full system isomorphisms | `infra_14_3_st_ch_cover`, `infra_14_3_st_ch_init`, `infra_14_3_st_ch_limit`, `infra_14_3_st_ch_succ` |
 | done | `infra_14_3_st_cubes` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): Apply Lemma 14.2 on both sides |  |
 | done | `infra_14_3_st_ext_assign` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): The cardinal assignment on L' is monotone |  |
 | done | `infra_14_3_st_final` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): Finally take the unions over i < δ |  |

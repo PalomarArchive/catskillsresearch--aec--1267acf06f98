@@ -26,7 +26,14 @@ theorem infra_14_3_st_ch_reqsize {κ : Cardinal.{u}} (hκ : ℵ₀ < κ) {n : �
     (V : Finset (Fin n) → Type u) (e : ∀ t, κ.ord.ToType → V t) (a : κ.ord.ToType)
     (A : Set κ.ord.ToType) (hA : A ⊆ Set.Iio a) :
     #(Σ t, {x // x ∈ e t '' A}) < κ := by
-  sorry
+  have hT : #κ.ord.ToType = κ := mk_ord_toType κ
+  have hIio : #(Set.Iio a) < κ := by
+    refine (mk_Iio_lt a ?_).trans_eq hT
+    rw [hT, Ordinal.type_toType]
+  have hA' : ∀ t, #(e t '' A) ≤ max ℵ₀ #(Set.Iio a) := fun t =>
+    (mk_image_le.trans (mk_le_mk_of_subset hA)).trans (le_max_right _ _)
+  exact (su_card_sigma (fun t => e t '' A) (le_max_left _ _) hA').trans_lt
+    (max_lt hκ hIio)
 
 end
 end AEC

@@ -6311,3 +6311,5 @@ Split into: infra_14_3_st_ch_rec (recursion with history), _ch_cofinal (index or
 - infra_14_3_st_ch_rec proved (Dec 15): WellFounded.fix with a choice of a successor value, inhabitedness of the value type from the least index. No new labelled items.
 
 - infra_14_3_st_ch_bound proved (Dec 15): χ = γ ⊔ the finite supremum. No new labelled items.
+
+- infra_14_3_st_ch_reqsize proved (Dec 15): #(Iio a) < κ in κ.ord.ToType (mk_Iio_lt, type_toType) and su_card_sigma over the finitely many vertices. No new labelled items.
