@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T17:58:38Z",
+ "updated": "2026-12-15T18:00:15Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 15,
- "doneCount": 1997,
+ "sorryCount": 14,
+ "doneCount": 1998,
  "counts": {
-  "open": 12,
+  "open": 11,
   "blocked": 3,
   "provisional": 17,
-  "done": 1997,
+  "done": 1998,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 12,
+  "open": 11,
   "blocked": 3,
   "provisional": 12,
-  "done": 1797,
+  "done": 1798,
   "idk": 0
  },
  "legend": {
@@ -47,7 +47,7 @@
  "difficultyCounts": {
   "open": {
    "T1": 2,
-   "T2": 4,
+   "T2": 3,
    "T3": 4,
    "T4": 2,
    "T5": 0
@@ -22548,17 +22548,16 @@
    "file": "AEC/Section14/infra_14_3_st_full.lean",
    "detail": "and compatible full system isomorphisms $ f_{i}: U_{i^{−}} ≃ U_{i^{+}}. $ Every proper-face restriction of $ f_{i} $ is the given $ h_{t} $ on that subface.",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 14.3 (Exact lifting at every larger cardinal): compatible full system isomorphisms f_i; every proper-face restriction of f_i is the given h_t",
    "sectionTitle": "Section 14",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -22883,7 +22882,6 @@
    ],
    "blockers": [
     "infra_14_3_st_ext_assign",
-    "infra_14_3_st_full",
     "infra_14_3_st_glue",
     "infra_14_3_st_layer_bdry",
     "infra_14_3_st_succ_cubes",
@@ -79180,7 +79178,6 @@
   "infra_14_3_st_cubes",
   "infra_14_3_st_ext_assign",
   "infra_14_3_st_final",
-  "infra_14_3_st_full",
   "infra_14_3_st_glue",
   "infra_14_3_st_init_assign",
   "infra_14_3_st_layer_bdry",

@@ -1,6 +1,7 @@
 module
 
 public import AEC.Section14.LiftStage
+public import AEC.Section14.infra_14_3_st_restrict
 
 /-!
 - result: Theorem 14.3 (Exact lifting at every larger cardinal)
@@ -35,7 +36,45 @@ theorem infra_14_3_st_full {K : AbstractElementaryClass.{u}} {D : MinimalData K}
       (∀ (s t : Finset (Fin n)) (hst : s ⊆ t) (x : (S.UX.vertex s).carrier),
         φ t (S.UX.le hst x) = S.UY.le hst (φ s x)) ∧
       ∀ s a, φ s (S.PUX.copy s a) = S.PUY.copy s a := by
-  sorry
+  classical
+  obtain ⟨h', hpt', happ⟩ := infra_14_3_st_restrict hpt S.toLiftCube
+  let φ : ∀ s, (S.UX.vertex s).carrier ≃[K.τ] (S.UY.vertex s).carrier := fun s =>
+    if hs : s = Finset.univ then (by subst hs; exact S.top) else h'.onFace s hs
+  have hφu : φ Finset.univ = S.top := by
+    show (if hs : (Finset.univ : Finset (Fin n)) = Finset.univ then _ else _) = S.top
+    rw [dif_pos rfl]
+  have hφp : ∀ s (hs : s ≠ Finset.univ), φ s = h'.onFace s hs := fun s hs => by
+    show (if hs : s = Finset.univ then _ else _) = _
+    rw [dif_neg hs]
+  have cX : ∀ {s t : Finset (Fin n)} (hst : s ⊆ t) (x : (S.UX.vertex s).carrier),
+      S.intoX.onVertex t (S.UX.le hst x) = X.le hst (S.intoX.onVertex s x) :=
+    fun hst x => DFunLike.congr_fun (S.intoX.comm hst) x
+  have cY : ∀ {s t : Finset (Fin n)} (hst : s ⊆ t) (y : (S.UY.vertex s).carrier),
+      S.intoY.onVertex t (S.UY.le hst y) = Y.le hst (S.intoY.onVertex s y) :=
+    fun hst y => DFunLike.congr_fun (S.intoY.comm hst) y
+  refine ⟨φ, fun s hs x => by rw [hφp s hs]; exact happ s hs x, hφu, ?_, ?_⟩
+  · intro s t hst x
+    by_cases ht : t = Finset.univ
+    · subst ht
+      rw [hφu]
+      by_cases hs : s = Finset.univ
+      · subst hs
+        rw [S.UX.le_refl, S.UY.le_refl]
+        simp only [Language.Embedding.refl_apply, hφu]
+      · rw [hφp s hs]
+        apply (S.intoY.onVertex Finset.univ).injective
+        rw [S.top_face s hs x, cY, happ s hs x]
+    · have hs : s ≠ Finset.univ := fun h0 => ht (Finset.eq_univ_of_forall fun i =>
+        hst (h0 ▸ Finset.mem_univ i))
+      rw [hφp t ht, hφp s hs]
+      exact DFunLike.congr_fun (h'.comm s t hs ht hst) x
+  · intro s a
+    by_cases hs : s = Finset.univ
+    · subst hs
+      rw [hφu]
+      exact S.top_pt a
+    · rw [hφp s hs]
+      exact hpt' s hs a
 
 end
 end AEC
