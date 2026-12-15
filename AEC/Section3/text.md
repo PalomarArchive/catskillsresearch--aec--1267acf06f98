@@ -135,7 +135,7 @@ Proof. Construct increasing sets $ S_{i} ⊆ β $ for $ i < θ^{+}, $ starting w
 
 
 
-Set $ T_{0} = \bigcup_{i<θ^{+}} S_{i} $. Every set $ P ⊆ T_{0} $ of size at most θ is contained in some $ S_{i} $, by regularity of $ θ^{+} $. For a given finite tuple, keep any coordinates already in $ S_{i} $ and match its other coordinates
+Set \( T_{0} = \bigcup_{i<\theta^+} S_{i} \). Every set $ P ⊆ T_{0} $ of size at most θ is contained in some $ S_{i} $, by regularity of $ θ^{+} $. For a given finite tuple, keep any coordinates already in $ S_{i} $ and match its other coordinates
 
 in their respective slots using the next stage. This proves the asserted property over P. Since $ |T_{0} | ≤ a < $ cf(β), $ T_{0} $ is bounded in β. Each $ S_{i} $ is bounded too, and its uppermost slot is infinite. The next stage therefore contains points above all of $ S_{i}. $ Every at-most-θ subset of $ T_{0} $ is bounded in this way, proving $ cf(T_{0}) > $ θ.
 

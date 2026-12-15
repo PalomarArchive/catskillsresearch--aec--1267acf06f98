@@ -111,7 +111,7 @@ Call a hit of a new parameter support on $ T_{0}, $ or the separation of two pos
 
 Suppose no placement solves all the prescriptions. Start with any $ X_{0} $ of size at most χ. Given $ X_{i}, $ choose for every profile over $ X_{i} a $ continuation with no new event over all of I. It fails a prescription on some set of at most χ parameters. Adjoin one such failing set for each profile to obtain $ X_{i+1}. $ At limits take unions, and carry out $ σ^{+} $ stages. Every set constructed, including
 
-$ X_{∗} = \bigcup_{i<σ^{+}} X_{i} $, has size at most χ, because $ σ^{+} ≤ χ $. Take a placement realizing $ q_{X_{∗}} $. At each stage its profile over $ X_{i} $ was considered. If it had no
+\( X_{∗} = \bigcup_{i<\sigma^+} X_{i} \), has size at most χ, because $ σ^{+} ≤ χ $. Take a placement realizing $ q_{X_{∗}} $. At each stage its profile over $ X_{i} $ was considered. If it had no
 
 new event between $ S_{X_{i}} $ and $ S_{X_{i+1}}, $ the preceding no-event comparison would identify its diagram on the selected failing set with that of the chosen continuation. This contradicts its realization of $ q_{X_{∗}}. $ Thus it has a new event at every stage. A support position can be newly hit only once, and a pair can be newly separated only once. There are at most $ σ + σ^{2} = σ $ such events. They cannot occur at $ σ^{+} $ different stages.
 

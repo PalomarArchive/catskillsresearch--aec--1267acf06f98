@@ -73,6 +73,9 @@ def _fix_subscript_artifacts(tex: str) -> str:
     tex = re.sub(r"\\emph\{\\{([^}]+)\\\}\.", r"_{\1}.", tex)
     tex = re.sub(r"\\emph\{\\{([^}]+)\\\}\$", r"_{\1}$", tex)
     tex = re.sub(r"\\emph\{\\{([^}]+)\\\}", r"_{\1}", tex)
+    # Same artifact when the subscript contains a braced superscript (e.g. bigcup followed by
+    # \emph{\{i<\theta^{+}\}}) and a space.
+    tex = re.sub(r"\\emph\{\\{((?:[^{}]|\{[^{}]*\})+)\\\}", r"_{\1}", tex)
     tex = re.sub(r"\\aleph\\emph\{(\d+)\)", r"\\aleph_\1)", tex)
     tex = re.sub(r"\)\}\{([^}]+)\}", r")_{\1}", tex)
     tex = re.sub(r"\(M\\_i\)\}\\{i \\le \\delta\\}", r"(M_i)_{i \\le \\delta}", tex)
