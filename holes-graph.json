@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-15T13:37:36Z",
+ "updated": "2026-12-15T13:43:15Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 6,
+ "sorryCount": 7,
  "doneCount": 1910,
  "counts": {
-  "open": 4,
+  "open": 5,
   "blocked": 2,
-  "provisional": 36,
+  "provisional": 37,
   "done": 1910,
   "idk": 0
  },
@@ -18,9 +18,9 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 4,
+  "open": 5,
   "blocked": 2,
-  "provisional": 27,
+  "provisional": 28,
   "done": 1714,
   "idk": 0
  },
@@ -45,17 +45,17 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_3_tree_extend",
+   "id": "infra_12_3_tree_succ",
    "from": "open",
-   "to": "done"
+   "to": "provisional"
   }
  ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 0,
+   "T2": 2,
    "T3": 0,
-   "T4": 3,
+   "T4": 2,
    "T5": 1
   },
   "blocked": {
@@ -18439,12 +18439,56 @@
    "label": "Lemma 12.3 (Joint boundary comparisons): (t1) the successor level i+1 over a stage of strict height i+1: the reference step R_i → R_{i+1} is the minus child of the return transport over R_i (arrow from X⁻ = R_0); the two children of each C_η are the return transport over C_η (arrow from C_∅ = X⁻); their boundary maps onto ∂R_{i+1} come from the plus-child boundary extension; the upper test and the opposite comparisons are those of the children",
    "section": 12,
    "file": "AEC/Section12/infra_12_3_tree_succ.lean",
-   "detail": "aec.tex 4706 \"Choose a reference step R_i → R_{i+1} of shape Q.\"; 4710 \"Use the return isomorphism ... to transport the two children ... over C_η\"; 4714 \"extend b_η ... to boundary maps of both children onto ∂R_{i+1}, under which the two copies of the test have the same image.\"",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 4706 \"Choose a reference step R_i → R_{i+1} of shape Q.\"; 4710 \"Use the return isomorphism ... to transport the two children ... over C_η\"; 4714 \"extend b_η ... to boundary maps of both children onto ∂R_{i+1}, under which the two copies of the test have the same image.\"",
+   "path": "main",
+   "status": "provisional",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 12.3 (Joint boundary comparisons): (t1) the successor level i+1 over a stage of strict height i+1: the reference step R_i → R_{i+1} is the minus child of the return transport over R_i (arrow from X⁻ = R_0); the two children of each C_η are the return transport over C_η (arrow from C_∅ = X⁻); their boundary maps onto ∂R_{i+1} come from the plus-child boundary extension; the upper test and the opposite comparisons are those of the children",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_12_3_tree_succ_children",
+    "infra_12_3_tree_succ_ref"
+   ],
+   "blockers": [
+    "infra_12_3_tree_succ_children",
+    "infra_12_3_tree_succ_ref"
+   ],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Return transport, plus-child boundary extension and node reindexing along branchSnoc (aec.tex 4706-4714).",
+    "score": 75,
+    "tier": "T4",
+    "tierName": "hard"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_12_3_tree_succ_children",
+   "label": "Lemma 12.3 (Joint boundary comparisons): (t1b) the two children of a branch world C_η at level i, for its copy f_η of f: the return transport over C_η along the arrow X⁻ = C_∅ → C_η, which carries f to f_η",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_3_tree_succ_children.lean",
+   "detail": "aec.tex 4710 \"For each η ∈ 2, an isomorphism X⁻ ≃ C_η can be chosen to take f to f_η. ... Transport the minus and plus extensions along this return isomorphism, using e on the plus base. They give children ... over C_η, with opposite comparisons to f_η and with the given identification between their proper upper vertices.\"",
    "path": "main",
    "status": "open",
    "kind": "infra",
    "paperGoal": false,
-   "paper": "Lemma 12.3 (Joint boundary comparisons): (t1) the successor level i+1 over a stage of strict height i+1: the reference step R_i → R_{i+1} is the minus child of the return transport over R_i (arrow from X⁻ = R_0); the two children of each C_η are the return transport over C_η (arrow from C_∅ = X⁻); their boundary maps onto ∂R_{i+1} come from the plus-child boundary extension; the upper test and the opposite comparisons are those of the children",
+   "paper": "Lemma 12.3 (Joint boundary comparisons): (t1b) the two children of a branch world C_η at level i, for its copy f_η of f: the return transport over C_η along the arrow X⁻ = C_∅ → C_η, which carries f to f_η",
    "sectionTitle": "Section 12",
    "verified": false,
    "sorryCount": 1,
@@ -18465,10 +18509,48 @@
      "statementTokens": null,
      "unfinishedBlockers": 0
     },
-    "reason": "Return transport, plus-child boundary extension and node reindexing along branchSnoc (aec.tex 4706-4714).",
-    "score": 75,
-    "tier": "T4",
-    "tierName": "hard"
+    "reason": "Return transport over C_eta along the root arrow X = C_0 -> C_eta, which carries f to f_eta (aec.tex 4710).",
+    "score": 35,
+    "tier": "T2",
+    "tierName": "moderate"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_12_3_tree_succ_ref",
+   "label": "Lemma 12.3 (Joint boundary comparisons): (t1a) the reference step R_i → R_{i+1}: a pointed uniform step of shape Q over R_i (the minus child of the return transport over R_i, along the arrow X⁻ = R_0 → R_i)",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_3_tree_succ_ref.lean",
+   "detail": "aec.tex 4706 \"Choose a reference step R_i → R_{i+1} of shape Q. Such a step exists: categoricity of G_L identifies R_i with X⁻, and we transport the given extension X⁻ → Y⁻ along that identification.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 12.3 (Joint boundary comparisons): (t1a) the reference step R_i → R_{i+1}: a pointed uniform step of shape Q over R_i (the minus child of the return transport over R_i, along the arrow X⁻ = R_0 → R_i)",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Return transport over R_i along the root arrow X = R_0 -> R_i; its minus child is a step of shape Q (aec.tex 4706).",
+    "score": 35,
+    "tier": "T2",
+    "tierName": "moderate"
    },
    "column": 1
   },
@@ -75684,6 +75766,16 @@
    "kind": "hard"
   },
   {
+   "from": "infra_12_3_tree_succ_children",
+   "to": "infra_12_3_tree_succ",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_3_tree_succ_ref",
+   "to": "infra_12_3_tree_succ",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -75876,7 +75968,8 @@
  "frontier": [
   "infra_12_2_succ_active",
   "infra_12_3_tree_limit",
-  "infra_12_3_tree_succ",
+  "infra_12_3_tree_succ_children",
+  "infra_12_3_tree_succ_ref",
   "infra_12_5_raw"
  ],
  "columnCount": 2

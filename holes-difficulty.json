@@ -9455,5 +9455,29 @@
   "score": 40,
   "tier": "T2",
   "tierName": "moderate"
+ },
+ "infra_12_3_tree_succ_ref": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Return transport over R_i along the root arrow X = R_0 -> R_i; its minus child is a step of shape Q (aec.tex 4706).",
+  "score": 35,
+  "tier": "T2",
+  "tierName": "moderate"
+ },
+ "infra_12_3_tree_succ_children": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Return transport over C_eta along the root arrow X = C_0 -> C_eta, which carries f to f_eta (aec.tex 4710).",
+  "score": 35,
+  "tier": "T2",
+  "tierName": "moderate"
  }
 }
