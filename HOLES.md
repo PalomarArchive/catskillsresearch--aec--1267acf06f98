@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-15T09:36:03Z\
-**`sorry` tokens in `AEC/`:** 8 · 6 open · 2 blocked · 0 idk · 1859 done + 32 provisional · 1899 nodes.
+**Updated:** 2026-12-15T09:37:07Z\
+**`sorry` tokens in `AEC/`:** 7 · 5 open · 2 blocked · 0 idk · 1860 done + 32 provisional · 1899 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,14 +18,13 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_10_3_sem_tower` | open | done |
+| `infra_10_3_sem_sublist` | open | done |
 
 ## Open now
 
 | Node | Kind | Label | File | Start here | Blocked by |
 |---|---|---|---|---|---|
 | `infra_10_3_sem_perm` | infra | Definition 10.3 (products of copies of p₀): product clause (perm): products are permutation invariant | `AEC/Section10/infra_10_3_sem_perm.lean` |  |  |
-| `infra_10_3_sem_sublist` | infra | Definition 10.3 (products of copies of p₀): product clause (sublist): a sublist of a product is a product (coordinate projection) | `AEC/Section10/infra_10_3_sem_sublist.lean` |  |  |
 | `infra_12_2_succ_active` | infra | Theorem 12.2 (Exact geometric boundary lifting): Suppose the top is active and exact lifting is available on fewer axes: boundary union, tiled presentations, alternating forth and back matches, union | `AEC/Section12/infra_12_2_succ_active.lean` |  |  |
 | `infra_12_2_succ_inactive` | infra | Theorem 12.2 (Exact geometric boundary lifting): If the top label is inactive, the top vertex is the vertex at the largest active label u, a proper face, and the prescribed map at u gives the lift | `AEC/Section12/infra_12_2_succ_inactive.lean` |  |  |
 | `infra_12_3_above` | infra | Lem 12.3 above a threshold | `AEC/Section12/infra_12_3_above.lean` | Formalize the occurrence-tagged boundary-list conclusion before attempting the return-tree argument. |  |
@@ -1825,7 +1824,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_10_3_sem_nodup` | infra | Definition 10.3 (products of copies of p₀): product clause (nodup): a product of copies of p₀ has distinct entries |  |
 | open | `infra_10_3_sem_perm` | infra | Definition 10.3 (products of copies of p₀): product clause (perm): products are permutation invariant |  |
 | done | `infra_10_3_sem_step` | infra | Definition 10.3 (products of copies of p₀): product clause (step): a realization of p₀ outside a size-λ₀ section extends a product there |  |
-| open | `infra_10_3_sem_sublist` | infra | Definition 10.3 (products of copies of p₀): product clause (sublist): a sublist of a product is a product (coordinate projection) |  |
+| done | `infra_10_3_sem_sublist` | infra | Definition 10.3 (products of copies of p₀): product clause (sublist): a sublist of a product is a product (coordinate projection) |  |
 | done | `infra_10_3_sem_tower` | infra | Definition 10.3 (products of copies of p₀): product clause (tower): a product xs ++ [x] in a size-λ₀ section is realized with x outside a size-λ₀ model holding M₀ and xs, inside an amalgam of size λ₀ |  |
 | done | `infra_10_3_sem_transfer_bwd` | infra | Definition 10.3 (products of copies of p₀): products computed in a section are reflected to a smaller section (compose the witness map with the strong map) |  |
 | done | `infra_10_3_sem_transfer_fwd` | infra | Definition 10.3 (products of copies of p₀): products computed in a size-λ₀ section are preserved by a strong map into a larger size-λ₀ section (amalgamate the witness amalgam with the larger section at λ₀) |  |
@@ -2217,7 +2216,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_14_5_key_estimate` | infra | theorem_14_5: key estimate / bound / isolation step |  |
 | done | `infra_14_5_main_construction` | infra | theorem_14_5: main construction or reduction from English |  |
 | provisional | `infra_14_5_point` | infra | Thm 14.5 point pattern | `corollary_14_4`, `infra_14_5_point_data` |
-| provisional | `infra_14_5_point_data` | infra | Theorem 14.5 (Categoricity on a tail): Choose γ as above | `infra_10_3_sem_perm`, `infra_10_3_sem_sublist` |
+| provisional | `infra_14_5_point_data` | infra | Theorem 14.5 (Categoricity on a tail): Choose γ as above | `infra_10_3_sem_perm` |
 | done | `infra_14_5_point_pattern` | infra | Theorem 14.5 (Categoricity on a tail): Fix a sufficiently large categorical cardinal ρ ≥ γ at which a pointed presentation with the chosen diagram of M₀ exists and the stabilized K-diagrams on its enumeration are preserved by strong maps into larger models |  |
 | provisional | `infra_14_5_remaining` | infra | infra_14_5_remaining: remaining hole upstream of infra_14_5_assemble | `infra_14_4_remaining`, `infra_14_5_point` |
 | done | `infra_14_5_setup` | infra | theorem_14_5: setup / hypotheses / standing conventions |  |

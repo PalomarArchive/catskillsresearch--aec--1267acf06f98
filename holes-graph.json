@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T09:36:03Z",
+ "updated": "2026-12-15T09:37:07Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 8,
- "doneCount": 1859,
+ "sorryCount": 7,
+ "doneCount": 1860,
  "counts": {
-  "open": 6,
+  "open": 5,
   "blocked": 2,
   "provisional": 32,
-  "done": 1859,
+  "done": 1860,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 6,
+  "open": 5,
   "blocked": 2,
   "provisional": 23,
-  "done": 1663,
+  "done": 1664,
   "idk": 0
  },
  "legend": {
@@ -45,7 +45,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_10_3_sem_tower",
+   "id": "infra_10_3_sem_sublist",
    "from": "open",
    "to": "done"
   }
@@ -55,7 +55,7 @@
    "T1": 0,
    "T2": 0,
    "T3": 1,
-   "T4": 4,
+   "T4": 3,
    "T5": 1
   },
   "blocked": {
@@ -6385,17 +6385,16 @@
    "file": "AEC/Section10/infra_10_3_sem_sublist.lean",
    "detail": "aec.tex 2688 (Proposition 6.12) \"Finite products associate, are permutation invariant, and commute with coordinate projections.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Definition 10.3 (products of copies of p₀): product clause (sublist): a sublist of a product is a product (coordinate projection)",
    "sectionTitle": "Section 10",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -18717,8 +18716,7 @@
     "infra_10_3_sem_tower"
    ],
    "blockers": [
-    "infra_10_3_sem_perm",
-    "infra_10_3_sem_sublist"
+    "infra_10_3_sem_perm"
    ],
    "difficulty": {
     "features": {
@@ -73582,7 +73580,6 @@
  ],
  "frontier": [
   "infra_10_3_sem_perm",
-  "infra_10_3_sem_sublist",
   "infra_12_2_succ_active",
   "infra_12_2_succ_inactive",
   "infra_12_3_above",

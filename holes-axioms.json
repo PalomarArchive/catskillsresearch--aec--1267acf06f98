@@ -664,7 +664,6 @@
   ],
   "infra_10_3_sem_sublist": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7906,7 +7905,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T09:36:02Z",
+ "generated": "2026-12-15T09:37:06Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",
