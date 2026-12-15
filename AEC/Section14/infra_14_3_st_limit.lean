@@ -1,14 +1,16 @@
 module
 
 public import AEC.Section14.LiftStage
+public import AEC.Section14.infra_14_3_st_lim_cube
+public import AEC.Section14.infra_14_3_st_lim_top
 
 /-!
 - result: Theorem 14.3 (Exact lifting at every larger cardinal)
 - source: AEC/Section14/text.md:90
-- step: At a nonzero limit i < δ, take componentwise unions, and put f_i = ⋃_{j<i} f_j.
-- excerpt: At a nonzero limit i < δ, take componentwise unions, and put $ f_{i} = ⋃_{j<i} f_{j}. $ The maps are coherent, so $ f_{i} $ is an onto isomorphism between these unions with its required face restrictions. The component unions are strong submodels of the actual ambient vertices by the AEC common-upper-bound axiom. Union pieces are still independent by finite character. Every point in a union vertex occurs at some stage and has a finite support in that stage's selected pieces, so the union pieces span.
+- step: At a nonzero limit i < δ, take componentwise unions and put f_i = ⋃_{j<i} f_j.
+- excerpt: At a nonzero limit $ i < \delta $, take componentwise unions and put $ f_{i} = \bigcup_{j<i} f_{j} $. The maps are coherent, so $ f_{i} $ is an onto isomorphism between these unions, with its required face restrictions. The component unions are strong submodels of the actual ambient vertices by the AEC common-upper-bound axiom. Union pieces are still independent by finite character. Every point in a union vertex occurs at some stage and has a finite support in that stage's selected pieces, so the union pieces span.
 
-INTERPRETATION (Dec 15): aec.tex 5276 is typeset with two sentences interleaved character-run by character-run ("coherent,At a nonzeroso f_i is limitan ontoi < isomorphismδ, ..."); it is read as "At a nonzero limit i < δ, take componentwise unions, and put f_i = ⋃_{j<i} f_j. The maps are coherent, so f_i is an onto isomorphism between these unions with its required face restrictions." The union stage of a chain of stages (aec.tex 5272–5274), given the size checks of the proper stage (common size ρ of the union growing pieces, union vertices below κ, aec.tex 5276–5282) as hypotheses.
+The limit-stage sentence of aec.tex 5276 was a text-extraction defect; it is corrected against source/eventual.pdf (see the excerpt above; formerly recorded as an INTERPRETATION). The union stage of a chain of stages (aec.tex 5272–5274), given the size checks of the proper stage (common size ρ of the union growing pieces, union vertices below κ, aec.tex 5276–5282) as hypotheses. Assembly from `infra_14_3_st_lim_cube` (componentwise unions) and `infra_14_3_st_lim_top` (the union of the stage maps).
 -/
 
 @[expose] public section
@@ -62,7 +64,10 @@ theorem infra_14_3_st_limit (K : AbstractElementaryClass.{u}) [CategoricalUnboun
       T.rho = ρ ∧
       ∀ s (hs : s ∈ L), T.imgX s hs = (⋃ i, (S i).imgX s hs) ∧
         T.imgY s hs = ⋃ i, (S i).imgY s hs := by
-  sorry
+  obtain ⟨C, hrX, hrY, hρ, himg⟩ := infra_14_3_st_lim_cube K D hD hls0 hγΔ hL A X Y PX PY hmax h HX HY
+    hcard hbasX hbasY I S hmono ρ hργ hρκ hgrow hvert
+  obtain ⟨T, rfl, hle⟩ := infra_14_3_st_lim_top I S hmono C hrX hrY
+  exact ⟨T, hle, hrX, hrY, hρ, himg⟩
 
 end
 end AEC

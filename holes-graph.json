@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-15T18:27:35Z",
+ "updated": "2026-12-15T18:32:42Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 3,
+ "sorryCount": 6,
  "doneCount": 2009,
  "counts": {
-  "open": 2,
-  "blocked": 1,
-  "provisional": 17,
+  "open": 4,
+  "blocked": 2,
+  "provisional": 18,
   "done": 2009,
   "idk": 0
  },
@@ -18,9 +18,9 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 2,
-  "blocked": 1,
-  "provisional": 12,
+  "open": 4,
+  "blocked": 2,
+  "provisional": 13,
   "done": 1809,
   "idk": 0
  },
@@ -45,24 +45,29 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_14_3_st_succ",
+   "id": "infra_14_3_st_limit",
    "from": "open",
-   "to": "done"
+   "to": "provisional"
+  },
+  {
+   "id": "infra_14_3_st_lim_cube",
+   "from": "open",
+   "to": "blocked"
   }
  ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 0,
-   "T3": 1,
-   "T4": 1,
+   "T2": 1,
+   "T3": 3,
+   "T4": 0,
    "T5": 0
   },
   "blocked": {
    "T1": 0,
    "T2": 0,
    "T3": 0,
-   "T4": 1,
+   "T4": 2,
    "T5": 0
   },
   "idk": {
@@ -22414,7 +22419,7 @@
    "blockers": [
     "infra_14_3_st_limit"
    ],
-   "column": 2,
+   "column": 3,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -22767,16 +22772,60 @@
    }
   },
   {
-   "id": "infra_14_3_st_limit",
-   "label": "Theorem 14.3 (Exact lifting at every larger cardinal): At a nonzero limit i < δ, take componentwise unions, and put f_i = ⋃_{j<i} f_j",
+   "id": "infra_14_3_st_lim_cube",
+   "label": "Theorem 14.3 (Exact lifting at every larger cardinal): At a nonzero limit i < δ, take componentwise unions",
    "section": 14,
-   "file": "AEC/Section14/infra_14_3_st_limit.lean",
-   "detail": "At a nonzero limit i < δ, take componentwise unions, and put $ f_{i} = ⋃_{j<i} f_{j}. $ The maps are coherent, so $ f_{i} $ is an onto isomorphism between these unions with its required face restrictions. The component unions are strong submodels of the actual ambient vertices by the AEC common-upper-bound axiom. Union pieces are still independent by finite character. Every point in a union vertex occurs at some stage and has a finite support in that stage's selected pieces, so the union pieces span.",
+   "file": "AEC/Section14/infra_14_3_st_lim_cube.lean",
+   "detail": "TRANSITIVE-BLOCKED on infra_14_3_st_lim_support, infra_14_3_st_lim_union. At a nonzero limit $ i < \\delta $, take componentwise unions and put $ f_{i} = \\bigcup_{j<i} f_{j} $. ... Union pieces are still independent by finite character. Every point in a union vertex occurs at some stage and has a finite support in that stage’s selected pieces, so the union pieces span. These are thus systems of the required shape, and inclusions continue to preserve relative independence.",
+   "path": "main",
+   "status": "blocked",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 14.3 (Exact lifting at every larger cardinal): At a nonzero limit i < δ, take componentwise unions",
+   "sectionTitle": "Section 14",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_14_3_st_lim_support",
+    "infra_14_3_st_lim_union"
+   ],
+   "blockers": [
+    "infra_14_3_st_lim_support",
+    "infra_14_3_st_lim_union"
+   ],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Vertexwise unions by infra_14_3_st_lim_union, infra_14_2_su_system on them, then the LiftCube fields from the stages (aec.tex 5272-5274).",
+    "score": 55,
+    "tier": "T4",
+    "tierName": "hard"
+   },
+   "column": 2
+  },
+  {
+   "id": "infra_14_3_st_lim_support",
+   "label": "Theorem 14.3 (Exact lifting at every larger cardinal): Every point in a union vertex occurs at some stage and has a finite support in that stage's selected pieces",
+   "section": 14,
+   "file": "AEC/Section14/infra_14_3_st_lim_support.lean",
+   "detail": "Every point in a union vertex occurs at some stage and has a finite support in that stage’s selected pieces, so the union pieces span.",
    "path": "main",
    "status": "open",
    "kind": "infra",
    "paperGoal": false,
-   "paper": "Theorem 14.3 (Exact lifting at every larger cardinal): At a nonzero limit i < δ, take componentwise unions, and put f_i = ⋃_{j<i} f_j",
+   "paper": "Theorem 14.3 (Exact lifting at every larger cardinal): Every point in a union vertex occurs at some stage and has a finite support in that stage's selected pieces",
    "sectionTitle": "Section 14",
    "verified": false,
    "sorryCount": 1,
@@ -22790,6 +22839,126 @@
    "declKind": "theorem",
    "deps": [],
    "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Point transfer along an arrow (indep_image, pointIndep_singleton_iff), span of the subsystem, InClosure.image and image_lowerOf (aec.tex 5274).",
+    "score": 30,
+    "tier": "T2",
+    "tierName": "easy"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_14_3_st_lim_top",
+   "label": "Theorem 14.3 (Exact lifting at every larger cardinal): put f_i = ⋃_{j<i} f_j. The maps are coherent, so f_i is an onto isomorphism between these unions, with its required face restrictions",
+   "section": 14,
+   "file": "AEC/Section14/infra_14_3_st_lim_top.lean",
+   "detail": "At a nonzero limit $ i < \\delta $, take componentwise unions and put $ f_{i} = \\bigcup_{j<i} f_{j} $. The maps are coherent, so $ f_{i} $ is an onto isomorphism between these unions, with its required face restrictions.",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 14.3 (Exact lifting at every larger cardinal): put f_i = ⋃_{j<i} f_j. The maps are coherent, so f_i is an onto isomorphism between these unions, with its required face restrictions",
+   "sectionTitle": "Section 14",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "chain_lift on the stage tops with factor embeddings; surjective by covering; faces and pointedness from the stages (aec.tex 5272).",
+    "score": 45,
+    "tier": "T3",
+    "tierName": "medium"
+   },
+   "column": 2
+  },
+  {
+   "id": "infra_14_3_st_lim_union",
+   "label": "Theorem 14.3 (Exact lifting at every larger cardinal): The component unions are strong submodels of the actual ambient vertices by the AEC common-upper-bound axiom",
+   "section": 14,
+   "file": "AEC/Section14/infra_14_3_st_lim_union.lean",
+   "detail": "The component unions are strong submodels of the actual ambient vertices by the AEC common-upper-bound axiom.",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 14.3 (Exact lifting at every larger cardinal): The component unions are strong submodels of the actual ambient vertices by the AEC common-upper-bound axiom",
+   "sectionTitle": "Section 14",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Directed limit of strong submodels over a linear order (directLimit_in_class, universal property into the ambient model), generalizing infra_14_2_su_union (aec.tex 5274).",
+    "score": 40,
+    "tier": "T3",
+    "tierName": "medium"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_14_3_st_limit",
+   "label": "Theorem 14.3 (Exact lifting at every larger cardinal): At a nonzero limit i < δ, take componentwise unions, and put f_i = ⋃_{j<i} f_j",
+   "section": 14,
+   "file": "AEC/Section14/infra_14_3_st_limit.lean",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). At a nonzero limit i < δ, take componentwise unions, and put $ f_{i} = ⋃_{j<i} f_{j}. $ The maps are coherent, so $ f_{i} $ is an onto isomorphism between these unions with its required face restrictions. The component unions are strong submodels of the actual ambient vertices by the AEC common-upper-bound axiom. Union pieces are still independent by finite character. Every point in a union vertex occurs at some stage and has a finite support in that stage's selected pieces, so the union pieces span.",
+   "path": "main",
+   "status": "provisional",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 14.3 (Exact lifting at every larger cardinal): At a nonzero limit i < δ, take componentwise unions, and put f_i = ⋃_{j<i} f_j",
+   "sectionTitle": "Section 14",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_14_3_st_lim_cube",
+    "infra_14_3_st_lim_top"
+   ],
+   "blockers": [
+    "infra_14_3_st_lim_cube",
+    "infra_14_3_st_lim_top"
+   ],
    "column": 1,
    "difficulty": {
     "features": {
@@ -78968,6 +79137,26 @@
    "kind": "hard"
   },
   {
+   "from": "infra_14_3_st_lim_cube",
+   "to": "infra_14_3_st_limit",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_14_3_st_lim_support",
+   "to": "infra_14_3_st_lim_cube",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_14_3_st_lim_top",
+   "to": "infra_14_3_st_limit",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_14_3_st_lim_union",
+   "to": "infra_14_3_st_lim_cube",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -79159,7 +79348,8 @@
  ],
  "frontier": [
   "infra_14_3_st_final",
-  "infra_14_3_st_limit"
+  "infra_14_3_st_lim_support",
+  "infra_14_3_st_lim_union"
  ],
- "columnCount": 2
+ "columnCount": 3
 }

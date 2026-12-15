@@ -10315,10 +10315,10 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "Union of strong submodels along a linear chain (directLimit), infra_14_2_su_system for the union, union of top maps (aec.tex 5272–5274).",
-  "score": 60,
-  "tier": "T4",
-  "tierName": "hard"
+  "reason": "Assembly from infra_14_3_st_lim_cube and infra_14_3_st_lim_top (aec.tex 5272-5274).",
+  "score": 20,
+  "tier": "T2",
+  "tierName": "easy"
  },
  "infra_14_3_st_card_cof": {
   "features": {
@@ -10379,5 +10379,53 @@
   "score": 70,
   "tier": "T4",
   "tierName": "hard"
+ },
+ "infra_14_3_st_lim_union": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Directed limit of strong submodels over a linear order (directLimit_in_class, universal property into the ambient model), generalizing infra_14_2_su_union (aec.tex 5274).",
+  "score": 40,
+  "tier": "T3",
+  "tierName": "medium"
+ },
+ "infra_14_3_st_lim_support": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Point transfer along an arrow (indep_image, pointIndep_singleton_iff), span of the subsystem, InClosure.image and image_lowerOf (aec.tex 5274).",
+  "score": 30,
+  "tier": "T2",
+  "tierName": "easy"
+ },
+ "infra_14_3_st_lim_cube": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Vertexwise unions by infra_14_3_st_lim_union, infra_14_2_su_system on them, then the LiftCube fields from the stages (aec.tex 5272-5274).",
+  "score": 55,
+  "tier": "T4",
+  "tierName": "hard"
+ },
+ "infra_14_3_st_lim_top": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "chain_lift on the stage tops with factor embeddings; surjective by covering; faces and pointedness from the stages (aec.tex 5272).",
+  "score": 45,
+  "tier": "T3",
+  "tierName": "medium"
  }
 }

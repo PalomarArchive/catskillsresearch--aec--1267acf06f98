@@ -81,7 +81,7 @@ def paper_abstract_latex(barx) -> str:
 
 def build_title_page(barx, _abstract_latex: str, *, repo_url: str) -> str:
     abstract_block = ""
-    segments = [ABSTRACT_INTRO]
+    segments = [ABSTRACT_INTRO.replace("OpenAI paper", r"OpenAI paper~\cite{OpenAI2026Eventual}", 1)]
     paper_tex = paper_abstract_latex(barx)
     if paper_tex:
         segments.append(paper_tex)

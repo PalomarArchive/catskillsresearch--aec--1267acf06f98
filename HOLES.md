@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-15T18:27:35Z\
-**`sorry` tokens in `AEC/`:** 3 · 2 open · 1 blocked · 0 idk · 2009 done + 17 provisional · 2029 nodes.
+**Updated:** 2026-12-15T18:32:42Z\
+**`sorry` tokens in `AEC/`:** 6 · 4 open · 2 blocked · 0 idk · 2009 done + 18 provisional · 2033 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,14 +18,17 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_14_3_st_succ` | open | done |
+| `infra_14_3_st_limit` | open | provisional |
+| `infra_14_3_st_lim_cube` | open | blocked |
 
 ## Open now
 
 | Node | Kind | Label | File | Start here | Blocked by |
 |---|---|---|---|---|---|
 | `infra_14_3_st_final` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): Finally take the unions over i < δ | `AEC/Section14/infra_14_3_st_final.lean` |  |  |
-| `infra_14_3_st_limit` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): At a nonzero limit i < δ, take componentwise unions, and put f_i = ⋃_{j<i} f_j | `AEC/Section14/infra_14_3_st_limit.lean` |  |  |
+| `infra_14_3_st_lim_support` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): Every point in a union vertex occurs at some stage and has a finite support in that stage's selected pieces | `AEC/Section14/infra_14_3_st_lim_support.lean` |  |  |
+| `infra_14_3_st_lim_top` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): put f_i = ⋃_{j<i} f_j. The maps are coherent, so f_i is an onto isomorphism between these unions, with its required face restrictions | `AEC/Section14/infra_14_3_st_lim_top.lean` |  |  |
+| `infra_14_3_st_lim_union` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): The component unions are strong submodels of the actual ambient vertices by the AEC common-upper-bound axiom | `AEC/Section14/infra_14_3_st_lim_union.lean` |  |  |
 
 ## Blocked (IDK)
 
@@ -514,6 +517,19 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
+| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
+| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
+| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
+| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
+| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
+| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
+| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
+| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
+
+### Section 7
+
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
 | done | `PlacementRel.compact_designated_agreement` | goal | Designated agreement for compact placements |  |
 | done | `audit_7_12_vacuous` | audit | Audit: lemma_7_12 vacuous (empty chain) |  |
 | done | `fid_72_mixed_sentence` | fid | fid_72_mixed_sentence |  |
@@ -928,19 +944,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `proposition_7_8` | goal | Prop 7.8 |  |
 | done | `theorem_7_13` | goal | Thm 7.13 |  |
 | done | `theorem_7_9` | goal | Thm 7.9 |  |
-
-### Section 7
-
-| Status | Node | Kind | Label | Blocked by |
-|---|---|---|---|---|
-| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
-| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
-| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
-| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
-| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
-| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
-| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
-| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
 
 ### Section 8
 
@@ -2321,7 +2324,11 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_14_3_st_init_assign` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): This gives systems with the same piece sizes and maximum below κ |  |
 | done | `infra_14_3_st_initial` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): The induction hypothesis at that maximum supplies f_0 |  |
 | done | `infra_14_3_st_layer_bdry` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): Prescribe the boundary maps of these enlarged shapes by f_i on the entire old cube and by the given h_t on every enlarged proper face of the new cube |  |
-| open | `infra_14_3_st_limit` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): At a nonzero limit i < δ, take componentwise unions, and put f_i = ⋃_{j<i} f_j |  |
+| blocked | `infra_14_3_st_lim_cube` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): At a nonzero limit i < δ, take componentwise unions | `infra_14_3_st_lim_support`, `infra_14_3_st_lim_union` |
+| open | `infra_14_3_st_lim_support` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): Every point in a union vertex occurs at some stage and has a finite support in that stage's selected pieces |  |
+| open | `infra_14_3_st_lim_top` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): put f_i = ⋃_{j<i} f_j. The maps are coherent, so f_i is an onto isomorphism between these unions, with its required face restrictions |  |
+| open | `infra_14_3_st_lim_union` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): The component unions are strong submodels of the actual ambient vertices by the AEC common-upper-bound axiom |  |
+| provisional | `infra_14_3_st_limit` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): At a nonzero limit i < δ, take componentwise unions, and put f_i = ⋃_{j<i} f_j | `infra_14_3_st_lim_cube`, `infra_14_3_st_lim_top` |
 | done | `infra_14_3_st_restrict` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): whose proper-face maps are the restrictions of the given prescription |  |
 | done | `infra_14_3_st_succ` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): Suppose U_i± and f_i are given |  |
 | done | `infra_14_3_st_succ_cubes` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): Apply the extension part of Lemma 14.2 |  |
