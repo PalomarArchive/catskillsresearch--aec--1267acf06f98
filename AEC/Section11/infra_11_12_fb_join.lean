@@ -7,6 +7,7 @@ public import AEC.Section11.Claim1112
 - source: aec.tex:4476
 - step: a tuple b realized in B and a tuple over B that is tied free from A have product over A (Proposition 6.12's definition of p ⊗ q).
 - excerpt: aec.tex 4476 "Hence d and a_n have product over V_n."; 2688 "realize p in an extension B ≥ A and then realize q^B in a further extension. The joint type of (x, y) over A, denoted p ⊗ q"
+- note: proved (Dec 15): the definition of IsProductTied with x = asTuple f hf b and y = p; tied freeness at one level is the mixed form.
 - note: stub (Dec 15), REPAIR OF STUB DECOMPOSITION: split of `infra_11_12_fb_product` along aec.tex 4470-4478.
 -/
 
@@ -31,7 +32,13 @@ theorem infra_11_12_fb_join {K : AbstractElementaryClass.{u}} {S : SystemShape.{
     (hfree : General.IsTiedFree f (p.restrict f hf) p (Equiv.refl _)) :
     General.IsProductTied (asTuple f hf b) (p.restrict f hf) ((asTuple f hf b).join p)
       (Equiv.refl _) := by
-  sorry
+  refine ⟨asTuple f hf b, Equiv.refl _, SameGaloisType.refl _, p, Equiv.refl _, hfree, ?_⟩
+  have key : ∀ e1 : ((asTuple f hf b).join p).idx ≃ ((asTuple f hf b).idx ⊕ p.idx),
+      e1 = Equiv.refl _ →
+      SameGaloisType ((asTuple f hf b).join p) ((asTuple f hf b).join p) e1 (Equiv.refl _) := by
+    rintro e1 rfl
+    exact SameGaloisType.refl _
+  exact key _ (by ext x; rcases x with x | x <;> rfl)
 
 end
 end AEC

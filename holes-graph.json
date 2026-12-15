@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T06:45:17Z",
+ "updated": "2026-12-15T06:47:13Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 13,
- "doneCount": 1837,
+ "sorryCount": 12,
+ "doneCount": 1838,
  "counts": {
-  "open": 8,
+  "open": 7,
   "blocked": 6,
   "provisional": 37,
-  "done": 1837,
+  "done": 1838,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 8,
+  "open": 7,
   "blocked": 6,
   "provisional": 25,
-  "done": 1644,
+  "done": 1645,
   "idk": 0
  },
  "legend": {
@@ -45,35 +45,15 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_12_fb_congr",
-   "from": "provisional",
-   "to": "open"
-  },
-  {
-   "id": "infra_11_12_fb_descend",
-   "from": "provisional",
-   "to": "open"
-  },
-  {
    "id": "infra_11_12_fb_join",
-   "from": "provisional",
-   "to": "open"
-  },
-  {
-   "id": "infra_11_12_fb_local",
-   "from": "provisional",
-   "to": "open"
-  },
-  {
-   "id": "infra_11_12_fb_swap",
-   "from": "provisional",
-   "to": "open"
+   "from": "open",
+   "to": "done"
   }
  ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 1,
+   "T2": 0,
    "T3": 1,
    "T4": 6,
    "T5": 0
@@ -13470,7 +13450,7 @@
    "label": "Claim 11.12: a_n and d have product over V_n",
    "section": 11,
    "file": "AEC/Section11/infra_11_12_fb_join.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4476 'Hence d and a_n have product over V_n.'",
    "path": "main",
@@ -13483,7 +13463,6 @@
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -13562,7 +13541,6 @@
    "blockers": [
     "infra_11_12_fb_congr",
     "infra_11_12_fb_descend",
-    "infra_11_12_fb_join",
     "infra_11_12_fb_local",
     "infra_11_12_fb_swap"
    ],
@@ -73103,7 +73081,6 @@
  "frontier": [
   "infra_11_12_fb_congr",
   "infra_11_12_fb_descend",
-  "infra_11_12_fb_join",
   "infra_11_12_fb_local",
   "infra_11_12_fb_swap"
  ],
