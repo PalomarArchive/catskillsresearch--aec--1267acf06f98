@@ -32,7 +32,56 @@ theorem infra_12_6_ab_realize (K : AbstractElementaryClass.{u}) (E : OrderPresen
       (∀ i j, zStar i = SupportTerm.along e (w j) → z i = w j) ∧
       SameNaturalDiagram K E D κ hκ (Sum.elim z w)
         (Sum.elim zStar (fun j => SupportTerm.along e (w j))) := by
-  sorry
+  classical
+  have hMA : K.Mem (E.obj A) := orderPresentation_obj_mem E A
+  have hMB : K.Mem (E.obj B) := orderPresentation_obj_mem E B
+  have hcA : D.t κ ≤ Model.card (E.obj A) := hA ▸ ht
+  have hcB : D.t κ ≤ Model.card (E.obj B) := hB ▸ ht
+  have hγ : #γ ≤ κ := (Cardinal.mk_le_of_injective Sum.inr_injective).trans hκ
+  have h1 : D.same hγ hMA hMB hcA hcB (fun j => E.realize (w j))
+      (fun j => E.realize (SupportTerm.along e (w j))) :=
+    D.of_strong hγ hMA hMB hcA hcB _ _ (E.map e) hκinf (E.map_strong e)
+      (fun j => E.realize_along e (w j))
+  have h2 := D.symm hγ hMA hMB hcA hcB _ _ h1
+  obtain ⟨F, hF, hFx⟩ := D.to_strong hγ hMB hMA _ _ hκinf (hB ▸ hcat) (hB.trans hA.symm) hcB hcA h2
+  have hinj : ∀ t s : SupportTerm E.lab E.arity A,
+      SupportTerm.along e t = SupportTerm.along e s → t = s := by
+    rintro ⟨l1, p1, m1⟩ ⟨l2, p2, m2⟩ h
+    simp only [SupportTerm.along, SupportTerm.mk.injEq] at h
+    obtain ⟨rfl, h2⟩ := h
+    have : p1 = p2 := funext fun a => e.injective (congrFun (eq_of_heq h2) a)
+    subst this
+    rfl
+  let z : α → SupportTerm E.lab E.arity A := fun i =>
+    if h : ∃ j, zStar i = SupportTerm.along e (w j) then w (Classical.choose h)
+    else Classical.choose (E.realize_surjective (F (E.realize (zStar i))))
+  have hz : ∀ i, E.realize (z i) = F (E.realize (zStar i)) := fun i => by
+    simp only [z]
+    split
+    · rename_i h
+      have hs := Classical.choose_spec h
+      calc E.realize (w (Classical.choose h))
+          = F (E.realize (SupportTerm.along e (w (Classical.choose h)))) := (hFx _).symm
+        _ = F (E.realize (zStar i)) := by rw [← hs]
+    · exact Classical.choose_spec (E.realize_surjective (F (E.realize (zStar i))))
+  have hret : ∀ i j, zStar i = SupportTerm.along e (w j) → z i = w j := fun i j hij => by
+    simp only [z]
+    split
+    · rename_i h
+      exact hinj _ _ ((Classical.choose_spec h).symm.trans hij)
+    · rename_i h
+      exact absurd ⟨j, hij⟩ h
+  refine ⟨z, hret, ?_⟩
+  have h3 : D.same hκ hMB hMA hcB hcA
+      (fun x => E.realize (Sum.elim zStar (fun j => SupportTerm.along e (w j)) x))
+      (fun x => E.realize (Sum.elim z w x)) := by
+    refine D.of_strong hκ hMB hMA hcB hcA _ _ F hκinf hF ?_
+    rintro (i | j)
+    · exact (hz i).symm
+    · exact hFx j
+  exact sameNaturalDiagram_of_same_realize (K := K) (E := E) (D := D) hκinf
+    (OrderIso.refl A).toOrderEmbedding e _ _ hcA hcB hMA hMB
+    (D.symm hκ hMB hMA hcB hcA _ _ h3)
 
 end
 end AEC
