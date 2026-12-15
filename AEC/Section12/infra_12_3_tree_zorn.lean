@@ -35,7 +35,49 @@ theorem infra_12_3_tree_zorn (K : AbstractElementaryClass.{u}) (D : MinimalData 
       ∀ (ch : BranchChildren D SD Q μ β PC f'), PlusBoundaryExt ch)
     (hlim : ChainUnionAt D m L μ) (ϵ : Ordinal.{u}) (hϵ : ϵ.card < μ) :
     Nonempty (StrictTree K D SD L Q μ (Order.succ ϵ) β X PX f) := by
-  sorry
+  classical
+  have trans : ∀ {a b c : Σ ℓ : Ordinal.{u}, StrictTree K D SD L Q μ ℓ β X PX f},
+      StrictTree.Agrees a b → StrictTree.Agrees b c → StrictTree.Agrees a c := by
+    rintro ⟨la, a⟩ ⟨lb, b⟩ ⟨lc, c⟩ ⟨h1, e1⟩ ⟨h2, e2⟩
+    refine ⟨h1.trans h2, ?_⟩
+    simp only at h1 h2 e1 e2 ⊢
+    rw [← StrictTree.restrict_restrict h1 h2 c, e2, e1]
+  obtain ⟨T1⟩ := infra_12_3_tree_root K D SD PX hX f (β := β) (Q := Q)
+  have bound : ∀ c : Set {a : Σ ℓ : Ordinal.{u}, StrictTree K D SD L Q μ ℓ β X PX f //
+      1 ≤ a.1 ∧ a.1 ≤ Order.succ ϵ},
+      IsChain (fun x y => StrictTree.Agrees x.1 y.1) c →
+      ∃ ub : {a : Σ ℓ : Ordinal.{u}, StrictTree K D SD L Q μ ℓ β X PX f //
+        1 ≤ a.1 ∧ a.1 ≤ Order.succ ϵ}, ∀ a ∈ c, StrictTree.Agrees a.1 ub.1 := by
+    intro c hc
+    rcases c.eq_empty_or_nonempty with rfl | hne
+    · exact ⟨⟨⟨1, T1⟩, le_rfl, by simpa using Order.succ_le_succ (zero_le : (0 : Ordinal.{u}) ≤ ϵ)⟩,
+        fun a ha => ha.elim⟩
+    have hS : IsChain StrictTree.Agrees (Subtype.val '' c) :=
+      IsChain.image_of_map_rel _ _ Subtype.val (fun _ _ h => h) hc
+    obtain ⟨v, hv⟩ := infra_12_3_tree_union (Subtype.val '' c) hS (hne.image _) (Order.succ ϵ)
+      (by rintro _ ⟨a, -, rfl⟩; exact a.2.2)
+    obtain ⟨a0, ha0⟩ := hne
+    refine ⟨⟨⟨min v.1 (Order.succ ϵ), v.2.restrict (min_le_left _ _)⟩,
+      le_min ((a0.2.1).trans (hv a0.1 ⟨a0, ha0, rfl⟩).1) (a0.2.1.trans a0.2.2), min_le_right _ _⟩, ?_⟩
+    intro a ha
+    obtain ⟨h0, e⟩ := hv a.1 ⟨a, ha, rfl⟩
+    exact ⟨le_min h0 a.2.2, e⟩
+  obtain ⟨⟨⟨ℓ, T⟩, h1, h2⟩, hm⟩ := exists_maximal_of_chains_bounded bound (fun h h' => trans h h')
+  simp only at h1 h2 hm
+  have hpos : 0 < ℓ := lt_of_lt_of_le zero_lt_one h1
+  by_cases hle : ℓ ≤ ϵ
+  · exfalso
+    have top : Nonempty T.TopData := by
+      rcases Ordinal.zero_or_succ_or_isSuccLimit ℓ with h0 | ⟨i, rfl⟩ | hlimℓ
+      · exact absurd h0 hpos.ne'
+      · exact infra_12_3_tree_succ K D SD PX hX f ch0 hret hplus T
+      · exact infra_12_3_tree_limit K D SD hlim T hlimℓ ((Ordinal.card_le_card hle).trans_lt hϵ)
+    obtain ⟨top⟩ := top
+    obtain ⟨T', hT'⟩ := infra_12_3_tree_extend T hpos top
+    have := hm ⟨⟨Order.succ ℓ, T'⟩, h1.trans (Order.le_succ ℓ), Order.succ_le_succ hle⟩
+      ⟨Order.le_succ ℓ, hT'⟩
+    exact absurd this.1 (not_le.mpr (Order.lt_succ ℓ))
+  · exact ⟨T.restrict (Order.succ_le_of_lt (not_le.mp hle))⟩
 
 end
 end AEC

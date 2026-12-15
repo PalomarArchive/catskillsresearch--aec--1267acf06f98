@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-15T13:21:27Z",
+ "updated": "2026-12-15T13:23:48Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 9,
+ "sorryCount": 8,
  "doneCount": 1908,
  "counts": {
   "open": 6,
-  "blocked": 3,
-  "provisional": 35,
+  "blocked": 2,
+  "provisional": 36,
   "done": 1908,
   "idk": 0
  },
@@ -19,8 +19,8 @@
  },
  "subgoalCounts": {
   "open": 6,
-  "blocked": 3,
-  "provisional": 26,
+  "blocked": 2,
+  "provisional": 27,
   "done": 1712,
   "idk": 0
  },
@@ -45,9 +45,9 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_3_tree_root",
-   "from": "open",
-   "to": "done"
+   "id": "infra_12_3_tree_zorn",
+   "from": "blocked",
+   "to": "provisional"
   }
  ],
  "difficultyCounts": {
@@ -60,7 +60,7 @@
   },
   "blocked": {
    "T1": 0,
-   "T2": 1,
+   "T2": 0,
    "T3": 0,
    "T4": 2,
    "T5": 0
@@ -18516,15 +18516,15 @@
    "label": "Lemma 12.3 (Joint boundary comparisons): (t3) the recursion: a stage of strict height succ ϵ exists, by Zorn's lemma on stages of strict heights in [1, succ ϵ] ordered by agreement (chains: unions; a maximal stage of height ℓ ≤ ϵ would extend by a successor or limit top level)",
    "section": 12,
    "file": "AEC/Section12/infra_12_3_tree_zorn.lean",
-   "detail": "aec.tex 4706 \"Suppose the objects at level i have been constructed.\"; 4716 \"Thus the invariant persists.\"",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 4706 \"Suppose the objects at level i have been constructed.\"; 4716 \"Thus the invariant persists.\"",
    "path": "main",
-   "status": "blocked",
+   "status": "provisional",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 12.3 (Joint boundary comparisons): (t3) the recursion: a stage of strict height succ ϵ exists, by Zorn's lemma on stages of strict heights in [1, succ ϵ] ordered by agreement (chains: unions; a maximal stage of height ℓ ≤ ϵ would extend by a successor or limit top level)",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
@@ -19036,7 +19036,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2,
+   "column": 1,
    "startStep": "Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound."
   },
   {
@@ -19125,7 +19125,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3,
+   "column": 2,
    "startStep": "First prove a μ-sized convex strip can avoid the old tuple supports, then state realization over the outside layout."
   },
   {
@@ -75882,7 +75882,8 @@
   "infra_12_3_tree_extend",
   "infra_12_3_tree_limit",
   "infra_12_3_tree_succ",
-  "infra_12_3_tree_union"
+  "infra_12_3_tree_union",
+  "infra_12_5_raw"
  ],
- "columnCount": 3
+ "columnCount": 2
 }
