@@ -38,7 +38,23 @@ theorem infra_12_5_query_out (K : AbstractElementaryClass.{u}) (E : OrderPresent
             (fun i => SupportTerm.along (((OrderEmbedding.subtype _).trans incl : _ ↪o Istar)) (q i).2))
           (Sum.elim (Sum.elim s (fun b => SupportTerm.along incl (c b)))
             (fun i => SupportTerm.along (((OrderEmbedding.subtype _).trans incl : _ ↪o Istar)) (q i).2)) := by
-  sorry
+  intro κ ι q hquery
+  have hτ : aleph0 ≤ σ + τ + κ := hσinf.trans (le_self_add.trans le_self_add)
+  refine hag (fun i => SupportTerm.along (OrderEmbedding.subtype _) (q i).2) (σ + τ + κ) hτ
+    hquery ?_
+  intro i
+  refine ⟨(Set.univ, insert 0 (Fin.succ '' (↑(q i).1.1 : Set (Fin m)))),
+    ⟨(q i).1.1, (q i).1.2, rfl⟩, trivial, fun k => ?_⟩
+  have hk : ((q i).2.pos k).1 ∈ TiledOrder.part (J₀ := J₀) (H := H) (q i).1.1 :=
+    ((q i).2.pos k).2
+  change TiledTesting.tileCol ((q i).2.pos k).1 ∈ insert 0 (Fin.succ '' (↑(q i).1.1 : Set (Fin m)))
+  revert hk
+  generalize ((q i).2.pos k).1 = x
+  intro hk
+  rcases hxx : ofLex x with a | p
+  · simp [TiledTesting.tileCol, hxx]
+  · have h1 := hk p hxx
+    simp [TiledTesting.tileCol, hxx, h1]
 
 end
 end AEC

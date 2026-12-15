@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T16:56:09Z",
+ "updated": "2026-12-15T16:57:34Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 4,
- "doneCount": 1962,
+ "sorryCount": 3,
+ "doneCount": 1963,
  "counts": {
-  "open": 2,
+  "open": 1,
   "blocked": 2,
   "provisional": 37,
-  "done": 1962,
+  "done": 1963,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 2,
+  "open": 1,
   "blocked": 2,
   "provisional": 28,
-  "done": 1766,
+  "done": 1767,
   "idk": 0
  },
  "legend": {
@@ -45,20 +45,15 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_5_cat",
+   "id": "infra_12_5_query_out",
    "from": "open",
    "to": "done"
-  },
-  {
-   "id": "infra_12_5_query_in",
-   "from": "blocked",
-   "to": "open"
   }
  ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 1,
+   "T2": 0,
    "T3": 1,
    "T4": 0,
    "T5": 0
@@ -20757,17 +20752,16 @@
    "file": "AEC/Section12/infra_12_5_query_out.lean",
    "detail": "aec.tex 4730 \"Two placements ... have the same comparison over B together with the fixed tuple c\"; 4728 \"Let B be the union of the designated term sets E(J_A)\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 12.5 (Testing on rationally tiled parameter orders): agreement of the two placements on all designated terms is the conclusion of Lemma 12.5: the same comparison over B together with c, for queries of any size",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -20805,8 +20799,7 @@
    "sorryCount": 0,
    "holes": [],
    "blockers": [
-    "infra_12_5_query_in",
-    "infra_12_5_query_out"
+    "infra_12_5_query_in"
    ],
    "declKind": "theorem",
    "deps": [
@@ -78105,8 +78098,7 @@
   }
  ],
  "frontier": [
-  "infra_12_5_query_in",
-  "infra_12_5_query_out"
+  "infra_12_5_query_in"
  ],
  "columnCount": 2
 }
