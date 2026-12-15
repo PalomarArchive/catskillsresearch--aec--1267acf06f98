@@ -33,7 +33,14 @@ theorem infra_12_3_pf_restrict (K : AbstractElementaryClass.{u}) [CategoricalUnb
       i'.IsPointed (PC.restrictAxes hD hls0 (fun t => infra_11_5_card_vertex C.admissible hC hμ t) ι hA)
         (PY.restrictAxes hD hls0 (fun t => infra_11_5_card_vertex Y.admissible hY hμ t) ι hA) ∧
       i'.IsStepOfShape (restrictFamily ι Q) μ := by
-  sorry
+  refine ⟨{ onVertex := fun t => i.onVertex (t.map ι.toEmbedding)
+            onVertex_strong := fun t => i.onVertex_strong _
+            comm := fun h => i.comm _
+            extends_piece := fun t ht => i.extends_piece _ ht
+            indep_image := fun t S => i.indep_image _ S }, fun t => rfl, fun t => hi _, ?_⟩
+  exact ⟨fun t ht => hiQ.1 ht,
+    fun t t' ht htt ht' => hiQ.2.1 _ _ ht (Finset.map_subset_map.2 htt) ht',
+    fun t ht htQ => hiQ.2.2.1 _ ht htQ, fun t ht htQ => hiQ.2.2.2 _ ht htQ⟩
 
 end
 end AEC

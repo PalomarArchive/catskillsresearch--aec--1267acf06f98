@@ -2085,7 +2085,6 @@
   ],
   "infra_12_3_pf_restrict": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -8112,7 +8111,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T12:32:24Z",
+ "generated": "2026-12-15T12:34:09Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",
