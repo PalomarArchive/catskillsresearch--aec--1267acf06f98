@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T07:27:10Z",
+ "updated": "2026-12-15T07:30:02Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 16,
- "doneCount": 1855,
+ "sorryCount": 15,
+ "doneCount": 1856,
  "counts": {
-  "open": 10,
+  "open": 9,
   "blocked": 6,
   "provisional": 32,
-  "done": 1855,
+  "done": 1856,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 10,
+  "open": 9,
   "blocked": 6,
   "provisional": 22,
-  "done": 1660,
+  "done": 1661,
   "idk": 0
  },
  "legend": {
@@ -45,7 +45,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_9_sc_categorical",
+   "id": "infra_11_9_sc_scheme",
    "from": "open",
    "to": "done"
   }
@@ -55,7 +55,7 @@
    "T1": 0,
    "T2": 1,
    "T3": 2,
-   "T4": 5,
+   "T4": 4,
    "T5": 2
   },
   "blocked": {
@@ -15945,17 +15945,16 @@
    "file": "AEC/Section11/infra_11_9_sc_scheme.lean",
    "detail": "aec.tex 4424 \"Refine the levels using Proposition 11.7. All the one-dimensional calculus and dominated-hull results are then available for G_L. The rest of the proof is given in four claims.\"; 541 \"Eligible working levels have countable cofinality and are strong limits closed under the displayed bounds.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 11.9 (Classification with prescribed basis maps): refine the levels: Proposition 11.7 gives G_L as a working package, Claim 11.10 its fresh types, Claims 11.12 and 11.13 their clauses, on levels of countable cofinality",
    "sectionTitle": "Section 11",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -16075,7 +16074,6 @@
    "blockers": [
     "infra_11_9_sc_core",
     "infra_11_9_sc_root_iso",
-    "infra_11_9_sc_scheme",
     "infra_11_9_sc_transport"
    ],
    "declKind": "theorem",
