@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T11:50:57Z",
+ "updated": "2026-12-15T11:52:36Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 13,
- "doneCount": 1883,
+ "sorryCount": 12,
+ "doneCount": 1884,
  "counts": {
-  "open": 11,
+  "open": 10,
   "blocked": 2,
   "provisional": 35,
-  "done": 1883,
+  "done": 1884,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 11,
+  "open": 10,
   "blocked": 2,
   "provisional": 26,
-  "done": 1687,
+  "done": 1688,
   "idk": 0
  },
  "legend": {
@@ -45,16 +45,16 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_3_up_failing",
+   "id": "infra_12_3_fail_minus",
    "from": "open",
-   "to": "provisional"
+   "to": "done"
   }
  ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
    "T2": 1,
-   "T3": 2,
+   "T3": 1,
    "T4": 3,
    "T5": 5
   },
@@ -17581,17 +17581,16 @@
    "file": "AEC/Section12/infra_12_3_fail_minus.lean",
    "detail": "aec.tex 4682 \"Split off the last axis k. The lower layer X⁻ and the upper layer Y⁻ form an arrow X⁻ → Y⁻ of G_L\"; 4684 \"The extension adds rank µ at a fixed upward closed Q ⊆ L and add no rank at the other labels. Call such a step a step of shape Q.\"; 4372 \"put X_s = Z_s and Y_s = Z_{s∪{k}}\".",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 12.3 (Joint boundary comparisons): (b1) the minus child: splitting off the last axis of X gives the pointed uniform lower layer X⁻, the pointed uniform upper layer Y⁻ and the layer arrow X⁻ → Y⁻, a step of shape Q whose complementary pieces are the upper pieces",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -17835,7 +17834,6 @@
    ],
    "blockers": [
     "infra_12_3_fail_lists",
-    "infra_12_3_fail_minus",
     "infra_12_3_fail_plus"
    ],
    "difficulty": {
@@ -74976,7 +74974,6 @@
   "infra_12_2_succ_active",
   "infra_12_3_fail_image_witness",
   "infra_12_3_fail_lists",
-  "infra_12_3_fail_minus",
   "infra_12_3_fail_plus",
   "infra_12_3_fail_reindex",
   "infra_12_3_up_plus",
