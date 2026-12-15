@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T10:44:45Z",
+ "updated": "2026-12-15T10:46:50Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 7,
- "doneCount": 1870,
+ "sorryCount": 6,
+ "doneCount": 1871,
  "counts": {
-  "open": 5,
+  "open": 4,
   "blocked": 2,
   "provisional": 36,
-  "done": 1870,
+  "done": 1871,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 5,
+  "open": 4,
   "blocked": 2,
   "provisional": 27,
-  "done": 1674,
+  "done": 1675,
   "idk": 0
  },
  "legend": {
@@ -45,14 +45,9 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_10_3_swap_free",
+   "id": "infra_10_3_swap_product",
    "from": "open",
    "to": "done"
-  },
-  {
-   "id": "infra_10_3_swap_product",
-   "from": "blocked",
-   "to": "open"
   }
  ],
  "difficultyCounts": {
@@ -60,7 +55,7 @@
    "T1": 0,
    "T2": 0,
    "T3": 0,
-   "T4": 3,
+   "T4": 2,
    "T5": 2
   },
   "blocked": {
@@ -6773,17 +6768,16 @@
    "file": "AEC/Section10/infra_10_3_swap_product.lean",
    "detail": "aec.tex 2688 (Proposition 6.12) \"For bounded types $ p(x) $, $ q(y) $ over $ A $, realize $ p $ in an extension $ B \\ge A $ and then realize $ q^{B} $ in a further extension. The joint type of $ (x, y) $ over $ A $, denoted $ p \\otimes q $, is independent of all choices.\"; 3961 \"A finite ordered list of distinct points in $ P(M) $ is independent if its type over $ M\\_0 $, computed in such a section, is the product of the corresponding copies of $ p\\_0 $.\"; 3967 \"an identification of two copies of that type is witnessed in an amalgam\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Definition 10.3 (products of copies of p₀): bridge step (c): a configuration of Definition 10.3 (entries `v` in a size-λ₀ model B ≥ M₀ of an amalgam, the new entry `x` a realization of p₀ outside B) is the tied product `tp(v) ⊗ p₀` (`IsProductTied`) of the coded tuples over the coded copy of M₀",
    "sectionTitle": "Section 10",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -6912,7 +6906,6 @@
     "infra_10_3_swap_symm"
    ],
    "blockers": [
-    "infra_10_3_swap_product",
     "infra_10_3_swap_realize"
    ],
    "difficulty": {
@@ -74206,7 +74199,6 @@
   }
  ],
  "frontier": [
-  "infra_10_3_swap_product",
   "infra_10_3_swap_realize",
   "infra_12_2_succ_active",
   "infra_12_3_active",

@@ -5,13 +5,16 @@ public import AEC.Section6.ProductTied
 public import AEC.Section7.MixedLevel
 public import AEC.Section10.SemProduct
 public import AEC.Section10.infra_10_3_swap_free
+public import AEC.Section10.infra_10_3_swap_code
+public import AEC.Section10.infra_10_7_free_point
+public import AEC.Section10.infra_10_3_swap_free
 
 /-!
 - result: Definition 10.3 (products of copies of p₀)
 - source: aec.tex:2688
 - step: bridge step (c): a configuration of Definition 10.3 (entries `v` in a size-λ₀ model B ≥ M₀ of an amalgam, the new entry `x` a realization of p₀ outside B) is the tied product `tp(v) ⊗ p₀` (`IsProductTied`) of the coded tuples over the coded copy of M₀.
 - excerpt: aec.tex 2688 (Proposition 6.12) "For bounded types $ p(x) $, $ q(y) $ over $ A $, realize $ p $ in an extension $ B \ge A $ and then realize $ q^{B} $ in a further extension. The joint type of $ (x, y) $ over $ A $, denoted $ p \otimes q $, is independent of all choices."; 3961 "A finite ordered list of distinct points in $ P(M) $ is independent if its type over $ M\_0 $, computed in such a section, is the product of the corresponding copies of $ p\_0 $."; 3967 "an identification of two copies of that type is witnessed in an amalgam"
-- note: REPAIR OF STUB DECOMPOSITION (Dec 15): bridge step (c) of `infra_10_3_swap_tail`. Uses (b) for the last entry, coding a size-λ₀ section of the amalgam as the common host. No paper statement changes.
+- note: REPAIR OF STUB DECOMPOSITION (Dec 15): bridge step (c) of `infra_10_3_swap_tail`. Uses (b) for the last entry, coding a size-λ₀ section of the amalgam as the common host. No paper statement changes. Proved (Dec 15): a size-λ₀ section W′ of the amalgam containing S and B (`exists_section_two`); the coded B with the B-preimages of `v` is the realization of tp(v), the coded W′ point of `x` is the tied free lift of p₀ by (b) (`infra_10_3_swap_free`), and W′ itself witnesses both Galois identifications.
 -/
 
 @[expose] public section
@@ -46,7 +49,69 @@ theorem infra_10_3_swap_product (K : AbstractElementaryClass.{u}) [CategoricalUn
     ∀ (E : ULift.{u} (Fin k) ⊕ PUnit.{u+1} ≃ ULift.{u} (Fin (k + 1))),
       (∀ i, E (Sum.inl i) = ⟨i.down.castSucc⟩) → E (Sum.inr PUnit.unit) = ⟨Fin.last k⟩ →
       IsProductTied (pointsOver K D hD0 iS trivial (idx := ULift.{u} (Fin (k))) (fun i => (SMObject.ofModelEquiv S hS hSc) (v i.down))) (pointsOver K D hD0 iH trivial (idx := PUnit.{u+1}) (fun _ => (SMObject.ofModelEquiv H hH hHc) b)) (pointsOver K D hD0 iS trivial (idx := ULift.{u} (Fin (k + 1))) (fun i => (SMObject.ofModelEquiv S hS hSc) ((Fin.snoc (α := fun _ => S.carrier) v x) i.down))) E := by
-  sorry
+  classical
+  intro S hS hSc fS iS hfS hiS k v x hx hamal H hH hHc fH b iH hfH hb hiH E hEl hEr
+  obtain ⟨W, h, B, d0, dW, hW, hB, hh, hd0, hdW, hBc, hcomm, hv, hxout⟩ := hamal
+  have hls : ls K ≤ D.lam0 := hD0.closedLevel.ls_lt.le
+  obtain ⟨W', s, gS, gB, hW', hs, hgS, hgB, hW'c, hsS, hsB⟩ :=
+    exists_section_two K D.lam0 hls hD0.1.le hW h dW hh hdW hSc hBc
+  choose d hd using hv
+  obtain ⟨iB, hiB⟩ := infra_10_3_swap_code K D hD0 D.M0 B D.inM0 hB D.card_eq hBc d0 hd0
+  obtain ⟨jS, hjS⟩ := infra_10_3_swap_code K D hD0 S W' hS hW' hSc hW'c gS hgS
+  obtain ⟨jB, hjB⟩ := infra_10_3_swap_code K D hD0 B W' hB hW' hBc hW'c gB hgB
+  have hgSB : ∀ m, gS (fS m) = gB (d0 m) := fun m =>
+    s.injective (by rw [hsS, hsB]; exact DFunLike.congr_fun hcomm m)
+  have hgv : ∀ i, gS (v i) = gB (d i) := fun i => s.injective (by rw [hsS, hsB, hd])
+  have hxW : D.realizes W' (gB.comp d0) (gS x) := by
+    have e1 : gB.comp d0 = gS.comp fS := by
+      ext m
+      exact (hgSB m).symm
+    rw [e1]
+    exact (hreal S W' fS gS x hS hW' hfS hgS).mp hx
+  have hxout' : ∀ y, gB y ≠ gS x := fun y hy => hxout y (by rw [← hsB, hy, hsS])
+  have hfree := infra_10_3_swap_free K D hD0 hreal H hH hHc fH b iH hfH hb hiH B W' hB hW' hBc
+    hW'c d0 gB (gS x) iB jB hd0 hgB hiB hjB hxW hxout'
+  have hbase : ∀ m', jS.onVertex PUnit.unit (iS.onVertex PUnit.unit m') =
+      jB.onVertex PUnit.unit (iB.onVertex PUnit.unit m') := by
+    intro m'
+    obtain ⟨m, rfl⟩ := (SMObject.ofModelEquiv D.M0 D.inM0 D.card_eq).surjective m'
+    rw [hiS, hjS, hiB, hjB, hgSB]
+  refine ⟨pointsOver K D hD0 iB trivial (idx := ULift.{u} (Fin k))
+      (fun i => SMObject.ofModelEquiv B hB hBc (d i.down)), Equiv.refl _, ?_,
+    pointsOver K D hD0 jB trivial (idx := PUnit.{u+1})
+      (fun _ => SMObject.ofModelEquiv W' hW' hW'c (gS x)), Equiv.refl _, hfree, ?_⟩
+  · refine ⟨D.lam0, hD0.2.1, SMObject.ofModel W' hW' hW'c, jS, jB, trivial, trivial, ?_, ?_⟩
+    · intro u
+      cases u
+      ext m'
+      exact hbase m'
+    · intro i
+      refine Sigma.ext rfl (heq_of_eq ?_)
+      show jS.onVertex PUnit.unit (SMObject.ofModelEquiv S hS hSc (v i.down)) =
+        jB.onVertex PUnit.unit (SMObject.ofModelEquiv B hB hBc (d i.down))
+      rw [hjS, hjB, hgv]
+  · refine ⟨D.lam0, hD0.2.1, SMObject.ofModel W' hW' hW'c, jS, SystemArrow.refl _, trivial, trivial,
+      ?_, ?_⟩
+    · intro u
+      cases u
+      ext m'
+      exact hbase m'
+    · rintro (i | ⟨⟩)
+      · have hEi : E (Sum.inl i) = ⟨i.down.castSucc⟩ := hEl i
+        refine Sigma.ext rfl (heq_of_eq ?_)
+        show jS.onVertex PUnit.unit (SMObject.ofModelEquiv S hS hSc
+            ((Fin.snoc (α := fun _ => S.carrier) v x) (E (Sum.inl i)).down)) =
+          jB.onVertex PUnit.unit (SMObject.ofModelEquiv B hB hBc (d i.down))
+        rw [hEi]
+        simp only [Fin.snoc_castSucc]
+        rw [hjS, hjB, hgv]
+      · refine Sigma.ext rfl (heq_of_eq ?_)
+        show jS.onVertex PUnit.unit (SMObject.ofModelEquiv S hS hSc
+            ((Fin.snoc (α := fun _ => S.carrier) v x) (E (Sum.inr PUnit.unit)).down)) =
+          SMObject.ofModelEquiv W' hW' hW'c (gS x)
+        rw [hEr]
+        simp only [Fin.snoc_last]
+        rw [hjS]
 
 end
 end AEC
