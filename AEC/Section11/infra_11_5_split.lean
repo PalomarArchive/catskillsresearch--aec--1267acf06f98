@@ -85,6 +85,7 @@ theorem infra_11_5_split (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
     { copy := fun t => PZ.copy (castUp n t)
       copy_strong := fun t => PZ.copy_strong _
       copy_delta := fun t => PZ.copy_delta _
+      root_diagram := PZ.diagram _
       copy_comm := fun h => PZ.copy_comm _
       inP_eq := fun t => PZ.inP_eq _
       indep_eq := fun t S => PZ.indep_eq _ S
@@ -118,6 +119,7 @@ theorem infra_11_5_split (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
     { copy := fun t => PZ.copy (withLast n t)
       copy_strong := fun t => PZ.copy_strong _
       copy_delta := fun t => PZ.copy_delta _
+      root_diagram := PZ.diagram _
       copy_comm := fun h => PZ.copy_comm _
       inP_eq := fun t => PZ.inP_eq _
       indep_eq := fun t S => PZ.indep_eq _ S

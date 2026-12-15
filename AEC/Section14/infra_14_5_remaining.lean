@@ -38,11 +38,11 @@ theorem infra_14_5_remaining (K : AbstractElementaryClass.{u}) :
   refine ⟨θ, fun κ hθκ => ?_⟩
   refine ⟨exists_model_of_card_categoricalUnbounded K κ (hinf.trans hθκ) (hls.trans hθκ), ?_⟩
   intro M N hM hN hcM hcN
-  obtain ⟨P, hP⟩ := hpoint κ (hθ0.trans hθκ) M hM hcM
-  obtain ⟨Q, hQ⟩ := hpoint κ (hθ0.trans hθκ) N hN hcN
+  obtain ⟨P, hP, hPd⟩ := hpoint κ (hθ0.trans hθκ) M hM hcM
+  obtain ⟨Q, hQ, hQd⟩ := hpoint κ (hθ0.trans hθκ) N hN hcN
   have hcP : Model.card P.M = κ := by rw [hP]; exact hcM
   have hcQ : Model.card Q.M = κ := by rw [hQ]; exact hcN
-  obtain ⟨e, _, _⟩ := h14 κ (hγ.trans hθκ) P Q hcP hcQ
+  obtain ⟨e, _, _⟩ := h14 κ (hγ.trans hθκ) P Q hPd hQd hcP hcQ
   have transport (V W : Model K.τ) (hV : V = M) (hW : W = N)
       (e' : V.carrier ≃[K.τ] W.carrier) : Nonempty (M.carrier ≃[K.τ] N.carrier) := by
     cases hV

@@ -7,6 +7,7 @@ public import AEC.Section14.infra_14_2_subcubes
 # Hole tip `infra_14_2_remaining`
 
 Matched basis partitions, then the subcubes built inside them.
+INTERPRETATION (Dec 15): `hγΔ`, γ above the fixed-diagram threshold (aec.tex 5188 "above all fixed point and single-model thresholds").
 -/
 
 @[expose] public section
@@ -30,6 +31,7 @@ theorem infra_14_2_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbou
     (hassign : ∀ s (hs : s ∈ L),
       X.pieceRank s hs = A.kappa s ∧ Y.pieceRank s hs = A.kappa s)
     (htop : Finset.univ ∈ L) (hγ : aleph0 ≤ γ) (hls0 : ls K ≤ D.lam0) (hγ0 : D.lam0 < γ)
+    (hγΔ : D.diagramBound ≤ γ)
     (hγbasis : ∀ M : PointedModel K D, K.Mem M.M → γ ≤ Model.card M.M →
       ∀ Q : Set M.M.carrier,
         (∀ F : Set M.M.carrier, F.Finite → F ⊆ Q → pointIndep D M.M M.copy F) →
@@ -96,7 +98,7 @@ theorem infra_14_2_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbou
   obtain ⟨HX, HY, hcard, hspanX, hspanY, hbasX, hbasY, hface⟩ :=
     infra_14_2_partitions K D hD γ κ A X Y PX PY h hpt hassign htop hγ hls0 hmax hreach
   obtain ⟨UX, UY, PUX, PUY, intoX, intoY, hU⟩ :=
-    infra_14_2_subcubes K D hD γ χ κ A X Y PX PY h hpt hassign htop hγ hls0 hγ0 hγbasis hχ hχκ hmax
+    infra_14_2_subcubes K D hD γ χ κ A X Y PX PY h hpt hassign htop hγ hls0 hγ0 hγΔ hγbasis hχ hχκ hmax
       hreach hsmall HX HY hcard hspanX hspanY hbasX hbasY hface reqX reqY hreqX hreqY
   exact ⟨HX, HY, hcard, hspanX, hspanY, hbasX, hbasY, hface, UX, UY, PUX, PUY, intoX, intoY, hU⟩
 

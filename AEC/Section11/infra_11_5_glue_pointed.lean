@@ -103,6 +103,9 @@ theorem infra_11_5_glue_pointed (K : AbstractElementaryClass.{u}) [CategoricalUn
   have hdelta0 : D.Delta (Z.vertex (castUp n (∅ : Finset (Fin n)))) copy0 :=
     D.Delta_strong (X.vertex ∅) _ (PX.copy ∅) (a ∅).toEmbedding (X.inK ∅) (Z.inK _) (haS ∅)
       (PX.copy_delta ∅)
+  have hdiag0 : D.HasDiagram (Z.vertex (castUp n (∅ : Finset (Fin n)))) copy0 :=
+    D.HasDiagram_strong (X.vertex ∅) _ (PX.copy ∅) (a ∅).toEmbedding (X.inK ∅) (Z.inK _) (haS ∅)
+      PX.root_diagram
   let cz : ∀ t, Language.Embedding K.τ D.M0.carrier (Z.vertex t).carrier :=
     fun t => (Z.le (hsubU t)).comp copy0
   have hczC : ∀ s, (a s).toEmbedding.comp (PX.copy s) = cz (castUp n s) := by
@@ -196,6 +199,8 @@ theorem infra_11_5_glue_pointed (K : AbstractElementaryClass.{u}) [CategoricalUn
             copy_strong := fun t => K.strong_trans _ _ hcopy0S (Z.le_strong _)
             copy_delta := fun t => D.Delta_strong _ _ copy0 (Z.le (hsubU t)) (Z.inK _) (Z.inK _)
               (Z.le_strong _) hdelta0
+            root_diagram := D.HasDiagram_strong _ _ copy0 (Z.le (hsubU ∅)) (Z.inK _) (Z.inK _)
+              (Z.le_strong _) hdiag0
             copy_comm := fun {s t} h => by
               ext c
               exact infra_11_5_le_le Z (hsubU s) h (hsubU t) _

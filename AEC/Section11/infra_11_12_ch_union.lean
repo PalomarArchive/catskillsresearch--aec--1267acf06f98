@@ -73,6 +73,7 @@ def infra_11_12_repiecePointed {X : GeometricSystem K n L} (PX : X.IsPointed D)
   copy := PX.copy
   copy_strong := PX.copy_strong
   copy_delta := PX.copy_delta
+  root_diagram := PX.root_diagram
   copy_comm := PX.copy_comm
   inP_eq t := by
     show PointClosureOf (X.indep t) _ = _

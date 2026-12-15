@@ -8,6 +8,7 @@ public import AEC.Section11.Proposition116Clauses
 - step: the fixed pointed template.
 - excerpt: 4388 'The order template E gives a presentation in G_L as follows. Choose a fixed initial order carrying the whole enumeration of M_0.'; 4406 'using the literal embeddings supplied by Theorem 2.6 ... The initial order was chosen to contain the supports of the fixed enumeration of M_0.'
 - note: pre-decomposition of `proposition_11_6` (Dec 8); interpretation of the statement in `Proposition116Clauses.lean`, not a repair.
+- note: INTERPRETATION (Dec 15): the template is the fixed placement of aec.tex 4015 ("Fix the stabilized diagram ∆ of this entire enumeration"), so it carries ∆.
 -/
 
 @[expose] public section
@@ -43,10 +44,21 @@ theorem infra_11_6_template (K : AbstractElementaryClass.{u}) [CategoricalUnboun
         _ ≤ Model.card (E.obj J) := E.card_lower (I := J)
   obtain ⟨iso⟩ := hD0.categorical.unique_model D.M0 (E.obj J) D.inM0 (hmem J) D.card_eq hcard
   have hs : K.Strong iso.toEmbedding := strong_of_equiv K iso D.inM0
-  refine ⟨⟨E, J, inferInstance, inferInstance, iso.toEmbedding, hs, ?_⟩⟩
-  have h := D.Delta_strong D.M0 (E.obj J) (Language.Embedding.refl K.τ D.M0.carrier)
-    iso.toEmbedding D.inM0 (hmem J) hs D.Delta_base
-  simpa using h
+  -- INTERPRETATION (Dec 15): the template is the fixed placement of aec.tex 4015, whose large
+  -- presentation carries the fixed diagram ∆ by definition.
+  have hne : Nonempty D.Placement := ⟨⟨E, J, inferInstance, inferInstance, iso.toEmbedding, hs⟩⟩
+  let Pl := Classical.choice hne
+  have hPm : K.Mem (Pl.E.obj Pl.J₀) := K.strong_mem_cod _ Pl.copy_strong
+  have h := D.Delta_strong D.M0 (Pl.E.obj Pl.J₀) (Language.Embedding.refl K.τ D.M0.carrier)
+    Pl.copy D.inM0 hPm Pl.copy_strong D.Delta_base
+  exact ⟨{ E := Pl.E
+           J₀ := Pl.J₀
+           order := Pl.order
+           nonempty := Pl.nonempty
+           copy := Pl.copy
+           copy_strong := Pl.copy_strong
+           copy_delta := by simpa using h
+           copy_diagram := fun _ => MinimalData.Placement.fixed_hasDiagram hne }⟩
 
 end
 end AEC

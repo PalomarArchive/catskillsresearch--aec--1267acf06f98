@@ -1,6 +1,7 @@
 module
 
 public import AEC.Section2.OrderPresentation
+public import AEC.Section10.FixedDiagram
 public import AEC.Section10.MinimalData
 
 /-!
@@ -36,8 +37,20 @@ structure PointedOrderTemplate {K : AbstractElementaryClass.{u}} (D : MinimalDat
   copy : Language.Embedding K.τ D.M0.carrier (@OrderPresentation.obj K E J₀ order nonempty).carrier
   copy_strong : K.Strong copy
   copy_delta : D.Delta _ copy
+  /-- The initial order carries the whole enumeration of M₀ with the fixed diagram ∆ (aec.tex
+  4388 "Choose a fixed initial order carrying the whole enumeration of M₀"; 4015 "The initial
+  supporting positions of this placement will be held fixed in later order presentations").
+  INTERPRETATION (Dec 15): the template is a placement whose large presentation has ∆. -/
+  copy_diagram : ∀ hK : CategoricalUnbounded K,
+    D.HasDiagram (MinimalData.Placement.host ⟨E, J₀, order, nonempty, copy, copy_strong⟩)
+      (MinimalData.Placement.place ⟨E, J₀, order, nonempty, copy, copy_strong⟩)
 
 attribute [instance] PointedOrderTemplate.order PointedOrderTemplate.nonempty
+
+/-- The placement of the enumeration of `M₀` underlying a pointed template. -/
+def PointedOrderTemplate.toPlacement {K : AbstractElementaryClass.{u}} {D : MinimalData K}
+    (T : PointedOrderTemplate D) : D.Placement :=
+  ⟨T.E, T.J₀, T.order, T.nonempty, T.copy, T.copy_strong⟩
 
 end
 end AEC

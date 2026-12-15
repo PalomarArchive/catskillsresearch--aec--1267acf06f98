@@ -30,6 +30,7 @@ inclusions, finite supports, and `h_t` and its inverse) and `infra_14_2_su_syste
 submodels form pointed subsystems with pieces `H_s ∩ U_s`). Fresh coordinates at `s ∈ Q` are
 chosen outside all requests, so outside every old subsystem: "There are enough coordinates since
 |H_s±| = κ and the old piece has size at most χ < κ."
+INTERPRETATION (Dec 15): `hγΔ`, γ above the fixed-diagram threshold (aec.tex 5188 "Choose it ... above all fixed point and single-model thresholds"); the root subcubes contain at least γ seeded coordinates, so carry ∆.
 -/
 
 @[expose] public section
@@ -52,6 +53,7 @@ theorem infra_14_2_subcubes (K : AbstractElementaryClass.{u}) [CategoricalUnboun
     (hassign : ∀ s (hs : s ∈ L),
       X.pieceRank s hs = A.kappa s ∧ Y.pieceRank s hs = A.kappa s)
     (htop : Finset.univ ∈ L) (hγ : aleph0 ≤ γ) (hls0 : ls K ≤ D.lam0) (hγ0 : D.lam0 < γ)
+    (hγΔ : D.diagramBound ≤ γ)
     (hγbasis : ∀ M : PointedModel K D, K.Mem M.M → γ ≤ Model.card M.M →
       ∀ Q : Set M.M.carrier,
         (∀ F : Set M.M.carrier, F.Finite → F ⊆ Q → pointIndep D M.M M.copy F) →
@@ -346,12 +348,36 @@ theorem infra_14_2_subcubes (K : AbstractElementaryClass.{u}) [CategoricalUnboun
     hseedX t _ (Or.inl (Or.inl (Or.inl (Or.inr ⟨a, rfl⟩))))
   have hcopyY : ∀ t a, PY.copy t a ∈ Set.range (iY t) := fun t a =>
     hseedY t _ (Or.inl (Or.inl (Or.inl (Or.inr ⟨a, rfl⟩))))
+  -- the root subcubes are above the fixed-diagram threshold: their seeds contain the whole root
+  -- piece (if it does not grow) or χ fresh coordinates (aec.tex 5188 "Choose it ... above all
+  -- fixed point and single-model thresholds")
+  have hL0 : (∅ : Finset (Fin n)) ∈ L := X.admissible.empty_mem
+  have hseedγX : γ ≤ #(seedX ∅) := by
+    by_cases hk : A.kappa ∅ = κ
+    · refine hχ.trans ((hFX ∅ ⟨hL0, hk⟩).2.1.symm.le.trans (mk_le_mk_of_subset ?_))
+      intro a ha; exact Or.inl (Or.inr ha)
+    · have hlt : A.kappa ∅ < κ := lt_of_le_of_ne (hmax ∅ hL0) hk
+      refine (A.lower ∅ hL0).trans ((hcard ∅ hL0).1.symm.le.trans (mk_le_mk_of_subset ?_))
+      intro a ha; exact Or.inr ⟨hL0, hlt, ha⟩
+  have hseedγY : γ ≤ #(seedY ∅) := by
+    by_cases hk : A.kappa ∅ = κ
+    · refine hχ.trans ((hFY ∅ ⟨hL0, hk⟩).2.1.symm.le.trans (mk_le_mk_of_subset ?_))
+      intro a ha; exact Or.inl (Or.inr ha)
+    · have hlt : A.kappa ∅ < κ := lt_of_le_of_ne (hmax ∅ hL0) hk
+      refine (A.lower ∅ hL0).trans ((hcard ∅ hL0).2.symm.le.trans (mk_le_mk_of_subset ?_))
+      intro a ha; exact Or.inr ⟨hL0, hlt, ha⟩
+  have hUbigX : D.diagramBound ≤ Model.card (UU (Sum.inl ∅)) := by
+    refine hγΔ.trans (hseedγX.trans ((mk_le_mk_of_subset fun a ha => hseedX ∅ a ha).trans ?_))
+    exact mk_range_le
+  have hUbigY : D.diagramBound ≤ Model.card (UU (Sum.inr ∅)) := by
+    refine hγΔ.trans (hseedγY.trans ((mk_le_mk_of_subset fun a ha => hseedY ∅ a ha).trans ?_))
+    exact mk_range_le
   obtain ⟨UX, PUX, intoX, hptX, hrangeX, hpieceX, hkeepX⟩ :=
     infra_14_2_su_system K D hD hls0 X PX HX hbasX (fun t => UU (Sum.inl t)) iX
-      (fun t => hUmem _) (fun t => hiU _) hleX hcopyX hsuppUX
+      (fun t => hUmem _) (fun t => hiU _) hUbigX hleX hcopyX hsuppUX
   obtain ⟨UY, PUY, intoY, hptY, hrangeY, hpieceY, hkeepY⟩ :=
     infra_14_2_su_system K D hD hls0 Y PY HY hbasY (fun t => UU (Sum.inr t)) iY
-      (fun t => hUmem _) (fun t => hiU _) hleY hcopyY hsuppUY
+      (fun t => hUmem _) (fun t => hiU _) hUbigY hleY hcopyY hsuppUY
   have hcardX : ∀ t, #(Set.range (iX t)) ≤ χ := fun t =>
     mk_range_le.trans (by simpa [Model.card] using hUcard (Sum.inl t))
   have hcardY : ∀ t, #(Set.range (iY t)) ≤ χ := fun t =>

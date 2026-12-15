@@ -21,6 +21,7 @@ One side at a time: strong submodels `U t ≤_K X_t` closed under the inclusions
 point `M₀`, and carrying a finite support (from the selected coordinates `H_s ∩ U_s`) for each of
 their points form a pointed subsystem with pieces `H_s ∩ U_s`, mapping into `X` re-pieced by the
 fixed partition, through which every old subsystem inside the `U t` factors.
+INTERPRETATION (Dec 15): the subsystem root is above the fixed-diagram threshold (`hUbig`), so the fixed diagram ∆ restricts to it (aec.tex 5188 γ "above all fixed point and single-model thresholds").
 -/
 
 @[expose] public section
@@ -63,6 +64,7 @@ theorem infra_14_2_su_system (K : AbstractElementaryClass.{u}) [CategoricalUnbou
     (U : Finset (Fin n) → Model K.τ)
     (i : ∀ t, Language.Embedding K.τ (U t).carrier (X.vertex t).carrier)
     (hU : ∀ t, K.Mem (U t)) (hi : ∀ t, K.Strong (i t))
+    (hUbig : D.diagramBound ≤ Model.card (U ∅))
     (hle : ∀ {s t : Finset (Fin n)} (hst : s ⊆ t) (y : (U s).carrier),
       X.le hst (i s y) ∈ Set.range (i t))
     (hcopy : ∀ t a, PX.copy t a ∈ Set.range (i t))
@@ -145,6 +147,8 @@ theorem infra_14_2_su_system (K : AbstractElementaryClass.{u}) [CategoricalUnbou
       copy_strong := hcopyS
       copy_delta := fun t => D.Delta_reflect _ _ _ (i t) (hi t)
         (by rw [hcopyUc]; exact PX.copy_delta t)
+      root_diagram := D.HasDiagram_reflect _ _ _ (i ∅) (hU ∅) (hi ∅) hUbig
+        (by rw [hcopyUc]; exact PX.root_diagram)
       copy_comm := fun {s t} hst => by
         ext a; apply (i t).injective
         change i t (leU hst (copyU s a)) = i t (copyU t a)

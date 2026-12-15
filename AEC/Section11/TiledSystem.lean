@@ -638,6 +638,17 @@ theorem span_eq (hL : Admissible n L) (t : Finset (Fin n)) :
 
 /-! ### The tiled system and its presentation -/
 
+omit [CategoricalUnbounded K] in
+/-- Every vertex contains the buffers, so has size at least `μ` (aec.tex 4406). -/
+theorem vertex_card_ge (hL : Admissible n L) {μ : Cardinal.{u}} (hd : d.IsAt μ)
+    (s : Finset (Fin n)) : μ ≤ #(d.Vertex s) := by
+  let i : SlotLabel σ := ⟨∅, hL.empty_mem⟩
+  let b : d.buffer i → d.Vertex s := fun y => ⟨TiledOrders.Pos.buf i y, fun _ h => by cases h⟩
+  rw [← (hd.2 i).2.2.2]
+  exact mk_le_of_injective (f := b) fun _ _ h => TiledOrders.Pos.buf_injective i
+    (congrArg (fun q : d.Vertex s => q.1) h)
+
+
 /-- **The tiled system** (aec.tex 4406-4410): the vertices `X_s = E(I_s)` with the literal
 inclusions, the point structure of Theorem 10.5 through the copy of `M₀` on the initial order,
 and the pieces `H_s`. -/
@@ -664,7 +675,8 @@ noncomputable def tsys (hL : Admissible n L) (μ : Cardinal.{u}) : GeometricSyst
 /-- The tiled system is pointed by the copies of `M₀` through the initial order ("coherence gives
 the required strong inclusion of M_0", aec.tex 4406), with disjoint and jointly independent
 pieces (aec.tex 4410). -/
-noncomputable def tsysP (hL : Admissible n L) {μ : Cardinal.{u}} (hd : d.IsAt μ) (hμ : ℵ₀ ≤ μ) :
+noncomputable def tsysP (hL : Admissible n L) {μ : Cardinal.{u}} (hd : d.IsAt μ) (hμ : ℵ₀ ≤ μ)
+    (hbig : D.diagramBound ≤ μ) :
     (tsys d hD hls0 hL μ).IsPointed D where
   copy t := tcopy T (d.initIncl t)
   copy_strong t := tcopy_strong T (d.initIncl t)
@@ -675,10 +687,14 @@ noncomputable def tsysP (hL : Admissible n L) {μ : Cardinal.{u}} (hd : d.IsAt �
   indep_eq _ _ := Iff.rfl
   piece_disjoint _ _ _ _ hne := TiledSys.pieces_disjoint d hD hls0 hd hμ hne
   piece_indep F hF hsub := TiledSys.piece_indep d hD hls0 hd hμ F hF hsub
+  root_diagram := T.toPlacement.hasDiagram_extend (T.copy_diagram inferInstance) (d.initIncl ∅)
+    (R := Σₗ i : SlotLabel σ, (d.buffer i ⊕ₗ d.tile i))
+    (OrderEmbedding.subtype (d.Retained ∅)) (fun _ => rfl)
+    ((hbig.trans (vertex_card_ge d hL hd ∅)).trans T.E.card_lower)
 
 /-- The tiled orders present the tiled system, through the identity of the vertices. -/
 noncomputable def tsysPres (hL : Admissible n L) {μ : Cardinal.{u}} (hd : d.IsAt μ)
-    (hμ : ℵ₀ ≤ μ) : TiledPresentation T d (tsysP d hD hls0 hL hd hμ) where
+    (hμ : ℵ₀ ≤ μ) (hbig : D.diagramBound ≤ μ) : TiledPresentation T d (tsysP d hD hls0 hL hd hμ hbig) where
   iso _ := Language.Equiv.refl K.τ _
   comm _ _ := rfl
   pointed _ _ := rfl
@@ -690,28 +706,19 @@ theorem tsys_large (hL : Admissible n L) (μ : Cardinal.{u}) :
 /-- The piece `H_s` is a relative basis of the tiled system at `s` (aec.tex 4408 "Choose a
 relative basis H_s of P(X_s) over the union of its proper lower P-sets"). -/
 theorem tsys_isRelBasis (hL : Admissible n L) {μ : Cardinal.{u}} (hd : d.IsAt μ) (hμ : ℵ₀ ≤ μ)
+    (hbig : D.diagramBound ≤ μ)
     (s : Finset (Fin n)) : (tsys d hD hls0 hL μ).IsRelBasis s (tpiece hD hls0 d s) := by
   have hR : RelativeSpan K (tsys d hD hls0 hL μ) s = lowerCl hD hls0 d s :=
-    (tsys d hD hls0 hL μ).relativeSpan_eq_closure hD hls0 (tsysP d hD hls0 hL hd hμ)
+    (tsys d hD hls0 hL μ).relativeSpan_eq_closure hD hls0 (tsysP d hD hls0 hL hd hμ hbig)
       (tsys_large d hD hls0 hL μ) s
-  refine ⟨((tsysP d hD hls0 hL hd hμ).indepOver_iff hD hls0 (tsys_large d hD hls0 hL μ) s
+  refine ⟨((tsysP d hD hls0 hL hd hμ hbig).indepOver_iff hD hls0 (tsys_large d hD hls0 hL μ) s
     _).mpr ?_, ?_⟩
   · rw [hR]
     exact (tpiece_isBase hD hls0 d s).indep
-  · rw [hR, (tsysP d hD hls0 hL hd hμ).pcl_eq hD hls0 (tsys_large d hD hls0 hL μ) s
+  · rw [hR, (tsysP d hD hls0 hL hd hμ hbig).pcl_eq hD hls0 (tsys_large d hD hls0 hL μ) s
       (Set.union_subset (tpiece_subset_E hD hls0 d s) (lowerCl_subset hD hls0 d s))]
     exact Set.Subset.antisymm (E_subset_closure hD hls0 d s)
       ((vmat hD hls0 d s).closure_subset_ground _)
-
-omit [CategoricalUnbounded K] in
-/-- Every vertex contains the buffers, so has size at least `μ` (aec.tex 4406). -/
-theorem vertex_card_ge (hL : Admissible n L) {μ : Cardinal.{u}} (hd : d.IsAt μ)
-    (s : Finset (Fin n)) : μ ≤ #(d.Vertex s) := by
-  let i : SlotLabel σ := ⟨∅, hL.empty_mem⟩
-  let b : d.buffer i → d.Vertex s := fun y => ⟨TiledOrders.Pos.buf i y, fun _ h => by cases h⟩
-  rw [← (hd.2 i).2.2.2]
-  exact mk_le_of_injective (f := b) fun _ _ h => TiledOrders.Pos.buf_injective i
-    (congrArg (fun q : d.Vertex s => q.1) h)
 
 omit [CategoricalUnbounded K] in
 /-- The vertex models have size `μ` (aec.tex 4406 "All I_s have size µ, since they contain all

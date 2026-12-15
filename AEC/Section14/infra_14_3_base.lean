@@ -141,6 +141,7 @@ theorem infra_14_3_base (K : AbstractElementaryClass.{u}) [CategoricalUnbounded 
     { copy := PX.copy
       copy_strong := PX.copy_strong
       copy_delta := PX.copy_delta
+      root_diagram := PX.root_diagram
       copy_comm := PX.copy_comm
       inP_eq := PX.inP_eq
       indep_eq := PX.indep_eq
@@ -150,6 +151,7 @@ theorem infra_14_3_base (K : AbstractElementaryClass.{u}) [CategoricalUnbounded 
     { copy := PY.copy
       copy_strong := PY.copy_strong
       copy_delta := PY.copy_delta
+      root_diagram := PY.root_diagram
       copy_comm := PY.copy_comm
       inP_eq := PY.inP_eq
       indep_eq := PY.indep_eq

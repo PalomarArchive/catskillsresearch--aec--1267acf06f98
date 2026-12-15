@@ -4,6 +4,7 @@ public import AEC.Section11.GeometricSystem
 public import AEC.Section11.JointFreshness
 public import AEC.Section10.ProductAxioms
 public import AEC.Section10.PointedModel
+public import AEC.Section10.FixedDiagram
 
 @[expose] public section
 
@@ -23,7 +24,14 @@ Definition 10.3, the pieces are pairwise disjoint in the top and their union is 
 
 The bare `GeometricSystem` leaves `indep`, `inP` and the pieces unconstrained, which made
 Proposition 11.6 degenerate and Claims 11.10, 11.13 and Theorem 11.9 false
-(`AEC.Audit.claim_11_10_arbitrary_false`, `claim_11_13_false`, `theorem_11_9_arbitrary_false`). -/
+(`AEC.Audit.claim_11_10_arbitrary_false`, `claim_11_13_false`, `theorem_11_9_arbitrary_false`).
+
+INTERPRETATION (Dec 15), the fixed diagram: aec.tex 4017 "models with a distinguished strong copy
+of M₀ whose enumeration has diagram ∆"; 4015 "Fix the stabilized diagram ∆ of this entire
+enumeration". The field `root_diagram` (`MinimalData.HasDiagram`, `Section10/FixedDiagram.lean`)
+carries it. The older field `copy_delta` is the legacy invariant `MinimalData.Delta`, constructed as
+`True` in Proposition 10.2; it is kept only for the Section 10 `PointedModel` interface and carries
+no content for the minimal data of Proposition 10.2. -/
 structure GeometricSystem.IsPointed {K : AbstractElementaryClass.{u}} (D : MinimalData K)
     {n : ℕ} {L : Set (Finset (Fin n))} (X : GeometricSystem K n L) where
   copy : ∀ t, Language.Embedding K.τ D.M0.carrier (X.vertex t).carrier
@@ -38,6 +46,19 @@ structure GeometricSystem.IsPointed {K : AbstractElementaryClass.{u}} (D : Minim
   piece_indep : ∀ F : Set (X.vertex Finset.univ).carrier, F.Finite →
     F ⊆ {y | ∃ s, ∃ hs : s ∈ L, ∃ z, z ∈ X.piece s hs ∧ X.le (Finset.subset_univ s) z = y} →
     pointIndep D (X.vertex Finset.univ) (copy Finset.univ) F
+  /-- The enumeration of the distinguished copy of M₀ has the fixed diagram ∆ (aec.tex 4017
+  "models with a distinguished strong copy of M₀ whose enumeration has diagram ∆"; 4268 "a
+  family (X_t : t ⊆ A) of pointed models"). Stated at the root; every vertex receives the root
+  strongly over the copy, so every vertex has ∆ (`GeometricSystem.IsPointed.diagram`). -/
+  root_diagram : D.HasDiagram (X.vertex ∅) (copy ∅)
+
+/-- Every vertex of a pointed system has the fixed diagram ∆: the root carries it, and the
+inclusion of the root is strong over the copies. -/
+theorem GeometricSystem.IsPointed.diagram {K : AbstractElementaryClass.{u}} {D : MinimalData K}
+    {n : ℕ} {L : Set (Finset (Fin n))} {X : GeometricSystem K n L} (PX : X.IsPointed D)
+    (t : Finset (Fin n)) : D.HasDiagram (X.vertex t) (PX.copy t) :=
+  PX.root_diagram.of_strong_eq (X.le (Finset.empty_subset t)) (X.inK ∅) (X.inK t)
+    (X.le_strong _) (PX.copy_comm _)
 
 /-- A geometric system is uniform at level `μ` (Definition 11.1): its level is `μ` and every
 active piece has rank `μ`. Section 14 systems carry a cardinal assignment instead. -/

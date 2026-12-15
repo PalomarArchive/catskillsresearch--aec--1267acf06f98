@@ -38,6 +38,7 @@ def infra_11_9_repiecePointed {K : AbstractElementaryClass.{u}} {D : MinimalData
   copy := PZ.copy
   copy_strong := PZ.copy_strong
   copy_delta := PZ.copy_delta
+  root_diagram := PZ.root_diagram
   copy_comm := PZ.copy_comm
   inP_eq t := by
     show PointClosureOf (Z.indep t) _ = _

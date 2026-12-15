@@ -187,6 +187,8 @@ theorem infra_11_5_union_system (K : AbstractElementaryClass.{u}) [CategoricalUn
       copy_strong := hcopyS
       copy_delta := fun t => D.Delta_strong _ (V t) _ (c t i0) ((X i0).inK t) (hVm t) (hcs t i0)
         ((P i0).copy_delta t)
+      root_diagram := D.HasDiagram_strong _ (V ∅) _ (c ∅ i0) ((X i0).inK ∅) (hVm ∅) (hcs ∅ i0)
+        (P i0).root_diagram
       copy_comm := fun {s t} hst => Language.Embedding.ext fun m => by
         show le s t hst (c s i0 ((P i0).copy s m)) = c t i0 ((P i0).copy t m)
         rw [hle_ap, ← DFunLike.congr_fun ((P i0).copy_comm hst) m]; rfl

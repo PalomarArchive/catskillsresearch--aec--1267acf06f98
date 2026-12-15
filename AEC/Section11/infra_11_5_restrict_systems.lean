@@ -113,6 +113,7 @@ def GeometricSystem.IsPointed.restrictAxes [CategoricalUnbounded K] {D : Minimal
   copy s := PX.copy _
   copy_strong s := PX.copy_strong _
   copy_delta s := PX.copy_delta _
+  root_diagram := PX.diagram _
   copy_comm h := PX.copy_comm _
   inP_eq s := PX.inP_eq _
   indep_eq s := PX.indep_eq _

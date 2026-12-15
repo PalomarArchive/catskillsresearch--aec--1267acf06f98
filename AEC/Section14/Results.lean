@@ -33,6 +33,7 @@ theorem infra_14_2_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnboun
     (hassign : ∀ s (hs : s ∈ L),
       X.pieceRank s hs = A.kappa s ∧ Y.pieceRank s hs = A.kappa s)
     (htop : Finset.univ ∈ L) (hγ : aleph0 ≤ γ) (hls0 : ls K ≤ D.lam0) (hγ0 : D.lam0 < γ)
+    (hγΔ : D.diagramBound ≤ γ)
     (hγbasis : ∀ M : PointedModel K D, K.Mem M.M → γ ≤ Model.card M.M →
       ∀ Q : Set M.M.carrier,
         (∀ F : Set M.M.carrier, F.Finite → F ⊆ Q → pointIndep D M.M M.copy F) →
@@ -101,7 +102,7 @@ theorem infra_14_2_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnboun
   have := infra_14_2_key_estimate
   have := infra_14_2_coherence
   have := infra_14_2_closure
-  exact infra_14_2_remaining K D hD γ χ κ A X Y PX PY h hpt hassign htop hγ hls0 hγ0 hγbasis hχ hχκ hmax hreach hsmall reqX reqY hreqX hreqY
+  exact infra_14_2_remaining K D hD γ χ κ A X Y PX PY h hpt hassign htop hγ hls0 hγ0 hγΔ hγbasis hχ hχκ hmax hreach hsmall reqX reqY hreqX hreqY
 /-- **Lemma 14.2** (Choosing subcubes with prescribed supports). Suppose two systems `X⁻` and
 `X⁺` have the same cardinal assignment, and prescribed isomorphisms `hₜ` on their proper
 faces. Suppose their top is active and put `κ = max κₛ` and `Q = {s ∈ L : κₛ = κ}`. One can
@@ -126,7 +127,14 @@ that cardinal" (the point `M₀` has size `λ₀`). `hγbasis` (interpretation, 
 same standing choice of `γ` (aec.tex 5266: "Choose it strictly above the no-growth threshold λ of
 Corollary 10.10 ... In every pointed model of cardinality at least γ, model cardinality equals the
 cardinality of a basis of its point geometry"), in the form of Corollary 10.10's rank clause; the
-subcube construction uses it through (16) to bound the retained smaller vertices by `χ`. -/
+subcube construction uses it through (16) to bound the retained smaller vertices by `χ`. 
+INTERPRETATION (Dec 15), the fixed-diagram threshold: `hγΔ : D.diagramBound ≤ γ`. aec.tex 5188
+"Fix a common uniform level γ ... Choose it strictly above the no-growth threshold λ of Corollary
+10.10, and above all fixed point and single-model thresholds." The pointed models carry the fixed
+diagram ∆ (aec.tex 4017), compared as stable diagrams above `t(|M₀| + ℵ₀)`; `hγΔ` is the paper's
+"above all fixed point ... thresholds", alongside the existing `hγ0` (γ > λ₀) and `hγbasis`
+(Corollary 10.10). The subcubes of the proof have roots of size at least γ, so they carry ∆.
+-/
 theorem lemma_14_2 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ}
     {L : Set (Finset (Fin n))} (γ χ κ : Cardinal.{u})
@@ -136,6 +144,7 @@ theorem lemma_14_2 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (hassign : ∀ s (hs : s ∈ L),
       X.pieceRank s hs = A.kappa s ∧ Y.pieceRank s hs = A.kappa s)
     (htop : Finset.univ ∈ L) (hγ : aleph0 ≤ γ) (hls0 : ls K ≤ D.lam0) (hγ0 : D.lam0 < γ)
+    (hγΔ : D.diagramBound ≤ γ)
     (hγbasis : ∀ M : PointedModel K D, K.Mem M.M → γ ≤ Model.card M.M →
       ∀ Q : Set M.M.carrier,
         (∀ F : Set M.M.carrier, F.Finite → F ⊆ Q → pointIndep D M.M M.copy F) →
@@ -199,7 +208,7 @@ theorem lemma_14_2 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
                 freshY ⊆ intoY.onVertex s '' UY.piece s hs ∧
                 (∀ a ∈ freshX, ∀ b, oldX.onVertex s b ≠ a) ∧
                 (∀ a ∈ freshY, ∀ b, oldY.onVertex s b ≠ a) :=
-  infra_14_2_assemble K D hD γ χ κ A X Y PX PY h hpt hassign htop hγ hls0 hγ0 hγbasis hχ hχκ hmax hreach hsmall reqX reqY hreqX hreqY
+  infra_14_2_assemble K D hD γ χ κ A X Y PX PY h hpt hassign htop hγ hls0 hγ0 hγΔ hγbasis hχ hχκ hmax hreach hsmall reqX reqY hreqX hreqY
 theorem infra_14_3_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) :
     ∃ γ : Cardinal.{u}, aleph0 ≤ γ ∧
@@ -247,7 +256,8 @@ theorem theorem_14_3 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
 theorem infra_14_4_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) :
     ∃ γ : Cardinal.{u}, ∀ κ, γ ≤ κ →
-      ∀ M N : PointedModel K D, Model.card M.M = κ → Model.card N.M = κ →
+      ∀ M N : PointedModel K D, D.HasDiagram M.M M.copy → D.HasDiagram N.M N.copy →
+        Model.card M.M = κ → Model.card N.M = κ →
         ∃ e : M.M.carrier ≃[K.τ] N.M.carrier,
           K.Strong e.toEmbedding ∧ e.toEmbedding.comp M.copy = N.copy := by
   have := infra_14_4_setup
@@ -265,11 +275,18 @@ a unary predicate, which are categorical in no infinite cardinal). grokbot_01: t
 `D.ProductAxioms` of Definition 10.3 are now explicit. `LS(K) ≤ λ₀`: λ₀ is "a sufficiently
 closed single-model level" (Proposition 10.2); the proof's basis of the point geometry and
 Corollary 10.10 ("Its size is the model cardinality by Corollary 10.10") need Theorem 10.5's
-setting. -/
+setting. 
+INTERPRETATION (Dec 15): "any two models of cardinality κ carrying the fixed point pattern"
+(aec.tex 5292). The fixed point pattern is a distinguished strong copy of M₀ whose enumeration has
+the fixed diagram ∆ (aec.tex 4017, 5304), so both pointed models now carry
+`D.HasDiagram M.M M.copy`. Without ∆ two strong copies of M₀ with different stable diagrams cannot
+be matched by an isomorphism, and the former statement used the vacuous legacy `MinimalData.Delta`.
+-/
 theorem corollary_14_4 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) :
     ∃ γ : Cardinal.{u}, ∀ κ, γ ≤ κ →
-      ∀ M N : PointedModel K D, Model.card M.M = κ → Model.card N.M = κ →
+      ∀ M N : PointedModel K D, D.HasDiagram M.M M.copy → D.HasDiagram N.M N.copy →
+        Model.card M.M = κ → Model.card N.M = κ →
         ∃ e : M.M.carrier ≃[K.τ] N.M.carrier,
           K.Strong e.toEmbedding ∧ e.toEmbedding.comp M.copy = N.copy :=
   infra_14_4_assemble K D hD hD0 hls0

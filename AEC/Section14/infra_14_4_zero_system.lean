@@ -8,6 +8,7 @@ public import AEC.Section14.ResultsSupport
 Corollary 14.4 (aec.tex 5352): "On zero axes the only active piece is a basis of the whole point
 geometry." A pointed model with a basis `Q` of its point geometry is a pointed geometric system
 on zero axes whose one vertex is the model and whose one piece is `Q`.
+- note: INTERPRETATION (Dec 15): the model carries the fixed diagram ∆ (aec.tex 4017), the root diagram of the system.
 -/
 
 @[expose] public section
@@ -24,7 +25,8 @@ open FirstOrder Cardinal
 theorem infra_14_4_zero_system (K : AbstractElementaryClass.{u}) (D : MinimalData K)
     (M : PointedModel K D) (Q : Set M.M.carrier)
     (hQ : ∀ F : Set M.M.carrier, F.Finite → F ⊆ Q → pointIndep D M.M M.copy F)
-    (hspan : {x | InPointSet D M.M M.copy x} = PointClosureOf (pointIndep D M.M M.copy) Q) :
+    (hspan : {x | InPointSet D M.M M.copy x} = PointClosureOf (pointIndep D M.M M.copy) Q)
+    (hMd : D.HasDiagram M.M M.copy) :
     ∃ (X : GeometricSystem K 0 ({∅} : Set (Finset (Fin 0)))) (PX : X.IsPointed D),
       X.vertex Finset.univ = M.M ∧
       HEq (PX.copy Finset.univ) M.copy ∧
@@ -60,6 +62,7 @@ theorem infra_14_4_zero_system (K : AbstractElementaryClass.{u}) (D : MinimalDat
     { copy := fun _ => M.copy
       copy_strong := fun _ => M.copy_strong
       copy_delta := fun _ => M.hasDiagram
+      root_diagram := hMd
       copy_comm := fun _ => by ext; rfl
       inP_eq := fun _ => rfl
       indep_eq := fun _ _ => Iff.rfl

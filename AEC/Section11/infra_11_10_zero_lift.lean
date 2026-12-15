@@ -135,6 +135,7 @@ theorem infra_11_10_zero_lift (K : AbstractElementaryClass.{u}) [CategoricalUnbo
     copy_strong := fun _ => hc
     copy_delta := fun _ =>
       D.Delta_strong _ _ _ _ (Y0.inK u) hN (hh0 u) (P0.copy_delta u)
+    root_diagram := D.HasDiagram_strong _ _ _ _ (Y0.inK u) hN (hh0 u) (P0.diagram u)
     copy_comm := fun _ => by ext; rfl
     inP_eq := fun _ => rfl
     indep_eq := fun _ _ => Iff.rfl

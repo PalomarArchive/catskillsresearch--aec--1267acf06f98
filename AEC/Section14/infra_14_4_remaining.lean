@@ -27,18 +27,19 @@ theorem no_proper_zero (s : Finset (Fin 0)) (hs : s ≠ Finset.univ) : False :=
 theorem infra_14_4_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) :
     ∃ γ : Cardinal.{u}, ∀ κ, γ ≤ κ →
-      ∀ M N : PointedModel K D, Model.card M.M = κ → Model.card N.M = κ →
+      ∀ M N : PointedModel K D, D.HasDiagram M.M M.copy → D.HasDiagram N.M N.copy →
+        Model.card M.M = κ → Model.card N.M = κ →
         ∃ e : M.M.carrier ≃[K.τ] N.M.carrier,
           K.Strong e.toEmbedding ∧ e.toEmbedding.comp M.copy = N.copy := by
   obtain ⟨γ₀, _, hlift⟩ := infra_14_3_remaining K D hD hD0 hls0
   -- Cor 14.4 uses Cor 10.10 for the basis size, so the tail starts above its threshold.
   obtain ⟨lam, hzero⟩ := infra_14_4_zero K D hD hD0 hls0
   refine ⟨max γ₀ (Order.succ lam), ?_⟩
-  intro κ hκ' M N hM hN
+  intro κ hκ' M N hMd hNd hM hN
   have hκ : γ₀ ≤ κ := (le_max_left _ _).trans hκ'
   have hlamκ : lam < κ := (Order.lt_succ lam).trans_le ((le_max_right _ _).trans hκ')
-  obtain ⟨X, PX, hXv, hXc, hXrank⟩ := hzero M (hM ▸ hlamκ)
-  obtain ⟨Y, PY, hYv, hYc, hYrank⟩ := hzero N (hN ▸ hlamκ)
+  obtain ⟨X, PX, hXv, hXc, hXrank⟩ := hzero M hMd (hM ▸ hlamκ)
+  obtain ⟨Y, PY, hYv, hYc, hYrank⟩ := hzero N hNd (hN ▸ hlamκ)
   let A : CardinalAssignment 0 ({∅} : Set (Finset (Fin 0))) γ₀ :=
     { kappa := fun _ => κ
       lower := fun _ _ => hκ

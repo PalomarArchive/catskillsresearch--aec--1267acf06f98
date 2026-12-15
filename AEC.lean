@@ -322,6 +322,7 @@ public import AEC.Section9.Results
 public import AEC.Section10.Forces
 public import AEC.Section10.GeomClosure
 public import AEC.Section10.MinimalData
+public import AEC.Section10.FixedDiagram
 public import AEC.Section10.PointSet
 public import AEC.Section10.PointedModel
 public import AEC.Section10.ProductAxioms
