@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T16:32:54Z",
+ "updated": "2026-12-15T16:34:33Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 17,
- "doneCount": 1949,
+ "sorryCount": 16,
+ "doneCount": 1950,
  "counts": {
-  "open": 9,
+  "open": 8,
   "blocked": 8,
   "provisional": 37,
-  "done": 1949,
+  "done": 1950,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 9,
+  "open": 8,
   "blocked": 8,
   "provisional": 28,
-  "done": 1753,
+  "done": 1754,
   "idk": 0
  },
  "legend": {
@@ -45,44 +45,14 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_5_raw",
+   "id": "infra_12_5_col_mono",
    "from": "open",
-   "to": "provisional"
-  },
-  {
-   "id": "infra_12_5_bound",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_12_5_freeze_card",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_12_5_query_in",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_12_5_reduce",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_12_5_slot",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_12_5_small",
-   "from": "open",
-   "to": "blocked"
+   "to": "done"
   }
  ],
  "difficultyCounts": {
   "open": {
-   "T1": 2,
+   "T1": 1,
    "T2": 5,
    "T3": 2,
    "T4": 0,
@@ -20403,7 +20373,7 @@
    "label": "Lemma 12.5 (Testing on rationally tiled parameter orders): the uniform bound: supremum over frozen records of size at most ζ and over the descriptors (m, 𝒜), increased to dominate |E| and ℵ₀, monotone in ζ",
    "section": 12,
    "file": "AEC/Section12/infra_12_5_bound.lean",
-   "detail": "TRANSITIVE-BLOCKED on infra_12_5_small. aec.tex 4748 \"Bound this cardinal over the set of witnesses and then over the set of frozen records. ... Increase the bound to dominate the input cardinals and take monotone majorants in σ and τ. This defines the required g_A independently of the level. Taking the same supremum over a fixed set of bounded descriptors proves the last uniformity assertion.\"",
+   "detail": "aec.tex 4748 \"Bound this cardinal over the set of witnesses and then over the set of frozen records. ... Increase the bound to dominate the input cardinals and take monotone majorants in σ and τ. This defines the required g_A independently of the level. Taking the same supremum over a fixed set of bounded descriptors proves the last uniformity assertion.\"",
    "path": "main",
    "status": "blocked",
    "kind": "infra",
@@ -20485,17 +20455,16 @@
    "file": "AEC/Section12/infra_12_5_col_mono.lean",
    "detail": "aec.tex 4726 \"J = J₀ + Σ_{i<m} (H_i × Q), with lexicographic order on each product.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 12.5 (Testing on rationally tiled parameter orders): the tile colour (0 on J₀, i + 1 on tile i) is monotone on J = J₀ + Σ_{i<m} (H_i × ℚ)",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -20671,7 +20640,7 @@
    "label": "Lemma 12.5 (Testing on rationally tiled parameter orders): the frozen set F (S, all of J₀, every rational position of every exceptional fibre) has cardinality at most max(|S|, |J₀|, ℵ₀)",
    "section": 12,
    "file": "AEC/Section12/infra_12_5_freeze_card.lean",
-   "detail": "TRANSITIVE-BLOCKED on infra_12_5_exc_card. aec.tex 4740 \"Freeze the entire initial order J₀, every rational position of every exceptional fiber, and all positions of T. The resulting ordered set F has cardinality at most ζ, since every fiber is countable.\"",
+   "detail": "aec.tex 4740 \"Freeze the entire initial order J₀, every rational position of every exceptional fiber, and all positions of T. The resulting ordered set F has cardinality at most ζ, since every fiber is countable.\"",
    "path": "main",
    "status": "blocked",
    "kind": "infra",
@@ -20750,7 +20719,7 @@
    "label": "Lemma 12.5 (Testing on rationally tiled parameter orders): the hypothesis of Lemma 12.5 (agreement on every parameter query from B of size at most γ, with c fixed) gives agreement of the two placements on every set of at most γ designated terms, at every query size (diagram levels compared by categoricity)",
    "section": 12,
    "file": "AEC/Section12/infra_12_5_query_in.lean",
-   "detail": "TRANSITIVE-BLOCKED on infra_12_5_cat. aec.tex 4730 \"Two placements of tuples of length at most σ in arbitrary order enlargements of J have the same comparison over B together with the fixed tuple c if they agree on every parameter query from B of size at most g_A(σ, τ), with c retained as fixed data.\"",
+   "detail": "aec.tex 4730 \"Two placements of tuples of length at most σ in arbitrary order enlargements of J have the same comparison over B together with the fixed tuple c if they agree on every parameter query from B of size at most g_A(σ, τ), with c retained as fixed data.\"",
    "path": "main",
    "status": "blocked",
    "kind": "infra",
@@ -20844,7 +20813,6 @@
    "blockers": [
     "infra_12_5_bound",
     "infra_12_5_cat",
-    "infra_12_5_col_mono",
     "infra_12_5_query_in",
     "infra_12_5_query_out",
     "infra_12_5_reduce"
@@ -20885,7 +20853,7 @@
    "label": "Lemma 12.5 (Testing on rationally tiled parameter orders): reduction of two candidates over the tiled order to a frozen record of size ζ and a valid configuration of the tiled form (base positions, colours, slots v × ℚ)",
    "section": 12,
    "file": "AEC/Section12/infra_12_5_reduce.lean",
-   "detail": "TRANSITIVE-BLOCKED on infra_12_5_freeze, infra_12_5_freeze_card, infra_12_5_slot. aec.tex 4734 \"Let T be the union of the supporting positions of the two candidates and the chosen old supports of c. Put ζ = max σ, τ, |J₀|, |E|, ℵ₀.\"; 4744 \"The vector and frozen record determine the parameter order and both candidate support patterns up to the specified order identifications.\"",
+   "detail": "aec.tex 4734 \"Let T be the union of the supporting positions of the two candidates and the chosen old supports of c. Put ζ = max σ, τ, |J₀|, |E|, ℵ₀.\"; 4744 \"The vector and frozen record determine the parameter order and both candidate support patterns up to the specified order identifications.\"",
    "path": "main",
    "status": "blocked",
    "kind": "infra",
@@ -20975,7 +20943,7 @@
    "label": "Lemma 12.5 (Testing on rationally tiled parameter orders): for each strict cut u of F and colour, the nonfrozen old positions in u of that colour form (horizontal positions of nonexceptional fibres of the tile in u, a well-ordered set of ordinal length α_{i,u}) × ℚ",
    "section": 12,
    "file": "AEC/Section12/infra_12_5_slot.lean",
-   "detail": "TRANSITIVE-BLOCKED on infra_12_5_exc_cut, infra_12_5_frozen_iff. aec.tex 4742 \"For each tile label i and strict cut u of F, record the ordinal length α_{i,u} of the horizontal positions of nonexceptional fibers of tile i lying in that cut. These positions form an interval of the well-order H_i.\"",
+   "detail": "aec.tex 4742 \"For each tile label i and strict cut u of F, record the ordinal length α_{i,u} of the horizontal positions of nonexceptional fibers of tile i lying in that cut. These positions form an interval of the well-order H_i.\"",
    "path": "main",
    "status": "blocked",
    "kind": "infra",
@@ -21019,7 +20987,7 @@
    "label": "Lemma 12.5 (Testing on rationally tiled parameter orders): for a fixed frozen record, an unequal comparison in any valid configuration differs on designated parameter terms supported on a set of positions of bounded cardinality",
    "section": 12,
    "file": "AEC/Section12/infra_12_5_small.lean",
-   "detail": "TRANSITIVE-BLOCKED on infra_12_5_embed, infra_12_5_witness. aec.tex 4746 \"Coordinatewise domination between the two valid configurations gives the embedding just constructed, so the query witnessing inequality in the smaller configuration still witnesses inequality after that embedding.\"; 4748 \"An unequal comparison in any valid configuration therefore differs on a designated parameter query of at most that bounded cardinality, retaining c as fixed data.\"",
+   "detail": "aec.tex 4746 \"Coordinatewise domination between the two valid configurations gives the embedding just constructed, so the query witnessing inequality in the smaller configuration still witnesses inequality after that embedding.\"; 4748 \"An unequal comparison in any valid configuration therefore differs on a designated parameter query of at most that bounded cardinality, retaining c as fixed data.\"",
    "path": "main",
    "status": "blocked",
    "kind": "infra",

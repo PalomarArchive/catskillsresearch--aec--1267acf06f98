@@ -23,7 +23,21 @@ open FirstOrder Cardinal
 
 theorem infra_12_5_col_mono {J₀ : Type u} [LinearOrder J₀] {m : ℕ} {H : Fin m → Type u}
     [∀ i, LinearOrder (H i)] : Monotone (TiledTesting.tileCol (J₀ := J₀) (H := H)) := by
-  sorry
+  intro x y hxy
+  unfold TiledTesting.tileCol
+  have ex : x = toLex (ofLex x) := rfl
+  have ey : y = toLex (ofLex y) := rfl
+  rcases hx : ofLex x with a | p <;> rcases hy : ofLex y with b | p' <;> rw [hx] at ex <;>
+    rw [hy] at ey <;> subst ex <;> subst ey
+  · simp
+  · simp
+  · simp at hxy
+  · simp only [Sum.elim_inr]
+    rw [Sum.Lex.toLex_le_toLex, Sum.lex_inr_inr] at hxy
+    rw [Fin.succ_le_succ_iff]
+    rcases (Sigma.Lex.le_def.mp hxy) with h | ⟨h, -⟩
+    · exact h.le
+    · exact h.le
 
 end
 end AEC
