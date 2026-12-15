@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-15T06:23:22Z\
-**`sorry` tokens in `AEC/`:** 11 · 6 open · 10 blocked · 0 idk · 1826 done + 41 provisional · 1883 nodes.
+**Updated:** 2026-12-15T06:24:33Z\
+**`sorry` tokens in `AEC/`:** 10 · 5 open · 10 blocked · 0 idk · 1827 done + 41 provisional · 1883 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,14 +18,13 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_11_11_fl_closure_reflect` | open | done |
+| `infra_11_11_fl_value_diag` | open | done |
 
 ## Open now
 
 | Node | Kind | Label | File | Start here | Blocked by |
 |---|---|---|---|---|---|
 | `infra_11_11_fl_fresh_free` | infra | Claim 11.11: a fresh coordinate is independent over cl(g[A] ∪ D_s) | `AEC/Section11/infra_11_11_fl_fresh_free.lean` |  |  |
-| `infra_11_11_fl_value_diag` | infra | Claim 11.11: the free lift has the type parameter-free diagram | `AEC/Section11/infra_11_11_fl_value_diag.lean` |  |  |
 | `infra_11_12_fb_product` | infra | 11.12 some a_n and d have product over X (G_L) | `AEC/Section11/infra_11_12_fb_product.lean` | Extract the witnessing chain and isolate a stage where a_n and d have the required product over X. |  |
 | `infra_12_2_step` | infra | Thm 12.2 one shape | `AEC/Section12/infra_12_2_step.lean` | State the boundary-diagram and inside-target extension substeps separately; start with the exact occurrence-tagged boundary invariant. |  |
 | `infra_12_3_above` | infra | Lem 12.3 above a threshold | `AEC/Section12/infra_12_3_above.lean` | Formalize the occurrence-tagged boundary-list conclusion before attempting the return-tree argument. |  |
@@ -518,6 +517,19 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
+| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
+| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
+| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
+| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
+| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
+| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
+| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
+| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
+
+### Section 7
+
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
 | done | `PlacementRel.compact_designated_agreement` | goal | Designated agreement for compact placements |  |
 | done | `audit_7_12_vacuous` | audit | Audit: lemma_7_12 vacuous (empty chain) |  |
 | done | `fid_72_mixed_sentence` | fid | fid_72_mixed_sentence |  |
@@ -932,19 +944,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `proposition_7_8` | goal | Prop 7.8 |  |
 | done | `theorem_7_13` | goal | Thm 7.13 |  |
 | done | `theorem_7_9` | goal | Thm 7.9 |  |
-
-### Section 7
-
-| Status | Node | Kind | Label | Blocked by |
-|---|---|---|---|---|
-| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
-| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
-| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
-| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
-| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
-| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
-| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
-| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
 
 ### Section 8
 
@@ -1994,7 +1993,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_10_zk_transport` | infra | 11.10 (zero axes): finite independence transports along a copy-preserving isomorphism |  |
 | provisional | `infra_11_11_assemble` | infra | claim_11_11 assemble | `infra_11_11_remaining` |
 | done | `infra_11_11_dominated` | infra | Claim 11.11 dominated hull |  |
-| blocked | `infra_11_11_fl_approx` | infra | Claim 11.11: comparison tuples from Lemma 6.9 approximations and the working package | `infra_11_11_fl_fresh_free`, `infra_11_11_fl_value_diag` |
+| blocked | `infra_11_11_fl_approx` | infra | Claim 11.11: comparison tuples from Lemma 6.9 approximations and the working package | `infra_11_11_fl_fresh_free` |
 | done | `infra_11_11_fl_choose` | infra | Claim 11.11: choose m good approximation indices independent over D_s |  |
 | done | `infra_11_11_fl_closure_reflect` | infra | Claim 11.11: bijective pointed maps reflect relative closure |  |
 | done | `infra_11_11_fl_finite_char` | infra | Claim 11.11: finite character of a dependence on P(V_s) ∪ D_s(Y) |  |
@@ -2008,7 +2007,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_11_fl_push_indep` | infra | Claim 11.11: independence over D_s moves along an arrow |  |
 | done | `infra_11_11_fl_rank` | infra | Claim 11.11: relative rank contradiction |  |
 | done | `infra_11_11_fl_some_of_indep` | infra | Claim 11.11: single-label independence gives freshness for some extension of the pieces (Lemma 11.4) |  |
-| open | `infra_11_11_fl_value_diag` | infra | Claim 11.11: the free lift has the type parameter-free diagram |  |
+| done | `infra_11_11_fl_value_diag` | infra | Claim 11.11: the free lift has the type parameter-free diagram |  |
 | blocked | `infra_11_11_free_lift` | infra | Claim 11.11 free lift | `infra_11_11_fl_indep` |
 | done | `infra_11_11_fresh_one` | infra | Claim 11.11 fresh singleton type unique |  |
 | done | `infra_11_11_fresh_pi` | infra | Claim 11.11 fresh list product-independent |  |

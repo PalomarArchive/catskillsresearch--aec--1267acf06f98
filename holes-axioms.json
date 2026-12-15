@@ -1320,7 +1320,6 @@
   ],
   "infra_11_11_fl_value_diag": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7741,7 +7740,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T06:23:22Z",
+ "generated": "2026-12-15T06:24:33Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",

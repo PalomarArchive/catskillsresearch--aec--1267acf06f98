@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T06:23:22Z",
+ "updated": "2026-12-15T06:24:33Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 11,
- "doneCount": 1826,
+ "sorryCount": 10,
+ "doneCount": 1827,
  "counts": {
-  "open": 6,
+  "open": 5,
   "blocked": 10,
   "provisional": 41,
-  "done": 1826,
+  "done": 1827,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 6,
+  "open": 5,
   "blocked": 10,
   "provisional": 28,
-  "done": 1634,
+  "done": 1635,
   "idk": 0
  },
  "legend": {
@@ -45,7 +45,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_11_fl_closure_reflect",
+   "id": "infra_11_11_fl_value_diag",
    "from": "open",
    "to": "done"
   }
@@ -54,7 +54,7 @@
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 2,
+   "T3": 1,
    "T4": 3,
    "T5": 1
   },
@@ -11741,8 +11741,7 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_11_11_fl_fresh_free",
-    "infra_11_11_fl_value_diag"
+    "infra_11_11_fl_fresh_free"
    ],
    "declKind": "theorem",
    "deps": [
@@ -12252,7 +12251,7 @@
    "label": "Claim 11.11: the free lift has the type parameter-free diagram",
    "section": 11,
    "file": "AEC/Section11/infra_11_11_fl_value_diag.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4454 'In the free lift to V, each coordinate has the same marginal as a.'",
    "path": "main",
@@ -12265,7 +12264,6 @@
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -72884,8 +72882,7 @@
   }
  ],
  "frontier": [
-  "infra_11_11_fl_fresh_free",
-  "infra_11_11_fl_value_diag"
+  "infra_11_11_fl_fresh_free"
  ],
  "columnCount": 9
 }
