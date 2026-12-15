@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T15:34:12Z",
+ "updated": "2026-12-15T15:35:52Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 7,
- "doneCount": 1938,
+ "sorryCount": 6,
+ "doneCount": 1939,
  "counts": {
-  "open": 5,
+  "open": 4,
   "blocked": 2,
   "provisional": 34,
-  "done": 1938,
+  "done": 1939,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 5,
+  "open": 4,
   "blocked": 2,
   "provisional": 25,
-  "done": 1742,
+  "done": 1743,
   "idk": 0
  },
  "legend": {
@@ -45,7 +45,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_2_pad_compact",
+   "id": "infra_12_2_pad_match",
    "from": "open",
    "to": "done"
   }
@@ -54,7 +54,7 @@
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 2,
+   "T3": 1,
    "T4": 3,
    "T5": 0
   },
@@ -17399,8 +17399,7 @@
     "infra_12_2_pad_match"
    ],
    "blockers": [
-    "infra_12_2_pad_levels",
-    "infra_12_2_pad_match"
+    "infra_12_2_pad_levels"
    ],
    "difficulty": {
     "features": {
@@ -17766,17 +17765,16 @@
    "file": "AEC/Section12/infra_12_2_pad_match.lean",
    "detail": "aec.tex 4782 \"Apply Lemma 6.4 to the chosen boundary parameter set, keeping the old tuple fixed. The underlying E-order need not be well-ordered, so use its padded-order clause with the coherent locally possible prescriptions on every bounded subset. For each bounded desired test size, closure under the full profile-count recursion in that lemma supplies a placement in an enlargement of this E-order realizing all prescriptions through that size.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 12.2 (Exact geometric boundary lifting): (p4) the placed comparison from natural diagrams: if, for every boundary query of size at most κ, the placed tuple with the query's representing terms has the natural diagram of the representing terms of the source tuple with the source query, then the placed tuple has the prescribed placed comparison through κ",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -77055,7 +77053,6 @@
   "infra_12_2_fw_ident",
   "infra_12_2_fw_realize",
   "infra_12_2_pad_levels",
-  "infra_12_2_pad_match",
   "infra_12_5_raw"
  ],
  "columnCount": 2
