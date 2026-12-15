@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T17:56:55Z",
+ "updated": "2026-12-15T17:58:38Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 16,
- "doneCount": 1996,
+ "sorryCount": 15,
+ "doneCount": 1997,
  "counts": {
-  "open": 13,
+  "open": 12,
   "blocked": 3,
   "provisional": 17,
-  "done": 1996,
+  "done": 1997,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 13,
+  "open": 12,
   "blocked": 3,
   "provisional": 12,
-  "done": 1796,
+  "done": 1797,
   "idk": 0
  },
  "legend": {
@@ -47,7 +47,7 @@
  "difficultyCounts": {
   "open": {
    "T1": 2,
-   "T2": 5,
+   "T2": 4,
    "T3": 4,
    "T4": 2,
    "T5": 0
@@ -22721,8 +22721,7 @@
    ],
    "blockers": [
     "infra_14_3_st_cubes",
-    "infra_14_3_st_init_assign",
-    "infra_14_3_st_restrict"
+    "infra_14_3_st_init_assign"
    ],
    "column": 2,
    "difficulty": {
@@ -22821,17 +22820,16 @@
    "file": "AEC/Section14/infra_14_3_st_restrict.lean",
    "detail": "Apply Lemma 14.2 on both sides. This gives systems with the same piece sizes and maximum below κ, whose proper-face maps are the restrictions of the given prescription.",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 14.3 (Exact lifting at every larger cardinal): whose proper-face maps are the restrictions of the given prescription",
    "sectionTitle": "Section 14",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -22888,7 +22886,6 @@
     "infra_14_3_st_full",
     "infra_14_3_st_glue",
     "infra_14_3_st_layer_bdry",
-    "infra_14_3_st_restrict",
     "infra_14_3_st_succ_cubes",
     "infra_14_3_st_upclosed"
    ],
@@ -79187,7 +79184,6 @@
   "infra_14_3_st_glue",
   "infra_14_3_st_init_assign",
   "infra_14_3_st_layer_bdry",
-  "infra_14_3_st_restrict",
   "infra_14_3_st_succ_cubes",
   "infra_14_3_st_upclosed"
  ],

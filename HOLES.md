@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-15T17:56:55Z\
-**`sorry` tokens in `AEC/`:** 16 · 13 open · 3 blocked · 0 idk · 1996 done + 17 provisional · 2029 nodes.
+**Updated:** 2026-12-15T17:58:38Z\
+**`sorry` tokens in `AEC/`:** 15 · 12 open · 3 blocked · 0 idk · 1997 done + 17 provisional · 2029 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -32,7 +32,6 @@ _None._
 | `infra_14_3_st_init_assign` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): This gives systems with the same piece sizes and maximum below κ | `AEC/Section14/infra_14_3_st_init_assign.lean` |  |  |
 | `infra_14_3_st_layer_bdry` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): Prescribe the boundary maps of these enlarged shapes by f_i on the entire old cube and by the given h_t on every enlarged proper face of the new cube | `AEC/Section14/infra_14_3_st_layer_bdry.lean` |  |  |
 | `infra_14_3_st_limit` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): At a nonzero limit i < δ, take componentwise unions, and put f_i = ⋃_{j<i} f_j | `AEC/Section14/infra_14_3_st_limit.lean` |  |  |
-| `infra_14_3_st_restrict` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): whose proper-face maps are the restrictions of the given prescription | `AEC/Section14/infra_14_3_st_restrict.lean` |  |  |
 | `infra_14_3_st_succ_cubes` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): Apply the extension part of Lemma 14.2 | `AEC/Section14/infra_14_3_st_succ_cubes.lean` |  |  |
 | `infra_14_3_st_upclosed` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): The set Q is upward closed | `AEC/Section14/infra_14_3_st_upclosed.lean` |  |  |
 
@@ -523,6 +522,19 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
+| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
+| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
+| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
+| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
+| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
+| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
+| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
+| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
+
+### Section 7
+
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
 | done | `PlacementRel.compact_designated_agreement` | goal | Designated agreement for compact placements |  |
 | done | `audit_7_12_vacuous` | audit | Audit: lemma_7_12 vacuous (empty chain) |  |
 | done | `fid_72_mixed_sentence` | fid | fid_72_mixed_sentence |  |
@@ -937,19 +949,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `proposition_7_8` | goal | Prop 7.8 |  |
 | done | `theorem_7_13` | goal | Thm 7.13 |  |
 | done | `theorem_7_9` | goal | Thm 7.9 |  |
-
-### Section 7
-
-| Status | Node | Kind | Label | Blocked by |
-|---|---|---|---|---|
-| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
-| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
-| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
-| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
-| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
-| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
-| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
-| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
 
 ### Section 8
 
@@ -2328,11 +2327,11 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | open | `infra_14_3_st_glue` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): Add a new last axis k. Regard U_i± → U_{i+1}± as the two layers of systems with active labels L' |  |
 | done | `infra_14_3_st_inactive` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): As before, an inactive top equals a proper active vertex and its prescribed map already gives the conclusion |  |
 | open | `infra_14_3_st_init_assign` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): This gives systems with the same piece sizes and maximum below κ |  |
-| blocked | `infra_14_3_st_initial` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): The induction hypothesis at that maximum supplies f_0 | `infra_14_3_st_cubes`, `infra_14_3_st_init_assign`, `infra_14_3_st_restrict` |
+| blocked | `infra_14_3_st_initial` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): The induction hypothesis at that maximum supplies f_0 | `infra_14_3_st_cubes`, `infra_14_3_st_init_assign` |
 | open | `infra_14_3_st_layer_bdry` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): Prescribe the boundary maps of these enlarged shapes by f_i on the entire old cube and by the given h_t on every enlarged proper face of the new cube |  |
 | open | `infra_14_3_st_limit` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): At a nonzero limit i < δ, take componentwise unions, and put f_i = ⋃_{j<i} f_j |  |
-| open | `infra_14_3_st_restrict` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): whose proper-face maps are the restrictions of the given prescription |  |
-| blocked | `infra_14_3_st_succ` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): Suppose U_i± and f_i are given | `infra_14_3_st_ext_assign`, `infra_14_3_st_full`, `infra_14_3_st_glue`, `infra_14_3_st_layer_bdry`, `infra_14_3_st_restrict`, `infra_14_3_st_succ_cubes`, `infra_14_3_st_upclosed` |
+| done | `infra_14_3_st_restrict` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): whose proper-face maps are the restrictions of the given prescription |  |
+| blocked | `infra_14_3_st_succ` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): Suppose U_i± and f_i are given | `infra_14_3_st_ext_assign`, `infra_14_3_st_full`, `infra_14_3_st_glue`, `infra_14_3_st_layer_bdry`, `infra_14_3_st_succ_cubes`, `infra_14_3_st_upclosed` |
 | open | `infra_14_3_st_succ_cubes` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): Apply the extension part of Lemma 14.2 |  |
 | open | `infra_14_3_st_upclosed` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): The set Q is upward closed |  |
 | provisional | `infra_14_3_step` | infra | Thm 14.3 cardinal step | `infra_14_3_st_chain`, `infra_14_3_st_final` |
