@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T15:50:08Z",
+ "updated": "2026-12-15T15:51:58Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 10,
- "doneCount": 1941,
+ "sorryCount": 9,
+ "doneCount": 1942,
  "counts": {
-  "open": 8,
+  "open": 7,
   "blocked": 2,
   "provisional": 34,
-  "done": 1941,
+  "done": 1942,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 8,
+  "open": 7,
   "blocked": 2,
   "provisional": 25,
-  "done": 1745,
+  "done": 1746,
   "idk": 0
  },
  "legend": {
@@ -45,15 +45,15 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_2_fw_ident",
+   "id": "infra_12_2_id_back",
    "from": "open",
-   "to": "provisional"
+   "to": "done"
   }
  ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 2,
+   "T2": 1,
    "T3": 3,
    "T4": 3,
    "T5": 0
@@ -17326,7 +17326,6 @@
    ],
    "blockers": [
     "infra_12_2_id_agree",
-    "infra_12_2_id_back",
     "infra_12_2_id_bridge",
     "infra_12_2_id_levels",
     "infra_12_2_id_query_in",
@@ -17621,17 +17620,16 @@
    "file": "AEC/Section12/infra_12_2_id_back.lean",
    "detail": "aec.tex 4782 \"Fix one output. For any bounded query choose another output at a test size including that query; their equality proves that the fixed output also has the prescribed value there.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 12.2 (Exact geometric boundary lifting): (i6) transfer of the prescribed value: if a second output has the placed comparison at a boundary query and the same natural diagram as the first jointly with it, the first output has the prescribed joint K-diagram there",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -77319,7 +77317,6 @@
  "frontier": [
   "infra_12_2_fw_realize",
   "infra_12_2_id_agree",
-  "infra_12_2_id_back",
   "infra_12_2_id_bridge",
   "infra_12_2_id_levels",
   "infra_12_2_id_query_in",

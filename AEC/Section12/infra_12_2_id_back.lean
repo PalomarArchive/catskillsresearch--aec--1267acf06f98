@@ -46,7 +46,14 @@ theorem infra_12_2_id_back {K : AbstractElementaryClass.{u}} [CategoricalUnbound
     SD.same hσ (X.inK Finset.univ) (orderPresentation_obj_mem Tm.E J₁) hX hJ
       (Sum.elim x (fun i => X.le (Finset.subset_univ _) (occ i).2))
       (fun k => Tm.E.realize (Sum.elim z₁ (fun i => SupportTerm.along incl₁ (rq i)) k)) := by
-  sorry
+  have hJJ : Model.card (Tm.E.obj (d.Vertex Finset.univ)) ≤ Model.card (Tm.E.obj J₂) :=
+    Cardinal.mk_le_of_injective (Tm.E.map incl₂).injective
+  have hJ₂ : SD.t σ ≤ Model.card (Tm.E.obj J₂) := hX.trans (hXJ.trans hJJ)
+  have hM₁ := orderPresentation_obj_mem Tm.E J₁
+  have hM₂ := orderPresentation_obj_mem Tm.E J₂
+  have S2 := h₂ occ rq hrq hγ hlt σ hσ hσinf hX hJ₂
+  have S1 := (hN σ hσinf hσ).same hσinf hJ hJ₂ hM₁ hM₂
+  exact SD.trans hσ (X.inK _) hM₂ hM₁ hX hJ₂ hJ _ _ _ S2 (SD.symm hσ hM₁ hM₂ hJ hJ₂ _ _ S1)
 
 end
 end AEC
