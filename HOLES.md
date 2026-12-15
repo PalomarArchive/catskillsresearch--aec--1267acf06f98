@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-15T07:42:40Z\
-**`sorry` tokens in `AEC/`:** 10 · 6 open · 4 blocked · 0 idk · 1861 done + 32 provisional · 1903 nodes.
+**Updated:** 2026-12-15T07:44:13Z\
+**`sorry` tokens in `AEC/`:** 9 · 5 open · 4 blocked · 0 idk · 1862 done + 32 provisional · 1903 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,14 +18,12 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_11_9_sc_back` | blocked | open |
-| `infra_11_9_sc_forth` | open | done |
+| `infra_11_9_sc_back` | open | done |
 
 ## Open now
 
 | Node | Kind | Label | File | Start here | Blocked by |
 |---|---|---|---|---|---|
-| `infra_11_9_sc_back` | infra | Theorem 11.9 (Classification with prescribed basis maps): a back step: the forth step with the two targets interchanged | `AEC/Section11/infra_11_9_sc_back.lean` |  |  |
 | `infra_11_9_sc_root_iso` | infra | Theorem 11.9 (Classification with prescribed basis maps): the root isomorphism behind "In particular G_L is categorical": two pointed systems uniform at an eligible level have root models isomorphic over the indicated copy of M_0 | `AEC/Section11/infra_11_9_sc_root_iso.lean` |  |  |
 | `infra_11_9_sc_union` | infra | Theorem 11.9 (Classification with prescribed basis maps): the union of the coherent isomorphisms of an exhausting chain of stages is a system isomorphism over X realizing the prescribed bijections | `AEC/Section11/infra_11_9_sc_union.lean` |  |  |
 | `infra_12_2_step` | infra | Thm 12.2 one shape | `AEC/Section12/infra_12_2_step.lean` | State the boundary-diagram and inside-target extension substeps separately; start with the exact occurrence-tagged boundary invariant. |  |
@@ -2108,9 +2106,9 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_9_first_step` | infra | Theorem 11.9 first assertion at the next axis |  |
 | done | `infra_11_9_first_zero` | infra | Theorem 11.9 first assertion, no axes |  |
 | provisional | `infra_11_9_remaining` | infra | infra_11_9_remaining: remaining hole upstream of infra_11_9_assemble | `infra_11_9_second` |
-| open | `infra_11_9_sc_back` | infra | Theorem 11.9 (Classification with prescribed basis maps): a back step: the forth step with the two targets interchanged |  |
+| done | `infra_11_9_sc_back` | infra | Theorem 11.9 (Classification with prescribed basis maps): a back step: the forth step with the two targets interchanged |  |
 | done | `infra_11_9_sc_categorical` | infra | Theorem 11.9 (Classification with prescribed basis maps): the first assertion with a root isomorphism gives categoricity of G_L at the level |  |
-| blocked | `infra_11_9_sc_core` | infra | Theorem 11.9 (Classification with prescribed basis maps): the back-and-forth: alternating forth and back steps along the two exhaustions, then the union | `infra_11_9_sc_back`, `infra_11_9_sc_union` |
+| blocked | `infra_11_9_sc_core` | infra | Theorem 11.9 (Classification with prescribed basis maps): the back-and-forth: alternating forth and back steps along the two exhaustions, then the union | `infra_11_9_sc_union` |
 | done | `infra_11_9_sc_exhaust` | infra | Theorem 11.9 (Classification with prescribed basis maps): countable exhaustion of a target by bounded lists |  |
 | done | `infra_11_9_sc_forth` | infra | Theorem 11.9 (Classification with prescribed basis maps): a forth step: the next bounded list of the first target is taken into a larger stage |  |
 | done | `infra_11_9_sc_init` | infra | Theorem 11.9 (Classification with prescribed basis maps): the initial stage: X itself, with the identity |  |

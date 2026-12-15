@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T07:42:40Z",
+ "updated": "2026-12-15T07:44:13Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 10,
- "doneCount": 1861,
+ "sorryCount": 9,
+ "doneCount": 1862,
  "counts": {
-  "open": 6,
+  "open": 5,
   "blocked": 4,
   "provisional": 32,
-  "done": 1861,
+  "done": 1862,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 6,
+  "open": 5,
   "blocked": 4,
   "provisional": 22,
-  "done": 1666,
+  "done": 1667,
   "idk": 0
  },
  "legend": {
@@ -46,11 +46,6 @@
  "statusChanges": [
   {
    "id": "infra_11_9_sc_back",
-   "from": "blocked",
-   "to": "open"
-  },
-  {
-   "id": "infra_11_9_sc_forth",
    "from": "open",
    "to": "done"
   }
@@ -59,7 +54,7 @@
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 1,
+   "T3": 0,
    "T4": 4,
    "T5": 1
   },
@@ -15631,17 +15626,16 @@
    "file": "AEC/Section11/infra_11_9_sc_back.lean",
    "detail": "aec.tex 4494 \"A back step applies the same construction with the roles interchanged.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 11.9 (Classification with prescribed basis maps): a back step: the forth step with the two targets interchanged",
    "sectionTitle": "Section 11",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -15731,7 +15725,6 @@
     "infra_11_9_sc_union"
    ],
    "blockers": [
-    "infra_11_9_sc_back",
     "infra_11_9_sc_union"
    ],
    "difficulty": {
@@ -73685,7 +73678,6 @@
   }
  ],
  "frontier": [
-  "infra_11_9_sc_back",
   "infra_11_9_sc_union"
  ],
  "columnCount": 4
