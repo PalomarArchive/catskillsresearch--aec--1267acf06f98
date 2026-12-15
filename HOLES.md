@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-15T04:46:13Z\
-**`sorry` tokens in `AEC/`:** 14 · 9 open · 11 blocked · 0 idk · 1799 done + 42 provisional · 1861 nodes.
+**Updated:** 2026-12-15T04:47:27Z\
+**`sorry` tokens in `AEC/`:** 13 · 8 open · 11 blocked · 0 idk · 1800 done + 42 provisional · 1861 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,14 +18,13 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_11_11_pp_step` | open | blocked |
+| `infra_11_11_pp_fresh_extend` | open | done |
 
 ## Open now
 
 | Node | Kind | Label | File | Start here | Blocked by |
 |---|---|---|---|---|---|
 | `infra_11_11_free_lift` | infra | Claim 11.11 free lift | `AEC/Section11/infra_11_11_free_lift.lean` | Translate failure of freshness into a rank bound and isolate the contradiction with the fresh singleton. |  |
-| `infra_11_11_pp_fresh_extend` | infra | Claim 11.11: stacked pieces keep the extended tuple jointly fresh over X | `AEC/Section11/infra_11_11_pp_fresh_extend.lean` |  |  |
 | `infra_11_11_pp_lift` | infra | Claim 11.11: tied free lift of the next fresh singleton is a fresh coordinate over the preceding extension | `AEC/Section11/infra_11_11_pp_lift.lean` |  |  |
 | `infra_11_11_pp_prod_extend` | infra | Claim 11.11: one more factor of the tied finite product | `AEC/Section11/infra_11_11_pp_prod_extend.lean` |  |  |
 | `infra_11_12_fb_product` | infra | 11.12 some a_n and d have product over X (G_L) | `AEC/Section11/infra_11_12_fb_product.lean` | Extract the witnessing chain and isolate a stage where a_n and d have the required product over X. |  |
@@ -521,19 +520,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
-| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
-| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
-| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
-| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
-| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
-| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
-| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
-| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
-
-### Section 7
-
-| Status | Node | Kind | Label | Blocked by |
-|---|---|---|---|---|
 | done | `PlacementRel.compact_designated_agreement` | goal | Designated agreement for compact placements |  |
 | done | `audit_7_12_vacuous` | audit | Audit: lemma_7_12 vacuous (empty chain) |  |
 | done | `fid_72_mixed_sentence` | fid | fid_72_mixed_sentence |  |
@@ -948,6 +934,19 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `proposition_7_8` | goal | Prop 7.8 |  |
 | done | `theorem_7_13` | goal | Thm 7.13 |  |
 | done | `theorem_7_9` | goal | Thm 7.9 |  |
+
+### Section 7
+
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
+| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
+| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
+| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
+| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
+| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
+| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
+| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
+| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
 
 ### Section 8
 
@@ -2001,11 +2000,11 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_11_fresh_one` | infra | Claim 11.11 fresh singleton type unique |  |
 | done | `infra_11_11_fresh_pi` | infra | Claim 11.11 fresh list product-independent |  |
 | blocked | `infra_11_11_pp_chain` | infra | Claim 11.11: the product chain by induction on k | `infra_11_11_pp_step` |
-| open | `infra_11_11_pp_fresh_extend` | infra | Claim 11.11: stacked pieces keep the extended tuple jointly fresh over X |  |
+| done | `infra_11_11_pp_fresh_extend` | infra | Claim 11.11: stacked pieces keep the extended tuple jointly fresh over X |  |
 | done | `infra_11_11_pp_levels` | infra | Claim 11.11: refine levels so Theorem 6.10 tied free lifts exist (same level) |  |
 | open | `infra_11_11_pp_lift` | infra | Claim 11.11: tied free lift of the next fresh singleton is a fresh coordinate over the preceding extension |  |
 | open | `infra_11_11_pp_prod_extend` | infra | Claim 11.11: one more factor of the tied finite product |  |
-| blocked | `infra_11_11_pp_step` | infra | Claim 11.11: one free-lift link of the product chain | `infra_11_11_pp_fresh_extend`, `infra_11_11_pp_lift`, `infra_11_11_pp_prod_extend` |
+| blocked | `infra_11_11_pp_step` | infra | Claim 11.11: one free-lift link of the product chain | `infra_11_11_pp_lift`, `infra_11_11_pp_prod_extend` |
 | done | `infra_11_11_pp_transfer` | infra | Claim 11.11: two jointly fresh k-tuples with the same labels have one type (Claim 11.10) |  |
 | provisional | `infra_11_11_product` | infra | Claim 11.11 finite product | `infra_11_11_product_pos` |
 | blocked | `infra_11_11_product_pos` | infra | 11.11 a nonempty fresh tuple is a product | `infra_11_11_pp_chain` |

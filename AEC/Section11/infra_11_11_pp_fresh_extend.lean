@@ -34,7 +34,51 @@ theorem infra_11_11_pp_fresh_extend {K : AbstractElementaryClass.{u}} {n : ℕ}
     JointlyFreshIndexed gc labs hlabs
       (Fin.lastCases (motive := fun i => (V'.vertex (labs i)).carrier) d
         (fun i => kg.onVertex (labs i.castSucc) (c i))) := by
-  sorry
+  obtain ⟨⟨C, hC1, hC2, hC3⟩, hcinj⟩ := hc
+  obtain ⟨⟨C', hD1, hD2, hD3⟩, -⟩ := hd
+  have h1 : IsPieceExtension g C := fun s hs => ⟨hC1 s hs, hC2 s hs⟩
+  have h2 : IsPieceExtension kg C' := fun s hs => ⟨hD1 s hs, hD2 s hs⟩
+  obtain ⟨hst, hdisj⟩ := infra_11_10_tb_fresh_stack g kg gc hgc C C' h1 h2
+  -- membership travels along an equality of sigma pairs
+  have key : ∀ {p q : Σ t : Finset (Fin n), (V'.vertex t).carrier} (_h : p = q)
+      (P : ∀ t, Set ((V'.vertex t).carrier)), p.2 ∈ P p.1 → q.2 ∈ P q.1 := by
+    intro p q h P hp; subst h; exact hp
+  have key2 : ∀ (p q : Σ t : Finset (Fin n), (V.vertex t).carrier),
+      (⟨p.1, kg.onVertex p.1 p.2⟩ : Σ t : Finset (Fin n), (V'.vertex t).carrier) =
+        ⟨q.1, kg.onVertex q.1 q.2⟩ → p = q := by
+    rintro ⟨a, x⟩ ⟨b, y⟩ h
+    obtain ⟨rfl, h2⟩ := Sigma.mk.inj_iff.mp h
+    rw [heq_iff_eq] at h2
+    exact Sigma.ext rfl (heq_of_eq ((kg.onVertex _).injective h2))
+  have hlast : ∀ j : Fin k,
+      (⟨labs (Fin.last k), d⟩ : Σ t : Finset (Fin n), (V'.vertex t).carrier) ≠
+        ⟨labs j.castSucc, kg.onVertex (labs j.castSucc) (c j)⟩ := by
+    intro j h
+    have hm := key h (fun t => {x | ∃ ht : t ∈ L, x ∈ C' t ht}) ⟨hlabs _, hD3 PUnit.unit⟩
+    obtain ⟨ht, hx⟩ := hm
+    exact Set.disjoint_left.mp (hdisj _ ht) ⟨c j, hC3 j, rfl⟩ hx
+  refine ⟨⟨fun s hs => kg.onVertex s '' C s hs ∪ C' s hs, fun s hs => (hst s hs).1,
+    fun s hs => (hst s hs).2, ?_⟩, ?_⟩
+  · intro i
+    induction i using Fin.lastCases with
+    | last => simp only [Fin.lastCases_last]; exact Or.inr (hD3 PUnit.unit)
+    | cast j => simp only [Fin.lastCases_castSucc]; exact Or.inl ⟨c j, hC3 j, rfl⟩
+  · intro i j h
+    induction i using Fin.lastCases with
+    | last =>
+      induction j using Fin.lastCases with
+      | last => rfl
+      | cast j =>
+        simp only [Fin.lastCases_last, Fin.lastCases_castSucc] at h
+        exact absurd h (hlast j)
+    | cast i =>
+      induction j using Fin.lastCases with
+      | last =>
+        simp only [Fin.lastCases_last, Fin.lastCases_castSucc] at h
+        exact absurd h.symm (hlast i)
+      | cast j =>
+        simp only [Fin.lastCases_castSucc] at h
+        exact congrArg Fin.castSucc (hcinj (key2 ⟨_, c i⟩ ⟨_, c j⟩ h))
 
 end
 end AEC

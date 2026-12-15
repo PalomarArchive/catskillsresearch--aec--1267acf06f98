@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T04:46:13Z",
+ "updated": "2026-12-15T04:47:27Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 14,
- "doneCount": 1799,
+ "sorryCount": 13,
+ "doneCount": 1800,
  "counts": {
-  "open": 9,
+  "open": 8,
   "blocked": 11,
   "provisional": 42,
-  "done": 1799,
+  "done": 1800,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 9,
+  "open": 8,
   "blocked": 11,
   "provisional": 29,
-  "done": 1607,
+  "done": 1608,
   "idk": 0
  },
  "legend": {
@@ -45,9 +45,9 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_11_pp_step",
+   "id": "infra_11_11_pp_fresh_extend",
    "from": "open",
-   "to": "blocked"
+   "to": "done"
   }
  ],
  "difficultyCounts": {
@@ -11858,7 +11858,7 @@
    "label": "Claim 11.11: stacked pieces keep the extended tuple jointly fresh over X",
    "section": 11,
    "file": "AEC/Section11/infra_11_11_pp_fresh_extend.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4462 'Extending pieces along the chain makes the whole tuple jointly fresh over X.' tb_fresh_stack.",
    "path": "main",
@@ -11877,7 +11877,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -11975,7 +11974,7 @@
    "file": "AEC/Section11/infra_11_11_pp_step.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_11_11_pp_fresh_extend, infra_11_11_pp_lift, infra_11_11_pp_prod_extend. aec.tex 4462 'Realize a finite product successively by free lifts along a chain of extensions. The assertion just proved puts each new coordinate in a complementary piece over the preceding system.'",
+   "detail": "aec.tex 4462 'Realize a finite product successively by free lifts along a chain of extensions. The assertion just proved puts each new coordinate in a complementary piece over the preceding system.'",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -11985,7 +11984,6 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_11_11_pp_fresh_extend",
     "infra_11_11_pp_lift",
     "infra_11_11_pp_prod_extend"
    ],
@@ -71906,7 +71904,6 @@
   }
  ],
  "frontier": [
-  "infra_11_11_pp_fresh_extend",
   "infra_11_11_pp_lift",
   "infra_11_11_pp_prod_extend"
  ],
