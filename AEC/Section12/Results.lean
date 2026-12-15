@@ -58,7 +58,7 @@ theorem infra_12_3_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnboun
         ∀ {α : Type u} (occ : α → Σ s : {s : Finset (Fin n) // s ≠ Finset.univ},
             (X.vertex s.1).carrier),
           #α < μ →
-          ∀ (σ : Cardinal.{u}) (hσ : #α ≤ σ)
+          ∀ (σ : Cardinal.{u}) (hσ : #α ≤ σ) (hσinf : aleph0 ≤ σ)
             (hX : SD.t σ ≤ Model.card (X.vertex Finset.univ))
             (hY : SD.t σ ≤ Model.card (Y.vertex Finset.univ)),
             SD.same hσ (X.inK Finset.univ) (Y.inK Finset.univ) hX hY
@@ -69,6 +69,10 @@ theorem infra_12_3_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnboun
 allowed shapes on fewer than `n` axes. At a sufficiently closed uniform level, a prescribed
 boundary isomorphism between two `n`-axis systems preserves the bounded `K`-diagram of every
 occurrence-tagged boundary list, computed in the top models.
+
+**Restated (Dec 15, INTERPRETATION):** the diagram bound σ is infinite (`hσinf`): aec.tex 1745
+(Proposition 4.2) "t(σ) > ℓ + σ a categoricity cardinal for every infinite σ"; 4696 "Choose an
+infinite cardinal σ < µ bounding the lengths of the lists."
 
 **Statement (restated, honest form, open):** systems are pointed for `D`, `h` is pointed, the
 level is in an unbounded class `T`, and the inductive hypothesis (exact lifting on fewer axes,
@@ -86,7 +90,7 @@ theorem lemma_12_3 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
         ∀ {α : Type u} (occ : α → Σ s : {s : Finset (Fin n) // s ≠ Finset.univ},
             (X.vertex s.1).carrier),
           #α < μ →
-          ∀ (σ : Cardinal.{u}) (hσ : #α ≤ σ)
+          ∀ (σ : Cardinal.{u}) (hσ : #α ≤ σ) (hσinf : aleph0 ≤ σ)
             (hX : SD.t σ ≤ Model.card (X.vertex Finset.univ))
             (hY : SD.t σ ≤ Model.card (Y.vertex Finset.univ)),
             SD.same hσ (X.inK Finset.univ) (Y.inK Finset.univ) hX hY

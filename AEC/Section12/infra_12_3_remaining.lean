@@ -6,6 +6,7 @@ public import AEC.Section12.infra_12_3_above
 # Hole tip `infra_12_3_remaining`
 
 The cardinals above the joint-comparison threshold are an unbounded class.
+- note: INTERPRETATION (Dec 15, restating an over-strong statement): the bound σ of the compared diagram is infinite (`hσinf : aleph0 ≤ σ`); aec.tex 1745 (Proposition 4.2) "t(σ) > ℓ + σ a categoricity cardinal for every infinite σ" (bounded diagrams are defined for infinite bounds only) and 4696 "Choose an infinite cardinal σ < µ bounding the lengths of the lists."
 -/
 
 @[expose] public section
@@ -31,7 +32,7 @@ theorem infra_12_3_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbou
         ∀ {α : Type u} (occ : α → Σ s : {s : Finset (Fin n) // s ≠ Finset.univ},
             (X.vertex s.1).carrier),
           #α < μ →
-          ∀ (σ : Cardinal.{u}) (hσ : #α ≤ σ)
+          ∀ (σ : Cardinal.{u}) (hσ : #α ≤ σ) (hσinf : aleph0 ≤ σ)
             (hX : SD.t σ ≤ Model.card (X.vertex Finset.univ))
             (hY : SD.t σ ≤ Model.card (Y.vertex Finset.univ)),
             SD.same hσ (X.inK Finset.univ) (Y.inK Finset.univ) hX hY

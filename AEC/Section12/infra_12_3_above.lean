@@ -11,6 +11,7 @@ public import AEC.Section12.infra_12_3_active
 - step: Assume exact geometric boundary lifting for all allowed shapes on fewer than n axes.
 - excerpt: Assume exact geometric boundary lifting for all allowed shapes on fewer than n axes. At a sufficiently closed uniform level, a prescribed boundary isomorphism between two n-axis systems preserves the bounded K-diagram of every occurrence-tagged boundary list, computed in the respective top models.
 - note: REPAIR OF STUB DECOMPOSITION (Dec 15): assembled by cases on the top label (aec.tex 4680 "If the top label is inactive ... We may assume the top label is active.") from `infra_12_3_inactive` and `infra_12_3_active`.
+- note: INTERPRETATION (Dec 15, restating an over-strong statement): the bound σ of the compared diagram is infinite (`hσinf : aleph0 ≤ σ`); aec.tex 1745 (Proposition 4.2) "t(σ) > ℓ + σ a categoricity cardinal for every infinite σ" (bounded diagrams are defined for infinite bounds only) and 4696 "Choose an infinite cardinal σ < µ bounding the lengths of the lists."
 -/
 
 @[expose] public section
@@ -36,7 +37,7 @@ theorem infra_12_3_above (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
         ∀ {α : Type u} (occ : α → Σ s : {s : Finset (Fin n) // s ≠ Finset.univ},
             (X.vertex s.1).carrier),
           #α < μ →
-          ∀ (σ : Cardinal.{u}) (hσ : #α ≤ σ)
+          ∀ (σ : Cardinal.{u}) (hσ : #α ≤ σ) (hσinf : aleph0 ≤ σ)
             (hX : SD.t σ ≤ Model.card (X.vertex Finset.univ))
             (hY : SD.t σ ≤ Model.card (Y.vertex Finset.univ)),
             SD.same hσ (X.inK Finset.univ) (Y.inK Finset.univ) hX hY
