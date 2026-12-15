@@ -35,7 +35,31 @@ theorem infra_12_3_tree_limit_bunion (K : AbstractElementaryClass.{u}) {n : ℕ}
       (b j).onFace s hs ((incZ i j h).onVertex s x) = (incW i j h).onVertex s ((b i).onFace s hs x)) :
     ∃ B : PrescribedBoundaryIso K U V, ∀ k (s : Finset (Fin n)) (hs : s ≠ Finset.univ) x,
       B.onFace s hs ((gZ k).onVertex s x) = (gW k).onVertex s ((b k).onFace s hs x) := by
-  sorry
+  classical
+  have hface : ∀ (s : Finset (Fin n)) (hs : s ≠ Finset.univ),
+      ∃ E : (U.vertex s).carrier ≃[K.τ] (V.vertex s).carrier,
+        ∀ k x, E ((gZ k).onVertex s x) = (gW k).onVertex s ((b k).onFace s hs x) := fun s hs =>
+    infra_12_3_tree_limit_face (A := fun k => (Z k).vertex s) (B := fun k => (W k).vertex s)
+      (fun i j h => (incZ i j h).onVertex s) (fun i j h => (incW i j h).onVertex s)
+      (fun k => (gZ k).onVertex s) (fun k => (gW k).onVertex s)
+      (fun i j h x => hgZ i j h s x) (fun i j h x => hgW i j h s x) (covZ s) (covW s)
+      (fun k => (b k).onFace s hs) (fun i j h x => hb i j h s hs x)
+  choose E hE using hface
+  refine ⟨{
+    onFace := E
+    onFace_strong := fun s hs => strong_of_equiv K (E s hs) (U.inK s)
+    comm := ?_ }, fun k s hs x => hE s hs k x⟩
+  intro s t hs ht hst
+  ext y
+  obtain ⟨k, x, rfl⟩ := covZ s y
+  have h1 := DFunLike.congr_fun ((gZ k).comm hst) x
+  have h2 := DFunLike.congr_fun ((b k).comm s t hs ht hst) x
+  have h3 := DFunLike.congr_fun ((gW k).comm hst) ((b k).onFace s hs x)
+  simp only [FirstOrder.Language.Embedding.comp_apply] at h1 h2 h3 ⊢
+  rw [← h1]
+  erw [hE, hE]
+  rw [← h3]
+  exact congrArg _ h2
 
 end
 end AEC

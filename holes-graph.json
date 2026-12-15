@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T13:59:06Z",
+ "updated": "2026-12-15T14:00:47Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 7,
- "doneCount": 1914,
+ "sorryCount": 6,
+ "doneCount": 1915,
  "counts": {
   "open": 3,
-  "blocked": 4,
+  "blocked": 3,
   "provisional": 37,
-  "done": 1914,
+  "done": 1915,
   "idk": 0
  },
  "goalCounts": {
@@ -19,9 +19,9 @@
  },
  "subgoalCounts": {
   "open": 3,
-  "blocked": 4,
+  "blocked": 3,
   "provisional": 28,
-  "done": 1718,
+  "done": 1719,
   "idk": 0
  },
  "legend": {
@@ -45,26 +45,26 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_3_tree_limit_bunion",
+   "id": "infra_12_3_tree_limit_branch",
    "from": "blocked",
    "to": "open"
   },
   {
-   "id": "infra_12_3_tree_limit_face",
+   "id": "infra_12_3_tree_limit_bunion",
    "from": "open",
    "to": "done"
   }
  ],
  "difficultyCounts": {
   "open": {
-   "T1": 0,
-   "T2": 1,
+   "T1": 1,
+   "T2": 0,
    "T3": 0,
    "T4": 1,
    "T5": 1
   },
   "blocked": {
-   "T1": 2,
+   "T1": 1,
    "T2": 0,
    "T3": 0,
    "T4": 2,
@@ -18376,7 +18376,7 @@
    "file": "AEC/Section12/infra_12_3_tree_limit_branch.lean",
    "detail": "aec.tex 4716 \"At a limit i ≤ ϵ, take unions along each branch and in the reference chain. The lower-dimensional working scheme has the chain and common-upper-bound properties, and these unions have size µ. The coherent boundary maps have unions which are onto the reference boundary: each previous reference vertex was already the image of the corresponding branch vertex. Thus the invariant persists.\"",
    "path": "main",
-   "status": "blocked",
+   "status": "open",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 12.3 (Joint boundary comparisons): (t2c) the union along a branch η of length ℓ: the branch worlds C_{η↾i} (i < ℓ, indexed by ℓ.ToType) with the coherent inclusions of the stage have a pointed uniform union (the chain-union property; fewer than μ levels since ℓ.card < µ)",
@@ -18394,9 +18394,7 @@
    "deps": [
     "infra_12_3_tree_limit_bunion"
    ],
-   "blockers": [
-    "infra_12_3_tree_limit_bunion"
-   ],
+   "blockers": [],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -18409,7 +18407,7 @@
     "tier": "T1",
     "tierName": "easy"
    },
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_12_3_tree_limit_bunion",
@@ -18418,17 +18416,16 @@
    "file": "AEC/Section12/infra_12_3_tree_limit_bunion.lean",
    "detail": "aec.tex 4716 \"At a limit i ≤ ϵ, take unions along each branch and in the reference chain. The lower-dimensional working scheme has the chain and common-upper-bound properties, and these unions have size µ. The coherent boundary maps have unions which are onto the reference boundary: each previous reference vertex was already the image of the corresponding branch vertex. Thus the invariant persists.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 12.3 (Joint boundary comparisons): (t2b) the union of the boundary maps: for a coherent chain of boundary isomorphisms b_k : Z_k ≅ W_k (proper faces) commuting with the inclusions, and unions U of the Z_k and V of the W_k (covered by the images), there is a prescribed boundary isomorphism U ≅ V extending every b_k (face by face from (t2a); strong as an isomorphism out of a member of K; commuting with the face inclusions because each b_k does)",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -18528,7 +18525,7 @@
     "tier": "T1",
     "tierName": "easy"
    },
-   "column": 3
+   "column": 2
   },
   {
    "id": "infra_12_3_tree_out",
@@ -19277,7 +19274,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3,
+   "column": 2,
    "startStep": "Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound."
   },
   {
@@ -19366,7 +19363,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 4,
+   "column": 3,
    "startStep": "First prove a μ-sized convex strip can avoid the old tuple supports, then state realization over the outside layout."
   },
   {
@@ -76150,7 +76147,7 @@
  ],
  "frontier": [
   "infra_12_2_succ_active",
-  "infra_12_3_tree_limit_bunion"
+  "infra_12_3_tree_limit_branch"
  ],
- "columnCount": 4
+ "columnCount": 3
 }
