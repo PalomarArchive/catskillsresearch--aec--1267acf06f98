@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T18:06:58Z",
+ "updated": "2026-12-15T18:08:27Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 10,
- "doneCount": 2002,
+ "sorryCount": 9,
+ "doneCount": 2003,
  "counts": {
-  "open": 8,
+  "open": 7,
   "blocked": 2,
   "provisional": 17,
-  "done": 2002,
+  "done": 2003,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 8,
+  "open": 7,
   "blocked": 2,
   "provisional": 12,
-  "done": 1802,
+  "done": 1803,
   "idk": 0
  },
  "legend": {
@@ -48,7 +48,7 @@
   "open": {
    "T1": 0,
    "T2": 3,
-   "T3": 3,
+   "T3": 2,
    "T4": 2,
    "T5": 0
   },
@@ -22876,8 +22876,7 @@
    "blockers": [
     "infra_14_3_st_ext_assign",
     "infra_14_3_st_glue",
-    "infra_14_3_st_layer_bdry",
-    "infra_14_3_st_succ_cubes"
+    "infra_14_3_st_layer_bdry"
    ],
    "column": 2,
    "difficulty": {
@@ -22900,17 +22899,16 @@
    "file": "AEC/Section14/infra_14_3_st_succ_cubes.lean",
    "detail": "Apply the extension part of Lemma 14.2. It produces $ U_{i+1^{±}} $ containing the old systems and the requested segments, with exactly χ new independent coordinates at every label in Q = {s ∈ L: $ κ_{s} = $ κ}, and none at the other labels.",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 14.3 (Exact lifting at every larger cardinal): Apply the extension part of Lemma 14.2",
    "sectionTitle": "Section 14",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -79169,8 +79167,7 @@
   "infra_14_3_st_ext_assign",
   "infra_14_3_st_final",
   "infra_14_3_st_glue",
-  "infra_14_3_st_layer_bdry",
-  "infra_14_3_st_succ_cubes"
+  "infra_14_3_st_layer_bdry"
  ],
  "columnCount": 3
 }

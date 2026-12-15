@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-15T18:06:58Z\
-**`sorry` tokens in `AEC/`:** 10 · 8 open · 2 blocked · 0 idk · 2002 done + 17 provisional · 2029 nodes.
+**Updated:** 2026-12-15T18:08:27Z\
+**`sorry` tokens in `AEC/`:** 9 · 7 open · 2 blocked · 0 idk · 2003 done + 17 provisional · 2029 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -29,7 +29,6 @@ _None._
 | `infra_14_3_st_glue` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): Add a new last axis k. Regard U_i± → U_{i+1}± as the two layers of systems with active labels L' | `AEC/Section14/infra_14_3_st_glue.lean` |  |  |
 | `infra_14_3_st_layer_bdry` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): Prescribe the boundary maps of these enlarged shapes by f_i on the entire old cube and by the given h_t on every enlarged proper face of the new cube | `AEC/Section14/infra_14_3_st_layer_bdry.lean` |  |  |
 | `infra_14_3_st_limit` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): At a nonzero limit i < δ, take componentwise unions, and put f_i = ⋃_{j<i} f_j | `AEC/Section14/infra_14_3_st_limit.lean` |  |  |
-| `infra_14_3_st_succ_cubes` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): Apply the extension part of Lemma 14.2 | `AEC/Section14/infra_14_3_st_succ_cubes.lean` |  |  |
 
 ## Blocked (IDK)
 
@@ -2327,8 +2326,8 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | open | `infra_14_3_st_layer_bdry` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): Prescribe the boundary maps of these enlarged shapes by f_i on the entire old cube and by the given h_t on every enlarged proper face of the new cube |  |
 | open | `infra_14_3_st_limit` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): At a nonzero limit i < δ, take componentwise unions, and put f_i = ⋃_{j<i} f_j |  |
 | done | `infra_14_3_st_restrict` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): whose proper-face maps are the restrictions of the given prescription |  |
-| blocked | `infra_14_3_st_succ` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): Suppose U_i± and f_i are given | `infra_14_3_st_ext_assign`, `infra_14_3_st_glue`, `infra_14_3_st_layer_bdry`, `infra_14_3_st_succ_cubes` |
-| open | `infra_14_3_st_succ_cubes` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): Apply the extension part of Lemma 14.2 |  |
+| blocked | `infra_14_3_st_succ` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): Suppose U_i± and f_i are given | `infra_14_3_st_ext_assign`, `infra_14_3_st_glue`, `infra_14_3_st_layer_bdry` |
+| done | `infra_14_3_st_succ_cubes` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): Apply the extension part of Lemma 14.2 |  |
 | done | `infra_14_3_st_upclosed` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): The set Q is upward closed |  |
 | provisional | `infra_14_3_step` | infra | Thm 14.3 cardinal step | `infra_14_3_st_chain`, `infra_14_3_st_final` |
 | provisional | `infra_14_4_assemble` | infra | corollary_14_4 assemble | `infra_14_4_remaining`, `theorem_14_3` |

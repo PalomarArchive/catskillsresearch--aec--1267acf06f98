@@ -1,6 +1,7 @@
 module
 
 public import AEC.Section14.LiftStage
+public import AEC.Section14.infra_14_2_subcubes
 
 /-!
 - result: Theorem 14.3 (Exact lifting at every larger cardinal)
@@ -67,7 +68,66 @@ theorem infra_14_3_st_succ_cubes (K : AbstractElementaryClass.{u}) [CategoricalU
         (∀ t, (C.intoY.onVertex t).comp (keepY.onVertex t) = S.intoY.onVertex t)) ∧
       ∀ s (hs : s ∈ L), A.kappa s = κ →
         #↥(C.imgX s hs \ S.imgX s hs) = χ ∧ #↥(C.imgY s hs \ S.imgY s hs) = χ := by
-  sorry
+  classical
+  have hχ0 : aleph0 ≤ χ := hγ.trans hχ
+  let rX : ∀ t : Finset (Fin n), Set (X.vertex t).carrier :=
+    fun t => reqX t ∪ Set.range (S.intoX.onVertex t)
+  let rY : ∀ t : Finset (Fin n), Set (Y.vertex t).carrier :=
+    fun t => reqY t ∪ Set.range (S.intoY.onVertex t)
+  have hreqXt : ∀ t, #(reqX t) ≤ χ := fun t =>
+    (mk_le_of_injective (f := fun x : reqX t => (⟨t, x⟩ : Σ t, {x // x ∈ reqX t}))
+      (fun a b hab => by simpa using hab)).trans hreqX
+  have hreqYt : ∀ t, #(reqY t) ≤ χ := fun t =>
+    (mk_le_of_injective (f := fun x : reqY t => (⟨t, x⟩ : Σ t, {x // x ∈ reqY t}))
+      (fun a b hab => by simpa using hab)).trans hreqY
+  have hrX : #(Σ t, {x // x ∈ rX t}) ≤ χ :=
+    su_card_sigma (fun t => rX t) hχ0 (fun t => su_card_union hχ0 (hreqXt t)
+      (mk_range_le.trans (by simpa [Model.card] using holdX t)))
+  have hrY : #(Σ t, {y // y ∈ rY t}) ≤ χ :=
+    su_card_sigma (fun t => rY t) hχ0 (fun t => su_card_union hχ0 (hreqYt t)
+      (mk_range_le.trans (by simpa [Model.card] using holdY t)))
+  obtain ⟨UX, UY, PUX, PUY, intoX, intoY, hexact, hcards, hptX, hptY, -, -, hreqXc, hreqYc,
+      hretX, hretY, hpieces, hfaceR, hold⟩ :=
+    infra_14_2_subcubes K D hD γ χ κ A X Y PX PY h hpt hassign htop hγ hls0 hγ0 hγΔ hγbasis hχ hχκ
+      hmax hreach hsmall HX HY hcard hspanX hspanY hbasX hbasY hface rX rY hrX hrY
+  obtain ⟨keepX, keepY, hkX, hkY, hcX, hcY, hfresh⟩ :=
+    hold S.UX S.UY S.PUX S.PUY S.intoX S.intoY S.ptX S.ptY holdX holdY
+      (fun s hs => (S.pieceX s hs).trans_subset Set.inter_subset_left)
+      (fun s hs => (S.pieceY s hs).trans_subset Set.inter_subset_left)
+      (fun t x hx => Or.inr hx) (fun t y hy => Or.inr hy)
+  let C : LiftCube D PX PY h HX HY A κ :=
+    { UX := UX, UY := UY, PUX := PUX, PUY := PUY, intoX := intoX, intoY := intoY,
+      ptX := hptX, ptY := hptY,
+      pieceX := fun s hs => (hexact s hs).1, pieceY := fun s hs => (hexact s hs).2,
+      retainX := hretX, retainY := hretY,
+      retainPieceX := fun s hs hk => ((hpieces s hs).2.2.1 hk).1,
+      retainPieceY := fun s hs hk => ((hpieces s hs).2.2.1 hk).2,
+      face := hfaceR, rho := χ, rho_ge := hχ, rho_lt := hχκ,
+      growX := fun s hs hk => ((hpieces s hs).2.2.2 hk).1,
+      growY := fun s hs hk => ((hpieces s hs).2.2.2 hk).2,
+      smallX := fun t => (hcards t).1.trans_lt hχκ,
+      smallY := fun t => (hcards t).2.trans_lt hχκ }
+  refine ⟨C, rfl, hcards, fun t x hx => hreqXc t x (Or.inl hx), fun t y hy => hreqYc t y (Or.inl hy),
+    ⟨keepX, keepY, hkX, hkY, hcX, hcY⟩, ?_⟩
+  intro s hs hk
+  obtain ⟨FX, FY, hFX, hFY, hFXs, hFYs, hFXd, hFYd⟩ := hfresh s hs hk
+  have imgXc : #(C.imgX s hs) = χ := by
+    show #(intoX.onVertex s '' UX.piece s hs) = χ
+    rw [mk_image_eq (intoX.onVertex s).injective]; exact ((hpieces s hs).2.2.2 hk).1
+  have imgYc : #(C.imgY s hs) = χ := by
+    show #(intoY.onVertex s '' UY.piece s hs) = χ
+    rw [mk_image_eq (intoY.onVertex s).injective]; exact ((hpieces s hs).2.2.2 hk).2
+  constructor
+  · refine le_antisymm ((mk_le_mk_of_subset Set.sdiff_subset).trans imgXc.le) ?_
+    rw [← hFX]
+    refine mk_le_mk_of_subset fun a ha => ⟨hFXs ha, ?_⟩
+    rintro ⟨b, -, hb⟩
+    exact hFXd a ha b hb
+  · refine le_antisymm ((mk_le_mk_of_subset Set.sdiff_subset).trans imgYc.le) ?_
+    rw [← hFY]
+    refine mk_le_mk_of_subset fun a ha => ⟨hFYs ha, ?_⟩
+    rintro ⟨b, -, hb⟩
+    exact hFYd a ha b hb
 
 end
 end AEC
