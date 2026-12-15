@@ -68,7 +68,56 @@ theorem infra_14_3_st_ch_limit (K : AbstractElementaryClass.{u}) [CategoricalUnb
     (hρ : ∀ x s, s ∈ L → A.kappa s < κ → A.kappa s ≤ (c x).rho)
     (hunif : ∀ x, LiftStage.UniformOver (fun y : {y // y < x} => c y.1) (c x)) :
     ∃ b : LiftStage D PX PY h HX HY A κ, b.ChainStep c (fun _ => ∅) (fun _ => ∅) := by
-  sorry
+  classical
+  have hκ0 : ℵ₀ ≤ κ := hγ.trans hκ.le
+  obtain ⟨s0, hs0, hk0⟩ := hreach
+  obtain ⟨i0⟩ := (inferInstance : Nonempty ι)
+  have hU : ∀ {α : Type u} (f : ι → Set α) (i : ι),
+      ⋃ y : {y // y < i}, f y.1 = ⋃ (j) (_ : j < i), f j := by
+    intro α f i
+    ext z
+    simp only [Set.mem_iUnion, Subtype.exists, exists_prop]
+  have hincX : ∀ s (hs : s ∈ L), A.kappa s = κ → ∀ i,
+      #↥((c i).imgX s hs \ ⋃ (j) (_ : j < i), (c j).imgX s hs) =
+        #↥((c i).imgX s0 hs0 \ ⋃ (j) (_ : j < i), (c j).imgX s0 hs0) := by
+    intro s hs hk i
+    have := (hunif i s hs s0 hs0 hk hk0).1
+    rw [hU (fun j => (c j).imgX s hs) i, hU (fun j => (c j).imgX s0 hs0) i] at this
+    exact this
+  have hincY : ∀ s (hs : s ∈ L), A.kappa s = κ → ∀ i,
+      #↥((c i).imgY s hs \ ⋃ (j) (_ : j < i), (c j).imgY s hs) =
+        #↥((c i).imgX s0 hs0 \ ⋃ (j) (_ : j < i), (c j).imgX s0 hs0) := by
+    intro s hs hk i
+    have := (hunif i s hs s0 hs0 hk hk0).2
+    rw [hU (fun j => (c j).imgY s hs) i, hU (fun j => (c j).imgX s hs) i] at this
+    exact this.trans (hincX s hs hk i)
+  let ρ := #↥(⋃ i, (c i).imgX s0 hs0)
+  have himg : ∀ i, #↥((c i).imgX s0 hs0) = (c i).rho := fun i =>
+    (Cardinal.mk_image_eq ((c i).intoX.onVertex s0).injective).trans ((c i).growX s0 hs0 hk0)
+  have hρi : ∀ i, (c i).rho ≤ ρ := fun i =>
+    (himg i).symm.le.trans (mk_le_mk_of_subset (Set.subset_iUnion (fun j => (c j).imgX s0 hs0) i))
+  have hργ : γ ≤ ρ := (c i0).rho_ge.trans (hρi i0)
+  have hρκ : ρ < κ := (mk_iUnion_le_sum_mk.trans_lt
+    (infra_14_3_st_card_cof hκ0 hι _ fun i => (himg i).trans_lt (c i).rho_lt))
+  have hgrow : ∀ s (hs : s ∈ L), A.kappa s = κ →
+      #↥(⋃ i, (c i).imgX s hs) = ρ ∧ #↥(⋃ i, (c i).imgY s hs) = ρ := fun s hs hk =>
+    ⟨infra_14_3_st_card_incr _ _ (hincX s hs hk), infra_14_3_st_card_incr _ _ (hincY s hs hk)⟩
+  have hvert : ∀ t, #↥(⋃ i, Set.range ((c i).intoX.onVertex t)) < κ ∧
+      #↥(⋃ i, Set.range ((c i).intoY.onVertex t)) < κ := fun t =>
+    ⟨mk_iUnion_le_sum_mk.trans_lt (infra_14_3_st_card_cof hκ0 hι _ fun i =>
+        (Cardinal.mk_range_eq _ ((c i).intoX.onVertex t).injective).trans_lt ((c i).smallX t)),
+      mk_iUnion_le_sum_mk.trans_lt (infra_14_3_st_card_cof hκ0 hι _ fun i =>
+        (Cardinal.mk_range_eq _ ((c i).intoY.onVertex t).injective).trans_lt ((c i).smallY t))⟩
+  obtain ⟨T, hle, -, -, hTρ, hTimg⟩ := infra_14_3_st_limit K D hD hγ hls0 hγ0 hγΔ hγbasis hκ
+    hL A X Y PX PY hassign hmax ⟨s0, hs0, hk0⟩ h hpt htop HX HY hcard hspanX hspanY hbasX hbasY
+    hface ι c hmono ρ hργ hρκ hgrow hvert
+  refine ⟨T, hle, fun _ _ hx => absurd hx (Set.notMem_empty _),
+    fun _ _ hy => absurd hy (Set.notMem_empty _),
+    fun s hs hk => (hρ i0 s hs hk).trans ((hρi i0).trans hTρ.symm.le), ?_⟩
+  intro s hs s' hs' hk hk'
+  rw [(hTimg s hs).1, (hTimg s' hs').1, (hTimg s hs).2]
+  simp only [sdiff_self, Set.bot_eq_empty]
+  exact ⟨by simp, by simp⟩
 
 end
 end AEC

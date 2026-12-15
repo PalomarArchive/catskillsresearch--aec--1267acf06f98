@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-15T19:02:54Z\
-**`sorry` tokens in `AEC/`:** 2 · 2 open · 0 blocked · 0 idk · 2022 done + 18 provisional · 2042 nodes.
+**Updated:** 2026-12-15T19:04:59Z\
+**`sorry` tokens in `AEC/`:** 1 · 1 open · 0 blocked · 0 idk · 2023 done + 18 provisional · 2042 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,14 +18,13 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_14_3_st_ch_succ` | open | done |
+| `infra_14_3_st_ch_limit` | open | done |
 
 ## Open now
 
 | Node | Kind | Label | File | Start here | Blocked by |
 |---|---|---|---|---|---|
 | `infra_14_3_st_ch_cover` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): Finally take the unions over i < δ. The requested enumeration segments are cofinal, so these unions are the two original systems | `AEC/Section14/infra_14_3_st_ch_cover.lean` |  |  |
-| `infra_14_3_st_ch_limit` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): At a nonzero limit i < δ, take componentwise unions and put f_i = ⋃_{j<i} f_j | `AEC/Section14/infra_14_3_st_ch_limit.lean` |  |  |
 
 ## Blocked (IDK)
 
@@ -514,6 +513,19 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
+| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
+| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
+| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
+| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
+| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
+| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
+| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
+| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
+
+### Section 7
+
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
 | done | `PlacementRel.compact_designated_agreement` | goal | Designated agreement for compact placements |  |
 | done | `audit_7_12_vacuous` | audit | Audit: lemma_7_12 vacuous (empty chain) |  |
 | done | `fid_72_mixed_sentence` | fid | fid_72_mixed_sentence |  |
@@ -928,19 +940,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `proposition_7_8` | goal | Prop 7.8 |  |
 | done | `theorem_7_13` | goal | Thm 7.13 |  |
 | done | `theorem_7_9` | goal | Thm 7.9 |  |
-
-### Section 7
-
-| Status | Node | Kind | Label | Blocked by |
-|---|---|---|---|---|
-| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
-| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
-| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
-| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
-| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
-| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
-| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
-| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
 
 ### Section 8
 
@@ -2315,12 +2314,12 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_14_3_st_ch_cofinal` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): Let δ = cf(κ). Choose an increasing sequence (α_i : i < δ) of ordinals below κ, cofinal in κ |  |
 | open | `infra_14_3_st_ch_cover` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): Finally take the unions over i < δ. The requested enumeration segments are cofinal, so these unions are the two original systems |  |
 | done | `infra_14_3_st_ch_init` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): For the initial stage, choose χ < κ bounding γ, the retained pieces, and the sizes of the requested initial enumeration segments |  |
-| open | `infra_14_3_st_ch_limit` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): At a nonzero limit i < δ, take componentwise unions and put f_i = ⋃_{j<i} f_j |  |
+| done | `infra_14_3_st_ch_limit` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): At a nonzero limit i < δ, take componentwise unions and put f_i = ⋃_{j<i} f_j |  |
 | done | `infra_14_3_st_ch_rec` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): We construct continuous chains of subsystems ... and compatible full system isomorphisms |  |
 | done | `infra_14_3_st_ch_reqsize` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): the next requested enumeration segments |  |
 | done | `infra_14_3_st_ch_succ` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): Suppose U_i± and f_i are given. Choose a cardinal χ < κ which bounds γ, all retained piece sizes, all old vertex sizes, and the next requested enumeration segments |  |
 | done | `infra_14_3_st_ch_vert` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): fix enumerations of every growing vertex on each side by κ |  |
-| provisional | `infra_14_3_st_chain` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): Let δ = cf(κ). We construct continuous chains of subsystems and compatible full system isomorphisms | `infra_14_3_st_ch_cover`, `infra_14_3_st_ch_limit` |
+| provisional | `infra_14_3_st_chain` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): Let δ = cf(κ). We construct continuous chains of subsystems and compatible full system isomorphisms | `infra_14_3_st_ch_cover` |
 | done | `infra_14_3_st_cubes` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): Apply Lemma 14.2 on both sides |  |
 | done | `infra_14_3_st_ext_assign` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): The cardinal assignment on L' is monotone |  |
 | done | `infra_14_3_st_final` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): Finally take the unions over i < δ |  |

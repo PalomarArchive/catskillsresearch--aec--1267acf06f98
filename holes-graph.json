@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T19:02:54Z",
+ "updated": "2026-12-15T19:04:59Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 2,
- "doneCount": 2022,
+ "sorryCount": 1,
+ "doneCount": 2023,
  "counts": {
-  "open": 2,
+  "open": 1,
   "blocked": 0,
   "provisional": 18,
-  "done": 2022,
+  "done": 2023,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 2,
+  "open": 1,
   "blocked": 0,
   "provisional": 13,
-  "done": 1822,
+  "done": 1823,
   "idk": 0
  },
  "legend": {
@@ -45,7 +45,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_14_3_st_ch_succ",
+   "id": "infra_14_3_st_ch_limit",
    "from": "open",
    "to": "done"
   }
@@ -55,7 +55,7 @@
    "T1": 0,
    "T2": 0,
    "T3": 1,
-   "T4": 1,
+   "T4": 0,
    "T5": 0
   },
   "blocked": {
@@ -22540,17 +22540,16 @@
    "file": "AEC/Section14/infra_14_3_st_ch_limit.lean",
    "detail": "At a nonzero limit $ i < \\delta $, take componentwise unions and put $ f_{i} = \\bigcup_{j<i} f_{j} $. ... At a limit their sizes are the same cardinal sum of the initial piece and the previously added disjoint pieces.",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 14.3 (Exact lifting at every larger cardinal): At a nonzero limit i < δ, take componentwise unions and put f_i = ⋃_{j<i} f_j",
    "sectionTitle": "Section 14",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -22761,8 +22760,7 @@
     "infra_14_3_st_succ"
    ],
    "blockers": [
-    "infra_14_3_st_ch_cover",
-    "infra_14_3_st_ch_limit"
+    "infra_14_3_st_ch_cover"
    ],
    "column": 1,
    "difficulty": {
@@ -79734,8 +79732,7 @@
   }
  ],
  "frontier": [
-  "infra_14_3_st_ch_cover",
-  "infra_14_3_st_ch_limit"
+  "infra_14_3_st_ch_cover"
  ],
  "columnCount": 1
 }
