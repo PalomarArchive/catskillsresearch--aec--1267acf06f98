@@ -690,7 +690,6 @@
   ],
   "infra_10_3_swap_code": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7983,7 +7982,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T10:24:29Z",
+ "generated": "2026-12-15T10:26:10Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",

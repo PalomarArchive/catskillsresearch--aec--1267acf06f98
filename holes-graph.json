@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T10:24:36Z",
+ "updated": "2026-12-15T10:26:11Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 11,
- "doneCount": 1866,
+ "sorryCount": 10,
+ "doneCount": 1867,
  "counts": {
-  "open": 7,
+  "open": 6,
   "blocked": 4,
   "provisional": 36,
-  "done": 1866,
+  "done": 1867,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 7,
+  "open": 6,
   "blocked": 4,
   "provisional": 27,
-  "done": 1670,
+  "done": 1671,
   "idk": 0
  },
  "legend": {
@@ -45,24 +45,14 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_10_3_swap_tail",
+   "id": "infra_10_3_swap_code",
    "from": "open",
-   "to": "provisional"
-  },
-  {
-   "id": "infra_10_3_swap_product",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_10_3_swap_realize",
-   "from": "open",
-   "to": "blocked"
+   "to": "done"
   }
  ],
  "difficultyCounts": {
   "open": {
-   "T1": 1,
+   "T1": 0,
    "T2": 0,
    "T3": 0,
    "T4": 2,
@@ -6593,17 +6583,16 @@
    "file": "AEC/Section10/infra_10_3_swap_code.lean",
    "detail": "aec.tex 3963 \"These definitions do not depend on the section. Any two sections are joined by a larger one, and the embeddings into that section preserve their types over $ M_{0}.$\"; 3941 (Proposition 10.2) \"over every $ M_{0} \\leq_K A ∈ K $ of size \\(λ_{0},\\) there is exactly one nonalgebraic extension of $ p_{0}.$ This extension is its free lift.\"; 2688 (Proposition 6.12) \"For bounded types $ p(x) $, $ q(y) $ over $ A $, realize $ p $ in an extension $ B \\ge A $ and then realize $ q^{B} $ in a further extension.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Definition 10.3 (products of copies of p₀): coding (bridge step (a)): a strong map between models of size λ₀ in K is an arrow of the single-model scheme between their codes at level λ₀ (Proposition 5.6's objects: the K-models coded on λ₀), commuting with the coding isomorphisms; λ₀ is eligible by `D.LamClosed`",
    "sectionTitle": "Section 10",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -6779,7 +6768,7 @@
    "label": "Definition 10.3 (products of copies of p₀): bridge step (c): a configuration of Definition 10.3 (entries `v` in a size-λ₀ model B ≥ M₀ of an amalgam, the new entry `x` a realization of p₀ outside B) is the tied product `tp(v) ⊗ p₀` (`IsProductTied`) of the coded tuples over the coded copy of M₀",
    "section": 10,
    "file": "AEC/Section10/infra_10_3_swap_product.lean",
-   "detail": "TRANSITIVE-BLOCKED on infra_10_3_swap_free. aec.tex 2688 (Proposition 6.12) \"For bounded types $ p(x) $, $ q(y) $ over $ A $, realize $ p $ in an extension $ B \\ge A $ and then realize $ q^{B} $ in a further extension. The joint type of $ (x, y) $ over $ A $, denoted $ p \\otimes q $, is independent of all choices.\"; 3961 \"A finite ordered list of distinct points in $ P(M) $ is independent if its type over $ M\\_0 $, computed in such a section, is the product of the corresponding copies of $ p\\_0 $.\"; 3967 \"an identification of two copies of that type is witnessed in an amalgam\"",
+   "detail": "aec.tex 2688 (Proposition 6.12) \"For bounded types $ p(x) $, $ q(y) $ over $ A $, realize $ p $ in an extension $ B \\ge A $ and then realize $ q^{B} $ in a further extension. The joint type of $ (x, y) $ over $ A $, denoted $ p \\otimes q $, is independent of all choices.\"; 3961 \"A finite ordered list of distinct points in $ P(M) $ is independent if its type over $ M\\_0 $, computed in such a section, is the product of the corresponding copies of $ p\\_0 $.\"; 3967 \"an identification of two copies of that type is witnessed in an amalgam\"",
    "path": "main",
    "status": "blocked",
    "kind": "infra",
@@ -6821,7 +6810,7 @@
    "label": "Definition 10.3 (products of copies of p₀): bridge step (e): a coded tuple `w` with the Galois type of a tied product `t ⊗ p₀`, its last coordinate on the p₀ factor, is a configuration of Definition 10.3: the earlier entries lie in a size-λ₀ model B ≥ M₀ of an amalgam and the last entry is outside B",
    "section": 10,
    "file": "AEC/Section10/infra_10_3_swap_realize.lean",
-   "detail": "TRANSITIVE-BLOCKED on infra_10_3_swap_free_out. aec.tex 3967 \"an identification of two copies of that type is witnessed in an amalgam\"; 2688 (Proposition 6.12) \"For bounded types $ p(x) $, $ q(y) $ over $ A $, realize $ p $ in an extension $ B \\ge A $ and then realize $ q^{B} $ in a further extension. The joint type of $ (x, y) $ over $ A $, denoted $ p \\otimes q $, is independent of all choices.\"; 3961 \"computed in such a section\"",
+   "detail": "aec.tex 3967 \"an identification of two copies of that type is witnessed in an amalgam\"; 2688 (Proposition 6.12) \"For bounded types $ p(x) $, $ q(y) $ over $ A $, realize $ p $ in an extension $ B \\ge A $ and then realize $ q^{B} $ in a further extension. The joint type of $ (x, y) $ over $ A $, denoted $ p \\otimes q $, is independent of all choices.\"; 3961 \"computed in such a section\"",
    "path": "main",
    "status": "blocked",
    "kind": "infra",
@@ -6925,7 +6914,6 @@
     "infra_10_3_swap_symm"
    ],
    "blockers": [
-    "infra_10_3_swap_code",
     "infra_10_3_swap_product",
     "infra_10_3_swap_realize",
     "infra_10_3_swap_symm"
@@ -74221,7 +74209,6 @@
   }
  ],
  "frontier": [
-  "infra_10_3_swap_code",
   "infra_10_3_swap_free",
   "infra_10_3_swap_free_out",
   "infra_10_3_swap_symm",

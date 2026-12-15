@@ -5881,3 +5881,4 @@ REPAIR OF STUB DECOMPOSITION: `infra_10_3_swap_tail` is now a proved assembly (m
 * (d) `infra_10_3_swap_symm`: for `(tp(v) ⊗ p) ⊗ p` at level λ₀, exchanging the last two coordinates keeps the Galois type (Proposition 6.12 clauses 2–4; `proposition_6_12` hides its tail, so the fill uses its level form, λ₀ being above `infra_75_wide P ℵ₀` by `lamClosed_wide_lt`).
 * (e) `infra_10_3_swap_realize`: a coded tuple with the Galois type of a tied product `t ⊗ p₀` (last coordinate on the p₀ factor) is a Definition 10.3 configuration.
 Assembly: (c) twice gives `(tp(l) ⊗ p₀) ⊗ p₀` for (l, y, z); (d) exchanges y, z; (e) reads (l, z, y) back. For l = [] the first witness is the copy of M₀ itself (nonalgebraicity with `RealizesStrong`). No paper statement changes.
+* (a) `infra_10_3_swap_code` proved: the transported map eN ∘ g ∘ eM⁻¹ (transport_strong, strong_trans).
