@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T15:32:23Z",
+ "updated": "2026-12-15T15:34:12Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 8,
- "doneCount": 1937,
+ "sorryCount": 7,
+ "doneCount": 1938,
  "counts": {
-  "open": 6,
+  "open": 5,
   "blocked": 2,
   "provisional": 34,
-  "done": 1937,
+  "done": 1938,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 6,
+  "open": 5,
   "blocked": 2,
   "provisional": 25,
-  "done": 1741,
+  "done": 1742,
   "idk": 0
  },
  "legend": {
@@ -43,12 +43,18 @@
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed.",
   "Open tasks require a manually reviewed startStep and satisfied hard predecessors; difficulty scores only help choose among open tasks."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_12_2_pad_compact",
+   "from": "open",
+   "to": "done"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 3,
+   "T3": 2,
    "T4": 3,
    "T5": 0
   },
@@ -17393,7 +17399,6 @@
     "infra_12_2_pad_match"
    ],
    "blockers": [
-    "infra_12_2_pad_compact",
     "infra_12_2_pad_levels",
     "infra_12_2_pad_match"
    ],
@@ -17645,17 +17650,16 @@
    "file": "AEC/Section12/infra_12_2_pad_compact.lean",
    "detail": "aec.tex 4782 \"Apply Lemma 6.4 to the chosen boundary parameter set, keeping the old tuple fixed. The underlying E-order need not be well-ordered, so use its padded-order clause with the coherent locally possible prescriptions on every bounded subset. For each bounded desired test size, closure under the full profile-count recursion in that lemma supplies a placement in an enlargement of this E-order realizing all prescriptions through that size.\"; aec.tex 2593 \"Let P be any chosen parameter set in a well-ordered presentation, with one fixed term representation for each parameter. ... For a padded order that need not be well-ordered, it suffices instead to have locally possible coherent prescriptions on every bounded subset and closure under the profile-count growth used in the proof. The conclusion then holds simultaneously at any one specified bounded test size.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 12.2 (Exact geometric boundary lifting): (p3) Lemma 6.4's padded clause over a parameter set of an order presentation: if every bounded list of parameters has a locally possible prescription (realized in E(I) itself), coherently given by fixed terms, one placement over I realizes all prescriptions through the test size κ",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -77050,7 +77054,6 @@
  "frontier": [
   "infra_12_2_fw_ident",
   "infra_12_2_fw_realize",
-  "infra_12_2_pad_compact",
   "infra_12_2_pad_levels",
   "infra_12_2_pad_match",
   "infra_12_5_raw"

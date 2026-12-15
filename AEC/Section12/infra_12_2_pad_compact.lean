@@ -32,7 +32,29 @@ theorem infra_12_2_pad_compact {K : AbstractElementaryClass.{u}} [CategoricalUnb
         E.NatDiagAll D (Sum.elim x0 (fun j => r (p j))) (Sum.elim c (fun j => rep (p j)))) :
     ∃ P : Placement E.lab E.arity I ζ, ∀ {β : Type u}, #β ≤ κ → ∀ p : β → A,
       E.NatDiagAll D (P.joint (fun j => rep (p j))) (Sum.elim x0 (fun j => r (p j))) := by
-  sorry
+  classical
+  let R := E.natPlacementRel D
+  let q : ∀ {β : Type u}, #β ≤ infra_69_pad_recursion σ b κ (Order.succ σ).ord → (β → A) →
+      ζ ⊕ β → SupportTerm E.lab E.arity I :=
+    fun hβ p => Sum.elim (Classical.choose (hloc hβ p)) (fun j => rep (p j))
+  have hq : ∀ {β : Type u} (hβ : #β ≤ infra_69_pad_recursion σ b κ (Order.succ σ).ord) (p : β → A),
+      R.R (Sum.elim x0 (fun j => r (p j))) (q hβ p) := fun hβ p => Classical.choose_spec (hloc hβ p)
+  obtain ⟨P, hP⟩ := R.padded_compact_placement rep σ b κ hσinf hζ hb hσκ hbκ hlab q
+    (fun {β β'} hβ hβ' p ι => by
+      have h1 : R.R (Sum.elim x0 (fun j => r (p (ι j)))) (fun i => q hβ p (Sum.map id ι i)) :=
+        R.trans _ _ _ (OrderPresentation.NatDiagAll.of_realize_eq _ _ (by rintro (i | i) <;> rfl))
+          (R.reindex _ _ (Sum.map id ι) (hq hβ p))
+      exact R.trans _ _ _ (R.symm _ _ h1) (hq hβ' (fun j => p (ι j))))
+    (fun {β} hβ p => by
+      let P0 : Placement E.lab E.arity I ζ :=
+        { J := I, f := (OrderIso.refl I).toOrderEmbedding, z := Classical.choose (hloc hβ p) }
+      refine ⟨P0, ?_⟩
+      refine OrderPresentation.NatDiagAll.of_realize_eq _ _ ?_
+      rintro (i | j)
+      · rfl
+      · show E.realize (SupportTerm.along (OrderIso.refl I).toOrderEmbedding (rep (p j))) = _
+        rw [SupportTerm.along_refl]; rfl)
+  exact ⟨P, fun {β} hβ p => R.trans _ _ _ (hP hβ p) (R.symm _ _ (hq (hβ.trans (infra_69_pad_recursion_ge_start σ b κ _)) p))⟩
 
 end
 end AEC

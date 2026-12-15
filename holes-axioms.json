@@ -2059,7 +2059,6 @@
   ],
   "infra_12_2_pad_compact": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -8305,7 +8304,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T15:32:22Z",
+ "generated": "2026-12-15T15:34:12Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",

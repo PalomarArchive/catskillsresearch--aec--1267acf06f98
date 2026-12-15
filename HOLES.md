@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-15T15:32:23Z\
-**`sorry` tokens in `AEC/`:** 8 · 6 open · 2 blocked · 0 idk · 1937 done + 34 provisional · 1979 nodes.
+**Updated:** 2026-12-15T15:34:12Z\
+**`sorry` tokens in `AEC/`:** 7 · 5 open · 2 blocked · 0 idk · 1938 done + 34 provisional · 1979 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,7 +16,9 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-_None._
+| Id | Was | Now |
+|---|---|---|
+| `infra_12_2_pad_compact` | open | done |
 
 ## Open now
 
@@ -24,7 +26,6 @@ _None._
 |---|---|---|---|---|---|
 | `infra_12_2_fw_ident` | infra | Theorem 12.2 (Exact geometric boundary lifting): (f6) identification at the Lemma 12.5 bound: if placements exist at every bounded test size, one placement has the prescribed comparison on every bounded query (Lemma 12.5 with the old tuple as fixed data) | `AEC/Section12/infra_12_2_fw_ident.lean` |  |  |
 | `infra_12_2_fw_realize` | infra | Theorem 12.2 (Exact geometric boundary lifting): (f7) realization: a placement with the prescribed comparison on every bounded query, retaining the old tuple whose representations avoid an unoccupied convex strip of cardinality µ in the top-only tile, is realized by Lemma 12.6 by a tuple of the actual target top satisfying (15) for the larger tuple | `AEC/Section12/infra_12_2_fw_realize.lean` |  |  |
-| `infra_12_2_pad_compact` | infra | Theorem 12.2 (Exact geometric boundary lifting): (p3) Lemma 6.4's padded clause over a parameter set of an order presentation: if every bounded list of parameters has a locally possible prescription (realized in E(I) itself), coherently given by fixed terms, one placement over I realizes all prescriptions through the test size κ | `AEC/Section12/infra_12_2_pad_compact.lean` |  |  |
 | `infra_12_2_pad_levels` | infra | Theorem 12.2 (Exact geometric boundary lifting): (p1) levels: an eligible class of levels µ > LS(K), ℵ₀ closed under the diagram threshold t and under the σ⁺ profile-count recursion of Lemma 6.4 at every bounded σ and test size | `AEC/Section12/infra_12_2_pad_levels.lean` |  |  |
 | `infra_12_2_pad_match` | infra | Theorem 12.2 (Exact geometric boundary lifting): (p4) the placed comparison from natural diagrams: if, for every boundary query of size at most κ, the placed tuple with the query's representing terms has the natural diagram of the representing terms of the source tuple with the source query, then the placed tuple has the prescribed placed comparison through κ | `AEC/Section12/infra_12_2_pad_match.lean` |  |  |
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` | Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound. |  |
@@ -2162,14 +2163,14 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_12_2_fw_datum` | infra | Theorem 12.2 (Exact geometric boundary lifting): (f1) the tiled datum: over the initial order J₀ there are tiles and buffers H_i × ℚ with H_i a well-order of cardinality µ, dense of size µ, the top-only tile of order type µ·µ, and the whole order of cardinality µ |  |
 | open | `infra_12_2_fw_ident` | infra | Theorem 12.2 (Exact geometric boundary lifting): (f6) identification at the Lemma 12.5 bound: if placements exist at every bounded test size, one placement has the prescribed comparison on every bounded query (Lemma 12.5 with the old tuple as fixed data) |  |
 | done | `infra_12_2_fw_local` | infra | Theorem 12.2 (Exact geometric boundary lifting): (f4) local possibility: for a match satisfying (15), a bounded request v and one bounded boundary list, some tuple of the actual target top realizes the transported joint comparison over the list and the old tuple |  |
-| provisional | `infra_12_2_fw_pad` | infra | Theorem 12.2 (Exact geometric boundary lifting): (f5) padded placement at one test size: from locally possible prescriptions on every bounded boundary list, Lemma 6.4's padded-order clause gives, for each bounded test size κ, a placement of the requested tuple in an enlargement of the target's E-order, keeping the old tuple fixed, with the prescribed comparison on every boundary query of size at most κ | `infra_12_2_pad_compact`, `infra_12_2_pad_levels`, `infra_12_2_pad_match` |
+| provisional | `infra_12_2_fw_pad` | infra | Theorem 12.2 (Exact geometric boundary lifting): (f5) padded placement at one test size: from locally possible prescriptions on every bounded boundary list, Lemma 6.4's padded-order clause gives, for each bounded test size κ, a placement of the requested tuple in an enlargement of the target's E-order, keeping the old tuple fixed, with the prescribed comparison on every boundary query of size at most κ | `infra_12_2_pad_levels`, `infra_12_2_pad_match` |
 | done | `infra_12_2_fw_present` | infra | Theorem 12.2 (Exact geometric boundary lifting): (f2) presentation: at a sufficiently closed level every pointed system uniform at µ has a tiled presentation over every tiled datum at µ of one fixed pointed template (Proposition 11.6 and Theorem 11.9(1)), and the template's initial order is below µ |  |
 | done | `infra_12_2_fw_present_transport` | infra | Theorem 12.2 (Exact geometric boundary lifting): (f2a) a tiled presentation transports along a pointed system isomorphism (bijective on every vertex) to the target system |  |
 | open | `infra_12_2_fw_realize` | infra | Theorem 12.2 (Exact geometric boundary lifting): (f7) realization: a placement with the prescribed comparison on every bounded query, retaining the old tuple whose representations avoid an unoccupied convex strip of cardinality µ in the top-only tile, is realized by Lemma 12.6 by a tuple of the actual target top satisfying (15) for the larger tuple |  |
 | done | `infra_12_2_fw_strip` | infra | Theorem 12.2 (Exact geometric boundary lifting): (f3) unoccupied strip: in the top-only tile (order type µ·µ times ℚ) some convex substrip of cardinality µ avoids any given set of fewer than µ positions |  |
 | done | `infra_12_2_inactive_bij` | infra | Theorem 12.2 (Exact geometric boundary lifting): above Corollary 10.10's threshold, the inclusion of the vertex at the largest active lower label is a bijection (Corollary 10.10, no growth) |  |
 | done | `infra_12_2_inactive_points` | infra | Theorem 12.2 (Exact geometric boundary lifting): the point set of a vertex is the image of the point set of the vertex at its largest active lower label (pieces below t lie below that label; relative closedness, Theorem 10.5) |  |
-| open | `infra_12_2_pad_compact` | infra | Theorem 12.2 (Exact geometric boundary lifting): (p3) Lemma 6.4's padded clause over a parameter set of an order presentation: if every bounded list of parameters has a locally possible prescription (realized in E(I) itself), coherently given by fixed terms, one placement over I realizes all prescriptions through the test size κ |  |
+| done | `infra_12_2_pad_compact` | infra | Theorem 12.2 (Exact geometric boundary lifting): (p3) Lemma 6.4's padded clause over a parameter set of an order presentation: if every bounded list of parameters has a locally possible prescription (realized in E(I) itself), coherently given by fixed terms, one placement over I realizes all prescriptions through the test size κ |  |
 | open | `infra_12_2_pad_levels` | infra | Theorem 12.2 (Exact geometric boundary lifting): (p1) levels: an eligible class of levels µ > LS(K), ℵ₀ closed under the diagram threshold t and under the σ⁺ profile-count recursion of Lemma 6.4 at every bounded σ and test size |  |
 | done | `infra_12_2_pad_local` | infra | Theorem 12.2 (Exact geometric boundary lifting): (p2) local possibility read in the E-order: for each bounded list of boundary parameters and old coordinates, the local possibility hypothesis gives terms over J whose joint natural diagram with the parameters' representing terms equals that of the representing terms of the source tuple with the source parameters |  |
 | open | `infra_12_2_pad_match` | infra | Theorem 12.2 (Exact geometric boundary lifting): (p4) the placed comparison from natural diagrams: if, for every boundary query of size at most κ, the placed tuple with the query's representing terms has the natural diagram of the representing terms of the source tuple with the source query, then the placed tuple has the prescribed placed comparison through κ |  |
