@@ -9623,5 +9623,17 @@
   "score": 50,
   "tier": "T3",
   "tierName": "moderate"
+ },
+ "infra_12_2_act_tclosed": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Closure points of the monotone threshold t form an unbounded class closed under countable suprema (aec.tex 4768, 2773).",
+  "score": 25,
+  "tier": "T2",
+  "tierName": "moderate"
  }
 }

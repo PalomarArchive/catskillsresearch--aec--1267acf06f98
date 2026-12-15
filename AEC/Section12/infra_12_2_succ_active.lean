@@ -6,6 +6,7 @@ public import AEC.Section12.infra_12_2_act_match_empty
 public import AEC.Section12.infra_12_2_act_forward
 public import AEC.Section12.infra_12_2_act_backward
 public import AEC.Section12.infra_12_2_act_chain
+public import AEC.Section12.infra_12_2_act_tclosed
 public import AEC.Section12.infra_12_2_act_unionmap
 public import AEC.Section12.StepOfShape
 public import AEC.Section4.Results
@@ -15,7 +16,7 @@ public import AEC.Section4.Results
 - source: aec.tex:4768
 - step: Suppose the top is active and exact lifting is available on fewer axes: boundary union, tiled presentations, alternating forth and back matches, union.
 - excerpt: aec.tex 4768 "Suppose the top is active and exact lifting is available on fewer axes. Refine the uniform levels for Lemma 12.3, the working packages, and the indicated one-dimensional layout bounds. The compatible face maps have a bijective union h: $ B^{-} → B^{+}$ preserving all bounded joint K-diagrams in the tops."; 4786 "Since cf(µ) \(= \aleph_0,\) choose countable bounded exhaustions of both tops and alternate these two steps so that both are covered. ... It is consequently an isomorphism of the whole geometric systems."
-- note: REPAIR OF STUB DECOMPOSITION (Dec 15): active-top case of `infra_12_2_step_succ`. Split (Dec 15) into `infra_12_2_act_fewer` (one class for the finitely many fewer-axis shapes), `infra_12_2_act_card` (tops of size µ), `infra_12_2_act_match_empty` (invariant (15) for the empty match, Lemma 12.3), `infra_12_2_act_forward` (forward step), `infra_12_2_act_backward` (backward step), `infra_12_2_act_chain` (the alternating chain, cf µ = ℵ₀) and `infra_12_2_act_unionmap` (its union is a K-isomorphism restricting to h_s); the assembly (here, proved) intersects the classes, refines to countable cofinality above `SD.t (ls K + ℵ₀)`, and extends the union map by the prescribed face maps. The stable diagrams are Proposition 4.2's.
+- note: REPAIR OF STUB DECOMPOSITION (Dec 15): active-top case of `infra_12_2_step_succ`. Split (Dec 15) into `infra_12_2_act_fewer` (one class for the finitely many fewer-axis shapes), `infra_12_2_act_card` (tops of size µ), `infra_12_2_act_match_empty` (invariant (15) for the empty match, Lemma 12.3), `infra_12_2_act_forward` (forward step), `infra_12_2_act_backward` (backward step), `infra_12_2_act_chain` (the alternating chain, cf µ = ℵ₀) `infra_12_2_act_tclosed` (levels closed under the diagram threshold t, added Dec 15) and `infra_12_2_act_unionmap` (its union is a K-isomorphism restricting to h_s); the assembly (here, proved) intersects the classes, refines to countable cofinality above `SD.t (ls K + ℵ₀)`, and extends the union map by the prescribed face maps. The stable diagrams are Proposition 4.2's.
 -/
 
 @[expose] public section
@@ -44,10 +45,10 @@ theorem infra_12_2_succ_active (K : AbstractElementaryClass.{u}) [CategoricalUnb
   obtain ⟨T3, hT3, h3⟩ := infra_12_2_act_match_empty K D hD hD0 hls0 SD hL
   obtain ⟨T4, hT4, h4⟩ := infra_12_2_act_forward K D hD hD0 hls0 SD hL htop
   obtain ⟨T5, hT5, h5⟩ := infra_12_2_act_backward K D hD hD0 hls0 SD hL htop
-  have hT0 : EligibleSubclass Set.univ (T1 ∩ T2 ∩ T3 ∩ T4 ∩ T5) :=
-    (((hT1.inter hT2).inter hT3).inter hT4).inter hT5
+  have hT0 : EligibleSubclass Set.univ (T1 ∩ T2 ∩ T3 ∩ T4 ∩ T5 ∩ {μ | ∀ κ < μ, SD.t κ < μ}) :=
+    ((((hT1.inter hT2).inter hT3).inter hT4).inter hT5).inter (infra_12_2_act_tclosed SD)
   refine ⟨_, ((hT0.tail (Order.succ (SD.t (ls K + aleph0))))).countableCofinality, ?_⟩
-  rintro μ ⟨⟨⟨⟨⟨⟨m1, m2⟩, m3⟩, m4⟩, m5⟩, hμt⟩, hcof⟩
+  rintro μ ⟨⟨⟨⟨⟨⟨⟨m1, m2⟩, m3⟩, m4⟩, m5⟩, m6⟩, hμt⟩, hcof⟩
   have hσ : aleph0 ≤ ls K + aleph0 := le_add_left le_rfl
   have htμ : SD.t (ls K + aleph0) < μ := (Order.lt_succ _).trans_le hμt
   have hlsμ : ls K + aleph0 < μ := (sigma_lt_t SD hσ).trans htμ
@@ -55,7 +56,7 @@ theorem infra_12_2_succ_active (K : AbstractElementaryClass.{u}) [CategoricalUnb
   have hfew := h1 μ m1
   have hXc := h2 μ m2 X PX hXu
   have hYc := h2 μ m2 Y PY hYu
-  obtain ⟨ι, a, b, ha, hb, hm⟩ := infra_12_2_act_chain SD h μ hcof hXc hYc
+  obtain ⟨ι, a, b, ha, hb, hm⟩ := infra_12_2_act_chain SD h μ hcof hlsμ m6 hXc hYc
     (h3 μ m3 hfew X Y PX PY hXu hYu h hP)
     (fun a b hα hab v hv => h4 μ m4 hfew X Y PX PY hXu hYu h hP a b hα hab v hv)
     (fun a b hα hab w hw => h5 μ m5 hfew X Y PX PY hXu hYu h hP a b hα hab w hw)

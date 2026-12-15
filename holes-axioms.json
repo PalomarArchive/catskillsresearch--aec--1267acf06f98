@@ -1989,6 +1989,12 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_12_2_act_tclosed": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_12_2_act_unionmap": [
    "propext",
    "Classical.choice",
@@ -8235,7 +8241,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T14:34:51Z",
+ "generated": "2026-12-15T14:37:49Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",
@@ -8634,6 +8640,7 @@
   "infra_12_2_act_fewer": "theorem",
   "infra_12_2_act_forward": "theorem",
   "infra_12_2_act_match_empty": "theorem",
+  "infra_12_2_act_tclosed": "theorem",
   "infra_12_2_act_unionmap": "theorem",
   "infra_12_2_assemble": "theorem",
   "infra_12_2_inactive_bij": "theorem",
