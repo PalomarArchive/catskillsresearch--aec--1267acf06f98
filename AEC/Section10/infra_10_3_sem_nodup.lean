@@ -26,7 +26,18 @@ theorem infra_10_3_sem_nodup (K : AbstractElementaryClass.{u}) [CategoricalUnbou
     (D : MinimalData K) (hD0 : D.LamClosed) :
     ∀ (M : Model K.τ) (f : Language.Embedding K.τ D.M0.carrier M.carrier) (xs : List M.carrier),
       D.SemProduct M f xs → xs.Nodup := by
-  sorry
+  intro M f xs h
+  induction h with
+  | nil => exact List.nodup_nil
+  | single a _ => exact List.nodup_singleton a
+  | snoc xs x _ _ hw ih =>
+    obtain ⟨W, h, B, d0, dW, -, -, -, -, -, -, -, hxs, hx⟩ := hw
+    have hxn : x ∉ xs := by
+      intro hmem
+      obtain ⟨d, hd⟩ := hxs x hmem
+      exact hx d hd
+    rw [← List.concat_eq_append]
+    exact ih.concat hxn
 
 end
 end AEC

@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T09:10:00Z",
+ "updated": "2026-12-15T09:11:22Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 11,
- "doneCount": 1852,
+ "sorryCount": 10,
+ "doneCount": 1853,
  "counts": {
-  "open": 9,
+  "open": 8,
   "blocked": 2,
   "provisional": 31,
-  "done": 1852,
+  "done": 1853,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 9,
+  "open": 8,
   "blocked": 2,
   "provisional": 22,
-  "done": 1656,
+  "done": 1657,
   "idk": 0
  },
  "legend": {
@@ -45,15 +45,15 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_14_5_point_data",
+   "id": "infra_10_3_sem_nodup",
    "from": "open",
-   "to": "provisional"
+   "to": "done"
   }
  ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 1,
+   "T2": 0,
    "T3": 2,
    "T4": 6,
    "T5": 0
@@ -6232,17 +6232,16 @@
    "file": "AEC/Section10/infra_10_3_sem_nodup.lean",
    "detail": "aec.tex 3961 \"A finite ordered list of distinct points in $ P(M) $ is independent if its type over $ M\\_0 $ ... is the product of the corresponding copies of $ p\\_0 $.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Definition 10.3 (products of copies of p₀): product clause (nodup): a product of copies of p₀ has distinct entries",
    "sectionTitle": "Section 10",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -18521,7 +18520,6 @@
    ],
    "blockers": [
     "infra_10_3_sem_map_strong",
-    "infra_10_3_sem_nodup",
     "infra_10_3_sem_perm",
     "infra_10_3_sem_step",
     "infra_10_3_sem_sublist",
@@ -73354,7 +73352,6 @@
  ],
  "frontier": [
   "infra_10_3_sem_map_strong",
-  "infra_10_3_sem_nodup",
   "infra_10_3_sem_perm",
   "infra_10_3_sem_step",
   "infra_10_3_sem_sublist",
