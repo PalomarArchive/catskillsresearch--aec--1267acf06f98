@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-15T18:14:02Z\
-**`sorry` tokens in `AEC/`:** 7 · 5 open · 2 blocked · 0 idk · 2005 done + 17 provisional · 2029 nodes.
+**Updated:** 2026-12-15T18:15:49Z\
+**`sorry` tokens in `AEC/`:** 6 · 4 open · 2 blocked · 0 idk · 2006 done + 17 provisional · 2029 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -22,7 +22,6 @@ _None._
 
 | Node | Kind | Label | File | Start here | Blocked by |
 |---|---|---|---|---|---|
-| `infra_14_3_st_card_cof` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): Here are the cardinal calculations at proper stages | `AEC/Section14/infra_14_3_st_card_cof.lean` |  |  |
 | `infra_14_3_st_card_incr` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): At a limit their sizes are the same cardinal sum of the initial piece and the previously added disjoint pieces | `AEC/Section14/infra_14_3_st_card_incr.lean` |  |  |
 | `infra_14_3_st_final` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): Finally take the unions over i < δ | `AEC/Section14/infra_14_3_st_final.lean` |  |  |
 | `infra_14_3_st_layer_bdry` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): Prescribe the boundary maps of these enlarged shapes by f_i on the entire old cube and by the given h_t on every enlarged proper face of the new cube | `AEC/Section14/infra_14_3_st_layer_bdry.lean` |  |  |
@@ -2310,9 +2309,9 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_14_3_main_construction` | infra | theorem_14_3: main construction or reduction from English |  |
 | provisional | `infra_14_3_remaining` | infra | infra_14_3_remaining: remaining hole upstream of infra_14_3_assemble | `infra_14_3_step` |
 | done | `infra_14_3_setup` | infra | theorem_14_3: setup / hypotheses / standing conventions |  |
-| open | `infra_14_3_st_card_cof` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): Here are the cardinal calculations at proper stages |  |
+| done | `infra_14_3_st_card_cof` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): Here are the cardinal calculations at proper stages |  |
 | open | `infra_14_3_st_card_incr` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): At a limit their sizes are the same cardinal sum of the initial piece and the previously added disjoint pieces |  |
-| blocked | `infra_14_3_st_chain` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): Let δ = cf(κ). We construct continuous chains of subsystems and compatible full system isomorphisms | `infra_14_3_st_card_cof`, `infra_14_3_st_card_incr`, `infra_14_3_st_limit`, `infra_14_3_st_succ` |
+| blocked | `infra_14_3_st_chain` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): Let δ = cf(κ). We construct continuous chains of subsystems and compatible full system isomorphisms | `infra_14_3_st_card_incr`, `infra_14_3_st_limit`, `infra_14_3_st_succ` |
 | done | `infra_14_3_st_cubes` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): Apply Lemma 14.2 on both sides |  |
 | done | `infra_14_3_st_ext_assign` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): The cardinal assignment on L' is monotone |  |
 | open | `infra_14_3_st_final` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): Finally take the unions over i < δ |  |

@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T18:14:02Z",
+ "updated": "2026-12-15T18:15:49Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 7,
- "doneCount": 2005,
+ "sorryCount": 6,
+ "doneCount": 2006,
  "counts": {
-  "open": 5,
+  "open": 4,
   "blocked": 2,
   "provisional": 17,
-  "done": 2005,
+  "done": 2006,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 5,
+  "open": 4,
   "blocked": 2,
   "provisional": 12,
-  "done": 1805,
+  "done": 1806,
   "idk": 0
  },
  "legend": {
@@ -47,7 +47,7 @@
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 2,
+   "T2": 1,
    "T3": 2,
    "T4": 1,
    "T5": 0
@@ -22309,17 +22309,16 @@
    "file": "AEC/Section14/infra_14_3_st_card_cof.lean",
    "detail": "If κ is a regular limit cardinal, there are fewer than κ earlier stages at every i < δ = κ. Regularity bounds their sizes and their union by a cardinal below κ. ... If κ is singular, at a proper stage i < δ fewer than cf(κ) earlier cardinals have been used. Their supremum is therefore below κ. Both that supremum and |i| have a common cardinal bound below κ ... Their maximum bounds the union and can be used in choosing χ.",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 14.3 (Exact lifting at every larger cardinal): Here are the cardinal calculations at proper stages",
    "sectionTitle": "Section 14",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -22407,7 +22406,6 @@
     "infra_14_3_st_succ"
    ],
    "blockers": [
-    "infra_14_3_st_card_cof",
     "infra_14_3_st_card_incr",
     "infra_14_3_st_limit",
     "infra_14_3_st_succ"

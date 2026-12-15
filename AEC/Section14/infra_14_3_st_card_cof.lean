@@ -25,7 +25,11 @@ open FirstOrder Cardinal
 theorem infra_14_3_st_card_cof {κ : Cardinal.{u}} (hκ : ℵ₀ ≤ κ) {ι : Type u}
     (hι : #ι < κ.ord.cof) (a : ι → Cardinal.{u}) (ha : ∀ i, a i < κ) :
     Cardinal.sum a < κ := by
-  sorry
+  have hsup : ⨆ i, a i < κ := Cardinal.iSup_lt_of_lt_cof_ord hι ha
+  have hικ : #ι < κ := hι.trans_le (Ordinal.cof_ord_le κ)
+  refine (Cardinal.sum_le_lift_mk_mul_iSup a).trans_lt ?_
+  rw [Cardinal.lift_id]
+  exact Cardinal.mul_lt_of_lt hκ hικ hsup
 
 end
 end AEC
