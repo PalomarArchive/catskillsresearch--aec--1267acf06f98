@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T05:41:14Z",
+ "updated": "2026-12-15T05:43:05Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 13,
- "doneCount": 1811,
+ "sorryCount": 12,
+ "doneCount": 1812,
  "counts": {
-  "open": 8,
+  "open": 7,
   "blocked": 10,
   "provisional": 41,
-  "done": 1811,
+  "done": 1812,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 8,
+  "open": 7,
   "blocked": 10,
   "provisional": 28,
-  "done": 1619,
+  "done": 1620,
   "idk": 0
  },
  "legend": {
@@ -45,7 +45,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_11_fl_rank",
+   "id": "infra_11_11_fl_iso_closure",
    "from": "open",
    "to": "done"
   }
@@ -54,7 +54,7 @@
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 2,
+   "T3": 1,
    "T4": 3,
    "T5": 3
   },
@@ -11820,8 +11820,7 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_11_11_fl_approx",
-    "infra_11_11_fl_iso_closure"
+    "infra_11_11_fl_approx"
    ],
    "declKind": "theorem",
    "deps": [
@@ -11856,7 +11855,7 @@
    "label": "Claim 11.11: a vertex-bijective arrow carries D_s and closure membership",
    "section": 11,
    "file": "AEC/Section11/infra_11_11_fl_iso_closure.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4656 'F_i[D_s(Y)] = D_s(V)'.",
    "path": "main",
@@ -11873,7 +11872,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -72348,8 +72346,7 @@
   }
  ],
  "frontier": [
-  "infra_11_11_fl_approx",
-  "infra_11_11_fl_iso_closure"
+  "infra_11_11_fl_approx"
  ],
  "columnCount": 8
 }
