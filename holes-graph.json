@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T05:56:28Z",
+ "updated": "2026-12-15T05:57:56Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 11,
- "doneCount": 1815,
+ "sorryCount": 10,
+ "doneCount": 1816,
  "counts": {
-  "open": 7,
+  "open": 6,
   "blocked": 11,
   "provisional": 41,
-  "done": 1815,
+  "done": 1816,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 7,
+  "open": 6,
   "blocked": 11,
   "provisional": 28,
-  "done": 1623,
+  "done": 1624,
   "idk": 0
  },
  "legend": {
@@ -45,7 +45,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_12_fh_faces",
+   "id": "infra_11_12_fh_present",
    "from": "open",
    "to": "done"
   }
@@ -54,7 +54,7 @@
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 1,
+   "T3": 0,
    "T4": 4,
    "T5": 2
   },
@@ -13212,8 +13212,7 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_11_12_fh_dominated",
-    "infra_11_12_fh_present"
+    "infra_11_12_fh_dominated"
    ],
    "declKind": "theorem",
    "deps": [
@@ -13288,7 +13287,7 @@
    "label": "Claim 11.12: the re-pieced hull realized as an object U ≅ Z",
    "section": 11,
    "file": "AEC/Section11/infra_11_12_fh_present.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "Lemma 11.4 re-piecing of Z, realized by G_L; permitted arrows both ways and a pointed arrow G_X → G_U agreeing with sz ; k.",
    "path": "main",
@@ -13305,7 +13304,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
