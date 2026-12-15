@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-15T05:46:09Z\
-**`sorry` tokens in `AEC/`:** 11 · 6 open · 10 blocked · 0 idk · 1813 done + 41 provisional · 1870 nodes.
+**Updated:** 2026-12-15T05:47:03Z\
+**`sorry` tokens in `AEC/`:** 10 · 6 open · 10 blocked · 0 idk · 1813 done + 41 provisional · 1870 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,9 +16,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-| Id | Was | Now |
-|---|---|---|
-| `infra_11_11_fl_some_of_indep` | open | done |
+_None._
 
 ## Open now
 

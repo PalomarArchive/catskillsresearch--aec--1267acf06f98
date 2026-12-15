@@ -10,7 +10,7 @@ public import AEC.Section11.infra_11_11_fl_rank
 - source: aec.tex:4648
 - step: the free lift's coordinate is independent over cl(P(V_s) ∪ D_s(Y)): finite character, comparison tuples, transport, rank.
 - excerpt: aec.tex 4650-4656 (the contradiction argument of Claim 11.11's first assertion).
-- note: stub (Dec 15), REPAIR OF STUB DECOMPOSITION: split of `infra_11_11_free_lift` by the paragraphs of the proof of Claim 11.11 (aec.tex 4648-4658). Assembly of fl_finite_char, fl_approx, fl_iso_closure, fl_rank.
+- note: proved (Dec 15) as an assembly; rests on fl_approx. Split (Dec 15), REPAIR OF STUB DECOMPOSITION: split of `infra_11_11_free_lift` by the paragraphs of the proof of Claim 11.11 (aec.tex 4648-4658). Assembly of fl_finite_char, fl_approx, fl_iso_closure, fl_rank.
 -/
 
 @[expose] public section
@@ -60,7 +60,20 @@ abbrev FreeLiftIndep (T : Set Cardinal.{u}) (hT : Tail W.eligible T) : Prop :=
 theorem infra_11_11_fl_indep (hpack : IsWorkingPackage W) (hD : D.ProductAxioms)
     (hls0 : ls K ≤ D.lam0) :
     ∃ T, EligibleSubclass W.eligible T ∧ ∃ hT : Tail W.eligible T, FreeLiftIndep K S W Gd T hT := by
-  sorry
+  obtain ⟨T, hTe, hT, hA⟩ := infra_11_11_fl_approx K S W Gd hpack hD hls0
+  refine ⟨T, hTe, hT, ?_⟩
+  intro μ hμ X V f hf p q e ep s hs geoXV geoXP geoVQ h1 h2 h3 h4 h5 h6 h7 h8
+  obtain ⟨hvt, hP, hrest⟩ := hA μ hμ X V f hf p q e ep s hs geoXV geoXP geoVQ h1 h2 h3 h4 h5 h6 h7 h8
+  refine ⟨hvt, hP, fun hcl => ?_⟩
+  obtain ⟨j, c, hc, hcl'⟩ := infra_11_11_fl_finite_char geoVQ s _ hcl
+  obtain ⟨a, hinj, hind, hE⟩ := hrest j c hc hcl'
+  refine infra_11_11_fl_rank K hD hls0 (Gd.P V) s j c a hinj hind hc (fun i => ?_)
+  obtain ⟨E, hbij, hEa, hEc⟩ := hE i
+  have h := infra_11_11_fl_iso_closure K hD hls0 (Gd.P q.host) (Gd.P V) E hbij s _ _ hcl'
+  have heq : E.onVertex s '' Set.range (fun l => geoVQ.onVertex s (c l)) = Set.range c := by
+    rw [← Set.range_comp]; exact congrArg Set.range (funext hEc)
+  rw [heq, hEa] at h
+  exact h
 
 end
 end AEC
