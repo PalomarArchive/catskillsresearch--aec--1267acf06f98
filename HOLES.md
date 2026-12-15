@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-15T06:47:13Z\
-**`sorry` tokens in `AEC/`:** 12 · 7 open · 6 blocked · 0 idk · 1838 done + 37 provisional · 1888 nodes.
+**Updated:** 2026-12-15T06:50:24Z\
+**`sorry` tokens in `AEC/`:** 11 · 6 open · 6 blocked · 0 idk · 1839 done + 37 provisional · 1888 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,14 +18,13 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_11_12_fb_join` | open | done |
+| `infra_11_12_fb_descend` | open | done |
 
 ## Open now
 
 | Node | Kind | Label | File | Start here | Blocked by |
 |---|---|---|---|---|---|
 | `infra_11_12_fb_congr` | infra | Claim 11.12: tied products depend only on Galois types | `AEC/Section11/infra_11_12_fb_congr.lean` |  |  |
-| `infra_11_12_fb_descend` | infra | Claim 11.12: restrict a tied product along X -> V_n | `AEC/Section11/infra_11_12_fb_descend.lean` |  |  |
 | `infra_11_12_fb_local` | infra | Claim 11.12: Proposition 6.13 on an omega-witnessing chain (d free from some V_n) | `AEC/Section11/infra_11_12_fb_local.lean` |  |  |
 | `infra_11_12_fb_swap` | infra | Claim 11.12: symmetry of tied products for a fixed joint | `AEC/Section11/infra_11_12_fb_swap.lean` |  |  |
 | `infra_12_2_step` | infra | Thm 12.2 one shape | `AEC/Section12/infra_12_2_step.lean` | State the boundary-diagram and inside-target extension substeps separately; start with the exact occurrence-tagged boundary invariant. |  |
@@ -519,19 +518,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
-| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
-| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
-| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
-| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
-| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
-| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
-| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
-| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
-
-### Section 7
-
-| Status | Node | Kind | Label | Blocked by |
-|---|---|---|---|---|
 | done | `PlacementRel.compact_designated_agreement` | goal | Designated agreement for compact placements |  |
 | done | `audit_7_12_vacuous` | audit | Audit: lemma_7_12 vacuous (empty chain) |  |
 | done | `fid_72_mixed_sentence` | fid | fid_72_mixed_sentence |  |
@@ -946,6 +932,19 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `proposition_7_8` | goal | Prop 7.8 |  |
 | done | `theorem_7_13` | goal | Thm 7.13 |  |
 | done | `theorem_7_9` | goal | Thm 7.9 |  |
+
+### Section 7
+
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
+| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
+| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
+| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
+| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
+| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
+| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
+| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
+| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
 
 ### Section 8
 
@@ -2042,11 +2041,11 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_12_cu_span` | infra | Claim 11.12 chosen: span identities in both directions |  |
 | open | `infra_11_12_fb_congr` | infra | Claim 11.12: tied products depend only on Galois types |  |
 | done | `infra_11_12_fb_contra` | infra | 11.12 Claim 11.11 forbids tp(a_n/U) free from X (G_L) |  |
-| open | `infra_11_12_fb_descend` | infra | Claim 11.12: restrict a tied product along X -> V_n |  |
+| done | `infra_11_12_fb_descend` | infra | Claim 11.12: restrict a tied product along X -> V_n |  |
 | done | `infra_11_12_fb_dominated` | infra | 11.12 domination makes tp(a_n/U) free from X (G_L) |  |
 | done | `infra_11_12_fb_join` | infra | Claim 11.12: a_n and d have product over V_n |  |
 | open | `infra_11_12_fb_local` | infra | Claim 11.12: Proposition 6.13 on an omega-witnessing chain (d free from some V_n) |  |
-| blocked | `infra_11_12_fb_product` | infra | 11.12 some a_n and d have product over X (G_L) | `infra_11_12_fb_congr`, `infra_11_12_fb_descend`, `infra_11_12_fb_local`, `infra_11_12_fb_swap` |
+| blocked | `infra_11_12_fb_product` | infra | 11.12 some a_n and d have product over X (G_L) | `infra_11_12_fb_congr`, `infra_11_12_fb_local`, `infra_11_12_fb_swap` |
 | open | `infra_11_12_fb_swap` | infra | Claim 11.12: symmetry of tied products for a fixed joint |  |
 | done | `infra_11_12_fh_dominated` | infra | Claim 11.12: all-domination transfers along an isomorphism Z ≅ U |  |
 | done | `infra_11_12_fh_faces` | infra | Claim 11.12: face agreement is compatible with composition |  |

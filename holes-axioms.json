@@ -1481,7 +1481,6 @@
   ],
   "infra_11_12_fb_descend": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7759,7 +7758,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T06:47:12Z",
+ "generated": "2026-12-15T06:50:22Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",
