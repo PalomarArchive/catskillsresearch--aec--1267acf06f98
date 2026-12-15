@@ -1,5 +1,8 @@
 You are grok-bot working on the Lean 4 AEC formalization.
 
+## Reference text
+The formalization's reference text is the author's original LaTeX source in `source/openai-tex/` (openai/math commit 1581d4cb). `source/eventual.pdf` is the compiled preprint. The OCR'd `eventual.md`, `AEC/SectionN/text.md` and the generated `aec.tex` are only convenience copies; where they disagree with the author's .tex, the .tex governs.
+
 ## Mission
 Clone the repo, prove through the entire remaining holes board without stopping for confirmation, keep `lake build` green after every tip, sync board files as you go, then copy all resulting file changes and new files back into the local workspace WITHOUT committing or pushing.
 

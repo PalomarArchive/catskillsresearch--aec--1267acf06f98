@@ -22,6 +22,8 @@ ABSTRACT_INTRO = (
     "OpenAI paper with the following abstract:"
 )
 ABSTRACT_OUTRO = (
+    "The reference text is the author's original LaTeX source of the preprint, with the compiled PDF alongside; "
+    "the OCR copies used earlier are only convenience copies, and where they disagree the author's source governs. "
     "The paper quotes the original language throughout and adds the Lean translation "
     "alongside."
 )

@@ -1,5 +1,7 @@
 # Proof holes (BFS dependency order)
 
+Reference text: the formalization's reference text is the author's original LaTeX source in `source/openai-tex/` (openai/math commit 1581d4cb). `source/eventual.pdf` is the compiled preprint. The OCR'd `eventual.md`, `AEC/SectionN/text.md` and the generated `aec.tex` are only convenience copies; where they disagree with the author's .tex, the .tex governs.
+
 Inventory of Lean `sorry` holes in this repository, ordered **prove-first**: Layer 0
 are holes with no remaining unfinished prerequisites; later layers wait on earlier
 ones. Apex theorems 1.2 and 1.3 are **last**.
