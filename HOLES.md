@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-15T10:26:11Z\
-**`sorry` tokens in `AEC/`:** 10 · 6 open · 4 blocked · 0 idk · 1867 done + 36 provisional · 1913 nodes.
+**Updated:** 2026-12-15T10:32:25Z\
+**`sorry` tokens in `AEC/`:** 9 · 6 open · 3 blocked · 0 idk · 1868 done + 36 provisional · 1913 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,14 +18,15 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_10_3_swap_code` | open | done |
+| `infra_10_3_swap_free_out` | open | done |
+| `infra_10_3_swap_realize` | blocked | open |
 
 ## Open now
 
 | Node | Kind | Label | File | Start here | Blocked by |
 |---|---|---|---|---|---|
 | `infra_10_3_swap_free` | infra | Definition 10.3 (products of copies of p₀): bridge step (b): a realization of p₀ outside a model A ≥ M₀ of size λ₀ is the tied free lift (`IsTiedFreeMixed`) of p₀ along the coded copy of M₀ in A, read in the single-model scheme | `AEC/Section10/infra_10_3_swap_free.lean` |  |  |
-| `infra_10_3_swap_free_out` | infra | Definition 10.3 (products of copies of p₀): bridge step (b'): a tied free lift of p₀ (`IsTiedFreeMixed`) to any object of the single-model scheme is not in the image of that object: the free lift of a nonalgebraic type is nonalgebraic | `AEC/Section10/infra_10_3_swap_free_out.lean` |  |  |
+| `infra_10_3_swap_realize` | infra | Definition 10.3 (products of copies of p₀): bridge step (e): a coded tuple `w` with the Galois type of a tied product `t ⊗ p₀`, its last coordinate on the p₀ factor, is a configuration of Definition 10.3: the earlier entries lie in a size-λ₀ model B ≥ M₀ of an amalgam and the last entry is outside B | `AEC/Section10/infra_10_3_swap_realize.lean` |  |  |
 | `infra_10_3_swap_symm` | infra | Definition 10.3 (products of copies of p₀): bridge step (d): for tied products `(tp(v) ⊗ p) ⊗ p` of coded tuples at level λ₀, exchanging the last two coordinates keeps the Galois type over the coded copy of M₀ (Proposition 6.12 clauses 2–4 at level λ₀) | `AEC/Section10/infra_10_3_swap_symm.lean` |  |  |
 | `infra_12_2_succ_active` | infra | Theorem 12.2 (Exact geometric boundary lifting): Suppose the top is active and exact lifting is available on fewer axes: boundary union, tiled presentations, alternating forth and back matches, union | `AEC/Section12/infra_12_2_succ_active.lean` |  |  |
 | `infra_12_3_active` | infra | Lemma 12.3 (Joint boundary comparisons): top label active: split off the last axis k, read both systems as steps of shape Q in G_L on a, and refute a failing comparison by the binary tree of branch worlds and the orbit bound of Lemma 6.1 | `AEC/Section12/infra_12_3_active.lean` |  |  |
@@ -1832,11 +1833,11 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_10_3_sem_transfer_fwd` | infra | Definition 10.3 (products of copies of p₀): products computed in a size-λ₀ section are preserved by a strong map into a larger size-λ₀ section (amalgamate the witness amalgam with the larger section at λ₀) |  |
 | done | `infra_10_3_swap_code` | infra | Definition 10.3 (products of copies of p₀): coding (bridge step (a)): a strong map between models of size λ₀ in K is an arrow of the single-model scheme between their codes at level λ₀ (Proposition 5.6's objects: the K-models coded on λ₀), commuting with the coding isomorphisms; λ₀ is eligible by `D.LamClosed` |  |
 | open | `infra_10_3_swap_free` | infra | Definition 10.3 (products of copies of p₀): bridge step (b): a realization of p₀ outside a model A ≥ M₀ of size λ₀ is the tied free lift (`IsTiedFreeMixed`) of p₀ along the coded copy of M₀ in A, read in the single-model scheme |  |
-| open | `infra_10_3_swap_free_out` | infra | Definition 10.3 (products of copies of p₀): bridge step (b'): a tied free lift of p₀ (`IsTiedFreeMixed`) to any object of the single-model scheme is not in the image of that object: the free lift of a nonalgebraic type is nonalgebraic |  |
+| done | `infra_10_3_swap_free_out` | infra | Definition 10.3 (products of copies of p₀): bridge step (b'): a tied free lift of p₀ (`IsTiedFreeMixed`) to any object of the single-model scheme is not in the image of that object: the free lift of a nonalgebraic type is nonalgebraic |  |
 | done | `infra_10_3_swap_head` | infra | Definition 10.3 (products of copies of p₀): the first entry of a swapped pair: if `z` is outside a size-λ₀ model holding the copy of M₀, `xs` and `y`, then `xs ++ [z]` is a product of copies of p₀ (the same amalgam witnesses it) |  |
 | done | `infra_10_3_swap_inv` | infra | Definition 10.3 (products of copies of p₀): inversion of the last step of a product of copies of p₀: a product `xs ++ [x]` comes from a product `xs`, a realization `x` of p₀, and (for nonempty `xs`) the amalgam witness that `x` is outside a size-λ₀ model holding the copy of M₀ and `xs` |  |
 | blocked | `infra_10_3_swap_product` | infra | Definition 10.3 (products of copies of p₀): bridge step (c): a configuration of Definition 10.3 (entries `v` in a size-λ₀ model B ≥ M₀ of an amalgam, the new entry `x` a realization of p₀ outside B) is the tied product `tp(v) ⊗ p₀` (`IsProductTied`) of the coded tuples over the coded copy of M₀ | `infra_10_3_swap_free` |
-| blocked | `infra_10_3_swap_realize` | infra | Definition 10.3 (products of copies of p₀): bridge step (e): a coded tuple `w` with the Galois type of a tied product `t ⊗ p₀`, its last coordinate on the p₀ factor, is a configuration of Definition 10.3: the earlier entries lie in a size-λ₀ model B ≥ M₀ of an amalgam and the last entry is outside B | `infra_10_3_swap_free_out` |
+| open | `infra_10_3_swap_realize` | infra | Definition 10.3 (products of copies of p₀): bridge step (e): a coded tuple `w` with the Galois type of a tied product `t ⊗ p₀`, its last coordinate on the p₀ factor, is a configuration of Definition 10.3: the earlier entries lie in a size-λ₀ model B ≥ M₀ of an amalgam and the last entry is outside B |  |
 | open | `infra_10_3_swap_symm` | infra | Definition 10.3 (products of copies of p₀): bridge step (d): for tied products `(tp(v) ⊗ p) ⊗ p` of coded tuples at level λ₀, exchanging the last two coordinates keeps the Galois type over the coded copy of M₀ (Proposition 6.12 clauses 2–4 at level λ₀) |  |
 | provisional | `infra_10_3_swap_tail` | infra | Definition 10.3 (products of copies of p₀): symmetry for the last two entries: if `y` is freely realized over the earlier entries `l`, and `z` is outside a size-λ₀ model holding the copy of M₀, `l` and `y`, then `y` is outside some size-λ₀ model holding the copy of M₀, `l` and `z` (in an amalgam with the section) | `infra_10_3_swap_product`, `infra_10_3_swap_realize`, `infra_10_3_swap_symm` |
 | done | `infra_10_4_assemble` | infra | lemma_10_4 assemble |  |

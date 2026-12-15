@@ -701,7 +701,6 @@
   ],
   "infra_10_3_swap_free_out": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7982,7 +7981,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T10:26:10Z",
+ "generated": "2026-12-15T10:32:25Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",
