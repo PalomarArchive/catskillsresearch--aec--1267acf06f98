@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-15T09:39:56Z",
+ "updated": "2026-12-15T09:46:13Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 7,
+ "sorryCount": 8,
  "doneCount": 1860,
  "counts": {
   "open": 5,
-  "blocked": 2,
-  "provisional": 33,
+  "blocked": 3,
+  "provisional": 34,
   "done": 1860,
   "idk": 0
  },
@@ -19,8 +19,8 @@
  },
  "subgoalCounts": {
   "open": 5,
-  "blocked": 2,
-  "provisional": 24,
+  "blocked": 3,
+  "provisional": 25,
   "done": 1664,
   "idk": 0
  },
@@ -45,9 +45,14 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_10_3_sem_perm",
+   "id": "infra_12_2_succ_inactive",
    "from": "open",
    "to": "provisional"
+  },
+  {
+   "id": "infra_12_2_inactive_bij",
+   "from": "open",
+   "to": "blocked"
   }
  ],
  "difficultyCounts": {
@@ -60,7 +65,7 @@
   },
   "blocked": {
    "T1": 0,
-   "T2": 0,
+   "T2": 1,
    "T3": 0,
    "T4": 2,
    "T5": 0
@@ -16568,6 +16573,86 @@
    "column": 58
   },
   {
+   "id": "infra_12_2_inactive_bij",
+   "label": "Theorem 12.2 (Exact geometric boundary lifting): above Corollary 10.10's threshold, the inclusion of the vertex at the largest active lower label is a bijection (Corollary 10.10, no growth)",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_2_inactive_bij.lean",
+   "detail": "TRANSITIVE-BLOCKED on infra_12_2_inactive_points. aec.tex 4680 \"If the top label is inactive, let u be the largest active label. It is a proper subset of the axis set, and the top vertex is $ X_{u}.$ Every vertex is the vertex at its largest active lower label, which is contained in u. Thus the map at u already gives all the comparisons in question.\"; 5196 \"All these ranks are at least $\\gamma $, so Corollary 10.10 shows that the same formula gives \\(\\|X_t\\|\\). It also shows that an inactive vertex equals $ X\\_{a\\_L(t)}$.\"",
+   "path": "main",
+   "status": "blocked",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 12.2 (Exact geometric boundary lifting): above Corollary 10.10's threshold, the inclusion of the vertex at the largest active lower label is a bijection (Corollary 10.10, no growth)",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_12_2_inactive_points"
+   ],
+   "blockers": [
+    "infra_12_2_inactive_points"
+   ],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Corollary 10.10 no-growth clause applied to the inclusion of the largest active lower vertex.",
+    "score": 20,
+    "tier": "T2",
+    "tierName": "easy"
+   },
+   "column": 2
+  },
+  {
+   "id": "infra_12_2_inactive_points",
+   "label": "Theorem 12.2 (Exact geometric boundary lifting): the point set of a vertex is the image of the point set of the vertex at its largest active lower label (pieces below t lie below that label; relative closedness, Theorem 10.5)",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_2_inactive_points.lean",
+   "detail": "aec.tex 4680 \"If the top label is inactive, let u be the largest active label. It is a proper subset of the axis set, and the top vertex is $ X_{u}.$ Every vertex is the vertex at its largest active lower label, which is contained in u. Thus the map at u already gives all the comparisons in question.\"; 5196 \"All these ranks are at least $\\gamma $, so Corollary 10.10 shows that the same formula gives \\(\\|X_t\\|\\). It also shows that an inactive vertex equals $ X\\_{a\\_L(t)}$.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 12.2 (Exact geometric boundary lifting): the point set of a vertex is the image of the point set of the vertex at its largest active lower label (pieces below t lie below that label; relative closedness, Theorem 10.5)",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Point set of a vertex is the image of the point set at its largest active lower label: span identity, pieces are points, relative closedness (Theorem 10.5).",
+    "score": 40,
+    "tier": "T3",
+    "tierName": "medium"
+   },
+   "column": 1
+  },
+  {
    "id": "infra_12_2_remaining",
    "label": "infra_12_2_remaining: remaining hole upstream of infra_12_2_assemble",
    "section": 12,
@@ -16774,22 +16859,22 @@
     "tier": "T5",
     "tierName": "major"
    },
-   "column": 1
+   "column": 2
   },
   {
    "id": "infra_12_2_succ_inactive",
    "label": "Theorem 12.2 (Exact geometric boundary lifting): If the top label is inactive, the top vertex is the vertex at the largest active label u, a proper face, and the prescribed map at u gives the lift",
    "section": 12,
    "file": "AEC/Section12/infra_12_2_succ_inactive.lean",
-   "detail": "aec.tex 4680 \"If the top label is inactive, let u be the largest active label. It is a proper subset of the axis set, and the top vertex is $ X_{u}.$ Every vertex is the vertex at its largest active lower label, which is contained in u. Thus the map at u already gives all the comparisons in question. We may assume the top label is active.\"; 4768 \"The zero-axis and inactive-top cases were addressed above.\"",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 4680 \"If the top label is inactive, let u be the largest active label. It is a proper subset of the axis set, and the top vertex is $ X_{u}.$ Every vertex is the vertex at its largest active lower label, which is contained in u. Thus the map at u already gives all the comparisons in question. We may assume the top label is active.\"; 4768 \"The zero-axis and inactive-top cases were addressed above.\"",
    "path": "main",
-   "status": "open",
+   "status": "provisional",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 12.2 (Exact geometric boundary lifting): If the top label is inactive, the top vertex is the vertex at the largest active label u, a proper face, and the prescribed map at u gives the lift",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
@@ -16798,8 +16883,12 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "deps": [],
-   "blockers": [],
+   "deps": [
+    "infra_12_2_inactive_bij"
+   ],
+   "blockers": [
+    "infra_12_2_inactive_bij"
+   ],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -16852,7 +16941,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1,
+   "column": 2,
    "startStep": "Formalize the occurrence-tagged boundary-list conclusion before attempting the return-tree argument."
   },
   {
@@ -17029,7 +17118,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1,
+   "column": 2,
    "startStep": "Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound."
   },
   {
@@ -17118,7 +17207,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2,
+   "column": 3,
    "startStep": "First prove a μ-sized convex strip can avoid the old tuple supports, then state realization over the outside layout."
   },
   {
@@ -18102,7 +18191,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2
+   "column": 3
   },
   {
    "id": "infra_14_4_assemble",
@@ -73436,6 +73525,16 @@
    "kind": "hard"
   },
   {
+   "from": "infra_12_2_inactive_bij",
+   "to": "infra_12_2_succ_inactive",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_2_inactive_points",
+   "to": "infra_12_2_inactive_bij",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -73627,10 +73726,7 @@
  ],
  "frontier": [
   "infra_10_3_sem_perm_swap",
-  "infra_12_2_succ_active",
-  "infra_12_2_succ_inactive",
-  "infra_12_3_above",
-  "infra_12_5_raw"
+  "infra_12_2_inactive_points"
  ],
- "columnCount": 2
+ "columnCount": 3
 }

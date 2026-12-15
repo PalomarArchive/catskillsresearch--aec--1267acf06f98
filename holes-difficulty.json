@@ -8831,5 +8831,29 @@
   "score": 90,
   "tier": "T5",
   "tierName": "major"
+ },
+ "infra_12_2_inactive_points": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Point set of a vertex is the image of the point set at its largest active lower label: span identity, pieces are points, relative closedness (Theorem 10.5).",
+  "score": 40,
+  "tier": "T3",
+  "tierName": "medium"
+ },
+ "infra_12_2_inactive_bij": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Corollary 10.10 no-growth clause applied to the inclusion of the largest active lower vertex.",
+  "score": 20,
+  "tier": "T2",
+  "tierName": "easy"
  }
 }
