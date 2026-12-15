@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-15T13:55:49Z\
-**`sorry` tokens in `AEC/`:** 8 · 3 open · 5 blocked · 0 idk · 1913 done + 37 provisional · 1958 nodes.
+**Updated:** 2026-12-15T13:59:06Z\
+**`sorry` tokens in `AEC/`:** 7 · 3 open · 4 blocked · 0 idk · 1914 done + 37 provisional · 1958 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,17 +18,15 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_12_3_tree_limit` | open | provisional |
-| `infra_12_3_tree_limit_branch` | open | blocked |
-| `infra_12_3_tree_limit_bunion` | open | blocked |
-| `infra_12_3_tree_limit_ref` | open | blocked |
+| `infra_12_3_tree_limit_bunion` | blocked | open |
+| `infra_12_3_tree_limit_face` | open | done |
 
 ## Open now
 
 | Node | Kind | Label | File | Start here | Blocked by |
 |---|---|---|---|---|---|
 | `infra_12_2_succ_active` | infra | Theorem 12.2 (Exact geometric boundary lifting): Suppose the top is active and exact lifting is available on fewer axes: boundary union, tiled presentations, alternating forth and back matches, union | `AEC/Section12/infra_12_2_succ_active.lean` |  |  |
-| `infra_12_3_tree_limit_face` | infra | Lemma 12.3 (Joint boundary comparisons): (t2a) the union of a coherent family of isomorphisms between two directed unions: if the k-th isomorphisms commute with the inclusions, they have a common extension, an isomorphism of the unions (well defined by injectivity and commutation, onto because every element of the second union comes from some level) | `AEC/Section12/infra_12_3_tree_limit_face.lean` |  |  |
+| `infra_12_3_tree_limit_bunion` | infra | Lemma 12.3 (Joint boundary comparisons): (t2b) the union of the boundary maps: for a coherent chain of boundary isomorphisms b_k : Z_k ≅ W_k (proper faces) commuting with the inclusions, and unions U of the Z_k and V of the W_k (covered by the images), there is a prescribed boundary isomorphism U ≅ V extending every b_k (face by face from (t2a); strong as an isomorphism out of a member of K; commuting with the face inclusions because each b_k does) | `AEC/Section12/infra_12_3_tree_limit_bunion.lean` |  |  |
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` | Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound. |  |
 
 ## Blocked (IDK)
@@ -2190,8 +2188,8 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_12_3_tree_extend` | infra | Lemma 12.3 (Joint boundary comparisons): (t3b) adding a top level: a stage of strict height ℓ > 0 together with the data of a new top level ℓ extends to a stage of strict height succ ℓ restricting to it |  |
 | provisional | `infra_12_3_tree_limit` | infra | Lemma 12.3 (Joint boundary comparisons): (t2) a limit level ℓ (ℓ.card < µ) over a stage of strict height ℓ: unions along each branch and in the reference chain (the chain-union property over Iio ℓ), with the union of the boundary maps (well defined by commutation and injectivity, onto by the cover clause); no reference step or test is needed at a limit | `infra_12_3_tree_limit_ref` |
 | blocked | `infra_12_3_tree_limit_branch` | infra | Lemma 12.3 (Joint boundary comparisons): (t2c) the union along a branch η of length ℓ: the branch worlds C_{η↾i} (i < ℓ, indexed by ℓ.ToType) with the coherent inclusions of the stage have a pointed uniform union (the chain-union property; fewer than μ levels since ℓ.card < µ) | `infra_12_3_tree_limit_bunion` |
-| blocked | `infra_12_3_tree_limit_bunion` | infra | Lemma 12.3 (Joint boundary comparisons): (t2b) the union of the boundary maps: for a coherent chain of boundary isomorphisms b_k : Z_k ≅ W_k (proper faces) commuting with the inclusions, and unions U of the Z_k and V of the W_k (covered by the images), there is a prescribed boundary isomorphism U ≅ V extending every b_k (face by face from (t2a); strong as an isomorphism out of a member of K; commuting with the face inclusions because each b_k does) | `infra_12_3_tree_limit_face` |
-| open | `infra_12_3_tree_limit_face` | infra | Lemma 12.3 (Joint boundary comparisons): (t2a) the union of a coherent family of isomorphisms between two directed unions: if the k-th isomorphisms commute with the inclusions, they have a common extension, an isomorphism of the unions (well defined by injectivity and commutation, onto because every element of the second union comes from some level) |  |
+| open | `infra_12_3_tree_limit_bunion` | infra | Lemma 12.3 (Joint boundary comparisons): (t2b) the union of the boundary maps: for a coherent chain of boundary isomorphisms b_k : Z_k ≅ W_k (proper faces) commuting with the inclusions, and unions U of the Z_k and V of the W_k (covered by the images), there is a prescribed boundary isomorphism U ≅ V extending every b_k (face by face from (t2a); strong as an isomorphism out of a member of K; commuting with the face inclusions because each b_k does) |  |
+| done | `infra_12_3_tree_limit_face` | infra | Lemma 12.3 (Joint boundary comparisons): (t2a) the union of a coherent family of isomorphisms between two directed unions: if the k-th isomorphisms commute with the inclusions, they have a common extension, an isomorphism of the unions (well defined by injectivity and commutation, onto because every element of the second union comes from some level) |  |
 | blocked | `infra_12_3_tree_limit_ref` | infra | Lemma 12.3 (Joint boundary comparisons): (t2d) the union of the reference chain: the reference worlds R_i (i < ℓ, indexed by ℓ.ToType) with the coherent inclusions of the stage have a pointed uniform union (the chain-union property; fewer than μ levels since ℓ.card < µ) | `infra_12_3_tree_limit_branch` |
 | done | `infra_12_3_tree_out` | infra | Lemma 12.3 (Joint boundary comparisons): (t4) a stage of strict height succ ϵ (levels i < succ ϵ, i.e. i ≤ ϵ) is a BranchTree of height ϵ with the splitting property: reindex the bounds along Order.lt_succ_iff |  |
 | done | `infra_12_3_tree_root` | infra | Lemma 12.3 (Joint boundary comparisons): (t3a) the root stage of strict height 1: C_∅ = R_0 = X⁻ with the copy f and the identity boundary map |  |

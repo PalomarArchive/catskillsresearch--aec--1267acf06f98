@@ -31,7 +31,60 @@ theorem infra_12_3_tree_limit_face {τ : Tau.{u}} {I : Type u} [LinearOrder I] [
     (e : ∀ k, (A k).carrier ≃[τ] (B k).carrier)
     (he : ∀ i j (h : i ≤ j) x, e j (incA i j h x) = incB i j h (e i x)) :
     ∃ E : U.carrier ≃[τ] V.carrier, ∀ k x, E (gA k x) = gB k (e k x) := by
-  sorry
+  classical
+  choose kA xA hxA using covA
+  choose kB xB hxB using covB
+  have wd : ∀ k x k' x', gA k x = gA k' x' → gB k (e k x) = gB k' (e k' x') := by
+    intro k x k' x' h
+    have h1 : incA k (max k k') (le_max_left _ _) x = incA k' (max k k') (le_max_right _ _) x' :=
+      (gA (max k k')).injective (by rw [hgA, hgA, h])
+    rw [← hgB k (max k k') (le_max_left _ _), ← he, h1, he, hgB]
+  have heS : ∀ i j (h : i ≤ j) y, (e j).symm (incB i j h y) = incA i j h ((e i).symm y) := by
+    intro i j h y
+    apply (e j).injective
+    rw [he]
+    simp only [FirstOrder.Language.Equiv.apply_symm_apply]
+  have wd' : ∀ k y k' y', gB k y = gB k' y' →
+      gA k ((e k).symm y) = gA k' ((e k').symm y') := by
+    intro k y k' y' h
+    have h1 : incB k (max k k') (le_max_left _ _) y = incB k' (max k k') (le_max_right _ _) y' :=
+      (gB (max k k')).injective (by rw [hgB, hgB, h])
+    rw [← hgA k (max k k') (le_max_left _ _), ← heS, h1, heS, hgA]
+  let E : U.carrier → V.carrier := fun y => gB (kA y) (e (kA y) (xA y))
+  let F : V.carrier → U.carrier := fun z => gA (kB z) ((e (kB z)).symm (xB z))
+  have hE : ∀ k x, E (gA k x) = gB k (e k x) := fun k x => wd _ _ _ _ (hxA _)
+  have hF : ∀ k y, F (gB k y) = gA k ((e k).symm y) := fun k y => wd' _ _ _ _ (hxB _)
+  have tup : ∀ {r : ℕ} (xs : Fin r → U.carrier), ∃ j a, gA j ∘ a = xs := by
+    intro r xs
+    obtain ⟨j, hj⟩ := Finite.exists_le (fun i => kA (xs i))
+    exact ⟨j, fun i => incA _ j (hj i) (xA (xs i)), funext fun i => by simp [hgA, hxA]⟩
+  refine ⟨{
+    toFun := E
+    invFun := F
+    left_inv := ?_
+    right_inv := ?_
+    map_fun' := ?_
+    map_rel' := ?_ }, hE⟩
+  · intro y
+    show F (gB _ _) = y
+    rw [hF, FirstOrder.Language.Equiv.symm_apply_apply]
+    exact hxA y
+  · intro z
+    show E (gA _ _) = z
+    rw [hE, FirstOrder.Language.Equiv.apply_symm_apply]
+    exact hxB z
+  · intro r fn xs
+    obtain ⟨j, a, rfl⟩ := tup xs
+    show E (FirstOrder.Language.Structure.funMap fn (gA j ∘ a)) = FirstOrder.Language.Structure.funMap fn (E ∘ gA j ∘ a)
+    rw [← (gA j).map_fun, hE, (e j).map_fun, (gB j).map_fun]
+    congr 1
+    funext i
+    simp [hE]
+  · intro r rl xs
+    obtain ⟨j, a, rfl⟩ := tup xs
+    show FirstOrder.Language.Structure.RelMap rl (E ∘ gA j ∘ a) ↔ FirstOrder.Language.Structure.RelMap rl (gA j ∘ a)
+    have : E ∘ gA j ∘ a = gB j ∘ e j ∘ a := funext fun i => hE j (a i)
+    rw [this, (gA j).map_rel, (gB j).map_rel, (e j).map_rel]
 
 end
 end AEC

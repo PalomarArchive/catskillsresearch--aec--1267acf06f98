@@ -2166,7 +2166,7 @@
   ],
   "infra_12_3_tree_limit_face": [
    "propext",
-   "sorryAx",
+   "Classical.choice",
    "Quot.sound"
   ],
   "infra_12_3_tree_limit_ref": [
@@ -8204,7 +8204,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T13:55:44Z",
+ "generated": "2026-12-15T13:59:06Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",
