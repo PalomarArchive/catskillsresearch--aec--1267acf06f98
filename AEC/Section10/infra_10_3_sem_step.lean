@@ -2,6 +2,7 @@ module
 
 public import AEC.Section10.SemProduct
 public import AEC.Section10.ResultsSupport
+public import AEC.Section10.infra_10_3_sem_map_strong
 
 /-!
 - result: Definition 10.3 (products of copies of p₀)
@@ -29,7 +30,18 @@ theorem infra_10_3_sem_step (K : AbstractElementaryClass.{u}) [CategoricalUnboun
       K.Mem N → K.Mem N' → K.Strong f → K.Strong g → Model.card N = D.lam0 →
       D.SemProduct N f xs → D.realizes N' (g.comp f) x → (∀ y, g y ≠ x) →
       D.SemProduct N' (g.comp f) (xs.map g ++ [x]) := by
-  sorry
+  intro N N' f g xs x hN hN' hf hg hcard hp hx hout
+  have hp' := (infra_10_3_sem_map_strong K D hD0 N N' f g xs hN hN' hf hg).mp hp
+  refine MinimalData.SemProduct.snoc _ _ hp' hx
+    ⟨N', Language.Embedding.refl K.τ N'.carrier, N, f, g, hN', hN, K.strong_refl N' hN', hf, hg,
+      hcard, ?_, ?_, ?_⟩
+  · ext a
+    rfl
+  · intro y hy
+    obtain ⟨z, -, rfl⟩ := List.mem_map.mp hy
+    exact ⟨z, rfl⟩
+  · intro d
+    exact hout d
 
 end
 end AEC

@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-15T09:11:22Z\
-**`sorry` tokens in `AEC/`:** 10 · 8 open · 2 blocked · 0 idk · 1853 done + 31 provisional · 1894 nodes.
+**Updated:** 2026-12-15T09:12:02Z\
+**`sorry` tokens in `AEC/`:** 9 · 7 open · 2 blocked · 0 idk · 1853 done + 32 provisional · 1894 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_10_3_sem_nodup` | open | done |
+| `infra_10_3_sem_step` | open | provisional |
 
 ## Open now
 
@@ -26,7 +26,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 |---|---|---|---|---|---|
 | `infra_10_3_sem_map_strong` | infra | Definition 10.3 (products of copies of p₀): product clause (map_strong): strong embeddings over M₀ preserve and reflect products | `AEC/Section10/infra_10_3_sem_map_strong.lean` |  |  |
 | `infra_10_3_sem_perm` | infra | Definition 10.3 (products of copies of p₀): product clause (perm): products are permutation invariant | `AEC/Section10/infra_10_3_sem_perm.lean` |  |  |
-| `infra_10_3_sem_step` | infra | Definition 10.3 (products of copies of p₀): product clause (step): a realization of p₀ outside a size-λ₀ section extends a product there | `AEC/Section10/infra_10_3_sem_step.lean` |  |  |
 | `infra_10_3_sem_sublist` | infra | Definition 10.3 (products of copies of p₀): product clause (sublist): a sublist of a product is a product (coordinate projection) | `AEC/Section10/infra_10_3_sem_sublist.lean` |  |  |
 | `infra_10_3_sem_tower` | infra | Definition 10.3 (products of copies of p₀): product clause (tower): a product xs ++ [x] in a size-λ₀ section is realized with x outside a size-λ₀ model holding M₀ and xs, inside an amalgam of size λ₀ | `AEC/Section10/infra_10_3_sem_tower.lean` |  |  |
 | `infra_12_2_step_succ` | infra | Theorem 12.2 (Exact geometric boundary lifting): The induction at a positive number of axes has two parts: preserving the joint diagrams of the entire boundary, and realizing successive extensions of a partial match inside the given target | `AEC/Section12/infra_12_2_step_succ.lean` |  |  |
@@ -1825,7 +1824,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | open | `infra_10_3_sem_map_strong` | infra | Definition 10.3 (products of copies of p₀): product clause (map_strong): strong embeddings over M₀ preserve and reflect products |  |
 | done | `infra_10_3_sem_nodup` | infra | Definition 10.3 (products of copies of p₀): product clause (nodup): a product of copies of p₀ has distinct entries |  |
 | open | `infra_10_3_sem_perm` | infra | Definition 10.3 (products of copies of p₀): product clause (perm): products are permutation invariant |  |
-| open | `infra_10_3_sem_step` | infra | Definition 10.3 (products of copies of p₀): product clause (step): a realization of p₀ outside a size-λ₀ section extends a product there |  |
+| provisional | `infra_10_3_sem_step` | infra | Definition 10.3 (products of copies of p₀): product clause (step): a realization of p₀ outside a size-λ₀ section extends a product there |  |
 | open | `infra_10_3_sem_sublist` | infra | Definition 10.3 (products of copies of p₀): product clause (sublist): a sublist of a product is a product (coordinate projection) |  |
 | open | `infra_10_3_sem_tower` | infra | Definition 10.3 (products of copies of p₀): product clause (tower): a product xs ++ [x] in a size-λ₀ section is realized with x outside a size-λ₀ model holding M₀ and xs, inside an amalgam of size λ₀ |  |
 | done | `infra_10_4_assemble` | infra | lemma_10_4 assemble |  |
