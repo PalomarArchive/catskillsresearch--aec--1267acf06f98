@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T07:48:11Z",
+ "updated": "2026-12-15T07:49:24Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 8,
- "doneCount": 1863,
+ "sorryCount": 7,
+ "doneCount": 1864,
  "counts": {
-  "open": 5,
+  "open": 4,
   "blocked": 3,
   "provisional": 32,
-  "done": 1863,
+  "done": 1864,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 5,
+  "open": 4,
   "blocked": 3,
   "provisional": 22,
-  "done": 1668,
+  "done": 1669,
   "idk": 0
  },
  "legend": {
@@ -46,11 +46,6 @@
  "statusChanges": [
   {
    "id": "infra_11_9_sc_core",
-   "from": "blocked",
-   "to": "open"
-  },
-  {
-   "id": "infra_11_9_sc_union",
    "from": "open",
    "to": "done"
   }
@@ -59,7 +54,7 @@
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 1,
+   "T3": 0,
    "T4": 3,
    "T5": 1
   },
@@ -15707,17 +15702,16 @@
    "file": "AEC/Section11/infra_11_9_sc_core.lean",
    "detail": "aec.tex 4492-4496 \"Construct alternating isomorphisms between subextensions of the two targets. ... A back step applies the same construction with the roles interchanged. The union of these countably many coherent isomorphisms covers both targets\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 11.9 (Classification with prescribed basis maps): the back-and-forth: alternating forth and back steps along the two exhaustions, then the union",
    "sectionTitle": "Section 11",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -16060,7 +16054,6 @@
    "sorryCount": 0,
    "holes": [],
    "blockers": [
-    "infra_11_9_sc_core",
     "infra_11_9_sc_root_iso"
    ],
    "declKind": "theorem",
@@ -73680,7 +73673,6 @@
   }
  ],
  "frontier": [
-  "infra_11_9_sc_core",
   "infra_11_9_sc_root_iso",
   "infra_12_2_step",
   "infra_12_3_above",
