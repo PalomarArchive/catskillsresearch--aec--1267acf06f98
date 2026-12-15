@@ -2,13 +2,16 @@ module
 
 public import AEC.Section11.infra_11_11_pp_chain_def
 public import AEC.Section11.infra_11_11_pp_levels
+public import AEC.Section11.infra_11_11_pp_lift
+public import AEC.Section11.infra_11_11_pp_fresh_extend
+public import AEC.Section11.infra_11_11_pp_prod_extend
 
 /-!
 - result: Claim 11.11, internal lemma
 - source: aec.tex:4462
 - step: one link of the chain: a tied free lift of the next singleton type to the preceding extension, fresh over it, extends the jointly fresh tuple and the tied product.
 - excerpt: aec.tex 4462 "Realize a finite product successively by free lifts along a chain of extensions. The assertion just proved puts each new coordinate in a complementary piece over the preceding system. Extending pieces along the chain makes the whole tuple jointly fresh over X."
-- note: route: `hlift` (Theorem 6.10 at the level) gives the tied free lift `y` of the singleton type of `b (last k)` along `sf' : X → Y'`; `hfree` (the first assertion of Claim 11.11) makes it fresh over `Y'`; `infra_11_10_tb_fresh_stack` stacks the pieces; `IsProductTied` holds with `x` the old tuple and `y` the lift.
+- note: assembly (REPAIR OF STUB DECOMPOSITION, Dec 14: split into infra_11_11_pp_lift, infra_11_11_pp_fresh_extend, infra_11_11_pp_prod_extend); composite geometric arrow geo'.compArrow geo''. Original route: `hlift` (Theorem 6.10 at the level) gives the tied free lift `y` of the singleton type of `b (last k)` along `sf' : X → Y'`; `hfree` (the first assertion of Claim 11.11) makes it fresh over `Y'`; `infra_11_10_tb_fresh_stack` stacks the pieces; `IsProductTied` holds with `x` the old tuple and `y` the lift.
 -/
 
 @[expose] public section
@@ -39,7 +42,28 @@ theorem infra_11_11_pp_step (K : AbstractElementaryClass.{u}) (S : SystemShape.{
     (hprev : infra_11_11_ppChain K S W Gd X Y sf hsf k (fun i => labs i.castSucc)
       (fun i => hlabs i.castSucc) (fun i => b i.castSucc)) :
     infra_11_11_ppChain K S W Gd X Y sf hsf (k + 1) labs hlabs b := by
-  sorry
+  obtain ⟨Y', sf', hsf', geo', hpt', hface', c, hc, hprodc⟩ := hprev
+  have hinj1 : Function.Injective (fun _ : PUnit.{u+1} => Fin.last k) :=
+    fun _ _ _ => Subsingleton.elim _ _
+  obtain ⟨Y'', g, hg, geo'', hpt'', hface'', d, hd, hl⟩ :=
+    infra_11_11_pp_lift K S W hpack Gd T hT hfree hlift μ hμ X Y sf hsf geo hpt hface Y' sf' hsf'
+      geo' hpt' hface' (labs (Fin.last k)) (hlabs _) (b (Fin.last k))
+      (hfr.comp (fun _ : PUnit.{u+1} => Fin.last k) hinj1)
+  refine ⟨Y'', SystemArrow.comp sf' g, W.comp sf' g hsf' hg, geo'.compArrow geo'', fun t => ?_,
+    fun v => ?_, Fin.lastCases (motive := fun i => ((Gd.G Y'').vertex (labs i)).carrier) d
+      (fun i => geo''.onVertex (labs (Fin.castSucc i)) (c i)), ?_, ?_⟩
+  · rw [GeometricArrow.compArrow_onVertex, Language.Embedding.comp_assoc, hpt' t, hpt'' t]
+  · obtain ⟨h1', e1'⟩ := hface' v
+    obtain ⟨h2', e2'⟩ := hface'' v
+    refine ⟨h1'.trans h2', fun x => ?_⟩
+    show (Gd.F Y'').carrier v (g.onVertex v (sf'.onVertex v x)) = _
+    rw [e2', e1', GeometricArrow.onVertex_castCarrier, castCarrier_trans,
+      GeometricArrow.compArrow_onVertex]
+    rfl
+  · exact infra_11_11_pp_fresh_extend geo' geo'' (geo'.compArrow geo'')
+      (fun t => (GeometricArrow.compArrow_onVertex geo' geo'' t).symm) k labs hlabs c d hc hd
+  · exact infra_11_11_pp_prod_extend K S W Gd X Y Y' Y'' sf hsf sf' hsf' g hg geo'' hface'' k labs
+      hlabs b c d hprodc hl
 
 end
 end AEC
