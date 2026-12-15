@@ -2006,7 +2006,6 @@
   ],
   "infra_12_2_fw_datum": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -8286,7 +8285,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T14:56:02Z",
+ "generated": "2026-12-15T14:59:22Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",

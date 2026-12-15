@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T14:56:03Z",
+ "updated": "2026-12-15T14:59:22Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 10,
- "doneCount": 1932,
+ "sorryCount": 9,
+ "doneCount": 1933,
  "counts": {
-  "open": 8,
+  "open": 7,
   "blocked": 2,
   "provisional": 33,
-  "done": 1932,
+  "done": 1933,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 8,
+  "open": 7,
   "blocked": 2,
   "provisional": 24,
-  "done": 1736,
+  "done": 1737,
   "idk": 0
  },
  "legend": {
@@ -45,12 +45,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_2_fw_present",
-   "from": "blocked",
-   "to": "open"
-  },
-  {
-   "id": "infra_12_2_fw_present_transport",
+   "id": "infra_12_2_fw_datum",
    "from": "open",
    "to": "done"
   }
@@ -58,7 +53,7 @@
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 1,
+   "T2": 0,
    "T3": 2,
    "T4": 4,
    "T5": 1
@@ -17087,7 +17082,6 @@
     "infra_12_2_fw_strip"
    ],
    "blockers": [
-    "infra_12_2_fw_datum",
     "infra_12_2_fw_ident",
     "infra_12_2_fw_local",
     "infra_12_2_fw_pad",
@@ -17274,17 +17268,16 @@
    "file": "AEC/Section12/infra_12_2_fw_datum.lean",
    "detail": "aec.tex 4770 \"Choose each tile and buffer as H_i × Q, where H_i is a well-order of cardinality µ. In the top-only tile choose H_i of order type µ . µ; its µ consecutive intervals of order type µ give pairwise disjoint convex substrips of cardinality µ.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 12.2 (Exact geometric boundary lifting): (f1) the tiled datum: over the initial order J₀ there are tiles and buffers H_i × ℚ with H_i a well-order of cardinality µ, dense of size µ, the top-only tile of order type µ·µ, and the whole order of cardinality µ",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -76873,7 +76866,6 @@
   }
  ],
  "frontier": [
-  "infra_12_2_fw_datum",
   "infra_12_2_fw_ident",
   "infra_12_2_fw_local",
   "infra_12_2_fw_pad",
