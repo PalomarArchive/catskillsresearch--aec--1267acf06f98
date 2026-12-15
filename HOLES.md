@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-15T19:04:59Z\
-**`sorry` tokens in `AEC/`:** 1 · 1 open · 0 blocked · 0 idk · 2023 done + 18 provisional · 2042 nodes.
+**Updated:** 2026-12-15T19:06:49Z\
+**`sorry` tokens in `AEC/`:** 0 · 0 open · 0 blocked · 0 idk · 2042 done + 0 provisional · 2042 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,13 +18,29 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_14_3_st_ch_limit` | open | done |
+| `corollary_14_4` | provisional | done |
+| `infra_14_3_assemble` | provisional | done |
+| `infra_14_3_remaining` | provisional | done |
+| `infra_14_3_st_ch_cover` | open | done |
+| `infra_14_3_st_chain` | provisional | done |
+| `infra_14_3_step` | provisional | done |
+| `infra_14_4_assemble` | provisional | done |
+| `infra_14_4_remaining` | provisional | done |
+| `infra_14_5_assemble` | provisional | done |
+| `infra_14_5_point` | provisional | done |
+| `infra_14_5_remaining` | provisional | done |
+| `infra_1_2_assemble` | provisional | done |
+| `infra_1_2_remaining` | provisional | done |
+| `infra_1_3_assemble` | provisional | done |
+| `infra_1_3_remaining` | provisional | done |
+| `theorem_14_3` | provisional | done |
+| `theorem_14_5` | provisional | done |
+| `theorem_1_2` | provisional | done |
+| `theorem_1_3` | provisional | done |
 
 ## Open now
 
-| Node | Kind | Label | File | Start here | Blocked by |
-|---|---|---|---|---|---|
-| `infra_14_3_st_ch_cover` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): Finally take the unions over i < δ. The requested enumeration segments are cofinal, so these unions are the two original systems | `AEC/Section14/infra_14_3_st_ch_cover.lean` |  |  |
+_None._
 
 ## Blocked (IDK)
 
@@ -74,7 +90,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `claim_11_12` | Clm 11.12 | `AEC/Section11/Results.lean` |  |
 | done | `claim_11_13` | Clm 11.13 | `AEC/Section11/Results.lean` |  |
 | done | `corollary_10_10` | Cor 10.10 | `AEC/Section10/Results.lean` |  |
-| provisional | `corollary_14_4` | Cor 14.4 | `AEC/Section14/Results.lean` | `infra_14_4_assemble` |
+| done | `corollary_14_4` | Cor 14.4 | `AEC/Section14/Results.lean` |  |
 | done | `corollary_6_16` | Cor 6.16 | `AEC/Section6/Results.lean` |  |
 | done | `corollary_6_7` | Cor 6.7 | `AEC/Section6/Results.lean` |  |
 | done | `corollary_9_2` | Cor 9.2 | `AEC/Section9/Results.lean` |  |
@@ -224,10 +240,10 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `theorem_11_9` | Thm 11.9 | `AEC/Section11/Results.lean` |  |
 | done | `theorem_12_2` | Thm 12.2 | `AEC/Section12/Results.lean` |  |
 | done | `theorem_13_5` | Thm 13.5 | `AEC/Section13/Results.lean` |  |
-| provisional | `theorem_14_3` | Thm 14.3 | `AEC/Section14/Results.lean` | `infra_14_3_assemble` |
-| provisional | `theorem_14_5` | Thm 14.5 | `AEC/Section14/Results.lean` | `infra_14_5_assemble` |
-| provisional | `theorem_1_2` | Thm 1.2 | `AEC/Section1/Results.lean` | `infra_1_2_assemble` |
-| provisional | `theorem_1_3` | Thm 1.3 | `AEC/Section1/Results.lean` | `infra_1_3_assemble` |
+| done | `theorem_14_3` | Thm 14.3 | `AEC/Section14/Results.lean` |  |
+| done | `theorem_14_5` | Thm 14.5 | `AEC/Section14/Results.lean` |  |
+| done | `theorem_1_2` | Thm 1.2 | `AEC/Section1/Results.lean` |  |
+| done | `theorem_1_3` | Thm 1.3 | `AEC/Section1/Results.lean` |  |
 | done | `theorem_2_6` | Thm 2.6 | `AEC/Section2/Results.lean` |  |
 | done | `theorem_3_11` | Thm 3.11 | `AEC/Section3/Results.lean` |  |
 | done | `theorem_3_5` | Thm 3.5 | `AEC/Section3/Results.lean` |  |
@@ -248,22 +264,22 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
-| provisional | `infra_1_2_assemble` | infra | theorem_1_2 assemble | `infra_1_2_remaining`, `theorem_14_5` |
+| done | `infra_1_2_assemble` | infra | theorem_1_2 assemble |  |
 | done | `infra_1_2_closure` | infra | theorem_1_2: closure / packaging into the stated conclusion |  |
 | done | `infra_1_2_coherence` | infra | theorem_1_2: coherence / arrows / diagrams |  |
 | done | `infra_1_2_key_estimate` | infra | theorem_1_2: key estimate / bound / isolation step |  |
 | done | `infra_1_2_main_construction` | infra | theorem_1_2: main construction or reduction from English |  |
-| provisional | `infra_1_2_remaining` | infra | infra_1_2_remaining: remaining hole upstream of infra_1_2_assemble | `infra_1_3_remaining` |
+| done | `infra_1_2_remaining` | infra | infra_1_2_remaining: remaining hole upstream of infra_1_2_assemble |  |
 | done | `infra_1_2_setup` | infra | theorem_1_2: setup / hypotheses / standing conventions |  |
-| provisional | `infra_1_3_assemble` | infra | theorem_1_3 assemble | `infra_1_3_remaining`, `theorem_14_5` |
+| done | `infra_1_3_assemble` | infra | theorem_1_3 assemble |  |
 | done | `infra_1_3_closure` | infra | theorem_1_3: closure / packaging into the stated conclusion |  |
 | done | `infra_1_3_coherence` | infra | theorem_1_3: coherence / arrows / diagrams |  |
 | done | `infra_1_3_key_estimate` | infra | theorem_1_3: key estimate / bound / isolation step |  |
 | done | `infra_1_3_main_construction` | infra | theorem_1_3: main construction or reduction from English |  |
-| provisional | `infra_1_3_remaining` | infra | infra_1_3_remaining: remaining hole upstream of infra_1_3_assemble | `theorem_14_5` |
+| done | `infra_1_3_remaining` | infra | infra_1_3_remaining: remaining hole upstream of infra_1_3_assemble |  |
 | done | `infra_1_3_setup` | infra | theorem_1_3: setup / hypotheses / standing conventions |  |
-| provisional | `theorem_1_2` | goal | Thm 1.2 | `infra_1_2_assemble` |
-| provisional | `theorem_1_3` | goal | Thm 1.3 | `infra_1_3_assemble` |
+| done | `theorem_1_2` | goal | Thm 1.2 |  |
+| done | `theorem_1_3` | goal | Thm 1.3 |  |
 
 ### Section 2
 
@@ -508,19 +524,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `stationary_free_extension_exists` | goal | Infra: free-lift existence |  |
 | done | `theorem_6_10` | goal | Thm 6.10 |  |
 | done | `theorem_6_6` | goal | Thm 6.6 |  |
-
-### Section 7
-
-| Status | Node | Kind | Label | Blocked by |
-|---|---|---|---|---|
-| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
-| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
-| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
-| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
-| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
-| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
-| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
-| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
 
 ### Section 7
 
@@ -940,6 +943,19 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `proposition_7_8` | goal | Prop 7.8 |  |
 | done | `theorem_7_13` | goal | Thm 7.13 |  |
 | done | `theorem_7_9` | goal | Thm 7.9 |  |
+
+### Section 7
+
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
+| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
+| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
+| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
+| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
+| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
+| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
+| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
+| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
 
 ### Section 8
 
@@ -2284,7 +2300,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
-| provisional | `corollary_14_4` | goal | Cor 14.4 | `infra_14_4_assemble` |
+| done | `corollary_14_4` | goal | Cor 14.4 |  |
 | done | `infra_14_2_assemble` | infra | lemma_14_2 assemble |  |
 | done | `infra_14_2_closure` | infra | lemma_14_2: closure / packaging into the stated conclusion |  |
 | done | `infra_14_2_coherence` | infra | lemma_14_2: coherence / arrows / diagrams |  |
@@ -2300,26 +2316,26 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_14_2_su_system` | infra | Lem 14.2 subcubes: closed submodels form a subsystem |  |
 | done | `infra_14_2_su_union` | infra | Lem 14.2 subcubes: strong ω-union |  |
 | done | `infra_14_2_subcubes` | infra | Lem 14.2 subcubes |  |
-| provisional | `infra_14_3_assemble` | infra | theorem_14_3 assemble | `infra_14_3_remaining` |
+| done | `infra_14_3_assemble` | infra | theorem_14_3 assemble |  |
 | done | `infra_14_3_base` | infra | Thm 14.3 uniform base |  |
 | done | `infra_14_3_closure` | infra | theorem_14_3: closure / packaging into the stated conclusion |  |
 | done | `infra_14_3_coherence` | infra | theorem_14_3: coherence / arrows / diagrams |  |
 | done | `infra_14_3_key_estimate` | infra | theorem_14_3: key estimate / bound / isolation step |  |
 | done | `infra_14_3_main_construction` | infra | theorem_14_3: main construction or reduction from English |  |
-| provisional | `infra_14_3_remaining` | infra | infra_14_3_remaining: remaining hole upstream of infra_14_3_assemble | `infra_14_3_step` |
+| done | `infra_14_3_remaining` | infra | infra_14_3_remaining: remaining hole upstream of infra_14_3_assemble |  |
 | done | `infra_14_3_setup` | infra | theorem_14_3: setup / hypotheses / standing conventions |  |
 | done | `infra_14_3_st_card_cof` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): Here are the cardinal calculations at proper stages |  |
 | done | `infra_14_3_st_card_incr` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): At a limit their sizes are the same cardinal sum of the initial piece and the previously added disjoint pieces |  |
 | done | `infra_14_3_st_ch_bound` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): Choose a cardinal χ < κ which bounds γ, all retained piece sizes, all old vertex sizes, and the next requested enumeration segments |  |
 | done | `infra_14_3_st_ch_cofinal` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): Let δ = cf(κ). Choose an increasing sequence (α_i : i < δ) of ordinals below κ, cofinal in κ |  |
-| open | `infra_14_3_st_ch_cover` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): Finally take the unions over i < δ. The requested enumeration segments are cofinal, so these unions are the two original systems |  |
+| done | `infra_14_3_st_ch_cover` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): Finally take the unions over i < δ. The requested enumeration segments are cofinal, so these unions are the two original systems |  |
 | done | `infra_14_3_st_ch_init` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): For the initial stage, choose χ < κ bounding γ, the retained pieces, and the sizes of the requested initial enumeration segments |  |
 | done | `infra_14_3_st_ch_limit` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): At a nonzero limit i < δ, take componentwise unions and put f_i = ⋃_{j<i} f_j |  |
 | done | `infra_14_3_st_ch_rec` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): We construct continuous chains of subsystems ... and compatible full system isomorphisms |  |
 | done | `infra_14_3_st_ch_reqsize` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): the next requested enumeration segments |  |
 | done | `infra_14_3_st_ch_succ` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): Suppose U_i± and f_i are given. Choose a cardinal χ < κ which bounds γ, all retained piece sizes, all old vertex sizes, and the next requested enumeration segments |  |
 | done | `infra_14_3_st_ch_vert` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): fix enumerations of every growing vertex on each side by κ |  |
-| provisional | `infra_14_3_st_chain` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): Let δ = cf(κ). We construct continuous chains of subsystems and compatible full system isomorphisms | `infra_14_3_st_ch_cover` |
+| done | `infra_14_3_st_chain` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): Let δ = cf(κ). We construct continuous chains of subsystems and compatible full system isomorphisms |  |
 | done | `infra_14_3_st_cubes` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): Apply Lemma 14.2 on both sides |  |
 | done | `infra_14_3_st_ext_assign` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): The cardinal assignment on L' is monotone |  |
 | done | `infra_14_3_st_final` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): Finally take the unions over i < δ |  |
@@ -2338,28 +2354,28 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_14_3_st_succ` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): Suppose U_i± and f_i are given |  |
 | done | `infra_14_3_st_succ_cubes` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): Apply the extension part of Lemma 14.2 |  |
 | done | `infra_14_3_st_upclosed` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): The set Q is upward closed |  |
-| provisional | `infra_14_3_step` | infra | Thm 14.3 cardinal step | `infra_14_3_st_chain` |
-| provisional | `infra_14_4_assemble` | infra | corollary_14_4 assemble | `infra_14_4_remaining`, `theorem_14_3` |
+| done | `infra_14_3_step` | infra | Thm 14.3 cardinal step |  |
+| done | `infra_14_4_assemble` | infra | corollary_14_4 assemble |  |
 | done | `infra_14_4_basis` | infra | 14.4 a basis of the point geometry of a pointed model |  |
 | done | `infra_14_4_closure` | infra | corollary_14_4: closure / packaging into the stated conclusion |  |
 | done | `infra_14_4_coherence` | infra | corollary_14_4: coherence / arrows / diagrams |  |
 | done | `infra_14_4_key_estimate` | infra | corollary_14_4: key estimate / bound / isolation step |  |
 | done | `infra_14_4_main_construction` | infra | corollary_14_4: main construction or reduction from English |  |
-| provisional | `infra_14_4_remaining` | infra | infra_14_4_remaining: remaining hole upstream of infra_14_4_assemble | `infra_14_3_remaining` |
+| done | `infra_14_4_remaining` | infra | infra_14_4_remaining: remaining hole upstream of infra_14_4_assemble |  |
 | done | `infra_14_4_setup` | infra | corollary_14_4: setup / hypotheses / standing conventions |  |
 | done | `infra_14_4_zero` | infra | Cor 14.4 zero-axis system |  |
 | done | `infra_14_4_zero_system` | infra | 14.4 a pointed model with a basis is a zero-axis pointed system |  |
-| provisional | `infra_14_5_assemble` | infra | theorem_14_5 assemble | `corollary_14_4`, `infra_14_5_remaining` |
+| done | `infra_14_5_assemble` | infra | theorem_14_5 assemble |  |
 | done | `infra_14_5_closure` | infra | theorem_14_5: closure / packaging into the stated conclusion |  |
 | done | `infra_14_5_coherence` | infra | theorem_14_5: coherence / arrows / diagrams |  |
 | done | `infra_14_5_key_estimate` | infra | theorem_14_5: key estimate / bound / isolation step |  |
 | done | `infra_14_5_main_construction` | infra | theorem_14_5: main construction or reduction from English |  |
-| provisional | `infra_14_5_point` | infra | Thm 14.5 point pattern | `corollary_14_4` |
+| done | `infra_14_5_point` | infra | Thm 14.5 point pattern |  |
 | done | `infra_14_5_point_data` | infra | Theorem 14.5 (Categoricity on a tail): Choose γ as above |  |
 | done | `infra_14_5_point_pattern` | infra | Theorem 14.5 (Categoricity on a tail): Fix a sufficiently large categorical cardinal ρ ≥ γ at which a pointed presentation with the chosen diagram of M₀ exists and the stabilized K-diagrams on its enumeration are preserved by strong maps into larger models |  |
-| provisional | `infra_14_5_remaining` | infra | infra_14_5_remaining: remaining hole upstream of infra_14_5_assemble | `infra_14_4_remaining`, `infra_14_5_point` |
+| done | `infra_14_5_remaining` | infra | infra_14_5_remaining: remaining hole upstream of infra_14_5_assemble |  |
 | done | `infra_14_5_setup` | infra | theorem_14_5: setup / hypotheses / standing conventions |  |
 | done | `lemma_14_2` | goal | Lem 14.2 |  |
-| provisional | `theorem_14_3` | goal | Thm 14.3 | `infra_14_3_assemble` |
-| provisional | `theorem_14_5` | goal | Thm 14.5 | `infra_14_5_assemble` |
+| done | `theorem_14_3` | goal | Thm 14.3 |  |
+| done | `theorem_14_5` | goal | Thm 14.5 |  |
 

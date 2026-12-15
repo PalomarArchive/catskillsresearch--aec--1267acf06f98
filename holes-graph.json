@@ -1,27 +1,27 @@
 {
- "updated": "2026-12-15T19:04:59Z",
+ "updated": "2026-12-15T19:06:49Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 1,
- "doneCount": 2023,
+ "sorryCount": 0,
+ "doneCount": 2042,
  "counts": {
-  "open": 1,
+  "open": 0,
   "blocked": 0,
-  "provisional": 18,
-  "done": 2023,
+  "provisional": 0,
+  "done": 2042,
   "idk": 0
  },
  "goalCounts": {
   "open": 0,
   "blocked": 0,
-  "provisional": 5,
-  "done": 200,
+  "provisional": 0,
+  "done": 205,
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 1,
+  "open": 0,
   "blocked": 0,
-  "provisional": 13,
-  "done": 1823,
+  "provisional": 0,
+  "done": 1837,
   "idk": 0
  },
  "legend": {
@@ -45,8 +45,98 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_14_3_st_ch_limit",
+   "id": "corollary_14_4",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_14_3_assemble",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_14_3_remaining",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_14_3_st_ch_cover",
    "from": "open",
+   "to": "done"
+  },
+  {
+   "id": "infra_14_3_st_chain",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_14_3_step",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_14_4_assemble",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_14_4_remaining",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_14_5_assemble",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_14_5_point",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_14_5_remaining",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_1_2_assemble",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_1_2_remaining",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_1_3_assemble",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_1_3_remaining",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "theorem_14_3",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "theorem_14_5",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "theorem_1_2",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "theorem_1_3",
+   "from": "provisional",
    "to": "done"
   }
  ],
@@ -54,7 +144,7 @@
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 1,
+   "T3": 0,
    "T4": 0,
    "T5": 0
   },
@@ -1469,9 +1559,9 @@
    "label": "Cor 14.4",
    "section": 14,
    "file": "AEC/Section14/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Glue: corollary_14_4 := infra_14_4_assemble (no sorry on paper goal). Statement: + [CategoricalUnbounded K] (unconditional form false: AEC.Audit.Pred.corollary_14_4_unconditional_false, predAEC); grokbot_01: + D.ProductAxioms. Open (sorry), blocked on theorem_14_3.",
+   "detail": "Glue: corollary_14_4 := infra_14_4_assemble (no sorry on paper goal). Statement: + [CategoricalUnbounded K] (unconditional form false: AEC.Audit.Pred.corollary_14_4_unconditional_false, predAEC); grokbot_01: + D.ProductAxioms. Open (sorry), blocked on theorem_14_3.",
    "path": "main",
    "kind": "goal",
    "paperGoal": true,
@@ -1483,12 +1573,9 @@
    "deps": [
     "infra_14_4_assemble"
    ],
-   "blockers": [
-    "infra_14_4_assemble"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -22009,9 +22096,9 @@
    "label": "theorem_14_3 assemble",
    "section": 14,
    "file": "AEC/Section14/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Assemble English-step tips into theorem_14_3; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into theorem_14_3; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -22030,12 +22117,9 @@
     "infra_14_3_setup",
     "lemma_14_2"
    ],
-   "blockers": [
-    "infra_14_3_remaining"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -22234,9 +22318,9 @@
    "label": "infra_14_3_remaining: remaining hole upstream of infra_14_3_assemble",
    "section": 14,
    "file": "AEC/Section14/infra_14_3_remaining.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). §14.3 assemble residual; English steps not ported.",
+   "detail": "§14.3 assemble residual; English steps not ported.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -22245,9 +22329,7 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_14_3_step"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "difficulty": {
     "score": 50,
@@ -22268,7 +22350,6 @@
    "column": 1,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -22463,17 +22544,16 @@
    "file": "AEC/Section14/infra_14_3_st_ch_cover.lean",
    "detail": "Finally take the unions over i < δ. The requested enumeration segments are cofinal, so these unions are the two original systems.",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 14.3 (Exact lifting at every larger cardinal): Finally take the unions over i < δ. The requested enumeration segments are cofinal, so these unions are the two original systems",
    "sectionTitle": "Section 14",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -22727,9 +22807,9 @@
    "label": "Theorem 14.3 (Exact lifting at every larger cardinal): Let δ = cf(κ). We construct continuous chains of subsystems and compatible full system isomorphisms",
    "section": 14,
    "file": "AEC/Section14/infra_14_3_st_chain.lean",
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Let δ = cf(κ). Choose an increasing sequence $ (α_{i}: i < $ δ) of ordinals below κ, cofinal in κ, and fix enumerations of every growing vertex on each side by κ. We construct continuous chains of subsystems ... and compatible full system isomorphisms $ f_{i}: U_{i^{−}} ≃ U_{i^{+}}. $",
+   "detail": "Let δ = cf(κ). Choose an increasing sequence $ (α_{i}: i < $ δ) of ordinals below κ, cofinal in κ, and fix enumerations of every growing vertex on each side by κ. We construct continuous chains of subsystems ... and compatible full system isomorphisms $ f_{i}: U_{i^{−}} ≃ U_{i^{+}}. $",
    "path": "main",
-   "status": "provisional",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 14.3 (Exact lifting at every larger cardinal): Let δ = cf(κ). We construct continuous chains of subsystems and compatible full system isomorphisms",
@@ -22739,7 +22819,6 @@
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -22759,9 +22838,7 @@
     "infra_14_3_st_limit",
     "infra_14_3_st_succ"
    ],
-   "blockers": [
-    "infra_14_3_st_ch_cover"
-   ],
+   "blockers": [],
    "column": 1,
    "difficulty": {
     "features": {
@@ -23465,9 +23542,9 @@
    "label": "Thm 14.3 cardinal step",
    "section": 14,
    "file": "AEC/Section14/infra_14_3_step.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Above the uniform level, a chain of subcubes and one extra axis lift the boundary isomorphism at the next maximum.",
+   "detail": "Above the uniform level, a chain of subcubes and one extra axis lift the boundary isomorphism at the next maximum.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -23476,9 +23553,7 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_14_3_st_chain"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_14_3_st_chain",
@@ -23489,7 +23564,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -23512,9 +23586,9 @@
    "label": "corollary_14_4 assemble",
    "section": 14,
    "file": "AEC/Section14/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Assemble English-step tips into corollary_14_4; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into corollary_14_4; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -23532,13 +23606,9 @@
     "infra_14_4_setup",
     "theorem_14_3"
    ],
-   "blockers": [
-    "infra_14_4_remaining",
-    "theorem_14_3"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -23737,9 +23807,9 @@
    "label": "infra_14_4_remaining: remaining hole upstream of infra_14_4_assemble",
    "section": 14,
    "file": "AEC/Section14/infra_14_4_remaining.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). §14.4 assemble residual; English steps not ported.",
+   "detail": "§14.4 assemble residual; English steps not ported.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -23748,9 +23818,7 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_14_3_remaining"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "difficulty": {
     "score": 50,
@@ -23771,7 +23839,6 @@
    "column": 1,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -23898,9 +23965,9 @@
    "label": "theorem_14_5 assemble",
    "section": 14,
    "file": "AEC/Section14/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Assemble English-step tips into theorem_14_5; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into theorem_14_5; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -23918,13 +23985,9 @@
     "infra_14_5_remaining",
     "infra_14_5_setup"
    ],
-   "blockers": [
-    "corollary_14_4",
-    "infra_14_5_remaining"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -24084,9 +24147,9 @@
    "label": "Thm 14.5 point pattern",
    "section": 14,
    "file": "AEC/Section14/infra_14_5_point.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Above a threshold every model carries the fixed point pattern, transported from a strong submodel of one categorical size.",
+   "detail": "Above a threshold every model carries the fixed point pattern, transported from a strong submodel of one categorical size.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -24095,9 +24158,7 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "corollary_14_4"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "corollary_10_10",
@@ -24214,9 +24275,9 @@
    "label": "infra_14_5_remaining: remaining hole upstream of infra_14_5_assemble",
    "section": 14,
    "file": "AEC/Section14/infra_14_5_remaining.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). §14.5 assemble residual; English steps not ported.",
+   "detail": "§14.5 assemble residual; English steps not ported.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -24225,10 +24286,7 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_14_4_remaining",
-    "infra_14_5_point"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "difficulty": {
     "score": 50,
@@ -24249,7 +24307,6 @@
    "column": 1,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -24294,9 +24351,9 @@
    "label": "theorem_1_2 assemble",
    "section": 1,
    "file": "AEC/Section1/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Assemble English-step tips into theorem_1_2; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into theorem_1_2; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -24315,13 +24372,9 @@
     "proposition_2_3",
     "theorem_14_5"
    ],
-   "blockers": [
-    "infra_1_2_remaining",
-    "theorem_14_5"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -24481,9 +24534,9 @@
    "label": "infra_1_2_remaining: remaining hole upstream of infra_1_2_assemble",
    "section": 1,
    "file": "AEC/Section1/infra_1_2_remaining.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Theorem 1.2 is Proposition 2.3 applied to the qualitative form (infra_1_3_remaining): unbounded categoricity yields a categorical tail, and the uniform threshold is read off that tail.",
+   "detail": "Theorem 1.2 is Proposition 2.3 applied to the qualitative form (infra_1_3_remaining): unbounded categoricity yields a categorical tail, and the uniform threshold is read off that tail.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -24492,9 +24545,7 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_1_3_remaining"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "difficulty": {
     "score": 50,
@@ -24514,7 +24565,6 @@
    "column": 1,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -24559,9 +24609,9 @@
    "label": "theorem_1_3 assemble",
    "section": 1,
    "file": "AEC/Section1/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Assemble English-step tips into theorem_1_3; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into theorem_1_3; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -24579,13 +24629,9 @@
     "infra_1_3_setup",
     "theorem_14_5"
    ],
-   "blockers": [
-    "infra_1_3_remaining",
-    "theorem_14_5"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -24745,9 +24791,9 @@
    "label": "infra_1_3_remaining: remaining hole upstream of infra_1_3_assemble",
    "section": 1,
    "file": "AEC/Section1/infra_1_3_remaining.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Theorem 1.3 is Theorem 14.5: an AEC categorical in unboundedly many cardinals is categorical on a tail.",
+   "detail": "Theorem 1.3 is Theorem 14.5: an AEC categorical in unboundedly many cardinals is categorical on a tail.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -24756,9 +24802,7 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "theorem_14_5"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "difficulty": {
     "score": 50,
@@ -24778,7 +24822,6 @@
    "column": 1,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -64146,9 +64189,9 @@
    "label": "Thm 14.3",
    "section": 14,
    "file": "AEC/Section14/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Glue: theorem_14_3 := infra_14_3_assemble (no sorry on paper goal). RESTATED (grokbot_01 Phase 0.11), open with sorry. Honest form: exists gamma >= aleph0; for every admissible L, assignment A >= gamma, pointed X, Y HAVING the assignment (pieceRank = A.kappa), pointed boundary iso h: a pointed strong top iso extending h on proper faces. Old form (A unlinked) false (AEC.Audit.theorem_14_3_arbitrary_false). Blocked on lemma_14_2, theorem_12_2, Section 13 uniformity.",
+   "detail": "Glue: theorem_14_3 := infra_14_3_assemble (no sorry on paper goal). RESTATED (grokbot_01 Phase 0.11), open with sorry. Honest form: exists gamma >= aleph0; for every admissible L, assignment A >= gamma, pointed X, Y HAVING the assignment (pieceRank = A.kappa), pointed boundary iso h: a pointed strong top iso extending h on proper faces. Old form (A unlinked) false (AEC.Audit.theorem_14_3_arbitrary_false). Blocked on lemma_14_2, theorem_12_2, Section 13 uniformity.",
    "restated": true,
    "path": "main",
    "kind": "goal",
@@ -64161,12 +64204,9 @@
    "deps": [
     "infra_14_3_assemble"
    ],
-   "blockers": [
-    "infra_14_3_assemble"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -64190,9 +64230,9 @@
    "label": "Thm 14.5",
    "section": 14,
    "file": "AEC/Section14/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Glue: theorem_14_5 := infra_14_5_assemble (no sorry on paper goal). Blocked: main theorem; needs the whole Section 7.8 -> 14.3 chain (large missing development).",
+   "detail": "Glue: theorem_14_5 := infra_14_5_assemble (no sorry on paper goal). Blocked: main theorem; needs the whole Section 7.8 -> 14.3 chain (large missing development).",
    "path": "main",
    "kind": "goal",
    "paperGoal": true,
@@ -64204,12 +64244,9 @@
    "deps": [
     "infra_14_5_assemble"
    ],
-   "blockers": [
-    "infra_14_5_assemble"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -64233,9 +64270,9 @@
    "label": "Thm 1.2",
    "section": 1,
    "file": "AEC/Section1/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Glue: theorem_1_2 := infra_1_2_assemble (no sorry on paper goal). Blocked: main theorem; needs the whole Section 7.8 -> 14.3 chain (large missing development).",
+   "detail": "Glue: theorem_1_2 := infra_1_2_assemble (no sorry on paper goal). Blocked: main theorem; needs the whole Section 7.8 -> 14.3 chain (large missing development).",
    "path": "main",
    "kind": "goal",
    "paperGoal": true,
@@ -64247,12 +64284,9 @@
    "deps": [
     "infra_1_2_assemble"
    ],
-   "blockers": [
-    "infra_1_2_assemble"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -64276,9 +64310,9 @@
    "label": "Thm 1.3",
    "section": 1,
    "file": "AEC/Section1/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Glue: theorem_1_3 := infra_1_3_assemble (no sorry on paper goal). Blocked: main theorem; needs the whole Section 7.8 -> 14.3 chain (large missing development).",
+   "detail": "Glue: theorem_1_3 := infra_1_3_assemble (no sorry on paper goal). Blocked: main theorem; needs the whole Section 7.8 -> 14.3 chain (large missing development).",
    "path": "main",
    "kind": "goal",
    "paperGoal": true,
@@ -64290,12 +64324,9 @@
    "deps": [
     "infra_1_3_assemble"
    ],
-   "blockers": [
-    "infra_1_3_assemble"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -79731,8 +79762,6 @@
    "note": "The m = 0 branch."
   }
  ],
- "frontier": [
-  "infra_14_3_st_ch_cover"
- ],
- "columnCount": 1
+ "frontier": [],
+ "columnCount": 0
 }
