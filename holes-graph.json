@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T14:00:47Z",
+ "updated": "2026-12-15T14:02:11Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 6,
- "doneCount": 1915,
+ "sorryCount": 5,
+ "doneCount": 1916,
  "counts": {
   "open": 3,
-  "blocked": 3,
+  "blocked": 2,
   "provisional": 37,
-  "done": 1915,
+  "done": 1916,
   "idk": 0
  },
  "goalCounts": {
@@ -19,9 +19,9 @@
  },
  "subgoalCounts": {
   "open": 3,
-  "blocked": 3,
+  "blocked": 2,
   "provisional": 28,
-  "done": 1719,
+  "done": 1720,
   "idk": 0
  },
  "legend": {
@@ -46,13 +46,13 @@
  "statusChanges": [
   {
    "id": "infra_12_3_tree_limit_branch",
-   "from": "blocked",
-   "to": "open"
-  },
-  {
-   "id": "infra_12_3_tree_limit_bunion",
    "from": "open",
    "to": "done"
+  },
+  {
+   "id": "infra_12_3_tree_limit_ref",
+   "from": "blocked",
+   "to": "open"
   }
  ],
  "difficultyCounts": {
@@ -64,7 +64,7 @@
    "T5": 1
   },
   "blocked": {
-   "T1": 1,
+   "T1": 0,
    "T2": 0,
    "T3": 0,
    "T4": 2,
@@ -18376,17 +18376,16 @@
    "file": "AEC/Section12/infra_12_3_tree_limit_branch.lean",
    "detail": "aec.tex 4716 \"At a limit i ≤ ϵ, take unions along each branch and in the reference chain. The lower-dimensional working scheme has the chain and common-upper-bound properties, and these unions have size µ. The coherent boundary maps have unions which are onto the reference boundary: each previous reference vertex was already the image of the corresponding branch vertex. Thus the invariant persists.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 12.3 (Joint boundary comparisons): (t2c) the union along a branch η of length ℓ: the branch worlds C_{η↾i} (i < ℓ, indexed by ℓ.ToType) with the coherent inclusions of the stage have a pointed uniform union (the chain-union property; fewer than μ levels since ℓ.card < µ)",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -18492,7 +18491,7 @@
    "file": "AEC/Section12/infra_12_3_tree_limit_ref.lean",
    "detail": "aec.tex 4716 \"At a limit i ≤ ϵ, take unions along each branch and in the reference chain. The lower-dimensional working scheme has the chain and common-upper-bound properties, and these unions have size µ. The coherent boundary maps have unions which are onto the reference boundary: each previous reference vertex was already the image of the corresponding branch vertex. Thus the invariant persists.\"",
    "path": "main",
-   "status": "blocked",
+   "status": "open",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 12.3 (Joint boundary comparisons): (t2d) the union of the reference chain: the reference worlds R_i (i < ℓ, indexed by ℓ.ToType) with the coherent inclusions of the stage have a pointed uniform union (the chain-union property; fewer than μ levels since ℓ.card < µ)",
@@ -18510,9 +18509,7 @@
    "deps": [
     "infra_12_3_tree_limit_branch"
    ],
-   "blockers": [
-    "infra_12_3_tree_limit_branch"
-   ],
+   "blockers": [],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -18525,7 +18522,7 @@
     "tier": "T1",
     "tierName": "easy"
    },
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_12_3_tree_out",
@@ -19274,7 +19271,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2,
+   "column": 1,
    "startStep": "Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound."
   },
   {
@@ -19363,7 +19360,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3,
+   "column": 2,
    "startStep": "First prove a μ-sized convex strip can avoid the old tuple supports, then state realization over the outside layout."
   },
   {
@@ -76147,7 +76144,8 @@
  ],
  "frontier": [
   "infra_12_2_succ_active",
-  "infra_12_3_tree_limit_branch"
+  "infra_12_3_tree_limit_ref",
+  "infra_12_5_raw"
  ],
- "columnCount": 3
+ "columnCount": 2
 }
