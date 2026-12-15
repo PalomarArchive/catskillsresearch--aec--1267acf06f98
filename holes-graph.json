@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T16:40:34Z",
+ "updated": "2026-12-15T16:42:14Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 13,
- "doneCount": 1953,
+ "sorryCount": 12,
+ "doneCount": 1954,
  "counts": {
-  "open": 6,
+  "open": 5,
   "blocked": 7,
   "provisional": 37,
-  "done": 1953,
+  "done": 1954,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 6,
+  "open": 5,
   "blocked": 7,
   "provisional": 28,
-  "done": 1757,
+  "done": 1758,
   "idk": 0
  },
  "legend": {
@@ -45,7 +45,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_5_freeze_card",
+   "id": "infra_12_5_freeze",
    "from": "open",
    "to": "done"
   }
@@ -53,7 +53,7 @@
  "difficultyCounts": {
   "open": {
    "T1": 1,
-   "T2": 3,
+   "T2": 2,
    "T3": 2,
    "T4": 0,
    "T5": 0
@@ -20604,17 +20604,16 @@
    "file": "AEC/Section12/infra_12_5_freeze.lean",
    "detail": "aec.tex 4740 \"Also freeze the following record: which positions of F are old, the tile label and rational coordinate of each old position in an exceptional fiber, the exceptional-fiber grouping, the labels and supporting lists of both candidates and c, and all order comparisons and equalities among these positions. ... Up to renaming the other positions on a set of size at most ζ, these records form a set.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 12.5 (Testing on rationally tiled parameter orders): the frozen record: a set-sized copy (on a fixed set of size ζ) of an ordered set X ⊇ supports with its old positions, their colours and both candidate lists",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -20873,7 +20872,6 @@
     "infra_12_5_slot"
    ],
    "blockers": [
-    "infra_12_5_freeze",
     "infra_12_5_slot"
    ],
    "difficulty": {

@@ -30,7 +30,50 @@ theorem infra_12_5_freeze {lab : Type u} {arity : lab → ℕ} {I L α : Type u}
       (∀ (i : I) (t : ↥F.F.T) (ht : t ∈ F.F.base), e i = ιT t → κ i = F.col ⟨t, ht⟩) ∧
       (∀ a, SupportTerm.along ιT (F.F.z (ε a)) = z a) ∧
       ∀ a, SupportTerm.along ιT (F.F.z' (ε a)) = z' a := by
-  sorry
+  classical
+  obtain ⟨j₀⟩ : Nonempty (↥X ↪ ζ.out) := by
+    rw [← Cardinal.le_def, Cardinal.mk_out]
+    exact hXc
+  obtain ⟨a₀⟩ : Nonempty (α ↪ ζ.out) := by
+    rw [← Cardinal.le_def, Cardinal.mk_out]
+    exact hα
+  let k : ↥X ≃ ↥(Set.range j₀) := Equiv.ofInjective j₀ j₀.injective
+  let ιfun : ↥(Set.range j₀) → L := fun t => (k.symm t).1
+  have ιinj : Function.Injective ιfun := fun a b h => k.symm.injective (Subtype.ext h)
+  letI ordT : LinearOrder ↥(Set.range j₀) := LinearOrder.lift' ιfun ιinj
+  let ιT : ↥(Set.range j₀) ↪o L := ⟨⟨ιfun, ιinj⟩, Iff.rfl⟩
+  have hrange : Set.range ιT = X := by
+    ext x
+    constructor
+    · rintro ⟨t, rfl⟩
+      exact (k.symm t).2
+    · intro hx
+      refine ⟨k ⟨x, hx⟩, ?_⟩
+      change (k.symm (k ⟨x, hx⟩)).1 = x
+      rw [Equiv.symm_apply_apply]
+  let ε : α ≃ ↥(Set.range a₀) := Equiv.ofInjective a₀ a₀.injective
+  have hz : ∀ a, termSupport (z a) ⊆ Set.range ιT := fun a x hx => by
+    rw [hrange]
+    exact hX (Or.inl (termSupport_subset_tupleSupport z a hx))
+  have hz' : ∀ a, termSupport (z' a) ⊆ Set.range ιT := fun a x hx => by
+    rw [hrange]
+    exact hX (Or.inr (termSupport_subset_tupleSupport z' a hx))
+  let F0 : FrozenData lab arity ζ :=
+    { A := Set.range a₀
+      T := Set.range j₀
+      ord := ordT
+      base := {t | ιT t ∈ Set.range e}
+      z := fun a => (z (ε.symm a)).pullback ιT (hz _)
+      z' := fun a => (z' (ε.symm a)).pullback ιT (hz' _) }
+  let col : ↥F0.base → Fin m := fun t => κ (Classical.choose t.2)
+  refine ⟨⟨F0, col⟩, ιT, ε, hrange, fun t => Iff.rfl, ?_, fun a => ?_, fun a => ?_⟩
+  · intro i t ht h
+    have h0 : e (Classical.choose ht) = ιT t := Classical.choose_spec ht
+    exact congrArg κ (e.injective (h.trans h0.symm))
+  · change SupportTerm.along ιT ((z (ε.symm (ε a))).pullback ιT (hz _)) = z a
+    rw [SupportTerm.along_pullback, Equiv.symm_apply_apply]
+  · change SupportTerm.along ιT ((z' (ε.symm (ε a))).pullback ιT (hz' _)) = z' a
+    rw [SupportTerm.along_pullback, Equiv.symm_apply_apply]
 
 end
 end AEC
