@@ -1,12 +1,15 @@
 module
 
 public import AEC.Section11.Claim1111
+public import AEC.Section11.infra_11_11_fl_indep
+public import AEC.Section11.infra_11_11_fl_some_of_indep
 
 /-!
 - result: Claim 11.11 (Free lifts preserve freshness)
 - source: AEC/Section11/text.md:188
 - step: Let a realize the free lift in an extension Y of V.
 - excerpt: Proof. Let a realize the free lift in an extension Y of V. If a is not fresh, finite character gives a finite tuple $ c ⊆ P (V_{s}) $ with a ∈ cl $ c ∪ D_{s} $ (Y).
+- note: assembly (Dec 15), REPAIR OF STUB DECOMPOSITION: split into infra_11_11_fl_indep (finite character, comparison tuples, transport, rank: fl_finite_char, fl_approx, fl_iso_closure, fl_rank) and infra_11_11_fl_some_of_indep (Lemma 11.4). Conclusion is Definition 11.8 as stated (INTERPRETATION Dec 15, see FreeLiftFresh).
 -/
 
 @[expose] public section
@@ -24,36 +27,15 @@ theorem infra_11_11_free_lift (K : AbstractElementaryClass.{u}) (S : SystemShape
     (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalUnbounded K] {n : ℕ}
     {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) :
     ∃ T, EligibleSubclass W.eligible T ∧ ∃ hT : Tail W.eligible T, FreeLiftFresh K S W Gd T hT := by
-  /- Proof notes for a later attempt:
-     * Re-assessed (Dec 11): a massive project. It needs the Claim 6.9 support-copy/majority
-       argument for an arbitrary tied free lift in `G_L` with the diagram and freshness
-       transport, then the rank contradiction. `infra_11_12_fb_product` and
-       `infra_11_10_tb_build` face the same missing packaging of approximation sequences with
-       pointed geometric comparisons; a reusable lemma 'approximation tuple with prescribed joint
-       diagram with `c`, independent over `D_s(X)`' would serve all three.
-     * The rank contradiction in the English proof only applies after producing,
-       for every finite dependence witness `c`, an approximation tuple in `V`
-       with the required joint diagram with `c`.
-     * That tuple must be independent over `D_s(X)` and retain its free-lift
-       marginal. The coordinatewise majority bounds need one common
-       approximation index outside the finite union of exceptional sets.
-     * The resulting diagram equality must be upgraded by `hpack` to a system
-       isomorphism fixing `c`; only then can dependence be transported into
-       `D_s(V)` and contradict the larger relative rank.
-     * `Gd.fresh μ` only gives uniqueness after both tuples are already shown
-       jointly fresh. It cannot provide the missing fresh comparison tuple or
-       transfer the assumed dependence of `q` by itself.
-     * `infra_11_11_fresh_pi` and `infra_11_11_product` consume
-       `FreeLiftFresh`; they do not supply this first clause. The missing
-       construction is the Claim 6.9 support-copy/majority argument for this
-       arbitrary tied free lift, with its diagram and freshness transport made
-       explicit.
-     * The generalized 6.9/6.10 helpers provide approximation sequences and
-       majority answers for a fixed tuple, but there is no packaged step that
-       turns the coordinatewise answers with `c` into a pointed geometric
-       comparison fixing `c` while preserving `JointlyFreshIndexed`.
-  -/
-  sorry
+  -- assembly (REPAIR OF STUB DECOMPOSITION, Dec 15): the coordinate of the free lift is
+  -- independent over cl(P(V_s) ∪ D_s(Y)) (infra_11_11_fl_indep, aec.tex 4650-4656), hence fresh
+  -- for some extension of the pieces (infra_11_11_fl_some_of_indep, aec.tex 4608, Lemma 11.4).
+  obtain ⟨T, hTe, hT, hind⟩ := infra_11_11_fl_indep K S W Gd hpack hD hls0
+  refine ⟨T, hTe, hT, ?_⟩
+  intro μ hμ X V f hf p q e ep s hs geoXV geoXP geoVQ h1 h2 h3 h4 h5 h6 h7 h8
+  obtain ⟨hvt, hx, hncl⟩ :=
+    hind μ hμ X V f hf p q e ep s hs geoXV geoXP geoVQ h1 h2 h3 h4 h5 h6 h7 h8
+  exact ⟨hvt, infra_11_11_fl_some_of_indep K hD hls0 (Gd.P V) (Gd.P q.host) geoVQ h3 s hs _ hx hncl⟩
 
 end
 end AEC

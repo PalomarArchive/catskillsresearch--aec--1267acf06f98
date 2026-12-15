@@ -8195,5 +8195,77 @@
   "score": 40,
   "tier": "T3",
   "tierName": "medium"
+ },
+ "infra_11_11_fl_some_of_indep": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Lemma 11.4: extend images of pieces to relative bases at each label, adding x at s; assemble a witnessing partition.",
+  "score": 55,
+  "tier": "T3",
+  "tierName": "medium"
+ },
+ "infra_11_11_fl_finite_char": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Unpack the finite witness of InClosure and list its part in the image by preimages.",
+  "score": 20,
+  "tier": "T2",
+  "tierName": "easy"
+ },
+ "infra_11_11_fl_iso_closure": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Point independence preserved by strong pointed maps; relative spans carried by vertex bijections.",
+  "score": 40,
+  "tier": "T3",
+  "tierName": "medium"
+ },
+ "infra_11_11_fl_rank": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Matroid rank in the contraction by D_s: an independent set in cl(c) has at most |c| elements.",
+  "score": 45,
+  "tier": "T3",
+  "tierName": "medium"
+ },
+ "infra_11_11_fl_approx": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Lemma 6.9 support-copy and majority argument with a common index, diagram equality to structural isomorphism; to be split further.",
+  "score": 95,
+  "tier": "T5",
+  "tierName": "major"
+ },
+ "infra_11_11_fl_indep": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Assembly by contradiction from finite character, comparison tuples, transport and rank.",
+  "score": 30,
+  "tier": "T2",
+  "tierName": "easy"
  }
 }
