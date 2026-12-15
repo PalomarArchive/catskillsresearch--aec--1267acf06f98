@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T09:33:06Z",
+ "updated": "2026-12-15T09:34:46Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 10,
- "doneCount": 1857,
+ "sorryCount": 9,
+ "doneCount": 1858,
  "counts": {
-  "open": 8,
+  "open": 7,
   "blocked": 2,
   "provisional": 32,
-  "done": 1857,
+  "done": 1858,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 8,
+  "open": 7,
   "blocked": 2,
   "provisional": 23,
-  "done": 1661,
+  "done": 1662,
   "idk": 0
  },
  "legend": {
@@ -45,7 +45,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_10_3_sem_map_strong",
+   "id": "infra_10_3_sem_step",
    "from": "open",
    "to": "done"
   }
@@ -54,7 +54,7 @@
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 3,
+   "T3": 2,
    "T4": 4,
    "T5": 1
   },
@@ -6346,17 +6346,16 @@
    "file": "AEC/Section10/infra_10_3_sem_step.lean",
    "detail": "aec.tex 2688 (Proposition 6.12) \"realize $ p $ in an extension $ B \\ge A $ and then realize $ q^{B} $ in a further extension\"; 3941 (Proposition 10.2) \"there is exactly one nonalgebraic extension of $ p_{0}.$ This extension is its free lift.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Definition 10.3 (products of copies of p₀): product clause (step): a realization of p₀ outside a size-λ₀ section extends a product there",
    "sectionTitle": "Section 10",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -18720,7 +18719,6 @@
    ],
    "blockers": [
     "infra_10_3_sem_perm",
-    "infra_10_3_sem_step",
     "infra_10_3_sem_sublist",
     "infra_10_3_sem_tower"
    ],
@@ -73586,7 +73584,6 @@
  ],
  "frontier": [
   "infra_10_3_sem_perm",
-  "infra_10_3_sem_step",
   "infra_10_3_sem_sublist",
   "infra_10_3_sem_tower",
   "infra_12_2_succ_active",
