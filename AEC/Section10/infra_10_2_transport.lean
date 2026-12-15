@@ -11,6 +11,7 @@ public import AEC.Section10.infra_10_2_free_ext
   `M₀` by an isomorphism. Realization of `p₀` is read as in Definition 10.3: "in a strong section
   N ≤_K M of size λ₀ containing M₀ ∪ {a}, the type tp(a/M₀) is p₀". Existence of nonalgebraic
   extensions is `infra_10_2_free_ext`; uniqueness is minimality.
+- note: REPAIR OF STUB DECOMPOSITION (Dec 15): the statement also exports that realization is preserved and reflected by strong maps over the copy of M₀ (aec.tex 3963 "These definitions do not depend on the section. Two sections lie in a third section of size \(λ_{0},\) by the Löwenheim--Skolem axiom and coherence. ... Strong embeddings over $ M_{0}$ preserve and reflect both membership in P and finite independence"), needed by `infra_10_3_data`. Forward composes the section with the strong map; backward takes a Löwenheim-Skolem section of the smaller model around M₀ and the point, and identifies the two types in the larger model.
 -/
 
 @[expose] public section
@@ -48,7 +49,11 @@ theorem infra_10_2_transport (K : AbstractElementaryClass.{u}) [CategoricalUnbou
         (∀ b, g1 b ≠ a1) → (∀ b, g2 b ≠ a2) →
         ∃ (N : Model K.τ) (h1 : Language.Embedding K.τ N1.carrier N.carrier)
           (h2 : Language.Embedding K.τ N2.carrier N.carrier),
-          K.Mem N ∧ K.Strong h1 ∧ K.Strong h2 ∧ h1 a1 = h2 a2 ∧ ∀ x, h1 (g1 x) = h2 (g2 x)) := by
+          K.Mem N ∧ K.Strong h1 ∧ K.Strong h2 ∧ h1 a1 = h2 a2 ∧ ∀ x, h1 (g1 x) = h2 (g2 x)) ∧
+      (∀ (M N : Model K.τ) (f : Language.Embedding K.τ M0.carrier M.carrier)
+        (g : Language.Embedding K.τ M.carrier N.carrier) (a : M.carrier),
+        K.Mem M → K.Mem N → K.Strong f → K.Strong g →
+        (realizes M f a ↔ realizes N (g.comp f) (g a))) := by
   classical
   -- K is categorical in λ₀: carry `ps` to `M₀`
   obtain ⟨φ⟩ := hlam0.closedLevel.cat.unique_model M0 As hM hAs hcard hAsc
@@ -83,7 +88,7 @@ theorem infra_10_2_transport (K : AbstractElementaryClass.{u}) [CategoricalUnbou
     have h2 := LamType.Extends.trans hlam0 hS hW.toExtends
     obtain ⟨P, k1, k2, hP, hk1, hk2, hcomm, hc⟩ := h2
     exact ⟨P, k1, k2, hP, hk1, hk2, fun x => hcomm x, hc⟩
-  refine ⟨realizes, ?_, ?_, ?_⟩
+  refine ⟨realizes, ?_, ?_, ?_, ?_⟩
   · rintro a ⟨q, t, ht, htg, htc, -⟩
     apply q.out a
     apply t.injective
@@ -100,6 +105,42 @@ theorem infra_10_2_transport (K : AbstractElementaryClass.{u}) [CategoricalUnbou
     obtain ⟨P, k1, k2, hP, hk1, hk2, hcomm, hc⟩ := hmin0 A f hA hf hAc _ _
       (toExt A f N1 g1 a1 hN1 hg1 hN1c ho1 hf hr1) (toExt A f N2 g2 a2 hN2 hg2 hN2c ho2 hf hr2)
     exact ⟨P, k1, k2, hP, hk1, hk2, hc, fun x => by simpa using hcomm x⟩
+  · intro M N f g a hMM hN hf hg
+    constructor
+    · rintro ⟨q, t, ht, htg, htc, hS⟩
+      refine ⟨q, g.comp t, K.strong_trans _ _ ht hg, fun x => ?_, ?_, hS⟩
+      · show g (t (q.g x)) = g (f x)
+        rw [htg]
+      · show g (t q.c) = g a
+        rw [htc]
+    · rintro ⟨q, t, ht, htg, htc, hS⟩
+      have hcl := hlam0.closedLevel
+      have hne : ∀ y, f y ≠ a := fun y hy => q.out y (t.injective (by
+        rw [htg, htc]
+        show g (f y) = g a
+        rw [hy]))
+      have hMc : lam0 ≤ Model.card M := by
+        rw [← hcard]; exact Cardinal.mk_le_of_injective f.injective
+      obtain ⟨S, s, hS', hs, hSc, hcov⟩ := exists_strong_hull_exact_card K lam0 hcl.ls_lt.le
+        hcl.inf M hMM hMc (Set.range f ∪ {a}) (by
+          refine (Cardinal.mk_union_le _ _).trans (Cardinal.add_le_of_le hcl.inf ?_ ?_)
+          · exact Cardinal.mk_range_le.trans hcard.le
+          · rw [Cardinal.mk_singleton]; exact Cardinal.one_le_aleph0.trans hcl.inf)
+      have c1 : ∀ x, ∃ y, s y = f x := fun x => hcov _ (Or.inl ⟨x, rfl⟩)
+      obtain ⟨a', ha'⟩ := hcov a (Or.inr (Set.mem_singleton a))
+      have hf' : ∀ x, s (factorEmbedding f s c1 x) = f x :=
+        fun x => congrArg (fun e => e x) (factorEmbedding_comp f s c1)
+      let q' : LamType K lam0 M0 := ⟨S, factorEmbedding f s c1, a', hS',
+        strongFactorEmbedding f s hf hs c1, hSc, fun y h => hne y (by rw [← hf' y, h, ha'])⟩
+      refine ⟨q', s, hs, hf', ha', ?_⟩
+      have hSame : LamType.Same q q' := ⟨N, t, g.comp s, hN, ht, K.strong_trans _ _ hs hg,
+        fun x => by
+          show t (q.g x) = g (s (factorEmbedding f s c1 x))
+          rw [htg, hf']; rfl,
+        by
+          show t q.c = g (s a')
+          rw [htc, ha']⟩
+      exact LamType.Same.trans hlam0 hS hSame
 
 end
 end AEC

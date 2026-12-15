@@ -3,6 +3,7 @@ module
 public import AEC.Section10.SemProduct
 public import AEC.Section10.ResultsSupport
 public import AEC.Section10.Results
+public import AEC.Section10.infra_10_2_remaining
 
 /-!
 - result: Definition 10.3 (products of copies of p₀)
@@ -25,7 +26,27 @@ open FirstOrder Cardinal
 
 theorem infra_10_3_data (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] :
     ∃ D : MinimalData K, ℵ₀ ≤ D.lam0 ∧ D.LamClosed ∧ D.RealizesStrong := by
-  sorry
+  obtain ⟨lam0, hlam, hcl, M0, hM, hcard⟩ := infra_10_2_base K
+  obtain ⟨realizes, hnon, hex, huniq, hinv⟩ := infra_10_2_type K hcl hM hcard
+  obtain ⟨productCopies, hsing, hempty⟩ := infra_10_2_product K realizes
+  obtain ⟨Delta, hDelta, hDeltaS, hDeltaR⟩ := infra_10_2_delta K M0 hM
+  exact ⟨
+    { lam0 := lam0
+      M0 := M0
+      inM0 := hM
+      card_eq := hcard
+      realizes := realizes
+      productCopies := productCopies
+      nonalgebraic := hnon
+      singleton := hsing
+      empty := hempty
+      exists_ext := hex
+      unique_ext := huniq
+      Delta := Delta
+      Delta_base := hDelta
+      Delta_strong := hDeltaS
+      Delta_reflect := hDeltaR },
+    hlam, hcl, hinv⟩
 
 end
 end AEC

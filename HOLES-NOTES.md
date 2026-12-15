@@ -5832,3 +5832,7 @@ Open leaves (11 sorry), in suggested order:
 * `infra_12_2_succ_active`, `infra_12_3_above`, `infra_12_5_raw`, `infra_12_6_above`: these need Section 12 definitions that are not in the repo yet: occurrence-tagged boundary lists and bounded K-diagrams (aec.tex 4670, 4678), tiled presentations with a top-only tile (4770), and parameter layouts (Lemma 12.5). Next step: write them as defs from the quoted text, then split each node.
 * `infra_14_3_step`: Lemma 14.3's induction step (aec.tex 5254–5266). It now has `hγΔ`.
 theorem_1_2 / theorem_1_3 / infra_1_2_assemble / infra_1_3_assemble are provisional, with no sorry of their own. They wait only on the leaves above.
+
+### Dec 15 (continued, after cef1fc15)
+
+* `infra_10_3_data` proved. REPAIR OF STUB DECOMPOSITION: `infra_10_2_transport` and `infra_10_2_type` now also export that realization of p₀ is preserved and reflected by strong maps over M₀ (aec.tex 3963 "These definitions do not depend on the section. ... Strong embeddings over $ M_{0}$ preserve and reflect both membership in P and finite independence"). Forward composes the section with the strong map; backward takes a Löwenheim-Skolem section of the smaller model around M₀ and the point (`exists_strong_hull_exact_card`) and identifies the two types in the larger model. `infra_10_3_data` rebuilds Proposition 10.2's data exactly as `infra_10_2_remaining` does.

@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-15T09:16:57Z\
-**`sorry` tokens in `AEC/`:** 11 · 9 open · 2 blocked · 0 idk · 1853 done + 33 provisional · 1897 nodes.
+**Updated:** 2026-12-15T09:22:15Z\
+**`sorry` tokens in `AEC/`:** 10 · 8 open · 2 blocked · 0 idk · 1854 done + 33 provisional · 1897 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,13 +16,14 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-_None._
+| Id | Was | Now |
+|---|---|---|
+| `infra_10_3_data` | open | done |
 
 ## Open now
 
 | Node | Kind | Label | File | Start here | Blocked by |
 |---|---|---|---|---|---|
-| `infra_10_3_data` | infra | Definition 10.3 (products of copies of p₀): the minimal type of Proposition 10.2, whose realizations do not depend on the section: strong maps over M₀ preserve and reflect them | `AEC/Section10/infra_10_3_data.lean` |  |  |
 | `infra_10_3_sem_map_strong` | infra | Definition 10.3 (products of copies of p₀): product clause (map_strong): strong embeddings over M₀ preserve and reflect products | `AEC/Section10/infra_10_3_sem_map_strong.lean` |  |  |
 | `infra_10_3_sem_perm` | infra | Definition 10.3 (products of copies of p₀): product clause (perm): products are permutation invariant | `AEC/Section10/infra_10_3_sem_perm.lean` |  |  |
 | `infra_10_3_sem_sublist` | infra | Definition 10.3 (products of copies of p₀): product clause (sublist): a sublist of a product is a product (coordinate projection) | `AEC/Section10/infra_10_3_sem_sublist.lean` |  |  |
@@ -1821,7 +1822,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_10_2_transport` | infra | 10.2 minimal type over M₀ |  |
 | done | `infra_10_2_type` | infra | 10.2 minimal nonalgebraic type |  |
 | done | `infra_10_2_union` | infra | 10.2 unions along branches |  |
-| open | `infra_10_3_data` | infra | Definition 10.3 (products of copies of p₀): the minimal type of Proposition 10.2, whose realizations do not depend on the section: strong maps over M₀ preserve and reflect them |  |
+| done | `infra_10_3_data` | infra | Definition 10.3 (products of copies of p₀): the minimal type of Proposition 10.2, whose realizations do not depend on the section: strong maps over M₀ preserve and reflect them |  |
 | open | `infra_10_3_sem_map_strong` | infra | Definition 10.3 (products of copies of p₀): product clause (map_strong): strong embeddings over M₀ preserve and reflect products |  |
 | done | `infra_10_3_sem_nodup` | infra | Definition 10.3 (products of copies of p₀): product clause (nodup): a product of copies of p₀ has distinct entries |  |
 | open | `infra_10_3_sem_perm` | infra | Definition 10.3 (products of copies of p₀): product clause (perm): products are permutation invariant |  |
@@ -2216,7 +2217,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_14_5_key_estimate` | infra | theorem_14_5: key estimate / bound / isolation step |  |
 | done | `infra_14_5_main_construction` | infra | theorem_14_5: main construction or reduction from English |  |
 | provisional | `infra_14_5_point` | infra | Thm 14.5 point pattern | `corollary_14_4`, `infra_14_5_point_data` |
-| provisional | `infra_14_5_point_data` | infra | Theorem 14.5 (Categoricity on a tail): Choose γ as above | `infra_10_3_data`, `infra_10_3_sem_map_strong`, `infra_10_3_sem_perm`, `infra_10_3_sem_step`, `infra_10_3_sem_sublist`, `infra_10_3_sem_tower` |
+| provisional | `infra_14_5_point_data` | infra | Theorem 14.5 (Categoricity on a tail): Choose γ as above | `infra_10_3_sem_map_strong`, `infra_10_3_sem_perm`, `infra_10_3_sem_step`, `infra_10_3_sem_sublist`, `infra_10_3_sem_tower` |
 | done | `infra_14_5_point_pattern` | infra | Theorem 14.5 (Categoricity on a tail): Fix a sufficiently large categorical cardinal ρ ≥ γ at which a pointed presentation with the chosen diagram of M₀ exists and the stabilized K-diagrams on its enumeration are preserved by strong maps into larger models |  |
 | provisional | `infra_14_5_remaining` | infra | infra_14_5_remaining: remaining hole upstream of infra_14_5_assemble | `infra_14_4_remaining`, `infra_14_5_point` |
 | done | `infra_14_5_setup` | infra | theorem_14_5: setup / hypotheses / standing conventions |  |

@@ -45,7 +45,11 @@ theorem infra_10_2_type (K : AbstractElementaryClass.{u}) [CategoricalUnbounded 
         (∀ b, g1 b ≠ a1) → (∀ b, g2 b ≠ a2) →
         ∃ (N : Model K.τ) (h1 : Language.Embedding K.τ N1.carrier N.carrier)
           (h2 : Language.Embedding K.τ N2.carrier N.carrier),
-          K.Mem N ∧ K.Strong h1 ∧ K.Strong h2 ∧ h1 a1 = h2 a2 ∧ ∀ x, h1 (g1 x) = h2 (g2 x)) := by
+          K.Mem N ∧ K.Strong h1 ∧ K.Strong h2 ∧ h1 a1 = h2 a2 ∧ ∀ x, h1 (g1 x) = h2 (g2 x)) ∧
+      (∀ (M N : Model K.τ) (f : Language.Embedding K.τ M0.carrier M.carrier)
+        (g : Language.Embedding K.τ M.carrier N.carrier) (a : M.carrier),
+        K.Mem M → K.Mem N → K.Strong f → K.Strong g →
+        (realizes M f a ↔ realizes N (g.comp f) (g a))) := by
   obtain ⟨As, ps, hAs, hAsc, hmin⟩ := infra_10_2_minimal K hlam0 hM hcard
   exact infra_10_2_transport K hlam0 hAs hAsc ps hmin hM hcard
 
