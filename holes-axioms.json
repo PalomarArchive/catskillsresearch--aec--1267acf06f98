@@ -2654,7 +2654,8 @@
   ],
   "infra_14_3_st_ch_rec": [
    "propext",
-   "sorryAx"
+   "Classical.choice",
+   "Quot.sound"
   ],
   "infra_14_3_st_ch_reqsize": [
    "propext",
@@ -8603,7 +8604,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T18:56:30Z",
+ "generated": "2026-12-15T18:57:58Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",

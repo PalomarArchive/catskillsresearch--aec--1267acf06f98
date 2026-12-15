@@ -29,7 +29,25 @@ theorem infra_14_3_st_ch_rec {J : Type u} [LinearOrder J] [WellFoundedLT J] {σ 
     (step : ∀ i (c : {j // j < i} → σ),
       (∀ x : {j // j < i}, Q x.1 (fun y => c ⟨y.1, y.2.trans x.2⟩) (c x)) → ∃ b, Q i c b) :
     ∃ F : J → σ, ∀ i, Q i (fun j => F j.1) (F i) := by
-  sorry
+  classical
+  rcases isEmpty_or_nonempty J with hJ | hJ
+  · exact ⟨fun i => isEmptyElim i, fun i => isEmptyElim i⟩
+  obtain ⟨i0, -, hi0⟩ := (wellFounded_lt (α := J)).has_min Set.univ
+    ⟨Classical.arbitrary J, trivial⟩
+  haveI : IsEmpty {j // j < i0} := ⟨fun x => hi0 x.1 trivial x.2⟩
+  haveI : Nonempty σ := ⟨Classical.choose (step i0 isEmptyElim (fun x => isEmptyElim x))⟩
+  let G : ∀ i : J, (∀ j : J, j < i → σ) → σ := fun i r =>
+    if h : ∀ x : {j // j < i}, Q x.1 (fun y => r y.1 (y.2.trans x.2)) (r x.1 x.2) then
+      Classical.choose (step i (fun x => r x.1 x.2) h)
+    else Classical.arbitrary σ
+  let F : J → σ := (wellFounded_lt (α := J)).fix G
+  have hF : ∀ i, F i = G i (fun j _ => F j) := fun i => (wellFounded_lt (α := J)).fix_eq G i
+  refine ⟨F, fun i => (wellFounded_lt (α := J)).induction (C := fun i => Q i (fun j => F j.1) (F i)) i ?_⟩
+  intro i ih
+  have h : ∀ x : {j // j < i}, Q x.1 (fun y => F y.1) (F x.1) := fun x => ih x.1 x.2
+  rw [hF i]
+  simp only [G, h, implies_true, ↓reduceDIte]
+  exact Classical.choose_spec (step i (fun x => F x.1) h)
 
 end
 end AEC
