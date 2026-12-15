@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T11:59:50Z",
+ "updated": "2026-12-15T12:02:56Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 9,
- "doneCount": 1887,
+ "sorryCount": 8,
+ "doneCount": 1889,
  "counts": {
-  "open": 7,
+  "open": 6,
   "blocked": 2,
-  "provisional": 35,
-  "done": 1887,
+  "provisional": 34,
+  "done": 1889,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 7,
+  "open": 6,
   "blocked": 2,
-  "provisional": 26,
-  "done": 1691,
+  "provisional": 25,
+  "done": 1693,
   "idk": 0
  },
  "legend": {
@@ -45,8 +45,13 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_3_fail_plus",
+   "id": "infra_12_3_fail_lists",
    "from": "open",
+   "to": "done"
+  },
+  {
+   "id": "infra_12_3_up_failing",
+   "from": "provisional",
    "to": "done"
   }
  ],
@@ -55,7 +60,7 @@
    "T1": 0,
    "T2": 0,
    "T3": 0,
-   "T4": 2,
+   "T4": 1,
    "T5": 5
   },
   "blocked": {
@@ -17351,7 +17356,6 @@
     "infra_12_3_up_tree"
    ],
    "blockers": [
-    "infra_12_3_up_failing",
     "infra_12_3_up_plus",
     "infra_12_3_up_return",
     "infra_12_3_up_separate",
@@ -17542,17 +17546,16 @@
    "file": "AEC/Section12/infra_12_3_fail_lists.lean",
    "detail": "aec.tex 4690 \"If joint comparison fails, choose bounded lists f from X⁻ and d⁻ from the proper vertices of Y⁻ witnessing failure, and put d⁺ = h(d⁻). All occurrences from the lower layer may be included in f; all the remaining occurrences lie in these upper proper vertices. The comparisons of (f, d⁻) in Y⁻ and (e(f), d⁺) in Y⁺ (13) differ.\"; 4694 \"Choose an infinite cardinal σ < µ bounding the lengths of the lists.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 12.3 (Joint boundary comparisons): (b5) the failing lists (13): a failure of joint comparison is read as a bounded list f of the top of X⁻ (all lower-face occurrences) followed by an upper test d⁻ in the proper upper vertices, with d⁺ = h(d⁻), whose comparisons in the tops of Y⁻ and Y⁺ differ at an infinite bound σ < µ",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -17807,9 +17810,9 @@
    "label": "Lemma 12.3 (Joint boundary comparisons): (b) failing lists (13): from a failure of joint comparison with an upper occurrence, the lower layer X⁻ (pointed, uniform), a bounded list f of its top, an upper test d⁻ in the proper upper vertices with d⁺ = h(d⁻), and the two children Y⁻, Y⁺ over X⁻ (the plus one through e) whose comparisons (13) differ",
    "section": 12,
    "file": "AEC/Section12/infra_12_3_up_failing.lean",
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 4690 \"If joint comparison fails, choose bounded lists f from X⁻ and d⁻ from the proper vertices of Y⁻ witnessing failure, and put d⁺ = h(d⁻). All occurrences from the lower layer may be included in f; all the remaining occurrences lie in these upper proper vertices. The comparisons of (f, d⁻) in Y⁻ and (e(f), d⁺) in Y⁺ (13) differ.\"; 4694 \"Choose an infinite cardinal σ < µ bounding the lengths of the lists.\"",
+   "detail": "aec.tex 4690 \"If joint comparison fails, choose bounded lists f from X⁻ and d⁻ from the proper vertices of Y⁻ witnessing failure, and put d⁺ = h(d⁻). All occurrences from the lower layer may be included in f; all the remaining occurrences lie in these upper proper vertices. The comparisons of (f, d⁻) in Y⁻ and (e(f), d⁺) in Y⁺ (13) differ.\"; 4694 \"Choose an infinite cardinal σ < µ bounding the lengths of the lists.\"",
    "path": "main",
-   "status": "provisional",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 12.3 (Joint boundary comparisons): (b) failing lists (13): from a failure of joint comparison with an upper occurrence, the lower layer X⁻ (pointed, uniform), a bounded list f of its top, an upper test d⁻ in the proper upper vertices with d⁺ = h(d⁻), and the two children Y⁻, Y⁺ over X⁻ (the plus one through e) whose comparisons (13) differ",
@@ -17819,7 +17822,6 @@
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -17829,9 +17831,7 @@
     "infra_12_3_fail_minus",
     "infra_12_3_fail_plus"
    ],
-   "blockers": [
-    "infra_12_3_fail_lists"
-   ],
+   "blockers": [],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -74968,7 +74968,6 @@
  ],
  "frontier": [
   "infra_12_2_succ_active",
-  "infra_12_3_fail_lists",
   "infra_12_3_up_plus",
   "infra_12_3_up_return",
   "infra_12_3_up_separate",
