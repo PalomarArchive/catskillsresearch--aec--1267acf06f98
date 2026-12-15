@@ -2,7 +2,7 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-15T19:06:49Z\
+**Updated:** 2026-12-15T19:39:51Z\
 **`sorry` tokens in `AEC/`:** 0 · 0 open · 0 blocked · 0 idk · 2042 done + 0 provisional · 2042 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
@@ -16,27 +16,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-| Id | Was | Now |
-|---|---|---|
-| `corollary_14_4` | provisional | done |
-| `infra_14_3_assemble` | provisional | done |
-| `infra_14_3_remaining` | provisional | done |
-| `infra_14_3_st_ch_cover` | open | done |
-| `infra_14_3_st_chain` | provisional | done |
-| `infra_14_3_step` | provisional | done |
-| `infra_14_4_assemble` | provisional | done |
-| `infra_14_4_remaining` | provisional | done |
-| `infra_14_5_assemble` | provisional | done |
-| `infra_14_5_point` | provisional | done |
-| `infra_14_5_remaining` | provisional | done |
-| `infra_1_2_assemble` | provisional | done |
-| `infra_1_2_remaining` | provisional | done |
-| `infra_1_3_assemble` | provisional | done |
-| `infra_1_3_remaining` | provisional | done |
-| `theorem_14_3` | provisional | done |
-| `theorem_14_5` | provisional | done |
-| `theorem_1_2` | provisional | done |
-| `theorem_1_3` | provisional | done |
+_None._
 
 ## Open now
 

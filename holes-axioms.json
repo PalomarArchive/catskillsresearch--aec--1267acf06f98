@@ -225,6 +225,31 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "general_54_directed_union": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "general_54_padded_arrow": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "general_54_padded_natural": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "general_54_padded_object": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "general_54_wellOrdered_directed": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "general_615_move_tests": [
    "propext",
    "Classical.choice",
@@ -401,6 +426,11 @@
    "Quot.sound"
   ],
   "general_levelClosure": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "general_presentationData_F": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -8581,7 +8611,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T19:06:48Z",
+ "generated": "2026-12-15T19:39:50Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",
@@ -8628,6 +8658,11 @@
   "diagEq_entry_eq": "theorem",
   "exists_split": "theorem",
   "fid_615_arbitrary_strip": "theorem",
+  "general_54_directed_union": "theorem",
+  "general_54_padded_arrow": "theorem",
+  "general_54_padded_natural": "theorem",
+  "general_54_padded_object": "theorem",
+  "general_54_wellOrdered_directed": "theorem",
   "general_615_move_tests": "theorem",
   "general_615_realize_in_substrip": "theorem",
   "general_615_realize_over_S": "theorem",
@@ -8664,6 +8699,7 @@
   "general_lemma_7_2_mixed": "theorem",
   "general_lemma_7_6": "theorem",
   "general_levelClosure": "theorem",
+  "general_presentationData_F": "theorem",
   "general_proposition_6_12_scheme": "theorem",
   "general_proposition_6_15": "theorem",
   "general_proposition_6_3": "theorem",

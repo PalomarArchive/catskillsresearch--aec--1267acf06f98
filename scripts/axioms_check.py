@@ -60,7 +60,9 @@ def decl_table(text: str) -> dict[str, tuple[str, str]]:
             for seg in m.group(1).split("."):
                 stack.append(("ns", seg))
             continue
-        m = re.match(r"\s*section(\s+\S+)?\s*$", line)
+        # `@[expose] public section` (module system) is a section too; otherwise its `end`
+        # would pop the enclosing namespace and misname later declarations.
+        m = re.match(r"\s*(?:@\[[^\]]*\]\s*)?(?:(?:public|private)\s+)?section(\s+\S+)?\s*$", line)
         if m:
             stack.append(("sec", (m.group(1) or "").strip()))
             continue
