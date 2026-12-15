@@ -69,10 +69,34 @@ theorem infra_14_3_st_initial (K : AbstractElementaryClass.{u}) [CategoricalUnbo
       (∀ t, Model.card (S.UX.vertex t) ≤ χ ∧ Model.card (S.UY.vertex t) ≤ χ) ∧
       (∀ t x, x ∈ reqX t → x ∈ Set.range (S.intoX.onVertex t)) ∧
       (∀ t y, y ∈ reqY t → y ∈ Set.range (S.intoY.onVertex t)) := by
-  have := @infra_14_3_st_cubes.{u}
-  have := @infra_14_3_st_restrict.{u}
-  have := @infra_14_3_st_init_assign.{u}
-  sorry
+  obtain ⟨A0, hA0s, hA0g, hA0κ⟩ := infra_14_3_st_init_assign A hmax hχ hχκ hsmall
+  obtain ⟨C, hCρ, hCcard, hCreqX, hCreqY⟩ :=
+    infra_14_3_st_cubes K D hD hγ hls0 hγ0 hγΔ hγbasis hκ hL A X Y PX PY hassign hmax hreach h hpt
+      htop HX HY hcard hspanX hspanY hbasX hbasY hface χ hχ hχκ hsmall reqX reqY hreqX hreqY
+  obtain ⟨h', hpt', happ⟩ := infra_14_3_st_restrict hpt C
+  have hassign0 : ∀ s (hs : s ∈ L),
+      C.UX.pieceRank s hs = A0.kappa s ∧ C.UY.pieceRank s hs = A0.kappa s := by
+    intro s hs
+    rw [← C.UX.piece_card s hs, ← C.UY.piece_card s hs]
+    by_cases hk : A.kappa s < κ
+    · rw [hA0s s hs hk]
+      have eX : #(C.UX.piece s hs) = #(HX s hs) := by
+        rw [← C.retainPieceX s hs hk]; exact (mk_image_eq (C.intoX.onVertex s).injective).symm
+      have eY : #(C.UY.piece s hs) = #(HY s hs) := by
+        rw [← C.retainPieceY s hs hk]; exact (mk_image_eq (C.intoY.onVertex s).injective).symm
+      exact ⟨eX.trans (hcard s hs).1, eY.trans (hcard s hs).2⟩
+    · have hk' : A.kappa s = κ := le_antisymm (hmax s hs) (not_lt.mp hk)
+      rw [hA0g s hs hk', C.growX s hs hk', C.growY s hs hk', hCρ]
+      exact ⟨rfl, rfl⟩
+  obtain ⟨e, -, hept, heface⟩ :=
+    ih hL A0 C.UX C.UY C.PUX C.PUY hassign0 hA0κ h' hpt'
+  refine ⟨{ toLiftCube := C, top := e, top_pt := hept, top_face := ?_ }, hCρ, hCcard, hCreqX, hCreqY⟩
+  intro s hs x
+  rw [heface s hs x]
+  have := DFunLike.congr_fun (C.intoY.comm (Finset.subset_univ s)) (h'.onFace s hs x)
+  simp only [Language.Embedding.comp_apply] at this
+  rw [this, happ s hs x]
+  rfl
 
 end
 end AEC

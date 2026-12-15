@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T18:05:50Z",
+ "updated": "2026-12-15T18:06:58Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 11,
- "doneCount": 2001,
+ "sorryCount": 10,
+ "doneCount": 2002,
  "counts": {
-  "open": 9,
+  "open": 8,
   "blocked": 2,
   "provisional": 17,
-  "done": 2001,
+  "done": 2002,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 9,
+  "open": 8,
   "blocked": 2,
   "provisional": 12,
-  "done": 1801,
+  "done": 1802,
   "idk": 0
  },
  "legend": {
@@ -48,7 +48,7 @@
   "open": {
    "T1": 0,
    "T2": 3,
-   "T3": 4,
+   "T3": 3,
    "T4": 2,
    "T5": 0
   },
@@ -22409,7 +22409,6 @@
    "blockers": [
     "infra_14_3_st_card_cof",
     "infra_14_3_st_card_incr",
-    "infra_14_3_st_initial",
     "infra_14_3_st_limit",
     "infra_14_3_st_succ"
    ],
@@ -22696,17 +22695,16 @@
    "file": "AEC/Section14/infra_14_3_st_initial.lean",
    "detail": "For the initial stage, choose χ < κ bounding γ, the retained pieces, and the sizes of the requested initial enumeration segments. Apply Lemma 14.2 on both sides. This gives systems with the same piece sizes and maximum below κ, whose proper-face maps are the restrictions of the given prescription. The induction hypothesis at that maximum supplies $ f_{0}. $",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 14.3 (Exact lifting at every larger cardinal): The induction hypothesis at that maximum supplies f_0",
    "sectionTitle": "Section 14",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
