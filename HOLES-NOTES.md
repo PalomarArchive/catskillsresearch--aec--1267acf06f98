@@ -6315,3 +6315,5 @@ Split into: infra_14_3_st_ch_rec (recursion with history), _ch_cofinal (index or
 - infra_14_3_st_ch_reqsize proved (Dec 15): #(Iio a) < κ in κ.ord.ToType (mk_Iio_lt, type_toType) and su_card_sigma over the finitely many vertices. No new labelled items.
 
 - infra_14_3_st_ch_init proved (Dec 15): χ from infra_14_3_st_ch_bound over γ, the request sizes and the small κ_s (aec.tex 5262 "choose χ < κ bounding γ, the retained pieces, and the sizes of the requested initial enumeration segments"), then infra_14_3_st_initial; uniform growth because every growing piece of the stage has size ρ. No new labelled items.
+
+- infra_14_3_st_ch_succ proved (Dec 15): χ from infra_14_3_st_ch_bound over γ, request sizes, the small κ_s and the old vertex sizes (aec.tex 5264), then infra_14_3_st_succ over the last stage; the union of earlier piece images is the last stage's (piece images grow along Le, via pieceX), so the uniform growth is the χ-growth of st_succ. Added proved helpers LiftStage.Le.trans, Le.imgX_subset, Le.imgY_subset in LiftChain.lean (bookkeeping, not paper claims). No new labelled items.

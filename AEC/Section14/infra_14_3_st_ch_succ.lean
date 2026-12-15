@@ -69,7 +69,48 @@ theorem infra_14_3_st_ch_succ (K : AbstractElementaryClass.{u}) [CategoricalUnbo
     (ι : Type u) (c : ι → LiftStage D PX PY h HX HY A κ) (m : ι) (hm : ∀ x, (c x).Le (c m))
     (hρm : ∀ s, s ∈ L → A.kappa s < κ → A.kappa s ≤ (c m).rho) :
     ∃ b : LiftStage D PX PY h HX HY A κ, b.ChainStep c reqX reqY := by
-  sorry
+  classical
+  have hκ0 : ℵ₀ ≤ κ := hγ.trans hκ.le
+  let S := c m
+  let a : ULift.{u} (Bool ⊕ Finset (Fin n) ⊕ Bool × Finset (Fin n)) → Cardinal.{u} := fun p =>
+    match p.down with
+    | Sum.inl true => #(Σ t, {x // x ∈ reqX t})
+    | Sum.inl false => #(Σ t, {x // x ∈ reqY t})
+    | Sum.inr (Sum.inl s) => if s ∈ L ∧ A.kappa s < κ then A.kappa s else 0
+    | Sum.inr (Sum.inr (true, t)) => Model.card (S.UX.vertex t)
+    | Sum.inr (Sum.inr (false, t)) => Model.card (S.UY.vertex t)
+  have ha : ∀ p, a p < κ := by
+    rintro ⟨(_ | _) | s | ⟨(_ | _), t⟩⟩
+    · exact hreqY
+    · exact hreqX
+    · show (if s ∈ L ∧ A.kappa s < κ then A.kappa s else 0) < κ
+      split_ifs with hs
+      · exact hs.2
+      · exact lt_of_lt_of_le aleph0_pos hκ0
+    · exact S.smallY t
+    · exact S.smallX t
+  obtain ⟨χ, hχ, hχκ, hχa⟩ := infra_14_3_st_ch_bound hκ0 hκ a ha
+  have hsm : ∀ s, s ∈ L → A.kappa s < κ → A.kappa s ≤ χ := by
+    intro s hs hk
+    have := hχa ⟨Sum.inr (Sum.inl s)⟩
+    simp only [a, hs, hk, and_self, ↓reduceIte] at this
+    exact this
+  obtain ⟨T, hST, hρ, -, hrX, hrY, hgrow⟩ := infra_14_3_st_succ K D hD hγ hls0 hγ0 hγΔ hγbasis hκ
+    ih hL A X Y PX PY hassign hmax hreach h hpt htop HX HY hcard hspanX hspanY hbasX hbasY hface χ
+    hχ hχκ hsm reqX reqY (hχa ⟨Sum.inl true⟩) (hχa ⟨Sum.inl false⟩) S
+    (fun t => hχa ⟨Sum.inr (Sum.inr (true, t))⟩) (fun t => hχa ⟨Sum.inr (Sum.inr (false, t))⟩)
+    hρm
+  refine ⟨T, fun x => (hm x).trans hST, hrX, hrY, fun s hs hk => hρ ▸ hsm s hs hk, ?_⟩
+  have uX : ∀ s (hs : s ∈ L), ⋃ x, (c x).imgX s hs = S.imgX s hs := fun s hs =>
+    Set.Subset.antisymm (Set.iUnion_subset fun x => (hm x).imgX_subset s hs)
+      (Set.subset_iUnion (fun x => (c x).imgX s hs) m)
+  have uY : ∀ s (hs : s ∈ L), ⋃ x, (c x).imgY s hs = S.imgY s hs := fun s hs =>
+    Set.Subset.antisymm (Set.iUnion_subset fun x => (hm x).imgY_subset s hs)
+      (Set.subset_iUnion (fun x => (c x).imgY s hs) m)
+  intro s hs s' hs' hk hk'
+  rw [uX s hs, uX s' hs', uY s hs]
+  exact ⟨(hgrow s hs hk).1.trans (hgrow s' hs' hk').1.symm,
+    (hgrow s hs hk).2.trans (hgrow s hs hk).1.symm⟩
 
 end
 end AEC

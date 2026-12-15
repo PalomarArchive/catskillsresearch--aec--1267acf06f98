@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T19:01:13Z",
+ "updated": "2026-12-15T19:02:54Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 3,
- "doneCount": 2021,
+ "sorryCount": 2,
+ "doneCount": 2022,
  "counts": {
-  "open": 3,
+  "open": 2,
   "blocked": 0,
   "provisional": 18,
-  "done": 2021,
+  "done": 2022,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 3,
+  "open": 2,
   "blocked": 0,
   "provisional": 13,
-  "done": 1821,
+  "done": 1822,
   "idk": 0
  },
  "legend": {
@@ -45,7 +45,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_14_3_st_ch_init",
+   "id": "infra_14_3_st_ch_succ",
    "from": "open",
    "to": "done"
   }
@@ -55,7 +55,7 @@
    "T1": 0,
    "T2": 0,
    "T3": 1,
-   "T4": 2,
+   "T4": 1,
    "T5": 0
   },
   "blocked": {
@@ -22654,17 +22654,16 @@
    "file": "AEC/Section14/infra_14_3_st_ch_succ.lean",
    "detail": "Suppose $ U_{i^{±}} $ and $ f_{i} $ are given. Choose a cardinal χ < κ which bounds γ, all retained piece sizes, all old vertex sizes, and the next requested enumeration segments. ... This is the required $ f_{i+1}. $",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 14.3 (Exact lifting at every larger cardinal): Suppose U_i± and f_i are given. Choose a cardinal χ < κ which bounds γ, all retained piece sizes, all old vertex sizes, and the next requested enumeration segments",
    "sectionTitle": "Section 14",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -22763,8 +22762,7 @@
    ],
    "blockers": [
     "infra_14_3_st_ch_cover",
-    "infra_14_3_st_ch_limit",
-    "infra_14_3_st_ch_succ"
+    "infra_14_3_st_ch_limit"
    ],
    "column": 1,
    "difficulty": {
@@ -79737,8 +79735,7 @@
  ],
  "frontier": [
   "infra_14_3_st_ch_cover",
-  "infra_14_3_st_ch_limit",
-  "infra_14_3_st_ch_succ"
+  "infra_14_3_st_ch_limit"
  ],
  "columnCount": 1
 }

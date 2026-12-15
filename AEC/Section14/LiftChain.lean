@@ -50,6 +50,27 @@ def ChainStep {ι : Type u} (c : ι → LiftStage D PX PY h HX HY A κ)
 theorem Le.refl (S : LiftStage D PX PY h HX HY A κ) : S.Le S :=
   ⟨fun _ => subset_rfl, fun _ => subset_rfl, fun x => ⟨x, rfl, rfl⟩⟩
 
+/-- Extension of stages is transitive. -/
+theorem Le.trans {S T U : LiftStage D PX PY h HX HY A κ} (h1 : S.Le T) (h2 : T.Le U) : S.Le U := by
+  refine ⟨fun t => (h1.1 t).trans (h2.1 t), fun t => (h1.2.1 t).trans (h2.2.1 t), fun x => ?_⟩
+  obtain ⟨x', hx'1, hx'2⟩ := h1.2.2 x
+  obtain ⟨x'', hx''1, hx''2⟩ := h2.2.2 x'
+  exact ⟨x'', hx''1.trans hx'1, hx''2.trans hx'2⟩
+
+/-- The piece images grow along extensions. -/
+theorem Le.imgX_subset {S T : LiftStage D PX PY h HX HY A κ} (hle : S.Le T) (s : Finset (Fin n))
+    (hs : s ∈ L) : S.imgX s hs ⊆ T.imgX s hs := by
+  intro z hz
+  have h1 := (Set.ext_iff.mp (S.pieceX s hs) z).mp hz
+  exact (Set.ext_iff.mp (T.pieceX s hs) z).mpr ⟨h1.1, hle.1 s h1.2⟩
+
+/-- The piece images grow along extensions. -/
+theorem Le.imgY_subset {S T : LiftStage D PX PY h HX HY A κ} (hle : S.Le T) (s : Finset (Fin n))
+    (hs : s ∈ L) : S.imgY s hs ⊆ T.imgY s hs := by
+  intro z hz
+  have h1 := (Set.ext_iff.mp (S.pieceY s hs) z).mp hz
+  exact (Set.ext_iff.mp (T.pieceY s hs) z).mpr ⟨h1.1, hle.2.1 s h1.2⟩
+
 /-- Uniform growth depends only on which stages come before. -/
 theorem UniformOver.of_reindex {ι ι' : Type u} {c : ι → LiftStage D PX PY h HX HY A κ}
     {c' : ι' → LiftStage D PX PY h HX HY A κ} {b : LiftStage D PX PY h HX HY A κ}
