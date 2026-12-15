@@ -177,7 +177,6 @@
   ],
   "claim_11_12": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -1409,7 +1408,6 @@
   ],
   "infra_11_12_assemble": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -1500,7 +1498,6 @@
   ],
   "infra_11_12_fb_product": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -1546,13 +1543,11 @@
   ],
   "infra_11_12_finite": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_11_12_finite_bound": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -1568,7 +1563,6 @@
   ],
   "infra_11_12_remaining": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7775,7 +7769,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T07:06:13Z",
+ "generated": "2026-12-15T07:12:48Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",

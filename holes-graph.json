@@ -1,27 +1,27 @@
 {
- "updated": "2026-12-15T07:06:14Z",
+ "updated": "2026-12-15T07:12:49Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 8,
- "doneCount": 1846,
+ "sorryCount": 7,
+ "doneCount": 1854,
  "counts": {
   "open": 4,
-  "blocked": 4,
-  "provisional": 38,
-  "done": 1846,
+  "blocked": 3,
+  "provisional": 31,
+  "done": 1854,
   "idk": 0
  },
  "goalCounts": {
   "open": 0,
   "blocked": 0,
-  "provisional": 12,
-  "done": 193,
+  "provisional": 10,
+  "done": 195,
   "idk": 0
  },
  "subgoalCounts": {
   "open": 4,
-  "blocked": 4,
-  "provisional": 26,
-  "done": 1653,
+  "blocked": 3,
+  "provisional": 21,
+  "done": 1659,
   "idk": 0
  },
  "legend": {
@@ -45,12 +45,47 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_12_fb_local",
-   "from": "open",
+   "id": "claim_11_12",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "claim_11_13",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_11_12_assemble",
+   "from": "provisional",
    "to": "done"
   },
   {
    "id": "infra_11_12_fb_product",
+   "from": "open",
+   "to": "done"
+  },
+  {
+   "id": "infra_11_12_finite",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_11_12_finite_bound",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_11_12_remaining",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_11_13_assemble",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_11_9_second",
    "from": "blocked",
    "to": "open"
   }
@@ -60,15 +95,15 @@
    "T1": 0,
    "T2": 0,
    "T3": 0,
-   "T4": 4,
-   "T5": 0
+   "T4": 3,
+   "T5": 1
   },
   "blocked": {
    "T1": 0,
    "T2": 0,
    "T3": 0,
    "T4": 3,
-   "T5": 1
+   "T5": 0
   },
   "idk": {
    "T1": 0,
@@ -1352,9 +1387,9 @@
    "label": "Clm 11.12",
    "section": 11,
    "file": "AEC/Section11/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Glue: claim_11_12 := infra_11_12_assemble (no sorry on paper goal). RESTATED (grokbot_01 Phase 0.10), open with sorry. Honest form: pointed systems/arrows, G_L categorical at mu, subextension X -> U -> Y must be pointed and REFLECT pieces (IsPointedSubextension: h '' U.piece s = Y.piece s ∩ range h). Old degenerate proof (U := Y re-pieced, no complements) retired. Blocked on proposition_11_7 / Theorem 7.9 hulls. Restated Dec 8 for G_L (interpretation, not a repair): GLSchemeData, eligible subclass of refined levels (4482), FiniteRankCost/BoundedRankCost/ChosenRankCost, GLSubextension (Claim1112.lean). REPAIR Dec 8 (second restatement): X → Y and U → Y are G_L arrows (PointedSystemMap, Def 11.1, aec.tex 4338/4524 'Let X → Y be an arrow'); U → Y no longer reflects pieces; clause 3 takes specified pieces Q of Y extending those of X.",
+   "detail": "Glue: claim_11_12 := infra_11_12_assemble (no sorry on paper goal). RESTATED (grokbot_01 Phase 0.10), open with sorry. Honest form: pointed systems/arrows, G_L categorical at mu, subextension X -> U -> Y must be pointed and REFLECT pieces (IsPointedSubextension: h '' U.piece s = Y.piece s ∩ range h). Old degenerate proof (U := Y re-pieced, no complements) retired. Blocked on proposition_11_7 / Theorem 7.9 hulls. Restated Dec 8 for G_L (interpretation, not a repair): GLSchemeData, eligible subclass of refined levels (4482), FiniteRankCost/BoundedRankCost/ChosenRankCost, GLSubextension (Claim1112.lean). REPAIR Dec 8 (second restatement): X → Y and U → Y are G_L arrows (PointedSystemMap, Def 11.1, aec.tex 4338/4524 'Let X → Y be an arrow'); U → Y no longer reflects pieces; clause 3 takes specified pieces Q of Y extending those of X.",
    "restated": true,
    "path": "main",
    "kind": "goal",
@@ -1367,12 +1402,9 @@
    "deps": [
     "infra_11_12_assemble"
    ],
-   "blockers": [
-    "infra_11_12_assemble"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -1396,9 +1428,9 @@
    "label": "Clm 11.13",
    "section": 11,
    "file": "AEC/Section11/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Glue: claim_11_13 := infra_11_13_assemble (no sorry on paper goal). RESTATED (grokbot_01 Phase 0.10), open with sorry. Honest form: pointed systems/arrows for D, G_L categorical at mu, embedding U -> Y pointed. Old form false (AEC.Audit.claim_11_13_false: empty -> point into empty; excluded since pointed vertices contain M0). Blocked on claim_11_12, AllDominated hulls (Section 7).",
+   "detail": "Glue: claim_11_13 := infra_11_13_assemble (no sorry on paper goal). RESTATED (grokbot_01 Phase 0.10), open with sorry. Honest form: pointed systems/arrows for D, G_L categorical at mu, embedding U -> Y pointed. Old form false (AEC.Audit.claim_11_13_false: empty -> point into empty; excluded since pointed vertices contain M0). Blocked on claim_11_12, AllDominated hulls (Section 7).",
    "restated": true,
    "path": "main",
    "kind": "goal",
@@ -1411,9 +1443,7 @@
    "deps": [
     "infra_11_13_assemble"
    ],
-   "blockers": [
-    "infra_11_13_assemble"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
     "Classical.choice",
@@ -12922,9 +12952,9 @@
    "label": "claim_11_12 assemble",
    "section": 11,
    "file": "AEC/Section11/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Assemble English-step tips into claim_11_12; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into claim_11_12; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -12938,12 +12968,9 @@
     "infra_11_12_remaining",
     "infra_11_pointed_system"
    ],
-   "blockers": [
-    "infra_11_12_remaining"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -13531,7 +13558,7 @@
    "label": "11.12 some a_n and d have product over X (G_L)",
    "section": 11,
    "file": "AEC/Section11/infra_11_12_fb_product.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4528-4534: witnessing chain of Thm 7.13 inside U, Prop 6.13 at cofinality ω, base change Prop 6.12: a_n and d have product over X (General.IsProductTied).",
    "path": "main",
@@ -13540,7 +13567,7 @@
    "paper": "11.12 some a_n and d have product over X (G_L)",
    "sectionTitle": "Section 11",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
@@ -13557,7 +13584,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -13899,9 +13925,9 @@
    "label": "Claim 11.12 finite cost",
    "section": 11,
    "file": "AEC/Section11/infra_11_12_finite.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). A finite tuple sits in a subextension whose complementary pieces are finite, from the hull, the witnessing chain, and the cofinality-ω contradiction.",
+   "detail": "A finite tuple sits in a subextension whose complementary pieces are finite, from the hull, the witnessing chain, and the cofinality-ω contradiction.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -13910,9 +13936,7 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_11_12_finite_bound"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_11_12_finite_bound",
@@ -13921,7 +13945,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -13944,9 +13967,9 @@
    "label": "Claim 11.12 complements are finite",
    "section": 11,
    "file": "AEC/Section11/infra_11_12_finite_bound.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Restated Dec 8 per aec.tex 4528-4534 (interpretation): X → U → Y, finite d in U, U all-dominated over X + d ⇒ every complementary piece of U is finite (FiniteComplementBound); proved from fb_product, fb_dominated, fb_contra, finite_chain.",
+   "detail": "Restated Dec 8 per aec.tex 4528-4534 (interpretation): X → U → Y, finite d in U, U all-dominated over X + d ⇒ every complementary piece of U is finite (FiniteComplementBound); proved from fb_product, fb_dominated, fb_contra, finite_chain.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -13955,9 +13978,7 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_11_12_fb_product"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_11_12_fb_contra",
@@ -13968,7 +13989,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -14072,9 +14092,9 @@
    "label": "infra_11_12_remaining: remaining hole upstream of infra_11_12_assemble",
    "section": 11,
    "file": "AEC/Section11/infra_11_12_remaining.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). §11.12 assemble residual; English steps not ported.",
+   "detail": "§11.12 assemble residual; English steps not ported.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -14083,9 +14103,7 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_11_12_finite"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "difficulty": {
     "score": 50,
@@ -14107,7 +14125,6 @@
    "column": 1,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -14118,9 +14135,9 @@
    "label": "claim_11_13 assemble",
    "section": 11,
    "file": "AEC/Section11/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Assemble English-step tips into claim_11_13; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into claim_11_13; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -14134,9 +14151,7 @@
     "infra_11_13_remaining",
     "infra_11_pointed_system"
    ],
-   "blockers": [
-    "claim_11_12"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
     "Classical.choice",
@@ -15515,7 +15530,6 @@
     "lemma_11_5"
    ],
    "blockers": [
-    "claim_11_13",
     "infra_11_9_remaining"
    ],
    "axioms": [
@@ -15650,7 +15664,7 @@
    "label": "Theorem 11.9 second assertion from the first",
    "section": 11,
    "file": "AEC/Section11/infra_11_9_second.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "aec.tex 4553 'Refine the levels using Proposition 11.7'; 4555–4557 back-and-forth with Claims 11.12 and 11.13 over countable exhaustions. Levels: categoricity ∩ Claim 11.10 (EligibleSubclass) fed to Prop 11.7, then Claim 11.13's class (contains 11.11's, 7.9/7.13's) and Claim 11.12's threshold.",
    "path": "main",
@@ -15661,10 +15675,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "claim_11_12",
-    "claim_11_13"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "claim_11_10",
@@ -15679,7 +15690,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 2,
+   "column": 1,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -16017,7 +16028,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2,
+   "column": 1,
    "startStep": "State the boundary-diagram and inside-target extension substeps separately; start with the exact occurrence-tagged boundary invariant."
   },
   {
@@ -16058,7 +16069,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2,
+   "column": 1,
    "startStep": "Formalize the occurrence-tagged boundary-list conclusion before attempting the return-tree argument."
   },
   {
@@ -16551,7 +16562,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2,
+   "column": 1,
    "startStep": "Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound."
   },
   {
@@ -16674,7 +16685,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3,
+   "column": 2,
    "startStep": "First prove a μ-sized convex strip can avoid the old tuple supports, then state realization over the outside layout."
   },
   {
@@ -17833,7 +17844,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3
+   "column": 2
   },
   {
    "id": "infra_14_4_assemble",
@@ -18452,7 +18463,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 4
+   "column": 3
   },
   {
    "id": "infra_14_5_remaining",
@@ -73217,7 +73228,10 @@
   }
  ],
  "frontier": [
-  "infra_11_12_fb_product"
+  "infra_11_9_second",
+  "infra_12_2_step",
+  "infra_12_3_above",
+  "infra_12_5_raw"
  ],
- "columnCount": 4
+ "columnCount": 3
 }

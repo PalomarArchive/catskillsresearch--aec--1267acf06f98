@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-15T07:06:14Z\
-**`sorry` tokens in `AEC/`:** 8 · 4 open · 4 blocked · 0 idk · 1846 done + 38 provisional · 1892 nodes.
+**Updated:** 2026-12-15T07:12:49Z\
+**`sorry` tokens in `AEC/`:** 7 · 4 open · 3 blocked · 0 idk · 1854 done + 31 provisional · 1892 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,14 +18,21 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_11_12_fb_local` | open | done |
-| `infra_11_12_fb_product` | blocked | open |
+| `claim_11_12` | provisional | done |
+| `claim_11_13` | provisional | done |
+| `infra_11_12_assemble` | provisional | done |
+| `infra_11_12_fb_product` | open | done |
+| `infra_11_12_finite` | provisional | done |
+| `infra_11_12_finite_bound` | provisional | done |
+| `infra_11_12_remaining` | provisional | done |
+| `infra_11_13_assemble` | provisional | done |
+| `infra_11_9_second` | blocked | open |
 
 ## Open now
 
 | Node | Kind | Label | File | Start here | Blocked by |
 |---|---|---|---|---|---|
-| `infra_11_12_fb_product` | infra | 11.12 some a_n and d have product over X (G_L) | `AEC/Section11/infra_11_12_fb_product.lean` | Extract the witnessing chain and isolate a stage where a_n and d have the required product over X. |  |
+| `infra_11_9_second` | infra | Theorem 11.9 second assertion from the first | `AEC/Section11/infra_11_9_second.lean` |  |  |
 | `infra_12_2_step` | infra | Thm 12.2 one shape | `AEC/Section12/infra_12_2_step.lean` | State the boundary-diagram and inside-target extension substeps separately; start with the exact occurrence-tagged boundary invariant. |  |
 | `infra_12_3_above` | infra | Lem 12.3 above a threshold | `AEC/Section12/infra_12_3_above.lean` | Formalize the occurrence-tagged boundary-list conclusion before attempting the return-tree argument. |  |
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` | Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound. |  |
@@ -75,8 +82,8 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `bound84_lt` | 8.4 bound84 < nu | `AEC/Section8/Layout84Assembly.lean` |  |
 | done | `claim_11_10` | Clm 11.10 | `AEC/Section11/Results.lean` |  |
 | done | `claim_11_11` | Clm 11.11 | `AEC/Section11/Results.lean` |  |
-| provisional | `claim_11_12` | Clm 11.12 | `AEC/Section11/Results.lean` | `infra_11_12_assemble` |
-| provisional | `claim_11_13` | Clm 11.13 | `AEC/Section11/Results.lean` | `infra_11_13_assemble` |
+| done | `claim_11_12` | Clm 11.12 | `AEC/Section11/Results.lean` |  |
+| done | `claim_11_13` | Clm 11.13 | `AEC/Section11/Results.lean` |  |
 | done | `corollary_10_10` | Cor 10.10 | `AEC/Section10/Results.lean` |  |
 | provisional | `corollary_14_4` | Cor 14.4 | `AEC/Section14/Results.lean` | `infra_14_4_assemble` |
 | done | `corollary_6_16` | Cor 6.16 | `AEC/Section6/Results.lean` |  |
@@ -1958,8 +1965,8 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 |---|---|---|---|---|
 | done | `claim_11_10` | goal | Clm 11.10 |  |
 | done | `claim_11_11` | goal | Clm 11.11 |  |
-| provisional | `claim_11_12` | goal | Clm 11.12 | `infra_11_12_assemble` |
-| provisional | `claim_11_13` | goal | Clm 11.13 | `infra_11_13_assemble` |
+| done | `claim_11_12` | goal | Clm 11.12 |  |
+| done | `claim_11_13` | goal | Clm 11.13 |  |
 | done | `infra_11_10_assemble` | infra | claim_11_10 assemble |  |
 | done | `infra_11_10_li_match` | infra | infra_11_10_li_match |  |
 | done | `infra_11_10_li_root` | infra | infra_11_10_li_root |  |
@@ -2029,7 +2036,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_11_product_zero` | infra | 11.11 the empty fresh tuple is the empty product |  |
 | done | `infra_11_11_remaining` | infra | infra_11_11_remaining: remaining hole upstream of infra_11_11_assemble |  |
 | done | `infra_11_11_type_bridge` | infra | Claim 11.11 pointed types are G_L Galois types |  |
-| provisional | `infra_11_12_assemble` | infra | claim_11_12 assemble | `infra_11_12_remaining` |
+| done | `infra_11_12_assemble` | infra | claim_11_12 assemble |  |
 | done | `infra_11_12_bd_limit` | infra | Claim 11.12 bounded: limit step (unions of stages) |  |
 | done | `infra_11_12_bd_recursion` | infra | Claim 11.12 bounded: transfinite recursion and counting |  |
 | done | `infra_11_12_bd_succ` | infra | Claim 11.12 bounded: successor step |  |
@@ -2047,7 +2054,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_12_fb_dominated` | infra | 11.12 domination makes tp(a_n/U) free from X (G_L) |  |
 | done | `infra_11_12_fb_join` | infra | Claim 11.12: a_n and d have product over V_n |  |
 | done | `infra_11_12_fb_local` | infra | Claim 11.12: Proposition 6.13 on an omega-witnessing chain (d free from some V_n) |  |
-| open | `infra_11_12_fb_product` | infra | 11.12 some a_n and d have product over X (G_L) |  |
+| done | `infra_11_12_fb_product` | infra | 11.12 some a_n and d have product over X (G_L) |  |
 | done | `infra_11_12_fb_source_congr` | infra | Claim 11.12: tied freeness of a lift depends only on the Galois type of the tuple it lifts: a lift of q' tied free over A is a tied free lift of every q with the same Galois type over A |  |
 | done | `infra_11_12_fb_swap` | infra | Claim 11.12: symmetry of tied products for a fixed joint |  |
 | done | `infra_11_12_fh_dominated` | infra | Claim 11.12: all-domination transfers along an isomorphism Z ≅ U |  |
@@ -2056,12 +2063,12 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_12_fh_occ` | infra | Claim 11.12: reading an occurrence through agreeing faces |  |
 | done | `infra_11_12_fh_present` | infra | Claim 11.12: the re-pieced hull realized as an object U ≅ Z |  |
 | done | `infra_11_12_fh_scheme` | infra | 11.12 all-dominated hull over X + d embedded into Y (scheme) |  |
-| provisional | `infra_11_12_finite` | infra | Claim 11.12 finite cost | `infra_11_12_finite_bound` |
-| provisional | `infra_11_12_finite_bound` | infra | Claim 11.12 complements are finite | `infra_11_12_fb_product` |
+| done | `infra_11_12_finite` | infra | Claim 11.12 finite cost |  |
+| done | `infra_11_12_finite_bound` | infra | Claim 11.12 complements are finite |  |
 | done | `infra_11_12_finite_chain` | infra | Claim 11.12 witnessing chain |  |
 | done | `infra_11_12_finite_hull` | infra | Claim 11.12 finite hull |  |
-| provisional | `infra_11_12_remaining` | infra | infra_11_12_remaining: remaining hole upstream of infra_11_12_assemble | `infra_11_12_finite` |
-| provisional | `infra_11_13_assemble` | infra | claim_11_13 assemble | `claim_11_12` |
+| done | `infra_11_12_remaining` | infra | infra_11_12_remaining: remaining hole upstream of infra_11_12_assemble |  |
+| done | `infra_11_13_assemble` | infra | claim_11_13 assemble |  |
 | done | `infra_11_13_dom_hull_embed` | infra | Claim 11.13: all-dominated hull over X + b embeds into U |  |
 | done | `infra_11_13_dom_onto` | infra | Claim 11.13: the image of the hull is all of U |  |
 | done | `infra_11_13_dom_transport` | infra | Claim 11.13: all-domination carried along an onto arrow |  |
@@ -2102,11 +2109,11 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_7_assemble` | infra | proposition_11_7 assemble |  |
 | done | `infra_11_7_objects` | infra | 11.7 scheme objects |  |
 | done | `infra_11_7_remaining` | infra | infra_11_7_remaining: remaining hole upstream of infra_11_7_assemble |  |
-| provisional | `infra_11_9_assemble` | infra | theorem_11_9 assemble | `claim_11_13`, `infra_11_9_remaining` |
+| provisional | `infra_11_9_assemble` | infra | theorem_11_9 assemble | `infra_11_9_remaining` |
 | done | `infra_11_9_first_step` | infra | Theorem 11.9 first assertion at the next axis |  |
 | done | `infra_11_9_first_zero` | infra | Theorem 11.9 first assertion, no axes |  |
 | provisional | `infra_11_9_remaining` | infra | infra_11_9_remaining: remaining hole upstream of infra_11_9_assemble | `infra_11_9_second` |
-| blocked | `infra_11_9_second` | infra | Theorem 11.9 second assertion from the first | `claim_11_12`, `claim_11_13` |
+| open | `infra_11_9_second` | infra | Theorem 11.9 second assertion from the first |  |
 | done | `infra_11_pointed_system` | infra | Pointed geometric systems |  |
 | done | `lemma_11_2` | goal | Lem 11.2 |  |
 | done | `lemma_11_4` | goal | Thm 11.4 |  |
