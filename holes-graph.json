@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T21:16:34Z",
+ "updated": "2026-12-15T21:25:45Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 0,
- "doneCount": 1619,
+ "doneCount": 1617,
  "counts": {
   "open": 0,
   "blocked": 0,
   "provisional": 0,
-  "done": 1619,
+  "done": 1617,
   "idk": 0
  },
  "goalCounts": {
@@ -21,7 +21,7 @@
   "open": 0,
   "blocked": 0,
   "provisional": 0,
-  "done": 1414,
+  "done": 1412,
   "idk": 0
  },
  "legend": {
@@ -42032,28 +42032,6 @@
    "blockers": []
   },
   {
-   "id": "infra_83_em_extension_generic",
-   "label": "Lemma 8.3 proof: generic EM order presentation from FinPieces with enumeration data (PieceEnum: small labels enumerating pieces, distinguished singleton element with distinct copies)",
-   "section": 8,
-   "file": "AEC/Section8/EMPresent83.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "Cycle 103 DONE: EM83.presentation E : OrderPresentation K (port of Presentation.lean 832-1528: realize/surjective/mapTerm, sub/strong/card/mono/cover, skeleton + injectivity via PieceEnum.skel_distinct, card bounds, pattern determination). Axioms clean.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Lemma 8.3 proof: generic EM order presentation from FinPieces with enumeration data (PieceEnum: small labels enumerating pieces, distinguished singleton element with distinct copies)",
-   "sectionTitle": "Section 8",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [
-    "infra_83_em_functor_generic",
-    "infra_83_em_presentation_section2"
-   ],
-   "blockers": []
-  },
-  {
    "id": "infra_83_em_functor_generic",
    "label": "Lemma 8.3 proof: generic EM values are functorial (E(f) strong, E(id) = id, E(g∘f) = E(g)∘E(f)) for any FinPieces",
    "section": 8,
@@ -42103,25 +42081,6 @@
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 8.3 proof: generic EM directed system and direct limit in K for any functor of finite pieces (FinPieces); Section 2 pieces as instance",
-   "sectionTitle": "Section 8",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [],
-   "blockers": []
-  },
-  {
-   "id": "infra_83_em_presentation_section2",
-   "label": "Lemma 8.3 reuse check: Section 2 pieces carry PieceEnum data (generic presentation instance)",
-   "section": 8,
-   "file": "AEC/Section8/EMPresent83.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "Cycle 103: section2Enum (labels Enum K, pieceEnum enumerations, slot-0 skeleton; skel_distinct via arityMap_enum_incl + colorWitness.inj for every level), section2_presentation_obj (rfl). Axioms clean.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Lemma 8.3 reuse check: Section 2 pieces carry PieceEnum data (generic presentation instance)",
    "sectionTitle": "Section 8",
    "verified": true,
    "sorryCount": 0,
@@ -55389,16 +55348,6 @@
   {
    "from": "infra_83_pilex_params",
    "to": "infra_83_small_saturated_order",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_em_functor_generic",
-   "to": "infra_83_em_extension_generic",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_em_presentation_section2",
-   "to": "infra_83_em_extension_generic",
    "kind": "hard"
   },
   {

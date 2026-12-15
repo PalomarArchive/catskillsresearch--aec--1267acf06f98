@@ -26,14 +26,5 @@ abbrev pairInl : lsLang K →ᴸ pairLang E :=
   (LHom.sumInl : retLang K →ᴸ pairLang E).comp (LHom.sumInl : lsLang K →ᴸ retLang K)
 
 
-/-- The pair language with a second label copy for the `Y`-sort. -/
-abbrev pairLang2 : Language.{u, u} := (pairLang E).sum (Lab83.labLang E)
-
-
-/-- **The three-copy pair language** (`X`-sort labels restricted to `X`, `Y`-sort labels
-transported along `Y ≅ F(Z)`, full labels for the `L`-sort). -/
-abbrev pairLang3 : Language.{u, u} := (pairLang2 E).sum (Lab83.labLang E)
-
-
 end LS83
 end AEC

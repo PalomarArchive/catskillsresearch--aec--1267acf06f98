@@ -1,9 +1,11 @@
 module
 
 public import AEC.Section8.HullPieces83
-public import AEC.Section8.EMPresent83
 public import Mathlib.ModelTheory.Encoding
 import Mathlib.Tactic.Linter.Style
+public import AEC.Section8.EMExtend83
+public import Mathlib.Tactic.Lemma
+public import Mathlib.Tactic.Linter.HaveILetI
 
 /-!
 # Lemma 8.3: from expanded-language hull pieces to finite pieces of `K`

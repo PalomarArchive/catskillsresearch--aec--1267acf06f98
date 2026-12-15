@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-15T21:16:34Z\
-**`sorry` tokens in `AEC/`:** 0 · 0 open · 0 blocked · 0 idk · 1619 done + 0 provisional · 1619 nodes.
+**Updated:** 2026-12-15T21:25:45Z\
+**`sorry` tokens in `AEC/`:** 0 · 0 open · 0 blocked · 0 idk · 1617 done + 0 provisional · 1617 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -1086,11 +1086,9 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_83_color_tower` | infra | Lemma 8.3 proof: generic coherent color extraction (Theorem 2.6 tower) for any thinning-closed family of colored samples |  |
 | done | `infra_83_colors_formula` | infra | Lemma 8.3 proof: coherent colors recording prescribed coordinate formulas; witness bundles satisfy them |  |
 | done | `infra_83_directed_cover_strong` | infra | Lemma 8.3 proof: a model covered by a strong directed system, strong in N through it, is strong in N |  |
-| done | `infra_83_em_extension_generic` | infra | Lemma 8.3 proof: generic EM order presentation from FinPieces with enumeration data (PieceEnum: small labels enumerating pieces, distinguished singleton element with distinct copies) |  |
 | done | `infra_83_em_functor_generic` | infra | Lemma 8.3 proof: generic EM values are functorial (E(f) strong, E(id) = id, E(g∘f) = E(g)∘E(f)) for any FinPieces |  |
 | done | `infra_83_em_natural_maps` | infra | Lemma 8.3 proof: natural strong maps of pieces (X -> Y -> L components) induce strong maps of EM values, natural in the index order |  |
 | done | `infra_83_em_pieces_system` | infra | Lemma 8.3 proof: generic EM directed system and direct limit in K for any functor of finite pieces (FinPieces); Section 2 pieces as instance |  |
-| done | `infra_83_em_presentation_section2` | infra | Lemma 8.3 reuse check: Section 2 pieces carry PieceEnum data (generic presentation instance) |  |
 | done | `infra_83_eval_chartlink_general` | infra | Lemma 8.3 (scheme): chart positions of J_H, W_H term-defined on their supports |  |
 | done | `infra_83_eval_colours_general` | infra | 8.3 colours evaluated on H (general) |  |
 | done | `infra_83_eval_dd_general` | infra | Lemma 8.3 (scheme): distinguished data carried by the evaluated maps |  |

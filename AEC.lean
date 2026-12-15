@@ -234,7 +234,6 @@ public import AEC.Section8.Lemma83StripSat
 public import AEC.Section8.HullExtract83
 public import AEC.Section8.OrderSat83
 public import AEC.Section8.EMExtend83
-public import AEC.Section8.EMPresent83
 public import AEC.Section8.HullTypes83
 public import AEC.Section8.HullPieces83
 public import AEC.Section8.HullReduct83
@@ -595,3 +594,4 @@ public import AEC.Section7.infra_79s_tied_congr
 public import AEC.Section10.ResultsSupport
 public import AEC.Section11.infra_11_4_assemble
 public import AEC.Section11.infra_11_4_extend_relbasis
+public import Mathlib.Tactic.Lemma

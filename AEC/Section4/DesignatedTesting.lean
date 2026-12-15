@@ -69,10 +69,6 @@ def Placement.AgreeOnTerms (P P' : Placement E.lab E.arity I α)
 
 variable {E D}
 
-theorem Placement.AgreeOnTerms.mono {P P' : Placement E.lab E.arity I α}
-    {Y Y' : Set (SupportTerm E.lab E.arity I)} (h : P.AgreeOnTerms E D P' Y) (hYY : Y' ⊆ Y) :
-    P.AgreeOnTerms E D P' Y' :=
-  fun _ par τ hτ hj hpar => h par τ hτ hj fun b => hYY (hpar b)
 
 /-- Agreement is preserved by extending the orders of the two placements. -/
 theorem Placement.AgreeOnTerms.along {P₁ P₁' P₂ P₂' : Placement E.lab E.arity I α}

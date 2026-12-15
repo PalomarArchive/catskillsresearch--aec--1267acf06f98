@@ -37,9 +37,6 @@ def AgreeOnTerms {I : Type u} [LinearOrder I] {α : Type u}
 variable {N}
 variable {I I₁ I₂ : Type u} [LinearOrder I] [LinearOrder I₁] [LinearOrder I₂] {α α' : Type u}
 
-theorem AgreeOnTerms.mono {P P' : Placement lab arity I α} {Y Y' : Set (SupportTerm lab arity I)}
-    (h : N.AgreeOnTerms P P' Y) (hYY : Y' ⊆ Y) : N.AgreeOnTerms P P' Y' :=
-  fun _ par hpar => h par fun b => hYY (hpar b)
 
 theorem AgreeOnTerms.along {P₁ P₁' P₂ P₂' : Placement lab arity I α}
     {Y : Set (SupportTerm lab arity I)} (hag : N.AgreeOnTerms P₁ P₁' Y)
