@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-15T16:15:35Z",
+ "updated": "2026-12-15T16:17:44Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 4,
+ "sorryCount": 3,
  "doneCount": 1949,
  "counts": {
-  "open": 2,
+  "open": 1,
   "blocked": 2,
-  "provisional": 35,
+  "provisional": 36,
   "done": 1949,
   "idk": 0
  },
@@ -18,9 +18,9 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 2,
+  "open": 1,
   "blocked": 2,
-  "provisional": 26,
+  "provisional": 27,
   "done": 1753,
   "idk": 0
  },
@@ -45,16 +45,16 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_2_rl_match",
+   "id": "infra_12_2_rl_bound",
    "from": "open",
-   "to": "done"
+   "to": "provisional"
   }
  ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 1,
+   "T3": 0,
    "T4": 1,
    "T5": 0
   },
@@ -18074,15 +18074,15 @@
    "label": "Theorem 12.2 (Exact geometric boundary lifting): (r2) the testing bound of Lemma 12.5 for the boundary layout: a permitted parameter layout given by representing terms of the boundary occurrences has the testing bound of Lemma 12.5 (Definition of a layout testing bound used by Lemma 12.6)",
    "section": 12,
    "file": "AEC/Section12/infra_12_2_rl_bound.lean",
-   "detail": "aec.tex 4770 \"The finite family of these designated parts is exactly a parameter layout covered by Lemma 12.5. That lemma also allows the bounded old matched tuple as fixed data. Use its testing bound for this layout in the following placement and realization arguments.\"; 4750 (Lemma 12.6) \"a permitted parameter layout B\"",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 4770 \"The finite family of these designated parts is exactly a parameter layout covered by Lemma 12.5. That lemma also allows the bounded old matched tuple as fixed data. Use its testing bound for this layout in the following placement and realization arguments.\"; 4750 (Lemma 12.6) \"a permitted parameter layout B\"",
    "path": "main",
-   "status": "open",
+   "status": "provisional",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 12.2 (Exact geometric boundary lifting): (r2) the testing bound of Lemma 12.5 for the boundary layout: a permitted parameter layout given by representing terms of the boundary occurrences has the testing bound of Lemma 12.5 (Definition of a layout testing bound used by Lemma 12.6)",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
@@ -21479,7 +21479,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_14_4_assemble",
@@ -77437,7 +77437,6 @@
   }
  ],
  "frontier": [
-  "infra_12_2_rl_bound",
   "infra_12_5_raw"
  ],
  "columnCount": 2

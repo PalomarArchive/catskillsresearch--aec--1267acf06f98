@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-15T16:15:35Z\
-**`sorry` tokens in `AEC/`:** 4 · 2 open · 2 blocked · 0 idk · 1949 done + 35 provisional · 1988 nodes.
+**Updated:** 2026-12-15T16:17:44Z\
+**`sorry` tokens in `AEC/`:** 3 · 1 open · 2 blocked · 0 idk · 1949 done + 36 provisional · 1988 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,13 +18,12 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_12_2_rl_match` | open | done |
+| `infra_12_2_rl_bound` | open | provisional |
 
 ## Open now
 
 | Node | Kind | Label | File | Start here | Blocked by |
 |---|---|---|---|---|---|
-| `infra_12_2_rl_bound` | infra | Theorem 12.2 (Exact geometric boundary lifting): (r2) the testing bound of Lemma 12.5 for the boundary layout: a permitted parameter layout given by representing terms of the boundary occurrences has the testing bound of Lemma 12.5 (Definition of a layout testing bound used by Lemma 12.6) | `AEC/Section12/infra_12_2_rl_bound.lean` |  |  |
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` | Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound. |  |
 
 ## Blocked (IDK)
@@ -2178,7 +2177,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_12_2_pad_local` | infra | Theorem 12.2 (Exact geometric boundary lifting): (p2) local possibility read in the E-order: for each bounded list of boundary parameters and old coordinates, the local possibility hypothesis gives terms over J whose joint natural diagram with the parameters' representing terms equals that of the representing terms of the source tuple with the source parameters |  |
 | done | `infra_12_2_pad_match` | infra | Theorem 12.2 (Exact geometric boundary lifting): (p4) the placed comparison from natural diagrams: if, for every boundary query of size at most κ, the placed tuple with the query's representing terms has the natural diagram of the representing terms of the source tuple with the source query, then the placed tuple has the prescribed placed comparison through κ |  |
 | provisional | `infra_12_2_remaining` | infra | infra_12_2_remaining: remaining hole upstream of infra_12_2_assemble | `infra_12_2_step` |
-| open | `infra_12_2_rl_bound` | infra | Theorem 12.2 (Exact geometric boundary lifting): (r2) the testing bound of Lemma 12.5 for the boundary layout: a permitted parameter layout given by representing terms of the boundary occurrences has the testing bound of Lemma 12.5 (Definition of a layout testing bound used by Lemma 12.6) |  |
+| provisional | `infra_12_2_rl_bound` | infra | Theorem 12.2 (Exact geometric boundary lifting): (r2) the testing bound of Lemma 12.5 for the boundary layout: a permitted parameter layout given by representing terms of the boundary occurrences has the testing bound of Lemma 12.5 (Definition of a layout testing bound used by Lemma 12.6) |  |
 | done | `infra_12_2_rl_layout` | infra | Theorem 12.2 (Exact geometric boundary lifting): (r1) the boundary layout: every boundary occurrence, read in the target top, has a representing term whose positions lie in its face's vertex order, hence outside the top-only tile |  |
 | done | `infra_12_2_rl_match` | infra | Theorem 12.2 (Exact geometric boundary lifting): (r3) the realized tuple satisfies (15): a tuple of E(J) retaining the old representations and having the natural diagram of the placement jointly with every bounded boundary query, read in the target top through the tiled presentation, satisfies (15) for the larger tuple |  |
 | provisional | `infra_12_2_step` | infra | Thm 12.2 one shape | `infra_12_2_step_succ` |
