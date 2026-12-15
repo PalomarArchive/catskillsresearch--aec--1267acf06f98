@@ -2,6 +2,7 @@ module
 
 public import AEC.Section14.LiftStage
 public import AEC.Section12.SplitLastAxis
+public import AEC.Section12.infra_12_3_pf_boundary
 
 /-!
 - result: Theorem 14.3 (Exact lifting at every larger cardinal)
@@ -40,7 +41,66 @@ theorem infra_14_3_st_layer_bdry {K : AbstractElementaryClass.{u}} [CategoricalU
     ∃ H : PrescribedBoundaryIso K Z Z', H.IsPointed PZ PZ' ∧
       (∀ s x, H.onFace (castUp n s) (castUp_ne_univ s) x = φ s x) ∧
       ∀ s (hs : s ≠ Finset.univ) x, H.onFace (withLast n s) (withLast_ne_univ hs) x = ψ s hs x := by
-  sorry
+  let F : ∀ u : Finset (Fin (n + 1)), u ≠ Finset.univ →
+      (Z.vertex u).carrier ≃[K.τ] (Z'.vertex u).carrier := fun u hu =>
+    if hl : Fin.last n ∈ u then
+      (Z'.leEquiv (withLast_toOld_eq hl)).comp ((ψ _ (toOld_ne_univ_of_last hl hu)).comp
+        (Z.leEquiv (withLast_toOld_eq hl)).symm)
+    else
+      (Z'.leEquiv (castUp_toOld_eq hl)).comp ((φ _).comp (Z.leEquiv (castUp_toOld_eq hl)).symm)
+  have P1 : ∀ t x, F (castUp n t) (castUp_ne_univ t) x = φ t x := by
+    intro t x
+    dsimp only [F]
+    rw [dite_eq_right_of_eq_false (eq_false (last_not_mem_castUp n t))]
+    have ht' : t ⊆ toOld n (castUp n t) := (toOld_castUp t).ge
+    show Z'.le _ (φ _ (Z.le _ x)) = _
+    rw [show Z.le _ x = Z.le (castUp_mono ht') x from rfl, hφ ht' x,
+      infra_11_5_le_le Z' _ _ (Finset.Subset.refl _), Z'.le_refl]
+    rfl
+  have P2 : ∀ t (ht : t ≠ Finset.univ) x,
+      F (withLast n t) (withLast_ne_univ ht) x = ψ t ht x := by
+    intro t ht x
+    dsimp only [F]
+    rw [dite_eq_left_of_eq_true (eq_true (last_mem_withLast n t))]
+    have ht' : t ⊆ toOld n (withLast n t) := (toOld_withLast t).ge
+    show Z'.le _ (ψ _ _ (Z.le _ x)) = _
+    rw [show Z.le _ x = Z.le (withLast_mono ht') x from rfl, hψ ht _ ht' x,
+      infra_11_5_le_le Z' _ _ (Finset.Subset.refl _), Z'.le_refl]
+    rfl
+  have hwne : ∀ t, withLast n t ≠ Finset.univ → t ≠ Finset.univ := fun t hu h =>
+    hu (by rw [h, withLast_univ_eq])
+  have hcases : ∀ u : Finset (Fin (n + 1)), (∃ t, u = castUp n t) ∨ ∃ t, u = withLast n t := by
+    intro u
+    by_cases hl : Fin.last n ∈ u
+    · exact Or.inr ⟨_, (withLast_toOld_eq hl).symm⟩
+    · exact Or.inl ⟨_, (castUp_toOld_eq hl).symm⟩
+  refine ⟨{ onFace := F
+            onFace_strong := fun u hu => strong_of_equiv K _ (Z.inK u)
+            comm := ?_ }, ?_, P1, P2⟩
+  · intro u v hu hv huv
+    ext z
+    show F v hv (Z.le huv z) = Z'.le huv (F u hu z)
+    rcases hcases u with ⟨t, rfl⟩ | ⟨t, rfl⟩ <;> rcases hcases v with ⟨t', rfl⟩ | ⟨t', rfl⟩
+    · have h' : t ⊆ t' := castUp_subset_castUp_iff.mp huv
+      rw [P1, P1]
+      exact hφ h' z
+    · have h' : t ⊆ t' := castUp_subset_withLast_iff.mp huv
+      have ht' := hwne t' hv
+      rw [P1, P2 t' ht',
+        ← infra_11_5_le_le Z (castUp_mono h') (castUp_subset_withLast t') huv, hφψ, hφ h' z]
+      exact infra_11_5_le_le Z' _ _ _ _
+    · exact absurd huv (withLast_not_subset_castUp t t')
+    · have h' : t ⊆ t' := withLast_subset_withLast_iff.mp huv
+      have ht := hwne t hu
+      have ht' := hwne t' hv
+      rw [P2 t' ht', P2 t ht]
+      exact hψ ht ht' h' z
+  · intro u hu c
+    show F u hu (PZ.copy u c) = PZ'.copy u c
+    rcases hcases u with ⟨t, rfl⟩ | ⟨t, rfl⟩
+    · rw [P1, hφp]
+    · have ht := hwne t hu
+      rw [P2 t ht, hψp]
 
 end
 end AEC
