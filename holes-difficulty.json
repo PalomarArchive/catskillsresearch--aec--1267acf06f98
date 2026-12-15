@@ -8759,5 +8759,17 @@
   "score": 60,
   "tier": "T3",
   "tierName": "medium"
+ },
+ "infra_10_3_data": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Rebuild Proposition 10.2's data exposing that realization of p0 is preserved and reflected by strong maps (LS section and coherence).",
+  "score": 65,
+  "tier": "T4",
+  "tierName": "hard"
  }
 }

@@ -36,6 +36,16 @@ inductive MinimalData.SemProduct {K : AbstractElementaryClass.{u}} (D : MinimalD
         (∀ y ∈ xs, ∃ d, dW d = h y) ∧ ∀ d, dW d ≠ h x) →
       D.SemProduct M f (xs ++ [x])
 
+/-- Realization of `p₀` is invariant under strong maps: a strong map over the copy of `M₀` preserves
+and reflects it (aec.tex 3963 "The embeddings into that section preserve their types over
+$ M_{0}.$ ... Strong embeddings over $ M_{0}$ preserve and reflect both membership in P and finite
+independence"; 3963 "These definitions do not depend on the section"). -/
+def MinimalData.RealizesStrong {K : AbstractElementaryClass.{u}} (D : MinimalData K) : Prop :=
+  ∀ (M N : Model K.τ) (f : Language.Embedding K.τ D.M0.carrier M.carrier)
+    (g : Language.Embedding K.τ M.carrier N.carrier) (a : M.carrier),
+    K.Mem M → K.Mem N → K.Strong f → K.Strong g →
+    (D.realizes M f a ↔ D.realizes N (g.comp f) (g a))
+
 namespace MinimalData.SemProduct
 
 variable {K : AbstractElementaryClass.{u}} (D : MinimalData K)
