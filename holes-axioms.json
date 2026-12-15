@@ -2064,7 +2064,6 @@
   ],
   "infra_12_3_up_limit": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -8044,7 +8043,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T11:36:10Z",
+ "generated": "2026-12-15T11:39:19Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",

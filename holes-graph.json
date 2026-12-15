@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T11:36:11Z",
+ "updated": "2026-12-15T11:39:20Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 10,
- "doneCount": 1882,
+ "sorryCount": 9,
+ "doneCount": 1883,
  "counts": {
-  "open": 8,
+  "open": 7,
   "blocked": 2,
   "provisional": 34,
-  "done": 1882,
+  "done": 1883,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 8,
+  "open": 7,
   "blocked": 2,
   "provisional": 25,
-  "done": 1686,
+  "done": 1687,
   "idk": 0
  },
  "legend": {
@@ -45,7 +45,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_3_up_scale",
+   "id": "infra_12_3_up_limit",
    "from": "open",
    "to": "done"
   }
@@ -55,7 +55,7 @@
    "T1": 0,
    "T2": 0,
    "T3": 0,
-   "T4": 2,
+   "T4": 1,
    "T5": 6
   },
   "blocked": {
@@ -17352,7 +17352,6 @@
    ],
    "blockers": [
     "infra_12_3_up_failing",
-    "infra_12_3_up_limit",
     "infra_12_3_up_plus",
     "infra_12_3_up_return",
     "infra_12_3_up_separate",
@@ -17699,17 +17698,16 @@
    "file": "AEC/Section12/infra_12_3_up_limit.lean",
    "detail": "aec.tex 4716 \"At a limit i ≤ ϵ, take unions along each branch and in the reference chain. The lower-dimensional working scheme has the chain and common-upper-bound properties, and these unions have size µ. The coherent boundary maps have unions which are onto the reference boundary: each previous reference vertex was already the image of the corresponding branch vertex.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 12.3 (Joint boundary comparisons): (e) limit stage: a coherent chain of fewer than µ pointed systems uniform at µ in G_L on a has a pointed union uniform at µ (chain property of the working scheme, Lemma 11.5)",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -74764,7 +74762,6 @@
  "frontier": [
   "infra_12_2_succ_active",
   "infra_12_3_up_failing",
-  "infra_12_3_up_limit",
   "infra_12_3_up_plus",
   "infra_12_3_up_return",
   "infra_12_3_up_separate",

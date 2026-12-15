@@ -5923,6 +5923,7 @@ Open leaves (5 sorry: 3 open, 2 blocked), in paper order:
 * `infra_12_3_up_count` proved: `orbitFamily_overflow` against `infra_11_10_orbit_bound` (Lemma 6.1 bound, aec.tex 4696/4720).
 * `infra_12_3_up_leaf` proved: one application of `ExactBoundaryLiftingAt` (induction hypothesis, aec.tex 4718) to C_η, R_ϵ, b_η.
 * `infra_12_3_up_scale` proved: Theorem 11.9 (`infra_11_9_remaining`) + root isomorphisms (`infra_11_9_sc_root_iso`) give `GLCategoricalAt`; `proposition_11_7` gives W, the working package and `GLSchemeBase`; levels = strong limits of W.eligible above the template labels; scale by `exists_treeScale_of_strongLimit`.
+* `infra_12_3_up_limit` proved (stage (e), 4716): union of Lemma 11.5 (`infra_11_5_union_system_inf`) with cocone arrows made geometric (`PointedSystemEmb.toGeometricArrow`), as in `infra_11_10_tb_limit`. `ChainUnionAt` (INTERPRETATION) now ranges over any well-ordered index type of size < µ (the tree reindexes its stages by `ℓ.ToType`).
 
 ### Handoff (Dec 15, after bc8b634e)
 

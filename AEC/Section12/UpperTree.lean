@@ -123,14 +123,14 @@ def PlusBoundaryExt {D : MinimalData K} {SD : StableDiagram K} {Q : Set (Finset 
 
 /-- Unions of chains at the level (aec.tex 4716 "take unions along each branch and in the
 reference chain. The lower-dimensional working scheme has the chain and common-upper-bound
-properties, and these unions have size µ"): a coherent chain of fewer than `μ` pointed uniform
-systems has a pointed uniform union. -/
+properties, and these unions have size µ"): a coherent well-ordered chain of fewer than `μ`
+pointed uniform systems has a pointed uniform union. -/
 def ChainUnionAt (D : MinimalData K) (n : ℕ) (L : Set (Finset (Fin n))) (μ : Cardinal.{u}) :
     Prop :=
-  ∀ (ℓ : Ordinal.{u}), 0 < ℓ → ℓ.card < μ →
-    ∀ (Z : Set.Iio ℓ → GeometricSystem K n L) (PZ : ∀ i, (Z i).IsPointed D),
+  ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I], #I < μ →
+    ∀ (Z : I → GeometricSystem K n L) (PZ : ∀ i, (Z i).IsPointed D),
       (∀ i, (Z i).UniformAt μ) →
-      ∀ inc : ∀ i j : Set.Iio ℓ, i ≤ j → GeometricArrow K (Z i) (Z j),
+      ∀ inc : ∀ i j : I, i ≤ j → GeometricArrow K (Z i) (Z j),
         (∀ i j h, (inc i j h).IsPointed (PZ i) (PZ j)) →
         (∀ i j k (hij : i ≤ j) (hjk : j ≤ k) t x, (inc j k hjk).onVertex t
           ((inc i j hij).onVertex t x) = (inc i k (hij.trans hjk)).onVertex t x) →
