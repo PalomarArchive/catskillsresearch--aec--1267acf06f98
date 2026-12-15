@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T08:57:35Z",
+ "updated": "2026-12-15T08:59:34Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 7,
- "doneCount": 1851,
+ "sorryCount": 6,
+ "doneCount": 1852,
  "counts": {
-  "open": 5,
+  "open": 4,
   "blocked": 2,
   "provisional": 30,
-  "done": 1851,
+  "done": 1852,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 5,
+  "open": 4,
   "blocked": 2,
   "provisional": 21,
-  "done": 1655,
+  "done": 1656,
   "idk": 0
  },
  "legend": {
@@ -45,16 +45,16 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_14_5_point",
-   "from": "blocked",
-   "to": "provisional"
+   "id": "infra_14_5_point_pattern",
+   "from": "open",
+   "to": "done"
   }
  ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 1,
+   "T3": 0,
    "T4": 4,
    "T5": 0
   },
@@ -18229,8 +18229,7 @@
    "holes": [],
    "blockers": [
     "corollary_14_4",
-    "infra_14_5_point_data",
-    "infra_14_5_point_pattern"
+    "infra_14_5_point_data"
    ],
    "declKind": "theorem",
    "deps": [
@@ -18307,17 +18306,16 @@
    "file": "AEC/Section14/infra_14_5_point_pattern.lean",
    "detail": "aec.tex 5298 \"Fix a sufficiently large categorical cardinal ρ ≥ γ at which a pointed presentation with the chosen diagram of $ M_{0}$ exists and the stabilized K-diagrams on its enumeration are preserved by strong maps into larger models. Such a ρ is available from the single-model working levels and Proposition 10.6. We may take θ = ρ.\"; 5300 \"Let M be any model of cardinality κ ≥ ρ. Choose a subset of its universe of cardinality ρ. The LS axiom gives a strong submodel $N \\leq_K M $ containing that subset and of size at most ρ + LS(K) = ρ. Thus ‖N‖ = ρ exactly. Categoricity in ρ identifies N with the pointed presentation just chosen. Transport its copy of $ M_{0}$ into N and then into M. The fixed diagram on its whole enumeration is preserved by the strong inclusion, so M has the required point pattern.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 14.5 (Categoricity on a tail): Fix a sufficiently large categorical cardinal ρ ≥ γ at which a pointed presentation with the chosen diagram of M₀ exists and the stabilized K-diagrams on its enumeration are preserved by strong maps into larger models",
    "sectionTitle": "Section 14",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -73086,8 +73084,7 @@
   "infra_12_2_step_succ",
   "infra_12_3_above",
   "infra_12_5_raw",
-  "infra_14_5_point_data",
-  "infra_14_5_point_pattern"
+  "infra_14_5_point_data"
  ],
  "columnCount": 2
 }
