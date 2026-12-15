@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T09:31:43Z",
+ "updated": "2026-12-15T09:33:06Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 11,
- "doneCount": 1856,
+ "sorryCount": 10,
+ "doneCount": 1857,
  "counts": {
-  "open": 9,
+  "open": 8,
   "blocked": 2,
   "provisional": 32,
-  "done": 1856,
+  "done": 1857,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 9,
+  "open": 8,
   "blocked": 2,
   "provisional": 23,
-  "done": 1660,
+  "done": 1661,
   "idk": 0
  },
  "legend": {
@@ -46,21 +46,6 @@
  "statusChanges": [
   {
    "id": "infra_10_3_sem_map_strong",
-   "from": "blocked",
-   "to": "open"
-  },
-  {
-   "id": "infra_10_3_sem_step",
-   "from": "blocked",
-   "to": "open"
-  },
-  {
-   "id": "infra_10_3_sem_tower",
-   "from": "blocked",
-   "to": "open"
-  },
-  {
-   "id": "infra_10_3_sem_transfer_fwd",
    "from": "open",
    "to": "done"
   }
@@ -70,7 +55,7 @@
    "T1": 0,
    "T2": 0,
    "T3": 3,
-   "T4": 5,
+   "T4": 4,
    "T5": 1
   },
   "blocked": {
@@ -6246,17 +6231,16 @@
    "file": "AEC/Section10/infra_10_3_sem_map_strong.lean",
    "detail": "aec.tex 3963 \"The embeddings into that section preserve their types over $ M_{0}.$ ... Strong embeddings over $ M_{0}$ preserve and reflect both membership in P and finite independence.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Definition 10.3 (products of copies of p₀): product clause (map_strong): strong embeddings over M₀ preserve and reflect products",
    "sectionTitle": "Section 10",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -18735,7 +18719,6 @@
     "infra_10_3_sem_tower"
    ],
    "blockers": [
-    "infra_10_3_sem_map_strong",
     "infra_10_3_sem_perm",
     "infra_10_3_sem_step",
     "infra_10_3_sem_sublist",
@@ -73602,7 +73585,6 @@
   }
  ],
  "frontier": [
-  "infra_10_3_sem_map_strong",
   "infra_10_3_sem_perm",
   "infra_10_3_sem_step",
   "infra_10_3_sem_sublist",
