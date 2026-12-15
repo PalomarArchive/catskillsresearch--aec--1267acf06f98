@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T09:31:02Z",
+ "updated": "2026-12-15T09:31:43Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 12,
- "doneCount": 1855,
+ "sorryCount": 11,
+ "doneCount": 1856,
  "counts": {
-  "open": 7,
-  "blocked": 5,
+  "open": 9,
+  "blocked": 2,
   "provisional": 32,
-  "done": 1855,
+  "done": 1856,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 7,
-  "blocked": 5,
+  "open": 9,
+  "blocked": 2,
   "provisional": 23,
-  "done": 1659,
+  "done": 1660,
   "idk": 0
  },
  "legend": {
@@ -45,7 +45,22 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_10_3_sem_transfer_bwd",
+   "id": "infra_10_3_sem_map_strong",
+   "from": "blocked",
+   "to": "open"
+  },
+  {
+   "id": "infra_10_3_sem_step",
+   "from": "blocked",
+   "to": "open"
+  },
+  {
+   "id": "infra_10_3_sem_tower",
+   "from": "blocked",
+   "to": "open"
+  },
+  {
+   "id": "infra_10_3_sem_transfer_fwd",
    "from": "open",
    "to": "done"
   }
@@ -54,15 +69,15 @@
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 2,
-   "T4": 4,
+   "T3": 3,
+   "T4": 5,
    "T5": 1
   },
   "blocked": {
    "T1": 0,
    "T2": 0,
-   "T3": 2,
-   "T4": 3,
+   "T3": 0,
+   "T4": 2,
    "T5": 0
   },
   "idk": {
@@ -6231,7 +6246,7 @@
    "file": "AEC/Section10/infra_10_3_sem_map_strong.lean",
    "detail": "aec.tex 3963 \"The embeddings into that section preserve their types over $ M_{0}.$ ... Strong embeddings over $ M_{0}$ preserve and reflect both membership in P and finite independence.\"",
    "path": "main",
-   "status": "blocked",
+   "status": "open",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Definition 10.3 (products of copies of p₀): product clause (map_strong): strong embeddings over M₀ preserve and reflect products",
@@ -6250,9 +6265,7 @@
     "infra_10_3_sem_transfer_bwd",
     "infra_10_3_sem_transfer_fwd"
    ],
-   "blockers": [
-    "infra_10_3_sem_transfer_fwd"
-   ],
+   "blockers": [],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -6265,7 +6278,7 @@
     "tier": "T4",
     "tierName": "hard"
    },
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_10_3_sem_nodup",
@@ -6349,7 +6362,7 @@
    "file": "AEC/Section10/infra_10_3_sem_step.lean",
    "detail": "aec.tex 2688 (Proposition 6.12) \"realize $ p $ in an extension $ B \\ge A $ and then realize $ q^{B} $ in a further extension\"; 3941 (Proposition 10.2) \"there is exactly one nonalgebraic extension of $ p_{0}.$ This extension is its free lift.\"",
    "path": "main",
-   "status": "blocked",
+   "status": "open",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Definition 10.3 (products of copies of p₀): product clause (step): a realization of p₀ outside a size-λ₀ section extends a product there",
@@ -6367,9 +6380,7 @@
    "deps": [
     "infra_10_3_sem_transfer_fwd"
    ],
-   "blockers": [
-    "infra_10_3_sem_transfer_fwd"
-   ],
+   "blockers": [],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -6382,7 +6393,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_10_3_sem_sublist",
@@ -6429,7 +6440,7 @@
    "file": "AEC/Section10/infra_10_3_sem_tower.lean",
    "detail": "aec.tex 3967 \"an identification of two copies of that type is witnessed in an amalgam\"; 2688 (Proposition 6.12) \"realize $ p $ in an extension $ B \\ge A $ and then realize $ q^{B} $ in a further extension. The joint type of $ (x, y) $ over $ A $, denoted $ p \\otimes q $, is independent of all choices.\"",
    "path": "main",
-   "status": "blocked",
+   "status": "open",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Definition 10.3 (products of copies of p₀): product clause (tower): a product xs ++ [x] in a size-λ₀ section is realized with x outside a size-λ₀ model holding M₀ and xs, inside an amalgam of size λ₀",
@@ -6447,9 +6458,7 @@
    "deps": [
     "infra_10_3_sem_transfer_fwd"
    ],
-   "blockers": [
-    "infra_10_3_sem_transfer_fwd"
-   ],
+   "blockers": [],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -6462,7 +6471,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_10_3_sem_transfer_bwd",
@@ -6508,17 +6517,16 @@
    "file": "AEC/Section10/infra_10_3_sem_transfer_fwd.lean",
    "detail": "aec.tex 3963 \"These definitions do not depend on the section. Two sections lie in a third section of size \\(λ_{0},\\) by the Löwenheim--Skolem axiom and coherence. The embeddings into that section preserve their types over $ M_{0}.$\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Definition 10.3 (products of copies of p₀): products computed in a size-λ₀ section are preserved by a strong map into a larger size-λ₀ section (amalgamate the witness amalgam with the larger section at λ₀)",
    "sectionTitle": "Section 10",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -73594,9 +73602,11 @@
   }
  ],
  "frontier": [
+  "infra_10_3_sem_map_strong",
   "infra_10_3_sem_perm",
+  "infra_10_3_sem_step",
   "infra_10_3_sem_sublist",
-  "infra_10_3_sem_transfer_fwd",
+  "infra_10_3_sem_tower",
   "infra_12_2_succ_active",
   "infra_12_2_succ_inactive",
   "infra_12_3_above",

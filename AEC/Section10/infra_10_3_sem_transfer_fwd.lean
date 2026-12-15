@@ -2,6 +2,7 @@ module
 
 public import AEC.Section10.SemProduct
 public import AEC.Section10.ResultsSupport
+public import AEC.Section10.infra_10_7_st_uniq_support
 
 /-!
 - result: Definition 10.3 (products of copies of p₀)
@@ -29,7 +30,44 @@ theorem infra_10_3_sem_transfer_fwd (K : AbstractElementaryClass.{u}) [Categoric
       K.Mem S → K.Mem T → K.Strong fS → K.Strong a → Model.card S = D.lam0 →
       Model.card T = D.lam0 →
       D.SemProductIn S fS ys → D.SemProductIn T (a.comp fS) (ys.map a) := by
-  sorry
+  intro S T fS a ys hS hT hfS ha hSc hTc hp
+  have hcl := hD0.closedLevel
+  induction hp with
+  | nil => exact .nil
+  | single b hb => exact .single (a b) ((hreal S T fS a b hS hT hfS ha).mp hb)
+  | snoc xs x hxs hx hw ih =>
+    rw [List.map_append, List.map_singleton]
+    refine .snoc _ _ ih ((hreal S T fS a x hS hT hfS ha).mp hx) ?_
+    obtain ⟨W, h, B, d0, dW, hW, hB, hh, hd0, hdW, hBc, hcomm, hxs', hx'⟩ := hw
+    obtain ⟨W0, w, h0, dW0, hW0, hw, hh0, hdW0, hW0c, ew1, ew2⟩ :=
+      exists_section_two K D.lam0 hcl.ls_lt.le hcl.inf hW h dW hh hdW hSc hBc
+    obtain ⟨P, j1, j2, hP, hj1, hj2, hPc, hj⟩ :=
+      hcl.amalgamation S W0 T h0 a hS hW0 hT hh0 ha hSc hW0c hTc
+    refine ⟨P, j2, B, d0, j1.comp dW0, hP, hB, hj2, hd0, K.strong_trans _ _ hdW0 hj1, hBc,
+      ?_, ?_, ?_⟩
+    · ext m
+      show j2 (a (fS m)) = j1 (dW0 (d0 m))
+      rw [← hj]
+      congr 1
+      apply w.injective
+      rw [ew1, ew2]
+      exact congrArg (fun e => e m) hcomm
+    · intro y hy
+      obtain ⟨z, hz, rfl⟩ := List.mem_map.mp hy
+      obtain ⟨d, hd⟩ := hxs' z hz
+      refine ⟨d, ?_⟩
+      show j1 (dW0 d) = j2 (a z)
+      rw [← hj]
+      congr 1
+      apply w.injective
+      rw [ew1, ew2, hd]
+    · intro d hd
+      apply hx' d
+      have hd' : j1 (dW0 d) = j1 (h0 x) := by
+        rw [hj]
+        exact hd
+      have h3 := j1.injective hd'
+      rw [← ew2, ← ew1, h3]
 
 end
 end AEC
