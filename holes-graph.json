@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T13:32:00Z",
+ "updated": "2026-12-15T13:37:36Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 7,
- "doneCount": 1909,
+ "sorryCount": 6,
+ "doneCount": 1910,
  "counts": {
-  "open": 5,
+  "open": 4,
   "blocked": 2,
   "provisional": 36,
-  "done": 1909,
+  "done": 1910,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 5,
+  "open": 4,
   "blocked": 2,
   "provisional": 27,
-  "done": 1713,
+  "done": 1714,
   "idk": 0
  },
  "legend": {
@@ -45,7 +45,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_3_tree_union",
+   "id": "infra_12_3_tree_extend",
    "from": "open",
    "to": "done"
   }
@@ -54,7 +54,7 @@
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 1,
+   "T3": 0,
    "T4": 3,
    "T5": 1
   },
@@ -18292,17 +18292,16 @@
    "file": "AEC/Section12/infra_12_3_tree_extend.lean",
    "detail": "aec.tex 4706 \"Start with C_∅ = R_0 = X⁻ and the identity boundary map. Suppose the objects at level i have been constructed.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 12.3 (Joint boundary comparisons): (t3b) adding a top level: a stage of strict height ℓ > 0 together with the data of a new top level ℓ extends to a stage of strict height succ ℓ restricting to it",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -18540,7 +18539,6 @@
     "infra_12_3_tree_union"
    ],
    "blockers": [
-    "infra_12_3_tree_extend",
     "infra_12_3_tree_limit",
     "infra_12_3_tree_succ"
    ],
@@ -75877,7 +75875,6 @@
  ],
  "frontier": [
   "infra_12_2_succ_active",
-  "infra_12_3_tree_extend",
   "infra_12_3_tree_limit",
   "infra_12_3_tree_succ",
   "infra_12_5_raw"

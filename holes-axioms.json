@@ -2143,7 +2143,6 @@
   ],
   "infra_12_3_tree_extend": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -8173,7 +8172,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T13:31:59Z",
+ "generated": "2026-12-15T13:37:35Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",
