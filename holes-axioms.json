@@ -1251,12 +1251,36 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_11_11_fl_choose": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_11_fl_closure_reflect": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_11_11_fl_finite_char": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_11_11_fl_fresh_free": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_11_11_fl_indep": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_11_fl_indep_insert": [
    "propext",
    "sorryAx",
    "Classical.choice",
@@ -1267,6 +1291,27 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_11_11_fl_iso_of_diag": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_11_fl_majority": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_11_fl_point_map": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_11_fl_push_indep": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_11_11_fl_rank": [
    "propext",
    "Classical.choice",
@@ -1274,6 +1319,12 @@
   ],
   "infra_11_11_fl_some_of_indep": [
    "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_11_fl_value_diag": [
+   "propext",
+   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7694,7 +7745,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T06:16:07Z",
+ "generated": "2026-12-15T06:17:58Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",
@@ -7945,11 +7996,20 @@
   "infra_11_11_assemble": "theorem",
   "infra_11_11_dominated": "theorem",
   "infra_11_11_fl_approx": "theorem",
+  "infra_11_11_fl_choose": "theorem",
+  "infra_11_11_fl_closure_reflect": "theorem",
   "infra_11_11_fl_finite_char": "theorem",
+  "infra_11_11_fl_fresh_free": "theorem",
   "infra_11_11_fl_indep": "theorem",
+  "infra_11_11_fl_indep_insert": "theorem",
   "infra_11_11_fl_iso_closure": "theorem",
+  "infra_11_11_fl_iso_of_diag": "theorem",
+  "infra_11_11_fl_majority": "theorem",
+  "infra_11_11_fl_point_map": "theorem",
+  "infra_11_11_fl_push_indep": "theorem",
   "infra_11_11_fl_rank": "theorem",
   "infra_11_11_fl_some_of_indep": "theorem",
+  "infra_11_11_fl_value_diag": "theorem",
   "infra_11_11_free_lift": "theorem",
   "infra_11_11_fresh_one": "theorem",
   "infra_11_11_fresh_pi": "theorem",

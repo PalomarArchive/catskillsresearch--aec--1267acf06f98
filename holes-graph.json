@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T06:16:07Z",
+ "updated": "2026-12-15T06:17:58Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 15,
- "doneCount": 1819,
+ "doneCount": 1822,
  "counts": {
-  "open": 5,
-  "blocked": 9,
+  "open": 9,
+  "blocked": 11,
   "provisional": 41,
-  "done": 1819,
+  "done": 1822,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 5,
-  "blocked": 9,
+  "open": 9,
+  "blocked": 11,
   "provisional": 28,
-  "done": 1627,
+  "done": 1630,
   "idk": 0
  },
  "legend": {
@@ -43,21 +43,52 @@
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed.",
   "Open tasks require a manually reviewed startStep and satisfied hard predecessors; difficulty scores only help choose among open tasks."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_11_11_fl_choose",
+   "from": "provisional",
+   "to": "blocked"
+  },
+  {
+   "id": "infra_11_11_fl_closure_reflect",
+   "from": "provisional",
+   "to": "open"
+  },
+  {
+   "id": "infra_11_11_fl_fresh_free",
+   "from": "provisional",
+   "to": "open"
+  },
+  {
+   "id": "infra_11_11_fl_indep_insert",
+   "from": "provisional",
+   "to": "open"
+  },
+  {
+   "id": "infra_11_11_fl_push_indep",
+   "from": "provisional",
+   "to": "open"
+  },
+  {
+   "id": "infra_11_11_fl_value_diag",
+   "from": "provisional",
+   "to": "open"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 0,
-   "T3": 0,
+   "T2": 1,
+   "T3": 4,
    "T4": 3,
-   "T5": 2
+   "T5": 1
   },
   "blocked": {
    "T1": 0,
    "T2": 1,
-   "T3": 1,
+   "T3": 2,
    "T4": 6,
-   "T5": 1
+   "T5": 2
   },
   "idk": {
    "T1": 0,
@@ -11723,9 +11754,9 @@
    "label": "Claim 11.11: comparison tuples from Lemma 6.9 approximations and the working package",
    "section": 11,
    "file": "AEC/Section11/infra_11_11_fl_approx.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "aec.tex 4652-4656: fresh m-tuple, approximation family, majority, system isomorphisms F_i fixing c.",
+   "detail": "aec.tex 4454-4456: Lemma 6.9 approximations (infra_69s_exists_seq), majority, greedy choice of m entries, push along X → V, isomorphisms F_i fixing c. Assembly of nine stubs.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -11734,9 +11765,24 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_11_11_fl_choose",
+    "infra_11_11_fl_closure_reflect",
+    "infra_11_11_fl_fresh_free",
+    "infra_11_11_fl_push_indep",
+    "infra_11_11_fl_value_diag"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_11_11_fl_choose",
+    "infra_11_11_fl_closure_reflect",
+    "infra_11_11_fl_fresh_free",
+    "infra_11_11_fl_iso_of_diag",
+    "infra_11_11_fl_majority",
+    "infra_11_11_fl_point_map",
+    "infra_11_11_fl_push_indep",
+    "infra_11_11_fl_value_diag"
+   ],
    "idk": false,
    "axioms": [
     "propext",
@@ -11744,7 +11790,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 1,
+   "column": 3,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -11757,6 +11803,88 @@
     "tier": "T5",
     "tierName": "major"
    }
+  },
+  {
+   "id": "infra_11_11_fl_choose",
+   "label": "Claim 11.11: choose m good approximation indices independent over D_s",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_11_fl_choose.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "aec.tex 4454 'Choose the family longer than the union of these finitely many exceptional sets.' REPAIR OF ENGLISH PROOF: entries chosen one at a time.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Claim 11.11: choose m good approximation indices independent over D_s",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_11_11_fl_indep_insert"
+   ],
+   "blockers": [
+    "infra_11_11_fl_indep_insert"
+   ],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Induction on m with fl_indep_insert; countably many bad indices at each step, fewer than #I.",
+    "score": 45,
+    "tier": "T3",
+    "tierName": "medium"
+   },
+   "column": 2
+  },
+  {
+   "id": "infra_11_11_fl_closure_reflect",
+   "label": "Claim 11.11: bijective pointed maps reflect relative closure",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_11_fl_closure_reflect.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 4456 'F_i[D_s(Y)] = D_s(V)'.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Claim 11.11: bijective pointed maps reflect relative closure",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Vertexwise bijective pointed map: independence iff, relative spans correspond; pull back the finite witness.",
+    "score": 40,
+    "tier": "T3",
+    "tierName": "medium"
+   },
+   "column": 2
   },
   {
    "id": "infra_11_11_fl_finite_char",
@@ -11798,6 +11926,45 @@
    }
   },
   {
+   "id": "infra_11_11_fl_fresh_free",
+   "label": "Claim 11.11: a fresh coordinate is independent over cl(g[A] ∪ D_s)",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_11_fl_fresh_free.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 4454 'consequently independent modulo D_s(X)'; 4608.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Claim 11.11: a fresh coordinate is independent over cl(g[A] ∪ D_s)",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Piece is a relative basis (infra_11_4_piece_relbasis); g[P(X_s)] lies in cl(g[H_s(X)] ∪ D_s(Y)); x is a piece element outside g[H_s(X)].",
+    "score": 55,
+    "tier": "T3",
+    "tierName": "medium"
+   },
+   "column": 2
+  },
+  {
    "id": "infra_11_11_fl_indep",
    "label": "Claim 11.11: the free lift's coordinate is independent over cl(P(V_s) ∪ D_s(Y))",
    "section": 11,
@@ -11830,7 +11997,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 2,
+   "column": 4,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -11843,6 +12010,45 @@
     "tier": "T2",
     "tierName": "easy"
    }
+  },
+  {
+   "id": "infra_11_11_fl_indep_insert",
+   "label": "Claim 11.11: exchange step for independence over D_s",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_11_fl_indep_insert.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 4338, 4456 relative rank.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Claim 11.11: exchange step for independence over D_s",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Matroid contract by D_s: insert an element outside the closure of an independent set.",
+    "score": 40,
+    "tier": "T3",
+    "tierName": "medium"
+   },
+   "column": 1
   },
   {
    "id": "infra_11_11_fl_iso_closure",
@@ -11882,6 +12088,120 @@
     "tier": "T3",
     "tierName": "medium"
    }
+  },
+  {
+   "id": "infra_11_11_fl_iso_of_diag",
+   "label": "Claim 11.11: equal bounded diagrams give a bijective pointed map of the faces",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_11_fl_iso_of_diag.lean",
+   "status": "done",
+   "blocker": null,
+   "detail": "aec.tex 4456 'an equality of G_L-diagrams ... gives a system isomorphism F_i: Y ≃ V'.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Claim 11.11: equal bounded diagrams give a bijective pointed map of the faces",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": []
+  },
+  {
+   "id": "infra_11_11_fl_majority",
+   "label": "Claim 11.11: majority estimate for the free lift on a query in V",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_11_fl_majority.lean",
+   "status": "done",
+   "blocker": null,
+   "detail": "aec.tex 4454 'the majority estimate gives the diagram of (a, c) outside a uniformly bounded set of approximation indices'.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Claim 11.11: majority estimate for the free lift on a query in V",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": []
+  },
+  {
+   "id": "infra_11_11_fl_point_map",
+   "label": "Claim 11.11: pointed system maps keep points",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_11_fl_point_map.lean",
+   "status": "done",
+   "blocker": null,
+   "detail": "aec.tex 4456 'preserves the pointed closure'.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Claim 11.11: pointed system maps keep points",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": []
+  },
+  {
+   "id": "infra_11_11_fl_push_indep",
+   "label": "Claim 11.11: independence over D_s moves along an arrow",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_11_fl_push_indep.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 4454 'Since X → V is an arrow, this tuple remains independent modulo D_s(V).'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Claim 11.11: independence over D_s moves along an arrow",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "infra_11_4_criterion_fwd for the pointed geometric arrow (pieces are witnessing partitions).",
+    "score": 35,
+    "tier": "T2",
+    "tierName": "easy"
+   },
+   "column": 2
   },
   {
    "id": "infra_11_11_fl_rank",
@@ -11962,6 +12282,45 @@
    }
   },
   {
+   "id": "infra_11_11_fl_value_diag",
+   "label": "Claim 11.11: the free lift has the type parameter-free diagram",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_11_fl_value_diag.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 4454 'In the free lift to V, each coordinate has the same marginal as a.'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Claim 11.11: the free lift has the type parameter-free diagram",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "IsTiedFree on the empty query (isMove by diagram_preserved), restrict the joint to the tuple summand.",
+    "score": 40,
+    "tier": "T3",
+    "tierName": "medium"
+   },
+   "column": 2
+  },
+  {
    "id": "infra_11_11_free_lift",
    "label": "Claim 11.11 free lift",
    "section": 11,
@@ -12004,7 +12363,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3,
+   "column": 5,
    "startStep": "Translate failure of freshness into a rank bound and isolate the contradiction with the fresh singleton."
   },
   {
@@ -13095,7 +13454,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 4,
+   "column": 6,
    "startStep": "Extract the witnessing chain and isolate a stage where a_n and d have the required product over X.",
    "difficulty": {
     "features": {
@@ -13443,7 +13802,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 5
+   "column": 7
   },
   {
    "id": "infra_11_12_finite_chain",
@@ -13761,7 +14120,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 4
+   "column": 6
   },
   {
    "id": "infra_11_13_embed",
@@ -13807,7 +14166,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 5
+   "column": 7
   },
   {
    "id": "infra_11_13_enum_fresh",
@@ -15149,7 +15508,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 6,
+   "column": 8,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -15487,7 +15846,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 6,
+   "column": 8,
    "startStep": "State the boundary-diagram and inside-target extension substeps separately; start with the exact occurrence-tagged boundary invariant."
   },
   {
@@ -15528,7 +15887,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 6,
+   "column": 8,
    "startStep": "Formalize the occurrence-tagged boundary-list conclusion before attempting the return-tree argument."
   },
   {
@@ -16021,7 +16380,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 6,
+   "column": 8,
    "startStep": "Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound."
   },
   {
@@ -16144,7 +16503,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 7,
+   "column": 9,
    "startStep": "First prove a μ-sized convex strip can avoid the old tuple supports, then state realization over the outside layout."
   },
   {
@@ -17303,7 +17662,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 7
+   "column": 9
   },
   {
    "id": "infra_14_4_assemble",
@@ -17922,7 +18281,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 8
+   "column": 10
   },
   {
    "id": "infra_14_5_remaining",
@@ -72324,6 +72683,51 @@
    "kind": "hard"
   },
   {
+   "from": "infra_11_11_fl_iso_of_diag",
+   "to": "infra_11_11_fl_approx",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_11_fl_majority",
+   "to": "infra_11_11_fl_approx",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_11_fl_value_diag",
+   "to": "infra_11_11_fl_approx",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_11_fl_point_map",
+   "to": "infra_11_11_fl_approx",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_11_fl_closure_reflect",
+   "to": "infra_11_11_fl_approx",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_11_fl_fresh_free",
+   "to": "infra_11_11_fl_approx",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_11_fl_indep_insert",
+   "to": "infra_11_11_fl_choose",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_11_fl_choose",
+   "to": "infra_11_11_fl_approx",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_11_fl_push_indep",
+   "to": "infra_11_11_fl_approx",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -72514,7 +72918,7 @@
   }
  ],
  "frontier": [
-  "infra_11_11_fl_approx"
+  "infra_11_11_fl_indep_insert"
  ],
- "columnCount": 8
+ "columnCount": 10
 }
