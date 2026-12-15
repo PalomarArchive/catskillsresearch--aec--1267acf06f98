@@ -5527,3 +5527,8 @@ aec.tex 4494: "Bounded-tuple homogeneity therefore supplies an isomorphism X ≃
 ### infra_11_10_tb_le_refl proved (Dec 14)
 
 The identity: `SystemArrow.refl` (permitted by `isStructIso_refl` and `structural_iso`) with `GeometricArrow.idArrow`. (`infra_11_10_tb_fresh_stack` was proved in the previous commit `2f43d41f` together with the return isomorphism: the pieces of X → V and of V → V' stack by injectivity of the vertex maps.)
+
+
+### infra_11_10_tb_le_trans proved (Dec 14)
+
+Composite scheme arrow (`W.comp`) and geometric arrow (`compArrow`); faces agree through `onVertex_castCarrier` and `castCarrier_trans`, as in `infra_11_12_bd_succ`.

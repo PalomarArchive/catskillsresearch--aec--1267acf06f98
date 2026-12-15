@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T03:51:54Z",
+ "updated": "2026-12-15T03:52:32Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 19,
- "doneCount": 1781,
+ "sorryCount": 18,
+ "doneCount": 1782,
  "counts": {
-  "open": 11,
+  "open": 10,
   "blocked": 15,
   "provisional": 45,
-  "done": 1781,
+  "done": 1782,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 11,
+  "open": 10,
   "blocked": 15,
   "provisional": 31,
-  "done": 1590,
+  "done": 1591,
   "idk": 0
  },
  "legend": {
@@ -10822,7 +10822,6 @@
    "holes": [],
    "blockers": [
     "infra_11_10_tb_base",
-    "infra_11_10_tb_le_trans",
     "infra_11_10_tb_limit",
     "infra_11_10_tb_succ"
    ],
@@ -11008,7 +11007,7 @@
    "label": "Claim 11.10: composition of arrows of stages",
    "section": 11,
    "file": "AEC/Section11/infra_11_10_tb_le_trans.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "Arrows of stages compose.",
    "path": "main",
@@ -11025,7 +11024,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
