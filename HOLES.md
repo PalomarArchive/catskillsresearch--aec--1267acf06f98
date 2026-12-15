@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-15T12:13:46Z\
-**`sorry` tokens in `AEC/`:** 7 · 5 open · 2 blocked · 0 idk · 1892 done + 34 provisional · 1933 nodes.
+**Updated:** 2026-12-15T12:17:43Z\
+**`sorry` tokens in `AEC/`:** 8 · 5 open · 3 blocked · 0 idk · 1892 done + 35 provisional · 1935 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,15 +18,15 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_12_3_ret_iso` | open | done |
-| `infra_12_3_up_return` | provisional | done |
+| `infra_12_3_up_plus` | open | provisional |
+| `infra_12_3_plus_family` | open | blocked |
 
 ## Open now
 
 | Node | Kind | Label | File | Start here | Blocked by |
 |---|---|---|---|---|---|
 | `infra_12_2_succ_active` | infra | Theorem 12.2 (Exact geometric boundary lifting): Suppose the top is active and exact lifting is available on fewer axes: boundary union, tiled presentations, alternating forth and back matches, union | `AEC/Section12/infra_12_2_succ_active.lean` |  |  |
-| `infra_12_3_up_plus` | infra | Lemma 12.3 (Joint boundary comparisons): (d) plus-child boundary extension: processing s ⊊ a by increasing cardinality, the induction hypothesis on the restriction to s ∪ {k} of the plus step and of the reference step lifts the boundary prescription onto the upper vertex; composing with the identification gives the minus boundary map; both extend b_η and the two test copies have equal reference images | `AEC/Section12/infra_12_3_up_plus.lean` |  |  |
+| `infra_12_3_plus_face` | infra | Lemma 12.3 (Joint boundary comparisons): (d1) the lift at one proper face s of the plus child: given coherent pointed strong maps Y_t ≃ R'_t on the faces t ⊊ s extending b along the two steps, restrict both steps to the axes of s, glue each into an (|s|+1)-axis system (Lemma 11.5), and lift the induced boundary prescription by the induction hypothesis (|s|+1 ≤ m axes); its upper vertex gives Y_s ≃ R'_s | `AEC/Section12/infra_12_3_plus_face.lean` |  |  |
 | `infra_12_3_up_separate` | infra | Lemma 12.3 (Joint boundary comparisons): (g) separation: with A the reference images of the splitting tests (at most χ), the 2^ϵ lists j_η(f_η), read in an object of G_L presenting R_ϵ, lie in pairwise different orbits over A | `AEC/Section12/infra_12_3_up_separate.lean` |  |  |
 | `infra_12_3_up_tree` | infra | Lemma 12.3 (Joint boundary comparisons): the tree of branch worlds and the reference chain of height ϵ < µ⁺ with invariant (14) and opposite comparisons at every splitting node, by transfinite recursion: the root X⁻, successor stages from the return transport and the plus-child boundary extension, limit stages from unions | `AEC/Section12/infra_12_3_up_tree.lean` |  |  |
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` | Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound. |  |
@@ -2172,6 +2172,8 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_12_3_fail_plus` | infra | Lemma 12.3 (Joint boundary comparisons): (b3) the plus child: Y's upper layer, re-pieced by the images of the pieces of X⁻ under e followed by Y's layer map, together with Y's upper pieces, is pointed and uniform, and X⁻ →e X⁺ → Y⁺ is a pointed step of shape Q into it |  |
 | done | `infra_12_3_fail_reindex` | infra | Lemma 12.3 (Joint boundary comparisons): (b4) reindexing: a difference of bounded diagrams persists under a bijective reindexing of the lists (used to read the failing occurrence list as f followed by the upper test) |  |
 | done | `infra_12_3_inactive` | infra | Lemma 12.3 (Joint boundary comparisons): top label inactive: every vertex is the vertex at its largest active lower label, contained in the largest active label u, so the prescribed map at u gives all comparisons |  |
+| open | `infra_12_3_plus_face` | infra | Lemma 12.3 (Joint boundary comparisons): (d1) the lift at one proper face s of the plus child: given coherent pointed strong maps Y_t ≃ R'_t on the faces t ⊊ s extending b along the two steps, restrict both steps to the axes of s, glue each into an (|s|+1)-axis system (Lemma 11.5), and lift the induced boundary prescription by the induction hypothesis (|s|+1 ≤ m axes); its upper vertex gives Y_s ≃ R'_s |  |
+| blocked | `infra_12_3_plus_family` | infra | Lemma 12.3 (Joint boundary comparisons): (d2) the plus boundary map: processing the proper faces in increasing cardinality with the single-face lift gives a pointed prescribed boundary isomorphism ∂Y ≃ ∂R' extending b along the two steps | `infra_12_3_plus_face` |
 | provisional | `infra_12_3_remaining` | infra | infra_12_3_remaining: remaining hole upstream of infra_12_3_assemble | `infra_12_3_above` |
 | done | `infra_12_3_ret_iso` | infra | Lemma 12.3 (Joint boundary comparisons): (c1) the return isomorphism: over a pointed uniform C receiving a pointed arrow g from X, a pointed isomorphism C ≃ X (vertexwise bijective) taking g(f) back to f, from bounded-tuple homogeneity of the working scheme G_L |  |
 | done | `infra_12_3_ret_transport` | infra | Lemma 12.3 (Joint boundary comparisons): (c2) transport of the children along the return isomorphism: precomposing the two child arrows with ψ : C ≃ X (re-piecing each child by the exchanged pieces, Lemma 11.4) gives children of C for the copy g(f) of f, with the same tests, identification and opposite comparisons |  |
@@ -2179,7 +2181,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_12_3_up_failing` | infra | Lemma 12.3 (Joint boundary comparisons): (b) failing lists (13): from a failure of joint comparison with an upper occurrence, the lower layer X⁻ (pointed, uniform), a bounded list f of its top, an upper test d⁻ in the proper upper vertices with d⁺ = h(d⁻), and the two children Y⁻, Y⁺ over X⁻ (the plus one through e) whose comparisons (13) differ |  |
 | done | `infra_12_3_up_leaf` | infra | Lemma 12.3 (Joint boundary comparisons): (f) leaf isomorphisms: the induction hypothesis on the (n - 1)-axis worlds C_η and R_ϵ with the boundary prescription b_η gives a full isomorphism j_η : C_η ≃ R_ϵ |  |
 | done | `infra_12_3_up_limit` | infra | Lemma 12.3 (Joint boundary comparisons): (e) limit stage: a coherent chain of fewer than µ pointed systems uniform at µ in G_L on a has a pointed union uniform at µ (chain property of the working scheme, Lemma 11.5) |  |
-| open | `infra_12_3_up_plus` | infra | Lemma 12.3 (Joint boundary comparisons): (d) plus-child boundary extension: processing s ⊊ a by increasing cardinality, the induction hypothesis on the restriction to s ∪ {k} of the plus step and of the reference step lifts the boundary prescription onto the upper vertex; composing with the identification gives the minus boundary map; both extend b_η and the two test copies have equal reference images |  |
+| provisional | `infra_12_3_up_plus` | infra | Lemma 12.3 (Joint boundary comparisons): (d) plus-child boundary extension: processing s ⊊ a by increasing cardinality, the induction hypothesis on the restriction to s ∪ {k} of the plus step and of the reference step lifts the boundary prescription onto the upper vertex; composing with the identification gives the minus boundary map; both extend b_η and the two test copies have equal reference images | `infra_12_3_plus_family` |
 | done | `infra_12_3_up_return` | infra | Lemma 12.3 (Joint boundary comparisons): (c) successor stage: over a branch world C receiving an arrow from X⁻ (taking f to f_η), a return isomorphism X⁻ ≃ C taking f to f_η, and the minus and plus extensions transported along it: children of C with opposite comparisons to f_η and the given identification of their proper upper vertices |  |
 | done | `infra_12_3_up_scale` | infra | Lemma 12.3 (Joint boundary comparisons): (a) levels and scale: the working scheme G_L on a (categoricity by Theorem 11.9, working package by Proposition 11.7) with its presentation, at strong-limit levels; for every infinite σ < µ a scale χ < µ with χ^σ = χ above the template labels, and ϵ least with 2^ϵ > χ, 2^ϵ < µ |  |
 | open | `infra_12_3_up_separate` | infra | Lemma 12.3 (Joint boundary comparisons): (g) separation: with A the reference images of the splitting tests (at most χ), the 2^ϵ lists j_η(f_η), read in an object of G_L presenting R_ϵ, lie in pairwise different orbits over A |  |

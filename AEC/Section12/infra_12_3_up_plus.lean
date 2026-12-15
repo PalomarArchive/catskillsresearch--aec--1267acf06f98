@@ -1,6 +1,7 @@
 module
 
 public import AEC.Section12.UpperTree
+public import AEC.Section12.infra_12_3_plus_family
 public import AEC.Section10.ResultsSupport
 
 /-!
@@ -8,7 +9,7 @@ public import AEC.Section10.ResultsSupport
 - source: aec.tex:4714
 - step: (d) plus-child boundary extension: processing s ⊊ a by increasing cardinality, the induction hypothesis on the restriction to s ∪ {k} of the plus step and of the reference step lifts the boundary prescription onto the upper vertex; composing with the identification gives the minus boundary map; both extend b_η and the two test copies have equal reference images.
 - excerpt: aec.tex 4714 "It remains to extend (14) to the children; merely choosing arbitrary isomorphisms of the new worlds would not suffice. First do this for the plus child. Process all proper subsets s ⊊ a in increasing cardinality. Consider the restriction of the plus step to the axes s ∪ {k} and the corresponding restriction of R_i → R_{i+1}. ... The restriction has at most n - 1 axes, so the induction hypothesis lifts this boundary prescription onto its upper vertex. ... Compose it with the given minus-to-plus boundary identification to obtain the minus boundary map. Both extend b_η, and the two copies of the test have equal reference images."
-- note: REPAIR OF STUB DECOMPOSITION (Dec 15): piece of `infra_12_3_act_upper` (split (a)–(h) of its file note).
+- note: assembly proved (Dec 15) from `infra_12_3_plus_family` (the plus boundary map) composed with the given identification for the minus child (4714 "Compose it with the given minus-to-plus boundary identification to obtain the minus boundary map"). REPAIR OF STUB DECOMPOSITION (Dec 15, restated): the branch world C is asked to be uniform at µ (4702 "All these objects have level µ"), which the restriction and gluing of the steps need; `infra_12_3_up_tree`'s hypothesis and its use in `infra_12_3_act_upper` are restated to match. Originally a piece of `infra_12_3_act_upper` (split (a)–(h) of its file note).
 -/
 @[expose] public section
 
@@ -29,9 +30,41 @@ theorem infra_12_3_up_plus (K : AbstractElementaryClass.{u}) [CategoricalUnbound
       (∀ m' < m + 1, ∀ L' : Set (Finset (Fin m')), Admissible m' L' →
           ExactBoundaryLiftingAt D m' L' μ) →
       ∀ {α β : Type u} {C : GeometricSystem K m L} {PC : C.IsPointed D}
-        {f : α → (C.vertex Finset.univ).carrier} (ch : BranchChildren D SD Q μ β PC f),
+        {f : α → (C.vertex Finset.univ).carrier}, C.UniformAt μ →
+        ∀ (ch : BranchChildren D SD Q μ β PC f),
         PlusBoundaryExt ch := by
-  sorry
+  obtain ⟨T, hT, hfam⟩ := infra_12_3_plus_family K D hD hD0 hls0 hL hQ hup
+  refine ⟨T, hT, fun μ hμ hlift α β C PC f hC ch => ?_⟩
+  intro R R' PR PR' hR hR' r hr hrs b hb
+  obtain ⟨bp, hbp, hbe⟩ := hfam μ hμ hlift PC (ch.P true) PR PR' hC (ch.uniform true) hR hR'
+    (ch.inc true) (ch.inc_pointed true) (ch.inc_step true) r hr hrs b hb
+  let bm : PrescribedBoundaryIso K (ch.child false) R' :=
+    { onFace := fun s hs => (bp.onFace s hs).comp (ch.ident.onFace s hs)
+      onFace_strong := fun s hs =>
+        K.strong_trans _ _ (ch.ident.onFace_strong s hs) (bp.onFace_strong s hs)
+      comm := fun s t hs ht hst => by
+        ext x
+        show bp.onFace t ht (ch.ident.onFace t ht ((ch.child false).le hst x)) =
+          R'.le hst (bp.onFace s hs (ch.ident.onFace s hs x))
+        rw [show ch.ident.onFace t ht ((ch.child false).le hst x) =
+          (ch.child true).le hst (ch.ident.onFace s hs x) from
+          DFunLike.congr_fun (ch.ident.comm s t hs ht hst) x]
+        exact DFunLike.congr_fun (bp.comm s t hs ht hst) _ }
+  refine ⟨fun c => match c with | false => bm | true => bp, fun c => ?_, fun c s hs x => ?_,
+    fun j => ?_⟩
+  · cases c
+    · intro s hs a
+      show bp.onFace s hs (ch.ident.onFace s hs ((ch.P false).copy s a)) = _
+      rw [ch.ident_pointed]
+      exact hbp s hs a
+    · exact hbp
+  · cases c
+    · show bp.onFace s hs (ch.ident.onFace s hs ((ch.inc false).onVertex s x)) = _
+      rw [ch.ident_inc]
+      exact hbe s hs x
+    · exact hbe s hs x
+  · show bp.onFace _ _ (ch.ident.onFace _ _ (ch.test false j)) = bp.onFace _ _ (ch.test true j)
+    rw [ch.ident_test]
 
 end
 end AEC

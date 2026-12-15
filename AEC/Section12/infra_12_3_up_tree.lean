@@ -26,8 +26,8 @@ theorem infra_12_3_up_tree (K : AbstractElementaryClass.{u}) (D : MinimalData K)
     (f : α → (X.vertex Finset.univ).carrier) (ch0 : BranchChildren D SD Q μ β PX f)
     (hret : ReturnTransport D SD Q μ PX f ch0)
     (hplus : ∀ {C : GeometricSystem K m L} {PC : C.IsPointed D}
-      {f' : α → (C.vertex Finset.univ).carrier} (ch : BranchChildren D SD Q μ β PC f'),
-      PlusBoundaryExt ch)
+      {f' : α → (C.vertex Finset.univ).carrier}, C.UniformAt μ →
+      ∀ (ch : BranchChildren D SD Q μ β PC f'), PlusBoundaryExt ch)
     (hlim : ChainUnionAt D m L μ) (ϵ : Ordinal.{u}) (hϵ : ϵ.card < μ) :
     ∃ Tr : BranchTree K D L Q μ ϵ β X f, Tr.Splits SD := by
   sorry

@@ -9079,10 +9079,10 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "(d) Plus-child boundary extension by induction over s in a, restrictions to s+{k}, Theorem 12.2 on fewer axes (aec.tex 4714).",
-  "score": 90,
-  "tier": "T5",
-  "tierName": "major"
+  "reason": "Assembly of (d): plus boundary map from infra_12_3_plus_family, minus map by composing with the identification (aec.tex 4714).",
+  "score": 30,
+  "tier": "T2",
+  "tierName": "easy"
  },
  "infra_12_3_up_limit": {
   "features": {
@@ -9225,6 +9225,30 @@
   },
   "reason": "Transport children along psi: re-piece each child by exchange (infra_11_10_tb_exchange, imageWitnessEmb), compose child arrows with psi; tests, identification and opposite comparisons unchanged (aec.tex 4710).",
   "score": 60,
+  "tier": "T4",
+  "tierName": "hard"
+ },
+ "infra_12_3_plus_face": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Single-face lift: restrict both steps to the axes of s (restrictAxes), glue each into an (|s|+1)-axis system (Lemma 11.5 glue), build the boundary prescription from b and the earlier maps, lift by the induction hypothesis, read off the upper vertex (aec.tex 4714).",
+  "score": 90,
+  "tier": "T5",
+  "tierName": "major"
+ },
+ "infra_12_3_plus_family": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Induction over faces by cardinality assembling the single-face lifts into a pointed prescribed boundary isomorphism (aec.tex 4714).",
+  "score": 55,
   "tier": "T4",
   "tierName": "hard"
  }

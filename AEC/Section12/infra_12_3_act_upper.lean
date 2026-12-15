@@ -68,7 +68,7 @@ theorem infra_12_3_act_upper (K : AbstractElementaryClass.{u}) [CategoricalUnbou
   have hεμ : sc.ε.ord.card < μ := by
     rw [Cardinal.card_ord]; exact sc.eps_le.trans_lt sc.chi_lt
   obtain ⟨Tr, hTr⟩ := infra_12_3_up_tree K D SD PXm hXm f ch0
-    (hretT μ hμc hμW PXm hXm f ch0 (hαf.trans_lt hσμ)) (fun ch => hplusT μ hμd hlift ch)
+    (hretT μ hμc hμW PXm hXm f ch0 (hαf.trans_lt hσμ)) (fun hC ch => hplusT μ hμd hlift hC ch)
     (hlimT μ hμe) sc.ε.ord hεμ
   have hleaf : ∀ η, Tr.LeafIsoAt η := fun η =>
     infra_12_3_up_leaf K D (hlift m (Nat.lt_succ_self m) L hL) Tr η
