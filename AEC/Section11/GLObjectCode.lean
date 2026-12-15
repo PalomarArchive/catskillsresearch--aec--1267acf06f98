@@ -33,8 +33,8 @@ private def seeds (Z : GeometricSystem K n L)
 
 /-- Unlike `GeometricArrow.witnessing_image`, this does not assume preservation of named
 pieces: the categorical isomorphism is only a `PointedSystemMap`. -/
-theorem imageWitness (hD : D.ProductAxioms) (hls : ls K ≤ D.lam0) (large : X.LargeVertices D)
-    (f : PointedSystemMap PX PY) (bij : ∀ t, Function.Bijective (f.onVertex t))
+theorem imageWitnessEmb (hD : D.ProductAxioms) (hls : ls K ≤ D.lam0) (large : X.LargeVertices D)
+    (f : PointedSystemEmb PX PY) (bij : ∀ t, Function.Bijective (f.onVertex t))
     {R : ∀ s, s ∈ L → Set (X.vertex s).carrier} (hR : X.IsWitnessingPartition R) :
     Y.IsWitnessingPartition (fun s hs => f.onVertex s '' R s hs) := by
   let R' := fun s (hs : s ∈ L) => f.onVertex s '' R s hs
@@ -84,6 +84,12 @@ theorem imageWitness (hD : D.ProductAxioms) (hls : ls K ≤ D.lam0) (large : X.L
       exact ⟨x, hp, hx⟩
     · rintro ⟨x, hx, rfl⟩
       exact inPointSet_map D _ (f.onVertex_strong t) (f.pointed t) hx
+
+theorem imageWitness (hD : D.ProductAxioms) (hls : ls K ≤ D.lam0) (large : X.LargeVertices D)
+    (f : PointedSystemMap PX PY) (bij : ∀ t, Function.Bijective (f.onVertex t))
+    {R : ∀ s, s ∈ L → Set (X.vertex s).carrier} (hR : X.IsWitnessingPartition R) :
+    Y.IsWitnessingPartition (fun s hs => f.onVertex s '' R s hs) :=
+  imageWitnessEmb hD hls large ⟨f.onVertex, f.onVertex_strong, f.comm, f.pointed⟩ bij hR
 
 def Code (Y : GeometricSystem K n L) : Type u :=
   {R : ∀ s, s ∈ L → Set (Y.vertex s).carrier // Y.IsWitnessingPartition R}

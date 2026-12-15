@@ -2037,7 +2037,6 @@
   ],
   "infra_12_3_fail_image_witness": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -8072,7 +8071,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T11:52:35Z",
+ "generated": "2026-12-15T11:55:35Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",

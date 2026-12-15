@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T11:52:36Z",
+ "updated": "2026-12-15T11:55:36Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 12,
- "doneCount": 1884,
+ "sorryCount": 11,
+ "doneCount": 1885,
  "counts": {
-  "open": 10,
+  "open": 9,
   "blocked": 2,
   "provisional": 35,
-  "done": 1884,
+  "done": 1885,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 10,
+  "open": 9,
   "blocked": 2,
   "provisional": 26,
-  "done": 1688,
+  "done": 1689,
   "idk": 0
  },
  "legend": {
@@ -45,7 +45,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_3_fail_minus",
+   "id": "infra_12_3_fail_image_witness",
    "from": "open",
    "to": "done"
   }
@@ -54,7 +54,7 @@
   "open": {
    "T1": 0,
    "T2": 1,
-   "T3": 1,
+   "T3": 0,
    "T4": 3,
    "T5": 5
   },
@@ -17505,17 +17505,16 @@
    "file": "AEC/Section12/infra_12_3_fail_image_witness.lean",
    "detail": "aec.tex 4710 \"Transport the minus and plus extensions along this return isomorphism, using e on the plus base.\"; 4684 \"The boundary prescription gives a full system isomorphism e: X⁻ ≃ X⁺\"; 4360 (Lemma 11.4) \"Replacing H_s by any basis of the same flat over its lower span\".",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 12.3 (Joint boundary comparisons): (b2) the image of a witnessing partition under a pointed system isomorphism (vertexwise strong K-isomorphisms commuting with the inclusions and the copies) is a witnessing partition; used for the e-images of the pieces of X⁻ in the lower layer of Y",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -74972,7 +74971,6 @@
  ],
  "frontier": [
   "infra_12_2_succ_active",
-  "infra_12_3_fail_image_witness",
   "infra_12_3_fail_lists",
   "infra_12_3_fail_plus",
   "infra_12_3_fail_reindex",
