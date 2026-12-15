@@ -2670,7 +2670,6 @@
   ],
   "infra_14_3_st_ch_vert": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -8604,7 +8603,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T18:54:41Z",
+ "generated": "2026-12-15T18:56:30Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",

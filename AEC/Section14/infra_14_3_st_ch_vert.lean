@@ -1,6 +1,7 @@
 module
 
 public import AEC.Section14.LiftStage
+public import AEC.Section14.infra_14_2_su_small
 
 /-!
 - result: Theorem 14.3 (Exact lifting at every larger cardinal)
@@ -59,7 +60,57 @@ theorem infra_14_3_st_ch_vert (K : AbstractElementaryClass.{u}) [CategoricalUnbo
       (h.onFace s ht).toEmbedding '' HX s hs = HY s hs) :
     (∀ t, ∃ e : κ.ord.ToType → (X.vertex t).carrier, Function.Surjective e) ∧
       ∀ t, ∃ e : κ.ord.ToType → (Y.vertex t).carrier, Function.Surjective e := by
-  sorry
+  classical
+  have hM0 : Nonempty D.M0.carrier := by
+    have h1 : ℵ₀ ≤ Model.card D.M0 := D.card_eq ▸ ((isLSBound_ls K).1.trans hls0)
+    exact Cardinal.mk_ne_zero_iff.mp (lt_of_lt_of_le aleph0_pos h1).ne'
+  have key : ∀ (Z : GeometricSystem K n L) (PZ : Z.IsPointed D)
+      (HZ : ∀ s, s ∈ L → Set (Z.vertex s).carrier)
+      (hcZ : ∀ s (hs : s ∈ L), #(HZ s hs) = A.kappa s)
+      (hspZ : ∀ t, Z.inP t = PointClosureOf (Z.indep t)
+        {y | ∃ s, ∃ hs : s ∈ L, ∃ hst : s ⊆ t, ∃ z, z ∈ HZ s hs ∧ Z.le hst z = y})
+      (hbZ : PZ.IsBasisPartition HZ) (t : Finset (Fin n)),
+      ∃ e : κ.ord.ToType → (Z.vertex t).carrier, Function.Surjective e := by
+    intro Z PZ HZ hcZ hspZ hbZ t
+    haveI : Nonempty (Z.vertex t).carrier := ⟨PZ.copy t (Classical.arbitrary _)⟩
+    have hle : Model.card (Z.vertex t) ≤ κ := by
+      by_cases hγt : γ ≤ Model.card (Z.vertex t)
+      swap
+      · exact (le_of_lt (not_le.1 hγt)).trans hκ.le
+      let Q : Set (Z.vertex t).carrier :=
+        {y | ∃ s, ∃ hs : s ∈ L, ∃ hst : s ⊆ t, ∃ z, z ∈ HZ s hs ∧ Z.le hst z = y}
+      have hZmem : K.Mem (Z.vertex t) := Z.inK t
+      have hcardt : D.lam0 ≤ Model.card (Z.vertex t) := hγ0.le.trans hγt
+      let PM : PointedModel K D := ⟨Z.vertex t, PZ.copy t, PZ.copy_strong t, PZ.copy_delta t⟩
+      have hQind : ∀ F : Set (Z.vertex t).carrier, F.Finite → F ⊆ Q →
+          pointIndep D (Z.vertex t) (PZ.copy t) F := by
+        intro F hF hFQ
+        refine (infra_pm_indep_map K D hD (Z.vertex t) (PZ.copy t) hZmem (PZ.copy_strong t) hcardt
+          hls0 (Z.vertex Finset.univ) (PZ.copy Finset.univ) (Z.le (Finset.subset_univ t))
+          (Z.inK _) (PZ.copy_strong _) (Z.le_strong _) (PZ.copy_comm _) F).2 ?_
+        refine hbZ.2 _ (hF.image _) ?_
+        rintro _ ⟨y, hy, rfl⟩
+        obtain ⟨s, hs, hst, z, hz, rfl⟩ := hFQ hy
+        exact ⟨s, hs, z, hz, congrArg (fun e => e z) (Z.le_trans hst (Finset.subset_univ t))⟩
+      have hind : Z.indep t = pointIndep D (Z.vertex t) (PZ.copy t) :=
+        funext fun S => propext (PZ.indep_eq t S)
+      have hspan : {x | InPointSet D (Z.vertex t) (PZ.copy t) x} =
+          PointClosureOf (pointIndep D (Z.vertex t) (PZ.copy t)) Q := by
+        rw [← PZ.inP_eq t, hspZ t, hind]
+      have hQ : #Q = Model.card (Z.vertex t) := hγbasis PM hZmem hγt Q hQind hspan
+      rw [← hQ]
+      refine (mk_le_of_surjective (f := fun p : Σ s : {s : Finset (Fin n) // s ⊆ t ∧ s ∈ L},
+          HZ s.1 s.2.2 => (⟨Z.le p.1.2.1 p.2.1, p.1.1, p.1.2.2, p.1.2.1, p.2.1, p.2.2, rfl⟩ : Q))
+          ?_).trans (su_card_sigma (fun s : {s : Finset (Fin n) // s ⊆ t ∧ s ∈ L} => HZ s.1 s.2.2)
+          (hγ.trans hκ.le) fun s => (hcZ s.1 s.2.2).le.trans (hmax s.1 s.2.2))
+      rintro ⟨_, s, hs, hst, z, hz, rfl⟩
+      exact ⟨⟨⟨s, hst, hs⟩, z, hz⟩, rfl⟩
+    have hle' : #(Z.vertex t).carrier ≤ #κ.ord.ToType := by
+      rw [mk_ord_toType]; exact hle
+    obtain ⟨f⟩ := hle'
+    exact ⟨Function.invFun f, Function.invFun_surjective f.injective⟩
+  exact ⟨key X PX HX (fun s hs => (hcard s hs).1) hspanX hbasX,
+    key Y PY HY (fun s hs => (hcard s hs).2) hspanY hbasY⟩
 
 end
 end AEC

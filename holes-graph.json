@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T18:54:41Z",
+ "updated": "2026-12-15T18:56:31Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 8,
- "doneCount": 2016,
+ "sorryCount": 7,
+ "doneCount": 2017,
  "counts": {
-  "open": 5,
+  "open": 4,
   "blocked": 3,
   "provisional": 18,
-  "done": 2016,
+  "done": 2017,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 5,
+  "open": 4,
   "blocked": 3,
   "provisional": 13,
-  "done": 1816,
+  "done": 1817,
   "idk": 0
  },
  "legend": {
@@ -45,7 +45,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_14_3_st_ch_cofinal",
+   "id": "infra_14_3_st_ch_vert",
    "from": "open",
    "to": "done"
   }
@@ -54,7 +54,7 @@
   "open": {
    "T1": 0,
    "T2": 2,
-   "T3": 3,
+   "T3": 2,
    "T4": 0,
    "T5": 0
   },
@@ -22702,17 +22702,16 @@
    "file": "AEC/Section14/infra_14_3_st_ch_vert.lean",
    "detail": "Choose an increasing sequence $ (α_{i}: i < $ δ) of ordinals below κ, cofinal in κ, and fix enumerations of every growing vertex on each side by κ.",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 14.3 (Exact lifting at every larger cardinal): fix enumerations of every growing vertex on each side by κ",
    "sectionTitle": "Section 14",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -22776,8 +22775,7 @@
     "infra_14_3_st_ch_limit",
     "infra_14_3_st_ch_rec",
     "infra_14_3_st_ch_reqsize",
-    "infra_14_3_st_ch_succ",
-    "infra_14_3_st_ch_vert"
+    "infra_14_3_st_ch_succ"
    ],
    "column": 1,
    "difficulty": {
@@ -79752,8 +79750,7 @@
   "infra_14_3_st_ch_bound",
   "infra_14_3_st_ch_cover",
   "infra_14_3_st_ch_rec",
-  "infra_14_3_st_ch_reqsize",
-  "infra_14_3_st_ch_vert"
+  "infra_14_3_st_ch_reqsize"
  ],
  "columnCount": 2
 }
