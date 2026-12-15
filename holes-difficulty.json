@@ -8940,6 +8940,18 @@
   "tier": "T3",
   "tierName": "medium"
  },
+ "infra_12_3_vertex_card": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Generalize infra_11_10_zero_card: span of the piece images below t is independent of size mu; Corollary 10.10 rank = size.",
+  "score": 50,
+  "tier": "T3",
+  "tierName": "medium"
+ },
  "infra_12_3_act_upper": {
   "features": {
    "hardDeclaredDeps": 0,

@@ -2048,6 +2048,12 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_12_3_vertex_card": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_12_5_assemble": [
    "propext",
    "sorryAx",
@@ -7990,7 +7996,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T11:09:55Z",
+ "generated": "2026-12-15T11:12:55Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",
@@ -8399,6 +8405,7 @@
   "infra_12_3_assemble": "theorem",
   "infra_12_3_inactive": "theorem",
   "infra_12_3_remaining": "theorem",
+  "infra_12_3_vertex_card": "theorem",
   "infra_12_5_assemble": "theorem",
   "infra_12_5_raw": "theorem",
   "infra_12_5_remaining": "theorem",

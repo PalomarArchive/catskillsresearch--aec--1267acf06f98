@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-15T11:09:59Z",
+ "updated": "2026-12-15T11:12:57Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 7,
  "doneCount": 1876,
  "counts": {
   "open": 5,
   "blocked": 2,
-  "provisional": 33,
+  "provisional": 34,
   "done": 1876,
   "idk": 0
  },
@@ -20,7 +20,7 @@
  "subgoalCounts": {
   "open": 5,
   "blocked": 2,
-  "provisional": 24,
+  "provisional": 25,
   "done": 1680,
   "idk": 0
  },
@@ -45,7 +45,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_3_active",
+   "id": "infra_12_3_act_lower",
    "from": "open",
    "to": "provisional"
   }
@@ -17283,15 +17283,15 @@
    "label": "Lemma 12.3 (Joint boundary comparisons): no upper test: every occurrence lies on a lower face (not containing the last axis k); the base isomorphism e on the lower top and the strong inclusions give equality",
    "section": 12,
    "file": "AEC/Section12/infra_12_3_act_lower.lean",
-   "detail": "aec.tex 4694 \"If there is no upper test $ d^{-},$ the base isomorphism and the strong arrows already give equality, so this case cannot witness failure.\"; 4690 \"All occurrences from the lower layer may be included in f\"",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 4694 \"If there is no upper test $ d^{-},$ the base isomorphism and the strong arrows already give equality, so this case cannot witness failure.\"; 4690 \"All occurrences from the lower layer may be included in f\"",
    "path": "main",
-   "status": "open",
+   "status": "provisional",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 12.3 (Joint boundary comparisons): no upper test: every occurrence lies on a lower face (not containing the last axis k); the base isomorphism e on the lower top and the strong inclusions give equality",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
@@ -17300,8 +17300,12 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "deps": [],
-   "blockers": [],
+   "deps": [
+    "infra_12_3_vertex_card"
+   ],
+   "blockers": [
+    "infra_12_3_vertex_card"
+   ],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -17564,6 +17568,44 @@
     "Quot.sound"
    ],
    "idk": false
+  },
+  {
+   "id": "infra_12_3_vertex_card",
+   "label": "Lemma 12.3 (Joint boundary comparisons): every vertex of a pointed system uniform at a level µ above the Corollary 10.10 threshold has cardinality µ: its points are spanned by finitely many independent pieces of size µ, and rank equals size",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_3_vertex_card.lean",
+   "detail": "aec.tex 4660 \"Unless otherwise stated, every active basis piece in this section has cardinality equal to the uniform level µ.\"; 4700 \"All these objects have level µ.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 12.3 (Joint boundary comparisons): every vertex of a pointed system uniform at a level µ above the Corollary 10.10 threshold has cardinality µ: its points are spanned by finitely many independent pieces of size µ, and rank equals size",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Generalize infra_11_10_zero_card: span of the piece images below t is independent of size mu; Corollary 10.10 rank = size.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+   },
+   "column": 1
   },
   {
    "id": "infra_12_5_assemble",
@@ -74131,6 +74173,11 @@
    "kind": "hard"
   },
   {
+   "from": "infra_12_3_vertex_card",
+   "to": "infra_12_3_act_lower",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -74322,9 +74369,9 @@
  ],
  "frontier": [
   "infra_12_2_succ_active",
-  "infra_12_3_act_lower",
   "infra_12_3_act_upper",
   "infra_12_3_act_zero",
+  "infra_12_3_vertex_card",
   "infra_12_5_raw"
  ],
  "columnCount": 2
