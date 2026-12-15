@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T05:53:39Z",
+ "updated": "2026-12-15T05:55:17Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 13,
- "doneCount": 1813,
+ "sorryCount": 12,
+ "doneCount": 1814,
  "counts": {
-  "open": 9,
+  "open": 8,
   "blocked": 11,
   "provisional": 41,
-  "done": 1813,
+  "done": 1814,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 9,
+  "open": 8,
   "blocked": 11,
   "provisional": 28,
-  "done": 1621,
+  "done": 1622,
   "idk": 0
  },
  "legend": {
@@ -45,15 +45,15 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_12_fh_image",
+   "id": "infra_11_12_fh_occ",
    "from": "open",
-   "to": "blocked"
+   "to": "done"
   }
  ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 2,
+   "T2": 1,
    "T3": 1,
    "T4": 4,
    "T5": 2
@@ -13203,7 +13203,7 @@
    "file": "AEC/Section11/infra_11_12_fh_image.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_11_12_fh_dominated, infra_11_12_fh_faces, infra_11_12_fh_occ, infra_11_12_fh_present. aec.tex 4528 'Call its image U': re-piece Z to extend the pieces of X (object of G_L by 4332), giving X → U → Y with d in U and U all-dominated over X + d (FiniteHullImage).",
+   "detail": "aec.tex 4528 'Call its image U': re-piece Z to extend the pieces of X (object of G_L by 4332), giving X → U → Y with d in U and U all-dominated over X + d (FiniteHullImage).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -13215,7 +13215,6 @@
    "blockers": [
     "infra_11_12_fh_dominated",
     "infra_11_12_fh_faces",
-    "infra_11_12_fh_occ",
     "infra_11_12_fh_present"
    ],
    "declKind": "theorem",
@@ -13252,7 +13251,7 @@
    "label": "Claim 11.12: reading an occurrence through agreeing faces",
    "section": 11,
    "file": "AEC/Section11/infra_11_12_fh_occ.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "sh o = occ_Y(y) gives x with occ_U(x) = o and h x = y.",
    "path": "main",
@@ -13269,7 +13268,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
