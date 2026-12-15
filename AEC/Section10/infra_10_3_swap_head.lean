@@ -33,7 +33,11 @@ theorem infra_10_3_swap_head (K : AbstractElementaryClass.{u}) (D : MinimalData 
         Model.card B = D.lam0 ∧ h.comp f = dW.comp d0 ∧
         (∀ w ∈ (xs ++ [y]), ∃ d, dW d = h w) ∧ ∀ d, dW d ≠ h z) →
       D.SemProductIn M f (xs ++ [z]) := by
-  sorry
+  intro hxs hz hw
+  obtain ⟨W, h, B, d0, dW, hW, hB, hh, hd0, hdW, hBc, hc, hmem, hout⟩ := hw
+  exact MinimalData.SemProductIn.snoc xs z hxs hz
+    ⟨W, h, B, d0, dW, hW, hB, hh, hd0, hdW, hBc, hc,
+      fun w hw' => hmem w (List.mem_append_left _ hw'), hout⟩
 
 end
 end AEC

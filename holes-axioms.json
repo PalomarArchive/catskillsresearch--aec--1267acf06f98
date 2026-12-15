@@ -690,7 +690,6 @@
   ],
   "infra_10_3_swap_head": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7937,7 +7936,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T09:58:31Z",
+ "generated": "2026-12-15T09:59:28Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",
