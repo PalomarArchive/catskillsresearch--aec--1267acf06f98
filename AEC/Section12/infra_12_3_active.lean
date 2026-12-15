@@ -31,7 +31,7 @@ open FirstOrder Cardinal
 theorem infra_12_3_active (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) (SD : StableDiagram K) {n : ℕ}
     {L : Set (Finset (Fin n))} (hL : Admissible n L) (htop : Finset.univ ∈ L) :
-    ∃ T : Set Cardinal.{u}, (∀ κ, ∃ μ, κ ≤ μ ∧ μ ∈ T) ∧
+    ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
       ∀ μ ∈ T, (∀ m < n, ∀ L' : Set (Finset (Fin m)), Admissible m L' →
           ExactBoundaryLiftingAt D m L' μ) →
       ∀ (X Y : GeometricSystem K n L) (PX : X.IsPointed D) (PY : Y.IsPointed D),
@@ -54,10 +54,8 @@ theorem infra_12_3_active (K : AbstractElementaryClass.{u}) [CategoricalUnbounde
   | step hL₀ hQ hup =>
     obtain ⟨T, hT, hTμ⟩ := infra_12_3_act_upper K D hD hD0 hls0 SD hL₀ hQ hup htop
     obtain ⟨θ, hθ⟩ := infra_12_3_act_lower K D hD hD0 hls0 SD hL₀ hQ hup
-    refine ⟨{μ | μ ∈ T ∧ θ ≤ μ}, fun κ => ?_,
+    refine ⟨{μ | μ ∈ T ∧ θ ≤ μ}, hT.tail θ,
       fun μ hμ hlift X Y PX PY hX hY h hh α occ hα σ hσ hσinf hXc hYc => ?_⟩
-    · obtain ⟨μ, h1, h2⟩ := hT (max κ θ)
-      exact ⟨μ, (le_max_left _ _).trans h1, h2, (le_max_right _ _).trans h1⟩
     · by_cases hu : ∃ i, Fin.last _ ∈ (occ i).1.1
       · exact hTμ μ hμ.1 hlift X Y PX PY hX hY h hh occ hα hu σ hσ hσinf hXc hYc
       · exact hθ μ hμ.2 X Y PX PY hX hY h hh occ (fun i hi => hu ⟨i, hi⟩) σ hσ hσinf hXc hYc

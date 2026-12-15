@@ -49,7 +49,7 @@ theorem theorem_12_2 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
 theorem infra_12_3_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) (SD : StableDiagram K) {n : ℕ}
     {L : Set (Finset (Fin n))} (hL : Admissible n L) :
-    ∃ T : Set Cardinal.{u}, (∀ κ, ∃ μ, κ ≤ μ ∧ μ ∈ T) ∧
+    ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
       ∀ μ ∈ T, (∀ m < n, ∀ L' : Set (Finset (Fin m)), Admissible m L' →
           ExactBoundaryLiftingAt D m L' μ) →
       ∀ (X Y : GeometricSystem K n L) (PX : X.IsPointed D) (PY : Y.IsPointed D),
@@ -75,13 +75,19 @@ occurrence-tagged boundary list, computed in the top models.
 infinite cardinal σ < µ bounding the lengths of the lists."
 
 **Statement (restated, honest form, open):** systems are pointed for `D`, `h` is pointed, the
-level is in an unbounded class `T`, and the inductive hypothesis (exact lifting on fewer axes,
+level is in an eligible subclass `T` (Convention 5.3; restated Dec 15, see below), and the inductive hypothesis (exact lifting on fewer axes,
 `ExactBoundaryLiftingAt`) is explicit. The former statement about arbitrary systems was false
-(`AEC.Audit.lemma_12_3_false`: faces disjoint in one top, identified in the other). -/
+(`AEC.Audit.lemma_12_3_false`: faces disjoint in one top, identified in the other).
+
+**Restated (Dec 15, INTERPRETATION, strengthened to the paper):** the good levels form an eligible
+subclass (`EligibleSubclass Set.univ T`), not merely an unbounded class: aec.tex 4678 "At a sufficiently
+closed uniform level"; 2773 "every larger auxiliary sufficiently closed level below is chosen in its
+unbounded refined subclass" (Convention 5.3, 2114). Theorem 12.2's active step (4768 "Refine the
+uniform levels for Lemma 12.3") must intersect this class with eligible ones. -/
 theorem lemma_12_3 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) (SD : StableDiagram K) {n : ℕ}
     {L : Set (Finset (Fin n))} (hL : Admissible n L) :
-    ∃ T : Set Cardinal.{u}, (∀ κ, ∃ μ, κ ≤ μ ∧ μ ∈ T) ∧
+    ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
       ∀ μ ∈ T, (∀ m < n, ∀ L' : Set (Finset (Fin m)), Admissible m L' →
           ExactBoundaryLiftingAt D m L' μ) →
       ∀ (X Y : GeometricSystem K n L) (PX : X.IsPointed D) (PY : Y.IsPointed D),

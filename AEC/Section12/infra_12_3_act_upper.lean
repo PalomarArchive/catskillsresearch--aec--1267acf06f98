@@ -39,7 +39,7 @@ theorem infra_12_3_act_upper (K : AbstractElementaryClass.{u}) [CategoricalUnbou
     (SD : StableDiagram K) {m : ℕ}
     {L Q : Set (Finset (Fin m))} (hL : Admissible m L) (hQ : Q ⊆ L) (hup : UpwardClosed L Q)
     (htop : Finset.univ ∈ extendFamily m L Q) :
-    ∃ T : Set Cardinal.{u}, (∀ κ, ∃ μ, κ ≤ μ ∧ μ ∈ T) ∧
+    ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
       ∀ μ ∈ T, (∀ m' < m + 1, ∀ L' : Set (Finset (Fin m')), Admissible m' L' →
           ExactBoundaryLiftingAt D m' L' μ) →
       ∀ (X Y : GeometricSystem K (m + 1) (extendFamily m L Q))
@@ -56,7 +56,7 @@ theorem infra_12_3_act_upper (K : AbstractElementaryClass.{u}) [CategoricalUnbou
   obtain ⟨Te, hTe, hlimT⟩ := infra_12_3_up_limit K D hD hD0 hls0 hL
   obtain ⟨Tg, hTg, hsepT⟩ := infra_12_3_up_separate K D hD hD0 hls0 SD (Q := Q) hL W hpack Gb
   have hT := ((((hTa.inter hTb).inter hTc).inter hTd).inter hTe).inter hTg
-  refine ⟨_, hT.2.1, ?_⟩
+  refine ⟨_, hT, ?_⟩
   rintro μ ⟨⟨⟨⟨⟨hμa, hμb⟩, hμc⟩, hμd⟩, hμe⟩, hμg⟩ hlift X Y PX PY hX hY h hh α occ hα hu
   by_contra hfail
   obtain ⟨PXm, hXm, αf, β, f, σ, hσ, hσμ, hαf, hβ, ⟨ch0⟩⟩ :=

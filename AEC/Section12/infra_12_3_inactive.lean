@@ -27,7 +27,7 @@ open FirstOrder Cardinal
 theorem infra_12_3_inactive (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) (SD : StableDiagram K) {n : ℕ}
     {L : Set (Finset (Fin n))} (hL : Admissible n L) (htop : Finset.univ ∉ L) :
-    ∃ T : Set Cardinal.{u}, (∀ κ, ∃ μ, κ ≤ μ ∧ μ ∈ T) ∧
+    ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
       ∀ μ ∈ T, (∀ m < n, ∀ L' : Set (Finset (Fin m)), Admissible m L' →
           ExactBoundaryLiftingAt D m L' μ) →
       ∀ (X Y : GeometricSystem K n L) (PX : X.IsPointed D) (PY : Y.IsPointed D),
@@ -51,7 +51,7 @@ theorem infra_12_3_inactive (K : AbstractElementaryClass.{u}) [CategoricalUnboun
     exact ha.1
   | succ m =>
     obtain ⟨T, hT, hlift⟩ := infra_12_2_succ_inactive K D hD hD0 hls0 m hL htop
-    refine ⟨T, hT.2.1, ?_⟩
+    refine ⟨T, hT, ?_⟩
     intro μ hμ _ X Y PX PY hX hY h hh α occ hα σ hσ hσinf hXc hYc
     obtain ⟨e, hes, -, hagree, hsq⟩ := hlift μ hμ X Y PX PY hX hY h hh
     refine SD.of_strong hσ (X.inK _) (Y.inK _) hXc hYc _ _ (e Finset.univ).toEmbedding hσinf

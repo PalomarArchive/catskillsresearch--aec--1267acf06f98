@@ -27,7 +27,7 @@ open FirstOrder Cardinal
 theorem infra_12_3_act_zero (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
     (SD : StableDiagram K) :
-    ∃ T : Set Cardinal.{u}, (∀ κ, ∃ μ, κ ≤ μ ∧ μ ∈ T) ∧
+    ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
       ∀ μ ∈ T, ∀ (X Y : GeometricSystem K 0 ({∅} : Set (Finset (Fin 0))))
         (PX : X.IsPointed D) (PY : Y.IsPointed D), X.UniformAt μ → Y.UniformAt μ →
         ∀ h : PrescribedBoundaryIso K X Y, h.IsPointed PX PY →
@@ -36,7 +36,7 @@ theorem infra_12_3_act_zero (K : AbstractElementaryClass.{u}) [CategoricalUnboun
           #α < μ → h.JointDiagramAt SD occ := by
   obtain ⟨T, hT, hlift⟩ := infra_12_2_step_zero K D hD hD0 hls0
     (L := ({∅} : Set (Finset (Fin 0)))) Admissible.nil
-  refine ⟨T, hT.2.1, fun μ hμ X Y PX PY hX hY h hh α occ hα σ hσ hσinf hXc hYc => ?_⟩
+  refine ⟨T, hT, fun μ hμ X Y PX PY hX hY h hh α occ hα σ hσ hσinf hXc hYc => ?_⟩
   obtain ⟨e, he, -, -, -⟩ := hlift μ hμ X Y PX PY hX hY h hh
   have huniv : ∀ s : Finset (Fin 0), s = Finset.univ := fun s => Subsingleton.elim _ _
   exact SD.of_strong hσ (X.inK _) (Y.inK _) hXc hYc _ _ (e Finset.univ).toEmbedding hσinf (he _)
