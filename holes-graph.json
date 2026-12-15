@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T09:29:27Z",
+ "updated": "2026-12-15T09:31:02Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 13,
- "doneCount": 1854,
+ "sorryCount": 12,
+ "doneCount": 1855,
  "counts": {
-  "open": 8,
+  "open": 7,
   "blocked": 5,
   "provisional": 32,
-  "done": 1854,
+  "done": 1855,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 8,
+  "open": 7,
   "blocked": 5,
   "provisional": 23,
-  "done": 1658,
+  "done": 1659,
   "idk": 0
  },
  "legend": {
@@ -43,11 +43,17 @@
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed.",
   "Open tasks require a manually reviewed startStep and satisfied hard predecessors; difficulty scores only help choose among open tasks."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_10_3_sem_transfer_bwd",
+   "from": "open",
+   "to": "done"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 1,
+   "T2": 0,
    "T3": 2,
    "T4": 4,
    "T5": 1
@@ -6245,7 +6251,6 @@
     "infra_10_3_sem_transfer_fwd"
    ],
    "blockers": [
-    "infra_10_3_sem_transfer_bwd",
     "infra_10_3_sem_transfer_fwd"
    ],
    "difficulty": {
@@ -6466,17 +6471,16 @@
    "file": "AEC/Section10/infra_10_3_sem_transfer_bwd.lean",
    "detail": "aec.tex 3963 \"These definitions do not depend on the section. Two sections lie in a third section of size \\(λ_{0},\\) by the Löwenheim--Skolem axiom and coherence. The embeddings into that section preserve their types over $ M_{0}.$\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Definition 10.3 (products of copies of p₀): products computed in a section are reflected to a smaller section (compose the witness map with the strong map)",
    "sectionTitle": "Section 10",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -73592,7 +73596,6 @@
  "frontier": [
   "infra_10_3_sem_perm",
   "infra_10_3_sem_sublist",
-  "infra_10_3_sem_transfer_bwd",
   "infra_10_3_sem_transfer_fwd",
   "infra_12_2_succ_active",
   "infra_12_2_succ_inactive",

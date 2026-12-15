@@ -28,7 +28,41 @@ theorem infra_10_3_sem_transfer_bwd (K : AbstractElementaryClass.{u}) [Categoric
       (a : Language.Embedding K.τ S.carrier T.carrier) (ys : List S.carrier),
       K.Mem S → K.Mem T → K.Strong fS → K.Strong a →
       D.SemProductIn T (a.comp fS) (ys.map a) → D.SemProductIn S fS ys := by
-  sorry
+  intro S T fS a ys hS hT hfS ha hp
+  suffices key : ∀ zs, D.SemProductIn T (a.comp fS) zs →
+      ∀ ys : List S.carrier, ys.map a = zs → D.SemProductIn S fS ys from key _ hp ys rfl
+  intro zs hz
+  induction hz with
+  | nil =>
+    intro ys hys
+    rw [List.map_eq_nil_iff] at hys
+    subst hys
+    exact .nil
+  | single b hb =>
+    intro ys hys
+    rcases ys with _ | ⟨c, _ | ⟨c', t⟩⟩
+    · simp at hys
+    · simp only [List.map_cons, List.map_nil, List.cons.injEq, and_true] at hys
+      subst hys
+      exact .single c ((hreal S T fS a c hS hT hfS ha).mpr hb)
+    · simp at hys
+  | snoc zs z hzs hz hw ih =>
+    intro ys hys
+    obtain ⟨l1, l2, rfl, h1, h2⟩ := List.map_eq_append_iff.mp hys
+    rcases l2 with _ | ⟨c, _ | ⟨c', t⟩⟩
+    · simp at h2
+    · simp only [List.map_cons, List.map_nil, List.cons.injEq, and_true] at h2
+      subst h2
+      obtain ⟨W, h, B, d0, dW, hW, hB, hh, hd0, hdW, hBc, hcomm, hxs, hx⟩ := hw
+      refine .snoc l1 c (ih l1 h1) ((hreal S T fS a c hS hT hfS ha).mpr hz)
+        ⟨W, h.comp a, B, d0, dW, hW, hB, K.strong_trans _ _ ha hh, hd0, hdW, hBc, ?_, ?_, ?_⟩
+      · rw [← hcomm]
+        rfl
+      · intro y hy
+        exact hxs (a y) (by rw [← h1]; exact List.mem_map_of_mem hy)
+      · intro d
+        exact hx d
+    · simp at h2
 
 end
 end AEC
