@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-15T16:54:49Z\
-**`sorry` tokens in `AEC/`:** 5 · 2 open · 3 blocked · 0 idk · 1961 done + 37 provisional · 2003 nodes.
+**Updated:** 2026-12-15T16:56:09Z\
+**`sorry` tokens in `AEC/`:** 4 · 2 open · 2 blocked · 0 idk · 1962 done + 37 provisional · 2003 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,13 +18,14 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_12_5_bound` | open | done |
+| `infra_12_5_cat` | open | done |
+| `infra_12_5_query_in` | blocked | open |
 
 ## Open now
 
 | Node | Kind | Label | File | Start here | Blocked by |
 |---|---|---|---|---|---|
-| `infra_12_5_cat` | infra | Lemma 12.5 (Testing on rationally tiled parameter orders): categoricity in unboundedly many cardinals, from the thresholds of the stabilized K-diagrams (needed to compare diagrams at different query sizes) | `AEC/Section12/infra_12_5_cat.lean` |  |  |
+| `infra_12_5_query_in` | infra | Lemma 12.5 (Testing on rationally tiled parameter orders): the hypothesis of Lemma 12.5 (agreement on every parameter query from B of size at most γ, with c fixed) gives agreement of the two placements on every set of at most γ designated terms, at every query size (diagram levels compared by categoricity) | `AEC/Section12/infra_12_5_query_in.lean` |  |  |
 | `infra_12_5_query_out` | infra | Lemma 12.5 (Testing on rationally tiled parameter orders): agreement of the two placements on all designated terms is the conclusion of Lemma 12.5: the same comparison over B together with c, for queries of any size | `AEC/Section12/infra_12_5_query_out.lean` |  |  |
 
 ## Blocked (IDK)
@@ -2238,7 +2239,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_12_3_vertex_card` | infra | Lemma 12.3 (Joint boundary comparisons): every vertex of a pointed system uniform at a level µ above the Corollary 10.10 threshold has cardinality µ: its points are spanned by finitely many independent pieces of size µ, and rank equals size |  |
 | provisional | `infra_12_5_assemble` | infra | lemma_12_5 assemble | `infra_12_5_remaining`, `lemma_12_3` |
 | done | `infra_12_5_bound` | infra | Lemma 12.5 (Testing on rationally tiled parameter orders): the uniform bound: supremum over frozen records of size at most ζ and over the descriptors (m, 𝒜), increased to dominate |E| and ℵ₀, monotone in ζ |  |
-| open | `infra_12_5_cat` | infra | Lemma 12.5 (Testing on rationally tiled parameter orders): categoricity in unboundedly many cardinals, from the thresholds of the stabilized K-diagrams (needed to compare diagrams at different query sizes) |  |
+| done | `infra_12_5_cat` | infra | Lemma 12.5 (Testing on rationally tiled parameter orders): categoricity in unboundedly many cardinals, from the thresholds of the stabilized K-diagrams (needed to compare diagrams at different query sizes) |  |
 | done | `infra_12_5_col_mono` | infra | Lemma 12.5 (Testing on rationally tiled parameter orders): the tile colour (0 on J₀, i + 1 on tile i) is monotone on J = J₀ + Σ_{i<m} (H_i × ℚ) |  |
 | done | `infra_12_5_embed` | infra | Lemma 12.5 (Testing on rationally tiled parameter orders): coordinatewise domination of valid vectors gives a colour-preserving order embedding of the configurations fixing the frozen data: embed the shorter ordinal interval into the longer one and the identity on each rational fibre |  |
 | done | `infra_12_5_exc_card` | infra | Lemma 12.5 (Testing on rationally tiled parameter orders): at most |S| old fibres are exceptional: each position of S hits or splits at most one old fibre |  |
@@ -2246,9 +2247,9 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_12_5_freeze` | infra | Lemma 12.5 (Testing on rationally tiled parameter orders): the frozen record: a set-sized copy (on a fixed set of size ζ) of an ordered set X ⊇ supports with its old positions, their colours and both candidate lists |  |
 | done | `infra_12_5_freeze_card` | infra | Lemma 12.5 (Testing on rationally tiled parameter orders): the frozen set F (S, all of J₀, every rational position of every exceptional fibre) has cardinality at most max(|S|, |J₀|, ℵ₀) |  |
 | done | `infra_12_5_frozen_iff` | infra | Lemma 12.5 (Testing on rationally tiled parameter orders): an old position lies in F exactly when it lies in J₀ or in an exceptional fibre (a fibre containing a position of S is exceptional) |  |
-| blocked | `infra_12_5_query_in` | infra | Lemma 12.5 (Testing on rationally tiled parameter orders): the hypothesis of Lemma 12.5 (agreement on every parameter query from B of size at most γ, with c fixed) gives agreement of the two placements on every set of at most γ designated terms, at every query size (diagram levels compared by categoricity) | `infra_12_5_cat` |
+| open | `infra_12_5_query_in` | infra | Lemma 12.5 (Testing on rationally tiled parameter orders): the hypothesis of Lemma 12.5 (agreement on every parameter query from B of size at most γ, with c fixed) gives agreement of the two placements on every set of at most γ designated terms, at every query size (diagram levels compared by categoricity) |  |
 | open | `infra_12_5_query_out` | infra | Lemma 12.5 (Testing on rationally tiled parameter orders): agreement of the two placements on all designated terms is the conclusion of Lemma 12.5: the same comparison over B together with c, for queries of any size |  |
-| provisional | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `infra_12_5_cat`, `infra_12_5_query_in`, `infra_12_5_query_out` |
+| provisional | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `infra_12_5_query_in`, `infra_12_5_query_out` |
 | done | `infra_12_5_reduce` | infra | Lemma 12.5 (Testing on rationally tiled parameter orders): reduction of two candidates over the tiled order to a frozen record of size ζ and a valid configuration of the tiled form (base positions, colours, slots v × ℚ) |  |
 | provisional | `infra_12_5_remaining` | infra | infra_12_5_remaining: remaining hole upstream of infra_12_5_assemble | `infra_12_5_raw` |
 | done | `infra_12_5_slot` | infra | Lemma 12.5 (Testing on rationally tiled parameter orders): for each strict cut u of F and colour, the nonfrozen old positions in u of that colour form (horizontal positions of nonexceptional fibres of the tile in u, a well-ordered set of ordinal length α_{i,u}) × ℚ |  |

@@ -23,7 +23,9 @@ open FirstOrder Cardinal
 
 theorem infra_12_5_cat (K : AbstractElementaryClass.{u}) (D : StableDiagram K) :
     CategoricalUnbounded K := by
-  sorry
+  refine ⟨fun κ => ⟨D.t (max κ aleph0), ?_, D.categoricity _ (le_max_right _ _)⟩⟩
+  exact (le_max_left κ aleph0).trans
+    (le_add_self.trans (D.above (max κ aleph0) (le_max_right _ _)).le)
 
 end
 end AEC

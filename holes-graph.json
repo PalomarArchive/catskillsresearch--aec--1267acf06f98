@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T16:54:49Z",
+ "updated": "2026-12-15T16:56:09Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 5,
- "doneCount": 1961,
+ "sorryCount": 4,
+ "doneCount": 1962,
  "counts": {
   "open": 2,
-  "blocked": 3,
+  "blocked": 2,
   "provisional": 37,
-  "done": 1961,
+  "done": 1962,
   "idk": 0
  },
  "goalCounts": {
@@ -19,9 +19,9 @@
  },
  "subgoalCounts": {
   "open": 2,
-  "blocked": 3,
+  "blocked": 2,
   "provisional": 28,
-  "done": 1765,
+  "done": 1766,
   "idk": 0
  },
  "legend": {
@@ -45,23 +45,28 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_5_bound",
+   "id": "infra_12_5_cat",
    "from": "open",
    "to": "done"
+  },
+  {
+   "id": "infra_12_5_query_in",
+   "from": "blocked",
+   "to": "open"
   }
  ],
  "difficultyCounts": {
   "open": {
-   "T1": 1,
+   "T1": 0,
    "T2": 1,
-   "T3": 0,
+   "T3": 1,
    "T4": 0,
    "T5": 0
   },
   "blocked": {
    "T1": 0,
    "T2": 0,
-   "T3": 1,
+   "T3": 0,
    "T4": 2,
    "T5": 0
   },
@@ -20414,17 +20419,16 @@
    "file": "AEC/Section12/infra_12_5_cat.lean",
    "detail": "aec.tex 4746 \"Diagrams on any particular set-sized query can be evaluated in a sufficiently large eligible padded presentation, as in Proposition 4.8.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 12.5 (Testing on rationally tiled parameter orders): categoricity in unboundedly many cardinals, from the thresholds of the stabilized K-diagrams (needed to compare diagrams at different query sizes)",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -20713,7 +20717,7 @@
    "file": "AEC/Section12/infra_12_5_query_in.lean",
    "detail": "aec.tex 4730 \"Two placements of tuples of length at most σ in arbitrary order enlargements of J have the same comparison over B together with the fixed tuple c if they agree on every parameter query from B of size at most g_A(σ, τ), with c retained as fixed data.\"",
    "path": "main",
-   "status": "blocked",
+   "status": "open",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 12.5 (Testing on rationally tiled parameter orders): the hypothesis of Lemma 12.5 (agreement on every parameter query from B of size at most γ, with c fixed) gives agreement of the two placements on every set of at most γ designated terms, at every query size (diagram levels compared by categoricity)",
@@ -20731,9 +20735,7 @@
    "deps": [
     "infra_12_5_cat"
    ],
-   "blockers": [
-    "infra_12_5_cat"
-   ],
+   "blockers": [],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -20746,7 +20748,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_12_5_query_out",
@@ -20784,7 +20786,7 @@
     "tier": "T2",
     "tierName": "easy"
    },
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_12_5_raw",
@@ -20803,7 +20805,6 @@
    "sorryCount": 0,
    "holes": [],
    "blockers": [
-    "infra_12_5_cat",
     "infra_12_5_query_in",
     "infra_12_5_query_out"
    ],
@@ -21082,7 +21083,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3,
+   "column": 2,
    "startStep": "First prove a μ-sized convex strip can avoid the old tuple supports, then state realization over the outside layout."
   },
   {
@@ -78104,7 +78105,8 @@
   }
  ],
  "frontier": [
-  "infra_12_5_cat"
+  "infra_12_5_query_in",
+  "infra_12_5_query_out"
  ],
- "columnCount": 3
+ "columnCount": 2
 }
