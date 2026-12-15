@@ -113,7 +113,7 @@ together with `c` once they agree on every parameter query of size at most `g(σ
 
 **Statement (paper form, open):** `Lemma125Conclusion`. The parameter layout is the rationally
 tiled order `J = J₀ + Σ Hᵢ × ℚ` and the queries come from `B = ⋃_{A ∈ 𝒜} E(J_A)`, at levels
-`µ = |J|` of an unbounded class above `σ, τ, |J₀|` and the bound. The former statement used all of
+`µ = |J|` of an eligible subclass above `σ, τ, |J₀|` and the bound. The former statement used all of
 `E(I)` for an arbitrary order `I`, which is stronger than the English (the proof uses the `Q`
 fibers). The earlier original form is refuted in `AEC.Audit.lemma_12_5_original_false`. -/
 theorem lemma_12_5 (K : AbstractElementaryClass.{u}) (E : OrderPresentation K)
@@ -121,7 +121,7 @@ theorem lemma_12_5 (K : AbstractElementaryClass.{u}) (E : OrderPresentation K)
   infra_12_5_assemble K E D
 theorem infra_12_6_assemble (K : AbstractElementaryClass.{u}) (E : OrderPresentation K)
     (D : StableDiagram K) :
-    ∃ T : Set Cardinal.{u}, (∀ κ, ∃ μ, κ ≤ μ ∧ μ ∈ T) ∧
+    ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
       ∀ μ ∈ T, ∀ {J Jstar : Type u} [LinearOrder J] [LinearOrder Jstar]
         [Nonempty J] [Nonempty Jstar] (incl : J ↪o Jstar) (V : Set J),
         #J = μ → V.OrdConnected → #V = μ →
@@ -144,13 +144,13 @@ has the same comparison over every bounded list from `B`, retaining specified ol
 representations avoid `V`.
 
 **Statement (restated, honest form, open):** the unoccupied convex strip `V` (`OrdConnected`,
-`#V = #J = μ`, `μ` in an unbounded class `T` of levels) is restored; the conclusion is the
+`#V = #J = μ`, `μ` in an eligible subclass `T` of levels, aec.tex 2773) is restored; the conclusion is the
 comparison over every bounded list `q` of terms with positions in `J \ V` (the layout `B`); old
 entries must have representations avoiding `V`. The former statement had no strip (false:
 `AEC.Audit.lemma_12_6_false`, `J` a point). The pointedness of `E` is not represented. -/
 theorem lemma_12_6 (K : AbstractElementaryClass.{u}) (E : OrderPresentation K)
     (D : StableDiagram K) :
-    ∃ T : Set Cardinal.{u}, (∀ κ, ∃ μ, κ ≤ μ ∧ μ ∈ T) ∧
+    ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
       ∀ μ ∈ T, ∀ {J Jstar : Type u} [LinearOrder J] [LinearOrder Jstar]
         [Nonempty J] [Nonempty Jstar] (incl : J ↪o Jstar) (V : Set J),
         #J = μ → V.OrdConnected → #V = μ →

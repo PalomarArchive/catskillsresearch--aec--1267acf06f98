@@ -39,14 +39,14 @@ together with the fixed tuple c if they agree on every parameter query from B of
 g_𝒜(σ, τ), with c retained as fixed data." Here `B` is the union of the designated term sets
 `E(J_A)`, `A ∈ 𝒜`; a query is a list of terms each designated in some `E(J_A)`. The two
 candidates are placed in one common enlargement `incl : J ↪o Istar` (two enlargements amalgamate
-over `J`, as in the proof). "Sufficiently closed" is an unbounded class `T` of levels, as in
-Lemma 12.6. -/
+over `J`, as in the proof). "Sufficiently closed" is an eligible subclass `T` of levels (unbounded and closed under
+strictly increasing countable suprema, aec.tex 2773), as in Lemma 12.6. -/
 def Lemma125Conclusion (K : AbstractElementaryClass.{u}) (E : OrderPresentation K)
     (D : StableDiagram K) : Prop :=
   ∀ (J₀ : Type u) [LinearOrder J₀] [Nonempty J₀],
   ∃ g : Cardinal.{u} → Cardinal.{u} → Cardinal.{u},
     (∀ σ τ σ' τ', σ ≤ σ' → τ ≤ τ' → g σ τ ≤ g σ' τ') ∧
-    ∃ T : Set Cardinal.{u}, (∀ κ, ∃ μ, κ ≤ μ ∧ μ ∈ T) ∧
+    ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
     ∀ μ ∈ T, ∀ (m : ℕ) (𝒜 : Finset (Finset (Fin m))) (H : Fin m → Type u)
       [∀ i, LinearOrder (H i)] [∀ i, WellFoundedLT (H i)],
       #(TiledOrder J₀ H) = μ →

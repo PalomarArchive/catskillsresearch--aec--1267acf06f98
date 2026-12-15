@@ -21,7 +21,7 @@ open FirstOrder Cardinal Set
 
 theorem infra_12_6_remaining (K : AbstractElementaryClass.{u}) (E : OrderPresentation K)
     (D : StableDiagram K) :
-    ∃ T : Set Cardinal.{u}, (∀ κ, ∃ μ, κ ≤ μ ∧ μ ∈ T) ∧
+    ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
       ∀ μ ∈ T, ∀ {J Jstar : Type u} [LinearOrder J] [LinearOrder Jstar]
         [Nonempty J] [Nonempty Jstar] (incl : J ↪o Jstar) (V : Set J),
         #J = μ → V.OrdConnected → #V = μ →
