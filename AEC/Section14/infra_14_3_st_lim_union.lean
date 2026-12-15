@@ -2,6 +2,7 @@ module
 
 public import AEC.Section2.DirectedLimit
 public import AEC.Section14.infra_14_2_su_union
+public import AEC.Section4.ClosedLevels
 
 /-!
 - result: Theorem 14.3 (Exact lifting at every larger cardinal)
@@ -30,7 +31,35 @@ theorem infra_14_3_st_lim_union (K : AbstractElementaryClass.{u}) (M : Model K.�
     (hmono : ∀ i j, i ≤ j → Set.range (f i) ⊆ Set.range (f j)) :
     ∃ (U : Model K.τ) (g : Language.Embedding K.τ U.carrier M.carrier),
       K.Mem U ∧ K.Strong g ∧ Set.range g = ⋃ i, Set.range (f i) := by
-  sorry
+  classical
+  have hNmem : ∀ i, K.Mem (N i) := fun i => K.strong_mem_dom (f i) (hf i)
+  have himg : ∀ {i j : I}, i ≤ j → ∀ x, ∃ y, f j y = f i x := fun hij x =>
+    hmono _ _ hij ⟨x, rfl⟩
+  let m : ∀ {i j : I}, i ≤ j → Language.Embedding K.τ (N i).carrier (N j).carrier :=
+    fun hij => factorEmbedding (f _) (f _) (himg hij)
+  have hm : ∀ {i j : I} (hij : i ≤ j) x, f j (m hij x) = f i x := fun hij x =>
+    factorEmbedding_apply _ _ _ x
+  let S : DirectedSystem K.τ :=
+    { ι := I, nonempty := inferInstance, rel := (· ≤ ·), refl := le_refl,
+      trans := fun hij hjk => le_trans hij hjk,
+      directed := fun i j => ⟨max i j, le_max_left _ _, le_max_right _ _⟩, obj := N,
+      map := fun hij => m hij,
+      map_refl := fun i => Language.Embedding.ext fun x => (f i).injective (hm (le_refl i) x),
+      map_trans := fun {i j k} hij hjk => Language.Embedding.ext fun x => by
+        simp only [Language.Embedding.comp_apply]
+        exact (f k).injective ((hm (le_trans hij hjk) x).trans ((hm hjk _).trans (hm hij x)).symm) }
+  obtain ⟨Lm, hLmem, -, huniv⟩ :=
+    directLimit_in_class K S hNmem (fun hij => strong_factorEmbedding _ _ (hf _) (hf _) _)
+  obtain ⟨φ, hφs, hφ⟩ := huniv M f hM hf (fun hij => Language.Embedding.ext fun x => hm hij x)
+  refine ⟨Lm.obj, φ, hLmem, hφs, ?_⟩
+  ext y
+  constructor
+  · rintro ⟨u, rfl⟩
+    obtain ⟨i, x, rfl⟩ := Lm.joint u
+    exact Set.mem_iUnion.2 ⟨i, x, (DFunLike.congr_fun (hφ i) x).symm⟩
+  · intro hy
+    obtain ⟨i, x, rfl⟩ := Set.mem_iUnion.1 hy
+    exact ⟨Lm.canon i x, DFunLike.congr_fun (hφ i) x⟩
 
 end
 end AEC

@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T18:32:42Z",
+ "updated": "2026-12-15T18:34:11Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 6,
- "doneCount": 2009,
+ "sorryCount": 5,
+ "doneCount": 2010,
  "counts": {
-  "open": 4,
+  "open": 3,
   "blocked": 2,
   "provisional": 18,
-  "done": 2009,
+  "done": 2010,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 4,
+  "open": 3,
   "blocked": 2,
   "provisional": 13,
-  "done": 1809,
+  "done": 1810,
   "idk": 0
  },
  "legend": {
@@ -45,21 +45,16 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_14_3_st_limit",
+   "id": "infra_14_3_st_lim_union",
    "from": "open",
-   "to": "provisional"
-  },
-  {
-   "id": "infra_14_3_st_lim_cube",
-   "from": "open",
-   "to": "blocked"
+   "to": "done"
   }
  ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
    "T2": 1,
-   "T3": 3,
+   "T3": 2,
    "T4": 0,
    "T5": 0
   },
@@ -22776,7 +22771,7 @@
    "label": "Theorem 14.3 (Exact lifting at every larger cardinal): At a nonzero limit i < δ, take componentwise unions",
    "section": 14,
    "file": "AEC/Section14/infra_14_3_st_lim_cube.lean",
-   "detail": "TRANSITIVE-BLOCKED on infra_14_3_st_lim_support, infra_14_3_st_lim_union. At a nonzero limit $ i < \\delta $, take componentwise unions and put $ f_{i} = \\bigcup_{j<i} f_{j} $. ... Union pieces are still independent by finite character. Every point in a union vertex occurs at some stage and has a finite support in that stage’s selected pieces, so the union pieces span. These are thus systems of the required shape, and inclusions continue to preserve relative independence.",
+   "detail": "At a nonzero limit $ i < \\delta $, take componentwise unions and put $ f_{i} = \\bigcup_{j<i} f_{j} $. ... Union pieces are still independent by finite character. Every point in a union vertex occurs at some stage and has a finite support in that stage’s selected pieces, so the union pieces span. These are thus systems of the required shape, and inclusions continue to preserve relative independence.",
    "path": "main",
    "status": "blocked",
    "kind": "infra",
@@ -22798,8 +22793,7 @@
     "infra_14_3_st_lim_union"
    ],
    "blockers": [
-    "infra_14_3_st_lim_support",
-    "infra_14_3_st_lim_union"
+    "infra_14_3_st_lim_support"
    ],
    "difficulty": {
     "features": {
@@ -22898,17 +22892,16 @@
    "file": "AEC/Section14/infra_14_3_st_lim_union.lean",
    "detail": "The component unions are strong submodels of the actual ambient vertices by the AEC common-upper-bound axiom.",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 14.3 (Exact lifting at every larger cardinal): The component unions are strong submodels of the actual ambient vertices by the AEC common-upper-bound axiom",
    "sectionTitle": "Section 14",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -79348,8 +79341,7 @@
  ],
  "frontier": [
   "infra_14_3_st_final",
-  "infra_14_3_st_lim_support",
-  "infra_14_3_st_lim_union"
+  "infra_14_3_st_lim_support"
  ],
  "columnCount": 3
 }
