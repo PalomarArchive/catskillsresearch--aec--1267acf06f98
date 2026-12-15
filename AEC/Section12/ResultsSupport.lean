@@ -6,8 +6,6 @@ public import AEC.Section4.NaturalDiagram
 public import AEC.Section11.PointedSystem
 public import AEC.Section1.UnboundedCategoricity
 public import Mathlib.Order.Sigma
-public import Mathlib.Algebra.Order.Field.Rat
-public import Mathlib.Order.ULift
 
 @[expose] public section
 

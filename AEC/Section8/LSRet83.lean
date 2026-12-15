@@ -1,6 +1,5 @@
 module
 public import AEC.Section8.LSNested83
-public import Mathlib.Tactic.Linter.Style
 
 
 /-!

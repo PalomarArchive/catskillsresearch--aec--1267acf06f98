@@ -2,9 +2,6 @@ module
 
 public import AEC.Section5.PackageClauses
 public import AEC.Section5.WorkingScheme
-public import Mathlib.SetTheory.Cardinal.Ordinal
-public import Mathlib.SetTheory.Ordinal.Basic
-public import Mathlib.Order.InitialSeg
 
 @[expose] public section
 

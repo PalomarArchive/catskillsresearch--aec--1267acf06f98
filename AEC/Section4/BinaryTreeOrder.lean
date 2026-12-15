@@ -1,7 +1,5 @@
 module
 
-public import Mathlib.SetTheory.Cardinal.Arithmetic
-public import Mathlib.SetTheory.Cardinal.Basic
 public import Mathlib.Order.PiLex
 public import AEC.Section2.SmallModel
 

@@ -1,8 +1,6 @@
 module
 
 public import Mathlib.SetTheory.Cardinal.Arithmetic
-public import Mathlib.Order.WithBot
-public import Mathlib.Order.WellFounded
 
 /-!
 # The order-theoretic skeleton of the return tree (text.md:119-149)

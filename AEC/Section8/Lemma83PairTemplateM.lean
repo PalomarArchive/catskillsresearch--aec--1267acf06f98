@@ -5,12 +5,10 @@ public import AEC.Section8.Lemma83MarkValues
 public import AEC.Section8.Lemma83StripSat
 public import AEC.Section8.LSNested83
 public import AEC.Section8.LSRet83
-public import Mathlib.Tactic.Linter.Style
 public import AEC.Section8.HullBundle83
 public import AEC.Section8.PairLang83
 public import AEC.Section8.PairLangR83
 public import AEC.Section8.HullSubBundle83
-public import Mathlib.Tactic.Linter.HaveILetI
 public import AEC.Section8.ChartRel83
 
 @[expose] public section

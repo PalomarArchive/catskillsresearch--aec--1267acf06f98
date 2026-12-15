@@ -17,13 +17,6 @@ public import AEC.Section1.Categorical
 public import AEC.Section1.LoewenheimSkolem
 public import AEC.Section1.OrdinalChain
 public import AEC.Section1.ChainUnion
-public import Mathlib.SetTheory.Cardinal.Arithmetic
-public import Mathlib.SetTheory.Cardinal.Order
-public import Mathlib.SetTheory.Cardinal.Ordinal
-public import Mathlib.SetTheory.Cardinal.Regular
-public import Mathlib.SetTheory.Cardinal.Cofinality.Ordinal
-public import Mathlib.SetTheory.Cardinal.Pigeonhole
-public import Mathlib.SetTheory.Ordinal.Arithmetic
 
 @[expose] public section
 

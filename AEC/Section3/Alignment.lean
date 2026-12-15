@@ -5,8 +5,6 @@ public import AEC.Section3.SupportClosure
 public import AEC.Section3.IndecomposableSegment
 public import AEC.Section3.AdditivelyIndecomposable
 public import AEC.Section1.Categorical
-public import Mathlib.SetTheory.Cardinal.Cofinality.Ordinal
-public import Mathlib.SetTheory.Ordinal.Arithmetic
 
 @[expose] public section
 

@@ -2,7 +2,6 @@ module
 
 public import AEC.Section5.WorkingScheme
 public import AEC.Section5.EligibleSubclass
-public import Mathlib.SetTheory.Cardinal.Arithmetic
 
 @[expose] public section
 

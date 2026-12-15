@@ -2,8 +2,6 @@ module
 
 public import AEC.Section7.TiedDescent
 public import AEC.Section7.TiedFreeLift
-public import Mathlib.SetTheory.Cardinal.Cofinality.Club
-public import Mathlib.SetTheory.Cardinal.Regular
 
 @[expose] public section
 

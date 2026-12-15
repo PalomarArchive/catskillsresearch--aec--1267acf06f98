@@ -3,7 +3,6 @@ module
 public import AEC.Section10.ResultsSupport
 public import AEC.Section4.StableDiagramConstruction
 public import AEC.Section4.ClosedLevels
-public import Mathlib.Data.Fintype.Card
 import Mathlib.Tactic.Lemma
 
 /-!

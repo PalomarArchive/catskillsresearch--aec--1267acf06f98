@@ -1,7 +1,6 @@
 module
 
 public import AEC.Section6.NaturalParameterLayout
-public import Mathlib.SetTheory.Cardinal.Basic
 
 @[expose] public section
 

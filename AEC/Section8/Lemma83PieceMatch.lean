@@ -21,7 +21,6 @@ public import AEC.Section7.SeedStage
 public import AEC.Section8.Lemma83SampleLikeY
 public import AEC.Section5.SingleModelScheme
 public import AEC.Section5.SingleModelPackage
-public import Mathlib.Tactic.Linter.Style
 
 @[expose] public section
 

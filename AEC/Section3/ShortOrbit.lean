@@ -3,9 +3,6 @@ module
 public import AEC.Section3.Occupancy
 public import AEC.Section3.OrderEqualityDiagram
 public import AEC.Section3.Segment
-public import Mathlib.Order.Hom.Basic
-public import Mathlib.SetTheory.Cardinal.Cofinality.Basic
-public import Mathlib.SetTheory.Cardinal.Cofinality.Ordinal
 public import Mathlib.Tactic.Linter.HaveILetI
 import Mathlib.Tactic.Lemma
 

@@ -1,7 +1,6 @@
 module
 
 public import AEC.Section8.Lemma83GeneralStages
-public import Mathlib.Tactic.FinCases
 
 /-!
 - result: Lemma 8.3 (The marked-pair template)

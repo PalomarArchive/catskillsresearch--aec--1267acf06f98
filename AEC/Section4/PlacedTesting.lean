@@ -2,7 +2,6 @@ module
 
 public import AEC.Section4.CompactPlacement
 public import AEC.Section4.TypeUWitness
-public import Mathlib.SetTheory.Ordinal.Basic
 
 @[expose] public section
 

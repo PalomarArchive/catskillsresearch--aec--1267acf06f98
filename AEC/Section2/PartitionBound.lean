@@ -1,8 +1,6 @@
 module
 
-public import Mathlib.Data.Finset.Card
 public import Mathlib.SetTheory.Ordinal.Basic
-public import Mathlib.SetTheory.Cardinal.Order
 
 @[expose] public section
 

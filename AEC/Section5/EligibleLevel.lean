@@ -1,8 +1,6 @@
 module
 
-public import Mathlib.SetTheory.Cardinal.Order
 public import Mathlib.SetTheory.Cardinal.Cofinality.Ordinal
-public import Mathlib.SetTheory.Ordinal.Basic
 
 @[expose] public section
 

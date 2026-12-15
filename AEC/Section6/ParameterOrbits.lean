@@ -4,7 +4,6 @@ public import AEC.Section4.Results
 public import AEC.Section5.WorkingScheme
 public import AEC.Section5.SingleModelScheme
 public import AEC.Section5.NamedWorkingScheme
-public import Mathlib.SetTheory.Cardinal.Arithmetic
 
 @[expose] public section
 

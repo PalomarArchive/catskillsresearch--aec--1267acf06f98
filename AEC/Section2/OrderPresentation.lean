@@ -2,7 +2,6 @@ module
 
 public import AEC.Section1.LoewenheimSkolem
 public import AEC.Section2.SupportTerm
-public import Mathlib.Order.Hom.Basic
 
 @[expose] public section
 

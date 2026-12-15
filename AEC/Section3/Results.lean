@@ -28,14 +28,7 @@ public import AEC.Section3.Alignment
 public import AEC.Section2.OrderPresentation
 public import AEC.Section2.DirectedLimit
 public import AEC.Section2.Results
-public import Mathlib.Order.Hom.Basic
-public import Mathlib.Order.Interval.Set.Basic
-public import Mathlib.SetTheory.Cardinal.Cofinality.Ordinal
-public import Mathlib.SetTheory.Cardinal.Order
-public import Mathlib.SetTheory.Cardinal.Ordinal
 public import Mathlib.SetTheory.Cardinal.Regular
-public import Mathlib.SetTheory.Ordinal.Arithmetic
-public import Mathlib.SetTheory.Ordinal.Exponential
 
 @[expose] public section
 

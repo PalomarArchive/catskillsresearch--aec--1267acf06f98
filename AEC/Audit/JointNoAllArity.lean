@@ -1,7 +1,6 @@
 module
 
 public import AEC.Section8.HullExtract83
-public import Mathlib.SetTheory.Ordinal.Basic
 
 @[expose] public section
 

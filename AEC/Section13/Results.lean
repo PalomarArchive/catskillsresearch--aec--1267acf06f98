@@ -4,9 +4,6 @@ public import AEC.Section13.Adequacy
 public import AEC.Section13.CommonMajorant
 public import AEC.Section5.LevelHierarchy
 public import AEC.Section5.EligibleSubclass
-public import Mathlib.Order.Monotone.Basic
-public import Mathlib.SetTheory.Cardinal.Cofinality.Ordinal
-public import Mathlib.SetTheory.Ordinal.Family
 
 @[expose] public section
 

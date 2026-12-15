@@ -5,10 +5,7 @@ public import AEC.Section4.OrbitsOverParameters
 public import AEC.Section1.UnboundedCategoricity
 public import AEC.Section5.TermTemplate
 public import Mathlib.Order.PiLex
-public import Mathlib.Order.Prod.Lex.Basic
 public import Mathlib.Basic.Sign.Defs
-public import Mathlib.Order.Sum.Order
-public import Mathlib.SetTheory.Cardinal.Arithmetic
 
 @[expose] public section
 

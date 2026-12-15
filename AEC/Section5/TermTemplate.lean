@@ -1,8 +1,6 @@
 module
 
 public import AEC.Section5.SystemArrow
-public import Mathlib.Order.Hom.Basic
-public import Mathlib.Order.Sum.Order
 
 @[expose] public section
 

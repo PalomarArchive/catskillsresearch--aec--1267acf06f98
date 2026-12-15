@@ -10,11 +10,6 @@ public import AEC.Section3.OrderEqualityDiagram
 public import AEC.Section1.Categorical
 public import AEC.Section1.ArbitrarilyLarge
 public import AEC.Section2.Results
-public import Mathlib.Data.Finsupp.Basic
-public import Mathlib.SetTheory.Cardinal.Arithmetic
-public import Mathlib.SetTheory.Cardinal.Finsupp
-public import Mathlib.SetTheory.Cardinal.Cofinality.Ordinal
-public import Mathlib.Data.Rat.Denumerable
 import Mathlib.Tactic.Lemma
 import Mathlib.Tactic.TypeStar
 

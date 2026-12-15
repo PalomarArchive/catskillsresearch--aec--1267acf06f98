@@ -17,8 +17,6 @@ public import AEC.Section1.UnboundedCategoricity
 public import AEC.Section2.FiniteHull
 public import AEC.Section2.DirectedLimit
 public import AEC.Section3.Reversal
-public import Mathlib.Order.WellFounded
-public import Mathlib.SetTheory.Cardinal.Cofinality.Ordinal
 
 @[expose] public section
 

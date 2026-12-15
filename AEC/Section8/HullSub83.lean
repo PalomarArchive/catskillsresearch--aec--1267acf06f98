@@ -1,9 +1,6 @@
 module
 
 public import AEC.Section8.HullReduct83
-import Mathlib.Tactic.Linter.HaveILetI
-import Mathlib.Tactic.Linter.Style
-import Mathlib.Tactic.TypeStar
 
 /-!
 # Lemma 8.3: hulls in a sublanguage

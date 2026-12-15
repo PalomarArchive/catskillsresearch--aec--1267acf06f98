@@ -5,7 +5,6 @@ public import AEC.Section4.BinaryTreeOrder
 public import AEC.Section4.OrbitsOverParameters
 public import AEC.Section1.UnboundedCategoricity
 public import AEC.Section5.TermTemplate
-public import Mathlib.Order.Sum.Order
 
 @[expose] public section
 

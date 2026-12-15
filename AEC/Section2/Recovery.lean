@@ -6,8 +6,6 @@ public import AEC.Section2.SmallStrongSubmodel
 public import AEC.Section2.FiniteHull
 public import AEC.Section2.SpectrumBound
 public import AEC.Section2.Rename
-public import Mathlib.SetTheory.Cardinal.Basic
-public import Mathlib.SetTheory.Cardinal.Order
 
 @[expose] public section
 

@@ -1,6 +1,5 @@
 module
 
-public import Mathlib.Basic.Finite.Sum
 public import AEC.Section8.StationaryPrescription
 public import AEC.Section7.AllDominated
 public import AEC.Section5.NamedWorkingScheme

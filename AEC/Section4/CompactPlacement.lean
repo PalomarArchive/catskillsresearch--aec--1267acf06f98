@@ -5,8 +5,6 @@ public import AEC.Section4.UniformTesting
 public import AEC.Section4.BlockInterchange
 public import AEC.Section4.SupportProfile
 public import AEC.Section1.UnboundedCategoricity
-public import Mathlib.Order.WellFounded
-public import Mathlib.SetTheory.Cardinal.Arithmetic
 
 @[expose] public section
 

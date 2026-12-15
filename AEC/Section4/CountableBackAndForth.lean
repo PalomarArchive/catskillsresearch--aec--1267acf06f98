@@ -2,7 +2,6 @@ module
 
 public import AEC.Section4.StableDiagramConstruction
 public import AEC.Section2.DirectedLimit
-public import Mathlib.Data.Finset.Card
 
 /-!
 # Countable back-and-forth → isomorphism (Prop 4.3 infra)

@@ -1,7 +1,6 @@
 module
 
 public import AEC.Section1.AbstractElementaryClass
-public import Mathlib.Order.ConditionallyCompleteLattice.Basic
 
 @[expose] public section
 

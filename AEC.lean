@@ -583,8 +583,6 @@ public import AEC.Section8.infra_83_samples_high_general
 public import AEC.Section8.infra_83_sample_expansion_general
 public import AEC.Section8.infra_83_samples_language_general
 public import AEC.Section8.Lemma83GeneralStages
-public import Mathlib.Tactic.Linter.Style
-public import Mathlib.Tactic.Linter.HaveILetI
 public import AEC.Section8.infra_83_remaining
 public import AEC.Section6.infra_67s_strip_embed
 public import AEC.Section7.GeneralIsolation
@@ -594,4 +592,3 @@ public import AEC.Section7.infra_79s_tied_congr
 public import AEC.Section10.ResultsSupport
 public import AEC.Section11.infra_11_4_assemble
 public import AEC.Section11.infra_11_4_extend_relbasis
-public import Mathlib.Tactic.Lemma

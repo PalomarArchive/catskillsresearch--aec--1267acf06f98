@@ -7,8 +7,6 @@ public import AEC.Section1.ChainUnion
 public import AEC.Section1.Categorical
 public import AEC.Section1.LoewenheimSkolem
 public import Mathlib.ModelTheory.LanguageMap
-public import Mathlib.SetTheory.Cardinal.Order
-public import Mathlib.Logic.Equiv.Set
 
 @[expose] public section
 

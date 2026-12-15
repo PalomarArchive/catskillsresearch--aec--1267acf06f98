@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.ModelTheory.Basic
-public import Mathlib.SetTheory.Cardinal.Basic
 
 /-!
 # Lemma 8.3: the mark as designated terms

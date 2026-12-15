@@ -4,7 +4,6 @@ public import AEC.Section1.LoewenheimSkolem
 public import AEC.Section1.Categorical
 public import AEC.Section2.SmallModel
 public import AEC.Section3.OrbitRecordBound
-public import Mathlib.SetTheory.Cardinal.Basic
 
 @[expose] public section
 

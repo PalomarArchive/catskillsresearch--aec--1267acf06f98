@@ -2,7 +2,6 @@ module
 
 public import AEC.Section5.WorkingScheme
 public import AEC.Section5.PresentationClause
-public import Mathlib.Order.WellFounded
 
 @[expose] public section
 

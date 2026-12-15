@@ -1,7 +1,6 @@
 module
 
 public import AEC.Section5.TermTemplate
-public import Mathlib.SetTheory.Cardinal.Basic
 
 @[expose] public section
 

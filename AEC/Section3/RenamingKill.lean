@@ -1,9 +1,6 @@
 module
 
 public import AEC.Section3.Elimination
-public import Mathlib.SetTheory.Cardinal.Arithmetic
-public import Mathlib.SetTheory.Cardinal.Cofinality.Ordinal
-public import Mathlib.SetTheory.Cardinal.Regular
 
 @[expose] public section
 

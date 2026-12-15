@@ -1,7 +1,6 @@
 module
 
 public import AEC.Section2.SupportTerm
-public import Mathlib.Order.Compare
 
 @[expose] public section
 

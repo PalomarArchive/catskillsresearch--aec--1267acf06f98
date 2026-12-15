@@ -3,9 +3,6 @@ module
 public import AEC.Section2.Results
 public import AEC.Section4.RankSlice
 public import AEC.Section4.PairColoringGlue
-public import Mathlib.SetTheory.Ordinal.Arithmetic
-public import Mathlib.SetTheory.Cardinal.Basic
-public import Mathlib.Data.Finset.Card
 
 /-!
 # Type-u witness packaging for Lemma 4.7

@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Order.WellFounded
-public import Mathlib.Order.Basic
 public import AEC.Section14.LiftStage
 
 /-!

@@ -1,11 +1,7 @@
 module
 
 public import AEC.Section4.NaturalDiagram
-public import Mathlib.Order.UpperLower.CompleteLattice
-public import Mathlib.Order.Prod.Lex.Basic
-public import Mathlib.Order.Sum.Order
 public import Mathlib.Order.UpperLower.Principal
-public import Mathlib.SetTheory.Cardinal.Arithmetic
 
 @[expose] public section
 

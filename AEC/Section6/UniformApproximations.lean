@@ -6,10 +6,6 @@ public import AEC.Section6.OffHitBlock
 public import AEC.Section6.ParameterOrbits
 public import AEC.Section5.PackageClauses
 public import AEC.Section5.Results
-public import Mathlib.Order.Prod.Lex.Basic
-public import Mathlib.Order.Sum.Order
-public import Mathlib.SetTheory.Cardinal.Aleph
-public import Mathlib.SetTheory.Cardinal.Cofinality.Ordinal
 
 @[expose] public section
 

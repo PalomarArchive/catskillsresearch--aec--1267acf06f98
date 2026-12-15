@@ -1,9 +1,6 @@
 module
 
 public import AEC.Section6.AverageDescent
-public import Mathlib.SetTheory.Cardinal.Pigeonhole
-public import Mathlib.SetTheory.Cardinal.Cofinality.Basic
-public import Mathlib.SetTheory.Cardinal.Cofinality.Ordinal
 
 @[expose] public section
 

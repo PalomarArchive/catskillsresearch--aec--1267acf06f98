@@ -2,7 +2,6 @@ module
 
 public import AEC.Section3.PresentationRecord
 public import AEC.Section3.OrderEqualityDiagram
-public import Mathlib.Order.Hom.Basic
 
 @[expose] public section
 

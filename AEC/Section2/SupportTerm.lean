@@ -1,6 +1,5 @@
 module
 
-public import Mathlib.Data.Finset.Basic
 public import Mathlib.Order.Fin.Basic
 
 @[expose] public section

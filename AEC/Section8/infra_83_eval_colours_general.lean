@@ -3,7 +3,6 @@ module
 public import AEC.Section8.Lemma83GeneralStages
 public import AEC.Section8.ComponentwiseIso
 public import AEC.Section8.TiedAlongGeneral
-public import Mathlib.ModelTheory.Ultraproducts
 
 /-!
 - result: Lemma 8.3 (The marked-pair template)
