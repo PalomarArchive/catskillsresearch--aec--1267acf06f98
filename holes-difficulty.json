@@ -10175,5 +10175,209 @@
   "score": 20,
   "tier": "T1",
   "tierName": "trivial"
+ },
+ "infra_14_3_st_inactive": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Inactive top: X_univ is the largest active proper vertex by Corollary 10.10 (hγbasis); transport h on that face (aec.tex 5254, as in Theorem 12.2's inactive case).",
+  "score": 45,
+  "tier": "T3",
+  "tierName": "medium"
+ },
+ "infra_14_3_st_final": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Union of a directed family of compatible partial top isomorphisms covering both tops is an onto L-isomorphism, pointed, with the face restrictions (aec.tex 5284).",
+  "score": 40,
+  "tier": "T3",
+  "tierName": "medium"
+ },
+ "infra_14_3_st_upclosed": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "κ ≤ κ_t ≤ κ by monotonicity and hmax (aec.tex 5266).",
+  "score": 10,
+  "tier": "T1",
+  "tierName": "trivial"
+ },
+ "infra_14_3_st_init_assign": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Piecewise assignment: κ_s if κ_s < κ, χ otherwise; monotone by hsmall (aec.tex 5262).",
+  "score": 15,
+  "tier": "T1",
+  "tierName": "trivial"
+ },
+ "infra_14_3_st_ext_assign": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Assignment on L' by cases on the last axis; monotone since no new label is below an old one (aec.tex 5268).",
+  "score": 20,
+  "tier": "T2",
+  "tierName": "easy"
+ },
+ "infra_14_3_st_restrict": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Conjugate h_s by the injective strong arrows using h_s[range] = range (aec.tex 5262).",
+  "score": 35,
+  "tier": "T2",
+  "tierName": "easy"
+ },
+ "infra_14_3_st_full": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Restricted h on proper faces and the stage top map, commuting by h.comm and top_face (aec.tex 5256).",
+  "score": 35,
+  "tier": "T2",
+  "tierName": "easy"
+ },
+ "infra_14_3_st_glue": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Non-uniform version of the Lemma 11.5 glue (glued); pointedness and spanning as in infra_11_5_glue_pointed (aec.tex 5268, 4372).",
+  "score": 55,
+  "tier": "T4",
+  "tierName": "hard"
+ },
+ "infra_14_3_st_layer_bdry": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Define the boundary iso on L' faces by cases castUp / withLast; commutation by factoring mixed inclusions (aec.tex 5270).",
+  "score": 40,
+  "tier": "T3",
+  "tierName": "medium"
+ },
+ "infra_14_3_st_cubes": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "infra_14_2_subcubes at the fixed partitions plus the exact pieces H ∩ P(U) and the vertex bound ≤ χ (aec.tex 5262, 5306, 5322).",
+  "score": 45,
+  "tier": "T3",
+  "tierName": "medium"
+ },
+ "infra_14_3_st_succ_cubes": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Extension part of infra_14_2_subcubes over the old cube; increment size χ from fresh ⊆ new \\ old and |new| = χ (aec.tex 5264, 5326).",
+  "score": 50,
+  "tier": "T3",
+  "tierName": "medium"
+ },
+ "infra_14_3_st_limit": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Union of strong submodels along a linear chain (directLimit), infra_14_2_su_system for the union, union of top maps (aec.tex 5272–5274).",
+  "score": 60,
+  "tier": "T4",
+  "tierName": "hard"
+ },
+ "infra_14_3_st_card_cof": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "sum ≤ #ι · sup, sup < κ since #ι < cf κ (aec.tex 5276–5280).",
+  "score": 25,
+  "tier": "T2",
+  "tierName": "easy"
+ },
+ "infra_14_3_st_card_incr": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Disjoint decomposition of a union by least index in a well-order (aec.tex 5282).",
+  "score": 30,
+  "tier": "T2",
+  "tierName": "easy"
+ },
+ "infra_14_3_st_initial": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Assembly: cubes, restriction of h, initial assignment, induction hypothesis (aec.tex 5262).",
+  "score": 45,
+  "tier": "T3",
+  "tierName": "medium"
+ },
+ "infra_14_3_st_succ": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Assembly: extension cubes, full iso of the old stage, two glued layers, L' assignment and boundary, induction hypothesis on L' (aec.tex 5264–5270).",
+  "score": 65,
+  "tier": "T4",
+  "tierName": "hard"
+ },
+ "infra_14_3_st_chain": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Transfinite recursion on i < cf κ with enumeration requests, successor and limit stages and the size checks (aec.tex 5256–5282).",
+  "score": 70,
+  "tier": "T4",
+  "tierName": "hard"
  }
 }

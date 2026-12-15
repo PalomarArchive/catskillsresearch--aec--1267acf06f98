@@ -1,6 +1,10 @@
 module
 
 public import AEC.Section14.ResultsSupport
+public import AEC.Section14.infra_14_2_partitions
+public import AEC.Section14.infra_14_3_st_inactive
+public import AEC.Section14.infra_14_3_st_final
+public import AEC.Section14.infra_14_3_st_chain
 
 /-!
 - result: Theorem 14.3 (Exact lifting at every larger cardinal)
@@ -8,6 +12,7 @@ public import AEC.Section14.ResultsSupport
 - step: Suppose κ > γ and the assertion is known at every smaller maximum.
 - excerpt: Proof. We induct on the cardinal $ κ = max_{s∈L} κ_{s}, $ proving the assertion simultaneously for all finite shapes and all assignments with that maximum. For κ = γ all pieces have size γ, so Theorem 12.2 applies at the chosen common level. Suppose κ > γ and the assertion is known at every smaller maximum.
 - note: REPAIR OF STUB DECOMPOSITION (Dec 15): `hγΔ : D.diagramBound ≤ γ` is the section's standing choice of γ (aec.tex 5188 "above all fixed point and single-model thresholds"), made in `infra_14_3_remaining`; the step applies Lemma 14.2, which needs it.
+- note: REPAIR OF STUB DECOMPOSITION (Dec 15): split into the inactive case (`infra_14_3_st_inactive`, 5254), the fixed partitions of Lemma 14.2 (`infra_14_2_partitions`), the transfinite chain of stages (`infra_14_3_st_chain`, 5256–5282, with its own stubs) and the final union (`infra_14_3_st_final`, 5284); assembly proved.
 -/
 
 @[expose] public section
@@ -48,7 +53,15 @@ theorem infra_14_3_step (K : AbstractElementaryClass.{u}) [CategoricalUnbounded 
       (_hreach : ∃ s, s ∈ L ∧ A.kappa s = κ)
       (h : PrescribedBoundaryIso K X Y), h.IsPointed PX PY →
         BoundaryExtendsToTop PX PY h := by
-  sorry
+  intro n L hL A X Y PX PY hassign hmax hreach h hpt
+  by_cases htop : Finset.univ ∈ L
+  · obtain ⟨HX, HY, hcard, hspanX, hspanY, hbasX, hbasY, hface⟩ :=
+      infra_14_2_partitions K D hD γ κ A X Y PX PY h hpt hassign htop hγ hls0 hmax hreach
+    obtain ⟨I, hI, S, hdir, hcovX, hcovY⟩ :=
+      infra_14_3_st_chain K D hD hγ hls0 hγ0 hγΔ hγbasis hκ ih hL A X Y PX PY hassign hmax hreach
+        h hpt htop HX HY hcard hspanX hspanY hbasX hbasY hface
+    exact infra_14_3_st_final I S hdir hcovX hcovY
+  · exact infra_14_3_st_inactive K D hD hγ hls0 hγ0 hγΔ hγbasis hL A X Y PX PY hassign htop h hpt
 
 end
 end AEC

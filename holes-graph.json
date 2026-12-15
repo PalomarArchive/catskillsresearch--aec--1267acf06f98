@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-15T17:39:21Z",
+ "updated": "2026-12-15T17:53:56Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 1,
+ "sorryCount": 17,
  "doneCount": 1995,
  "counts": {
-  "open": 1,
-  "blocked": 0,
-  "provisional": 16,
+  "open": 14,
+  "blocked": 3,
+  "provisional": 17,
   "done": 1995,
   "idk": 0
  },
@@ -18,9 +18,9 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 1,
-  "blocked": 0,
-  "provisional": 11,
+  "open": 14,
+  "blocked": 3,
+  "provisional": 12,
   "done": 1795,
   "idk": 0
  },
@@ -46,17 +46,17 @@
  "statusChanges": [],
  "difficultyCounts": {
   "open": {
-   "T1": 0,
-   "T2": 0,
-   "T3": 0,
-   "T4": 1,
+   "T1": 2,
+   "T2": 5,
+   "T3": 5,
+   "T4": 2,
    "T5": 0
   },
   "blocked": {
    "T1": 0,
    "T2": 0,
-   "T3": 0,
-   "T4": 0,
+   "T3": 1,
+   "T4": 2,
    "T5": 0
   },
   "idk": {
@@ -22303,24 +22303,712 @@
    "column": 68
   },
   {
+   "id": "infra_14_3_st_card_cof",
+   "label": "Theorem 14.3 (Exact lifting at every larger cardinal): Here are the cardinal calculations at proper stages",
+   "section": 14,
+   "file": "AEC/Section14/infra_14_3_st_card_cof.lean",
+   "detail": "If κ is a regular limit cardinal, there are fewer than κ earlier stages at every i < δ = κ. Regularity bounds their sizes and their union by a cardinal below κ. ... If κ is singular, at a proper stage i < δ fewer than cf(κ) earlier cardinals have been used. Their supremum is therefore below κ. Both that supremum and |i| have a common cardinal bound below κ ... Their maximum bounds the union and can be used in choosing χ.",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 14.3 (Exact lifting at every larger cardinal): Here are the cardinal calculations at proper stages",
+   "sectionTitle": "Section 14",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "column": 2,
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "sum ≤ #ι · sup, sup < κ since #ι < cf κ (aec.tex 5276–5280).",
+    "score": 25,
+    "tier": "T2",
+    "tierName": "easy"
+   }
+  },
+  {
+   "id": "infra_14_3_st_card_incr",
+   "label": "Theorem 14.3 (Exact lifting at every larger cardinal): At a limit their sizes are the same cardinal sum of the initial piece and the previously added disjoint pieces",
+   "section": 14,
+   "file": "AEC/Section14/infra_14_3_st_card_incr.lean",
+   "detail": "The variable pieces have equal sizes on the two sides and at all growing labels. This is immediate initially and at successors, where the same additional cardinal χ is used everywhere. At a limit their sizes are the same cardinal sum of the initial piece and the previously added disjoint pieces.",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 14.3 (Exact lifting at every larger cardinal): At a limit their sizes are the same cardinal sum of the initial piece and the previously added disjoint pieces",
+   "sectionTitle": "Section 14",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "column": 2,
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Disjoint decomposition of a union by least index in a well-order (aec.tex 5282).",
+    "score": 30,
+    "tier": "T2",
+    "tierName": "easy"
+   }
+  },
+  {
+   "id": "infra_14_3_st_chain",
+   "label": "Theorem 14.3 (Exact lifting at every larger cardinal): Let δ = cf(κ). We construct continuous chains of subsystems and compatible full system isomorphisms",
+   "section": 14,
+   "file": "AEC/Section14/infra_14_3_st_chain.lean",
+   "detail": "Let δ = cf(κ). Choose an increasing sequence $ (α_{i}: i < $ δ) of ordinals below κ, cofinal in κ, and fix enumerations of every growing vertex on each side by κ. We construct continuous chains of subsystems ... and compatible full system isomorphisms $ f_{i}: U_{i^{−}} ≃ U_{i^{+}}. $",
+   "path": "main",
+   "status": "blocked",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 14.3 (Exact lifting at every larger cardinal): Let δ = cf(κ). We construct continuous chains of subsystems and compatible full system isomorphisms",
+   "sectionTitle": "Section 14",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_14_3_st_card_cof",
+    "infra_14_3_st_card_incr",
+    "infra_14_3_st_initial",
+    "infra_14_3_st_limit",
+    "infra_14_3_st_succ"
+   ],
+   "blockers": [
+    "infra_14_3_st_card_cof",
+    "infra_14_3_st_card_incr",
+    "infra_14_3_st_initial",
+    "infra_14_3_st_limit",
+    "infra_14_3_st_succ"
+   ],
+   "column": 3,
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Transfinite recursion on i < cf κ with enumeration requests, successor and limit stages and the size checks (aec.tex 5256–5282).",
+    "score": 70,
+    "tier": "T4",
+    "tierName": "hard"
+   }
+  },
+  {
+   "id": "infra_14_3_st_cubes",
+   "label": "Theorem 14.3 (Exact lifting at every larger cardinal): Apply Lemma 14.2 on both sides",
+   "section": 14,
+   "file": "AEC/Section14/infra_14_3_st_cubes.lean",
+   "detail": "For the initial stage, choose χ < κ bounding γ, the retained pieces, and the sizes of the requested initial enumeration segments. Apply Lemma 14.2 on both sides.",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 14.3 (Exact lifting at every larger cardinal): Apply Lemma 14.2 on both sides",
+   "sectionTitle": "Section 14",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "column": 1,
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "infra_14_2_subcubes at the fixed partitions plus the exact pieces H ∩ P(U) and the vertex bound ≤ χ (aec.tex 5262, 5306, 5322).",
+    "score": 45,
+    "tier": "T3",
+    "tierName": "medium"
+   }
+  },
+  {
+   "id": "infra_14_3_st_ext_assign",
+   "label": "Theorem 14.3 (Exact lifting at every larger cardinal): The cardinal assignment on L' is monotone",
+   "section": 14,
+   "file": "AEC/Section14/infra_14_3_st_ext_assign.lean",
+   "detail": "The old pieces have their previous cardinalities and the additional pieces all have cardinality χ. ... The cardinal assignment on L' is monotone. Comparisons among old labels use the old monotonicity, comparisons among new labels use equality to χ, and an old label below a new one has size at most χ by its choice. No new label is contained in an old one. All assigned cardinals are at least γ and the maximum is still strictly below κ.",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 14.3 (Exact lifting at every larger cardinal): The cardinal assignment on L' is monotone",
+   "sectionTitle": "Section 14",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "column": 1,
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Assignment on L' by cases on the last axis; monotone since no new label is below an old one (aec.tex 5268).",
+    "score": 20,
+    "tier": "T2",
+    "tierName": "easy"
+   }
+  },
+  {
+   "id": "infra_14_3_st_final",
+   "label": "Theorem 14.3 (Exact lifting at every larger cardinal): Finally take the unions over i < δ",
+   "section": 14,
+   "file": "AEC/Section14/infra_14_3_st_final.lean",
+   "detail": "Finally take the unions over i < δ. The requested enumeration segments are cofinal, so these unions are the two original systems. The union of the $ f_{i} $ is an onto isomorphism of the tops with every prescribed restriction.",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 14.3 (Exact lifting at every larger cardinal): Finally take the unions over i < δ",
+   "sectionTitle": "Section 14",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "column": 1,
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Union of a directed family of compatible partial top isomorphisms covering both tops is an onto L-isomorphism, pointed, with the face restrictions (aec.tex 5284).",
+    "score": 40,
+    "tier": "T3",
+    "tierName": "medium"
+   }
+  },
+  {
+   "id": "infra_14_3_st_full",
+   "label": "Theorem 14.3 (Exact lifting at every larger cardinal): compatible full system isomorphisms f_i; every proper-face restriction of f_i is the given h_t",
+   "section": 14,
+   "file": "AEC/Section14/infra_14_3_st_full.lean",
+   "detail": "and compatible full system isomorphisms $ f_{i}: U_{i^{−}} ≃ U_{i^{+}}. $ Every proper-face restriction of $ f_{i} $ is the given $ h_{t} $ on that subface.",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 14.3 (Exact lifting at every larger cardinal): compatible full system isomorphisms f_i; every proper-face restriction of f_i is the given h_t",
+   "sectionTitle": "Section 14",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "column": 1,
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Restricted h on proper faces and the stage top map, commuting by h.comm and top_face (aec.tex 5256).",
+    "score": 35,
+    "tier": "T2",
+    "tierName": "easy"
+   }
+  },
+  {
+   "id": "infra_14_3_st_glue",
+   "label": "Theorem 14.3 (Exact lifting at every larger cardinal): Add a new last axis k. Regard U_i± → U_{i+1}± as the two layers of systems with active labels L'",
+   "section": 14,
+   "file": "AEC/Section14/infra_14_3_st_glue.lean",
+   "detail": "Add a new last axis k. Regard $ U_{i^{±}} → U_{i+1^{±}} $ as the two layers of systems with active labels L' = L ∪ {s ∪ {k}: s ∈ Q}. The old pieces have their previous cardinalities and the additional pieces all have cardinality χ. These are valid decompositions: the old and added coordinate sets are disjoint subsets of the fixed global basis, and their unions span the new vertices.",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 14.3 (Exact lifting at every larger cardinal): Add a new last axis k. Regard U_i± → U_{i+1}± as the two layers of systems with active labels L'",
+   "sectionTitle": "Section 14",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "column": 1,
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Non-uniform version of the Lemma 11.5 glue (glued); pointedness and spanning as in infra_11_5_glue_pointed (aec.tex 5268, 4372).",
+    "score": 55,
+    "tier": "T4",
+    "tierName": "hard"
+   }
+  },
+  {
+   "id": "infra_14_3_st_inactive",
+   "label": "Theorem 14.3 (Exact lifting at every larger cardinal): As before, an inactive top equals a proper active vertex and its prescribed map already gives the conclusion",
+   "section": 14,
+   "file": "AEC/Section14/infra_14_3_st_inactive.lean",
+   "detail": "As before, an inactive top equals a proper active vertex and its prescribed map already gives the conclusion. Assume the top is active.",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 14.3 (Exact lifting at every larger cardinal): As before, an inactive top equals a proper active vertex and its prescribed map already gives the conclusion",
+   "sectionTitle": "Section 14",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "column": 1,
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Inactive top: X_univ is the largest active proper vertex by Corollary 10.10 (hγbasis); transport h on that face (aec.tex 5254, as in Theorem 12.2's inactive case).",
+    "score": 45,
+    "tier": "T3",
+    "tierName": "medium"
+   }
+  },
+  {
+   "id": "infra_14_3_st_init_assign",
+   "label": "Theorem 14.3 (Exact lifting at every larger cardinal): This gives systems with the same piece sizes and maximum below κ",
+   "section": 14,
+   "file": "AEC/Section14/infra_14_3_st_init_assign.lean",
+   "detail": "For the initial stage, choose χ < κ bounding γ, the retained pieces, and the sizes of the requested initial enumeration segments. Apply Lemma 14.2 on both sides. This gives systems with the same piece sizes and maximum below κ, whose proper-face maps are the restrictions of the given prescription.",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 14.3 (Exact lifting at every larger cardinal): This gives systems with the same piece sizes and maximum below κ",
+   "sectionTitle": "Section 14",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "column": 1,
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Piecewise assignment: κ_s if κ_s < κ, χ otherwise; monotone by hsmall (aec.tex 5262).",
+    "score": 15,
+    "tier": "T1",
+    "tierName": "trivial"
+   }
+  },
+  {
+   "id": "infra_14_3_st_initial",
+   "label": "Theorem 14.3 (Exact lifting at every larger cardinal): The induction hypothesis at that maximum supplies f_0",
+   "section": 14,
+   "file": "AEC/Section14/infra_14_3_st_initial.lean",
+   "detail": "For the initial stage, choose χ < κ bounding γ, the retained pieces, and the sizes of the requested initial enumeration segments. Apply Lemma 14.2 on both sides. This gives systems with the same piece sizes and maximum below κ, whose proper-face maps are the restrictions of the given prescription. The induction hypothesis at that maximum supplies $ f_{0}. $",
+   "path": "main",
+   "status": "blocked",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 14.3 (Exact lifting at every larger cardinal): The induction hypothesis at that maximum supplies f_0",
+   "sectionTitle": "Section 14",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_14_3_st_cubes",
+    "infra_14_3_st_init_assign",
+    "infra_14_3_st_restrict"
+   ],
+   "blockers": [
+    "infra_14_3_st_cubes",
+    "infra_14_3_st_init_assign",
+    "infra_14_3_st_restrict"
+   ],
+   "column": 2,
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Assembly: cubes, restriction of h, initial assignment, induction hypothesis (aec.tex 5262).",
+    "score": 45,
+    "tier": "T3",
+    "tierName": "medium"
+   }
+  },
+  {
+   "id": "infra_14_3_st_layer_bdry",
+   "label": "Theorem 14.3 (Exact lifting at every larger cardinal): Prescribe the boundary maps of these enlarged shapes by f_i on the entire old cube and by the given h_t on every enlarged proper face of the new cube",
+   "section": 14,
+   "file": "AEC/Section14/infra_14_3_st_layer_bdry.lean",
+   "detail": "Prescribe the boundary maps of these enlarged shapes by $ f_{i} $ on the entire old cube and by the given $ h_{t} $ on every enlarged proper face of the new cube. They commute on all indicated subfaces: on an old proper face the two prescriptions already agree by the invariant for $ f_{i}. $",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 14.3 (Exact lifting at every larger cardinal): Prescribe the boundary maps of these enlarged shapes by f_i on the entire old cube and by the given h_t on every enlarged proper face of the new cube",
+   "sectionTitle": "Section 14",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "column": 1,
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Define the boundary iso on L' faces by cases castUp / withLast; commutation by factoring mixed inclusions (aec.tex 5270).",
+    "score": 40,
+    "tier": "T3",
+    "tierName": "medium"
+   }
+  },
+  {
+   "id": "infra_14_3_st_limit",
+   "label": "Theorem 14.3 (Exact lifting at every larger cardinal): At a nonzero limit i < δ, take componentwise unions, and put f_i = ⋃_{j<i} f_j",
+   "section": 14,
+   "file": "AEC/Section14/infra_14_3_st_limit.lean",
+   "detail": "At a nonzero limit i < δ, take componentwise unions, and put $ f_{i} = ⋃_{j<i} f_{j}. $ The maps are coherent, so $ f_{i} $ is an onto isomorphism between these unions with its required face restrictions. The component unions are strong submodels of the actual ambient vertices by the AEC common-upper-bound axiom. Union pieces are still independent by finite character. Every point in a union vertex occurs at some stage and has a finite support in that stage's selected pieces, so the union pieces span.",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 14.3 (Exact lifting at every larger cardinal): At a nonzero limit i < δ, take componentwise unions, and put f_i = ⋃_{j<i} f_j",
+   "sectionTitle": "Section 14",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "column": 2,
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Union of strong submodels along a linear chain (directLimit), infra_14_2_su_system for the union, union of top maps (aec.tex 5272–5274).",
+    "score": 60,
+    "tier": "T4",
+    "tierName": "hard"
+   }
+  },
+  {
+   "id": "infra_14_3_st_restrict",
+   "label": "Theorem 14.3 (Exact lifting at every larger cardinal): whose proper-face maps are the restrictions of the given prescription",
+   "section": 14,
+   "file": "AEC/Section14/infra_14_3_st_restrict.lean",
+   "detail": "Apply Lemma 14.2 on both sides. This gives systems with the same piece sizes and maximum below κ, whose proper-face maps are the restrictions of the given prescription.",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 14.3 (Exact lifting at every larger cardinal): whose proper-face maps are the restrictions of the given prescription",
+   "sectionTitle": "Section 14",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "column": 1,
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Conjugate h_s by the injective strong arrows using h_s[range] = range (aec.tex 5262).",
+    "score": 35,
+    "tier": "T2",
+    "tierName": "easy"
+   }
+  },
+  {
+   "id": "infra_14_3_st_succ",
+   "label": "Theorem 14.3 (Exact lifting at every larger cardinal): Suppose U_i± and f_i are given",
+   "section": 14,
+   "file": "AEC/Section14/infra_14_3_st_succ.lean",
+   "detail": "Suppose $ U_{i^{±}} $ and $ f_{i} $ are given. Choose a cardinal χ < κ which bounds γ, all retained piece sizes, all old vertex sizes, and the next requested enumeration segments. ... Apply the extension part of Lemma 14.2. ... Add a new last axis k. ... The cardinal induction hypothesis applies to this shape as well, since it is simultaneous in the number of axes and its maximum decreased. It yields an isomorphism of the new tops extending $ f_{i} $ and all the enlarged proper-face maps. This is the required $ f_{i+1}. $",
+   "path": "main",
+   "status": "blocked",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 14.3 (Exact lifting at every larger cardinal): Suppose U_i± and f_i are given",
+   "sectionTitle": "Section 14",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_14_3_st_ext_assign",
+    "infra_14_3_st_full",
+    "infra_14_3_st_glue",
+    "infra_14_3_st_layer_bdry",
+    "infra_14_3_st_restrict",
+    "infra_14_3_st_succ_cubes",
+    "infra_14_3_st_upclosed"
+   ],
+   "blockers": [
+    "infra_14_3_st_ext_assign",
+    "infra_14_3_st_full",
+    "infra_14_3_st_glue",
+    "infra_14_3_st_layer_bdry",
+    "infra_14_3_st_restrict",
+    "infra_14_3_st_succ_cubes",
+    "infra_14_3_st_upclosed"
+   ],
+   "column": 2,
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Assembly: extension cubes, full iso of the old stage, two glued layers, L' assignment and boundary, induction hypothesis on L' (aec.tex 5264–5270).",
+    "score": 65,
+    "tier": "T4",
+    "tierName": "hard"
+   }
+  },
+  {
+   "id": "infra_14_3_st_succ_cubes",
+   "label": "Theorem 14.3 (Exact lifting at every larger cardinal): Apply the extension part of Lemma 14.2",
+   "section": 14,
+   "file": "AEC/Section14/infra_14_3_st_succ_cubes.lean",
+   "detail": "Apply the extension part of Lemma 14.2. It produces $ U_{i+1^{±}} $ containing the old systems and the requested segments, with exactly χ new independent coordinates at every label in Q = {s ∈ L: $ κ_{s} = $ κ}, and none at the other labels.",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 14.3 (Exact lifting at every larger cardinal): Apply the extension part of Lemma 14.2",
+   "sectionTitle": "Section 14",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "column": 1,
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Extension part of infra_14_2_subcubes over the old cube; increment size χ from fresh ⊆ new \\ old and |new| = χ (aec.tex 5264, 5326).",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+   }
+  },
+  {
+   "id": "infra_14_3_st_upclosed",
+   "label": "Theorem 14.3 (Exact lifting at every larger cardinal): The set Q is upward closed",
+   "section": 14,
+   "file": "AEC/Section14/infra_14_3_st_upclosed.lean",
+   "detail": "The set Q is upward closed: if s ∈ Q and s ⊆ t ∈ L, then $ κ ≤ κ_{t} ≤ $ κ, so t ∈ Q.",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 14.3 (Exact lifting at every larger cardinal): The set Q is upward closed",
+   "sectionTitle": "Section 14",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "column": 1,
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "κ ≤ κ_t ≤ κ by monotonicity and hmax (aec.tex 5266).",
+    "score": 10,
+    "tier": "T1",
+    "tierName": "trivial"
+   }
+  },
+  {
    "id": "infra_14_3_step",
    "label": "Thm 14.3 cardinal step",
    "section": 14,
    "file": "AEC/Section14/infra_14_3_step.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "Above the uniform level, a chain of subcubes and one extra axis lift the boundary isomorphism at the next maximum.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Above the uniform level, a chain of subcubes and one extra axis lift the boundary isomorphism at the next maximum.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Thm 14.3 cardinal step",
    "sectionTitle": "Section 14",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_14_3_st_chain",
+    "infra_14_3_st_final",
+    "infra_14_3_st_inactive"
+   ],
    "declKind": "theorem",
    "deps": [
+    "infra_14_3_st_chain",
+    "infra_14_3_st_final",
+    "infra_14_3_st_inactive",
     "theorem_12_2"
    ],
    "idk": false,
@@ -78214,6 +78902,96 @@
    "kind": "hard"
   },
   {
+   "from": "infra_14_3_st_card_cof",
+   "to": "infra_14_3_st_chain",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_14_3_st_card_incr",
+   "to": "infra_14_3_st_chain",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_14_3_st_chain",
+   "to": "infra_14_3_step",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_14_3_st_limit",
+   "to": "infra_14_3_st_chain",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_14_3_st_succ",
+   "to": "infra_14_3_st_chain",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_14_3_st_initial",
+   "to": "infra_14_3_st_chain",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_14_3_st_cubes",
+   "to": "infra_14_3_st_initial",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_14_3_st_ext_assign",
+   "to": "infra_14_3_st_succ",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_14_3_st_final",
+   "to": "infra_14_3_step",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_14_3_st_full",
+   "to": "infra_14_3_st_succ",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_14_3_st_glue",
+   "to": "infra_14_3_st_succ",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_14_3_st_inactive",
+   "to": "infra_14_3_step",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_14_3_st_init_assign",
+   "to": "infra_14_3_st_initial",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_14_3_st_restrict",
+   "to": "infra_14_3_st_initial",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_14_3_st_layer_bdry",
+   "to": "infra_14_3_st_succ",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_14_3_st_restrict",
+   "to": "infra_14_3_st_succ",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_14_3_st_succ_cubes",
+   "to": "infra_14_3_st_succ",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_14_3_st_upclosed",
+   "to": "infra_14_3_st_succ",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -78404,7 +79182,17 @@
   }
  ],
  "frontier": [
-  "infra_14_3_step"
+  "infra_14_3_st_cubes",
+  "infra_14_3_st_ext_assign",
+  "infra_14_3_st_final",
+  "infra_14_3_st_full",
+  "infra_14_3_st_glue",
+  "infra_14_3_st_inactive",
+  "infra_14_3_st_init_assign",
+  "infra_14_3_st_layer_bdry",
+  "infra_14_3_st_restrict",
+  "infra_14_3_st_succ_cubes",
+  "infra_14_3_st_upclosed"
  ],
- "columnCount": 1
+ "columnCount": 3
 }

@@ -2613,6 +2613,107 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_14_3_st_card_cof": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_14_3_st_card_incr": [
+   "propext",
+   "sorryAx",
+   "Quot.sound"
+  ],
+  "infra_14_3_st_chain": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_14_3_st_cubes": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_14_3_st_ext_assign": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_14_3_st_final": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_14_3_st_full": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_14_3_st_glue": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_14_3_st_inactive": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_14_3_st_init_assign": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_14_3_st_initial": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_14_3_st_layer_bdry": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_14_3_st_limit": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_14_3_st_restrict": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_14_3_st_succ": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_14_3_st_succ_cubes": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_14_3_st_upclosed": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_14_3_step": [
    "propext",
    "sorryAx",
@@ -8447,7 +8548,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T17:39:20Z",
+ "generated": "2026-12-15T17:52:46Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",
@@ -8971,6 +9072,23 @@
   "infra_14_3_assemble": "theorem",
   "infra_14_3_base": "theorem",
   "infra_14_3_remaining": "theorem",
+  "infra_14_3_st_card_cof": "theorem",
+  "infra_14_3_st_card_incr": "theorem",
+  "infra_14_3_st_chain": "theorem",
+  "infra_14_3_st_cubes": "theorem",
+  "infra_14_3_st_ext_assign": "theorem",
+  "infra_14_3_st_final": "theorem",
+  "infra_14_3_st_full": "theorem",
+  "infra_14_3_st_glue": "theorem",
+  "infra_14_3_st_inactive": "theorem",
+  "infra_14_3_st_init_assign": "theorem",
+  "infra_14_3_st_initial": "theorem",
+  "infra_14_3_st_layer_bdry": "theorem",
+  "infra_14_3_st_limit": "theorem",
+  "infra_14_3_st_restrict": "theorem",
+  "infra_14_3_st_succ": "theorem",
+  "infra_14_3_st_succ_cubes": "theorem",
+  "infra_14_3_st_upclosed": "theorem",
   "infra_14_3_step": "theorem",
   "infra_14_4_assemble": "theorem",
   "infra_14_4_basis": "theorem",

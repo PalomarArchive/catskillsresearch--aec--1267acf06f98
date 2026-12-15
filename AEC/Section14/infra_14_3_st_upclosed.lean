@@ -1,0 +1,31 @@
+module
+
+public import AEC.Section14.LiftStage
+
+/-!
+- result: Theorem 14.3 (Exact lifting at every larger cardinal)
+- source: AEC/Section14/text.md:80
+- step: The set Q is upward closed.
+- excerpt: The set Q is upward closed: if s ∈ Q and s ⊆ t ∈ L, then $ κ ≤ κ_{t} ≤ $ κ, so t ∈ Q.
+
+Q = {s ∈ L : κ_s = κ} is upward closed in L (aec.tex 5266).
+-/
+
+@[expose] public section
+
+namespace AEC
+section
+
+universe u
+
+set_option linter.unusedVariables false
+
+open FirstOrder Cardinal
+
+theorem infra_14_3_st_upclosed {n : ℕ} {L : Set (Finset (Fin n))} {γ κ : Cardinal.{u}}
+    (A : CardinalAssignment n L γ) (hmax : ∀ s, s ∈ L → A.kappa s ≤ κ) :
+    UpwardClosed L {s | s ∈ L ∧ A.kappa s = κ} := by
+  sorry
+
+end
+end AEC

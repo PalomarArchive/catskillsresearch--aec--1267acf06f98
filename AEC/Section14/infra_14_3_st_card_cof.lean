@@ -1,0 +1,31 @@
+module
+
+public import AEC.Section14.LiftStage
+
+/-!
+- result: Theorem 14.3 (Exact lifting at every larger cardinal)
+- source: AEC/Section14/text.md:96
+- step: Here are the cardinal calculations at proper stages.
+- excerpt: If κ is a regular limit cardinal, there are fewer than κ earlier stages at every i < δ = κ. Regularity bounds their sizes and their union by a cardinal below κ. ... If κ is singular, at a proper stage i < δ fewer than cf(κ) earlier cardinals have been used. Their supremum is therefore below κ. Both that supremum and |i| have a common cardinal bound below κ ... Their maximum bounds the union and can be used in choosing χ.
+
+The cardinal calculation behind the three cases (successor, regular limit, singular) of aec.tex 5276–5280: fewer than cf(κ) cardinals below κ have sum below κ. INTERPRETATION (Dec 15): the paper's case split is the case analysis of this single bound; the successor case ("Every proper stage index has cardinality at most τ") is the instance cf(τ⁺) = τ⁺.
+-/
+
+@[expose] public section
+
+namespace AEC
+section
+
+universe u
+
+set_option linter.unusedVariables false
+
+open FirstOrder Cardinal
+
+theorem infra_14_3_st_card_cof {κ : Cardinal.{u}} (hκ : ℵ₀ ≤ κ) {ι : Type u}
+    (hι : #ι < κ.ord.cof) (a : ι → Cardinal.{u}) (ha : ∀ i, a i < κ) :
+    Cardinal.sum a < κ := by
+  sorry
+
+end
+end AEC
