@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T18:53:10Z",
+ "updated": "2026-12-15T18:54:41Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 9,
- "doneCount": 2015,
+ "sorryCount": 8,
+ "doneCount": 2016,
  "counts": {
-  "open": 6,
+  "open": 5,
   "blocked": 3,
   "provisional": 18,
-  "done": 2015,
+  "done": 2016,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 6,
+  "open": 5,
   "blocked": 3,
   "provisional": 13,
-  "done": 1815,
+  "done": 1816,
   "idk": 0
  },
  "legend": {
@@ -43,12 +43,18 @@
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed.",
   "Open tasks require a manually reviewed startStep and satisfied hard predecessors; difficulty scores only help choose among open tasks."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_14_3_st_ch_cofinal",
+   "from": "open",
+   "to": "done"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
    "T2": 2,
-   "T3": 4,
+   "T3": 3,
    "T4": 0,
    "T5": 0
   },
@@ -22421,17 +22427,16 @@
    "file": "AEC/Section14/infra_14_3_st_ch_cofinal.lean",
    "detail": "Let δ = cf(κ). Choose an increasing sequence $ (α_{i}: i < $ δ) of ordinals below κ, cofinal in κ",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 14.3 (Exact lifting at every larger cardinal): Let δ = cf(κ). Choose an increasing sequence (α_i : i < δ) of ordinals below κ, cofinal in κ",
    "sectionTitle": "Section 14",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -22766,7 +22771,6 @@
     "infra_14_3_st_succ"
    ],
    "blockers": [
-    "infra_14_3_st_ch_cofinal",
     "infra_14_3_st_ch_cover",
     "infra_14_3_st_ch_init",
     "infra_14_3_st_ch_limit",
@@ -79746,7 +79750,6 @@
  ],
  "frontier": [
   "infra_14_3_st_ch_bound",
-  "infra_14_3_st_ch_cofinal",
   "infra_14_3_st_ch_cover",
   "infra_14_3_st_ch_rec",
   "infra_14_3_st_ch_reqsize",
