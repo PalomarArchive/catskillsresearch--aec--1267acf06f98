@@ -52,7 +52,7 @@ def Lemma125Conclusion (K : AbstractElementaryClass.{u}) (E : OrderPresentation 
       #(TiledOrder J₀ H) = μ →
       ∀ {Istar : Type u} [LinearOrder Istar] [Nonempty Istar] (incl : TiledOrder J₀ H ↪o Istar)
         {α β : Type u} (σ τ : Cardinal.{u}) (hσ : #α ≤ σ) (hτ : #β ≤ τ),
-        σ < μ → τ < μ → #J₀ < μ → g σ τ < μ →
+        aleph0 ≤ σ → σ < μ → τ < μ → #J₀ < μ → g σ τ < μ →
       ∀ (t s : α → SupportTerm E.lab E.arity Istar)
         (c : β → SupportTerm E.lab E.arity (TiledOrder J₀ H)),
       (∀ (ι : Type u)
@@ -65,7 +65,7 @@ def Lemma125Conclusion (K : AbstractElementaryClass.{u}) (E : OrderPresentation 
             (fun i => SupportTerm.along (((OrderEmbedding.subtype _).trans incl : _ ↪o Istar)) (q i).2))) →
       ∀ (κ : Cardinal.{u}) (ι : Type u)
         (q : ι → Σ A : 𝒜, SupportTerm E.lab E.arity ↥(TiledOrder.part (J₀ := J₀) (H := H) A.1))
-        (hquery : #((α ⊕ β) ⊕ ι) ≤ σ + τ + κ),
+        (hquery : #((α ⊕ β) ⊕ ι) ≤ σ + τ + κ), κ < μ →
         SameNaturalDiagram K E D (σ + τ + κ) hquery
           (Sum.elim (Sum.elim t (fun b => SupportTerm.along incl (c b)))
             (fun i => SupportTerm.along (((OrderEmbedding.subtype _).trans incl : _ ↪o Istar)) (q i).2))

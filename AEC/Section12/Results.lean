@@ -121,20 +121,22 @@ theorem lemma_12_5 (K : AbstractElementaryClass.{u}) (E : OrderPresentation K)
   infra_12_5_assemble K E D
 theorem infra_12_6_assemble (K : AbstractElementaryClass.{u}) (E : OrderPresentation K)
     (D : StableDiagram K) :
-    ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
+    ∀ g : Cardinal.{u} → Cardinal.{u} → Cardinal.{u}, ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
       ∀ μ ∈ T, ∀ {J Jstar : Type u} [LinearOrder J] [LinearOrder Jstar]
         [Nonempty J] [Nonempty Jstar] (incl : J ↪o Jstar) (V : Set J),
         #J = μ → V.OrdConnected → #V = μ →
+        ∀ {B : Type u} (q0 : B → SupportTerm E.lab E.arity J), (∀ b a, (q0 b).pos a ∉ V) →
+        LayoutTestingBound K E D q0 μ g →
         ∀ {α : Type u} (σ : Cardinal.{u}), #α ≤ σ → σ < μ →
         ∀ (zStar : α → SupportTerm E.lab E.arity Jstar) (old : Set α),
           (∀ i ∈ old, ∃ t : SupportTerm E.lab E.arity J, (∀ a, t.pos a ∉ V) ∧
             zStar i = SupportTerm.along incl t) →
           ∃ z : α → SupportTerm E.lab E.arity J,
             (∀ i ∈ old, zStar i = SupportTerm.along incl (z i)) ∧
-            ∀ {ι : Type u} (q : ι → SupportTerm E.lab E.arity J), (∀ k a, (q k).pos a ∉ V) →
-              ∀ (κ : Cardinal.{u}) (hq : #(α ⊕ ι) ≤ κ), κ < μ →
+            ∀ {ι : Type u} (q : ι → B) (κ : Cardinal.{u}) (hq : #(α ⊕ ι) ≤ κ), aleph0 ≤ κ → κ < μ →
                 SameNaturalDiagram K E D κ hq
-                  (Sum.elim z q) (Sum.elim zStar (fun k => SupportTerm.along incl (q k))) := by
+                  (Sum.elim z (fun k => q0 (q k)))
+                  (Sum.elim zStar (fun k => SupportTerm.along incl (q0 (q k)))) := by
   exact infra_12_6_remaining K E D
 /-- **Lemma 12.6** (Realization using an unoccupied strip). Let `E(J)` be a pointed presentation
 of cardinality `μ` at a sufficiently closed uniform level, `V ⊆ J` a convex substrip of
@@ -143,27 +145,33 @@ bounded tuple `z*` of `E(J*)`, `J ⊆ J*`, has a placed comparison over `B`, a t
 has the same comparison over every bounded list from `B`, retaining specified old entries whose
 representations avoid `V`.
 
-**Statement (restated, honest form, open):** the unoccupied convex strip `V` (`OrdConnected`,
+**Statement (restated Dec 15 to the quoted text, INTERPRETATION):** the parameters are a permitted
+layout `B` with chosen representations `q0` avoiding `V`, entering through its testing bound
+(`LayoutTestingBound`, aec.tex 4750; the level class depends on the bound, "sufficiently closed"), and
+the conclusion is over every bounded list from `B` at infinite bounds, not over every list avoiding `V`
+(no testing bound covers arbitrary lists over a non-well-ordered J minus V). Earlier form: the unoccupied convex strip `V` (`OrdConnected`,
 `#V = #J = μ`, `μ` in an eligible subclass `T` of levels, aec.tex 2773) is restored; the conclusion is the
 comparison over every bounded list `q` of terms with positions in `J \ V` (the layout `B`); old
 entries must have representations avoiding `V`. The former statement had no strip (false:
 `AEC.Audit.lemma_12_6_false`, `J` a point). The pointedness of `E` is not represented. -/
 theorem lemma_12_6 (K : AbstractElementaryClass.{u}) (E : OrderPresentation K)
     (D : StableDiagram K) :
-    ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
+    ∀ g : Cardinal.{u} → Cardinal.{u} → Cardinal.{u}, ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
       ∀ μ ∈ T, ∀ {J Jstar : Type u} [LinearOrder J] [LinearOrder Jstar]
         [Nonempty J] [Nonempty Jstar] (incl : J ↪o Jstar) (V : Set J),
         #J = μ → V.OrdConnected → #V = μ →
+        ∀ {B : Type u} (q0 : B → SupportTerm E.lab E.arity J), (∀ b a, (q0 b).pos a ∉ V) →
+        LayoutTestingBound K E D q0 μ g →
         ∀ {α : Type u} (σ : Cardinal.{u}), #α ≤ σ → σ < μ →
         ∀ (zStar : α → SupportTerm E.lab E.arity Jstar) (old : Set α),
           (∀ i ∈ old, ∃ t : SupportTerm E.lab E.arity J, (∀ a, t.pos a ∉ V) ∧
             zStar i = SupportTerm.along incl t) →
           ∃ z : α → SupportTerm E.lab E.arity J,
             (∀ i ∈ old, zStar i = SupportTerm.along incl (z i)) ∧
-            ∀ {ι : Type u} (q : ι → SupportTerm E.lab E.arity J), (∀ k a, (q k).pos a ∉ V) →
-              ∀ (κ : Cardinal.{u}) (hq : #(α ⊕ ι) ≤ κ), κ < μ →
+            ∀ {ι : Type u} (q : ι → B) (κ : Cardinal.{u}) (hq : #(α ⊕ ι) ≤ κ), aleph0 ≤ κ → κ < μ →
                 SameNaturalDiagram K E D κ hq
-                  (Sum.elim z q) (Sum.elim zStar (fun k => SupportTerm.along incl (q k))) :=
+                  (Sum.elim z (fun k => q0 (q k)))
+                  (Sum.elim zStar (fun k => SupportTerm.along incl (q0 (q k)))) :=
   infra_12_6_assemble K E D
 
 end

@@ -1,12 +1,14 @@
 module
 
 public import AEC.Section12.ResultsSupport
+public import AEC.Section12.LayoutTestingBound
 
 /-!
 - result: Lemma 12.6 (Realization using an unoccupied strip)
 - source: AEC/Section12/text.md:94
 - step: Let E(J) be a pointed K-presentation of cardinality µ at a sufficiently closed uniform level.
 - excerpt: Let E(J) be a pointed K-presentation of cardinality µ at a sufficiently closed uniform level. Let V ⊆ J be a convex substrip of cardinality µ. Let B ⊆ E(J) be a permitted parameter layout, with chosen representations of all its entries using positions in J \ V. Include the fixed point data among these represented parameters.
+- note: INTERPRETATION (Dec 15): restated to the quoted text (aec.tex 4832): the parameters are a permitted layout B with chosen representations q0 in J minus V, entering through its testing bound (LayoutTestingBound, aec.tex 4750, 4756 "Choose a bounded test cardinal χ < µ at least the tuple length and the testing bound for this permitted layout", 4766 "its testing bound gives equality on every bounded test"); the level class may depend on that bound; the conclusion is over every bounded list from B at infinite bounds. The former form quantified over every list of terms avoiding V, which no testing bound covers when J minus V is not well-ordered. Pointedness of E(J) is not represented: the proof uses the point only as one more fixed parameter of B (4756 "S ... containing the supports of the fixed old entries and the point"), and in Theorem 12.2 the point data lie in the boundary layout.
 -/
 
 @[expose] public section
@@ -22,20 +24,22 @@ open FirstOrder Cardinal
 
 theorem infra_12_6_above (K : AbstractElementaryClass.{u}) (E : OrderPresentation K)
     (D : StableDiagram K) :
-    ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
+    ∀ g : Cardinal.{u} → Cardinal.{u} → Cardinal.{u}, ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
       ∀ μ ∈ T, ∀ {J Jstar : Type u} [LinearOrder J] [LinearOrder Jstar]
         [Nonempty J] [Nonempty Jstar] (incl : J ↪o Jstar) (V : Set J),
         #J = μ → V.OrdConnected → #V = μ →
+        ∀ {B : Type u} (q0 : B → SupportTerm E.lab E.arity J), (∀ b a, (q0 b).pos a ∉ V) →
+        LayoutTestingBound K E D q0 μ g →
         ∀ {α : Type u} (σ : Cardinal.{u}), #α ≤ σ → σ < μ →
         ∀ (zStar : α → SupportTerm E.lab E.arity Jstar) (old : Set α),
           (∀ i ∈ old, ∃ t : SupportTerm E.lab E.arity J, (∀ a, t.pos a ∉ V) ∧
             zStar i = SupportTerm.along incl t) →
           ∃ z : α → SupportTerm E.lab E.arity J,
             (∀ i ∈ old, zStar i = SupportTerm.along incl (z i)) ∧
-            ∀ {ι : Type u} (q : ι → SupportTerm E.lab E.arity J), (∀ k a, (q k).pos a ∉ V) →
-              ∀ (κ : Cardinal.{u}) (hq : #(α ⊕ ι) ≤ κ), κ < μ →
+            ∀ {ι : Type u} (q : ι → B) (κ : Cardinal.{u}) (hq : #(α ⊕ ι) ≤ κ), aleph0 ≤ κ → κ < μ →
                 SameNaturalDiagram K E D κ hq
-                  (Sum.elim z q) (Sum.elim zStar (fun k => SupportTerm.along incl (q k))) := by
+                  (Sum.elim z (fun k => q0 (q k)))
+                  (Sum.elim zStar (fun k => SupportTerm.along incl (q0 (q k)))) := by
   sorry
 
 end
