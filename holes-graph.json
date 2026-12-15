@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T16:14:36Z",
+ "updated": "2026-12-15T16:15:35Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 5,
- "doneCount": 1948,
+ "sorryCount": 4,
+ "doneCount": 1949,
  "counts": {
-  "open": 3,
+  "open": 2,
   "blocked": 2,
   "provisional": 35,
-  "done": 1948,
+  "done": 1949,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 3,
+  "open": 2,
   "blocked": 2,
   "provisional": 26,
-  "done": 1752,
+  "done": 1753,
   "idk": 0
  },
  "legend": {
@@ -45,7 +45,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_2_rl_layout",
+   "id": "infra_12_2_rl_match",
    "from": "open",
    "to": "done"
   }
@@ -54,7 +54,7 @@
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 2,
+   "T3": 1,
    "T4": 1,
    "T5": 0
   },
@@ -17522,8 +17522,7 @@
     "infra_12_2_rl_match"
    ],
    "blockers": [
-    "infra_12_2_rl_bound",
-    "infra_12_2_rl_match"
+    "infra_12_2_rl_bound"
    ],
    "difficulty": {
     "features": {
@@ -18152,17 +18151,16 @@
    "file": "AEC/Section12/infra_12_2_rl_match.lean",
    "detail": "aec.tex 4784 \"It realizes the placed comparison by a tuple v⁺ inside the actual target, retaining a⁺ and satisfying (15) for the larger tuple.\"; 4776 \"D^K(a⁻, b) = D^K(a⁺, h(b)) for every bounded occurrence-tagged b in B⁻. (15)\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 12.2 (Exact geometric boundary lifting): (r3) the realized tuple satisfies (15): a tuple of E(J) retaining the old representations and having the natural diagram of the placement jointly with every bounded boundary query, read in the target top through the tiled presentation, satisfies (15) for the larger tuple",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -77440,7 +77438,6 @@
  ],
  "frontier": [
   "infra_12_2_rl_bound",
-  "infra_12_2_rl_match",
   "infra_12_5_raw"
  ],
  "columnCount": 2

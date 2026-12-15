@@ -46,7 +46,37 @@ theorem infra_12_2_rl_match {K : AbstractElementaryClass.{u}} [CategoricalUnboun
           (Sum.elim zStar (fun k => SupportTerm.along incl (q0 (q k))))) :
     BoundaryMatch SD h μ (Sum.elim a v)
       (Sum.elim b (fun j => (pY.iso Finset.univ).symm (Tm.E.realize (z (Sum.inr j))))) := by
-  sorry
+  intro γ occ hlt σ hσ hσinf hX hY
+  have hMJ := orderPresentation_obj_mem Tm.E (d.Vertex Finset.univ)
+  have hMJs := orderPresentation_obj_mem Tm.E Jstar
+  have hEc : Model.card (Tm.E.obj (d.Vertex Finset.univ)) = Model.card (Y.vertex Finset.univ) :=
+    (Cardinal.mk_congr (pY.iso Finset.univ).toEquiv).symm
+  have hJ : SD.t σ ≤ Model.card (Tm.E.obj (d.Vertex Finset.univ)) := hEc ▸ hY
+  have hJs : SD.t σ ≤ Model.card (Tm.E.obj Jstar) :=
+    hJ.trans (Cardinal.mk_le_of_injective (Tm.E.map incl).injective)
+  have hγ : #γ ≤ μ := ((Cardinal.mk_le_of_injective Sum.inr_injective).trans_lt hlt).le
+  have S1 := hpl occ (fun i => q0 (occ i)) (fun i => hq0 (occ i)) hγ hlt σ hσ hσinf hX hJs
+  have hκ : #((α ⊕ β) ⊕ γ) ⊔ aleph0 < μ := max_lt hlt hω
+  have N0 := hz occ _ le_sup_left le_sup_right hκ
+  have N1 := OrderPresentation.NatDiagAll.of_one le_sup_right N0
+  have S2 := (N1 σ hσinf hσ).same hσinf hJ hJs hMJ hMJs
+  have S3 := SD.trans hσ (X.inK _) hMJs hMJ hX hJs hJ _ _ _ S1 (SD.symm hσ hMJ hMJs hJ hJs _ _ S2)
+  have hzr : ∀ i, Tm.E.realize (z (Sum.inl i)) = Tm.E.realize (rb i) := fun i =>
+    (Tm.E.map incl).injective (by rw [Tm.E.realize_along, Tm.E.realize_along, hzold i])
+  have S4 := SD.of_strong hσ hMJ (Y.inK _) hJ hY
+    (fun k => Tm.E.realize (Sum.elim z (fun k => q0 (occ k)) k))
+    (Sum.elim (Sum.elim b (fun j => (pY.iso Finset.univ).symm (Tm.E.realize (z (Sum.inr j)))))
+      (fun i => Y.le (Finset.subset_univ _) (h.onFace (occ i).1.1 (occ i).1.2 (occ i).2)))
+    (pY.iso Finset.univ).symm.toEmbedding hσinf (strong_of_equiv K _ hMJ) (by
+      rintro ((i | j) | i)
+      · show (pY.iso Finset.univ).symm (Tm.E.realize (z (Sum.inl i))) = b i
+        rw [hzr, hrb]
+        simp
+      · rfl
+      · show (pY.iso Finset.univ).symm (Tm.E.realize (q0 (occ i))) = _
+        rw [hq0]
+        simp)
+  exact SD.trans hσ (X.inK _) hMJ (Y.inK _) hX hJ hY _ _ _ S3 S4
 
 end
 end AEC
