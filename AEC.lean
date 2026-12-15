@@ -342,6 +342,7 @@ public import AEC.Section11.infra_11_7_profile
 public import AEC.Section11.infra_11_7_reversal_chain
 public import AEC.Section11.infra_11_7_reversal
 public import AEC.Section12.PrescribedBoundaryIso
+public import AEC.Section12.StepOfShape
 public import AEC.Section12.Results
 public import AEC.Section13.Adequacy
 public import AEC.Section13.CommonMajorant

@@ -1,6 +1,7 @@
 module
 
 public import AEC.Section12.ResultsSupport
+public import AEC.Section12.StepOfShape
 public import AEC.Section10.ResultsSupport
 
 /-!

@@ -1,6 +1,7 @@
 module
 
 public import AEC.Section12.ResultsSupport
+public import AEC.Section12.StepOfShape
 public import AEC.Section10.ResultsSupport
 public import AEC.Section11.infra_11_9_sc_root_iso
 
