@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T17:20:51Z",
+ "updated": "2026-12-15T17:23:14Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 7,
- "doneCount": 1975,
+ "sorryCount": 6,
+ "doneCount": 1976,
  "counts": {
-  "open": 4,
+  "open": 3,
   "blocked": 3,
   "provisional": 29,
-  "done": 1975,
+  "done": 1976,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 4,
+  "open": 3,
   "blocked": 3,
   "provisional": 22,
-  "done": 1777,
+  "done": 1778,
   "idk": 0
  },
  "legend": {
@@ -45,7 +45,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_6_ab_close",
+   "id": "infra_12_6_ab_levels",
    "from": "open",
    "to": "done"
   }
@@ -53,7 +53,7 @@
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 2,
+   "T2": 1,
    "T3": 2,
    "T4": 0,
    "T5": 0
@@ -21096,17 +21096,16 @@
    "file": "AEC/Section12/infra_12_6_ab_levels.lean",
    "detail": "aec.tex 4752 \"a pointed K-presentation of cardinality µ at a sufficiently closed uniform level\"; 4758 \"Strong-limit closure keeps the resulting set S below µ\"; 4760 \"Saturation for bounded K-diagrams in E(S ∪ V)\"; 519 \"fix one AEC K categorical in unboundedly many cardinals\".",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 12.6 (Realization using an unoccupied strip): the sufficiently closed levels: an eligible class of μ above ls K, categorical, closed under the diagram threshold t, under 2^λ (strong limit), and under the testing bound g",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -21338,7 +21337,6 @@
    "holes": [],
    "blockers": [
     "infra_12_6_ab_extend",
-    "infra_12_6_ab_levels",
     "infra_12_6_ab_pattern_strip",
     "infra_12_6_ab_realize"
    ],
