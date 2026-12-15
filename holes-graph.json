@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T07:33:57Z",
+ "updated": "2026-12-15T07:35:03Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 13,
- "doneCount": 1858,
+ "sorryCount": 12,
+ "doneCount": 1859,
  "counts": {
-  "open": 7,
+  "open": 6,
   "blocked": 6,
   "provisional": 32,
-  "done": 1858,
+  "done": 1859,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 7,
+  "open": 6,
   "blocked": 6,
   "provisional": 22,
-  "done": 1663,
+  "done": 1664,
   "idk": 0
  },
  "legend": {
@@ -45,7 +45,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_9_sc_exhaust",
+   "id": "infra_11_9_sc_init",
    "from": "open",
    "to": "done"
   }
@@ -53,7 +53,7 @@
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 1,
+   "T2": 0,
    "T3": 1,
    "T4": 3,
    "T5": 2
@@ -15730,7 +15730,6 @@
    "blockers": [
     "infra_11_9_sc_back",
     "infra_11_9_sc_forth",
-    "infra_11_9_sc_init",
     "infra_11_9_sc_union"
    ],
    "difficulty": {
@@ -15829,17 +15828,16 @@
    "file": "AEC/Section11/infra_11_9_sc_init.lean",
    "detail": "aec.tex 4492 \"Initially use id_X.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 11.9 (Classification with prescribed basis maps): the initial stage: X itself, with the identity",
    "sectionTitle": "Section 11",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],

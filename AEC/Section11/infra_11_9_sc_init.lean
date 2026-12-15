@@ -1,13 +1,15 @@
 module
 
 public import AEC.Section11.infra_11_9_sc_defs
+public import AEC.Section11.Claim1112Bounded
+public import AEC.Section11.Claim1110Pos
 
 /-!
 - result: Theorem 11.9 (Classification with prescribed basis maps), second assertion, internal lemma
 - source: aec.tex:4492
 - step: the initial stage: X itself, with the identity.
 - excerpt: aec.tex 4492 "Initially use id_X."
-- note: REPAIR OF STUB DECOMPOSITION: split of `infra_11_9_second` along aec.tex 4424 and 4492-4496 (Dec 15).
+- note: REPAIR OF STUB DECOMPOSITION: split of `infra_11_9_second` along aec.tex 4424 and 4492-4496 (Dec 15). Proved (Dec 15): U = X with the identity (a structural isomorphism, hence permitted), the given arrows into Y and Z, and no complementary pieces.
 -/
 
 @[expose] public section
@@ -39,7 +41,33 @@ theorem infra_11_9_sc_init
     (hfYa : SchemeFacesAgree fY sfY (Gd.F X) (Gd.F Y))
     (hfZa : SchemeFacesAgree fZ sfZ (Gd.F X) (Gd.F Z)) :
     Nonempty (infra_11_9_Stage Gd sfY sfZ fY fZ CY CZ e) := by
-  sorry
+  refine ⟨{
+    U := X
+    sxu := SystemArrow.refl _
+    hxu := W.structural_iso X X _ (W.isStructIso_refl X)
+    xu := GeometricArrow.idArrow (Gd.G X)
+    xu_pointed := fun t => by ext a; rfl
+    xu_faces := fun v => ⟨rfl, fun x => rfl⟩
+    suy := sfY
+    huy := hsfY
+    uy := fY.toPointedSystemMap hfY
+    uy_faces := fun v => hfYa v
+    suz := sfZ
+    huz := hsfZ
+    uz := fZ.toPointedSystemMap hfZ
+    uz_faces := fun v => hfZa v
+    comp_y := SystemArrow.ext fun v => by ext x; rfl
+    comp_z := SystemArrow.ext fun v => by ext x; rfl
+    geo_y := fun t x => rfl
+    geo_z := fun t x => rfl
+    C := fun _ _ => ∅
+    hC := fun s hs => ⟨Set.disjoint_empty _, by
+      rw [Set.union_empty]
+      ext y
+      simp [GeometricArrow.idArrow, Language.Embedding.refl_apply]⟩
+    C_y := fun s hs x hx => by simp at hx
+    C_z := fun s hs x hx => by simp at hx
+    C_e := fun s hs x hx => by simp at hx }⟩
 
 end
 end AEC
