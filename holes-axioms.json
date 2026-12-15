@@ -1258,7 +1258,6 @@
   ],
   "infra_11_11_fl_closure_reflect": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7742,7 +7741,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T06:21:38Z",
+ "generated": "2026-12-15T06:23:22Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",

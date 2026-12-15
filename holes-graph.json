@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T06:21:38Z",
+ "updated": "2026-12-15T06:23:22Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 12,
- "doneCount": 1825,
+ "sorryCount": 11,
+ "doneCount": 1826,
  "counts": {
-  "open": 7,
+  "open": 6,
   "blocked": 10,
   "provisional": 41,
-  "done": 1825,
+  "done": 1826,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 7,
+  "open": 6,
   "blocked": 10,
   "provisional": 28,
-  "done": 1633,
+  "done": 1634,
   "idk": 0
  },
  "legend": {
@@ -45,7 +45,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_11_fl_push_indep",
+   "id": "infra_11_11_fl_closure_reflect",
    "from": "open",
    "to": "done"
   }
@@ -54,7 +54,7 @@
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 3,
+   "T3": 2,
    "T4": 3,
    "T5": 1
   },
@@ -11741,7 +11741,6 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_11_11_fl_closure_reflect",
     "infra_11_11_fl_fresh_free",
     "infra_11_11_fl_value_diag"
    ],
@@ -11822,7 +11821,7 @@
    "label": "Claim 11.11: bijective pointed maps reflect relative closure",
    "section": 11,
    "file": "AEC/Section11/infra_11_11_fl_closure_reflect.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4456 'F_i[D_s(Y)] = D_s(V)'.",
    "path": "main",
@@ -11835,7 +11834,6 @@
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -72886,7 +72884,6 @@
   }
  ],
  "frontier": [
-  "infra_11_11_fl_closure_reflect",
   "infra_11_11_fl_fresh_free",
   "infra_11_11_fl_value_diag"
  ],
