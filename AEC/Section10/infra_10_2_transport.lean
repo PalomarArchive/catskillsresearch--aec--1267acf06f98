@@ -11,7 +11,7 @@ public import AEC.Section10.infra_10_2_free_ext
   `M₀` by an isomorphism. Realization of `p₀` is read as in Definition 10.3: "in a strong section
   N ≤_K M of size λ₀ containing M₀ ∪ {a}, the type tp(a/M₀) is p₀". Existence of nonalgebraic
   extensions is `infra_10_2_free_ext`; uniqueness is minimality.
-- note: REPAIR OF STUB DECOMPOSITION (Dec 15): the statement also exports that realization is preserved and reflected by strong maps over the copy of M₀ (aec.tex 3963 "These definitions do not depend on the section. Two sections lie in a third section of size \(λ_{0},\) by the Löwenheim--Skolem axiom and coherence. ... Strong embeddings over $ M_{0}$ preserve and reflect both membership in P and finite independence"), needed by `infra_10_3_data`. Forward composes the section with the strong map; backward takes a Löwenheim-Skolem section of the smaller model around M₀ and the point, and identifies the two types in the larger model.
+- note: REPAIR OF STUB DECOMPOSITION (Dec 15): the statement also exports that realization is preserved and reflected by strong maps over the copy of M₀ (aec.tex 3963 "These definitions do not depend on the section. Two sections lie in a third section of size \(λ_{0},\) by the Löwenheim--Skolem axiom and coherence. ... Strong embeddings over $ M_{0}$ preserve and reflect both membership in P and finite independence"), needed by `infra_10_3_data`; and that a realization is witnessed in a strong section of size λ₀ (aec.tex 3961 "in a strong section $ N \le\_K M $ of size $\lambda\_0 $ containing $ M\_0 \cup \{a\}$"), which is how `realizes` is built. Forward composes the section with the strong map; backward takes a Löwenheim-Skolem section of the smaller model around M₀ and the point, and identifies the two types in the larger model.
 -/
 
 @[expose] public section
@@ -53,7 +53,13 @@ theorem infra_10_2_transport (K : AbstractElementaryClass.{u}) [CategoricalUnbou
       (∀ (M N : Model K.τ) (f : Language.Embedding K.τ M0.carrier M.carrier)
         (g : Language.Embedding K.τ M.carrier N.carrier) (a : M.carrier),
         K.Mem M → K.Mem N → K.Strong f → K.Strong g →
-        (realizes M f a ↔ realizes N (g.comp f) (g a))) := by
+        (realizes M f a ↔ realizes N (g.comp f) (g a))) ∧
+      (∀ (M : Model K.τ) (f : Language.Embedding K.τ M0.carrier M.carrier) (a : M.carrier),
+        realizes M f a →
+        ∃ (S : Model K.τ) (s : Language.Embedding K.τ S.carrier M.carrier)
+          (fS : Language.Embedding K.τ M0.carrier S.carrier) (b : S.carrier),
+          K.Mem S ∧ K.Strong s ∧ K.Strong fS ∧ Model.card S = lam0 ∧ (∀ m, s (fS m) = f m) ∧
+          s b = a ∧ realizes S fS b) := by
   classical
   -- K is categorical in λ₀: carry `ps` to `M₀`
   obtain ⟨φ⟩ := hlam0.closedLevel.cat.unique_model M0 As hM hAs hcard hAsc
@@ -88,7 +94,7 @@ theorem infra_10_2_transport (K : AbstractElementaryClass.{u}) [CategoricalUnbou
     have h2 := LamType.Extends.trans hlam0 hS hW.toExtends
     obtain ⟨P, k1, k2, hP, hk1, hk2, hcomm, hc⟩ := h2
     exact ⟨P, k1, k2, hP, hk1, hk2, fun x => hcomm x, hc⟩
-  refine ⟨realizes, ?_, ?_, ?_, ?_⟩
+  refine ⟨realizes, ?_, ?_, ?_, ?_, ?_⟩
   · rintro a ⟨q, t, ht, htg, htc, -⟩
     apply q.out a
     apply t.injective
@@ -141,6 +147,9 @@ theorem infra_10_2_transport (K : AbstractElementaryClass.{u}) [CategoricalUnbou
           show t q.c = g (s a')
           rw [htc, ha']⟩
       exact LamType.Same.trans hlam0 hS hSame
+  · rintro M f a ⟨q, t, ht, htg, htc, hS⟩
+    exact ⟨q.N, t, q.g, q.c, q.mem, ht, q.strong, q.card, htg, htc,
+      ⟨q, Language.Embedding.refl K.τ q.N.carrier, K.strong_refl _ q.mem, fun x => rfl, rfl, hS⟩⟩
 
 end
 end AEC

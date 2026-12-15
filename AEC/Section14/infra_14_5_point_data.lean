@@ -34,12 +34,12 @@ open FirstOrder Cardinal
 
 theorem infra_14_5_point_data (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] :
     ∃ D : MinimalData K, D.ProductAxioms ∧ D.LamClosed := by
-  obtain ⟨D, -, hD0, hreal⟩ := infra_10_3_data K
+  obtain ⟨D, -, hD0, hreal, hloc⟩ := infra_10_3_data K
   let D' : MinimalData K :=
     { D with
       productCopies := D.SemProduct
-      singleton := MinimalData.SemProduct.singleton_iff D
-      empty := fun M f => MinimalData.SemProduct.nil }
+      singleton := MinimalData.SemProduct.singleton_iff D hreal hloc
+      empty := fun M f => MinimalData.SemProduct.nil D M f }
   exact ⟨D', ⟨infra_10_3_sem_nodup K D hD0, infra_10_3_sem_perm K D hD0 hreal,
     infra_10_3_sem_sublist K D hD0 hreal, infra_10_3_sem_map_strong K D hD0 hreal,
     infra_10_3_sem_step K D hD0 hreal, infra_10_3_sem_tower K D hD0 hreal⟩, hD0⟩

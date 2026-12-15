@@ -8795,5 +8795,29 @@
   "score": 100,
   "tier": "T5",
   "tierName": "major"
+ },
+ "infra_10_3_sem_transfer_fwd": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Products in a size-lambda0 section pass to a larger section: cut the witness amalgam to lambda0 and amalgamate at lambda0.",
+  "score": 40,
+  "tier": "T3",
+  "tierName": "medium"
+ },
+ "infra_10_3_sem_transfer_bwd": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Products reflect to a smaller section by composing the witness map with the strong map.",
+  "score": 25,
+  "tier": "T2",
+  "tierName": "easy"
  }
 }

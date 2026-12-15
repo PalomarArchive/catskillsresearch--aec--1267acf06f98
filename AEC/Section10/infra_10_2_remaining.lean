@@ -27,7 +27,7 @@ open FirstOrder Cardinal
 theorem infra_10_2_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] :
     ∃ D : MinimalData K, aleph0 ≤ D.lam0 ∧ D.LamClosed := by
   obtain ⟨lam0, hlam, hcl, M0, hM, hcard⟩ := infra_10_2_base K
-  obtain ⟨realizes, hnon, hex, huniq, -⟩ := infra_10_2_type K hcl hM hcard
+  obtain ⟨realizes, hnon, hex, huniq, -, -⟩ := infra_10_2_type K hcl hM hcard
   obtain ⟨productCopies, hsing, hempty⟩ := infra_10_2_product K realizes
   obtain ⟨Delta, hDelta, hDeltaS, hDeltaR⟩ := infra_10_2_delta K M0 hM
   exact ⟨

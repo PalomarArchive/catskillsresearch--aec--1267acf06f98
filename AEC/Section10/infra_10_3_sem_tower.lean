@@ -1,6 +1,7 @@
 module
 
 public import AEC.Section10.SemProduct
+public import AEC.Section10.infra_10_3_sem_transfer_fwd
 public import AEC.Section10.ResultsSupport
 
 /-!

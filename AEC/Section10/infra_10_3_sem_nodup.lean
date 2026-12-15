@@ -27,17 +27,23 @@ theorem infra_10_3_sem_nodup (K : AbstractElementaryClass.{u}) [CategoricalUnbou
     ∀ (M : Model K.τ) (f : Language.Embedding K.τ D.M0.carrier M.carrier) (xs : List M.carrier),
       D.SemProduct M f xs → xs.Nodup := by
   intro M f xs h
-  induction h with
-  | nil => exact List.nodup_nil
-  | single a _ => exact List.nodup_singleton a
-  | snoc xs x _ _ hw ih =>
-    obtain ⟨W, h, B, d0, dW, -, -, -, -, -, -, -, hxs, hx⟩ := hw
-    have hxn : x ∉ xs := by
-      intro hmem
-      obtain ⟨d, hd⟩ := hxs x hmem
-      exact hx d hd
-    rw [← List.concat_eq_append]
-    exact ih.concat hxn
+  have key : ∀ (S : Model K.τ) (fS : Language.Embedding K.τ D.M0.carrier S.carrier)
+      (ys : List S.carrier), D.SemProductIn S fS ys → ys.Nodup := by
+    intro S fS ys h
+    induction h with
+    | nil => exact List.nodup_nil
+    | single a _ => exact List.nodup_singleton a
+    | snoc xs x _ _ hw ih =>
+      obtain ⟨W, h, B, d0, dW, -, -, -, -, -, -, -, hxs, hx⟩ := hw
+      have hxn : x ∉ xs := by
+        intro hmem
+        obtain ⟨d, hd⟩ := hxs x hmem
+        exact hx d hd
+      rw [← List.concat_eq_append]
+      exact ih.concat hxn
+  rcases h with rfl | ⟨S, s, fS, ys, -, -, -, -, -, hp, rfl⟩
+  · exact List.nodup_nil
+  · exact (List.nodup_map_iff s.injective).mpr (key S fS ys hp)
 
 end
 end AEC
