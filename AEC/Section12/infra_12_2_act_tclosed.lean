@@ -24,7 +24,18 @@ open FirstOrder Cardinal
 
 theorem infra_12_2_act_tclosed {K : AbstractElementaryClass.{u}} (SD : StableDiagram K) :
     EligibleSubclass Set.univ {μ : Cardinal.{u} | ∀ κ < μ, SD.t κ < μ} := by
-  sorry
+  refine ⟨Set.subset_univ _, fun κ => ?_, ⟨fun f hf hmono => ?_⟩⟩
+  · let g : ℕ → Cardinal.{u} := fun k => Nat.rec κ (fun _ c => Order.succ (c ⊔ SD.t c)) k
+    have hg : ∀ k, g (k + 1) = Order.succ (g k ⊔ SD.t (g k)) := fun k => rfl
+    refine ⟨⨆ k, g k, le_ciSup (f := g) bddAbove_of_small 0, ?_⟩
+    intro c hc
+    obtain ⟨k, hk⟩ := (lt_ciSup_iff bddAbove_of_small).1 hc
+    calc SD.t c ≤ SD.t (g k) := SD.mono _ _ hk.le
+      _ < g (k + 1) := by rw [hg]; exact le_sup_right.trans_lt (Order.lt_succ _)
+      _ ≤ ⨆ k, g k := le_ciSup (f := g) bddAbove_of_small (k + 1)
+  · intro c hc
+    obtain ⟨_, ⟨k, rfl⟩, hk⟩ := (lt_csSup_iff bddAbove_of_small (Set.range_nonempty f)).1 hc
+    exact (hf k c hk).trans_le (le_csSup bddAbove_of_small (Set.mem_range_self k))
 
 end
 end AEC
