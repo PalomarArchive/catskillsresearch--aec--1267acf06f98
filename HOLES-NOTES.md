@@ -5743,3 +5743,15 @@ Plan for infra_11_9_second (aec.tex 4492-4496; not yet split, split it into stub
 8. Assembly.
 
 Sections 12 and 14 (after 11.9): search the repo for splitting-tree / tagged-layout machinery before building it, as the earlier handoffs say.
+
+### infra_11_9_second split (Dec 15)
+
+REPAIR OF STUB DECOMPOSITION. `infra_11_9_second` is now the assembly of eleven stubs (AEC/Section11/infra_11_9_sc_*.lean), along aec.tex 4413, 4424 and 4492-4496:
+- sc_root_iso, sc_categorical: 4413 "In particular G_L is categorical at these levels." The first assertion needs a root isomorphism e_∅; INTERPRETATION: it comes from the categoricity of the pointed working scheme (4017 "Proposition 10.6 (Pointed working levels) ... form a categorical working scheme").
+- sc_scheme: 4424 "Refine the levels using Proposition 11.7. All the one-dimensional calculus and dominated-hull results are then available for G_L." Proposition 11.7, Claim 11.10 (GLSchemeData), Claims 11.12/11.13 levels. INTERPRETATION: levels cut to countable cofinality, 541 "Eligible working levels have countable cofinality", used at 4492 "these exist because the eligible level µ has cofinality ω".
+- sc_transport: 4492 "Identify the two bases with X" (systems realized as objects of G_L).
+- sc_exhaust: 4492 "Choose countable exhaustions of the two targets by bounded lists".
+- sc_init: 4492 "Initially use id_X."; sc_forth / sc_back: 4494; sc_reflect: 4494 "The span identities show that its complementary pieces are exactly the specified images of the new pieces"; sc_union: 4496; sc_core: the alternation.
+- INTERPRETATION (sc_defs): the current isomorphism U1 ≅ U2 between subextensions of Y and Z is one object U of G_L with arrows to Y and Z over X (`infra_11_9_Stage`); no new hypothesis.
+- The zero-axis second assertion is proved first inside the assembly, since Claim 11.10 uses it for n ≠ 0 (4500 "The already proved second assertion for zero axes").
+- No paper-result statement changed.

@@ -8495,5 +8495,137 @@
   "score": 25,
   "tier": "T2",
   "tierName": "easy"
+ },
+ "infra_11_9_sc_root_iso": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Root categoricity over M_0 at the levels of the pointed working scheme of Proposition 10.6 (realize both roots as objects, use categoricity with copies), plus Corollary 10.10 sizes.",
+  "score": 85,
+  "tier": "T5",
+  "tierName": "major"
+ },
+ "infra_11_9_sc_categorical": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Apply ClassifyExtend with hroot's e0 and bijections of the nonroot pieces (both of cardinality mu by UniformAt).",
+  "score": 25,
+  "tier": "T2",
+  "tierName": "easy"
+ },
+ "infra_11_9_sc_scheme": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Proposition 11.7 (infra_11_7_remaining), Claim 11.10 for FreshUniqueness (restrict W to those levels to build GLSchemeData), then Claims 11.12/11.13 levels intersected and cut to countable cofinality above aleph0 and lam0.",
+  "score": 70,
+  "tier": "T4",
+  "tierName": "hard"
+ },
+ "infra_11_9_sc_transport": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Realize X, Y, Z by Gd.realize; conjugate fY, fZ and CY, CZ, e by the realizing isomorphisms (PointedSystemMap.exists_inverse, exists_geometricArrow), get scheme arrows by arrow_exists, apply h, conjugate back.",
+  "score": 60,
+  "tier": "T4",
+  "tierName": "hard"
+ },
+ "infra_11_9_sc_exhaust": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Sigma of the finitely many vertices has cardinality mu (vertex_card through the face equivalences); a set of size mu with cof mu = omega is a countable union of sets of size < mu.",
+  "score": 40,
+  "tier": "T3",
+  "tierName": "medium"
+ },
+ "infra_11_9_sc_reflect": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Points reflect along strong pointed maps; P(U_s) is the closure of the lower pieces; the image lies in the closure of pieces of Y, an independent family, so h x is one of them, of label s by disjointness.",
+  "score": 55,
+  "tier": "T3",
+  "tierName": "medium"
+ },
+ "infra_11_9_sc_init": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "U = X with identity scheme arrow (structural iso, permitted) and GeometricArrow.idArrow; C empty; uy, uz from fY, fZ.",
+  "score": 35,
+  "tier": "T2",
+  "tierName": "easy"
+ },
+ "infra_11_9_sc_forth": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "ChosenRankCost over A.U with Q = pieces of Y, enumerate the new complementary pieces, freshness of their e-images over A.U -> Z, ComplementsEmbed gives U' -> Z; check the invariant.",
+  "score": 80,
+  "tier": "T5",
+  "tierName": "major"
+ },
+ "infra_11_9_sc_back": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Swap the roles of Y and Z (e.symm) in the stage, apply sc_forth, swap back.",
+  "score": 40,
+  "tier": "T3",
+  "tierName": "medium"
+ },
+ "infra_11_9_sc_union": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Define g(uy_k a) = uz_k a (coherent by Le); union of a chain of embeddings is a bijective embedding, hence strong; pieces, pointedness, commutation and e from the stages and sc_reflect.",
+  "score": 65,
+  "tier": "T4",
+  "tierName": "hard"
+ },
+ "infra_11_9_sc_core": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Recursion on k: even steps forth along the Y exhaustion, odd steps back along the Z exhaustion (sc_exhaust), starting at sc_init; then sc_union.",
+  "score": 50,
+  "tier": "T3",
+  "tierName": "medium"
  }
 }

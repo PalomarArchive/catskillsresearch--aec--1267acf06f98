@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-15T07:14:29Z",
+ "updated": "2026-12-15T07:26:04Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 7,
+ "sorryCount": 17,
  "doneCount": 1854,
  "counts": {
-  "open": 4,
-  "blocked": 3,
-  "provisional": 31,
+  "open": 11,
+  "blocked": 6,
+  "provisional": 32,
   "done": 1854,
   "idk": 0
  },
@@ -18,9 +18,9 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 4,
-  "blocked": 3,
-  "provisional": 21,
+  "open": 11,
+  "blocked": 6,
+  "provisional": 22,
   "done": 1659,
   "idk": 0
  },
@@ -43,20 +43,41 @@
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed.",
   "Open tasks require a manually reviewed startStep and satisfied hard predecessors; difficulty scores only help choose among open tasks."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_11_9_second",
+   "from": "open",
+   "to": "provisional"
+  },
+  {
+   "id": "infra_11_9_sc_back",
+   "from": "open",
+   "to": "blocked"
+  },
+  {
+   "id": "infra_11_9_sc_core",
+   "from": "open",
+   "to": "blocked"
+  },
+  {
+   "id": "infra_11_9_sc_union",
+   "from": "open",
+   "to": "blocked"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 0,
-   "T3": 0,
-   "T4": 3,
-   "T5": 1
+   "T2": 2,
+   "T3": 2,
+   "T4": 5,
+   "T5": 2
   },
   "blocked": {
    "T1": 0,
    "T2": 0,
-   "T3": 0,
-   "T4": 3,
+   "T3": 2,
+   "T4": 4,
    "T5": 0
   },
   "idk": {
@@ -15614,27 +15635,476 @@
    "idk": false
   },
   {
+   "id": "infra_11_9_sc_back",
+   "label": "Theorem 11.9 (Classification with prescribed basis maps): a back step: the forth step with the two targets interchanged",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_9_sc_back.lean",
+   "detail": "TRANSITIVE-BLOCKED on infra_11_9_sc_forth. aec.tex 4494 \"A back step applies the same construction with the roles interchanged.\"",
+   "path": "main",
+   "status": "blocked",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 11.9 (Classification with prescribed basis maps): a back step: the forth step with the two targets interchanged",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_11_9_sc_forth"
+   ],
+   "blockers": [
+    "infra_11_9_sc_forth"
+   ],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Swap the roles of Y and Z (e.symm) in the stage, apply sc_forth, swap back.",
+    "score": 40,
+    "tier": "T3",
+    "tierName": "medium"
+   },
+   "column": 2
+  },
+  {
+   "id": "infra_11_9_sc_categorical",
+   "label": "Theorem 11.9 (Classification with prescribed basis maps): the first assertion with a root isomorphism gives categoricity of G_L at the level",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_9_sc_categorical.lean",
+   "detail": "aec.tex 4413 \"In particular G_L is categorical at these levels.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 11.9 (Classification with prescribed basis maps): the first assertion with a root isomorphism gives categoricity of G_L at the level",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Apply ClassifyExtend with hroot's e0 and bijections of the nonroot pieces (both of cardinality mu by UniformAt).",
+    "score": 25,
+    "tier": "T2",
+    "tierName": "easy"
+   },
+   "column": 3
+  },
+  {
+   "id": "infra_11_9_sc_core",
+   "label": "Theorem 11.9 (Classification with prescribed basis maps): the back-and-forth: alternating forth and back steps along the two exhaustions, then the union",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_9_sc_core.lean",
+   "detail": "TRANSITIVE-BLOCKED on infra_11_9_sc_back, infra_11_9_sc_exhaust, infra_11_9_sc_forth, infra_11_9_sc_init, infra_11_9_sc_union. aec.tex 4492-4496 \"Construct alternating isomorphisms between subextensions of the two targets. ... A back step applies the same construction with the roles interchanged. The union of these countably many coherent isomorphisms covers both targets\"",
+   "path": "main",
+   "status": "blocked",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 11.9 (Classification with prescribed basis maps): the back-and-forth: alternating forth and back steps along the two exhaustions, then the union",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_11_9_sc_back",
+    "infra_11_9_sc_exhaust",
+    "infra_11_9_sc_forth",
+    "infra_11_9_sc_init",
+    "infra_11_9_sc_union"
+   ],
+   "blockers": [
+    "infra_11_9_sc_back",
+    "infra_11_9_sc_exhaust",
+    "infra_11_9_sc_forth",
+    "infra_11_9_sc_init",
+    "infra_11_9_sc_union"
+   ],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Recursion on k: even steps forth along the Y exhaustion, odd steps back along the Z exhaustion (sc_exhaust), starting at sc_init; then sc_union.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+   },
+   "column": 3
+  },
+  {
+   "id": "infra_11_9_sc_exhaust",
+   "label": "Theorem 11.9 (Classification with prescribed basis maps): countable exhaustion of a target by bounded lists",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_9_sc_exhaust.lean",
+   "detail": "aec.tex 4492 \"Choose countable exhaustions of the two targets by bounded lists; these exist because the eligible level µ has cofinality ω and there are only finitely many vertex sorts.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 11.9 (Classification with prescribed basis maps): countable exhaustion of a target by bounded lists",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Sigma of the finitely many vertices has cardinality mu (vertex_card through the face equivalences); a set of size mu with cof mu = omega is a countable union of sets of size < mu.",
+    "score": 40,
+    "tier": "T3",
+    "tierName": "medium"
+   },
+   "column": 2
+  },
+  {
+   "id": "infra_11_9_sc_forth",
+   "label": "Theorem 11.9 (Classification with prescribed basis maps): a forth step: the next bounded list of the first target is taken into a larger stage",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_9_sc_forth.lean",
+   "detail": "aec.tex 4494 \"At a forth step, apply Claim 11.12 over the current subextension on the first side to include the next bounded list and to use only remaining specified coordinates. Its new complementary list is bounded. The corresponding coordinates on the second side are jointly fresh over its current subextension. Claim 11.13, transported by the current isomorphism, embeds the enlarged subextension into the second target over that isomorphism and realizes their prescribed matching. Its image is the next subextension there. The span identities show that its complementary pieces are exactly the specified images of the new pieces, so the invariant is preserved.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 11.9 (Classification with prescribed basis maps): a forth step: the next bounded list of the first target is taken into a larger stage",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "ChosenRankCost over A.U with Q = pieces of Y, enumerate the new complementary pieces, freshness of their e-images over A.U -> Z, ComplementsEmbed gives U' -> Z; check the invariant.",
+    "score": 80,
+    "tier": "T5",
+    "tierName": "major"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_11_9_sc_init",
+   "label": "Theorem 11.9 (Classification with prescribed basis maps): the initial stage: X itself, with the identity",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_9_sc_init.lean",
+   "detail": "aec.tex 4492 \"Initially use id_X.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 11.9 (Classification with prescribed basis maps): the initial stage: X itself, with the identity",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "U = X with identity scheme arrow (structural iso, permitted) and GeometricArrow.idArrow; C empty; uy, uz from fY, fZ.",
+    "score": 35,
+    "tier": "T2",
+    "tierName": "easy"
+   },
+   "column": 2
+  },
+  {
+   "id": "infra_11_9_sc_reflect",
+   "label": "Theorem 11.9 (Classification with prescribed basis maps): an arrow of G_L carrying the pieces of U into the pieces of Y reflects them: an element sent into a piece of Y lies in the piece of U with that label",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_9_sc_reflect.lean",
+   "detail": "aec.tex 4494 \"The span identities show that its complementary pieces are exactly the specified images of the new pieces\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 11.9 (Classification with prescribed basis maps): an arrow of G_L carrying the pieces of U into the pieces of Y reflects them: an element sent into a piece of Y lies in the piece of U with that label",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Points reflect along strong pointed maps; P(U_s) is the closure of the lower pieces; the image lies in the closure of pieces of Y, an independent family, so h x is one of them, of label s by disjointness.",
+    "score": 55,
+    "tier": "T3",
+    "tierName": "medium"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_11_9_sc_root_iso",
+   "label": "Theorem 11.9 (Classification with prescribed basis maps): the root isomorphism behind \"In particular G_L is categorical\": two pointed systems uniform at an eligible level have root models isomorphic over the indicated copy of M_0",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_9_sc_root_iso.lean",
+   "detail": "aec.tex 4413 \"If X, Y ∈ G_L, an isomorphism e_∅ : X_∅ ≃ Y_∅ and arbitrary bijections between the chosen nonroot pieces of X and Y extend to a system isomorphism X ≃ Y. In particular G_L is categorical at these levels.\"; 4017 \"Proposition 10.6 (Pointed working levels). At all sufficiently closed levels µ ..., models with a distinguished strong copy of M_0 whose enumeration has diagram ∆ form a categorical working scheme.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 11.9 (Classification with prescribed basis maps): the root isomorphism behind \"In particular G_L is categorical\": two pointed systems uniform at an eligible level have root models isomorphic over the indicated copy of M_0",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Root categoricity over M_0 at the levels of the pointed working scheme of Proposition 10.6 (realize both roots as objects, use categoricity with copies), plus Corollary 10.10 sizes.",
+    "score": 85,
+    "tier": "T5",
+    "tierName": "major"
+   },
+   "column": 3
+  },
+  {
+   "id": "infra_11_9_sc_scheme",
+   "label": "Theorem 11.9 (Classification with prescribed basis maps): refine the levels: Proposition 11.7 gives G_L as a working package, Claim 11.10 its fresh types, Claims 11.12 and 11.13 their clauses, on levels of countable cofinality",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_9_sc_scheme.lean",
+   "detail": "aec.tex 4424 \"Refine the levels using Proposition 11.7. All the one-dimensional calculus and dominated-hull results are then available for G_L. The rest of the proof is given in four claims.\"; 541 \"Eligible working levels have countable cofinality and are strong limits closed under the displayed bounds.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 11.9 (Classification with prescribed basis maps): refine the levels: Proposition 11.7 gives G_L as a working package, Claim 11.10 its fresh types, Claims 11.12 and 11.13 their clauses, on levels of countable cofinality",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Proposition 11.7 (infra_11_7_remaining), Claim 11.10 for FreshUniqueness (restrict W to those levels to build GLSchemeData), then Claims 11.12/11.13 levels intersected and cut to countable cofinality above aleph0 and lam0.",
+    "score": 70,
+    "tier": "T4",
+    "tierName": "hard"
+   },
+   "column": 3
+  },
+  {
+   "id": "infra_11_9_sc_transport",
+   "label": "Theorem 11.9 (Classification with prescribed basis maps): transport to G_L: the second assertion for arbitrary pointed systems follows from the same assertion for objects of G_L with their faces",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_9_sc_transport.lean",
+   "detail": "aec.tex 4492 \"We finish the second assertion of the theorem. Identify the two bases with X, and keep the prescribed bijections of all complementary pieces.\"; 4332 \"The resulting scheme is denoted G_L\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 11.9 (Classification with prescribed basis maps): transport to G_L: the second assertion for arbitrary pointed systems follows from the same assertion for objects of G_L with their faces",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Realize X, Y, Z by Gd.realize; conjugate fY, fZ and CY, CZ, e by the realizing isomorphisms (PointedSystemMap.exists_inverse, exists_geometricArrow), get scheme arrows by arrow_exists, apply h, conjugate back.",
+    "score": 60,
+    "tier": "T4",
+    "tierName": "hard"
+   },
+   "column": 3
+  },
+  {
+   "id": "infra_11_9_sc_union",
+   "label": "Theorem 11.9 (Classification with prescribed basis maps): the union of the coherent isomorphisms of an exhausting chain of stages is a system isomorphism over X realizing the prescribed bijections",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_9_sc_union.lean",
+   "detail": "TRANSITIVE-BLOCKED on infra_11_9_sc_reflect. aec.tex 4496 \"The union of these countably many coherent isomorphisms covers both targets, since every list in both exhaustions is eventually included. It is therefore a system isomorphism over X. It realizes all prescribed basis bijections: every basis element is eventually in the domain, and the invariant determines its image.\"",
+   "path": "main",
+   "status": "blocked",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 11.9 (Classification with prescribed basis maps): the union of the coherent isomorphisms of an exhausting chain of stages is a system isomorphism over X realizing the prescribed bijections",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_11_9_sc_reflect"
+   ],
+   "blockers": [
+    "infra_11_9_sc_reflect"
+   ],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Define g(uy_k a) = uz_k a (coherent by Le); union of a chain of embeddings is a bijective embedding, hence strong; pieces, pointedness, commutation and e from the stages and sc_reflect.",
+    "score": 65,
+    "tier": "T4",
+    "tierName": "hard"
+   },
+   "column": 2
+  },
+  {
    "id": "infra_11_9_second",
    "label": "Theorem 11.9 second assertion from the first",
    "section": 11,
    "file": "AEC/Section11/infra_11_9_second.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "aec.tex 4553 'Refine the levels using Proposition 11.7'; 4555–4557 back-and-forth with Claims 11.12 and 11.13 over countable exhaustions. Levels: categoricity ∩ Claim 11.10 (EligibleSubclass) fed to Prop 11.7, then Claim 11.13's class (contains 11.11's, 7.9/7.13's) and Claim 11.12's threshold.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 4553 'Refine the levels using Proposition 11.7'; 4555–4557 back-and-forth with Claims 11.12 and 11.13 over countable exhaustions. Levels: categoricity ∩ Claim 11.10 (EligibleSubclass) fed to Prop 11.7, then Claim 11.13's class (contains 11.11's, 7.9/7.13's) and Claim 11.12's threshold.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 11.9 second assertion from the first",
    "sectionTitle": "Section 11",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_11_9_sc_categorical",
+    "infra_11_9_sc_core",
+    "infra_11_9_sc_root_iso",
+    "infra_11_9_sc_scheme",
+    "infra_11_9_sc_transport"
+   ],
    "declKind": "theorem",
    "deps": [
     "claim_11_10",
     "claim_11_12",
     "claim_11_13",
+    "infra_11_9_sc_categorical",
+    "infra_11_9_sc_core",
+    "infra_11_9_sc_root_iso",
+    "infra_11_9_sc_scheme",
+    "infra_11_9_sc_transport",
     "proposition_11_7"
    ],
    "idk": false,
@@ -15982,7 +16452,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1,
+   "column": 3,
    "startStep": "State the boundary-diagram and inside-target extension substeps separately; start with the exact occurrence-tagged boundary invariant."
   },
   {
@@ -16023,7 +16493,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1,
+   "column": 3,
    "startStep": "Formalize the occurrence-tagged boundary-list conclusion before attempting the return-tree argument."
   },
   {
@@ -16516,7 +16986,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1,
+   "column": 3,
    "startStep": "Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound."
   },
   {
@@ -16639,7 +17109,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2,
+   "column": 4,
    "startStep": "First prove a μ-sized convex strip can avoid the old tuple supports, then state realization over the outside layout."
   },
   {
@@ -17798,7 +18268,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2
+   "column": 4
   },
   {
    "id": "infra_14_4_assemble",
@@ -18417,7 +18887,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3
+   "column": 5
   },
   {
    "id": "infra_14_5_remaining",
@@ -72992,6 +73462,66 @@
    "kind": "hard"
   },
   {
+   "from": "infra_11_9_sc_back",
+   "to": "infra_11_9_sc_core",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_9_sc_categorical",
+   "to": "infra_11_9_second",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_9_sc_core",
+   "to": "infra_11_9_second",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_9_sc_exhaust",
+   "to": "infra_11_9_sc_core",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_9_sc_forth",
+   "to": "infra_11_9_sc_back",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_9_sc_forth",
+   "to": "infra_11_9_sc_core",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_9_sc_init",
+   "to": "infra_11_9_sc_core",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_9_sc_reflect",
+   "to": "infra_11_9_sc_union",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_9_sc_root_iso",
+   "to": "infra_11_9_second",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_9_sc_scheme",
+   "to": "infra_11_9_second",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_9_sc_transport",
+   "to": "infra_11_9_second",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_9_sc_union",
+   "to": "infra_11_9_sc_core",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -73182,10 +73712,8 @@
   }
  ],
  "frontier": [
-  "infra_11_9_second",
-  "infra_12_2_step",
-  "infra_12_3_above",
-  "infra_12_5_raw"
+  "infra_11_9_sc_forth",
+  "infra_11_9_sc_reflect"
  ],
- "columnCount": 3
+ "columnCount": 5
 }

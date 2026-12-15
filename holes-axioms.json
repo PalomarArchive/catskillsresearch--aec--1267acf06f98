@@ -1793,6 +1793,72 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_11_9_sc_back": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_9_sc_categorical": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_9_sc_core": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_9_sc_exhaust": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_9_sc_forth": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_9_sc_init": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_9_sc_reflect": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_9_sc_root_iso": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_9_sc_scheme": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_9_sc_transport": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_9_sc_union": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_11_9_second": [
    "propext",
    "sorryAx",
@@ -7769,7 +7835,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T07:14:28Z",
+ "generated": "2026-12-15T07:25:52Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",
@@ -8129,6 +8195,17 @@
   "infra_11_9_first_step": "theorem",
   "infra_11_9_first_zero": "theorem",
   "infra_11_9_remaining": "theorem",
+  "infra_11_9_sc_back": "theorem",
+  "infra_11_9_sc_categorical": "theorem",
+  "infra_11_9_sc_core": "theorem",
+  "infra_11_9_sc_exhaust": "theorem",
+  "infra_11_9_sc_forth": "theorem",
+  "infra_11_9_sc_init": "theorem",
+  "infra_11_9_sc_reflect": "theorem",
+  "infra_11_9_sc_root_iso": "theorem",
+  "infra_11_9_sc_scheme": "theorem",
+  "infra_11_9_sc_transport": "theorem",
+  "infra_11_9_sc_union": "theorem",
   "infra_11_9_second": "theorem",
   "infra_12_2_assemble": "theorem",
   "infra_12_2_remaining": "theorem",
