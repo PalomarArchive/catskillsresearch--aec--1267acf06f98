@@ -9299,5 +9299,77 @@
   "score": 45,
   "tier": "T3",
   "tierName": "medium"
+ },
+ "infra_12_3_sep_count": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Cardinal.mk_arrow, mk_toType, card_ord (aec.tex 4720).",
+  "score": 15,
+  "tier": "T1",
+  "tierName": "trivial"
+ },
+ "infra_12_3_sep_params": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Sum over i < ϵ of 2^|i|·|β| ≤ ε·χ·σ ≤ χ by sc.short, eps_le and σ < χ (aec.tex 4718).",
+  "score": 40,
+  "tier": "T3",
+  "tierName": "medium"
+ },
+ "infra_12_3_sep_first": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Least index (well-foundedness of Iio ϵ) where the two leaves differ (aec.tex 4720).",
+  "score": 30,
+  "tier": "T2",
+  "tierName": "easy"
+ },
+ "infra_12_3_sep_transfer": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "SD.of_strong for both maps, then symm/trans; cardinality of N from injectivity (aec.tex 4720).",
+  "score": 30,
+  "tier": "T2",
+  "tierName": "easy"
+ },
+ "infra_12_3_sep_bridge": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "diagram_iso gives a structural isomorphism; structural_iso + permitted_iff give a pointed system map agreeing on faces; read at the top vertex through the face casts (aec.tex 4720, Definition 5.2).",
+  "score": 65,
+  "tier": "T4",
+  "tierName": "hard"
+ },
+ "infra_12_3_sep_node_arrow": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "subst hκ; g := incC at the top; copyF_inc; comm of incC, leaf iso comm and extension, b_comm (aec.tex 4720).",
+  "score": 45,
+  "tier": "T3",
+  "tierName": "medium"
  }
 }

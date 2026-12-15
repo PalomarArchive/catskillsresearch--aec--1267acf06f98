@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-15T12:44:20Z",
+ "updated": "2026-12-15T12:53:24Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 6,
+ "sorryCount": 11,
  "doneCount": 1899,
  "counts": {
-  "open": 4,
+  "open": 9,
   "blocked": 2,
-  "provisional": 34,
+  "provisional": 35,
   "done": 1899,
   "idk": 0
  },
@@ -18,9 +18,9 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 4,
+  "open": 9,
   "blocked": 2,
-  "provisional": 25,
+  "provisional": 26,
   "done": 1703,
   "idk": 0
  },
@@ -45,23 +45,18 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_3_plus_family",
+   "id": "infra_12_3_up_separate",
    "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_12_3_up_plus",
-   "from": "provisional",
-   "to": "done"
+   "to": "provisional"
   }
  ],
  "difficultyCounts": {
   "open": {
-   "T1": 0,
-   "T2": 0,
-   "T3": 0,
-   "T4": 1,
-   "T5": 3
+   "T1": 1,
+   "T2": 2,
+   "T3": 2,
+   "T4": 2,
+   "T5": 2
   },
   "blocked": {
    "T1": 0,
@@ -18070,6 +18065,234 @@
    "column": 1
   },
   {
+   "id": "infra_12_3_sep_bridge",
+   "label": "Lemma 12.3 (Joint boundary comparisons): (g5) reading the orbits at the top vertex: an equality of working-scheme diagrams over the presented object U of lists of top-vertex occurrences is implemented by a strong self-embedding of the top vertex of its G_L presentation matching the lists (Definition 5.2 diagram_iso, structural isomorphisms are permitted, permitted arrows are Definition 11.1 arrows)",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_3_sep_bridge.lean",
+   "detail": "aec.tex 4718 \"At a leaf, apply the induction hypothesis once more ... Obtain a full isomorphism j_η: C_η ≃ R_ϵ. Let A be the list of all reference images of the splitting tests. Its length is at most χ, since there were at most χ splitting nodes and each test had length at most σ.\"; 4720 \"For two different leaves, use their first splitting node. The associated test has the same image in A on both branches, whereas its comparison with the images of f is opposite. Arrow preservation of diagrams carries this distinction to the leaves, and j_η preserves it in R_ϵ. Consequently the 2^ϵ lists j_η(f_η) lie in different orbits over A.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 12.3 (Joint boundary comparisons): (g5) reading the orbits at the top vertex: an equality of working-scheme diagrams over the presented object U of lists of top-vertex occurrences is implemented by a strong self-embedding of the top vertex of its G_L presentation matching the lists (Definition 5.2 diagram_iso, structural isomorphisms are permitted, permitted arrows are Definition 11.1 arrows)",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "diagram_iso gives a structural isomorphism; structural_iso + permitted_iff give a pointed system map agreeing on faces; read at the top vertex through the face casts (aec.tex 4720, Definition 5.2).",
+    "score": 65,
+    "tier": "T4",
+    "tierName": "hard"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_12_3_sep_count",
+   "label": "Lemma 12.3 (Joint boundary comparisons): (g1) the leaves: functions from sc.ε.ord.ToType (the ordinal ϵ as a type, Ordinal.ToType.mk : Iio ϵ ≃o ϵ.ToType) to Bool number 2^ϵ",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_3_sep_count.lean",
+   "detail": "aec.tex 4718 \"At a leaf, apply the induction hypothesis once more ... Obtain a full isomorphism j_η: C_η ≃ R_ϵ. Let A be the list of all reference images of the splitting tests. Its length is at most χ, since there were at most χ splitting nodes and each test had length at most σ.\"; 4720 \"For two different leaves, use their first splitting node. The associated test has the same image in A on both branches, whereas its comparison with the images of f is opposite. Arrow preservation of diagrams carries this distinction to the leaves, and j_η preserves it in R_ϵ. Consequently the 2^ϵ lists j_η(f_η) lie in different orbits over A.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 12.3 (Joint boundary comparisons): (g1) the leaves: functions from sc.ε.ord.ToType (the ordinal ϵ as a type, Ordinal.ToType.mk : Iio ϵ ≃o ϵ.ToType) to Bool number 2^ϵ",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Cardinal.mk_arrow, mk_toType, card_ord (aec.tex 4720).",
+    "score": 15,
+    "tier": "T1",
+    "tierName": "trivial"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_12_3_sep_first",
+   "label": "Lemma 12.3 (Joint boundary comparisons): (g3) the first splitting node of two different leaves: a stage i with succ i ≤ ϵ below which the two leaves agree and at which they differ",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_3_sep_first.lean",
+   "detail": "aec.tex 4718 \"At a leaf, apply the induction hypothesis once more ... Obtain a full isomorphism j_η: C_η ≃ R_ϵ. Let A be the list of all reference images of the splitting tests. Its length is at most χ, since there were at most χ splitting nodes and each test had length at most σ.\"; 4720 \"For two different leaves, use their first splitting node. The associated test has the same image in A on both branches, whereas its comparison with the images of f is opposite. Arrow preservation of diagrams carries this distinction to the leaves, and j_η preserves it in R_ϵ. Consequently the 2^ϵ lists j_η(f_η) lie in different orbits over A.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 12.3 (Joint boundary comparisons): (g3) the first splitting node of two different leaves: a stage i with succ i ≤ ϵ below which the two leaves agree and at which they differ",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Least index (well-foundedness of Iio ϵ) where the two leaves differ (aec.tex 4720).",
+    "score": 30,
+    "tier": "T2",
+    "tierName": "easy"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_12_3_sep_node_arrow",
+   "label": "Lemma 12.3 (Joint boundary comparisons): (g6) from a node to a leaf: for a leaf η, its restriction κ to succ i and a leaf isomorphism j_η, the branch inclusion of the node world into the leaf world is strong, carries the copy of f to the copy of f, and j_η carries it on every proper face to the reference image of the boundary map at the node",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_3_sep_node_arrow.lean",
+   "detail": "aec.tex 4718 \"At a leaf, apply the induction hypothesis once more ... Obtain a full isomorphism j_η: C_η ≃ R_ϵ. Let A be the list of all reference images of the splitting tests. Its length is at most χ, since there were at most χ splitting nodes and each test had length at most σ.\"; 4720 \"For two different leaves, use their first splitting node. The associated test has the same image in A on both branches, whereas its comparison with the images of f is opposite. Arrow preservation of diagrams carries this distinction to the leaves, and j_η preserves it in R_ϵ. Consequently the 2^ϵ lists j_η(f_η) lie in different orbits over A.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 12.3 (Joint boundary comparisons): (g6) from a node to a leaf: for a leaf η, its restriction κ to succ i and a leaf isomorphism j_η, the branch inclusion of the node world into the leaf world is strong, carries the copy of f to the copy of f, and j_η carries it on every proper face to the reference image of the boundary map at the node",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "subst hκ; g := incC at the top; copyF_inc; comm of incC, leaf iso comm and extension, b_comm (aec.tex 4720).",
+    "score": 45,
+    "tier": "T3",
+    "tierName": "medium"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_12_3_sep_params",
+   "label": "Lemma 12.3 (Joint boundary comparisons): (g2) the parameters: the splitting tests (one for each node of length below ϵ and each index of β) number at most χ (\"there were at most χ splitting nodes and each test had length at most σ\")",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_3_sep_params.lean",
+   "detail": "aec.tex 4718 \"At a leaf, apply the induction hypothesis once more ... Obtain a full isomorphism j_η: C_η ≃ R_ϵ. Let A be the list of all reference images of the splitting tests. Its length is at most χ, since there were at most χ splitting nodes and each test had length at most σ.\"; 4720 \"For two different leaves, use their first splitting node. The associated test has the same image in A on both branches, whereas its comparison with the images of f is opposite. Arrow preservation of diagrams carries this distinction to the leaves, and j_η preserves it in R_ϵ. Consequently the 2^ϵ lists j_η(f_η) lie in different orbits over A.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 12.3 (Joint boundary comparisons): (g2) the parameters: the splitting tests (one for each node of length below ϵ and each index of β) number at most χ (\"there were at most χ splitting nodes and each test had length at most σ\")",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Sum over i < ϵ of 2^|i|·|β| ≤ ε·χ·σ ≤ χ by sc.short, eps_le and σ < χ (aec.tex 4718).",
+    "score": 40,
+    "tier": "T3",
+    "tierName": "medium"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_12_3_sep_transfer",
+   "label": "Lemma 12.3 (Joint boundary comparisons): (g4) arrow preservation of diagrams: a difference of stable diagrams of two lists is carried by strong embeddings of their models into one model (\"Arrow preservation of diagrams carries this distinction to the leaves, and j_η preserves it\")",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_3_sep_transfer.lean",
+   "detail": "aec.tex 4718 \"At a leaf, apply the induction hypothesis once more ... Obtain a full isomorphism j_η: C_η ≃ R_ϵ. Let A be the list of all reference images of the splitting tests. Its length is at most χ, since there were at most χ splitting nodes and each test had length at most σ.\"; 4720 \"For two different leaves, use their first splitting node. The associated test has the same image in A on both branches, whereas its comparison with the images of f is opposite. Arrow preservation of diagrams carries this distinction to the leaves, and j_η preserves it in R_ϵ. Consequently the 2^ϵ lists j_η(f_η) lie in different orbits over A.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 12.3 (Joint boundary comparisons): (g4) arrow preservation of diagrams: a difference of stable diagrams of two lists is carried by strong embeddings of their models into one model (\"Arrow preservation of diagrams carries this distinction to the leaves, and j_η preserves it\")",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "SD.of_strong for both maps, then symm/trans; cardinality of N from injectivity (aec.tex 4720).",
+    "score": 30,
+    "tier": "T2",
+    "tierName": "easy"
+   },
+   "column": 1
+  },
+  {
    "id": "infra_12_3_up_count",
    "label": "Lemma 12.3 (Joint boundary comparisons): (h) the count: 2^ϵ lists of length at most σ in pairwise different orbits over at most χ parameters contradict the bound χ of Lemma 6.1",
    "section": 12,
@@ -18342,15 +18565,15 @@
    "label": "Lemma 12.3 (Joint boundary comparisons): (g) separation: with A the reference images of the splitting tests (at most χ), the 2^ϵ lists j_η(f_η), read in an object of G_L presenting R_ϵ, lie in pairwise different orbits over A",
    "section": 12,
    "file": "AEC/Section12/infra_12_3_up_separate.lean",
-   "detail": "aec.tex 4718 \"Let A be the list of all reference images of the splitting tests. Its length is at most χ, since there were at most χ splitting nodes and each test had length at most σ.\"; 4720 \"For two different leaves, use their first splitting node. The associated test has the same image in A on both branches, whereas its comparison with the images of f is opposite. Arrow preservation of diagrams carries this distinction to the leaves, and j_η preserves it in R_ϵ. Consequently the 2^ϵ lists j_η (f_η) lie in different orbits over A.\"",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 4718 \"Let A be the list of all reference images of the splitting tests. Its length is at most χ, since there were at most χ splitting nodes and each test had length at most σ.\"; 4720 \"For two different leaves, use their first splitting node. The associated test has the same image in A on both branches, whereas its comparison with the images of f is opposite. Arrow preservation of diagrams carries this distinction to the leaves, and j_η preserves it in R_ϵ. Consequently the 2^ϵ lists j_η (f_η) lie in different orbits over A.\"",
    "path": "main",
-   "status": "open",
+   "status": "provisional",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 12.3 (Joint boundary comparisons): (g) separation: with A the reference images of the splitting tests (at most χ), the 2^ϵ lists j_η(f_η), read in an object of G_L presenting R_ϵ, lie in pairwise different orbits over A",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
@@ -18359,8 +18582,22 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "deps": [],
-   "blockers": [],
+   "deps": [
+    "infra_12_3_sep_bridge",
+    "infra_12_3_sep_count",
+    "infra_12_3_sep_first",
+    "infra_12_3_sep_node_arrow",
+    "infra_12_3_sep_params",
+    "infra_12_3_sep_transfer"
+   ],
+   "blockers": [
+    "infra_12_3_sep_bridge",
+    "infra_12_3_sep_count",
+    "infra_12_3_sep_first",
+    "infra_12_3_sep_node_arrow",
+    "infra_12_3_sep_params",
+    "infra_12_3_sep_transfer"
+   ],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -75121,6 +75358,36 @@
    "kind": "hard"
   },
   {
+   "from": "infra_12_3_sep_bridge",
+   "to": "infra_12_3_up_separate",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_3_sep_count",
+   "to": "infra_12_3_up_separate",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_3_sep_first",
+   "to": "infra_12_3_up_separate",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_3_sep_node_arrow",
+   "to": "infra_12_3_up_separate",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_3_sep_params",
+   "to": "infra_12_3_up_separate",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_3_sep_transfer",
+   "to": "infra_12_3_up_separate",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -75312,7 +75579,12 @@
  ],
  "frontier": [
   "infra_12_2_succ_active",
-  "infra_12_3_up_separate",
+  "infra_12_3_sep_bridge",
+  "infra_12_3_sep_count",
+  "infra_12_3_sep_first",
+  "infra_12_3_sep_node_arrow",
+  "infra_12_3_sep_params",
+  "infra_12_3_sep_transfer",
   "infra_12_3_up_tree",
   "infra_12_5_raw"
  ],
