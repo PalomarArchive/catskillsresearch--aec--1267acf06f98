@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T15:55:28Z",
+ "updated": "2026-12-15T15:56:29Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 7,
- "doneCount": 1944,
+ "sorryCount": 6,
+ "doneCount": 1945,
  "counts": {
-  "open": 5,
+  "open": 4,
   "blocked": 2,
   "provisional": 34,
-  "done": 1944,
+  "done": 1945,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 5,
+  "open": 4,
   "blocked": 2,
   "provisional": 25,
-  "done": 1748,
+  "done": 1749,
   "idk": 0
  },
  "legend": {
@@ -45,7 +45,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_2_id_query_out",
+   "id": "infra_12_2_id_query_in",
    "from": "open",
    "to": "done"
   }
@@ -54,7 +54,7 @@
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 2,
+   "T3": 1,
    "T4": 3,
    "T5": 0
   },
@@ -17326,8 +17326,7 @@
    ],
    "blockers": [
     "infra_12_2_id_bridge",
-    "infra_12_2_id_levels",
-    "infra_12_2_id_query_in"
+    "infra_12_2_id_levels"
    ],
    "difficulty": {
     "features": {
@@ -17730,17 +17729,16 @@
    "file": "AEC/Section12/infra_12_2_id_query_in.lean",
    "detail": "aec.tex 4770 \"The finite family of these designated parts is exactly a parameter layout covered by Lemma 12.5.\"; 4778 \"Prescribe its joint comparisons with B⁺ by transport along h\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 12.2 (Exact geometric boundary lifting): (i4) every term of a designated part J_A that is the vertex order of a proper face, read in the top, is the transport along h of a boundary occurrence",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -77314,7 +77312,6 @@
   "infra_12_2_fw_realize",
   "infra_12_2_id_bridge",
   "infra_12_2_id_levels",
-  "infra_12_2_id_query_in",
   "infra_12_5_raw"
  ],
  "columnCount": 2

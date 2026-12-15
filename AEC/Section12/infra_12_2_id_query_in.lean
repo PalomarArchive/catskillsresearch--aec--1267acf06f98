@@ -34,7 +34,29 @@ theorem infra_12_2_id_query_in {K : AbstractElementaryClass.{u}} {D : MinimalDat
       Tm.E.realize (SupportTerm.along
           ((OrderEmbedding.subtype _).trans φ.symm.toOrderEmbedding) r) =
         pY.iso Finset.univ (Y.le (Finset.subset_univ s) (h.onFace s hs x)) := by
-  sorry
+  classical
+  have hpos : ∀ k, ∃ p : d.Vertex s, φ (d.incl (Finset.subset_univ s) p) = (r.pos k).1 :=
+    fun k => hA _ (r.pos k).2
+  choose P hP using hpos
+  have hPmono : StrictMono P := by
+    intro k l hkl
+    have h1 := r.increasing hkl
+    have h2 : φ (d.incl (Finset.subset_univ s) (P k)) < φ (d.incl (Finset.subset_univ s) (P l)) := by
+      rw [hP, hP]; exact h1
+    exact (d.incl (Finset.subset_univ s)).lt_iff_lt.mp (φ.lt_iff_lt.mp h2)
+  let r' : SupportTerm Tm.E.lab Tm.E.arity (d.Vertex s) := ⟨r.label, P, hPmono⟩
+  obtain ⟨y, hy⟩ : ∃ y, pY.iso s y = Tm.E.realize r' :=
+    ⟨(pY.iso s).symm (Tm.E.realize r'), by simp⟩
+  obtain ⟨x, hx⟩ : ∃ x, h.onFace s hs x = y := ⟨(h.onFace s hs).symm y, by simp⟩
+  refine ⟨x, ?_⟩
+  have e : SupportTerm.along ((OrderEmbedding.subtype _).trans φ.symm.toOrderEmbedding) r =
+      SupportTerm.along (d.incl (Finset.subset_univ s)) r' := by
+    refine SupportTerm.ext_of_label_eq rfl (fun a => ?_)
+    show φ.symm (r.pos a).1 = d.incl (Finset.subset_univ s) (P a)
+    rw [← hP a]
+    simp
+  rw [e, ← Tm.E.realize_along, ← hy, ← hx]
+  exact (pY.comm _ _).symm
 
 end
 end AEC
