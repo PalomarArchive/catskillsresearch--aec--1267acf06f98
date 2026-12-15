@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T16:42:14Z",
+ "updated": "2026-12-15T16:43:47Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 12,
- "doneCount": 1954,
+ "sorryCount": 11,
+ "doneCount": 1955,
  "counts": {
   "open": 5,
-  "blocked": 7,
+  "blocked": 6,
   "provisional": 37,
-  "done": 1954,
+  "done": 1955,
   "idk": 0
  },
  "goalCounts": {
@@ -19,9 +19,9 @@
  },
  "subgoalCounts": {
   "open": 5,
-  "blocked": 7,
+  "blocked": 6,
   "provisional": 28,
-  "done": 1758,
+  "done": 1759,
   "idk": 0
  },
  "legend": {
@@ -45,9 +45,14 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_5_freeze",
+   "id": "infra_12_5_exc_cut",
    "from": "open",
    "to": "done"
+  },
+  {
+   "id": "infra_12_5_slot",
+   "from": "blocked",
+   "to": "open"
   }
  ],
  "difficultyCounts": {
@@ -61,7 +66,7 @@
   "blocked": {
    "T1": 0,
    "T2": 0,
-   "T3": 5,
+   "T3": 4,
    "T4": 2,
    "T5": 0
   },
@@ -20567,17 +20572,17 @@
    "file": "AEC/Section12/infra_12_5_exc_cut.lean",
    "detail": "aec.tex 4742 \"Every nonexceptional old fiber lies wholly in one strict cut of F: it contains no point of F, no candidate support splits it, and distinct exceptional fibers are convex and disjoint from it.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 12.5 (Testing on rationally tiled parameter orders): a nonexceptional old fibre lies wholly in one strict cut of F: every position of F lies below all or above all of its positions",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
+    "Classical.choice",
     "Quot.sound"
    ],
    "declKind": "theorem",
@@ -20939,7 +20944,7 @@
    "file": "AEC/Section12/infra_12_5_slot.lean",
    "detail": "aec.tex 4742 \"For each tile label i and strict cut u of F, record the ordinal length α_{i,u} of the horizontal positions of nonexceptional fibers of tile i lying in that cut. These positions form an interval of the well-order H_i.\"",
    "path": "main",
-   "status": "blocked",
+   "status": "open",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 12.5 (Testing on rationally tiled parameter orders): for each strict cut u of F and colour, the nonfrozen old positions in u of that colour form (horizontal positions of nonexceptional fibres of the tile in u, a well-ordered set of ordinal length α_{i,u}) × ℚ",
@@ -20958,9 +20963,7 @@
     "infra_12_5_exc_cut",
     "infra_12_5_frozen_iff"
    ],
-   "blockers": [
-    "infra_12_5_exc_cut"
-   ],
+   "blockers": [],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -78122,7 +78125,6 @@
  ],
  "frontier": [
   "infra_12_5_embed",
-  "infra_12_5_exc_cut",
   "infra_12_5_witness"
  ],
  "columnCount": 4
