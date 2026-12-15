@@ -8,6 +8,7 @@ public import AEC.Section11.infra_11_10_orbit_bound
 - step: (h) the count: 2^ϵ lists of length at most σ in pairwise different orbits over at most χ parameters contradict the bound χ of Lemma 6.1.
 - excerpt: aec.tex 4696 "so that Lemma 6.1 gives at most χ orbits of σ-lists over χ parameters"; 4720 "Consequently the 2^ϵ lists j_η (f_η) lie in different orbits over A. This contradicts the bound χ."
 - note: REPAIR OF STUB DECOMPOSITION (Dec 15): piece of `infra_12_3_act_upper` (split (a)–(h) of its file note).
+- note: proved (Dec 15): `orbitFamily_overflow` against `infra_11_10_orbit_bound` (Lemma 6.1 in the scheme, `general_lemma_6_1_scheme`).
 -/
 @[expose] public section
 
@@ -28,7 +29,7 @@ theorem infra_12_3_up_count {S : SystemShape.{u}} {K : AbstractElementaryClass.{
     (hsep : ∀ b1 b2, b1 ≠ b2 →
       ¬ W.DiagramEq (X := F.U) (Y := F.U) (Sum.elim (F.image b1) F.param)
         (Sum.elim (F.image b2) F.param)) : False := by
-  sorry
+  exact orbitFamily_overflow F hcard hsep (infra_11_10_orbit_bound W Pd hμ hlab hι F)
 
 end
 end AEC

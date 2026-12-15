@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T11:31:22Z",
+ "updated": "2026-12-15T11:32:50Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 13,
- "doneCount": 1879,
+ "sorryCount": 12,
+ "doneCount": 1880,
  "counts": {
-  "open": 11,
+  "open": 10,
   "blocked": 2,
   "provisional": 34,
-  "done": 1879,
+  "done": 1880,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 11,
+  "open": 10,
   "blocked": 2,
   "provisional": 25,
-  "done": 1683,
+  "done": 1684,
   "idk": 0
  },
  "legend": {
@@ -45,14 +45,14 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_3_act_upper",
+   "id": "infra_12_3_up_count",
    "from": "open",
-   "to": "provisional"
+   "to": "done"
   }
  ],
  "difficultyCounts": {
   "open": {
-   "T1": 2,
+   "T1": 1,
    "T2": 0,
    "T3": 0,
    "T4": 3,
@@ -17351,7 +17351,6 @@
     "infra_12_3_up_tree"
    ],
    "blockers": [
-    "infra_12_3_up_count",
     "infra_12_3_up_failing",
     "infra_12_3_up_leaf",
     "infra_12_3_up_limit",
@@ -17590,17 +17589,16 @@
    "file": "AEC/Section12/infra_12_3_up_count.lean",
    "detail": "aec.tex 4696 \"so that Lemma 6.1 gives at most χ orbits of σ-lists over χ parameters\"; 4720 \"Consequently the 2^ϵ lists j_η (f_η) lie in different orbits over A. This contradicts the bound χ.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 12.3 (Joint boundary comparisons): (h) the count: 2^ϵ lists of length at most σ in pairwise different orbits over at most χ parameters contradict the bound χ of Lemma 6.1",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -74769,7 +74767,6 @@
  ],
  "frontier": [
   "infra_12_2_succ_active",
-  "infra_12_3_up_count",
   "infra_12_3_up_failing",
   "infra_12_3_up_leaf",
   "infra_12_3_up_limit",
