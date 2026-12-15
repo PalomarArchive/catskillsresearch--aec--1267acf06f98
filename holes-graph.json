@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T18:20:59Z",
+ "updated": "2026-12-15T18:27:35Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 4,
- "doneCount": 2008,
+ "sorryCount": 3,
+ "doneCount": 2009,
  "counts": {
-  "open": 3,
+  "open": 2,
   "blocked": 1,
   "provisional": 17,
-  "done": 2008,
+  "done": 2009,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 3,
+  "open": 2,
   "blocked": 1,
   "provisional": 12,
-  "done": 1808,
+  "done": 1809,
   "idk": 0
  },
  "legend": {
@@ -45,14 +45,9 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_14_3_st_layer_bdry",
+   "id": "infra_14_3_st_succ",
    "from": "open",
    "to": "done"
-  },
-  {
-   "id": "infra_14_3_st_succ",
-   "from": "blocked",
-   "to": "open"
   }
  ],
  "difficultyCounts": {
@@ -60,7 +55,7 @@
    "T1": 0,
    "T2": 0,
    "T3": 1,
-   "T4": 2,
+   "T4": 1,
    "T5": 0
   },
   "blocked": {
@@ -22417,8 +22412,7 @@
     "infra_14_3_st_succ"
    ],
    "blockers": [
-    "infra_14_3_st_limit",
-    "infra_14_3_st_succ"
+    "infra_14_3_st_limit"
    ],
    "column": 2,
    "difficulty": {
@@ -22854,17 +22848,16 @@
    "file": "AEC/Section14/infra_14_3_st_succ.lean",
    "detail": "Suppose $ U_{i^{±}} $ and $ f_{i} $ are given. Choose a cardinal χ < κ which bounds γ, all retained piece sizes, all old vertex sizes, and the next requested enumeration segments. ... Apply the extension part of Lemma 14.2. ... Add a new last axis k. ... The cardinal induction hypothesis applies to this shape as well, since it is simultaneous in the number of axes and its maximum decreased. It yields an isomorphism of the new tops extending $ f_{i} $ and all the enlarged proper-face maps. This is the required $ f_{i+1}. $",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 14.3 (Exact lifting at every larger cardinal): Suppose U_i± and f_i are given",
    "sectionTitle": "Section 14",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -79166,8 +79159,7 @@
  ],
  "frontier": [
   "infra_14_3_st_final",
-  "infra_14_3_st_limit",
-  "infra_14_3_st_succ"
+  "infra_14_3_st_limit"
  ],
  "columnCount": 2
 }

@@ -87,11 +87,7 @@ The old pieces have their previous cardinalities and the additional pieces all h
 
 Prescribe the boundary maps of these enlarged shapes by $ f_{i} $ on the entire old cube and by the given $ h_{t} $ on every enlarged proper face of the new cube. They commute on all indicated subfaces: on an old proper face the two prescriptions already agree by the invariant for $ f_{i}. $ The cardinal induction hypothesis applies to this shape as well, since it is simultaneous in the number of axes and its maximum decreased. It yields an isomorphism of the new tops extending $ f_{i} $ and all the enlarged proper-face maps. This is the required $ f_{i+1}. $
 
-S
-
-coherent,At a nonzeroso $ f_{i} $ is limitan ontoi <isomorphismδ, take componentwisebetween theseunionsunions,andwithput $ itsf_{i} $ =requiredj<i $ f_{j} $ face. Therestrictions.maps are
-
-The component unions are strong submodels of the actual ambient vertices by the AEC common-upper-bound axiom. Union pieces are still independent by finite character. Every point in a union vertex occurs at some stage and has a finite support in that stage’s selected pieces, so the union pieces span. These are thus systems of the required shape, and inclusions continue to preserve relative independence.
+At a nonzero limit $ i < \delta $, take componentwise unions and put $ f_{i} = \bigcup_{j<i} f_{j} $. The maps are coherent, so $ f_{i} $ is an onto isomorphism between these unions, with its required face restrictions. The component unions are strong submodels of the actual ambient vertices by the AEC common-upper-bound axiom. Union pieces are still independent by finite character. Every point in a union vertex occurs at some stage and has a finite support in that stage’s selected pieces, so the union pieces span. These are thus systems of the required shape, and inclusions continue to preserve relative independence.
 
 Here are the cardinal calculations at proper stages. If $ κ = τ^{+} $ is a successor cardinal, choose χ = τ at the initial and every growth stage. Every proper stage index has cardinality at most τ, and every union at such a stage has size at most τ · τ = τ. The enumeration segments below κ also have size at most τ. Hence every stated choice and every proper-stage induction application has maximum strictly below κ.
 

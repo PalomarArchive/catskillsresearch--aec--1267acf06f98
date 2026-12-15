@@ -4,7 +4,7 @@ public import AEC.Section14.LiftStage
 
 /-!
 - result: Theorem 14.3 (Exact lifting at every larger cardinal)
-- source: AEC/Section14/text.md:102
+- source: AEC/Section14/text.md:98
 - step: At a limit their sizes are the same cardinal sum of the initial piece and the previously added disjoint pieces.
 - excerpt: The variable pieces have equal sizes on the two sides and at all growing labels. This is immediate initially and at successors, where the same additional cardinal χ is used everywhere. At a limit their sizes are the same cardinal sum of the initial piece and the previously added disjoint pieces.
 
