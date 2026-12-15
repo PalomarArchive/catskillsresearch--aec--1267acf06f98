@@ -8663,5 +8663,29 @@
   "score": 20,
   "tier": "T2",
   "tierName": "easy"
+ },
+ "infra_14_5_point_data": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Needs minimal data with the Definition 10.3 product clauses (ProductAxioms) as well as Proposition 10.2's LamClosed; no construction of ProductAxioms exists in the repo.",
+  "score": 90,
+  "tier": "T4",
+  "tierName": "hard"
+ },
+ "infra_14_5_point_pattern": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Above a categorical rho, every model carries the fixed point pattern: LS submodel of size rho, categoricity at rho with the extended placement E(J0+(lambda+rho)), strong transport of the diagram.",
+  "score": 40,
+  "tier": "T3",
+  "tierName": "medium"
  }
 }

@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-15T08:53:50Z",
+ "updated": "2026-12-15T08:57:35Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 6,
+ "sorryCount": 7,
  "doneCount": 1851,
  "counts": {
-  "open": 3,
-  "blocked": 3,
-  "provisional": 29,
+  "open": 5,
+  "blocked": 2,
+  "provisional": 30,
   "done": 1851,
   "idk": 0
  },
@@ -18,9 +18,9 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 3,
-  "blocked": 3,
-  "provisional": 20,
+  "open": 5,
+  "blocked": 2,
+  "provisional": 21,
   "done": 1655,
   "idk": 0
  },
@@ -45,24 +45,24 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_2_step_zero",
-   "from": "open",
-   "to": "done"
+   "id": "infra_14_5_point",
+   "from": "blocked",
+   "to": "provisional"
   }
  ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 0,
-   "T4": 3,
+   "T3": 1,
+   "T4": 4,
    "T5": 0
   },
   "blocked": {
    "T1": 0,
    "T2": 0,
    "T3": 0,
-   "T4": 3,
+   "T4": 2,
    "T5": 0
   },
   "idk": {
@@ -18216,24 +18216,28 @@
    "label": "Thm 14.5 point pattern",
    "section": 14,
    "file": "AEC/Section14/infra_14_5_point.lean",
-   "status": "blocked",
+   "status": "provisional",
    "blocker": null,
-   "detail": "Above a threshold every model carries the fixed point pattern, transported from a strong submodel of one categorical size.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Above a threshold every model carries the fixed point pattern, transported from a strong submodel of one categorical size.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Thm 14.5 point pattern",
    "sectionTitle": "Section 14",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "blockers": [
-    "corollary_14_4"
+    "corollary_14_4",
+    "infra_14_5_point_data",
+    "infra_14_5_point_pattern"
    ],
    "declKind": "theorem",
    "deps": [
     "corollary_10_10",
     "corollary_14_4",
+    "infra_14_5_point_data",
+    "infra_14_5_point_pattern",
     "proposition_10_2",
     "proposition_10_6"
    ],
@@ -18257,6 +18261,82 @@
     }
    },
    "column": 3
+  },
+  {
+   "id": "infra_14_5_point_data",
+   "label": "Theorem 14.5 (Categoricity on a tail): Choose γ as above",
+   "section": 14,
+   "file": "AEC/Section14/infra_14_5_point_data.lean",
+   "detail": "aec.tex 5298 \"Proof. All preceding constructions were made for this fixed AEC under the hypothesis of unbounded categoricity. Choose γ as above.\"; the minimal data is that of Proposition 10.2 at \"a sufficiently closed single-model level λ₀\", with the product clauses of Definition 10.3.",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 14.5 (Categoricity on a tail): Choose γ as above",
+   "sectionTitle": "Section 14",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Needs minimal data with the Definition 10.3 product clauses (ProductAxioms) as well as Proposition 10.2's LamClosed; no construction of ProductAxioms exists in the repo.",
+    "score": 90,
+    "tier": "T4",
+    "tierName": "hard"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_14_5_point_pattern",
+   "label": "Theorem 14.5 (Categoricity on a tail): Fix a sufficiently large categorical cardinal ρ ≥ γ at which a pointed presentation with the chosen diagram of M₀ exists and the stabilized K-diagrams on its enumeration are preserved by strong maps into larger models",
+   "section": 14,
+   "file": "AEC/Section14/infra_14_5_point_pattern.lean",
+   "detail": "aec.tex 5298 \"Fix a sufficiently large categorical cardinal ρ ≥ γ at which a pointed presentation with the chosen diagram of $ M_{0}$ exists and the stabilized K-diagrams on its enumeration are preserved by strong maps into larger models. Such a ρ is available from the single-model working levels and Proposition 10.6. We may take θ = ρ.\"; 5300 \"Let M be any model of cardinality κ ≥ ρ. Choose a subset of its universe of cardinality ρ. The LS axiom gives a strong submodel $N \\leq_K M $ containing that subset and of size at most ρ + LS(K) = ρ. Thus ‖N‖ = ρ exactly. Categoricity in ρ identifies N with the pointed presentation just chosen. Transport its copy of $ M_{0}$ into N and then into M. The fixed diagram on its whole enumeration is preserved by the strong inclusion, so M has the required point pattern.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 14.5 (Categoricity on a tail): Fix a sufficiently large categorical cardinal ρ ≥ γ at which a pointed presentation with the chosen diagram of M₀ exists and the stabilized K-diagrams on its enumeration are preserved by strong maps into larger models",
+   "sectionTitle": "Section 14",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Above a categorical rho, every model carries the fixed point pattern: LS submodel of size rho, categoricity at rho with the extended placement E(J0+(lambda+rho)), strong transport of the diagram.",
+    "score": 40,
+    "tier": "T3",
+    "tierName": "medium"
+   },
+   "column": 1
   },
   {
    "id": "infra_14_5_remaining",
@@ -72803,6 +72883,16 @@
    "kind": "hard"
   },
   {
+   "from": "infra_14_5_point_data",
+   "to": "infra_14_5_point",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_14_5_point_pattern",
+   "to": "infra_14_5_point",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -72995,7 +73085,9 @@
  "frontier": [
   "infra_12_2_step_succ",
   "infra_12_3_above",
-  "infra_12_5_raw"
+  "infra_12_5_raw",
+  "infra_14_5_point_data",
+  "infra_14_5_point_pattern"
  ],
- "columnCount": 3
+ "columnCount": 2
 }

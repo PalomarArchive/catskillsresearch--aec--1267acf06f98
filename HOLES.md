@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-15T08:53:50Z\
-**`sorry` tokens in `AEC/`:** 6 · 3 open · 3 blocked · 0 idk · 1851 done + 29 provisional · 1886 nodes.
+**Updated:** 2026-12-15T08:57:35Z\
+**`sorry` tokens in `AEC/`:** 7 · 5 open · 2 blocked · 0 idk · 1851 done + 30 provisional · 1888 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_12_2_step_zero` | open | done |
+| `infra_14_5_point` | blocked | provisional |
 
 ## Open now
 
@@ -27,6 +27,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_12_2_step_succ` | infra | Theorem 12.2 (Exact geometric boundary lifting): The induction at a positive number of axes has two parts: preserving the joint diagrams of the entire boundary, and realizing successive extensions of a partial match inside the given target | `AEC/Section12/infra_12_2_step_succ.lean` |  |  |
 | `infra_12_3_above` | infra | Lem 12.3 above a threshold | `AEC/Section12/infra_12_3_above.lean` | Formalize the occurrence-tagged boundary-list conclusion before attempting the return-tree argument. |  |
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` | Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound. |  |
+| `infra_14_5_point_data` | infra | Theorem 14.5 (Categoricity on a tail): Choose γ as above | `AEC/Section14/infra_14_5_point_data.lean` |  |  |
+| `infra_14_5_point_pattern` | infra | Theorem 14.5 (Categoricity on a tail): Fix a sufficiently large categorical cardinal ρ ≥ γ at which a pointed presentation with the chosen diagram of M₀ exists and the stabilized K-diagrams on its enumeration are preserved by strong maps into larger models | `AEC/Section14/infra_14_5_point_pattern.lean` |  |  |
 
 ## Blocked (IDK)
 
@@ -2202,7 +2204,9 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_14_5_coherence` | infra | theorem_14_5: coherence / arrows / diagrams |  |
 | done | `infra_14_5_key_estimate` | infra | theorem_14_5: key estimate / bound / isolation step |  |
 | done | `infra_14_5_main_construction` | infra | theorem_14_5: main construction or reduction from English |  |
-| blocked | `infra_14_5_point` | infra | Thm 14.5 point pattern | `corollary_14_4` |
+| provisional | `infra_14_5_point` | infra | Thm 14.5 point pattern | `corollary_14_4`, `infra_14_5_point_data`, `infra_14_5_point_pattern` |
+| open | `infra_14_5_point_data` | infra | Theorem 14.5 (Categoricity on a tail): Choose γ as above |  |
+| open | `infra_14_5_point_pattern` | infra | Theorem 14.5 (Categoricity on a tail): Fix a sufficiently large categorical cardinal ρ ≥ γ at which a pointed presentation with the chosen diagram of M₀ exists and the stabilized K-diagrams on its enumeration are preserved by strong maps into larger models |  |
 | provisional | `infra_14_5_remaining` | infra | infra_14_5_remaining: remaining hole upstream of infra_14_5_assemble | `infra_14_4_remaining`, `infra_14_5_point` |
 | done | `infra_14_5_setup` | infra | theorem_14_5: setup / hypotheses / standing conventions |  |
 | done | `lemma_14_2` | goal | Lem 14.2 |  |

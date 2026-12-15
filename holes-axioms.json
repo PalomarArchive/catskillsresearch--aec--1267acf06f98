@@ -2052,6 +2052,18 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_14_5_point_data": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_14_5_point_pattern": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_14_5_remaining": [
    "propext",
    "sorryAx",
@@ -7836,7 +7848,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T08:53:49Z",
+ "generated": "2026-12-15T08:57:32Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",
@@ -8244,6 +8256,8 @@
   "infra_14_4_zero_system": "theorem",
   "infra_14_5_assemble": "theorem",
   "infra_14_5_point": "theorem",
+  "infra_14_5_point_data": "theorem",
+  "infra_14_5_point_pattern": "theorem",
   "infra_14_5_remaining": "theorem",
   "infra_1_2_assemble": "theorem",
   "infra_1_2_remaining": "theorem",

@@ -3,6 +3,8 @@ module
 public import AEC.Section14.ResultsSupport
 public import AEC.Section1.LoewenheimSkolem
 public import AEC.Section10.ResultsSupport
+public import AEC.Section14.infra_14_5_point_data
+public import AEC.Section14.infra_14_5_point_pattern
 
 /-!
 - result: Theorem 14.5 (Categoricity on a tail)
@@ -13,7 +15,7 @@ public import AEC.Section10.ResultsSupport
 The minimal data `D` is that of Proposition 10.2, at "a sufficiently closed single-model level
 `λ₀`", so the conclusion also records `LS(K) ≤ λ₀` (needed by Corollary 14.4 through Theorem
 10.5 and Corollary 10.10).
-- note: INTERPRETATION (Dec 15): the point pattern includes the fixed diagram ∆ of the enumeration (aec.tex 5306 "The fixed diagram on its whole enumeration is preserved by the strong inclusion, so M has the required point pattern"), so the conclusion records `D.HasDiagram P.M P.copy`.
+- note: REPAIR OF STUB DECOMPOSITION (Dec 15): split into the choice of minimal data `infra_14_5_point_data` and the point pattern above ρ `infra_14_5_point_pattern`; `LS(K) ≤ λ₀` follows from `D.LamClosed` (λ₀ is an eligible single-model level). INTERPRETATION (Dec 15): the point pattern includes the fixed diagram ∆ of the enumeration (aec.tex 5306 "The fixed diagram on its whole enumeration is preserved by the strong inclusion, so M has the required point pattern"), so the conclusion records `D.HasDiagram P.M P.copy`.
 -/
 
 @[expose] public section
@@ -32,7 +34,10 @@ theorem infra_14_5_point (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
       ls K ≤ D.lam0 ∧ ℵ₀ ≤ θ ∧ ls K ≤ θ ∧
       ∀ κ, θ ≤ κ → ∀ M : Model K.τ, K.Mem M → Model.card M = κ →
         ∃ P : PointedModel K D, P.M = M ∧ D.HasDiagram P.M P.copy := by
-  sorry
+  obtain ⟨D, hD, hD0⟩ := infra_14_5_point_data K
+  have hls0 : ls K ≤ D.lam0 := ((singleModelData_of_categorical K).ls_lt hD0.2.1).le
+  obtain ⟨θ, hθ, hθls, hpt⟩ := infra_14_5_point_pattern K D hD0
+  exact ⟨D, hD, hD0, θ, hls0, hθ, hθls, hpt⟩
 
 end
 end AEC
