@@ -63,6 +63,7 @@ theorem infra_12_2_act_forward (K : AbstractElementaryClass.{u}) [CategoricalUnb
   obtain ⟨d, hdAt, hdRat, hdTop, hdcard⟩ :=
     infra_12_2_fw_datum Tm.J₀ σ' htop μ hμ0.le hJ₀.le
   obtain ⟨pY⟩ := hpresμ σ' d hdAt Y PY hYu
+  obtain ⟨pX⟩ := hpresμ σ' d hdAt X PX hXu
   -- representations of the old target tuple
   choose rb hrb using fun i => Tm.E.realize_surjective (pY.iso Finset.univ (b i))
   let P : Set (d.Vertex Finset.univ) := ⋃ i, Set.range (rb i).pos
@@ -74,7 +75,7 @@ theorem infra_12_2_act_forward (K : AbstractElementaryClass.{u}) [CategoricalUnb
   have hrbV : ∀ i k, (rb i).pos k ∉ V := fun i k hk =>
     Set.disjoint_left.1 hVP hk (Set.mem_iUnion.2 ⟨i, k, rfl⟩)
   -- local possibility, placement at every test size, identification (aec.tex 4778–4782)
-  have hpad' := hpad μ hμ3 σ' d hdAt hdRat hdTop hdcard X Y PX PY hXu hYu h hPt pY a b ha hab
+  have hpad' := hpad μ hμ3 σ' d hdAt hdRat hdTop hdcard X Y PX PY hXu hYu h hPt pY pX a b ha hab
     v hv rb hrb (fun occ hlt => hloc μ hμ2 X Y PX PY hXu hYu h hPt a b hab v occ hlt)
   obtain ⟨Jstar, _, _, incl, zStar, hold, hplace⟩ :=
     hid μ hμ4 σ' d hdAt hdRat hdTop hdcard X Y PX PY hXu hYu h hPt pY a b ha hab v hv rb hrb hpad'

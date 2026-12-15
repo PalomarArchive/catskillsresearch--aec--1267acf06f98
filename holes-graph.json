@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-15T15:07:34Z",
+ "updated": "2026-12-15T15:21:54Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 6,
+ "sorryCount": 9,
  "doneCount": 1936,
  "counts": {
-  "open": 4,
+  "open": 7,
   "blocked": 2,
-  "provisional": 33,
+  "provisional": 34,
   "done": 1936,
   "idk": 0
  },
@@ -18,9 +18,9 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 4,
+  "open": 7,
   "blocked": 2,
-  "provisional": 24,
+  "provisional": 25,
   "done": 1740,
   "idk": 0
  },
@@ -43,14 +43,20 @@
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed.",
   "Open tasks require a manually reviewed startStep and satisfied hard predecessors; difficulty scores only help choose among open tasks."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_12_2_fw_pad",
+   "from": "open",
+   "to": "provisional"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 0,
-   "T4": 3,
-   "T5": 1
+   "T3": 3,
+   "T4": 4,
+   "T5": 0
   },
   "blocked": {
    "T1": 0,
@@ -17369,15 +17375,15 @@
    "label": "Theorem 12.2 (Exact geometric boundary lifting): (f5) padded placement at one test size: from locally possible prescriptions on every bounded boundary list, Lemma 6.4's padded-order clause gives, for each bounded test size κ, a placement of the requested tuple in an enlargement of the target's E-order, keeping the old tuple fixed, with the prescribed comparison on every boundary query of size at most κ",
    "section": 12,
    "file": "AEC/Section12/infra_12_2_fw_pad.lean",
-   "detail": "aec.tex 4782 \"Apply Lemma 6.4 to the chosen boundary parameter set, keeping the old tuple fixed. The underlying E-order need not be well-ordered, so use its padded-order clause with the coherent locally possible prescriptions on every bounded subset. For each bounded desired test size, closure under the full profile-count recursion in that lemma supplies a placement in an enlargement of this E-order realizing all prescriptions through that size.\"",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 4782 \"Apply Lemma 6.4 to the chosen boundary parameter set, keeping the old tuple fixed. The underlying E-order need not be well-ordered, so use its padded-order clause with the coherent locally possible prescriptions on every bounded subset. For each bounded desired test size, closure under the full profile-count recursion in that lemma supplies a placement in an enlargement of this E-order realizing all prescriptions through that size.\"",
    "path": "main",
-   "status": "open",
+   "status": "provisional",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 12.2 (Exact geometric boundary lifting): (f5) padded placement at one test size: from locally possible prescriptions on every bounded boundary list, Lemma 6.4's padded-order clause gives, for each bounded test size κ, a placement of the requested tuple in an enlargement of the target's E-order, keeping the old tuple fixed, with the prescribed comparison on every boundary query of size at most κ",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
@@ -17386,8 +17392,18 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "deps": [],
-   "blockers": [],
+   "deps": [
+    "infra_12_2_pad_compact",
+    "infra_12_2_pad_levels",
+    "infra_12_2_pad_local",
+    "infra_12_2_pad_match"
+   ],
+   "blockers": [
+    "infra_12_2_pad_compact",
+    "infra_12_2_pad_levels",
+    "infra_12_2_pad_local",
+    "infra_12_2_pad_match"
+   ],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -17624,6 +17640,162 @@
     },
     "reason": "Point set of a vertex is the image of the point set at its largest active lower label: span identity, pieces are points, relative closedness (Theorem 10.5).",
     "score": 40,
+    "tier": "T3",
+    "tierName": "medium"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_12_2_pad_compact",
+   "label": "Theorem 12.2 (Exact geometric boundary lifting): (p3) Lemma 6.4's padded clause over a parameter set of an order presentation: if every bounded list of parameters has a locally possible prescription (realized in E(I) itself), coherently given by fixed terms, one placement over I realizes all prescriptions through the test size κ",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_2_pad_compact.lean",
+   "detail": "aec.tex 4782 \"Apply Lemma 6.4 to the chosen boundary parameter set, keeping the old tuple fixed. The underlying E-order need not be well-ordered, so use its padded-order clause with the coherent locally possible prescriptions on every bounded subset. For each bounded desired test size, closure under the full profile-count recursion in that lemma supplies a placement in an enlargement of this E-order realizing all prescriptions through that size.\"; aec.tex 2593 \"Let P be any chosen parameter set in a well-ordered presentation, with one fixed term representation for each parameter. ... For a padded order that need not be well-ordered, it suffices instead to have locally possible coherent prescriptions on every bounded subset and closure under the profile-count growth used in the proof. The conclusion then holds simultaneously at any one specified bounded test size.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 12.2 (Exact geometric boundary lifting): (p3) Lemma 6.4's padded clause over a parameter set of an order presentation: if every bounded list of parameters has a locally possible prescription (realized in E(I) itself), coherently given by fixed terms, one placement over I realizes all prescriptions through the test size κ",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_69_pad_recursion"
+   ],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Lemma 6.4 padded clause over a parameter set for an order presentation: apply PlacementRel.padded_compact_placement with the natural diagram relation; coherence from reindexing, local placement in E(I) itself (aec.tex 2593, 4782).",
+    "score": 60,
+    "tier": "T3",
+    "tierName": "medium"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_12_2_pad_levels",
+   "label": "Theorem 12.2 (Exact geometric boundary lifting): (p1) levels: an eligible class of levels µ > LS(K), ℵ₀ closed under the diagram threshold t and under the σ⁺ profile-count recursion of Lemma 6.4 at every bounded σ and test size",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_2_pad_levels.lean",
+   "detail": "aec.tex 4782 \"Apply Lemma 6.4 to the chosen boundary parameter set, keeping the old tuple fixed. The underlying E-order need not be well-ordered, so use its padded-order clause with the coherent locally possible prescriptions on every bounded subset. For each bounded desired test size, closure under the full profile-count recursion in that lemma supplies a placement in an enlargement of this E-order realizing all prescriptions through that size.\"; aec.tex 2593 \"For a padded order that need not be well-ordered, it suffices instead to have locally possible coherent prescriptions on every bounded subset and closure under the profile-count growth used in the proof.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 12.2 (Exact geometric boundary lifting): (p1) levels: an eligible class of levels µ > LS(K), ℵ₀ closed under the diagram threshold t and under the σ⁺ profile-count recursion of Lemma 6.4 at every bounded σ and test size",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_69_pad_recursion_closed"
+   ],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Eligible class of levels closed under t and under the sigma+ profile-count recursion at every bounded sigma and test size (aec.tex 4782, 2593): a countable tower of suprema.",
+    "score": 60,
+    "tier": "T3",
+    "tierName": "medium"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_12_2_pad_local",
+   "label": "Theorem 12.2 (Exact geometric boundary lifting): (p2) local possibility read in the E-order: for each bounded list of boundary parameters and old coordinates, the local possibility hypothesis gives terms over J whose joint natural diagram with the parameters' representing terms equals that of the representing terms of the source tuple with the source parameters",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_2_pad_local.lean",
+   "detail": "aec.tex 4778 \"Prescribe its joint comparisons with B⁺ by transport along h, and prescribe the actual values a⁺ for the old coordinates.\"; aec.tex 4782 \"Apply Lemma 6.4 to the chosen boundary parameter set, keeping the old tuple fixed. The underlying E-order need not be well-ordered, so use its padded-order clause with the coherent locally possible prescriptions on every bounded subset. For each bounded desired test size, closure under the full profile-count recursion in that lemma supplies a placement in an enlargement of this E-order realizing all prescriptions through that size.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 12.2 (Exact geometric boundary lifting): (p2) local possibility read in the E-order: for each bounded list of boundary parameters and old coordinates, the local possibility hypothesis gives terms over J whose joint natural diagram with the parameters' representing terms equals that of the representing terms of the source tuple with the source parameters",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Local possibility read in the E-order: representing terms of source and target lists, transport through the two tiled presentations, Definition 4.4 natural diagrams, reindexing old coordinates among parameters (aec.tex 4778-4782).",
+    "score": 80,
+    "tier": "T4",
+    "tierName": "hard"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_12_2_pad_match",
+   "label": "Theorem 12.2 (Exact geometric boundary lifting): (p4) the placed comparison from natural diagrams: if, for every boundary query of size at most κ, the placed tuple with the query's representing terms has the natural diagram of the representing terms of the source tuple with the source query, then the placed tuple has the prescribed placed comparison through κ",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_2_pad_match.lean",
+   "detail": "aec.tex 4782 \"Apply Lemma 6.4 to the chosen boundary parameter set, keeping the old tuple fixed. The underlying E-order need not be well-ordered, so use its padded-order clause with the coherent locally possible prescriptions on every bounded subset. For each bounded desired test size, closure under the full profile-count recursion in that lemma supplies a placement in an enlargement of this E-order realizing all prescriptions through that size.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 12.2 (Exact geometric boundary lifting): (p4) the placed comparison from natural diagrams: if, for every boundary query of size at most κ, the placed tuple with the query's representing terms has the natural diagram of the representing terms of the source tuple with the source query, then the placed tuple has the prescribed placed comparison through κ",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Natural diagrams over E(J*) and E(J) give the placed comparison (aec.tex 4782): SameNaturalDiagram.same and transport back to the source top along its tiled presentation.",
+    "score": 60,
     "tier": "T3",
     "tierName": "medium"
    },
@@ -76664,6 +76836,36 @@
    "kind": "hard"
   },
   {
+   "from": "infra_12_2_pad_compact",
+   "to": "infra_12_2_fw_pad",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_69_pad_recursion",
+   "to": "infra_12_2_pad_compact",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_2_pad_levels",
+   "to": "infra_12_2_fw_pad",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_69_pad_recursion_closed",
+   "to": "infra_12_2_pad_levels",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_2_pad_local",
+   "to": "infra_12_2_fw_pad",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_2_pad_match",
+   "to": "infra_12_2_fw_pad",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -76855,8 +77057,11 @@
  ],
  "frontier": [
   "infra_12_2_fw_ident",
-  "infra_12_2_fw_pad",
   "infra_12_2_fw_realize",
+  "infra_12_2_pad_compact",
+  "infra_12_2_pad_levels",
+  "infra_12_2_pad_local",
+  "infra_12_2_pad_match",
   "infra_12_5_raw"
  ],
  "columnCount": 2

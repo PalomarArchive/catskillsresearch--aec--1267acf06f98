@@ -9731,5 +9731,53 @@
   "score": 90,
   "tier": "T4",
   "tierName": "hard"
+ },
+ "infra_12_2_pad_levels": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Eligible class of levels closed under t and under the sigma+ profile-count recursion at every bounded sigma and test size (aec.tex 4782, 2593): a countable tower of suprema.",
+  "score": 60,
+  "tier": "T3",
+  "tierName": "medium"
+ },
+ "infra_12_2_pad_local": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Local possibility read in the E-order: representing terms of source and target lists, transport through the two tiled presentations, Definition 4.4 natural diagrams, reindexing old coordinates among parameters (aec.tex 4778-4782).",
+  "score": 80,
+  "tier": "T4",
+  "tierName": "hard"
+ },
+ "infra_12_2_pad_compact": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Lemma 6.4 padded clause over a parameter set for an order presentation: apply PlacementRel.padded_compact_placement with the natural diagram relation; coherence from reindexing, local placement in E(I) itself (aec.tex 2593, 4782).",
+  "score": 60,
+  "tier": "T3",
+  "tierName": "medium"
+ },
+ "infra_12_2_pad_match": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Natural diagrams over E(J*) and E(J) give the placed comparison (aec.tex 4782): SameNaturalDiagram.same and transport back to the source top along its tiled presentation.",
+  "score": 60,
+  "tier": "T3",
+  "tierName": "medium"
  }
 }

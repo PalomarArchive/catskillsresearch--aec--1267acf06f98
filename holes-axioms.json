@@ -2057,6 +2057,30 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_12_2_pad_compact": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_12_2_pad_levels": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_12_2_pad_local": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_12_2_pad_match": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_12_2_remaining": [
    "propext",
    "sorryAx",
@@ -8282,7 +8306,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T15:07:03Z",
+ "generated": "2026-12-15T15:21:49Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",
@@ -8694,6 +8718,10 @@
   "infra_12_2_fw_strip": "theorem",
   "infra_12_2_inactive_bij": "theorem",
   "infra_12_2_inactive_points": "theorem",
+  "infra_12_2_pad_compact": "theorem",
+  "infra_12_2_pad_levels": "theorem",
+  "infra_12_2_pad_local": "theorem",
+  "infra_12_2_pad_match": "theorem",
   "infra_12_2_remaining": "theorem",
   "infra_12_2_step": "theorem",
   "infra_12_2_step_succ": "theorem",
