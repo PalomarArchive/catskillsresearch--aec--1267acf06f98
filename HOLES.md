@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-15T16:57:34Z\
-**`sorry` tokens in `AEC/`:** 3 · 1 open · 2 blocked · 0 idk · 1963 done + 37 provisional · 2003 nodes.
+**Updated:** 2026-12-15T16:59:44Z\
+**`sorry` tokens in `AEC/`:** 2 · 0 open · 2 blocked · 0 idk · 1968 done + 33 provisional · 2003 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,13 +18,15 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_12_5_query_out` | open | done |
+| `infra_12_2_fw_ident` | provisional | done |
+| `infra_12_2_rl_bound` | provisional | done |
+| `infra_12_5_query_in` | open | done |
+| `infra_12_5_raw` | provisional | done |
+| `infra_12_5_remaining` | provisional | done |
 
 ## Open now
 
-| Node | Kind | Label | File | Start here | Blocked by |
-|---|---|---|---|---|---|
-| `infra_12_5_query_in` | infra | Lemma 12.5 (Testing on rationally tiled parameter orders): the hypothesis of Lemma 12.5 (agreement on every parameter query from B of size at most γ, with c fixed) gives agreement of the two placements on every set of at most γ designated terms, at every query size (diagram levels compared by categoricity) | `AEC/Section12/infra_12_5_query_in.lean` |  |  |
+_None._
 
 ## Blocked (IDK)
 
@@ -513,19 +515,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
-| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
-| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
-| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
-| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
-| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
-| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
-| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
-| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
-
-### Section 7
-
-| Status | Node | Kind | Label | Blocked by |
-|---|---|---|---|---|
 | done | `PlacementRel.compact_designated_agreement` | goal | Designated agreement for compact placements |  |
 | done | `audit_7_12_vacuous` | audit | Audit: lemma_7_12 vacuous (empty chain) |  |
 | done | `fid_72_mixed_sentence` | fid | fid_72_mixed_sentence |  |
@@ -940,6 +929,19 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `proposition_7_8` | goal | Prop 7.8 |  |
 | done | `theorem_7_13` | goal | Thm 7.13 |  |
 | done | `theorem_7_9` | goal | Thm 7.9 |  |
+
+### Section 7
+
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
+| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
+| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
+| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
+| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
+| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
+| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
+| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
+| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
 
 ### Section 8
 
@@ -2151,18 +2153,18 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_12_2_act_card` | infra | Theorem 12.2 (Exact geometric boundary lifting): the top of a pointed system uniform at a sufficiently closed level µ has cardinality µ |  |
 | done | `infra_12_2_act_chain` | infra | Theorem 12.2 (Exact geometric boundary lifting): (g) the alternating chain: at a level of countable cofinality, countable bounded exhaustions of both tops and alternating forward and backward steps give one matched family covering both tops, every finite part of which satisfies (15) |  |
 | done | `infra_12_2_act_fewer` | infra | Theorem 12.2 (Exact geometric boundary lifting): (a) the fewer-axis lifting classes, finitely many shapes, refined to one common eligible class |  |
-| provisional | `infra_12_2_act_forward` | infra | Theorem 12.2 (Exact geometric boundary lifting): (e) forward step: a bounded match satisfying (15) extends to any requested bounded tuple of the source top, by a tuple of the actual target top (tiled presentations with a top-only tile, Lemma 6.4's padded clause at the Lemma 12.5 bound, realization by Lemma 12.6 in an unoccupied convex substrip) | `infra_12_2_fw_ident`, `infra_12_2_fw_realize` |
+| provisional | `infra_12_2_act_forward` | infra | Theorem 12.2 (Exact geometric boundary lifting): (e) forward step: a bounded match satisfying (15) extends to any requested bounded tuple of the source top, by a tuple of the actual target top (tiled presentations with a top-only tile, Lemma 6.4's padded clause at the Lemma 12.5 bound, realization by Lemma 12.6 in an unoccupied convex substrip) | `infra_12_2_fw_realize` |
 | done | `infra_12_2_act_match_empty` | infra | Theorem 12.2 (Exact geometric boundary lifting): (d) the invariant (15) holds for the empty match, by Lemma 12.3 |  |
 | done | `infra_12_2_act_tclosed` | infra | Theorem 12.2 (Exact geometric boundary lifting): the levels closed under the stable-diagram threshold t (every bounded tuple's diagram is computed below µ) form an eligible class |  |
 | done | `infra_12_2_act_unionmap` | infra | Theorem 12.2 (Exact geometric boundary lifting): (g') the union map: a matched family covering both tops whose finite parts satisfy (15) is a K-isomorphism of the tops restricting to the prescribed h_s on every proper face |  |
 | provisional | `infra_12_2_assemble` | infra | theorem_12_2 assemble | `infra_12_2_remaining` |
 | done | `infra_12_2_fw_datum` | infra | Theorem 12.2 (Exact geometric boundary lifting): (f1) the tiled datum: over the initial order J₀ there are tiles and buffers H_i × ℚ with H_i a well-order of cardinality µ, dense of size µ, the top-only tile of order type µ·µ, and the whole order of cardinality µ |  |
-| provisional | `infra_12_2_fw_ident` | infra | Theorem 12.2 (Exact geometric boundary lifting): (f6) identification at the Lemma 12.5 bound: if placements exist at every bounded test size, one placement has the prescribed comparison on every bounded query (Lemma 12.5 with the old tuple as fixed data) |  |
+| done | `infra_12_2_fw_ident` | infra | Theorem 12.2 (Exact geometric boundary lifting): (f6) identification at the Lemma 12.5 bound: if placements exist at every bounded test size, one placement has the prescribed comparison on every bounded query (Lemma 12.5 with the old tuple as fixed data) |  |
 | done | `infra_12_2_fw_local` | infra | Theorem 12.2 (Exact geometric boundary lifting): (f4) local possibility: for a match satisfying (15), a bounded request v and one bounded boundary list, some tuple of the actual target top realizes the transported joint comparison over the list and the old tuple |  |
 | done | `infra_12_2_fw_pad` | infra | Theorem 12.2 (Exact geometric boundary lifting): (f5) padded placement at one test size: from locally possible prescriptions on every bounded boundary list, Lemma 6.4's padded-order clause gives, for each bounded test size κ, a placement of the requested tuple in an enlargement of the target's E-order, keeping the old tuple fixed, with the prescribed comparison on every boundary query of size at most κ |  |
 | done | `infra_12_2_fw_present` | infra | Theorem 12.2 (Exact geometric boundary lifting): (f2) presentation: at a sufficiently closed level every pointed system uniform at µ has a tiled presentation over every tiled datum at µ of one fixed pointed template (Proposition 11.6 and Theorem 11.9(1)), and the template's initial order is below µ |  |
 | done | `infra_12_2_fw_present_transport` | infra | Theorem 12.2 (Exact geometric boundary lifting): (f2a) a tiled presentation transports along a pointed system isomorphism (bijective on every vertex) to the target system |  |
-| provisional | `infra_12_2_fw_realize` | infra | Theorem 12.2 (Exact geometric boundary lifting): (f7) realization: a placement with the prescribed comparison on every bounded query, retaining the old tuple whose representations avoid an unoccupied convex strip of cardinality µ in the top-only tile, is realized by Lemma 12.6 by a tuple of the actual target top satisfying (15) for the larger tuple | `infra_12_2_rl_bound` |
+| provisional | `infra_12_2_fw_realize` | infra | Theorem 12.2 (Exact geometric boundary lifting): (f7) realization: a placement with the prescribed comparison on every bounded query, retaining the old tuple whose representations avoid an unoccupied convex strip of cardinality µ in the top-only tile, is realized by Lemma 12.6 by a tuple of the actual target top satisfying (15) for the larger tuple |  |
 | done | `infra_12_2_fw_strip` | infra | Theorem 12.2 (Exact geometric boundary lifting): (f3) unoccupied strip: in the top-only tile (order type µ·µ times ℚ) some convex substrip of cardinality µ avoids any given set of fewer than µ positions |  |
 | done | `infra_12_2_id_agree` | infra | Theorem 12.2 (Exact geometric boundary lifting): (i5) two outputs with the placed comparison through a test size have the same natural diagram jointly with every boundary query of that size (they both have the joint K-diagram of the source tuple with the query) |  |
 | done | `infra_12_2_id_back` | infra | Theorem 12.2 (Exact geometric boundary lifting): (i6) transfer of the prescribed value: if a second output has the placed comparison at a boundary query and the same natural diagram as the first jointly with it, the first output has the prescribed joint K-diagram there |  |
@@ -2177,7 +2179,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_12_2_pad_local` | infra | Theorem 12.2 (Exact geometric boundary lifting): (p2) local possibility read in the E-order: for each bounded list of boundary parameters and old coordinates, the local possibility hypothesis gives terms over J whose joint natural diagram with the parameters' representing terms equals that of the representing terms of the source tuple with the source parameters |  |
 | done | `infra_12_2_pad_match` | infra | Theorem 12.2 (Exact geometric boundary lifting): (p4) the placed comparison from natural diagrams: if, for every boundary query of size at most κ, the placed tuple with the query's representing terms has the natural diagram of the representing terms of the source tuple with the source query, then the placed tuple has the prescribed placed comparison through κ |  |
 | provisional | `infra_12_2_remaining` | infra | infra_12_2_remaining: remaining hole upstream of infra_12_2_assemble | `infra_12_2_step` |
-| provisional | `infra_12_2_rl_bound` | infra | Theorem 12.2 (Exact geometric boundary lifting): (r2) the testing bound of Lemma 12.5 for the boundary layout: a permitted parameter layout given by representing terms of the boundary occurrences has the testing bound of Lemma 12.5 (Definition of a layout testing bound used by Lemma 12.6) |  |
+| done | `infra_12_2_rl_bound` | infra | Theorem 12.2 (Exact geometric boundary lifting): (r2) the testing bound of Lemma 12.5 for the boundary layout: a permitted parameter layout given by representing terms of the boundary occurrences has the testing bound of Lemma 12.5 (Definition of a layout testing bound used by Lemma 12.6) |  |
 | done | `infra_12_2_rl_layout` | infra | Theorem 12.2 (Exact geometric boundary lifting): (r1) the boundary layout: every boundary occurrence, read in the target top, has a representing term whose positions lie in its face's vertex order, hence outside the top-only tile |  |
 | done | `infra_12_2_rl_match` | infra | Theorem 12.2 (Exact geometric boundary lifting): (r3) the realized tuple satisfies (15): a tuple of E(J) retaining the old representations and having the natural diagram of the placement jointly with every bounded boundary query, read in the target top through the tiled presentation, satisfies (15) for the larger tuple |  |
 | provisional | `infra_12_2_step` | infra | Thm 12.2 one shape | `infra_12_2_step_succ` |
@@ -2235,7 +2237,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_12_3_up_separate` | infra | Lemma 12.3 (Joint boundary comparisons): (g) separation: with A the reference images of the splitting tests (at most χ), the 2^ϵ lists j_η(f_η), read in an object of G_L presenting R_ϵ, lie in pairwise different orbits over A |  |
 | done | `infra_12_3_up_tree` | infra | Lemma 12.3 (Joint boundary comparisons): the tree of branch worlds and the reference chain of height ϵ < µ⁺ with invariant (14) and opposite comparisons at every splitting node, by transfinite recursion: the root X⁻, successor stages from the return transport and the plus-child boundary extension, limit stages from unions |  |
 | done | `infra_12_3_vertex_card` | infra | Lemma 12.3 (Joint boundary comparisons): every vertex of a pointed system uniform at a level µ above the Corollary 10.10 threshold has cardinality µ: its points are spanned by finitely many independent pieces of size µ, and rank equals size |  |
-| provisional | `infra_12_5_assemble` | infra | lemma_12_5 assemble | `infra_12_5_remaining`, `lemma_12_3` |
+| provisional | `infra_12_5_assemble` | infra | lemma_12_5 assemble | `lemma_12_3` |
 | done | `infra_12_5_bound` | infra | Lemma 12.5 (Testing on rationally tiled parameter orders): the uniform bound: supremum over frozen records of size at most ζ and over the descriptors (m, 𝒜), increased to dominate |E| and ℵ₀, monotone in ζ |  |
 | done | `infra_12_5_cat` | infra | Lemma 12.5 (Testing on rationally tiled parameter orders): categoricity in unboundedly many cardinals, from the thresholds of the stabilized K-diagrams (needed to compare diagrams at different query sizes) |  |
 | done | `infra_12_5_col_mono` | infra | Lemma 12.5 (Testing on rationally tiled parameter orders): the tile colour (0 on J₀, i + 1 on tile i) is monotone on J = J₀ + Σ_{i<m} (H_i × ℚ) |  |
@@ -2245,11 +2247,11 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_12_5_freeze` | infra | Lemma 12.5 (Testing on rationally tiled parameter orders): the frozen record: a set-sized copy (on a fixed set of size ζ) of an ordered set X ⊇ supports with its old positions, their colours and both candidate lists |  |
 | done | `infra_12_5_freeze_card` | infra | Lemma 12.5 (Testing on rationally tiled parameter orders): the frozen set F (S, all of J₀, every rational position of every exceptional fibre) has cardinality at most max(|S|, |J₀|, ℵ₀) |  |
 | done | `infra_12_5_frozen_iff` | infra | Lemma 12.5 (Testing on rationally tiled parameter orders): an old position lies in F exactly when it lies in J₀ or in an exceptional fibre (a fibre containing a position of S is exceptional) |  |
-| open | `infra_12_5_query_in` | infra | Lemma 12.5 (Testing on rationally tiled parameter orders): the hypothesis of Lemma 12.5 (agreement on every parameter query from B of size at most γ, with c fixed) gives agreement of the two placements on every set of at most γ designated terms, at every query size (diagram levels compared by categoricity) |  |
+| done | `infra_12_5_query_in` | infra | Lemma 12.5 (Testing on rationally tiled parameter orders): the hypothesis of Lemma 12.5 (agreement on every parameter query from B of size at most γ, with c fixed) gives agreement of the two placements on every set of at most γ designated terms, at every query size (diagram levels compared by categoricity) |  |
 | done | `infra_12_5_query_out` | infra | Lemma 12.5 (Testing on rationally tiled parameter orders): agreement of the two placements on all designated terms is the conclusion of Lemma 12.5: the same comparison over B together with c, for queries of any size |  |
-| provisional | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `infra_12_5_query_in` |
+| done | `infra_12_5_raw` | infra | Lem 12.5 testing bound |  |
 | done | `infra_12_5_reduce` | infra | Lemma 12.5 (Testing on rationally tiled parameter orders): reduction of two candidates over the tiled order to a frozen record of size ζ and a valid configuration of the tiled form (base positions, colours, slots v × ℚ) |  |
-| provisional | `infra_12_5_remaining` | infra | infra_12_5_remaining: remaining hole upstream of infra_12_5_assemble | `infra_12_5_raw` |
+| done | `infra_12_5_remaining` | infra | infra_12_5_remaining: remaining hole upstream of infra_12_5_assemble |  |
 | done | `infra_12_5_slot` | infra | Lemma 12.5 (Testing on rationally tiled parameter orders): for each strict cut u of F and colour, the nonfrozen old positions in u of that colour form (horizontal positions of nonexceptional fibres of the tile in u, a well-ordered set of ordinal length α_{i,u}) × ℚ |  |
 | done | `infra_12_5_small` | infra | Lemma 12.5 (Testing on rationally tiled parameter orders): for a fixed frozen record, an unequal comparison in any valid configuration differs on designated parameter terms supported on a set of positions of bounded cardinality |  |
 | done | `infra_12_5_witness` | infra | Lemma 12.5 (Testing on rationally tiled parameter orders): Lemma 4.7 on the class of valid unequal vectors of a fixed frozen record: a set of witnesses, every valid unequal vector dominating one, with a common bound on their base orders |  |

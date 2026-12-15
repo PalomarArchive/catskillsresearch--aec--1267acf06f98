@@ -39,7 +39,38 @@ theorem infra_12_5_query_in (K : AbstractElementaryClass.{u}) [CategoricalUnboun
     ({ J := Istar, f := incl, z := Sum.elim t (fun b => SupportTerm.along incl (c b)) } :
         Placement E.lab E.arity (TiledOrder J₀ H) (α ⊕ β)).AgreeOnTerms E D ({ J := Istar, f := incl, z := Sum.elim s (fun b => SupportTerm.along incl (c b)) } :
         Placement E.lab E.arity (TiledOrder J₀ H) (α ⊕ β)) Y := by
-  sorry
+  classical
+  have hpart : ∀ y ∈ Y, ∃ A : 𝒜, termSupport y ⊆ TiledOrder.part (J₀ := J₀) (H := H) A.1 := by
+    intro y hy
+    obtain ⟨P, ⟨A, hA, rfl⟩, -, hk⟩ := hY y hy
+    refine ⟨⟨A, hA⟩, ?_⟩
+    rintro _ ⟨k, rfl⟩ p hp
+    have h1 := hk k
+    have hc : TiledTesting.tileCol (y.pos k) = (ofLex p).1.succ := by
+      simp [TiledTesting.tileCol, hp]
+    rw [hc] at h1
+    rcases h1 with h1 | ⟨a, ha, h2⟩
+    · exact absurd h1 (Fin.succ_ne_zero _)
+    · rw [← Fin.succ_injective _ h2]
+      exact ha
+  let rep : ↥Y → Σ A : 𝒜, SupportTerm E.lab E.arity ↥(TiledOrder.part (J₀ := J₀) (H := H) A.1) :=
+    fun y => ⟨Classical.choose (hpart y.1 y.2), y.1.pullback (OrderEmbedding.subtype _)
+      (fun x hx => ⟨⟨x, Classical.choose_spec (hpart y.1 y.2) hx⟩, rfl⟩)⟩
+  have hrep : ∀ y : ↥Y, SupportTerm.along (OrderEmbedding.subtype _) (rep y).2 = y.1 :=
+    fun y => SupportTerm.along_pullback _ _
+      (fun x hx => ⟨⟨x, Classical.choose_spec (hpart y.1 y.2) hx⟩, rfl⟩)
+  have hinf : aleph0 ≤ σ + τ + γ := hσinf.trans (le_self_add.trans le_self_add)
+  have hq0 : #((α ⊕ β) ⊕ ↥Y) ≤ σ + τ + γ := by
+    rw [mk_sum, mk_sum, lift_id, lift_id, lift_id, lift_id]
+    exact add_le_add (add_le_add hσ hτ) hYc
+  have h0 := hyp ↥Y rep hYc hq0
+  intro β' par τ' hτ' hj hpar
+  have h1 := h0.relevel hinf hτ' hj (Sum.map id (fun b => (⟨par b, hpar b⟩ : ↥Y)))
+  convert h1 using 1 <;> funext c <;> rcases c with a | b
+  · rfl
+  · exact (congrArg (SupportTerm.along incl) (hrep ⟨par b, hpar b⟩)).symm
+  · rfl
+  · exact (congrArg (SupportTerm.along incl) (hrep ⟨par b, hpar b⟩)).symm
 
 end
 end AEC

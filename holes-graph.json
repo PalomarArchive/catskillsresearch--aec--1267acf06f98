@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T16:57:34Z",
+ "updated": "2026-12-15T16:59:44Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 3,
- "doneCount": 1963,
+ "sorryCount": 2,
+ "doneCount": 1968,
  "counts": {
-  "open": 1,
+  "open": 0,
   "blocked": 2,
-  "provisional": 37,
-  "done": 1963,
+  "provisional": 33,
+  "done": 1968,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 1,
+  "open": 0,
   "blocked": 2,
-  "provisional": 28,
-  "done": 1767,
+  "provisional": 24,
+  "done": 1772,
   "idk": 0
  },
  "legend": {
@@ -45,8 +45,28 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_5_query_out",
+   "id": "infra_12_2_fw_ident",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_12_2_rl_bound",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_12_5_query_in",
    "from": "open",
+   "to": "done"
+  },
+  {
+   "id": "infra_12_5_raw",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_12_5_remaining",
+   "from": "provisional",
    "to": "done"
   }
  ],
@@ -54,7 +74,7 @@
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 1,
+   "T3": 0,
    "T4": 0,
    "T5": 0
   },
@@ -17082,7 +17102,6 @@
     "infra_12_2_fw_strip"
    ],
    "blockers": [
-    "infra_12_2_fw_ident",
     "infra_12_2_fw_realize"
    ],
    "difficulty": {
@@ -17299,9 +17318,9 @@
    "label": "Theorem 12.2 (Exact geometric boundary lifting): (f6) identification at the Lemma 12.5 bound: if placements exist at every bounded test size, one placement has the prescribed comparison on every bounded query (Lemma 12.5 with the old tuple as fixed data)",
    "section": 12,
    "file": "AEC/Section12/infra_12_2_fw_ident.lean",
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 4782 \"Choose the test size at least the bound from Lemma 12.5, including the old tuple as fixed data. Any two such outputs agree on that bound, so the lemma identifies their full placed comparisons. Fix one output. For any bounded query choose another output at a test size including that query; their equality proves that the fixed output also has the prescribed value there. Thus a bounded tuple v* has the required placed comparison on every bounded query, with the previous coordinate equalities included.\"",
+   "detail": "aec.tex 4782 \"Choose the test size at least the bound from Lemma 12.5, including the old tuple as fixed data. Any two such outputs agree on that bound, so the lemma identifies their full placed comparisons. Fix one output. For any bounded query choose another output at a test size including that query; their equality proves that the fixed output also has the prescribed value there. Thus a bounded tuple v* has the required placed comparison on every bounded query, with the previous coordinate equalities included.\"",
    "path": "main",
-   "status": "provisional",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 12.2 (Exact geometric boundary lifting): (f6) identification at the Lemma 12.5 bound: if placements exist at every bounded test size, one placement has the prescribed comparison on every bounded query (Lemma 12.5 with the old tuple as fixed data)",
@@ -17311,7 +17330,6 @@
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -17521,9 +17539,7 @@
     "infra_12_2_rl_layout",
     "infra_12_2_rl_match"
    ],
-   "blockers": [
-    "infra_12_2_rl_bound"
-   ],
+   "blockers": [],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -18074,9 +18090,9 @@
    "label": "Theorem 12.2 (Exact geometric boundary lifting): (r2) the testing bound of Lemma 12.5 for the boundary layout: a permitted parameter layout given by representing terms of the boundary occurrences has the testing bound of Lemma 12.5 (Definition of a layout testing bound used by Lemma 12.6)",
    "section": 12,
    "file": "AEC/Section12/infra_12_2_rl_bound.lean",
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 4770 \"The finite family of these designated parts is exactly a parameter layout covered by Lemma 12.5. That lemma also allows the bounded old matched tuple as fixed data. Use its testing bound for this layout in the following placement and realization arguments.\"; 4750 (Lemma 12.6) \"a permitted parameter layout B\"",
+   "detail": "aec.tex 4770 \"The finite family of these designated parts is exactly a parameter layout covered by Lemma 12.5. That lemma also allows the bounded old matched tuple as fixed data. Use its testing bound for this layout in the following placement and realization arguments.\"; 4750 (Lemma 12.6) \"a permitted parameter layout B\"",
    "path": "main",
-   "status": "provisional",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 12.2 (Exact geometric boundary lifting): (r2) the testing bound of Lemma 12.5 for the boundary layout: a permitted parameter layout given by representing terms of the boundary occurrences has the testing bound of Lemma 12.5 (Definition of a layout testing bound used by Lemma 12.6)",
@@ -18086,7 +18102,6 @@
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -20344,12 +20359,10 @@
     "lemma_4_7"
    ],
    "blockers": [
-    "infra_12_5_remaining",
     "lemma_12_3"
    ],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -20712,17 +20725,16 @@
    "file": "AEC/Section12/infra_12_5_query_in.lean",
    "detail": "aec.tex 4730 \"Two placements of tuples of length at most σ in arbitrary order enlargements of J have the same comparison over B together with the fixed tuple c if they agree on every parameter query from B of size at most g_A(σ, τ), with c retained as fixed data.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 12.5 (Testing on rationally tiled parameter orders): the hypothesis of Lemma 12.5 (agreement on every parameter query from B of size at most γ, with c fixed) gives agreement of the two placements on every set of at most γ designated terms, at every query size (diagram levels compared by categoricity)",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -20787,9 +20799,9 @@
    "label": "Lem 12.5 testing bound",
    "section": 12,
    "file": "AEC/Section12/infra_12_5_raw.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). A testing bound in the maximum of the two lengths makes agreement on small queries yield every bounded query.",
+   "detail": "A testing bound in the maximum of the two lengths makes agreement on small queries yield every bounded query.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -20798,9 +20810,7 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_12_5_query_in"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_12_5_bound",
@@ -20813,7 +20823,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -20878,9 +20887,9 @@
    "label": "infra_12_5_remaining: remaining hole upstream of infra_12_5_assemble",
    "section": 12,
    "file": "AEC/Section12/infra_12_5_remaining.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). §12.5 assemble residual; English steps not ported.",
+   "detail": "§12.5 assemble residual; English steps not ported.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -20889,9 +20898,7 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_12_5_raw"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "difficulty": {
     "score": 50,
@@ -20911,7 +20918,6 @@
    "column": 1,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -21076,7 +21082,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2,
+   "column": 1,
    "startStep": "First prove a μ-sized convex strip can avoid the old tuple supports, then state realization over the outside layout."
   },
   {
@@ -60314,7 +60320,6 @@
    ],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -78097,8 +78102,6 @@
    "note": "The m = 0 branch."
   }
  ],
- "frontier": [
-  "infra_12_5_query_in"
- ],
- "columnCount": 2
+ "frontier": [],
+ "columnCount": 1
 }

@@ -2011,7 +2011,6 @@
   ],
   "infra_12_2_fw_ident": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -2114,7 +2113,6 @@
   ],
   "infra_12_2_rl_bound": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -2408,7 +2406,6 @@
   ],
   "infra_12_5_assemble": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -2459,7 +2456,6 @@
   ],
   "infra_12_5_query_in": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -2470,7 +2466,6 @@
   ],
   "infra_12_5_raw": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -2481,7 +2476,6 @@
   ],
   "infra_12_5_remaining": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7952,7 +7946,6 @@
   ],
   "lemma_12_5": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -8423,7 +8416,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T16:57:34Z",
+ "generated": "2026-12-15T16:59:43Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",
