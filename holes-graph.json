@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T07:02:18Z",
+ "updated": "2026-12-15T07:04:11Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 10,
- "doneCount": 1844,
+ "sorryCount": 9,
+ "doneCount": 1845,
  "counts": {
-  "open": 5,
+  "open": 4,
   "blocked": 5,
   "provisional": 38,
-  "done": 1844,
+  "done": 1845,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 5,
+  "open": 4,
   "blocked": 5,
   "provisional": 26,
-  "done": 1651,
+  "done": 1652,
   "idk": 0
  },
  "legend": {
@@ -46,11 +46,6 @@
  "statusChanges": [
   {
    "id": "infra_11_12_fb_congr",
-   "from": "blocked",
-   "to": "open"
-  },
-  {
-   "id": "infra_11_12_fb_source_congr",
    "from": "open",
    "to": "done"
   }
@@ -60,7 +55,7 @@
    "T1": 0,
    "T2": 0,
    "T3": 0,
-   "T4": 5,
+   "T4": 4,
    "T5": 0
   },
   "blocked": {
@@ -13308,7 +13303,7 @@
    "label": "Claim 11.12: tied products depend only on Galois types",
    "section": 11,
    "file": "AEC/Section11/infra_11_12_fb_congr.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 2688 'The joint type of (x, y) over A, denoted p (x) q, is independent of all choices.'",
    "path": "main",
@@ -13317,11 +13312,10 @@
    "paper": "Claim 11.12: tied products depend only on Galois types",
    "sectionTitle": "Section 11",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -13545,7 +13539,6 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_11_12_fb_congr",
     "infra_11_12_fb_local"
    ],
    "declKind": "theorem",
@@ -73222,7 +73215,6 @@
   }
  ],
  "frontier": [
-  "infra_11_12_fb_congr",
   "infra_11_12_fb_local"
  ],
  "columnCount": 5
