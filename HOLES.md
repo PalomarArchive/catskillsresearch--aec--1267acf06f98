@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-15T17:25:11Z\
-**`sorry` tokens in `AEC/`:** 5 · 2 open · 3 blocked · 0 idk · 1977 done + 29 provisional · 2011 nodes.
+**Updated:** 2026-12-15T17:26:34Z\
+**`sorry` tokens in `AEC/`:** 4 · 2 open · 2 blocked · 0 idk · 1978 done + 29 provisional · 2011 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,14 +18,15 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_12_6_ab_realize` | open | done |
+| `infra_12_6_ab_pattern` | open | done |
+| `infra_12_6_ab_pattern_strip` | blocked | open |
 
 ## Open now
 
 | Node | Kind | Label | File | Start here | Blocked by |
 |---|---|---|---|---|---|
 | `infra_12_6_ab_extend` | infra | Lemma 12.6 (Realization using an unoccupied strip): the layout's testing bound extends equality on tests of size at most g(σ, 0) to every bounded test | `AEC/Section12/infra_12_6_ab_extend.lean` |  |  |
-| `infra_12_6_ab_pattern` | infra | Lemma 12.6 (Realization using an unoccupied strip): moving query positions while keeping every comparison with the positions of a fixed tuple and among themselves gives the same natural diagram jointly with that tuple | `AEC/Section12/infra_12_6_ab_pattern.lean` |  |  |
+| `infra_12_6_ab_pattern_strip` | infra | Lemma 12.6 (Realization using an unoccupied strip): for z with positions in S ∪ V, a query moved outside V keeping its comparisons with the positions of z in S and its side of V has the same natural diagram jointly with z | `AEC/Section12/infra_12_6_ab_pattern_strip.lean` |  |  |
 
 ## Blocked (IDK)
 
@@ -514,19 +515,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
-| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
-| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
-| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
-| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
-| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
-| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
-| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
-| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
-
-### Section 7
-
-| Status | Node | Kind | Label | Blocked by |
-|---|---|---|---|---|
 | done | `PlacementRel.compact_designated_agreement` | goal | Designated agreement for compact placements |  |
 | done | `audit_7_12_vacuous` | audit | Audit: lemma_7_12 vacuous (empty chain) |  |
 | done | `fid_72_mixed_sentence` | fid | fid_72_mixed_sentence |  |
@@ -941,6 +929,19 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `proposition_7_8` | goal | Prop 7.8 |  |
 | done | `theorem_7_13` | goal | Thm 7.13 |  |
 | done | `theorem_7_9` | goal | Thm 7.9 |  |
+
+### Section 7
+
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
+| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
+| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
+| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
+| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
+| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
+| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
+| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
+| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
 
 ### Section 8
 
@@ -2257,8 +2258,8 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_12_6_ab_close` | infra | Lemma 12.6 (Realization using an unoccupied strip): support closure (Lemma 6.14) in J*: a bounded S ⊆ J \ V containing the old supports such that any ≤ χ positions of J \ V move into S over ≤ χ positions of S and over T*, with their side of V |  |
 | open | `infra_12_6_ab_extend` | infra | Lemma 12.6 (Realization using an unoccupied strip): the layout's testing bound extends equality on tests of size at most g(σ, 0) to every bounded test |  |
 | done | `infra_12_6_ab_levels` | infra | Lemma 12.6 (Realization using an unoccupied strip): the sufficiently closed levels: an eligible class of μ above ls K, categorical, closed under the diagram threshold t, under 2^λ (strong limit), and under the testing bound g |  |
-| open | `infra_12_6_ab_pattern` | infra | Lemma 12.6 (Realization using an unoccupied strip): moving query positions while keeping every comparison with the positions of a fixed tuple and among themselves gives the same natural diagram jointly with that tuple |  |
-| blocked | `infra_12_6_ab_pattern_strip` | infra | Lemma 12.6 (Realization using an unoccupied strip): for z with positions in S ∪ V, a query moved outside V keeping its comparisons with the positions of z in S and its side of V has the same natural diagram jointly with z | `infra_12_6_ab_pattern` |
+| done | `infra_12_6_ab_pattern` | infra | Lemma 12.6 (Realization using an unoccupied strip): moving query positions while keeping every comparison with the positions of a fixed tuple and among themselves gives the same natural diagram jointly with that tuple |  |
+| open | `infra_12_6_ab_pattern_strip` | infra | Lemma 12.6 (Realization using an unoccupied strip): for z with positions in S ∪ V, a query moved outside V keeping its comparisons with the positions of z in S and its side of V has the same natural diagram jointly with z |  |
 | done | `infra_12_6_ab_realize` | infra | Lemma 12.6 (Realization using an unoccupied strip): realization inside a presentation of cardinality µ: z* is matched, jointly with a bounded list of terms on A, by a tuple of E(A), when E(A) and E(B) ⊇ E(A) both have the categoricity cardinality µ; entries equal to list terms are retained |  |
 | done | `infra_12_6_ab_shrink` | infra | Lemma 12.6 (Realization using an unoccupied strip): J together with the supports of z* has cardinality µ |  |
 | done | `infra_12_6_ab_side` | infra | Lemma 12.6 (Realization using an unoccupied strip): a position outside the convex strip V lies on one side of all of V |  |

@@ -32,7 +32,13 @@ theorem infra_12_6_ab_pattern (K : AbstractElementaryClass.{u}) (E : OrderPresen
     (σ : Cardinal.{u}) (hσ : #(α ⊕ κ) ≤ σ) :
     SameNaturalDiagram K E D σ hσ (Sum.elim x r)
       (Sum.elim x (fun k => (⟨(r k).label, pos' k, hmono k⟩ : SupportTerm E.lab E.arity I))) := by
-  sorry
+  refine sameNaturalDiagram_of_pattern (K := K) (E := E) (D := D) _ _ ?_ ?_
+  · rintro (i | k) <;> rfl
+  · rintro (i | k) (j | l) a b ha hb ha' hb'
+    · exact Iff.rfl
+    · exact (hx i ⟨a, ha⟩ l ⟨b, hb⟩).1
+    · exact (hx j ⟨b, hb⟩ k ⟨a, ha⟩).2
+    · exact hrr k ⟨a, ha⟩ l ⟨b, hb⟩
 
 end
 end AEC
