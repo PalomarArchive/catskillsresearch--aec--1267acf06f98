@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-15T12:19:04Z",
+ "updated": "2026-12-15T12:32:29Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 8,
+ "sorryCount": 11,
  "doneCount": 1892,
  "counts": {
-  "open": 5,
+  "open": 8,
   "blocked": 3,
-  "provisional": 35,
+  "provisional": 36,
   "done": 1892,
   "idk": 0
  },
@@ -18,9 +18,9 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 5,
+  "open": 8,
   "blocked": 3,
-  "provisional": 26,
+  "provisional": 27,
   "done": 1696,
   "idk": 0
  },
@@ -43,14 +43,20 @@
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed.",
   "Open tasks require a manually reviewed startStep and satisfied hard predecessors; difficulty scores only help choose among open tasks."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_12_3_plus_face",
+   "from": "open",
+   "to": "provisional"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 0,
-   "T3": 0,
-   "T4": 1,
-   "T5": 4
+   "T2": 1,
+   "T3": 2,
+   "T4": 2,
+   "T5": 3
   },
   "blocked": {
    "T1": 0,
@@ -17713,16 +17719,16 @@
    "column": 1
   },
   {
-   "id": "infra_12_3_plus_face",
-   "label": "Lemma 12.3 (Joint boundary comparisons): (d1) the lift at one proper face s of the plus child: given coherent pointed strong maps Y_t ≃ R'_t on the faces t ⊊ s extending b along the two steps, restrict both steps to the axes of s, glue each into an (|s|+1)-axis system (Lemma 11.5), and lift the induced boundary prescription by the induction hypothesis (|s|+1 ≤ m axes); its upper vertex gives Y_s ≃ R'_s",
+   "id": "infra_12_3_pf_boundary",
+   "label": "Lemma 12.3 (Joint boundary comparisons): (d1.iii) the boundary prescription on the glued (k+1)-axis systems: on the lower faces castUp t it is a₂ ∘ α_t ∘ a₁⁻¹ (α the restriction of b), on the proper upper faces withLast t it is b₂ ∘ β_t ∘ b₁⁻¹ (β the upper maps already built); these commute with all inclusions and preserve the copies",
    "section": 12,
-   "file": "AEC/Section12/infra_12_3_plus_face.lean",
-   "detail": "aec.tex 4714 \"It remains to extend (14) to the children; merely choosing arbitrary isomorphisms of the new worlds would not suffice. First do this for the plus child. Process all proper subsets s ⊊ a in increasing cardinality. Consider the restriction of the plus step to the axes s ∪ {k} and the corresponding restriction of R_i → R_{i+1}. On the base vertex, the prescribed map is (b_η)_s. On every other proper vertex it is either a restriction of that map or one of the upper maps already constructed at a proper subset of s. These maps commute on all indicated subfaces by construction. The restriction has at most n - 1 axes, so the induction hypothesis lifts this boundary prescription onto its upper vertex. This supplies the map at s, whether that vertex is active or repeated from a smaller active one. The resulting family is the required plus boundary map.\"",
+   "file": "AEC/Section12/infra_12_3_pf_boundary.lean",
+   "detail": "aec.tex 4714 \"Process all proper subsets s ⊊ a in increasing cardinality. Consider the restriction of the plus step to the axes s ∪ {k} and the corresponding restriction of R_i → R_{i+1}. On the base vertex, the prescribed map is (b_η)_s. On every other proper vertex it is either a restriction of that map or one of the upper maps already constructed at a proper subset of s. These maps commute on all indicated subfaces by construction. The restriction has at most n - 1 axes, so the induction hypothesis lifts this boundary prescription onto its upper vertex.\"; 4364 (Lemma 11.5) \"Restriction to any subset of axes preserves systems and arrows, and splitting off the last axis identifies a system of shape L' with an arrow X → Y in G_L such that the complementary piece at s has size µ for s ∈ Q and is empty for s ∉ Q.\"",
    "path": "main",
    "status": "open",
    "kind": "infra",
    "paperGoal": false,
-   "paper": "Lemma 12.3 (Joint boundary comparisons): (d1) the lift at one proper face s of the plus child: given coherent pointed strong maps Y_t ≃ R'_t on the faces t ⊊ s extending b along the two steps, restrict both steps to the axes of s, glue each into an (|s|+1)-axis system (Lemma 11.5), and lift the induced boundary prescription by the induction hypothesis (|s|+1 ≤ m axes); its upper vertex gives Y_s ≃ R'_s",
+   "paper": "Lemma 12.3 (Joint boundary comparisons): (d1.iii) the boundary prescription on the glued (k+1)-axis systems: on the lower faces castUp t it is a₂ ∘ α_t ∘ a₁⁻¹ (α the restriction of b), on the proper upper faces withLast t it is b₂ ∘ β_t ∘ b₁⁻¹ (β the upper maps already built); these commute with all inclusions and preserve the copies",
    "sectionTitle": "Section 12",
    "verified": false,
    "sorryCount": 1,
@@ -17736,6 +17742,168 @@
    "declKind": "theorem",
    "deps": [],
    "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Define the prescription by cases on last ∈ u (u = castUp (toOld u) or withLast (toOld u)), transporting along leEquiv; commutation by cases on the two faces, using the layer relations and β coherence (aec.tex 4714).",
+    "score": 70,
+    "tier": "T4",
+    "tierName": "hard"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_12_3_pf_glue",
+   "label": "Lemma 12.3 (Joint boundary comparisons): (d1.ii) gluing a pointed uniform step of shape Q on k axes into a pointed uniform (k+1)-axis system of shape extendFamily k L Q (Lemma 11.5 glue, with the complementary pieces as the new pieces), with layer isomorphisms respecting inclusions, the arrow and both copies",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_3_pf_glue.lean",
+   "detail": "aec.tex 4714 \"Process all proper subsets s ⊊ a in increasing cardinality. Consider the restriction of the plus step to the axes s ∪ {k} and the corresponding restriction of R_i → R_{i+1}. On the base vertex, the prescribed map is (b_η)_s. On every other proper vertex it is either a restriction of that map or one of the upper maps already constructed at a proper subset of s. These maps commute on all indicated subfaces by construction. The restriction has at most n - 1 axes, so the induction hypothesis lifts this boundary prescription onto its upper vertex.\"; 4364 (Lemma 11.5) \"Restriction to any subset of axes preserves systems and arrows, and splitting off the last axis identifies a system of shape L' with an arrow X → Y in G_L such that the complementary piece at s has size µ for s ∈ Q and is empty for s ∉ Q.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 12.3 (Joint boundary comparisons): (d1.ii) gluing a pointed uniform step of shape Q on k axes into a pointed uniform (k+1)-axis system of shape extendFamily k L Q (Lemma 11.5 glue, with the complementary pieces as the new pieces), with layer isomorphisms respecting inclusions, the arrow and both copies",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Apply infra_11_5_glue_system / infra_11_5_glue_pointed with the complementary pieces of the step; the upper copies follow from the arrow relation and copy_comm (aec.tex 4372).",
+    "score": 40,
+    "tier": "T3",
+    "tierName": "medium"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_12_3_pf_readoff",
+   "label": "Lemma 12.3 (Joint boundary comparisons): (d1.iv) reading off the lift: a pointed lift e of the boundary prescription of (d1.iii) gives, at the upper vertex withLast univ, the isomorphism b₂⁻¹ ∘ e ∘ b₁ of the top vertices of the two upper layers; it is strong, pointed, extends α along the two arrows and extends every β_t along the inclusions",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_3_pf_readoff.lean",
+   "detail": "aec.tex 4714 \"Process all proper subsets s ⊊ a in increasing cardinality. Consider the restriction of the plus step to the axes s ∪ {k} and the corresponding restriction of R_i → R_{i+1}. On the base vertex, the prescribed map is (b_η)_s. On every other proper vertex it is either a restriction of that map or one of the upper maps already constructed at a proper subset of s. These maps commute on all indicated subfaces by construction. The restriction has at most n - 1 axes, so the induction hypothesis lifts this boundary prescription onto its upper vertex.\"; 4364 (Lemma 11.5) \"Restriction to any subset of axes preserves systems and arrows, and splitting off the last axis identifies a system of shape L' with an arrow X → Y in G_L such that the complementary piece at s has size µ for s ∈ Q and is empty for s ∉ Q.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 12.3 (Joint boundary comparisons): (d1.iv) reading off the lift: a pointed lift e of the boundary prescription of (d1.iii) gives, at the upper vertex withLast univ, the isomorphism b₂⁻¹ ∘ e ∘ b₁ of the top vertices of the two upper layers; it is strong, pointed, extends α along the two arrows and extends every β_t along the inclusions",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "βt := b₂⁻¹ ∘ e_{withLast univ} ∘ b₁; pointed by copies, extends α via the castUp ⊆ withLast inclusion, extends β via withLast_mono (aec.tex 4714).",
+    "score": 45,
+    "tier": "T3",
+    "tierName": "medium"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_12_3_pf_restrict",
+   "label": "Lemma 12.3 (Joint boundary comparisons): (d1.i) restriction of a pointed uniform step of shape Q to the axes ι (the axes of the face s): the restricted arrow, vertexwise the old one, is pointed and a step of shape restrictFamily ι Q",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_3_pf_restrict.lean",
+   "detail": "aec.tex 4714 \"Process all proper subsets s ⊊ a in increasing cardinality. Consider the restriction of the plus step to the axes s ∪ {k} and the corresponding restriction of R_i → R_{i+1}. On the base vertex, the prescribed map is (b_η)_s. On every other proper vertex it is either a restriction of that map or one of the upper maps already constructed at a proper subset of s. These maps commute on all indicated subfaces by construction. The restriction has at most n - 1 axes, so the induction hypothesis lifts this boundary prescription onto its upper vertex.\"; 4364 (Lemma 11.5) \"Restriction to any subset of axes preserves systems and arrows, and splitting off the last axis identifies a system of shape L' with an arrow X → Y in G_L such that the complementary piece at s has size µ for s ∈ Q and is empty for s ∉ Q.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 12.3 (Joint boundary comparisons): (d1.i) restriction of a pointed uniform step of shape Q to the axes ι (the axes of the face s): the restricted arrow, vertexwise the old one, is pointed and a step of shape restrictFamily ι Q",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Restricted arrow onVertex t := i.onVertex (t.map ι); all fields from i; complementary pieces are the old ones, so the shape is restrictFamily ι Q (aec.tex 4714, 4364).",
+    "score": 30,
+    "tier": "T2",
+    "tierName": "easy"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_12_3_plus_face",
+   "label": "Lemma 12.3 (Joint boundary comparisons): (d1) the lift at one proper face s of the plus child: given coherent pointed strong maps Y_t ≃ R'_t on the faces t ⊊ s extending b along the two steps, restrict both steps to the axes of s, glue each into an (|s|+1)-axis system (Lemma 11.5), and lift the induced boundary prescription by the induction hypothesis (|s|+1 ≤ m axes); its upper vertex gives Y_s ≃ R'_s",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_3_plus_face.lean",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 4714 \"It remains to extend (14) to the children; merely choosing arbitrary isomorphisms of the new worlds would not suffice. First do this for the plus child. Process all proper subsets s ⊊ a in increasing cardinality. Consider the restriction of the plus step to the axes s ∪ {k} and the corresponding restriction of R_i → R_{i+1}. On the base vertex, the prescribed map is (b_η)_s. On every other proper vertex it is either a restriction of that map or one of the upper maps already constructed at a proper subset of s. These maps commute on all indicated subfaces by construction. The restriction has at most n - 1 axes, so the induction hypothesis lifts this boundary prescription onto its upper vertex. This supplies the map at s, whether that vertex is active or repeated from a smaller active one. The resulting family is the required plus boundary map.\"",
+   "path": "main",
+   "status": "provisional",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 12.3 (Joint boundary comparisons): (d1) the lift at one proper face s of the plus child: given coherent pointed strong maps Y_t ≃ R'_t on the faces t ⊊ s extending b along the two steps, restrict both steps to the axes of s, glue each into an (|s|+1)-axis system (Lemma 11.5), and lift the induced boundary prescription by the induction hypothesis (|s|+1 ≤ m axes); its upper vertex gives Y_s ≃ R'_s",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_12_3_pf_boundary",
+    "infra_12_3_pf_glue",
+    "infra_12_3_pf_readoff",
+    "infra_12_3_pf_restrict"
+   ],
+   "blockers": [
+    "infra_12_3_pf_boundary",
+    "infra_12_3_pf_glue",
+    "infra_12_3_pf_readoff",
+    "infra_12_3_pf_restrict"
+   ],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -74945,6 +75113,26 @@
    "kind": "hard"
   },
   {
+   "from": "infra_12_3_pf_boundary",
+   "to": "infra_12_3_plus_face",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_3_pf_glue",
+   "to": "infra_12_3_plus_face",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_3_pf_readoff",
+   "to": "infra_12_3_plus_face",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_3_pf_restrict",
+   "to": "infra_12_3_plus_face",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -75136,7 +75324,10 @@
  ],
  "frontier": [
   "infra_12_2_succ_active",
-  "infra_12_3_plus_face"
+  "infra_12_3_pf_boundary",
+  "infra_12_3_pf_glue",
+  "infra_12_3_pf_readoff",
+  "infra_12_3_pf_restrict"
  ],
  "columnCount": 3
 }

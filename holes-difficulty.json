@@ -9251,5 +9251,53 @@
   "score": 55,
   "tier": "T4",
   "tierName": "hard"
+ },
+ "infra_12_3_pf_restrict": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Restricted arrow onVertex t := i.onVertex (t.map ι); all fields from i; complementary pieces are the old ones, so the shape is restrictFamily ι Q (aec.tex 4714, 4364).",
+  "score": 30,
+  "tier": "T2",
+  "tierName": "easy"
+ },
+ "infra_12_3_pf_glue": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Apply infra_11_5_glue_system / infra_11_5_glue_pointed with the complementary pieces of the step; the upper copies follow from the arrow relation and copy_comm (aec.tex 4372).",
+  "score": 40,
+  "tier": "T3",
+  "tierName": "medium"
+ },
+ "infra_12_3_pf_boundary": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Define the prescription by cases on last ∈ u (u = castUp (toOld u) or withLast (toOld u)), transporting along leEquiv; commutation by cases on the two faces, using the layer relations and β coherence (aec.tex 4714).",
+  "score": 70,
+  "tier": "T4",
+  "tierName": "hard"
+ },
+ "infra_12_3_pf_readoff": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "βt := b₂⁻¹ ∘ e_{withLast univ} ∘ b₁; pointed by copies, extends α via the castUp ⊆ withLast inclusion, extends β via withLast_mono (aec.tex 4714).",
+  "score": 45,
+  "tier": "T3",
+  "tierName": "medium"
  }
 }

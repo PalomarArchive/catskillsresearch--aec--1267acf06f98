@@ -5973,3 +5973,7 @@ Open leaves (8 sorry: 5 open, 3 blocked), in paper order:
 * `infra_12_3_up_separate` (g, 4718–4720) and `infra_12_3_up_tree` (4698–4716): plans unchanged from the previous handoff (tree's `hplus` now also takes `C.UniformAt µ`).
 * Then `infra_12_2_succ_active` (split along 4768–4786), `infra_12_5_raw`, `infra_12_6_above` (blocked), `infra_14_3_step` (blocked, 5254–5266).
 Board at 0c3f5d7b: 8 sorry, 1892 done, 5 open, 3 blocked, 35 provisional, 0 problems.
+
+### Session log (Dec 15, from 6fb62d49)
+
+* Split `infra_12_3_plus_face` (REPAIR OF STUB DECOMPOSITION, Dec 15): assembly proved from `infra_12_3_pf_restrict` (restriction of a pointed uniform step of shape Q to the axes ι = s.orderEmbOfFin of s is a step of shape restrictFamily ι Q), `infra_12_3_pf_glue` (Lemma 11.5 glue to |s|+1 axes, aec.tex 4372), `infra_12_3_pf_boundary` (prescription a₂∘α∘a₁⁻¹ on castUp t, b₂∘β∘b₁⁻¹ on withLast t, t ≠ univ) and `infra_12_3_pf_readoff` (b₂⁻¹∘e∘b₁ at withLast univ); lift by the hypothesis at |s|+1 ≤ m axes; the upper vertex univ.map ι = s is identified along the system's own inclusions (new helper `GeometricSystem.leEquiv`, Section12/FaceTransport.lean), never a cast. Threshold set: eligibleTail univ λ₀. No hypothesis beyond the face lemma's own; quote aec.tex 4714 "Consider the restriction of the plus step to the axes s ∪ {k} … the induction hypothesis lifts this boundary prescription onto its upper vertex."

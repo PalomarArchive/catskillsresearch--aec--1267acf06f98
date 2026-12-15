@@ -2065,6 +2065,30 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_12_3_pf_boundary": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_12_3_pf_glue": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_12_3_pf_readoff": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_12_3_pf_restrict": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_12_3_plus_face": [
    "propext",
    "sorryAx",
@@ -8088,7 +8112,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T12:19:03Z",
+ "generated": "2026-12-15T12:32:24Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",
@@ -8501,6 +8525,10 @@
   "infra_12_3_fail_plus": "theorem",
   "infra_12_3_fail_reindex": "theorem",
   "infra_12_3_inactive": "theorem",
+  "infra_12_3_pf_boundary": "theorem",
+  "infra_12_3_pf_glue": "theorem",
+  "infra_12_3_pf_readoff": "theorem",
+  "infra_12_3_pf_restrict": "theorem",
   "infra_12_3_plus_face": "theorem",
   "infra_12_3_plus_family": "theorem",
   "infra_12_3_remaining": "theorem",
