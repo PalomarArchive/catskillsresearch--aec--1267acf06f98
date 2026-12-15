@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-15T11:12:57Z\
-**`sorry` tokens in `AEC/`:** 7 · 5 open · 2 blocked · 0 idk · 1876 done + 34 provisional · 1917 nodes.
+**Updated:** 2026-12-15T11:15:03Z\
+**`sorry` tokens in `AEC/`:** 6 · 4 open · 2 blocked · 0 idk · 1878 done + 33 provisional · 1917 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_12_3_act_lower` | open | provisional |
+| `infra_12_3_act_lower` | provisional | done |
+| `infra_12_3_vertex_card` | open | done |
 
 ## Open now
 
@@ -27,7 +28,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_12_2_succ_active` | infra | Theorem 12.2 (Exact geometric boundary lifting): Suppose the top is active and exact lifting is available on fewer axes: boundary union, tiled presentations, alternating forth and back matches, union | `AEC/Section12/infra_12_2_succ_active.lean` |  |  |
 | `infra_12_3_act_upper` | infra | Lemma 12.3 (Joint boundary comparisons): upper test present: split off the last axis k (X⁻ → Y⁻, X⁺ → Y⁺, steps of shape Q in G_L on a), take failing lists (13) f from X⁻ and d⁻ from the proper upper vertices, build the binary tree of branch worlds and the reference chain with boundary maps (14), lift at the leaves by the induction hypothesis, and contradict the orbit bound of Lemma 6.1 | `AEC/Section12/infra_12_3_act_upper.lean` |  |  |
 | `infra_12_3_act_zero` | infra | Lemma 12.3 (Joint boundary comparisons): zero axes: the boundary is empty, so the only boundary list is empty; its diagrams in the two tops agree by pointed categoricity | `AEC/Section12/infra_12_3_act_zero.lean` |  |  |
-| `infra_12_3_vertex_card` | infra | Lemma 12.3 (Joint boundary comparisons): every vertex of a pointed system uniform at a level µ above the Corollary 10.10 threshold has cardinality µ: its points are spanned by finitely many independent pieces of size µ, and rank equals size | `AEC/Section12/infra_12_3_vertex_card.lean` |  |  |
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` | Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound. |  |
 
 ## Blocked (IDK)
@@ -2160,14 +2160,14 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | open | `infra_12_2_succ_active` | infra | Theorem 12.2 (Exact geometric boundary lifting): Suppose the top is active and exact lifting is available on fewer axes: boundary union, tiled presentations, alternating forth and back matches, union |  |
 | done | `infra_12_2_succ_inactive` | infra | Theorem 12.2 (Exact geometric boundary lifting): If the top label is inactive, the top vertex is the vertex at the largest active label u, a proper face, and the prescribed map at u gives the lift |  |
 | provisional | `infra_12_3_above` | infra | Lem 12.3 above a threshold | `infra_12_3_active` |
-| provisional | `infra_12_3_act_lower` | infra | Lemma 12.3 (Joint boundary comparisons): no upper test: every occurrence lies on a lower face (not containing the last axis k); the base isomorphism e on the lower top and the strong inclusions give equality | `infra_12_3_vertex_card` |
+| done | `infra_12_3_act_lower` | infra | Lemma 12.3 (Joint boundary comparisons): no upper test: every occurrence lies on a lower face (not containing the last axis k); the base isomorphism e on the lower top and the strong inclusions give equality |  |
 | open | `infra_12_3_act_upper` | infra | Lemma 12.3 (Joint boundary comparisons): upper test present: split off the last axis k (X⁻ → Y⁻, X⁺ → Y⁺, steps of shape Q in G_L on a), take failing lists (13) f from X⁻ and d⁻ from the proper upper vertices, build the binary tree of branch worlds and the reference chain with boundary maps (14), lift at the leaves by the induction hypothesis, and contradict the orbit bound of Lemma 6.1 |  |
 | open | `infra_12_3_act_zero` | infra | Lemma 12.3 (Joint boundary comparisons): zero axes: the boundary is empty, so the only boundary list is empty; its diagrams in the two tops agree by pointed categoricity |  |
-| provisional | `infra_12_3_active` | infra | Lemma 12.3 (Joint boundary comparisons): top label active: split off the last axis k, read both systems as steps of shape Q in G_L on a, and refute a failing comparison by the binary tree of branch worlds and the orbit bound of Lemma 6.1 | `infra_12_3_act_lower`, `infra_12_3_act_upper`, `infra_12_3_act_zero` |
+| provisional | `infra_12_3_active` | infra | Lemma 12.3 (Joint boundary comparisons): top label active: split off the last axis k, read both systems as steps of shape Q in G_L on a, and refute a failing comparison by the binary tree of branch worlds and the orbit bound of Lemma 6.1 | `infra_12_3_act_upper`, `infra_12_3_act_zero` |
 | provisional | `infra_12_3_assemble` | infra | lemma_12_3 assemble | `infra_12_3_remaining`, `theorem_12_2` |
 | done | `infra_12_3_inactive` | infra | Lemma 12.3 (Joint boundary comparisons): top label inactive: every vertex is the vertex at its largest active lower label, contained in the largest active label u, so the prescribed map at u gives all comparisons |  |
 | provisional | `infra_12_3_remaining` | infra | infra_12_3_remaining: remaining hole upstream of infra_12_3_assemble | `infra_12_3_above` |
-| open | `infra_12_3_vertex_card` | infra | Lemma 12.3 (Joint boundary comparisons): every vertex of a pointed system uniform at a level µ above the Corollary 10.10 threshold has cardinality µ: its points are spanned by finitely many independent pieces of size µ, and rank equals size |  |
+| done | `infra_12_3_vertex_card` | infra | Lemma 12.3 (Joint boundary comparisons): every vertex of a pointed system uniform at a level µ above the Corollary 10.10 threshold has cardinality µ: its points are spanned by finitely many independent pieces of size µ, and rank equals size |  |
 | provisional | `infra_12_5_assemble` | infra | lemma_12_5 assemble | `infra_12_5_remaining`, `lemma_12_3` |
 | open | `infra_12_5_raw` | infra | Lem 12.5 testing bound |  |
 | provisional | `infra_12_5_remaining` | infra | infra_12_5_remaining: remaining hole upstream of infra_12_5_assemble | `infra_12_5_raw` |

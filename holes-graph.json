@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T11:12:57Z",
+ "updated": "2026-12-15T11:15:03Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 7,
- "doneCount": 1876,
+ "sorryCount": 6,
+ "doneCount": 1878,
  "counts": {
-  "open": 5,
+  "open": 4,
   "blocked": 2,
-  "provisional": 34,
-  "done": 1876,
+  "provisional": 33,
+  "done": 1878,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 5,
+  "open": 4,
   "blocked": 2,
-  "provisional": 25,
-  "done": 1680,
+  "provisional": 24,
+  "done": 1682,
   "idk": 0
  },
  "legend": {
@@ -46,15 +46,20 @@
  "statusChanges": [
   {
    "id": "infra_12_3_act_lower",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_12_3_vertex_card",
    "from": "open",
-   "to": "provisional"
+   "to": "done"
   }
  ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
    "T2": 1,
-   "T3": 1,
+   "T3": 0,
    "T4": 1,
    "T5": 2
   },
@@ -17283,9 +17288,9 @@
    "label": "Lemma 12.3 (Joint boundary comparisons): no upper test: every occurrence lies on a lower face (not containing the last axis k); the base isomorphism e on the lower top and the strong inclusions give equality",
    "section": 12,
    "file": "AEC/Section12/infra_12_3_act_lower.lean",
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 4694 \"If there is no upper test $ d^{-},$ the base isomorphism and the strong arrows already give equality, so this case cannot witness failure.\"; 4690 \"All occurrences from the lower layer may be included in f\"",
+   "detail": "aec.tex 4694 \"If there is no upper test $ d^{-},$ the base isomorphism and the strong arrows already give equality, so this case cannot witness failure.\"; 4690 \"All occurrences from the lower layer may be included in f\"",
    "path": "main",
-   "status": "provisional",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 12.3 (Joint boundary comparisons): no upper test: every occurrence lies on a lower face (not containing the last axis k); the base isomorphism e on the lower top and the strong inclusions give equality",
@@ -17295,7 +17300,6 @@
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -17303,9 +17307,7 @@
    "deps": [
     "infra_12_3_vertex_card"
    ],
-   "blockers": [
-    "infra_12_3_vertex_card"
-   ],
+   "blockers": [],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -17424,7 +17426,6 @@
     "infra_12_3_act_zero"
    ],
    "blockers": [
-    "infra_12_3_act_lower",
     "infra_12_3_act_upper",
     "infra_12_3_act_zero"
    ],
@@ -17576,17 +17577,16 @@
    "file": "AEC/Section12/infra_12_3_vertex_card.lean",
    "detail": "aec.tex 4660 \"Unless otherwise stated, every active basis piece in this section has cardinality equal to the uniform level µ.\"; 4700 \"All these objects have level µ.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 12.3 (Joint boundary comparisons): every vertex of a pointed system uniform at a level µ above the Corollary 10.10 threshold has cardinality µ: its points are spanned by finitely many independent pieces of size µ, and rank equals size",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -74371,7 +74371,6 @@
   "infra_12_2_succ_active",
   "infra_12_3_act_upper",
   "infra_12_3_act_zero",
-  "infra_12_3_vertex_card",
   "infra_12_5_raw"
  ],
  "columnCount": 2

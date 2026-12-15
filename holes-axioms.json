@@ -2009,7 +2009,6 @@
   ],
   "infra_12_3_act_lower": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -2050,7 +2049,6 @@
   ],
   "infra_12_3_vertex_card": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7996,7 +7994,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T11:12:55Z",
+ "generated": "2026-12-15T11:15:02Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",
