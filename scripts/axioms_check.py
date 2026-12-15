@@ -84,9 +84,14 @@ def decl_table(text: str) -> dict[str, tuple[str, str]]:
 
 def resolve_nodes():
     G = json.loads(GRAPH.read_text(encoding="utf-8"))
+    # Also check nodes that build_holes.py will register from their file headers, so a
+    # new stub has its axioms (and sorryAx) recorded on the run that adds it.
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from build_holes import discover_header_nodes
+    nodes, _ = discover_header_nodes(G["nodes"], G["edges"])
     cache: dict[str, set[str]] = {}
     out = []  # (board id, fully qualified Lean name, module)
-    for n in G["nodes"]:
+    for n in nodes:
         f = n.get("file") or ""
         path = ROOT / f
         if not path.is_file():

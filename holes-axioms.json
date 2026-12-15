@@ -6717,6 +6717,16 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_84_questioned_C_factor_general": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_84_questioned_bounded_separation_general": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_84_questioned_small_test_general": [
    "propext",
    "Classical.choice",
@@ -7088,6 +7098,11 @@
    "Quot.sound"
   ],
   "infra_9_5_9_6_paired": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_9_5_base_iso": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -7757,7 +7772,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T06:54:04Z",
+ "generated": "2026-12-15T06:58:45Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",
@@ -9098,6 +9113,8 @@
   "infra_84_placed_general": "theorem",
   "infra_84_present_Fb_general": "theorem",
   "infra_84_present_general": "theorem",
+  "infra_84_questioned_C_factor_general": "theorem",
+  "infra_84_questioned_bounded_separation_general": "theorem",
   "infra_84_questioned_small_test_general": "theorem",
   "infra_84_range_map_subset": "theorem",
   "infra_84_ready_subclass": "theorem",
@@ -9173,6 +9190,7 @@
   "infra_9_3_succ": "theorem",
   "infra_9_3_zero": "theorem",
   "infra_9_5_9_6_paired": "theorem",
+  "infra_9_5_base_iso": "theorem",
   "infra_9_5_joint_above": "theorem",
   "infra_9_5_joint_of_completion": "theorem",
   "infra_9_5_joint_one": "theorem",

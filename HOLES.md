@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-15T06:54:04Z\
-**`sorry` tokens in `AEC/`:** 10 · 5 open · 6 blocked · 0 idk · 1840 done + 37 provisional · 1888 nodes.
+**Updated:** 2026-12-15T06:58:48Z\
+**`sorry` tokens in `AEC/`:** 10 · 5 open · 5 blocked · 0 idk · 1843 done + 38 provisional · 1891 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,7 +16,12 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-_None._
+| Id | Was | Now |
+|---|---|---|
+| `infra_11_12_finite_bound` | blocked | provisional |
+| `infra_84_questioned_C_factor_general` | open | done |
+| `infra_84_questioned_bounded_separation_general` | open | done |
+| `infra_9_5_base_iso` | open | done |
 
 ## Open now
 
@@ -1607,6 +1612,8 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_84_placed_general` | infra | 8.4 placed comparison |  |
 | done | `infra_84_present_Fb_general` | infra | 8.4 present as F^b(H) (general) |  |
 | done | `infra_84_present_general` | infra | 8.4 present the pair |  |
+| done | `infra_84_questioned_C_factor_general` | infra | Lemma 8.4 (Testing beside an isolated small upper object): The questioned C-parameters factor through A_{H'} |  |
+| done | `infra_84_questioned_bounded_separation_general` | infra | Lemma 8.4 (Testing beside an isolated small upper object): Assemble the bounded separating test in `U` and `C` |  |
 | done | `infra_84_questioned_small_test_general` | infra | 8.4 questioned small-test transfer |  |
 | done | `infra_84_range_map_subset` | infra | Order presentations: E(A) via f lies in the sub-presentation E(X) when f lands in X |  |
 | done | `infra_84_ready_subclass` | infra | Lemma 8.4 ready on an eligible subclass |  |
@@ -1715,6 +1722,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_9_3_succ` | infra | 9.3 successor marked increment |  |
 | done | `infra_9_3_zero` | infra | 9.3 zero-axis marked scheme |  |
 | done | `infra_9_5_9_6_paired` | infra | Lem 9.5 and Thm 9.6: paired induction on the number of axes |  |
+| done | `infra_9_5_base_iso` | infra | Lemma 9.5 (Joint diagrams on the boundary): Base homogeneity replaces the base arrow `e` by an isomorphism agreeing with it on a |  |
 | done | `infra_9_5_joint_above` | infra | Lem 9.5 joint, above a threshold |  |
 | done | `infra_9_5_joint_of_completion` | infra | Lem 9.5 at n + 1 from Thm 9.6 at n |  |
 | done | `infra_9_5_joint_one` | infra | Lem 9.5 joint at n = 1 |  |
@@ -2051,7 +2059,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_12_fh_present` | infra | Claim 11.12: the re-pieced hull realized as an object U ≅ Z |  |
 | done | `infra_11_12_fh_scheme` | infra | 11.12 all-dominated hull over X + d embedded into Y (scheme) |  |
 | provisional | `infra_11_12_finite` | infra | Claim 11.12 finite cost | `infra_11_12_finite_bound` |
-| blocked | `infra_11_12_finite_bound` | infra | Claim 11.12 complements are finite | `infra_11_12_fb_product` |
+| provisional | `infra_11_12_finite_bound` | infra | Claim 11.12 complements are finite | `infra_11_12_fb_product` |
 | done | `infra_11_12_finite_chain` | infra | Claim 11.12 witnessing chain |  |
 | done | `infra_11_12_finite_hull` | infra | Claim 11.12 finite hull |  |
 | provisional | `infra_11_12_remaining` | infra | infra_11_12_remaining: remaining hole upstream of infra_11_12_assemble | `infra_11_12_finite` |

@@ -5699,3 +5699,16 @@ Open in Claim 11.12 (only these have their own sorry): infra_11_12_fb_congr, inf
 - Assembly: see the note in AEC/Section11/infra_11_12_fb_product.lean. Extra tail needed: ℵ₀ < μ (for #(Σ i : ℕ, PUnit) < μ in infra_713s_witness); {μ ∈ T | ℵ₀ < μ} is an eligible subclass of T.
 
 Then, in paper order: Claim 11.13 nodes (none currently own a sorry), infra_11_9_second (blocked on claim_11_12), Section 12 (infra_12_2_step, infra_12_3_above, infra_12_5_raw, infra_12_6_above), Section 14 (infra_14_3_step, infra_14_5_point), then theorem_1_2 / theorem_1_3.
+
+### Board mechanism: own sorry and new nodes from the sources (Dec 15, 2026)
+
+Check requested before resuming: the last run set "sorryCount": 1 by hand in the generated holes-graph.json on the five new fb_* stubs so they would show as open. Finding: build_holes.py took each node's sorryCount from the previous holes-graph.json and never recomputed it, and it had no way to add a node, so new stubs could only reach the board by hand edits of the generated catalog. A stub with sorryCount 0 and sorryAx in its axioms is classed "provisional" (inherited sorry), which is why the last run forced 1.
+
+Fix (scripts only; statusChanges untouched):
+- build_holes.py now computes a node's own sorry count from its declaration in its file (comments stripped, up to the next top-level item). The stored value is kept only when the declaration cannot be located (317 nodes, e.g. ones defined in shared Results files under another name). For the 1551 located nodes the recomputed flag agrees with the board's status everywhere except infra_11_12_finite_bound, which has no sorry of its own (stale stored 1); it moves blocked -> provisional, as the definition of provisional says it should.
+- build_holes.py registers a new node from its file header: a file AEC/SectionN/<id>.lean with "- result:" and "- step:" header lines that declares theorem/lemma <id>. Label = result + step, detail = excerpt. Hard edges come from the sources: new -> P when P's declaration mentions <id> (or P's file imports the new module and holds one node), and Q -> new when the new declaration mentions board node Q. defs/structures are not auto-registered (they need a holes-verified.json entry).
+- axioms_check.py runs the same discovery, so a new node's axioms (sorryAx) are recorded on the run that adds it.
+- Test: with the five fb_* nodes and their edges deleted from a copy of the catalog, the script re-registered all five with every original edge (plus three extra edges to done prerequisites it reads off the proofs), and with the same statuses and sorry counts.
+- The first real run also registered three proved theorems whose files have headers but were never on the board: infra_84_questioned_C_factor_general, infra_84_questioned_bounded_separation_general (Section 8) and infra_9_5_base_iso (Section 9). All three are sorry-free and show done.
+- Still by hand: difficulty entries (holes-difficulty.json is a separate heuristic input). Header files declaring defs not on the board: NaturalPresentationT, AxisDeletion, CubeChain (left as they are).
+

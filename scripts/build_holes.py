@@ -154,12 +154,137 @@ def hide_done_columns(nodes, edges):
     return {v: max(early(v), late(v)) for v in shown}
 
 
+# --- Node discovery and own-sorry detection from the Lean sources (Dec 15, 2026) ---
+# A board node's own sorry count is computed from its declaration in its 'file'
+# (comments stripped), not carried over from the previous holes-graph.json.  A new
+# node is registered from its file header: a Lean file AEC/SectionN/<id>.lean whose
+# module doc has "- result:" and "- step:" lines and which declares theorem/lemma <id> is added to
+# the catalog if it is not already there.  Its hard edges come from the sources: an
+# edge new -> P when P's declaration mentions <id> (or P's file imports the new module
+# and holds exactly one node), and Q -> new when the new declaration mentions node Q.
+
+DECL_HEAD_RE = re.compile(
+    r"(?m)^\s*(?:@\[[^\]]*\]\s*)?(?:private\s+|protected\s+|noncomputable\s+)*"
+    r"(theorem|lemma|def|abbrev|structure|instance|class|inductive)\s+([^\s:({\[]+)")
+DECL_STOP_RE = re.compile(
+    r"(?m)^\s*(?:@\[[^\]]*\]\s*)?(?:private\s+|protected\s+|noncomputable\s+)*"
+    r"(?:theorem|lemma|def|abbrev|structure|instance|class|inductive|opaque|end\b|"
+    r"namespace\b|section\b)")
+_SRC_CACHE: dict[str, str] = {}
+
+
+def _stripped_source(file: str) -> str | None:
+    if not file:
+        return None
+    if file not in _SRC_CACHE:
+        p = ROOT / file
+        if not p.is_file():
+            return None
+        _SRC_CACHE[file] = strip_lean_comments(p.read_text(encoding="utf-8", errors="replace"))
+    return _SRC_CACHE[file]
+
+
+def decl_body(nid: str, file: str) -> str | None:
+    """Text of declaration nid in file (comments stripped), up to the next top-level item."""
+    text = _stripped_source(file)
+    if text is None:
+        return None
+    names = [nid] + ([nid.split(".")[-1]] if "." in nid else [])
+    for name in names:
+        for m in DECL_HEAD_RE.finditer(text):
+            if m.group(2) == name:
+                rest = text[m.end():]
+                m2 = DECL_STOP_RE.search(rest)
+                return rest[: m2.start()] if m2 else rest
+    return None
+
+
+def own_sorry_count(nid: str, file: str) -> int | None:
+    body = decl_body(nid, file)
+    return None if body is None else len(SORRY_RE.findall(body))
+
+
+HEADER_FIELD_RE = re.compile(r"(?m)^- (result|source|step|excerpt):\s*(.*)$")
+
+
+def _module(file: str) -> str:
+    return ".".join(Path(file).with_suffix("").parts)
+
+
+def discover_header_nodes(raw_nodes: list[dict], raw_edges: list[dict]):
+    known = {n["id"] for n in raw_nodes}
+    new_nodes: list[dict] = []
+    for p in sorted(LEAN_ROOT.rglob("*.lean")):
+        nid = p.stem
+        if nid in known:
+            continue
+        raw = p.read_text(encoding="utf-8", errors="replace")
+        doc = re.search(r"/-!(.*?)-/", raw, flags=re.S)
+        if not doc:
+            continue
+        fields = dict(HEADER_FIELD_RE.findall(doc.group(1)))
+        if not fields.get("result") or not fields.get("step"):
+            continue
+        file = str(p.relative_to(ROOT))
+        text = _stripped_source(file) or ""
+        # Only proof obligations (theorem/lemma) are registered automatically; a def or
+        # structure needs a holes-verified.json entry and is added to the catalog by hand.
+        if not any(m.group(2) == nid and m.group(1) in ("theorem", "lemma")
+                   for m in DECL_HEAD_RE.finditer(text)):
+            continue
+        sec = re.match(r"Section(\d+)$", p.parent.name)
+        result = fields["result"].split(",")[0].strip()
+        step = fields["step"].strip().rstrip(".")
+        new_nodes.append({
+            "id": nid,
+            "label": f"{result}: {step}",
+            "section": int(sec.group(1)) if sec else None,
+            "file": file,
+            "detail": fields.get("excerpt") or fields.get("source") or "",
+            "path": "main",
+            "status": "open",
+            "fromHeader": True,
+        })
+    nodes = raw_nodes + new_nodes
+    have = {(e["from"], e["to"]) for e in raw_edges}
+    edges = list(raw_edges)
+    files_nodes: dict[str, list[str]] = defaultdict(list)
+    for n in nodes:
+        if n.get("file"):
+            files_nodes[n["file"]].append(n["id"])
+    ids = {n["id"] for n in nodes}
+    for n in [x for x in nodes if x.get("fromHeader")]:
+        nid, mod = n["id"], _module(n["file"])
+        word = re.compile(r"(?<![A-Za-z0-9_.])" + re.escape(nid) + r"(?![A-Za-z0-9_'])")
+        for m in nodes:
+            if m["id"] == nid or not m.get("file"):
+                continue
+            body = decl_body(m["id"], m["file"]) or ""
+            src = (ROOT / m["file"]).read_text(encoding="utf-8", errors="replace") \
+                if (ROOT / m["file"]).is_file() else ""
+            imports = re.search(r"(?m)^(?:public )?import " + re.escape(mod) + r"\s*$", src)
+            if word.search(body) or (imports and len(files_nodes[m["file"]]) == 1):
+                if (nid, m["id"]) not in have:
+                    edges.append({"from": nid, "to": m["id"], "kind": "hard"})
+                    have.add((nid, m["id"]))
+        body = decl_body(nid, n["file"]) or ""
+        for tok in set(re.findall(r"[A-Za-z_][A-Za-z0-9_']*", body)):
+            if tok in ids and tok != nid and (tok, nid) not in have \
+                    and (nid, tok) not in have:
+                edges.append({"from": tok, "to": nid, "kind": "hard"})
+                have.add((tok, nid))
+    for n in new_nodes:
+        print("board: registered new node from its file header:", n["id"])
+    return nodes, edges
+
+
 def build():
     if not OUT_JSON.exists():
         raise SystemExit(f"missing {OUT_JSON}; the AEC board catalog is required")
     prev = json.loads(OUT_JSON.read_text(encoding="utf-8"))
     raw_nodes = prev["nodes"]
     raw_edges = prev["edges"]
+    raw_nodes, raw_edges = discover_header_nodes(raw_nodes, raw_edges)
     verified = load_verified()
     axioms: dict[str, list[str]] = {}
     kinds: dict[str, str] = {}
@@ -179,7 +304,11 @@ def build():
             f"Section {node['section']}" if node.get("section") not in (None, "") else ""
         )
         node["verified"] = i in verified
-        node["sorryCount"] = node.get("sorryCount") or 0
+        own = own_sorry_count(i, node.get("file") or "")
+        # Own sorry from the declaration in its file; the stored value is kept only
+        # for a node whose declaration cannot be located.
+        node["sorryCount"] = own if own is not None else (node.get("sorryCount") or 0)
+        node.pop("fromHeader", None)
         node["holes"] = node.get("holes") or []
         node.pop("retiredBlocker", None)
         if node.get("status") == "retired":
