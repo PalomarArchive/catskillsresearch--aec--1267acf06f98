@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T10:46:50Z",
+ "updated": "2026-12-15T10:51:41Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 6,
- "doneCount": 1871,
+ "sorryCount": 5,
+ "doneCount": 1876,
  "counts": {
-  "open": 4,
+  "open": 3,
   "blocked": 2,
-  "provisional": 36,
-  "done": 1871,
+  "provisional": 32,
+  "done": 1876,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 4,
+  "open": 3,
   "blocked": 2,
-  "provisional": 27,
-  "done": 1675,
+  "provisional": 23,
+  "done": 1680,
   "idk": 0
  },
  "legend": {
@@ -45,8 +45,28 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_10_3_swap_product",
+   "id": "infra_10_3_sem_perm",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_10_3_sem_perm_swap",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_10_3_swap_realize",
    "from": "open",
+   "to": "done"
+  },
+  {
+   "id": "infra_10_3_swap_tail",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_14_5_point_data",
+   "from": "provisional",
    "to": "done"
   }
  ],
@@ -55,7 +75,7 @@
    "T1": 0,
    "T2": 0,
    "T3": 0,
-   "T4": 2,
+   "T4": 1,
    "T5": 2
   },
   "blocked": {
@@ -6306,9 +6326,9 @@
    "label": "Definition 10.3 (products of copies of p₀): product clause (perm): products are permutation invariant",
    "section": 10,
    "file": "AEC/Section10/infra_10_3_sem_perm.lean",
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 3963 \"Products are permutation invariant, so independence is a property of the underlying finite set.\"; 2688 (Proposition 6.12) \"Finite products associate, are permutation invariant, and commute with coordinate projections.\"",
+   "detail": "aec.tex 3963 \"Products are permutation invariant, so independence is a property of the underlying finite set.\"; 2688 (Proposition 6.12) \"Finite products associate, are permutation invariant, and commute with coordinate projections.\"",
    "path": "main",
-   "status": "provisional",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Definition 10.3 (products of copies of p₀): product clause (perm): products are permutation invariant",
@@ -6318,7 +6338,6 @@
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -6326,9 +6345,7 @@
    "deps": [
     "infra_10_3_sem_perm_swap"
    ],
-   "blockers": [
-    "infra_10_3_sem_perm_swap"
-   ],
+   "blockers": [],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -6348,9 +6365,9 @@
    "label": "Definition 10.3 (products of copies of p₀): binary symmetry of products inside a size-λ₀ section: the last two entries of a product of copies of p₀ may be exchanged (Proposition 6.12, \"Binary products are symmetric\")",
    "section": 10,
    "file": "AEC/Section10/infra_10_3_sem_perm_swap.lean",
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 3963 \"Products are permutation invariant, so independence is a property of the underlying finite set.\"; 2688 (Proposition 6.12) \"Binary products are symmetric, with the indicated permutation of coordinates. Finite products associate, are permutation invariant, and commute with coordinate projections.\"",
+   "detail": "aec.tex 3963 \"Products are permutation invariant, so independence is a property of the underlying finite set.\"; 2688 (Proposition 6.12) \"Binary products are symmetric, with the indicated permutation of coordinates. Finite products associate, are permutation invariant, and commute with coordinate projections.\"",
    "path": "main",
-   "status": "provisional",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Definition 10.3 (products of copies of p₀): binary symmetry of products inside a size-λ₀ section: the last two entries of a product of copies of p₀ may be exchanged (Proposition 6.12, \"Binary products are symmetric\")",
@@ -6360,7 +6377,6 @@
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -6370,9 +6386,7 @@
     "infra_10_3_swap_inv",
     "infra_10_3_swap_tail"
    ],
-   "blockers": [
-    "infra_10_3_swap_tail"
-   ],
+   "blockers": [],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -6807,17 +6821,16 @@
    "file": "AEC/Section10/infra_10_3_swap_realize.lean",
    "detail": "aec.tex 3967 \"an identification of two copies of that type is witnessed in an amalgam\"; 2688 (Proposition 6.12) \"For bounded types $ p(x) $, $ q(y) $ over $ A $, realize $ p $ in an extension $ B \\ge A $ and then realize $ q^{B} $ in a further extension. The joint type of $ (x, y) $ over $ A $, denoted $ p \\otimes q $, is independent of all choices.\"; 3961 \"computed in such a section\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Definition 10.3 (products of copies of p₀): bridge step (e): a coded tuple `w` with the Galois type of a tied product `t ⊗ p₀`, its last coordinate on the p₀ factor, is a configuration of Definition 10.3: the earlier entries lie in a size-λ₀ model B ≥ M₀ of an amalgam and the last entry is outside B",
    "sectionTitle": "Section 10",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -6882,9 +6895,9 @@
    "label": "Definition 10.3 (products of copies of p₀): symmetry for the last two entries: if `y` is freely realized over the earlier entries `l`, and `z` is outside a size-λ₀ model holding the copy of M₀, `l` and `y`, then `y` is outside some size-λ₀ model holding the copy of M₀, `l` and `z` (in an amalgam with the section)",
    "section": 10,
    "file": "AEC/Section10/infra_10_3_swap_tail.lean",
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 3963 \"Products are permutation invariant, so independence is a property of the underlying finite set.\"; 2688 (Proposition 6.12) \"Binary products are symmetric, with the indicated permutation of coordinates.\"",
+   "detail": "aec.tex 3963 \"Products are permutation invariant, so independence is a property of the underlying finite set.\"; 2688 (Proposition 6.12) \"Binary products are symmetric, with the indicated permutation of coordinates.\"",
    "path": "main",
-   "status": "provisional",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Definition 10.3 (products of copies of p₀): symmetry for the last two entries: if `y` is freely realized over the earlier entries `l`, and `z` is outside a size-λ₀ model holding the copy of M₀, `l` and `y`, then `y` is outside some size-λ₀ model holding the copy of M₀, `l` and `z` (in an amalgam with the section)",
@@ -6894,7 +6907,6 @@
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -6905,9 +6917,7 @@
     "infra_10_3_swap_realize",
     "infra_10_3_swap_symm"
    ],
-   "blockers": [
-    "infra_10_3_swap_realize"
-   ],
+   "blockers": [],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -19201,8 +19211,7 @@
    "sorryCount": 0,
    "holes": [],
    "blockers": [
-    "corollary_14_4",
-    "infra_14_5_point_data"
+    "corollary_14_4"
    ],
    "declKind": "theorem",
    "deps": [
@@ -19216,7 +19225,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -19239,9 +19247,9 @@
    "label": "Theorem 14.5 (Categoricity on a tail): Choose γ as above",
    "section": 14,
    "file": "AEC/Section14/infra_14_5_point_data.lean",
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 5298 \"Proof. All preceding constructions were made for this fixed AEC under the hypothesis of unbounded categoricity. Choose γ as above.\"; the minimal data is that of Proposition 10.2 at \"a sufficiently closed single-model level λ₀\", with the product clauses of Definition 10.3.",
+   "detail": "aec.tex 5298 \"Proof. All preceding constructions were made for this fixed AEC under the hypothesis of unbounded categoricity. Choose γ as above.\"; the minimal data is that of Proposition 10.2 at \"a sufficiently closed single-model level λ₀\", with the product clauses of Definition 10.3.",
    "path": "main",
-   "status": "provisional",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 14.5 (Categoricity on a tail): Choose γ as above",
@@ -19251,7 +19259,6 @@
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -19265,9 +19272,7 @@
     "infra_10_3_sem_sublist",
     "infra_10_3_sem_tower"
    ],
-   "blockers": [
-    "infra_10_3_sem_perm"
-   ],
+   "blockers": [],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -74199,7 +74204,6 @@
   }
  ],
  "frontier": [
-  "infra_10_3_swap_realize",
   "infra_12_2_succ_active",
   "infra_12_3_active",
   "infra_12_5_raw"

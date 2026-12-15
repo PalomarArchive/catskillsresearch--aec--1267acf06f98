@@ -653,13 +653,11 @@
   ],
   "infra_10_3_sem_perm": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_10_3_sem_perm_swap": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -720,7 +718,6 @@
   ],
   "infra_10_3_swap_realize": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -731,7 +728,6 @@
   ],
   "infra_10_3_swap_tail": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -2179,13 +2175,11 @@
   ],
   "infra_14_5_point": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_14_5_point_data": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7978,7 +7972,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T10:46:50Z",
+ "generated": "2026-12-15T10:51:40Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",

@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-15T10:46:50Z\
-**`sorry` tokens in `AEC/`:** 6 · 4 open · 2 blocked · 0 idk · 1871 done + 36 provisional · 1913 nodes.
+**Updated:** 2026-12-15T10:51:41Z\
+**`sorry` tokens in `AEC/`:** 5 · 3 open · 2 blocked · 0 idk · 1876 done + 32 provisional · 1913 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,13 +18,16 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_10_3_swap_product` | open | done |
+| `infra_10_3_sem_perm` | provisional | done |
+| `infra_10_3_sem_perm_swap` | provisional | done |
+| `infra_10_3_swap_realize` | open | done |
+| `infra_10_3_swap_tail` | provisional | done |
+| `infra_14_5_point_data` | provisional | done |
 
 ## Open now
 
 | Node | Kind | Label | File | Start here | Blocked by |
 |---|---|---|---|---|---|
-| `infra_10_3_swap_realize` | infra | Definition 10.3 (products of copies of p₀): bridge step (e): a coded tuple `w` with the Galois type of a tied product `t ⊗ p₀`, its last coordinate on the p₀ factor, is a configuration of Definition 10.3: the earlier entries lie in a size-λ₀ model B ≥ M₀ of an amalgam and the last entry is outside B | `AEC/Section10/infra_10_3_swap_realize.lean` |  |  |
 | `infra_12_2_succ_active` | infra | Theorem 12.2 (Exact geometric boundary lifting): Suppose the top is active and exact lifting is available on fewer axes: boundary union, tiled presentations, alternating forth and back matches, union | `AEC/Section12/infra_12_2_succ_active.lean` |  |  |
 | `infra_12_3_active` | infra | Lemma 12.3 (Joint boundary comparisons): top label active: split off the last axis k, read both systems as steps of shape Q in G_L on a, and refute a failing comparison by the binary tree of branch worlds and the orbit bound of Lemma 6.1 | `AEC/Section12/infra_12_3_active.lean` |  |  |
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` | Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound. |  |
@@ -1821,8 +1824,8 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_10_3_data` | infra | Definition 10.3 (products of copies of p₀): the minimal type of Proposition 10.2, whose realizations do not depend on the section: strong maps over M₀ preserve and reflect them |  |
 | done | `infra_10_3_sem_map_strong` | infra | Definition 10.3 (products of copies of p₀): product clause (map_strong): strong embeddings over M₀ preserve and reflect products |  |
 | done | `infra_10_3_sem_nodup` | infra | Definition 10.3 (products of copies of p₀): product clause (nodup): a product of copies of p₀ has distinct entries |  |
-| provisional | `infra_10_3_sem_perm` | infra | Definition 10.3 (products of copies of p₀): product clause (perm): products are permutation invariant | `infra_10_3_sem_perm_swap` |
-| provisional | `infra_10_3_sem_perm_swap` | infra | Definition 10.3 (products of copies of p₀): binary symmetry of products inside a size-λ₀ section: the last two entries of a product of copies of p₀ may be exchanged (Proposition 6.12, "Binary products are symmetric") | `infra_10_3_swap_tail` |
+| done | `infra_10_3_sem_perm` | infra | Definition 10.3 (products of copies of p₀): product clause (perm): products are permutation invariant |  |
+| done | `infra_10_3_sem_perm_swap` | infra | Definition 10.3 (products of copies of p₀): binary symmetry of products inside a size-λ₀ section: the last two entries of a product of copies of p₀ may be exchanged (Proposition 6.12, "Binary products are symmetric") |  |
 | done | `infra_10_3_sem_step` | infra | Definition 10.3 (products of copies of p₀): product clause (step): a realization of p₀ outside a size-λ₀ section extends a product there |  |
 | done | `infra_10_3_sem_sublist` | infra | Definition 10.3 (products of copies of p₀): product clause (sublist): a sublist of a product is a product (coordinate projection) |  |
 | done | `infra_10_3_sem_tower` | infra | Definition 10.3 (products of copies of p₀): product clause (tower): a product xs ++ [x] in a size-λ₀ section is realized with x outside a size-λ₀ model holding M₀ and xs, inside an amalgam of size λ₀ |  |
@@ -1834,9 +1837,9 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_10_3_swap_head` | infra | Definition 10.3 (products of copies of p₀): the first entry of a swapped pair: if `z` is outside a size-λ₀ model holding the copy of M₀, `xs` and `y`, then `xs ++ [z]` is a product of copies of p₀ (the same amalgam witnesses it) |  |
 | done | `infra_10_3_swap_inv` | infra | Definition 10.3 (products of copies of p₀): inversion of the last step of a product of copies of p₀: a product `xs ++ [x]` comes from a product `xs`, a realization `x` of p₀, and (for nonempty `xs`) the amalgam witness that `x` is outside a size-λ₀ model holding the copy of M₀ and `xs` |  |
 | done | `infra_10_3_swap_product` | infra | Definition 10.3 (products of copies of p₀): bridge step (c): a configuration of Definition 10.3 (entries `v` in a size-λ₀ model B ≥ M₀ of an amalgam, the new entry `x` a realization of p₀ outside B) is the tied product `tp(v) ⊗ p₀` (`IsProductTied`) of the coded tuples over the coded copy of M₀ |  |
-| open | `infra_10_3_swap_realize` | infra | Definition 10.3 (products of copies of p₀): bridge step (e): a coded tuple `w` with the Galois type of a tied product `t ⊗ p₀`, its last coordinate on the p₀ factor, is a configuration of Definition 10.3: the earlier entries lie in a size-λ₀ model B ≥ M₀ of an amalgam and the last entry is outside B |  |
+| done | `infra_10_3_swap_realize` | infra | Definition 10.3 (products of copies of p₀): bridge step (e): a coded tuple `w` with the Galois type of a tied product `t ⊗ p₀`, its last coordinate on the p₀ factor, is a configuration of Definition 10.3: the earlier entries lie in a size-λ₀ model B ≥ M₀ of an amalgam and the last entry is outside B |  |
 | done | `infra_10_3_swap_symm` | infra | Definition 10.3 (products of copies of p₀): bridge step (d): for tied products `(tp(v) ⊗ p) ⊗ p` of coded tuples at level λ₀, exchanging the last two coordinates keeps the Galois type over the coded copy of M₀ (Proposition 6.12 clauses 2–4 at level λ₀) |  |
-| provisional | `infra_10_3_swap_tail` | infra | Definition 10.3 (products of copies of p₀): symmetry for the last two entries: if `y` is freely realized over the earlier entries `l`, and `z` is outside a size-λ₀ model holding the copy of M₀, `l` and `y`, then `y` is outside some size-λ₀ model holding the copy of M₀, `l` and `z` (in an amalgam with the section) | `infra_10_3_swap_realize` |
+| done | `infra_10_3_swap_tail` | infra | Definition 10.3 (products of copies of p₀): symmetry for the last two entries: if `y` is freely realized over the earlier entries `l`, and `z` is outside a size-λ₀ model holding the copy of M₀, `l` and `y`, then `y` is outside some size-λ₀ model holding the copy of M₀, `l` and `z` (in an amalgam with the section) |  |
 | done | `infra_10_4_assemble` | infra | lemma_10_4 assemble |  |
 | done | `infra_10_4_closure` | infra | lemma_10_4: closure / packaging into the stated conclusion |  |
 | done | `infra_10_4_coherence` | infra | lemma_10_4: coherence / arrows / diagrams |  |
@@ -2228,8 +2231,8 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_14_5_coherence` | infra | theorem_14_5: coherence / arrows / diagrams |  |
 | done | `infra_14_5_key_estimate` | infra | theorem_14_5: key estimate / bound / isolation step |  |
 | done | `infra_14_5_main_construction` | infra | theorem_14_5: main construction or reduction from English |  |
-| provisional | `infra_14_5_point` | infra | Thm 14.5 point pattern | `corollary_14_4`, `infra_14_5_point_data` |
-| provisional | `infra_14_5_point_data` | infra | Theorem 14.5 (Categoricity on a tail): Choose γ as above | `infra_10_3_sem_perm` |
+| provisional | `infra_14_5_point` | infra | Thm 14.5 point pattern | `corollary_14_4` |
+| done | `infra_14_5_point_data` | infra | Theorem 14.5 (Categoricity on a tail): Choose γ as above |  |
 | done | `infra_14_5_point_pattern` | infra | Theorem 14.5 (Categoricity on a tail): Fix a sufficiently large categorical cardinal ρ ≥ γ at which a pointed presentation with the chosen diagram of M₀ exists and the stabilized K-diagrams on its enumeration are preserved by strong maps into larger models |  |
 | provisional | `infra_14_5_remaining` | infra | infra_14_5_remaining: remaining hole upstream of infra_14_5_assemble | `infra_14_4_remaining`, `infra_14_5_point` |
 | done | `infra_14_5_setup` | infra | theorem_14_5: setup / hypotheses / standing conventions |  |

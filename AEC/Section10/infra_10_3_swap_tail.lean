@@ -124,7 +124,7 @@ theorem infra_10_3_swap_tail (K : AbstractElementaryClass.{u}) [CategoricalUnbou
       H hH hHc g b iH hg hb hiH
       (pointsOver K D hD0 iS trivial (idx := ULift.{u} (Fin (k + 1))) (fun i => SMObject.ofModelEquiv S hS hSc ((Fin.snoc (α := fun _ => S.carrier) v y) i.down)))
       (pointsOver K D hD0 iS trivial (idx := ULift.{u} (Fin (k + 1 + 1))) (fun i => SMObject.ofModelEquiv S hS hSc ((Fin.snoc (α := fun _ => S.carrier) (Fin.snoc (α := fun _ => S.carrier) v y) z) i.down)))
-      E2 (Equiv.refl _) hc2' (hE2r _).symm hsym
+      E2 (Equiv.refl _) rfl rfl (Cardinal.mk_le_aleph0 (α := ULift.{u} (Fin (k + 1)))) hc2' (hE2r _).symm hsym
   refine ⟨W, h, B, d0, dW, hW, hB, hh, hd0, hdW, hBc, hc, ?_, ?_⟩
   · intro w hw
     rcases List.mem_append.1 hw with hw | hw
