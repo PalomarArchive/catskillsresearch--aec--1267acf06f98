@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-15T13:46:17Z",
+ "updated": "2026-12-15T13:55:49Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 5,
+ "sorryCount": 8,
  "doneCount": 1913,
  "counts": {
   "open": 3,
-  "blocked": 2,
-  "provisional": 36,
+  "blocked": 5,
+  "provisional": 37,
   "done": 1913,
   "idk": 0
  },
@@ -19,8 +19,8 @@
  },
  "subgoalCounts": {
   "open": 3,
-  "blocked": 2,
-  "provisional": 27,
+  "blocked": 5,
+  "provisional": 28,
   "done": 1717,
   "idk": 0
  },
@@ -45,27 +45,37 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_3_tree_succ",
-   "from": "provisional",
-   "to": "done"
+   "id": "infra_12_3_tree_limit",
+   "from": "open",
+   "to": "provisional"
   },
   {
-   "id": "infra_12_3_tree_succ_children",
+   "id": "infra_12_3_tree_limit_branch",
    "from": "open",
-   "to": "done"
+   "to": "blocked"
+  },
+  {
+   "id": "infra_12_3_tree_limit_bunion",
+   "from": "open",
+   "to": "blocked"
+  },
+  {
+   "id": "infra_12_3_tree_limit_ref",
+   "from": "open",
+   "to": "blocked"
   }
  ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 0,
+   "T2": 1,
    "T3": 0,
-   "T4": 2,
+   "T4": 1,
    "T5": 1
   },
   "blocked": {
-   "T1": 0,
-   "T2": 0,
+   "T1": 2,
+   "T2": 1,
    "T3": 0,
    "T4": 2,
    "T5": 0
@@ -18332,15 +18342,15 @@
    "label": "Lemma 12.3 (Joint boundary comparisons): (t2) a limit level ℓ (ℓ.card < µ) over a stage of strict height ℓ: unions along each branch and in the reference chain (the chain-union property over Iio ℓ), with the union of the boundary maps (well defined by commutation and injectivity, onto by the cover clause); no reference step or test is needed at a limit",
    "section": 12,
    "file": "AEC/Section12/infra_12_3_tree_limit.lean",
-   "detail": "aec.tex 4716 \"At a limit level take unions along each branch and in the reference chain. The lower-dimensional working scheme has the chain and common-upper-bound properties, and these unions have size µ. The boundary maps also form unions. Thus the invariant persists.\"",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 4716 \"At a limit level take unions along each branch and in the reference chain. The lower-dimensional working scheme has the chain and common-upper-bound properties, and these unions have size µ. The boundary maps also form unions. Thus the invariant persists.\"",
    "path": "main",
-   "status": "open",
+   "status": "provisional",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 12.3 (Joint boundary comparisons): (t2) a limit level ℓ (ℓ.card < µ) over a stage of strict height ℓ: unions along each branch and in the reference chain (the chain-union property over Iio ℓ), with the union of the boundary maps (well defined by commutation and injectivity, onto by the cover clause); no reference step or test is needed at a limit",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
@@ -18349,8 +18359,12 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "deps": [],
-   "blockers": [],
+   "deps": [
+    "infra_12_3_tree_limit_ref"
+   ],
+   "blockers": [
+    "infra_12_3_tree_limit_ref"
+   ],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -18364,6 +18378,169 @@
     "tierName": "hard"
    },
    "column": 1
+  },
+  {
+   "id": "infra_12_3_tree_limit_branch",
+   "label": "Lemma 12.3 (Joint boundary comparisons): (t2c) the union along a branch η of length ℓ: the branch worlds C_{η↾i} (i < ℓ, indexed by ℓ.ToType) with the coherent inclusions of the stage have a pointed uniform union (the chain-union property; fewer than μ levels since ℓ.card < µ)",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_3_tree_limit_branch.lean",
+   "detail": "TRANSITIVE-BLOCKED on infra_12_3_tree_limit_bunion. aec.tex 4716 \"At a limit i ≤ ϵ, take unions along each branch and in the reference chain. The lower-dimensional working scheme has the chain and common-upper-bound properties, and these unions have size µ. The coherent boundary maps have unions which are onto the reference boundary: each previous reference vertex was already the image of the corresponding branch vertex. Thus the invariant persists.\"",
+   "path": "main",
+   "status": "blocked",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 12.3 (Joint boundary comparisons): (t2c) the union along a branch η of length ℓ: the branch worlds C_{η↾i} (i < ℓ, indexed by ℓ.ToType) with the coherent inclusions of the stage have a pointed uniform union (the chain-union property; fewer than μ levels since ℓ.card < µ)",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_12_3_tree_limit_bunion"
+   ],
+   "blockers": [
+    "infra_12_3_tree_limit_bunion"
+   ],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Chain-union property applied to the branch chain indexed by l.ToType (aec.tex 4716).",
+    "score": 20,
+    "tier": "T1",
+    "tierName": "easy"
+   },
+   "column": 3
+  },
+  {
+   "id": "infra_12_3_tree_limit_bunion",
+   "label": "Lemma 12.3 (Joint boundary comparisons): (t2b) the union of the boundary maps: for a coherent chain of boundary isomorphisms b_k : Z_k ≅ W_k (proper faces) commuting with the inclusions, and unions U of the Z_k and V of the W_k (covered by the images), there is a prescribed boundary isomorphism U ≅ V extending every b_k (face by face from (t2a); strong as an isomorphism out of a member of K; commuting with the face inclusions because each b_k does)",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_3_tree_limit_bunion.lean",
+   "detail": "TRANSITIVE-BLOCKED on infra_12_3_tree_limit_face. aec.tex 4716 \"At a limit i ≤ ϵ, take unions along each branch and in the reference chain. The lower-dimensional working scheme has the chain and common-upper-bound properties, and these unions have size µ. The coherent boundary maps have unions which are onto the reference boundary: each previous reference vertex was already the image of the corresponding branch vertex. Thus the invariant persists.\"",
+   "path": "main",
+   "status": "blocked",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 12.3 (Joint boundary comparisons): (t2b) the union of the boundary maps: for a coherent chain of boundary isomorphisms b_k : Z_k ≅ W_k (proper faces) commuting with the inclusions, and unions U of the Z_k and V of the W_k (covered by the images), there is a prescribed boundary isomorphism U ≅ V extending every b_k (face by face from (t2a); strong as an isomorphism out of a member of K; commuting with the face inclusions because each b_k does)",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_12_3_tree_limit_face"
+   ],
+   "blockers": [
+    "infra_12_3_tree_limit_face"
+   ],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Face-by-face union of boundary isomorphisms, strong as an isomorphism, commuting with face inclusions (aec.tex 4716).",
+    "score": 30,
+    "tier": "T2",
+    "tierName": "moderate"
+   },
+   "column": 2
+  },
+  {
+   "id": "infra_12_3_tree_limit_face",
+   "label": "Lemma 12.3 (Joint boundary comparisons): (t2a) the union of a coherent family of isomorphisms between two directed unions: if the k-th isomorphisms commute with the inclusions, they have a common extension, an isomorphism of the unions (well defined by injectivity and commutation, onto because every element of the second union comes from some level)",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_3_tree_limit_face.lean",
+   "detail": "aec.tex 4716 \"At a limit i ≤ ϵ, take unions along each branch and in the reference chain. The lower-dimensional working scheme has the chain and common-upper-bound properties, and these unions have size µ. The coherent boundary maps have unions which are onto the reference boundary: each previous reference vertex was already the image of the corresponding branch vertex. Thus the invariant persists.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 12.3 (Joint boundary comparisons): (t2a) the union of a coherent family of isomorphisms between two directed unions: if the k-th isomorphisms commute with the inclusions, they have a common extension, an isomorphism of the unions (well defined by injectivity and commutation, onto because every element of the second union comes from some level)",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Union of a coherent family of structure isomorphisms between two directed unions; well defined by injectivity, onto by covering (aec.tex 4716).",
+    "score": 40,
+    "tier": "T2",
+    "tierName": "moderate"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_12_3_tree_limit_ref",
+   "label": "Lemma 12.3 (Joint boundary comparisons): (t2d) the union of the reference chain: the reference worlds R_i (i < ℓ, indexed by ℓ.ToType) with the coherent inclusions of the stage have a pointed uniform union (the chain-union property; fewer than μ levels since ℓ.card < µ)",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_3_tree_limit_ref.lean",
+   "detail": "TRANSITIVE-BLOCKED on infra_12_3_tree_limit_branch. aec.tex 4716 \"At a limit i ≤ ϵ, take unions along each branch and in the reference chain. The lower-dimensional working scheme has the chain and common-upper-bound properties, and these unions have size µ. The coherent boundary maps have unions which are onto the reference boundary: each previous reference vertex was already the image of the corresponding branch vertex. Thus the invariant persists.\"",
+   "path": "main",
+   "status": "blocked",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 12.3 (Joint boundary comparisons): (t2d) the union of the reference chain: the reference worlds R_i (i < ℓ, indexed by ℓ.ToType) with the coherent inclusions of the stage have a pointed uniform union (the chain-union property; fewer than μ levels since ℓ.card < µ)",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_12_3_tree_limit_branch"
+   ],
+   "blockers": [
+    "infra_12_3_tree_limit_branch"
+   ],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Chain-union property applied to the reference chain indexed by l.ToType (aec.tex 4716).",
+    "score": 20,
+    "tier": "T1",
+    "tierName": "easy"
+   },
+   "column": 4
   },
   {
    "id": "infra_12_3_tree_out",
@@ -19112,7 +19289,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1,
+   "column": 4,
    "startStep": "Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound."
   },
   {
@@ -19201,7 +19378,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2,
+   "column": 5,
    "startStep": "First prove a μ-sized convex strip can avoid the old tuple supports, then state realization over the outside layout."
   },
   {
@@ -75774,6 +75951,26 @@
    "kind": "hard"
   },
   {
+   "from": "infra_12_3_tree_limit_branch",
+   "to": "infra_12_3_tree_limit_ref",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_3_tree_limit_bunion",
+   "to": "infra_12_3_tree_limit_branch",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_3_tree_limit_face",
+   "to": "infra_12_3_tree_limit_bunion",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_3_tree_limit_ref",
+   "to": "infra_12_3_tree_limit",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -75965,8 +76162,7 @@
  ],
  "frontier": [
   "infra_12_2_succ_active",
-  "infra_12_3_tree_limit",
-  "infra_12_5_raw"
+  "infra_12_3_tree_limit_face"
  ],
- "columnCount": 2
+ "columnCount": 5
 }

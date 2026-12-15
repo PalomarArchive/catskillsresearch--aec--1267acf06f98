@@ -220,5 +220,49 @@ structure StrictTree.TopData {ℓ : Ordinal.{u}} (T : StrictTree K D SD L Q μ �
       (topTestList _ (copyF (nodeCast h (branchSnoc η false))) (testFace i h η) (test i h η false))
       (topTestList _ (copyF (nodeCast h (branchSnoc η true))) (testFace i h η) (test i h η true))
 
+/-! ### The chains below a limit level (aec.tex 4716)
+
+The levels below ℓ are indexed by `ℓ.ToType` (a type in the universe of the systems, order
+isomorphic to `Set.Iio ℓ`), so that the chain-union property applies. -/
+
+/-- The level `i < ℓ` named by an element of `ℓ.ToType`. -/
+noncomputable def limIdx {ℓ : Ordinal.{u}} (k : ℓ.ToType) : Ordinal.{u} :=
+  (Ordinal.ToType.mk.symm k).1
+
+theorem limIdx_lt {ℓ : Ordinal.{u}} (k : ℓ.ToType) : limIdx k < ℓ :=
+  (Ordinal.ToType.mk.symm k).2
+
+theorem limIdx_le {ℓ : Ordinal.{u}} {k k' : ℓ.ToType} (h : k ≤ k') : limIdx k ≤ limIdx k' :=
+  Ordinal.ToType.mk.symm.monotone h
+
+/-- The branch world along `η` at the level named by `k`. -/
+noncomputable def StrictTree.branchC {ℓ : Ordinal.{u}} (T : StrictTree K D SD L Q μ ℓ β X PX f)
+    (η : Set.Iio ℓ → Bool) (k : ℓ.ToType) : GeometricSystem K n L :=
+  T.C (limIdx k) (limIdx_lt k) (branchRestrict (limIdx_lt k).le η)
+
+noncomputable def StrictTree.branchPC {ℓ : Ordinal.{u}} (T : StrictTree K D SD L Q μ ℓ β X PX f)
+    (η : Set.Iio ℓ → Bool) (k : ℓ.ToType) : (T.branchC η k).IsPointed D :=
+  T.PC (limIdx k) (limIdx_lt k) (branchRestrict (limIdx_lt k).le η)
+
+/-- The inclusions along the branch `η` below ℓ. -/
+noncomputable def StrictTree.branchInc {ℓ : Ordinal.{u}} (T : StrictTree K D SD L Q μ ℓ β X PX f)
+    (η : Set.Iio ℓ → Bool) {k k' : ℓ.ToType} (h : k ≤ k') :
+    GeometricArrow K (T.branchC η k) (T.branchC η k') :=
+  T.incC (limIdx_le h) (limIdx_lt k') (branchRestrict (limIdx_lt k').le η)
+
+/-- The reference world at the level named by `k`. -/
+noncomputable def StrictTree.refC {ℓ : Ordinal.{u}} (T : StrictTree K D SD L Q μ ℓ β X PX f)
+    (k : ℓ.ToType) : GeometricSystem K n L :=
+  T.R (limIdx k) (limIdx_lt k)
+
+noncomputable def StrictTree.refPC {ℓ : Ordinal.{u}} (T : StrictTree K D SD L Q μ ℓ β X PX f)
+    (k : ℓ.ToType) : (T.refC k).IsPointed D :=
+  T.PR (limIdx k) (limIdx_lt k)
+
+/-- The inclusions of the reference chain below ℓ. -/
+noncomputable def StrictTree.refInc {ℓ : Ordinal.{u}} (T : StrictTree K D SD L Q μ ℓ β X PX f)
+    {k k' : ℓ.ToType} (h : k ≤ k') : GeometricArrow K (T.refC k) (T.refC k') :=
+  T.incR (limIdx_le h) (limIdx_lt k')
+
 end
 end AEC

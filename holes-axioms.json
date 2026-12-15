@@ -2152,6 +2152,29 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_12_3_tree_limit_branch": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_12_3_tree_limit_bunion": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_12_3_tree_limit_face": [
+   "propext",
+   "sorryAx",
+   "Quot.sound"
+  ],
+  "infra_12_3_tree_limit_ref": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_12_3_tree_out": [
    "propext",
    "Classical.choice",
@@ -8181,7 +8204,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T13:46:16Z",
+ "generated": "2026-12-15T13:55:44Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",
@@ -8611,6 +8634,10 @@
   "infra_12_3_sep_transfer": "theorem",
   "infra_12_3_tree_extend": "theorem",
   "infra_12_3_tree_limit": "theorem",
+  "infra_12_3_tree_limit_branch": "theorem",
+  "infra_12_3_tree_limit_bunion": "theorem",
+  "infra_12_3_tree_limit_face": "theorem",
+  "infra_12_3_tree_limit_ref": "theorem",
   "infra_12_3_tree_out": "theorem",
   "infra_12_3_tree_root": "theorem",
   "infra_12_3_tree_succ": "theorem",

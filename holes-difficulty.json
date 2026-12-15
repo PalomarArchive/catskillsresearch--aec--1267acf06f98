@@ -9479,5 +9479,53 @@
   "score": 35,
   "tier": "T2",
   "tierName": "moderate"
+ },
+ "infra_12_3_tree_limit_face": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Union of a coherent family of structure isomorphisms between two directed unions; well defined by injectivity, onto by covering (aec.tex 4716).",
+  "score": 40,
+  "tier": "T2",
+  "tierName": "moderate"
+ },
+ "infra_12_3_tree_limit_bunion": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Face-by-face union of boundary isomorphisms, strong as an isomorphism, commuting with face inclusions (aec.tex 4716).",
+  "score": 30,
+  "tier": "T2",
+  "tierName": "moderate"
+ },
+ "infra_12_3_tree_limit_branch": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Chain-union property applied to the branch chain indexed by l.ToType (aec.tex 4716).",
+  "score": 20,
+  "tier": "T1",
+  "tierName": "easy"
+ },
+ "infra_12_3_tree_limit_ref": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Chain-union property applied to the reference chain indexed by l.ToType (aec.tex 4716).",
+  "score": 20,
+  "tier": "T1",
+  "tierName": "easy"
  }
 }
