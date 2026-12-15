@@ -2437,7 +2437,7 @@
   ],
   "infra_12_5_exc_card": [
    "propext",
-   "sorryAx",
+   "Classical.choice",
    "Quot.sound"
   ],
   "infra_12_5_exc_cut": [
@@ -8433,7 +8433,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T16:34:32Z",
+ "generated": "2026-12-15T16:36:41Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",
