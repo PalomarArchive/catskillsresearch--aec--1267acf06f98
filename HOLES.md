@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-15T04:09:59Z\
-**`sorry` tokens in `AEC/`:** 14 · 8 open · 13 blocked · 0 idk · 1786 done + 45 provisional · 1852 nodes.
+**Updated:** 2026-12-15T04:12:42Z\
+**`sorry` tokens in `AEC/`:** 13 · 7 open · 13 blocked · 0 idk · 1787 done + 45 provisional · 1852 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,15 +18,13 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_11_10_tb_succ` | blocked | open |
-| `infra_11_10_tb_transport` | open | done |
+| `infra_11_10_tb_succ` | open | done |
 
 ## Open now
 
 | Node | Kind | Label | File | Start here | Blocked by |
 |---|---|---|---|---|---|
 | `infra_11_10_tb_limit` | infra | Claim 11.10: limit step of a branch | `AEC/Section11/infra_11_10_tb_limit.lean` | infra_11_5_union_system, Gb.realize, as in infra_11_12_bd_limit. |  |
-| `infra_11_10_tb_succ` | infra | Claim 11.10: successor step of a branch | `AEC/Section11/infra_11_10_tb_succ.lean` | transport for c = b η, fresh_stack, diagram preservation of old levels. |  |
 | `infra_11_11_free_lift` | infra | Claim 11.11 free lift | `AEC/Section11/infra_11_11_free_lift.lean` | Translate failure of freshness into a rank bound and isolate the contradiction with the fresh singleton. |  |
 | `infra_11_12_fb_product` | infra | 11.12 some a_n and d have product over X (G_L) | `AEC/Section11/infra_11_12_fb_product.lean` | Extract the witnessing chain and isolate a stage where a_n and d have the required product over X. |  |
 | `infra_11_12_fh_image` | infra | 11.12 the image U is a G_L subextension | `AEC/Section11/infra_11_12_fh_image.lean` | Decide how the re-pieced object U is obtained: GLSchemeBase.realize does not fix the face vertex bijection, so either strengthen realize (same SchemeFace, new pieces) or restate FiniteHullImage; then re-piece G Z along the Lemma 11.4 extension of the pieces of X (see proof notes). |  |
@@ -521,19 +519,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
-| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
-| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
-| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
-| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
-| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
-| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
-| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
-| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
-
-### Section 7
-
-| Status | Node | Kind | Label | Blocked by |
-|---|---|---|---|---|
 | done | `PlacementRel.compact_designated_agreement` | goal | Designated agreement for compact placements |  |
 | done | `audit_7_12_vacuous` | audit | Audit: lemma_7_12 vacuous (empty chain) |  |
 | done | `fid_72_mixed_sentence` | fid | fid_72_mixed_sentence |  |
@@ -948,6 +933,19 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `proposition_7_8` | goal | Prop 7.8 |  |
 | done | `theorem_7_13` | goal | Thm 7.13 |  |
 | done | `theorem_7_9` | goal | Thm 7.9 |  |
+
+### Section 7
+
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
+| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
+| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
+| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
+| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
+| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
+| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
+| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
+| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
 
 ### Section 8
 
@@ -1970,7 +1968,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_10_separating` | infra | Claim 11.10 bounded testing |  |
 | done | `infra_11_10_strong_part` | infra | Claim 11.10: strong limits of an eligible subclass |  |
 | done | `infra_11_10_tb_base` | infra | Claim 11.10: root stage X |  |
-| blocked | `infra_11_10_tb_branch` | infra | Claim 11.10: the whole branch | `infra_11_10_tb_limit`, `infra_11_10_tb_succ` |
+| blocked | `infra_11_10_tb_branch` | infra | Claim 11.10: the whole branch | `infra_11_10_tb_limit` |
 | blocked | `infra_11_10_tb_build` | infra | Claim 11.10: tree of extensions and rich leaves | `infra_11_10_tb_branch` |
 | done | `infra_11_10_tb_common` | infra | Claim 11.10: common system U with reserved coordinates |  |
 | done | `infra_11_10_tb_exchange` | infra | Claim 11.10: exchange of chosen basis pieces |  |
@@ -1981,7 +1979,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_10_tb_leaf_rich` | infra | Claim 11.10: the rich leaf |  |
 | open | `infra_11_10_tb_limit` | infra | Claim 11.10: limit step of a branch |  |
 | done | `infra_11_10_tb_return_iso` | infra | Claim 11.10: return isomorphism V ≃ X fixing f |  |
-| open | `infra_11_10_tb_succ` | infra | Claim 11.10: successor step of a branch |  |
+| done | `infra_11_10_tb_succ` | infra | Claim 11.10: successor step of a branch |  |
 | done | `infra_11_10_tb_transport` | infra | Claim 11.10: transport of a witness to a child of V |  |
 | done | `infra_11_10_tbc_rich` | infra | Claim 11.10: rich extensions at categorical levels |  |
 | blocked | `infra_11_10_tree` | infra | Claim 11.10 extension tree | `infra_11_10_tree_leaves` |

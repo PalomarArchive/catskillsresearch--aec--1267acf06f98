@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T04:09:59Z",
+ "updated": "2026-12-15T04:12:42Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 14,
- "doneCount": 1786,
+ "sorryCount": 13,
+ "doneCount": 1787,
  "counts": {
-  "open": 8,
+  "open": 7,
   "blocked": 13,
   "provisional": 45,
-  "done": 1786,
+  "done": 1787,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 8,
+  "open": 7,
   "blocked": 13,
   "provisional": 31,
-  "done": 1595,
+  "done": 1596,
   "idk": 0
  },
  "legend": {
@@ -46,11 +46,6 @@
  "statusChanges": [
   {
    "id": "infra_11_10_tb_succ",
-   "from": "blocked",
-   "to": "open"
-  },
-  {
-   "id": "infra_11_10_tb_transport",
    "from": "open",
    "to": "done"
   }
@@ -10831,8 +10826,7 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_11_10_tb_limit",
-    "infra_11_10_tb_succ"
+    "infra_11_10_tb_limit"
    ],
    "declKind": "theorem",
    "deps": [
@@ -11159,7 +11153,7 @@
    "label": "Claim 11.10: successor step of a branch",
    "section": 11,
    "file": "AEC/Section11/infra_11_10_tb_succ.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "Every stage has an arrow to a stage that has passed the level η (aec.tex 4494).",
    "path": "main",
@@ -11180,7 +11174,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -71586,8 +71579,7 @@
   }
  ],
  "frontier": [
-  "infra_11_10_tb_limit",
-  "infra_11_10_tb_succ"
+  "infra_11_10_tb_limit"
  ],
  "columnCount": 11
 }
