@@ -1253,7 +1253,6 @@
   ],
   "infra_11_11_fl_finite_char": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7680,7 +7679,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T05:37:44Z",
+ "generated": "2026-12-15T05:39:17Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",

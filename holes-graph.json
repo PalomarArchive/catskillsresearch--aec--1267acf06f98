@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T05:37:44Z",
+ "updated": "2026-12-15T05:39:17Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 15,
- "doneCount": 1809,
+ "sorryCount": 14,
+ "doneCount": 1810,
  "counts": {
-  "open": 10,
+  "open": 9,
   "blocked": 10,
   "provisional": 41,
-  "done": 1809,
+  "done": 1810,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 10,
+  "open": 9,
   "blocked": 10,
   "provisional": 28,
-  "done": 1617,
+  "done": 1618,
   "idk": 0
  },
  "legend": {
@@ -45,20 +45,15 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_11_free_lift",
+   "id": "infra_11_11_fl_finite_char",
    "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_11_11_fl_indep",
-   "from": "open",
-   "to": "blocked"
+   "to": "done"
   }
  ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 1,
+   "T2": 0,
    "T3": 3,
    "T4": 3,
    "T5": 3
@@ -11774,7 +11769,7 @@
    "label": "Claim 11.11: finite character of a dependence on P(V_s) ∪ D_s(Y)",
    "section": 11,
    "file": "AEC/Section11/infra_11_11_fl_finite_char.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4650 'finite character gives a finite tuple c'.",
    "path": "main",
@@ -11791,7 +11786,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -11816,7 +11810,7 @@
    "file": "AEC/Section11/infra_11_11_fl_indep.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_11_11_fl_approx, infra_11_11_fl_finite_char, infra_11_11_fl_iso_closure, infra_11_11_fl_rank. aec.tex 4650-4656 assembly.",
+   "detail": "aec.tex 4650-4656 assembly.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -11827,7 +11821,6 @@
    "holes": [],
    "blockers": [
     "infra_11_11_fl_approx",
-    "infra_11_11_fl_finite_char",
     "infra_11_11_fl_iso_closure",
     "infra_11_11_fl_rank"
    ],
@@ -11986,7 +11979,7 @@
    "file": "AEC/Section11/infra_11_11_free_lift.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_11_11_fl_indep, infra_11_11_fl_some_of_indep. The free lift of a fresh singleton at an active label stays jointly fresh. Restated (Dec 8): tied free lift General.IsTiedFree (untied IsFreeLift is degenerate, Audit/FreeFromVacuous); output tail is an eligible subclass (sufficiently closed levels of Thm 6.10).",
+   "detail": "The free lift of a fresh singleton at an active label stays jointly fresh. Restated (Dec 8): tied free lift General.IsTiedFree (untied IsFreeLift is degenerate, Audit/FreeFromVacuous); output tail is an eligible subclass (sufficiently closed levels of Thm 6.10).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -72358,7 +72351,6 @@
  ],
  "frontier": [
   "infra_11_11_fl_approx",
-  "infra_11_11_fl_finite_char",
   "infra_11_11_fl_iso_closure",
   "infra_11_11_fl_rank"
  ],
