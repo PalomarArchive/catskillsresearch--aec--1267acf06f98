@@ -2082,7 +2082,6 @@
   ],
   "infra_12_3_up_scale": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -8045,7 +8044,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T11:33:56Z",
+ "generated": "2026-12-15T11:36:10Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",

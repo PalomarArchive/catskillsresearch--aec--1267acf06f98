@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T11:33:57Z",
+ "updated": "2026-12-15T11:36:11Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 11,
- "doneCount": 1881,
+ "sorryCount": 10,
+ "doneCount": 1882,
  "counts": {
-  "open": 9,
+  "open": 8,
   "blocked": 2,
   "provisional": 34,
-  "done": 1881,
+  "done": 1882,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 9,
+  "open": 8,
   "blocked": 2,
   "provisional": 25,
-  "done": 1685,
+  "done": 1686,
   "idk": 0
  },
  "legend": {
@@ -45,7 +45,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_3_up_leaf",
+   "id": "infra_12_3_up_scale",
    "from": "open",
    "to": "done"
   }
@@ -55,7 +55,7 @@
    "T1": 0,
    "T2": 0,
    "T3": 0,
-   "T4": 3,
+   "T4": 2,
    "T5": 6
   },
   "blocked": {
@@ -17355,7 +17355,6 @@
     "infra_12_3_up_limit",
     "infra_12_3_up_plus",
     "infra_12_3_up_return",
-    "infra_12_3_up_scale",
     "infra_12_3_up_separate",
     "infra_12_3_up_tree"
    ],
@@ -17814,17 +17813,16 @@
    "file": "AEC/Section12/infra_12_3_up_scale.lean",
    "detail": "aec.tex 4692 \"Its categoricity is supplied by Theorem 11.9; after refining the levels, Proposition 11.7 supplies its working package.\"; 4696 \"Choose an infinite cardinal σ < µ bounding the lengths of the lists. Enlarge a cardinal χ < µ so that χ^σ = χ, it bounds the relevant labels and parameter-orbit constants, so that Lemma 6.1 gives at most χ orbits of σ-lists over χ parameters. Choose µ closed far enough that all the following tree costs are below it. Let ϵ be the least infinite cardinal with 2^ϵ > χ.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 12.3 (Joint boundary comparisons): (a) levels and scale: the working scheme G_L on a (categoricity by Theorem 11.9, working package by Proposition 11.7) with its presentation, at strong-limit levels; for every infinite σ < µ a scale χ < µ with χ^σ = χ above the template labels, and ϵ least with 2^ϵ > χ, 2^ϵ < µ",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -74769,7 +74767,6 @@
   "infra_12_3_up_limit",
   "infra_12_3_up_plus",
   "infra_12_3_up_return",
-  "infra_12_3_up_scale",
   "infra_12_3_up_separate",
   "infra_12_3_up_tree",
   "infra_12_5_raw"
