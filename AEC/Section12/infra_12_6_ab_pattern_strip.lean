@@ -36,7 +36,19 @@ theorem infra_12_6_ab_pattern_strip (K : AbstractElementaryClass.{u}) (E : Order
     (σ : Cardinal.{u}) (hσ : #(α ⊕ κ) ≤ σ) :
     SameNaturalDiagram K E D σ hσ (Sum.elim z r)
       (Sum.elim z (fun k => (⟨(r k).label, pos' k, hmono k⟩ : SupportTerm E.lab E.arity J))) := by
-  sorry
+  refine infra_12_6_ab_pattern K E D z r pos' hmono (fun i a k b => ?_) hrr σ hσ
+  rcases hz i a with hzS | hzV
+  · exact hS i a k b hzS
+  · rcases infra_12_6_ab_side hV (hrV k b) with hr | hr
+    · have hp : ∀ w ∈ V, pos' k b < w := (hside k b).1 hr
+      exact ⟨⟨fun h => absurd h (lt_asymm (hr _ hzV)), fun h => absurd h (lt_asymm (hp _ hzV))⟩,
+        ⟨fun _ => hp _ hzV, fun _ => hr _ hzV⟩⟩
+    · have hp : ∀ w ∈ V, w < pos' k b := by
+        rcases infra_12_6_ab_side hV (hpV k b) with h | h
+        · exact absurd (hr _ hzV) (lt_asymm ((hside k b).2 h _ hzV))
+        · exact h
+      exact ⟨⟨fun _ => hp _ hzV, fun _ => hr _ hzV⟩,
+        ⟨fun h => absurd h (lt_asymm (hr _ hzV)), fun h => absurd h (lt_asymm (hp _ hzV))⟩⟩
 
 end
 end AEC

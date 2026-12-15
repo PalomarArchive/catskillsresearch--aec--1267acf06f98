@@ -2517,7 +2517,6 @@
   ],
   "infra_12_6_ab_pattern_strip": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -8458,7 +8457,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T17:26:33Z",
+ "generated": "2026-12-15T17:27:58Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",

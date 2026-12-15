@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T17:26:34Z",
+ "updated": "2026-12-15T17:27:59Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 4,
- "doneCount": 1978,
+ "sorryCount": 3,
+ "doneCount": 1979,
  "counts": {
-  "open": 2,
+  "open": 1,
   "blocked": 2,
   "provisional": 29,
-  "done": 1978,
+  "done": 1979,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 2,
+  "open": 1,
   "blocked": 2,
   "provisional": 22,
-  "done": 1780,
+  "done": 1781,
   "idk": 0
  },
  "legend": {
@@ -45,20 +45,15 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_6_ab_pattern",
+   "id": "infra_12_6_ab_pattern_strip",
    "from": "open",
    "to": "done"
-  },
-  {
-   "id": "infra_12_6_ab_pattern_strip",
-   "from": "blocked",
-   "to": "open"
   }
  ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 1,
+   "T2": 0,
    "T3": 1,
    "T4": 0,
    "T5": 0
@@ -21175,17 +21170,16 @@
    "file": "AEC/Section12/infra_12_6_ab_pattern_strip.lean",
    "detail": "aec.tex 4762 \"The joint order pattern of the supports of (z, q) agrees with that of (z, q'): comparisons to T ∩ S are retained, and comparisons to T ∩ V are forced by the retained side of the convex strip.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 12.6 (Realization using an unoccupied strip): for z with positions in S ∪ V, a query moved outside V keeping its comparisons with the positions of z in S and its side of V has the same natural diagram jointly with z",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -21337,8 +21331,7 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_12_6_ab_extend",
-    "infra_12_6_ab_pattern_strip"
+    "infra_12_6_ab_extend"
    ],
    "declKind": "theorem",
    "deps": [
@@ -78415,8 +78408,7 @@
   }
  ],
  "frontier": [
-  "infra_12_6_ab_extend",
-  "infra_12_6_ab_pattern_strip"
+  "infra_12_6_ab_extend"
  ],
  "columnCount": 2
 }
