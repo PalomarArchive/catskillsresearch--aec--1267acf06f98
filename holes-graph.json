@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T18:15:49Z",
+ "updated": "2026-12-15T18:17:27Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 6,
- "doneCount": 2006,
+ "sorryCount": 5,
+ "doneCount": 2007,
  "counts": {
-  "open": 4,
+  "open": 3,
   "blocked": 2,
   "provisional": 17,
-  "done": 2006,
+  "done": 2007,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 4,
+  "open": 3,
   "blocked": 2,
   "provisional": 12,
-  "done": 1806,
+  "done": 1807,
   "idk": 0
  },
  "legend": {
@@ -47,7 +47,7 @@
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 1,
+   "T2": 0,
    "T3": 2,
    "T4": 1,
    "T5": 0
@@ -22346,17 +22346,17 @@
    "file": "AEC/Section14/infra_14_3_st_card_incr.lean",
    "detail": "The variable pieces have equal sizes on the two sides and at all growing labels. This is immediate initially and at successors, where the same additional cardinal χ is used everywhere. At a limit their sizes are the same cardinal sum of the initial piece and the previously added disjoint pieces.",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 14.3 (Exact lifting at every larger cardinal): At a limit their sizes are the same cardinal sum of the initial piece and the previously added disjoint pieces",
    "sectionTitle": "Section 14",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
+    "Classical.choice",
     "Quot.sound"
    ],
    "declKind": "theorem",
@@ -22406,7 +22406,6 @@
     "infra_14_3_st_succ"
    ],
    "blockers": [
-    "infra_14_3_st_card_incr",
     "infra_14_3_st_limit",
     "infra_14_3_st_succ"
    ],

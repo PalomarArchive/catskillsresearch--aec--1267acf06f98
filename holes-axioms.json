@@ -2620,7 +2620,7 @@
   ],
   "infra_14_3_st_card_incr": [
    "propext",
-   "sorryAx",
+   "Classical.choice",
    "Quot.sound"
   ],
   "infra_14_3_st_chain": [
@@ -8537,7 +8537,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T18:15:47Z",
+ "generated": "2026-12-15T18:17:25Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",

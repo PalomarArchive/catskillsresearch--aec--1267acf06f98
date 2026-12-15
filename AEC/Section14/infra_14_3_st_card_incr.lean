@@ -22,11 +22,37 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
+/-- A union over a well-order is the disjoint union of the new parts. -/
+theorem iUnion_eq_iUnion_new143 {I : Type u} [LinearOrder I] [WellFoundedLT I] {α : Type u}
+    (P : I → Set α) : ⋃ i, P i = ⋃ i, (P i \ ⋃ (j) (_ : j < i), P j) := by
+  ext x
+  simp only [Set.mem_iUnion, Set.mem_sdiff, not_exists, not_and]
+  constructor
+  · rintro ⟨i, hi⟩
+    have hne : {i | x ∈ P i}.Nonempty := ⟨i, hi⟩
+    obtain ⟨i₀, hi₀, hmin⟩ := wellFounded_lt.has_min _ hne
+    exact ⟨i₀, hi₀, fun j hj hx => hmin j hx hj⟩
+  · rintro ⟨i, hi, -⟩
+    exact ⟨i, hi⟩
+
+/-- The new parts of a family over a linear order are pairwise disjoint. -/
+theorem pairwise_disjoint_new143 {I : Type u} [LinearOrder I] {α : Type u} (P : I → Set α) :
+    Pairwise (Function.onFun Disjoint fun i => P i \ ⋃ (j) (_ : j < i), P j) := by
+  intro i j hij
+  rcases lt_or_gt_of_ne hij with h | h
+  · exact Set.disjoint_left.2 fun x hx hy =>
+      hy.2 (Set.mem_iUnion₂.2 ⟨i, h, hx.1⟩)
+  · exact Set.disjoint_left.2 fun x hx hy =>
+      hx.2 (Set.mem_iUnion₂.2 ⟨j, h, hy.1⟩)
+
 theorem infra_14_3_st_card_incr {I : Type u} [LinearOrder I] [WellFoundedLT I] {α β : Type u}
     (P : I → Set α) (P' : I → Set β)
     (hinc : ∀ i, #↥(P i \ ⋃ (j) (_ : j < i), P j) = #↥(P' i \ ⋃ (j) (_ : j < i), P' j)) :
     #↥(⋃ i, P i) = #↥(⋃ i, P' i) := by
-  sorry
+  rw [iUnion_eq_iUnion_new143 P, iUnion_eq_iUnion_new143 P',
+    mk_iUnion_eq_sum_mk (pairwise_disjoint_new143 P),
+    mk_iUnion_eq_sum_mk (pairwise_disjoint_new143 P')]
+  exact congrArg Cardinal.sum (funext hinc)
 
 end
 end AEC
