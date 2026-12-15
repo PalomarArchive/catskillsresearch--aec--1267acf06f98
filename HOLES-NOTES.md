@@ -5952,3 +5952,4 @@ Then, unchanged and still unsplit: `infra_12_2_succ_active` (split along 4768–
 * `infra_12_3_fail_minus` proved from `infra_11_5_split` (Lemma 11.5 split of X): layers pointed and uniform, layer arrow a step of shape Q since its complementary pieces are the upper pieces (4684).
 * `infra_12_3_fail_image_witness` proved: `GLObjectCode.imageWitness` restated for pointed system embeddings as `imageWitnessEmb` (its proof never used `extends_witness`); `imageWitness` is now its one-line corollary.
 * `infra_12_3_fail_reindex` proved from `StableDiagram.same_relevel` along the inverse reindexing.
+* `infra_12_3_fail_plus` proved: Lemma 11.5 split of Y; the e-images of X⁻'s pieces form a witnessing partition of Y's lower layer (`infra_12_3_fail_image_witness`); Lemma 11.4 exchange (`infra_11_10_tb_exchange`) along the layer arrow of Y gives the re-pieced Y⁺; rank µ = µ + µ at each label (µ infinite).

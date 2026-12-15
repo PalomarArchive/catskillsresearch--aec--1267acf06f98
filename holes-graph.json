@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T11:56:47Z",
+ "updated": "2026-12-15T11:59:50Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 10,
- "doneCount": 1886,
+ "sorryCount": 9,
+ "doneCount": 1887,
  "counts": {
-  "open": 8,
+  "open": 7,
   "blocked": 2,
   "provisional": 35,
-  "done": 1886,
+  "done": 1887,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 8,
+  "open": 7,
   "blocked": 2,
   "provisional": 26,
-  "done": 1690,
+  "done": 1691,
   "idk": 0
  },
  "legend": {
@@ -45,7 +45,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_3_fail_reindex",
+   "id": "infra_12_3_fail_plus",
    "from": "open",
    "to": "done"
   }
@@ -55,7 +55,7 @@
    "T1": 0,
    "T2": 0,
    "T3": 0,
-   "T4": 3,
+   "T4": 2,
    "T5": 5
   },
   "blocked": {
@@ -17617,17 +17617,16 @@
    "file": "AEC/Section12/infra_12_3_fail_plus.lean",
    "detail": "aec.tex 4684 \"The boundary prescription gives a full system isomorphism e: X⁻ ≃ X⁺\"; 4710 \"using e on the plus base\"; 4494 \"Extend chosen basis pieces at every step\"; 4360 \"Replacing H_s by any basis of the same flat over its lower span\".",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 12.3 (Joint boundary comparisons): (b3) the plus child: Y's upper layer, re-pieced by the images of the pieces of X⁻ under e followed by Y's layer map, together with Y's upper pieces, is pointed and uniform, and X⁻ →e X⁺ → Y⁺ is a pointed step of shape Q into it",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -17831,8 +17830,7 @@
     "infra_12_3_fail_plus"
    ],
    "blockers": [
-    "infra_12_3_fail_lists",
-    "infra_12_3_fail_plus"
+    "infra_12_3_fail_lists"
    ],
    "difficulty": {
     "features": {
@@ -74971,7 +74969,6 @@
  "frontier": [
   "infra_12_2_succ_active",
   "infra_12_3_fail_lists",
-  "infra_12_3_fail_plus",
   "infra_12_3_up_plus",
   "infra_12_3_up_return",
   "infra_12_3_up_separate",
