@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-15T06:19:28Z\
-**`sorry` tokens in `AEC/`:** 14 · 9 open · 10 blocked · 0 idk · 1823 done + 41 provisional · 1883 nodes.
+**Updated:** 2026-12-15T06:20:44Z\
+**`sorry` tokens in `AEC/`:** 13 · 8 open · 10 blocked · 0 idk · 1824 done + 41 provisional · 1883 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,14 +18,12 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_11_11_fl_choose` | blocked | open |
-| `infra_11_11_fl_indep_insert` | open | done |
+| `infra_11_11_fl_choose` | open | done |
 
 ## Open now
 
 | Node | Kind | Label | File | Start here | Blocked by |
 |---|---|---|---|---|---|
-| `infra_11_11_fl_choose` | infra | Claim 11.11: choose m good approximation indices independent over D_s | `AEC/Section11/infra_11_11_fl_choose.lean` |  |  |
 | `infra_11_11_fl_closure_reflect` | infra | Claim 11.11: bijective pointed maps reflect relative closure | `AEC/Section11/infra_11_11_fl_closure_reflect.lean` |  |  |
 | `infra_11_11_fl_fresh_free` | infra | Claim 11.11: a fresh coordinate is independent over cl(g[A] ∪ D_s) | `AEC/Section11/infra_11_11_fl_fresh_free.lean` |  |  |
 | `infra_11_11_fl_push_indep` | infra | Claim 11.11: independence over D_s moves along an arrow | `AEC/Section11/infra_11_11_fl_push_indep.lean` |  |  |
@@ -1998,8 +1996,8 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_10_zk_transport` | infra | 11.10 (zero axes): finite independence transports along a copy-preserving isomorphism |  |
 | provisional | `infra_11_11_assemble` | infra | claim_11_11 assemble | `infra_11_11_remaining` |
 | done | `infra_11_11_dominated` | infra | Claim 11.11 dominated hull |  |
-| blocked | `infra_11_11_fl_approx` | infra | Claim 11.11: comparison tuples from Lemma 6.9 approximations and the working package | `infra_11_11_fl_choose`, `infra_11_11_fl_closure_reflect`, `infra_11_11_fl_fresh_free`, `infra_11_11_fl_push_indep`, `infra_11_11_fl_value_diag` |
-| open | `infra_11_11_fl_choose` | infra | Claim 11.11: choose m good approximation indices independent over D_s |  |
+| blocked | `infra_11_11_fl_approx` | infra | Claim 11.11: comparison tuples from Lemma 6.9 approximations and the working package | `infra_11_11_fl_closure_reflect`, `infra_11_11_fl_fresh_free`, `infra_11_11_fl_push_indep`, `infra_11_11_fl_value_diag` |
+| done | `infra_11_11_fl_choose` | infra | Claim 11.11: choose m good approximation indices independent over D_s |  |
 | open | `infra_11_11_fl_closure_reflect` | infra | Claim 11.11: bijective pointed maps reflect relative closure |  |
 | done | `infra_11_11_fl_finite_char` | infra | Claim 11.11: finite character of a dependence on P(V_s) ∪ D_s(Y) |  |
 | open | `infra_11_11_fl_fresh_free` | infra | Claim 11.11: a fresh coordinate is independent over cl(g[A] ∪ D_s) |  |

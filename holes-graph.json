@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T06:19:28Z",
+ "updated": "2026-12-15T06:20:44Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 14,
- "doneCount": 1823,
+ "sorryCount": 13,
+ "doneCount": 1824,
  "counts": {
-  "open": 9,
+  "open": 8,
   "blocked": 10,
   "provisional": 41,
-  "done": 1823,
+  "done": 1824,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 9,
+  "open": 8,
   "blocked": 10,
   "provisional": 28,
-  "done": 1631,
+  "done": 1632,
   "idk": 0
  },
  "legend": {
@@ -46,11 +46,6 @@
  "statusChanges": [
   {
    "id": "infra_11_11_fl_choose",
-   "from": "blocked",
-   "to": "open"
-  },
-  {
-   "id": "infra_11_11_fl_indep_insert",
    "from": "open",
    "to": "done"
   }
@@ -59,7 +54,7 @@
   "open": {
    "T1": 0,
    "T2": 1,
-   "T3": 4,
+   "T3": 3,
    "T4": 3,
    "T5": 1
   },
@@ -11746,7 +11741,6 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_11_11_fl_choose",
     "infra_11_11_fl_closure_reflect",
     "infra_11_11_fl_fresh_free",
     "infra_11_11_fl_push_indep",
@@ -11789,7 +11783,7 @@
    "label": "Claim 11.11: choose m good approximation indices independent over D_s",
    "section": 11,
    "file": "AEC/Section11/infra_11_11_fl_choose.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4454 'Choose the family longer than the union of these finitely many exceptional sets.' REPAIR OF ENGLISH PROOF: entries chosen one at a time.",
    "path": "main",
@@ -11802,7 +11796,6 @@
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -72895,7 +72888,6 @@
   }
  ],
  "frontier": [
-  "infra_11_11_fl_choose",
   "infra_11_11_fl_closure_reflect",
   "infra_11_11_fl_fresh_free",
   "infra_11_11_fl_push_indep",
