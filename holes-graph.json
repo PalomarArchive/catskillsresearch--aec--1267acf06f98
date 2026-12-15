@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T14:21:23Z",
+ "updated": "2026-12-15T14:23:22Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 11,
- "doneCount": 1924,
+ "sorryCount": 10,
+ "doneCount": 1925,
  "counts": {
-  "open": 8,
+  "open": 7,
   "blocked": 3,
   "provisional": 31,
-  "done": 1924,
+  "done": 1925,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 8,
+  "open": 7,
   "blocked": 3,
   "provisional": 22,
-  "done": 1728,
+  "done": 1729,
   "idk": 0
  },
  "legend": {
@@ -45,20 +45,15 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_2_succ_active",
+   "id": "infra_12_2_act_fewer",
    "from": "open",
-   "to": "provisional"
-  },
-  {
-   "id": "infra_12_2_act_unionmap",
-   "from": "open",
-   "to": "blocked"
+   "to": "done"
   }
  ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 4,
+   "T2": 3,
    "T3": 2,
    "T4": 1,
    "T5": 1
@@ -17028,17 +17023,16 @@
    "file": "AEC/Section12/infra_12_2_act_fewer.lean",
    "detail": "aec.tex 4768 \"Suppose the top is active and exact lifting is available on fewer axes. Refine the uniform levels for Lemma 12.3, the working packages, and the indicated one-dimensional layout bounds.\"; 4815 \"For a fixed finite shape the dimension induction used only its finitely many proper restrictions.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 12.2 (Exact geometric boundary lifting): (a) the fewer-axis lifting classes, finitely many shapes, refined to one common eligible class",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -17140,7 +17134,7 @@
    "label": "Theorem 12.2 (Exact geometric boundary lifting): (g') the union map: a matched family covering both tops whose finite parts satisfy (15) is a K-isomorphism of the tops restricting to the prescribed h_s on every proper face",
    "section": 12,
    "file": "AEC/Section12/infra_12_2_act_unionmap.lean",
-   "detail": "TRANSITIVE-BLOCKED on infra_12_2_act_atomic. aec.tex 4786 \"The union map is onto and preserves every atomic formula and its negation, because any finite tuple occurs in a stage. It is therefore a K-isomorphism of the tops; the same map criterion also supplies strongness directly. Equality tests in (15) show that its restriction to each proper face is the prescribed h_s.\"",
+   "detail": "aec.tex 4786 \"The union map is onto and preserves every atomic formula and its negation, because any finite tuple occurs in a stage. It is therefore a K-isomorphism of the tops; the same map criterion also supplies strongness directly. Equality tests in (15) show that its restriction to each proper face is the prescribed h_s.\"",
    "path": "main",
    "status": "blocked",
    "kind": "infra",
@@ -17503,7 +17497,6 @@
     "infra_12_2_act_backward",
     "infra_12_2_act_card",
     "infra_12_2_act_chain",
-    "infra_12_2_act_fewer",
     "infra_12_2_act_forward",
     "infra_12_2_act_match_empty",
     "infra_12_2_act_unionmap"

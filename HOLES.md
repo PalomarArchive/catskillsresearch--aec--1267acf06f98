@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-15T14:21:23Z\
-**`sorry` tokens in `AEC/`:** 11 · 8 open · 3 blocked · 0 idk · 1924 done + 31 provisional · 1966 nodes.
+**Updated:** 2026-12-15T14:23:22Z\
+**`sorry` tokens in `AEC/`:** 10 · 7 open · 3 blocked · 0 idk · 1925 done + 31 provisional · 1966 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,8 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_12_2_succ_active` | open | provisional |
-| `infra_12_2_act_unionmap` | open | blocked |
+| `infra_12_2_act_fewer` | open | done |
 
 ## Open now
 
@@ -29,7 +28,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_12_2_act_backward` | infra | Theorem 12.2 (Exact geometric boundary lifting): (f) backward step: a bounded match satisfying (15) extends to any requested bounded tuple of the target top; the forward step for the interchanged systems and h⁻¹ | `AEC/Section12/infra_12_2_act_backward.lean` |  |  |
 | `infra_12_2_act_card` | infra | Theorem 12.2 (Exact geometric boundary lifting): the top of a pointed system uniform at a sufficiently closed level µ has cardinality µ | `AEC/Section12/infra_12_2_act_card.lean` |  |  |
 | `infra_12_2_act_chain` | infra | Theorem 12.2 (Exact geometric boundary lifting): (g) the alternating chain: at a level of countable cofinality, countable bounded exhaustions of both tops and alternating forward and backward steps give one matched family covering both tops, every finite part of which satisfies (15) | `AEC/Section12/infra_12_2_act_chain.lean` |  |  |
-| `infra_12_2_act_fewer` | infra | Theorem 12.2 (Exact geometric boundary lifting): (a) the fewer-axis lifting classes, finitely many shapes, refined to one common eligible class | `AEC/Section12/infra_12_2_act_fewer.lean` |  |  |
 | `infra_12_2_act_forward` | infra | Theorem 12.2 (Exact geometric boundary lifting): (e) forward step: a bounded match satisfying (15) extends to any requested bounded tuple of the source top, by a tuple of the actual target top (tiled presentations with a top-only tile, Lemma 6.4's padded clause at the Lemma 12.5 bound, realization by Lemma 12.6 in an unoccupied convex substrip) | `AEC/Section12/infra_12_2_act_forward.lean` |  |  |
 | `infra_12_2_act_match_empty` | infra | Theorem 12.2 (Exact geometric boundary lifting): (d) the invariant (15) holds for the empty match, by Lemma 12.3 | `AEC/Section12/infra_12_2_act_match_empty.lean` |  |  |
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` | Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound. |  |
@@ -521,6 +519,19 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
+| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
+| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
+| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
+| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
+| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
+| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
+| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
+| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
+
+### Section 7
+
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
 | done | `PlacementRel.compact_designated_agreement` | goal | Designated agreement for compact placements |  |
 | done | `audit_7_12_vacuous` | audit | Audit: lemma_7_12 vacuous (empty chain) |  |
 | done | `fid_72_mixed_sentence` | fid | fid_72_mixed_sentence |  |
@@ -935,19 +946,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `proposition_7_8` | goal | Prop 7.8 |  |
 | done | `theorem_7_13` | goal | Thm 7.13 |  |
 | done | `theorem_7_9` | goal | Thm 7.9 |  |
-
-### Section 7
-
-| Status | Node | Kind | Label | Blocked by |
-|---|---|---|---|---|
-| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
-| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
-| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
-| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
-| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
-| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
-| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
-| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
 
 ### Section 8
 
@@ -2158,7 +2156,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | open | `infra_12_2_act_backward` | infra | Theorem 12.2 (Exact geometric boundary lifting): (f) backward step: a bounded match satisfying (15) extends to any requested bounded tuple of the target top; the forward step for the interchanged systems and h⁻¹ |  |
 | open | `infra_12_2_act_card` | infra | Theorem 12.2 (Exact geometric boundary lifting): the top of a pointed system uniform at a sufficiently closed level µ has cardinality µ |  |
 | open | `infra_12_2_act_chain` | infra | Theorem 12.2 (Exact geometric boundary lifting): (g) the alternating chain: at a level of countable cofinality, countable bounded exhaustions of both tops and alternating forward and backward steps give one matched family covering both tops, every finite part of which satisfies (15) |  |
-| open | `infra_12_2_act_fewer` | infra | Theorem 12.2 (Exact geometric boundary lifting): (a) the fewer-axis lifting classes, finitely many shapes, refined to one common eligible class |  |
+| done | `infra_12_2_act_fewer` | infra | Theorem 12.2 (Exact geometric boundary lifting): (a) the fewer-axis lifting classes, finitely many shapes, refined to one common eligible class |  |
 | open | `infra_12_2_act_forward` | infra | Theorem 12.2 (Exact geometric boundary lifting): (e) forward step: a bounded match satisfying (15) extends to any requested bounded tuple of the source top, by a tuple of the actual target top (tiled presentations with a top-only tile, Lemma 6.4's padded clause at the Lemma 12.5 bound, realization by Lemma 12.6 in an unoccupied convex substrip) |  |
 | open | `infra_12_2_act_match_empty` | infra | Theorem 12.2 (Exact geometric boundary lifting): (d) the invariant (15) holds for the empty match, by Lemma 12.3 |  |
 | blocked | `infra_12_2_act_unionmap` | infra | Theorem 12.2 (Exact geometric boundary lifting): (g') the union map: a matched family covering both tops whose finite parts satisfy (15) is a K-isomorphism of the tops restricting to the prescribed h_s on every proper face | `infra_12_2_act_atomic` |
@@ -2169,7 +2167,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | provisional | `infra_12_2_step` | infra | Thm 12.2 one shape | `infra_12_2_step_succ` |
 | provisional | `infra_12_2_step_succ` | infra | Theorem 12.2 (Exact geometric boundary lifting): The induction at a positive number of axes has two parts: preserving the joint diagrams of the entire boundary, and realizing successive extensions of a partial match inside the given target | `infra_12_2_succ_active` |
 | done | `infra_12_2_step_zero` | infra | Theorem 12.2 (Exact geometric boundary lifting): At zero axes it is pointed categoricity |  |
-| provisional | `infra_12_2_succ_active` | infra | Theorem 12.2 (Exact geometric boundary lifting): Suppose the top is active and exact lifting is available on fewer axes: boundary union, tiled presentations, alternating forth and back matches, union | `infra_12_2_act_backward`, `infra_12_2_act_card`, `infra_12_2_act_chain`, `infra_12_2_act_fewer`, `infra_12_2_act_forward`, `infra_12_2_act_match_empty`, `infra_12_2_act_unionmap` |
+| provisional | `infra_12_2_succ_active` | infra | Theorem 12.2 (Exact geometric boundary lifting): Suppose the top is active and exact lifting is available on fewer axes: boundary union, tiled presentations, alternating forth and back matches, union | `infra_12_2_act_backward`, `infra_12_2_act_card`, `infra_12_2_act_chain`, `infra_12_2_act_forward`, `infra_12_2_act_match_empty`, `infra_12_2_act_unionmap` |
 | done | `infra_12_2_succ_inactive` | infra | Theorem 12.2 (Exact geometric boundary lifting): If the top label is inactive, the top vertex is the vertex at the largest active label u, a proper face, and the prescribed map at u gives the lift |  |
 | done | `infra_12_3_above` | infra | Lem 12.3 above a threshold |  |
 | done | `infra_12_3_act_lower` | infra | Lemma 12.3 (Joint boundary comparisons): no upper test: every occurrence lies on a lower face (not containing the last axis k); the base isomorphism e on the lower top and the strong inclusions give equality |  |

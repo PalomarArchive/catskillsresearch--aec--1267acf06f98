@@ -29,7 +29,23 @@ theorem infra_12_2_act_fewer {K : AbstractElementaryClass.{u}} (D : MinimalData 
     ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
       ∀ μ ∈ T, (∀ m < n + 1, ∀ L' : Set (Finset (Fin m)), Admissible m L' →
           ExactBoundaryLiftingAt D m L' μ) := by
-  sorry
+  classical
+  let P := Σ m : Fin (n + 1), {L' : Set (Finset (Fin m)) // Admissible m L'}
+  choose T hT hlift using fun p : P => ih p.1.1 p.1.2 (L := p.2.1) p.2.2
+  have key : ∀ s : Finset P, EligibleSubclass Set.univ (⋂ p ∈ s, T p) := by
+    intro s
+    refine Finset.induction_on s ?_ ?_
+    · have hU : EligibleSubclass Set.univ (Set.univ : Set Cardinal.{u}) :=
+        ⟨subset_rfl, fun κ => ⟨κ, le_rfl, trivial⟩, ⟨fun _ _ _ => trivial⟩⟩
+      convert hU using 1
+      simp
+    · intro p s hp ihs
+      rw [Finset.set_biInter_insert]
+      exact (hT p).inter ihs
+  haveI : Fintype P := Fintype.ofFinite P
+  refine ⟨_, key Finset.univ, fun μ hμ m hm L' hL' => ?_⟩
+  have hp := Set.mem_iInter₂.mp hμ ⟨⟨m, hm⟩, ⟨L', hL'⟩⟩ (Finset.mem_univ _)
+  exact hlift _ μ hp
 
 end
 end AEC
