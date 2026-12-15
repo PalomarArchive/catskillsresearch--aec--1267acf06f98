@@ -2536,7 +2536,6 @@
   ],
   "infra_12_6_ab_terms_card": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -8462,7 +8461,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T17:32:57Z",
+ "generated": "2026-12-15T17:34:15Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",
