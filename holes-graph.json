@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T07:44:13Z",
+ "updated": "2026-12-15T07:48:11Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 9,
- "doneCount": 1862,
+ "sorryCount": 8,
+ "doneCount": 1863,
  "counts": {
   "open": 5,
-  "blocked": 4,
+  "blocked": 3,
   "provisional": 32,
-  "done": 1862,
+  "done": 1863,
   "idk": 0
  },
  "goalCounts": {
@@ -19,9 +19,9 @@
  },
  "subgoalCounts": {
   "open": 5,
-  "blocked": 4,
+  "blocked": 3,
   "provisional": 22,
-  "done": 1667,
+  "done": 1668,
   "idk": 0
  },
  "legend": {
@@ -45,7 +45,12 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_9_sc_back",
+   "id": "infra_11_9_sc_core",
+   "from": "blocked",
+   "to": "open"
+  },
+  {
+   "id": "infra_11_9_sc_union",
    "from": "open",
    "to": "done"
   }
@@ -54,14 +59,14 @@
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 0,
-   "T4": 4,
+   "T3": 1,
+   "T4": 3,
    "T5": 1
   },
   "blocked": {
    "T1": 0,
    "T2": 0,
-   "T3": 1,
+   "T3": 0,
    "T4": 3,
    "T5": 0
   },
@@ -15702,7 +15707,7 @@
    "file": "AEC/Section11/infra_11_9_sc_core.lean",
    "detail": "aec.tex 4492-4496 \"Construct alternating isomorphisms between subextensions of the two targets. ... A back step applies the same construction with the roles interchanged. The union of these countably many coherent isomorphisms covers both targets\"",
    "path": "main",
-   "status": "blocked",
+   "status": "open",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 11.9 (Classification with prescribed basis maps): the back-and-forth: alternating forth and back steps along the two exhaustions, then the union",
@@ -15724,9 +15729,7 @@
     "infra_11_9_sc_init",
     "infra_11_9_sc_union"
    ],
-   "blockers": [
-    "infra_11_9_sc_union"
-   ],
+   "blockers": [],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -15739,7 +15742,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_11_9_sc_exhaust",
@@ -15925,7 +15928,7 @@
     "tier": "T5",
     "tierName": "major"
    },
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_11_9_sc_scheme",
@@ -16008,17 +16011,16 @@
    "file": "AEC/Section11/infra_11_9_sc_union.lean",
    "detail": "aec.tex 4496 \"The union of these countably many coherent isomorphisms covers both targets, since every list in both exhaustions is eventually included. It is therefore a system isomorphism over X. It realizes all prescribed basis bijections: every basis element is eventually in the domain, and the invariant determines its image.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 11.9 (Classification with prescribed basis maps): the union of the coherent isomorphisms of an exhausting chain of stages is a system isomorphism over X realizing the prescribed bijections",
    "sectionTitle": "Section 11",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -16418,7 +16420,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2,
+   "column": 1,
    "startStep": "State the boundary-diagram and inside-target extension substeps separately; start with the exact occurrence-tagged boundary invariant."
   },
   {
@@ -16459,7 +16461,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2,
+   "column": 1,
    "startStep": "Formalize the occurrence-tagged boundary-list conclusion before attempting the return-tree argument."
   },
   {
@@ -16952,7 +16954,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2,
+   "column": 1,
    "startStep": "Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound."
   },
   {
@@ -17075,7 +17077,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3,
+   "column": 2,
    "startStep": "First prove a μ-sized convex strip can avoid the old tuple supports, then state realization over the outside layout."
   },
   {
@@ -18234,7 +18236,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3
+   "column": 2
   },
   {
    "id": "infra_14_4_assemble",
@@ -18853,7 +18855,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 4
+   "column": 3
   },
   {
    "id": "infra_14_5_remaining",
@@ -73678,7 +73680,11 @@
   }
  ],
  "frontier": [
-  "infra_11_9_sc_union"
+  "infra_11_9_sc_core",
+  "infra_11_9_sc_root_iso",
+  "infra_12_2_step",
+  "infra_12_3_above",
+  "infra_12_5_raw"
  ],
- "columnCount": 4
+ "columnCount": 3
 }
