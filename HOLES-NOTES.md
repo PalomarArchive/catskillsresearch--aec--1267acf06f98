@@ -5908,3 +5908,10 @@ Open leaves (5 sorry: 3 open, 2 blocked), in paper order:
 * `infra_12_2_succ_active`, `infra_12_3_active` (open): still need the rest of the Section 12 machinery as definitions, each in its own file in AEC/Section12 with quotes: (i) splitting off the last axis k of an n-axis system into the two systems X⁻ → Y⁻, X⁺ → Y⁺ of G_L on a (4684; use `GLSchemeData`/`GeometricSystem` from Section 11 and `Admissible`'s last-axis recursion in AdmissibleFamily.lean); (ii) branch worlds C_η (η ∈ ≤ϵ2) with copies f_η and boundary maps b_η : ∂C_η ≃ ∂R_i commuting with the inclusions (4700–4706, eq. (14)); (iii) the increasing reference chain (R_i : i ≤ ϵ), all at level µ, reference steps of shape Q (4708); (iv) tiled presentations with a top-only tile (4770). Then split the two active cases along the paper: failing lists (13), the tree construction (successor/limit), the orbit-count contradiction via Lemma 6.1 (χ^σ = χ, ϵ least with 2^ϵ > χ).
 * `infra_12_5_raw` (open), `infra_12_6_above`, `infra_14_3_step` (blocked): unchanged; split first, then fill.
 
+
+### Session log (Dec 15, from a2d16c53)
+
+* Section 12 machinery as definitions (each with quotes in its header):
+  * `GeometricSystem.splitArrow`, `splitArrow_isStepOfShape`, `PrescribedBoundaryIso.splitLower`/`splitUpper` (AEC/Section12/SplitLastAxis.lean), aec.tex 4682–4688 and 4364. INTERPRETATION: the layers are Lemma 11.5's `lowerLayer`/`upperLayer`; the split arrow is the layer inclusion Z_s ≤ Z_{s∪{k}}.
+  * `BranchTree` (AEC/Section12/BranchTree.lean), aec.tex 4698–4706, invariant (14). INTERPRETATION: nodes of length i ≤ ϵ are functions Set.Iio i → Bool; ∂C ≃ ∂R is a `PrescribedBoundaryIso`; the start C_∅ = R_0 = X⁻ with f_∅ = f and identity b_∅ is recorded by equalities and HEq.
+  * `TiledOrders.IsRationallyTiledAt`, `TiledOrders.HasTopOnlyTile` (AEC/Section12/TopOnlyTile.lean), aec.tex 4770, 4728. INTERPRETATION: H_i × Q is `Lex (H × ℚ)`; order type µ·µ is `Ordinal.type (· < ·) = µ.ord * µ.ord`.
