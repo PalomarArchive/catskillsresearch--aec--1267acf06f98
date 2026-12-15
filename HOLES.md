@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-15T06:26:21Z\
-**`sorry` tokens in `AEC/`:** 9 · 5 open · 9 blocked · 0 idk · 1828 done + 41 provisional · 1883 nodes.
+**Updated:** 2026-12-15T06:36:44Z\
+**`sorry` tokens in `AEC/`:** 8 · 4 open · 5 blocked · 0 idk · 1837 done + 37 provisional · 1883 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,14 +18,20 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_11_11_fl_approx` | blocked | open |
-| `infra_11_11_fl_fresh_free` | open | done |
+| `claim_11_11` | provisional | done |
+| `infra_11_11_assemble` | provisional | done |
+| `infra_11_11_fl_approx` | open | done |
+| `infra_11_11_fl_indep` | blocked | done |
+| `infra_11_11_free_lift` | blocked | done |
+| `infra_11_11_remaining` | provisional | done |
+| `infra_11_13_dominated` | blocked | done |
+| `infra_11_13_embed` | blocked | done |
+| `infra_11_13_remaining` | provisional | done |
 
 ## Open now
 
 | Node | Kind | Label | File | Start here | Blocked by |
 |---|---|---|---|---|---|
-| `infra_11_11_fl_approx` | infra | Claim 11.11: comparison tuples from Lemma 6.9 approximations and the working package | `AEC/Section11/infra_11_11_fl_approx.lean` |  |  |
 | `infra_11_12_fb_product` | infra | 11.12 some a_n and d have product over X (G_L) | `AEC/Section11/infra_11_12_fb_product.lean` | Extract the witnessing chain and isolate a stage where a_n and d have the required product over X. |  |
 | `infra_12_2_step` | infra | Thm 12.2 one shape | `AEC/Section12/infra_12_2_step.lean` | State the boundary-diagram and inside-target extension substeps separately; start with the exact occurrence-tagged boundary invariant. |  |
 | `infra_12_3_above` | infra | Lem 12.3 above a threshold | `AEC/Section12/infra_12_3_above.lean` | Formalize the occurrence-tagged boundary-list conclusion before attempting the return-tree argument. |  |
@@ -75,7 +81,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `WorkingScheme.isWorkingPackageCore_withTemplate` | Prop 5.7 proof: replacing the template (withTemplate) keeps the four non-presentation clauses; the named scheme gets template F.withFixedSupport I0 | `AEC/Section5/NamedPresentation.lean` |  |
 | done | `bound84_lt` | 8.4 bound84 < nu | `AEC/Section8/Layout84Assembly.lean` |  |
 | done | `claim_11_10` | Clm 11.10 | `AEC/Section11/Results.lean` |  |
-| provisional | `claim_11_11` | Clm 11.11 | `AEC/Section11/Results.lean` | `infra_11_11_assemble` |
+| done | `claim_11_11` | Clm 11.11 | `AEC/Section11/Results.lean` |  |
 | provisional | `claim_11_12` | Clm 11.12 | `AEC/Section11/Results.lean` | `infra_11_12_assemble` |
 | provisional | `claim_11_13` | Clm 11.13 | `AEC/Section11/Results.lean` | `infra_11_13_assemble` |
 | done | `corollary_10_10` | Cor 10.10 | `AEC/Section10/Results.lean` |  |
@@ -1955,7 +1961,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
 | done | `claim_11_10` | goal | Clm 11.10 |  |
-| provisional | `claim_11_11` | goal | Clm 11.11 | `infra_11_11_assemble` |
+| done | `claim_11_11` | goal | Clm 11.11 |  |
 | provisional | `claim_11_12` | goal | Clm 11.12 | `infra_11_12_assemble` |
 | provisional | `claim_11_13` | goal | Clm 11.13 | `infra_11_13_assemble` |
 | done | `infra_11_10_assemble` | infra | claim_11_10 assemble |  |
@@ -1992,14 +1998,14 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_10_zk_fresh_indep` | infra | 11.10 (zero axes): a jointly fresh tuple is points independent over the image of X_∅ |  |
 | done | `infra_11_10_zk_glue` | infra | 11.10 (zero axes): glue the two amalgams over the known product at the closed level |  |
 | done | `infra_11_10_zk_transport` | infra | 11.10 (zero axes): finite independence transports along a copy-preserving isomorphism |  |
-| provisional | `infra_11_11_assemble` | infra | claim_11_11 assemble | `infra_11_11_remaining` |
+| done | `infra_11_11_assemble` | infra | claim_11_11 assemble |  |
 | done | `infra_11_11_dominated` | infra | Claim 11.11 dominated hull |  |
-| open | `infra_11_11_fl_approx` | infra | Claim 11.11: comparison tuples from Lemma 6.9 approximations and the working package |  |
+| done | `infra_11_11_fl_approx` | infra | Claim 11.11: comparison tuples from Lemma 6.9 approximations and the working package |  |
 | done | `infra_11_11_fl_choose` | infra | Claim 11.11: choose m good approximation indices independent over D_s |  |
 | done | `infra_11_11_fl_closure_reflect` | infra | Claim 11.11: bijective pointed maps reflect relative closure |  |
 | done | `infra_11_11_fl_finite_char` | infra | Claim 11.11: finite character of a dependence on P(V_s) ∪ D_s(Y) |  |
 | done | `infra_11_11_fl_fresh_free` | infra | Claim 11.11: a fresh coordinate is independent over cl(g[A] ∪ D_s) |  |
-| blocked | `infra_11_11_fl_indep` | infra | Claim 11.11: the free lift's coordinate is independent over cl(P(V_s) ∪ D_s(Y)) | `infra_11_11_fl_approx` |
+| done | `infra_11_11_fl_indep` | infra | Claim 11.11: the free lift's coordinate is independent over cl(P(V_s) ∪ D_s(Y)) |  |
 | done | `infra_11_11_fl_indep_insert` | infra | Claim 11.11: exchange step for independence over D_s |  |
 | done | `infra_11_11_fl_iso_closure` | infra | Claim 11.11: a vertex-bijective arrow carries D_s and closure membership |  |
 | done | `infra_11_11_fl_iso_of_diag` | infra | Claim 11.11: equal bounded diagrams give a bijective pointed map of the faces |  |
@@ -2009,7 +2015,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_11_fl_rank` | infra | Claim 11.11: relative rank contradiction |  |
 | done | `infra_11_11_fl_some_of_indep` | infra | Claim 11.11: single-label independence gives freshness for some extension of the pieces (Lemma 11.4) |  |
 | done | `infra_11_11_fl_value_diag` | infra | Claim 11.11: the free lift has the type parameter-free diagram |  |
-| blocked | `infra_11_11_free_lift` | infra | Claim 11.11 free lift | `infra_11_11_fl_indep` |
+| done | `infra_11_11_free_lift` | infra | Claim 11.11 free lift |  |
 | done | `infra_11_11_fresh_one` | infra | Claim 11.11 fresh singleton type unique |  |
 | done | `infra_11_11_fresh_pi` | infra | Claim 11.11 fresh list product-independent |  |
 | done | `infra_11_11_pp_chain` | infra | Claim 11.11: the product chain by induction on k |  |
@@ -2025,9 +2031,9 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_11_product` | infra | Claim 11.11 finite product |  |
 | done | `infra_11_11_product_pos` | infra | 11.11 a nonempty fresh tuple is a product |  |
 | done | `infra_11_11_product_zero` | infra | 11.11 the empty fresh tuple is the empty product |  |
-| provisional | `infra_11_11_remaining` | infra | infra_11_11_remaining: remaining hole upstream of infra_11_11_assemble | `infra_11_11_free_lift` |
+| done | `infra_11_11_remaining` | infra | infra_11_11_remaining: remaining hole upstream of infra_11_11_assemble |  |
 | done | `infra_11_11_type_bridge` | infra | Claim 11.11 pointed types are G_L Galois types |  |
-| provisional | `infra_11_12_assemble` | infra | claim_11_12 assemble | `claim_11_11`, `infra_11_12_remaining` |
+| provisional | `infra_11_12_assemble` | infra | claim_11_12 assemble | `infra_11_12_remaining` |
 | done | `infra_11_12_bd_limit` | infra | Claim 11.12 bounded: limit step (unions of stages) |  |
 | done | `infra_11_12_bd_recursion` | infra | Claim 11.12 bounded: transfinite recursion and counting |  |
 | done | `infra_11_12_bd_succ` | infra | Claim 11.12 bounded: successor step |  |
@@ -2053,14 +2059,14 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_12_finite_chain` | infra | Claim 11.12 witnessing chain |  |
 | done | `infra_11_12_finite_hull` | infra | Claim 11.12 finite hull |  |
 | provisional | `infra_11_12_remaining` | infra | infra_11_12_remaining: remaining hole upstream of infra_11_12_assemble | `infra_11_12_finite` |
-| provisional | `infra_11_13_assemble` | infra | claim_11_13 assemble | `claim_11_12`, `infra_11_13_remaining` |
+| provisional | `infra_11_13_assemble` | infra | claim_11_13 assemble | `claim_11_12` |
 | done | `infra_11_13_dom_hull_embed` | infra | Claim 11.13: all-dominated hull over X + b embeds into U |  |
 | done | `infra_11_13_dom_onto` | infra | Claim 11.13: the image of the hull is all of U |  |
 | done | `infra_11_13_dom_transport` | infra | Claim 11.13: all-domination carried along an onto arrow |  |
-| blocked | `infra_11_13_dominated` | infra | Claim 11.13 all-dominated | `claim_11_11` |
-| blocked | `infra_11_13_embed` | infra | Claim 11.13 prime embedding | `claim_11_11`, `infra_11_13_dominated` |
+| done | `infra_11_13_dominated` | infra | Claim 11.13 all-dominated |  |
+| done | `infra_11_13_embed` | infra | Claim 11.13 prime embedding |  |
 | done | `infra_11_13_enum_fresh` | infra | Claim 11.13: an enumeration of the complementary pieces is jointly fresh |  |
-| provisional | `infra_11_13_remaining` | infra | infra_11_13_remaining: remaining hole upstream of infra_11_13_assemble | `infra_11_13_dominated`, `infra_11_13_embed` |
+| done | `infra_11_13_remaining` | infra | infra_11_13_remaining: remaining hole upstream of infra_11_13_assemble |  |
 | done | `infra_11_4_assemble` | infra | Lemma 11.4 first assertion: relative bases form a witnessing partition |  |
 | done | `infra_11_4_criterion_fwd` | infra | Lemma 11.4: arrows preserve relative independence |  |
 | done | `infra_11_4_extend_of_preserves` | infra | Lemma 11.4: partitions extend along preserving embeddings |  |

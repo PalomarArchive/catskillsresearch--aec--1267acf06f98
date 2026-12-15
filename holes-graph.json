@@ -1,27 +1,27 @@
 {
- "updated": "2026-12-15T06:26:21Z",
+ "updated": "2026-12-15T06:36:44Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 9,
- "doneCount": 1828,
+ "sorryCount": 8,
+ "doneCount": 1837,
  "counts": {
-  "open": 5,
-  "blocked": 9,
-  "provisional": 41,
-  "done": 1828,
+  "open": 4,
+  "blocked": 5,
+  "provisional": 37,
+  "done": 1837,
   "idk": 0
  },
  "goalCounts": {
   "open": 0,
   "blocked": 0,
-  "provisional": 13,
-  "done": 192,
+  "provisional": 12,
+  "done": 193,
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 5,
-  "blocked": 9,
-  "provisional": 28,
-  "done": 1636,
+  "open": 4,
+  "blocked": 5,
+  "provisional": 25,
+  "done": 1644,
   "idk": 0
  },
  "legend": {
@@ -45,13 +45,48 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_11_fl_approx",
-   "from": "blocked",
-   "to": "open"
+   "id": "claim_11_11",
+   "from": "provisional",
+   "to": "done"
   },
   {
-   "id": "infra_11_11_fl_fresh_free",
+   "id": "infra_11_11_assemble",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_11_11_fl_approx",
    "from": "open",
+   "to": "done"
+  },
+  {
+   "id": "infra_11_11_fl_indep",
+   "from": "blocked",
+   "to": "done"
+  },
+  {
+   "id": "infra_11_11_free_lift",
+   "from": "blocked",
+   "to": "done"
+  },
+  {
+   "id": "infra_11_11_remaining",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_11_13_dominated",
+   "from": "blocked",
+   "to": "done"
+  },
+  {
+   "id": "infra_11_13_embed",
+   "from": "blocked",
+   "to": "done"
+  },
+  {
+   "id": "infra_11_13_remaining",
+   "from": "provisional",
    "to": "done"
   }
  ],
@@ -61,13 +96,13 @@
    "T2": 0,
    "T3": 0,
    "T4": 3,
-   "T5": 2
+   "T5": 1
   },
   "blocked": {
    "T1": 0,
-   "T2": 1,
+   "T2": 0,
    "T3": 1,
-   "T4": 6,
+   "T4": 3,
    "T5": 1
   },
   "idk": {
@@ -1312,9 +1347,9 @@
    "label": "Clm 11.11",
    "section": 11,
    "file": "AEC/Section11/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Glue: claim_11_11 := infra_11_11_assemble (no sorry on paper goal). Blocked: needs the general-WorkingScheme Galois-type machinery (Sections 7-8) on geometric faces; large.",
+   "detail": "Glue: claim_11_11 := infra_11_11_assemble (no sorry on paper goal). Blocked: needs the general-WorkingScheme Galois-type machinery (Sections 7-8) on geometric faces; large.",
    "path": "main",
    "kind": "goal",
    "paperGoal": true,
@@ -1326,12 +1361,9 @@
    "deps": [
     "infra_11_11_assemble"
    ],
-   "blockers": [
-    "infra_11_11_assemble"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -1419,7 +1451,6 @@
    ],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -11646,9 +11677,9 @@
    "label": "claim_11_11 assemble",
    "section": 11,
    "file": "AEC/Section11/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Assemble English-step tips into claim_11_11; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into claim_11_11; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -11661,12 +11692,9 @@
     "claim_11_10",
     "infra_11_11_remaining"
    ],
-   "blockers": [
-    "infra_11_11_remaining"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -11734,7 +11762,7 @@
    "label": "Claim 11.11: comparison tuples from Lemma 6.9 approximations and the working package",
    "section": 11,
    "file": "AEC/Section11/infra_11_11_fl_approx.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4454-4456: Lemma 6.9 approximations (infra_69s_exists_seq), majority, greedy choice of m entries, push along X → V, isomorphisms F_i fixing c. Assembly of nine stubs.",
    "path": "main",
@@ -11760,7 +11788,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -11938,7 +11965,7 @@
    "label": "Claim 11.11: the free lift's coordinate is independent over cl(P(V_s) ∪ D_s(Y))",
    "section": 11,
    "file": "AEC/Section11/infra_11_11_fl_indep.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4650-4656 assembly.",
    "path": "main",
@@ -11949,9 +11976,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_11_11_fl_approx"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_11_11_fl_approx",
@@ -11962,7 +11987,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -12291,7 +12315,7 @@
    "label": "Claim 11.11 free lift",
    "section": 11,
    "file": "AEC/Section11/infra_11_11_free_lift.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "The free lift of a fresh singleton at an active label stays jointly fresh. Restated (Dec 8): tied free lift General.IsTiedFree (untied IsFreeLift is degenerate, Audit/FreeFromVacuous); output tail is an eligible subclass (sufficiently closed levels of Thm 6.10).",
    "path": "main",
@@ -12302,9 +12326,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_11_11_fl_indep"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_11_11_fl_indep",
@@ -12313,7 +12335,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -12865,9 +12886,9 @@
    "label": "infra_11_11_remaining: remaining hole upstream of infra_11_11_assemble",
    "section": 11,
    "file": "AEC/Section11/infra_11_11_remaining.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Claim 11.11 on one tail: free lifts stay fresh, finite fresh tuples are products, and a bounded fresh list has an all-dominated hull.",
+   "detail": "Claim 11.11 on one tail: free lifts stay fresh, finite fresh tuples are products, and a bounded fresh list has an all-dominated hull.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -12876,9 +12897,7 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_11_11_free_lift"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "difficulty": {
     "score": 50,
@@ -12901,7 +12920,6 @@
    "column": 1,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -12956,7 +12974,6 @@
     "infra_11_pointed_system"
    ],
    "blockers": [
-    "claim_11_11",
     "infra_11_12_remaining"
    ],
    "axioms": [
@@ -13420,7 +13437,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 4,
+   "column": 1,
    "startStep": "Extract the witnessing chain and isolate a stage where a_n and d have the required product over X.",
    "difficulty": {
     "features": {
@@ -13768,7 +13785,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 5
+   "column": 2
   },
   {
    "id": "infra_11_12_finite_chain",
@@ -13919,12 +13936,10 @@
     "infra_11_pointed_system"
    ],
    "blockers": [
-    "claim_11_12",
-    "infra_11_13_remaining"
+    "claim_11_12"
    ],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -14046,7 +14061,7 @@
    "label": "Claim 11.13 all-dominated",
    "section": 11,
    "file": "AEC/Section11/infra_11_13_dominated.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "Thus V = U, proving the domination assertion. Restated (Dec 8, interpretation): for GLSchemeData, on an EligibleSubclass of Claim 11.11's levels; enumeration injective.",
    "path": "main",
@@ -14057,9 +14072,7 @@
    "verified": true,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "claim_11_11"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "claim_11_11",
@@ -14093,7 +14106,7 @@
    "label": "Claim 11.13 prime embedding",
    "section": 11,
    "file": "AEC/Section11/infra_11_13_embed.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "Primeness of the all-dominated object therefore gives the desired arrow fixing X and realizing that matching. Restated (Dec 8, interpretation): output is a permitted scheme arrow (Def 11.1, 4338) not a piece-preserving GeometricArrow; uses the first clause (U all-dominated) and Claim 11.11's bounded clause; aec.tex 4548.",
    "path": "main",
@@ -14104,10 +14117,7 @@
    "verified": true,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "claim_11_11",
-    "infra_11_13_dominated"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "claim_11_11",
@@ -14166,9 +14176,9 @@
    "label": "infra_11_13_remaining: remaining hole upstream of infra_11_13_assemble",
    "section": 11,
    "file": "AEC/Section11/infra_11_13_remaining.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). §11.13 assemble residual; English steps not ported.",
+   "detail": "§11.13 assemble residual; English steps not ported.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -14177,10 +14187,7 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_11_13_dominated",
-    "infra_11_13_embed"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "difficulty": {
     "score": 50,
@@ -14201,7 +14208,6 @@
    "column": 1,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -15474,7 +15480,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 6,
+   "column": 3,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -15812,7 +15818,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 6,
+   "column": 3,
    "startStep": "State the boundary-diagram and inside-target extension substeps separately; start with the exact occurrence-tagged boundary invariant."
   },
   {
@@ -15853,7 +15859,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 6,
+   "column": 3,
    "startStep": "Formalize the occurrence-tagged boundary-list conclusion before attempting the return-tree argument."
   },
   {
@@ -16346,7 +16352,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 6,
+   "column": 3,
    "startStep": "Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound."
   },
   {
@@ -16469,7 +16475,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 7,
+   "column": 4,
    "startStep": "First prove a μ-sized convex strip can avoid the old tuple supports, then state realization over the outside layout."
   },
   {
@@ -17628,7 +17634,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 7
+   "column": 4
   },
   {
    "id": "infra_14_4_assemble",
@@ -18247,7 +18253,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 8
+   "column": 5
   },
   {
    "id": "infra_14_5_remaining",
@@ -72884,7 +72890,7 @@
   }
  ],
  "frontier": [
-  "infra_11_11_fl_approx"
+  "infra_11_12_fb_product"
  ],
- "columnCount": 8
+ "columnCount": 5
 }
