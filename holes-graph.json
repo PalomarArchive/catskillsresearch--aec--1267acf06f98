@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-15T10:06:10Z",
+ "updated": "2026-12-15T10:24:36Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 6,
+ "sorryCount": 11,
  "doneCount": 1866,
  "counts": {
-  "open": 4,
-  "blocked": 2,
-  "provisional": 35,
+  "open": 7,
+  "blocked": 4,
+  "provisional": 36,
   "done": 1866,
   "idk": 0
  },
@@ -18,9 +18,9 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 4,
-  "blocked": 2,
-  "provisional": 26,
+  "open": 7,
+  "blocked": 4,
+  "provisional": 27,
   "done": 1670,
   "idk": 0
  },
@@ -43,20 +43,36 @@
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed.",
   "Open tasks require a manually reviewed startStep and satisfied hard predecessors; difficulty scores only help choose among open tasks."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_10_3_swap_tail",
+   "from": "open",
+   "to": "provisional"
+  },
+  {
+   "id": "infra_10_3_swap_product",
+   "from": "open",
+   "to": "blocked"
+  },
+  {
+   "id": "infra_10_3_swap_realize",
+   "from": "open",
+   "to": "blocked"
+  }
+ ],
  "difficultyCounts": {
   "open": {
-   "T1": 0,
+   "T1": 1,
    "T2": 0,
    "T3": 0,
-   "T4": 1,
-   "T5": 3
+   "T4": 2,
+   "T5": 4
   },
   "blocked": {
    "T1": 0,
    "T2": 0,
    "T3": 0,
-   "T4": 2,
+   "T4": 4,
    "T5": 0
   },
   "idk": {
@@ -6571,6 +6587,120 @@
    "column": 1
   },
   {
+   "id": "infra_10_3_swap_code",
+   "label": "Definition 10.3 (products of copies of p₀): coding (bridge step (a)): a strong map between models of size λ₀ in K is an arrow of the single-model scheme between their codes at level λ₀ (Proposition 5.6's objects: the K-models coded on λ₀), commuting with the coding isomorphisms; λ₀ is eligible by `D.LamClosed`",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_3_swap_code.lean",
+   "detail": "aec.tex 3963 \"These definitions do not depend on the section. Any two sections are joined by a larger one, and the embeddings into that section preserve their types over $ M_{0}.$\"; 3941 (Proposition 10.2) \"over every $ M_{0} \\leq_K A ∈ K $ of size \\(λ_{0},\\) there is exactly one nonalgebraic extension of $ p_{0}.$ This extension is its free lift.\"; 2688 (Proposition 6.12) \"For bounded types $ p(x) $, $ q(y) $ over $ A $, realize $ p $ in an extension $ B \\ge A $ and then realize $ q^{B} $ in a further extension.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Definition 10.3 (products of copies of p₀): coding (bridge step (a)): a strong map between models of size λ₀ in K is an arrow of the single-model scheme between their codes at level λ₀ (Proposition 5.6's objects: the K-models coded on λ₀), commuting with the coding isomorphisms; λ₀ is eligible by `D.LamClosed`",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Coding a strong map between size-lambda0 models as a single-model-scheme arrow between their codes.",
+    "score": 15,
+    "tier": "T1",
+    "tierName": "trivial"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_10_3_swap_free",
+   "label": "Definition 10.3 (products of copies of p₀): bridge step (b): a realization of p₀ outside a model A ≥ M₀ of size λ₀ is the tied free lift (`IsTiedFreeMixed`) of p₀ along the coded copy of M₀ in A, read in the single-model scheme",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_3_swap_free.lean",
+   "detail": "aec.tex 3941 (Proposition 10.2) \"over every $ M_{0} \\leq_K A ∈ K $ of size \\(λ_{0},\\) there is exactly one nonalgebraic extension of $ p_{0}.$ This extension is its free lift.\"; 2688 (Proposition 6.12) \"For bounded types $ p(x) $, $ q(y) $ over $ A $, realize $ p $ in an extension $ B \\ge A $ and then realize $ q^{B} $ in a further extension. The joint type of $ (x, y) $ over $ A $, denoted $ p \\otimes q $, is independent of all choices.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Definition 10.3 (products of copies of p₀): bridge step (b): a realization of p₀ outside a model A ≥ M₀ of size λ₀ is the tied free lift (`IsTiedFreeMixed`) of p₀ along the coded copy of M₀ in A, read in the single-model scheme",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Proposition 10.2's free-lift sentence: a realization of p0 outside a size-lambda0 model is the tied free lift (Theorem 6.10 existence, restriction, nonalgebraicity, unique_ext).",
+    "score": 80,
+    "tier": "T5",
+    "tierName": "major"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_10_3_swap_free_out",
+   "label": "Definition 10.3 (products of copies of p₀): bridge step (b'): a tied free lift of p₀ (`IsTiedFreeMixed`) to any object of the single-model scheme is not in the image of that object: the free lift of a nonalgebraic type is nonalgebraic",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_3_swap_free_out.lean",
+   "detail": "aec.tex 3941 (Proposition 10.2) \"over every $ M_{0} \\leq_K A ∈ K $ of size \\(λ_{0},\\) there is exactly one nonalgebraic extension of $ p_{0}.$ This extension is its free lift.\"; 2688 (Proposition 6.12) \"realize $ p $ in an extension $ B \\ge A $ and then realize $ q^{B} $ in a further extension.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Definition 10.3 (products of copies of p₀): bridge step (b'): a tied free lift of p₀ (`IsTiedFreeMixed`) to any object of the single-model scheme is not in the image of that object: the free lift of a nonalgebraic type is nonalgebraic",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "A tied free lift of a nonalgebraic type is outside the host.",
+    "score": 55,
+    "tier": "T4",
+    "tierName": "hard"
+   },
+   "column": 1
+  },
+  {
    "id": "infra_10_3_swap_head",
    "label": "Definition 10.3 (products of copies of p₀): the first entry of a swapped pair: if `z` is outside a size-λ₀ model holding the copy of M₀, `xs` and `y`, then `xs ++ [z]` is a product of copies of p₀ (the same amalgam witnesses it)",
    "section": 10,
@@ -6645,16 +6775,100 @@
    "column": 1
   },
   {
-   "id": "infra_10_3_swap_tail",
-   "label": "Definition 10.3 (products of copies of p₀): symmetry for the last two entries: if `y` is freely realized over the earlier entries `l`, and `z` is outside a size-λ₀ model holding the copy of M₀, `l` and `y`, then `y` is outside some size-λ₀ model holding the copy of M₀, `l` and `z` (in an amalgam with the section)",
+   "id": "infra_10_3_swap_product",
+   "label": "Definition 10.3 (products of copies of p₀): bridge step (c): a configuration of Definition 10.3 (entries `v` in a size-λ₀ model B ≥ M₀ of an amalgam, the new entry `x` a realization of p₀ outside B) is the tied product `tp(v) ⊗ p₀` (`IsProductTied`) of the coded tuples over the coded copy of M₀",
    "section": 10,
-   "file": "AEC/Section10/infra_10_3_swap_tail.lean",
-   "detail": "aec.tex 3963 \"Products are permutation invariant, so independence is a property of the underlying finite set.\"; 2688 (Proposition 6.12) \"Binary products are symmetric, with the indicated permutation of coordinates.\"",
+   "file": "AEC/Section10/infra_10_3_swap_product.lean",
+   "detail": "TRANSITIVE-BLOCKED on infra_10_3_swap_free. aec.tex 2688 (Proposition 6.12) \"For bounded types $ p(x) $, $ q(y) $ over $ A $, realize $ p $ in an extension $ B \\ge A $ and then realize $ q^{B} $ in a further extension. The joint type of $ (x, y) $ over $ A $, denoted $ p \\otimes q $, is independent of all choices.\"; 3961 \"A finite ordered list of distinct points in $ P(M) $ is independent if its type over $ M\\_0 $, computed in such a section, is the product of the corresponding copies of $ p\\_0 $.\"; 3967 \"an identification of two copies of that type is witnessed in an amalgam\"",
+   "path": "main",
+   "status": "blocked",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Definition 10.3 (products of copies of p₀): bridge step (c): a configuration of Definition 10.3 (entries `v` in a size-λ₀ model B ≥ M₀ of an amalgam, the new entry `x` a realization of p₀ outside B) is the tied product `tp(v) ⊗ p₀` (`IsProductTied`) of the coded tuples over the coded copy of M₀",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_10_3_swap_free"
+   ],
+   "blockers": [
+    "infra_10_3_swap_free"
+   ],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "A Definition 10.3 configuration is a tied product: LS section of the amalgam as host, free lift by (b).",
+    "score": 65,
+    "tier": "T4",
+    "tierName": "hard"
+   },
+   "column": 2
+  },
+  {
+   "id": "infra_10_3_swap_realize",
+   "label": "Definition 10.3 (products of copies of p₀): bridge step (e): a coded tuple `w` with the Galois type of a tied product `t ⊗ p₀`, its last coordinate on the p₀ factor, is a configuration of Definition 10.3: the earlier entries lie in a size-λ₀ model B ≥ M₀ of an amalgam and the last entry is outside B",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_3_swap_realize.lean",
+   "detail": "TRANSITIVE-BLOCKED on infra_10_3_swap_free_out. aec.tex 3967 \"an identification of two copies of that type is witnessed in an amalgam\"; 2688 (Proposition 6.12) \"For bounded types $ p(x) $, $ q(y) $ over $ A $, realize $ p $ in an extension $ B \\ge A $ and then realize $ q^{B} $ in a further extension. The joint type of $ (x, y) $ over $ A $, denoted $ p \\otimes q $, is independent of all choices.\"; 3961 \"computed in such a section\"",
+   "path": "main",
+   "status": "blocked",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Definition 10.3 (products of copies of p₀): bridge step (e): a coded tuple `w` with the Galois type of a tied product `t ⊗ p₀`, its last coordinate on the p₀ factor, is a configuration of Definition 10.3: the earlier entries lie in a size-λ₀ model B ≥ M₀ of an amalgam and the last entry is outside B",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_10_3_swap_free_out"
+   ],
+   "blockers": [
+    "infra_10_3_swap_free_out"
+   ],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Read a tied product back as a Definition 10.3 configuration: free lift outside host, LS section, Galois amalgam.",
+    "score": 60,
+    "tier": "T4",
+    "tierName": "hard"
+   },
+   "column": 2
+  },
+  {
+   "id": "infra_10_3_swap_symm",
+   "label": "Definition 10.3 (products of copies of p₀): bridge step (d): for tied products `(tp(v) ⊗ p) ⊗ p` of coded tuples at level λ₀, exchanging the last two coordinates keeps the Galois type over the coded copy of M₀ (Proposition 6.12 clauses 2–4 at level λ₀)",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_3_swap_symm.lean",
+   "detail": "aec.tex 2688 (Proposition 6.12) \"The joint type of $ (x, y) $ over $ A $, denoted $ p \\otimes q $, is independent of all choices. Binary products are symmetric, with the indicated permutation of coordinates. Finite products associate, are permutation invariant, and commute with coordinate projections.\"; 3963 \"These definitions do not depend on the section. ... Products are permutation invariant, so independence is a property of the underlying finite set.\"",
    "path": "main",
    "status": "open",
    "kind": "infra",
    "paperGoal": false,
-   "paper": "Definition 10.3 (products of copies of p₀): symmetry for the last two entries: if `y` is freely realized over the earlier entries `l`, and `z` is outside a size-λ₀ model holding the copy of M₀, `l` and `y`, then `y` is outside some size-λ₀ model holding the copy of M₀, `l` and `z` (in an amalgam with the section)",
+   "paper": "Definition 10.3 (products of copies of p₀): bridge step (d): for tied products `(tp(v) ⊗ p) ⊗ p` of coded tuples at level λ₀, exchanging the last two coordinates keeps the Galois type over the coded copy of M₀ (Proposition 6.12 clauses 2–4 at level λ₀)",
    "sectionTitle": "Section 10",
    "verified": false,
    "sorryCount": 1,
@@ -6668,6 +6882,54 @@
    "declKind": "theorem",
    "deps": [],
    "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Proposition 6.12 clauses 2-4 at level lambda0 (tail form of the proof): exchanging the last two coordinates of (t x p) x p.",
+    "score": 75,
+    "tier": "T5",
+    "tierName": "major"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_10_3_swap_tail",
+   "label": "Definition 10.3 (products of copies of p₀): symmetry for the last two entries: if `y` is freely realized over the earlier entries `l`, and `z` is outside a size-λ₀ model holding the copy of M₀, `l` and `y`, then `y` is outside some size-λ₀ model holding the copy of M₀, `l` and `z` (in an amalgam with the section)",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_3_swap_tail.lean",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 3963 \"Products are permutation invariant, so independence is a property of the underlying finite set.\"; 2688 (Proposition 6.12) \"Binary products are symmetric, with the indicated permutation of coordinates.\"",
+   "path": "main",
+   "status": "provisional",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Definition 10.3 (products of copies of p₀): symmetry for the last two entries: if `y` is freely realized over the earlier entries `l`, and `z` is outside a size-λ₀ model holding the copy of M₀, `l` and `y`, then `y` is outside some size-λ₀ model holding the copy of M₀, `l` and `z` (in an amalgam with the section)",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_10_3_swap_code",
+    "infra_10_3_swap_product",
+    "infra_10_3_swap_realize",
+    "infra_10_3_swap_symm"
+   ],
+   "blockers": [
+    "infra_10_3_swap_code",
+    "infra_10_3_swap_product",
+    "infra_10_3_swap_realize",
+    "infra_10_3_swap_symm"
+   ],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -73739,6 +74001,36 @@
    "kind": "hard"
   },
   {
+   "from": "infra_10_3_swap_code",
+   "to": "infra_10_3_swap_tail",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_3_swap_free",
+   "to": "infra_10_3_swap_product",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_3_swap_free_out",
+   "to": "infra_10_3_swap_realize",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_3_swap_product",
+   "to": "infra_10_3_swap_tail",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_3_swap_realize",
+   "to": "infra_10_3_swap_tail",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_3_swap_symm",
+   "to": "infra_10_3_swap_tail",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -73929,7 +74221,10 @@
   }
  ],
  "frontier": [
-  "infra_10_3_swap_tail",
+  "infra_10_3_swap_code",
+  "infra_10_3_swap_free",
+  "infra_10_3_swap_free_out",
+  "infra_10_3_swap_symm",
   "infra_12_2_succ_active",
   "infra_12_3_active",
   "infra_12_5_raw"

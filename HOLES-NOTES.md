@@ -5868,3 +5868,16 @@ Open leaves (6 sorry), in paper order:
 * `infra_12_2_succ_active`, `infra_12_3_active` (open): need Section 12 machinery not yet defined: the two systems as steps of shape Q in G_L on a (aec.tex 4682), branch worlds C_η with boundary maps b_η (4700–4706, (14)), the reference chain R_i, tiled presentations with a top-only tile (4770). Occurrence-tagged boundary lists already appear inline as `occ : α → Σ s : {s // s ≠ univ}, X.vertex s` (Definition 12.1's 4670) in Lemma 12.3.
 * `infra_12_5_raw` (open): Lemma 12.5 on rationally tiled orders; needs the tagged frozen-layout representation (proof notes in the file).
 * `infra_12_6_above`, `infra_14_3_step` (blocked).
+
+### Item: `infra_10_3_swap_tail` split into the bridge (a)–(e) (Dec 15)
+
+Quotes: aec.tex 2688 (Proposition 6.12) "For bounded types $ p(x) $, $ q(y) $ over $ A $, realize $ p $ in an extension $ B \ge A $ and then realize $ q^{B} $ in a further extension. The joint type of $ (x, y) $ over $ A $, denoted $ p \otimes q $, is independent of all choices. ... Binary products are symmetric, with the indicated permutation of coordinates. Finite products associate, are permutation invariant, and commute with coordinate projections."; 3963 "These definitions do not depend on the section. ... Products are permutation invariant, so independence is a property of the underlying finite set."; 3941 (Proposition 10.2) "there is exactly one nonalgebraic extension of $ p_{0}.$ This extension is its free lift."; 3967 "an identification of two copies of that type is witnessed in an amalgam".
+
+REPAIR OF STUB DECOMPOSITION: `infra_10_3_swap_tail` is now a proved assembly (modulo the stubs) of six Section 10 nodes, all with coded size-λ₀ models (`SMObject.ofModel`) over the coded copy of M₀ in `(singleModelData_of_categorical K).scheme` at level λ₀ (eligible by `D.LamClosed`), tuples by `pointsOver` indexed by `ULift (Fin k)`:
+* (a) `infra_10_3_swap_code`: strong maps of size-λ₀ models are scheme arrows between the codes.
+* (b) `infra_10_3_swap_free`: a realization of p₀ outside a size-λ₀ model A ≥ M₀ is the tied free lift (`IsTiedFreeMixed`) of p₀ along the coded copy of M₀ in A (Proposition 10.2's "This extension is its free lift").
+* (b') `infra_10_3_swap_free_out`: a tied free lift of p₀ to any object is outside that object.
+* (c) `infra_10_3_swap_product`: a Definition 10.3 configuration (entries in a size-λ₀ B ≥ M₀ of an amalgam, new entry outside B) is `IsProductTied tp(v) p₀ tp(v, x)`.
+* (d) `infra_10_3_swap_symm`: for `(tp(v) ⊗ p) ⊗ p` at level λ₀, exchanging the last two coordinates keeps the Galois type (Proposition 6.12 clauses 2–4; `proposition_6_12` hides its tail, so the fill uses its level form, λ₀ being above `infra_75_wide P ℵ₀` by `lamClosed_wide_lt`).
+* (e) `infra_10_3_swap_realize`: a coded tuple with the Galois type of a tied product `t ⊗ p₀` (last coordinate on the p₀ factor) is a Definition 10.3 configuration.
+Assembly: (c) twice gives `(tp(l) ⊗ p₀) ⊗ p₀` for (l, y, z); (d) exchanges y, z; (e) reads (l, z, y) back. For l = [] the first witness is the copy of M₀ itself (nonalgebraicity with `RealizesStrong`). No paper statement changes.

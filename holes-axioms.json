@@ -688,6 +688,24 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_10_3_swap_code": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_10_3_swap_free": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_10_3_swap_free_out": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_10_3_swap_head": [
    "propext",
    "Classical.choice",
@@ -695,6 +713,24 @@
   ],
   "infra_10_3_swap_inv": [
    "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_10_3_swap_product": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_10_3_swap_realize": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_10_3_swap_symm": [
+   "propext",
+   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7947,7 +7983,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T10:06:08Z",
+ "generated": "2026-12-15T10:24:29Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",
@@ -8086,8 +8122,14 @@
   "infra_10_3_sem_tower": "theorem",
   "infra_10_3_sem_transfer_bwd": "theorem",
   "infra_10_3_sem_transfer_fwd": "theorem",
+  "infra_10_3_swap_code": "theorem",
+  "infra_10_3_swap_free": "theorem",
+  "infra_10_3_swap_free_out": "theorem",
   "infra_10_3_swap_head": "theorem",
   "infra_10_3_swap_inv": "theorem",
+  "infra_10_3_swap_product": "theorem",
+  "infra_10_3_swap_realize": "theorem",
+  "infra_10_3_swap_symm": "theorem",
   "infra_10_3_swap_tail": "theorem",
   "infra_10_4_assemble": "theorem",
   "infra_10_4_indep_to_omit": "theorem",

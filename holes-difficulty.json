@@ -8887,10 +8887,10 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "Binary symmetry of free realizations of p0 (Proposition 6.12 clauses 3-4); needs a bridge from size-lambda0 models to tied products in the single-model scheme.",
-  "score": 90,
-  "tier": "T5",
-  "tierName": "major"
+  "reason": "Assembly of the bridge (a)-(e).",
+  "score": 10,
+  "tier": "T1",
+  "tierName": "trivial"
  },
  "infra_12_3_inactive": {
   "features": {
@@ -8915,5 +8915,77 @@
   "score": 95,
   "tier": "T5",
   "tierName": "major"
+ },
+ "infra_10_3_swap_code": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Coding a strong map between size-lambda0 models as a single-model-scheme arrow between their codes.",
+  "score": 15,
+  "tier": "T1",
+  "tierName": "trivial"
+ },
+ "infra_10_3_swap_free": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Proposition 10.2's free-lift sentence: a realization of p0 outside a size-lambda0 model is the tied free lift (Theorem 6.10 existence, restriction, nonalgebraicity, unique_ext).",
+  "score": 80,
+  "tier": "T5",
+  "tierName": "major"
+ },
+ "infra_10_3_swap_free_out": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "A tied free lift of a nonalgebraic type is outside the host.",
+  "score": 55,
+  "tier": "T4",
+  "tierName": "hard"
+ },
+ "infra_10_3_swap_product": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "A Definition 10.3 configuration is a tied product: LS section of the amalgam as host, free lift by (b).",
+  "score": 65,
+  "tier": "T4",
+  "tierName": "hard"
+ },
+ "infra_10_3_swap_symm": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Proposition 6.12 clauses 2-4 at level lambda0 (tail form of the proof): exchanging the last two coordinates of (t x p) x p.",
+  "score": 75,
+  "tier": "T5",
+  "tierName": "major"
+ },
+ "infra_10_3_swap_realize": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Read a tied product back as a Definition 10.3 configuration: free lift outside host, LS section, Galois amalgam.",
+  "score": 60,
+  "tier": "T4",
+  "tierName": "hard"
  }
 }
