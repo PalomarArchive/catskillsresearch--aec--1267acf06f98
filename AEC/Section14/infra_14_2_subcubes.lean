@@ -10,6 +10,7 @@ public import AEC.Section14.infra_14_2_su_system
 - result: Lemma 14.2 (Choosing subcubes with prescribed supports)
 - source: AEC/Section14/text.md:40
 - step: We construct the desired subsystems by a countable closure process, on both sides and at all the finitely many vertices.
+- note: REPAIR OF STUB DECOMPOSITION (Dec 15): the conclusion also records the selected pieces I_s = H_s ∩ P(U_s) (aec.tex 5322 "Put I_{s,-} = H_{s,-} ∩ P(U_{s,-})") and the vertex bound ≤ χ (aec.tex 5306 "Their sizes are at most χ"), both already established in the proof; Theorem 14.3's stages use them.
 - excerpt: We construct the desired subsystems by a countable closure process, on both sides and at all the finitely many vertices. Begin with the requested sets, the fixed point, and any specified old subsystems. At every growing active label s ∈ Q, also request χ basis coordinates. In the extension version choose these outside the old selected piece.
 
 Hypotheses (fidelity, aec.tex 5278–5330): the partitions are the fixed *witnessing global basis
@@ -78,6 +79,10 @@ theorem infra_14_2_subcubes (K : AbstractElementaryClass.{u}) [CategoricalUnboun
     (hreqY : #(Σ t, {x // x ∈ reqY t}) ≤ χ) :
     ∃ (UX UY : GeometricSystem K n L) (PUX : UX.IsPointed D) (PUY : UY.IsPointed D)
       (intoX : GeometricArrow K UX (X.repiece HX)) (intoY : GeometricArrow K UY (Y.repiece HY)),
+      (∀ s (hs : s ∈ L),
+        intoX.onVertex s '' UX.piece s hs = HX s hs ∩ Set.range (intoX.onVertex s) ∧
+        intoY.onVertex s '' UY.piece s hs = HY s hs ∩ Set.range (intoY.onVertex s)) ∧
+      (∀ t, Model.card (UX.vertex t) ≤ χ ∧ Model.card (UY.vertex t) ≤ χ) ∧
       (∀ t, (intoX.onVertex t).comp (PUX.copy t) = PX.copy t) ∧
       (∀ t, (intoY.onVertex t).comp (PUY.copy t) = PY.copy t) ∧
       (∀ t, Function.Injective (intoX.onVertex t)) ∧
@@ -382,8 +387,18 @@ theorem infra_14_2_subcubes (K : AbstractElementaryClass.{u}) [CategoricalUnboun
     mk_range_le.trans (by simpa [Model.card] using hUcard (Sum.inl t))
   have hcardY : ∀ t, #(Set.range (iY t)) ≤ χ := fun t =>
     mk_range_le.trans (by simpa [Model.card] using hUcard (Sum.inr t))
-  refine ⟨UX, UY, PUX, PUY, intoX, intoY, hptX, hptY, fun t => (intoX.onVertex t).injective,
+  refine ⟨UX, UY, PUX, PUY, intoX, intoY, ?_, ?_, hptX, hptY, fun t => (intoX.onVertex t).injective,
     fun t => (intoY.onVertex t).injective, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro s hs
+    refine ⟨(hpieceX s hs).trans ?_, (hpieceY s hs).trans ?_⟩
+    · erw [hrangeX s]
+    · erw [hrangeY s]
+  · intro t
+    have eX := Cardinal.mk_range_eq (intoX.onVertex t) (intoX.onVertex t).injective
+    have eY := Cardinal.mk_range_eq (intoY.onVertex t) (intoY.onVertex t).injective
+    have bX : #(Set.range (intoX.onVertex t)) ≤ χ := by erw [hrangeX t]; exact hcardX t
+    have bY : #(Set.range (intoY.onVertex t)) ≤ χ := by erw [hrangeY t]; exact hcardY t
+    exact ⟨by simpa [Model.card, eX] using bX, by simpa [Model.card, eY] using bY⟩
   · intro t x hx
     change x ∈ Set.range (intoX.onVertex t)
     erw [hrangeX t]

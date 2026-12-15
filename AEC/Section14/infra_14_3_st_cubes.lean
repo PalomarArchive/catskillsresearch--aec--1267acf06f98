@@ -1,6 +1,7 @@
 module
 
 public import AEC.Section14.LiftStage
+public import AEC.Section14.infra_14_2_subcubes
 
 /-!
 - result: Theorem 14.3 (Exact lifting at every larger cardinal)
@@ -59,7 +60,21 @@ theorem infra_14_3_st_cubes (K : AbstractElementaryClass.{u}) [CategoricalUnboun
       (∀ t, Model.card (C.UX.vertex t) ≤ χ ∧ Model.card (C.UY.vertex t) ≤ χ) ∧
       (∀ t x, x ∈ reqX t → x ∈ Set.range (C.intoX.onVertex t)) ∧
       (∀ t y, y ∈ reqY t → y ∈ Set.range (C.intoY.onVertex t)) := by
-  sorry
+  obtain ⟨UX, UY, PUX, PUY, intoX, intoY, hexact, hcards, hptX, hptY, -, -, hreqXc, hreqYc,
+      hretX, hretY, hpieces, hfaceR, -⟩ :=
+    infra_14_2_subcubes K D hD γ χ κ A X Y PX PY h hpt hassign htop hγ hls0 hγ0 hγΔ hγbasis hχ hχκ
+      hmax hreach hsmall HX HY hcard hspanX hspanY hbasX hbasY hface reqX reqY hreqX hreqY
+  refine ⟨{ UX := UX, UY := UY, PUX := PUX, PUY := PUY, intoX := intoX, intoY := intoY,
+            ptX := hptX, ptY := hptY,
+            pieceX := fun s hs => (hexact s hs).1, pieceY := fun s hs => (hexact s hs).2,
+            retainX := hretX, retainY := hretY,
+            retainPieceX := fun s hs hk => ((hpieces s hs).2.2.1 hk).1,
+            retainPieceY := fun s hs hk => ((hpieces s hs).2.2.1 hk).2,
+            face := hfaceR, rho := χ, rho_ge := hχ, rho_lt := hχκ,
+            growX := fun s hs hk => ((hpieces s hs).2.2.2 hk).1,
+            growY := fun s hs hk => ((hpieces s hs).2.2.2 hk).2,
+            smallX := fun t => (hcards t).1.trans_lt hχκ,
+            smallY := fun t => (hcards t).2.trans_lt hχκ }, rfl, hcards, hreqXc, hreqYc⟩
 
 end
 end AEC

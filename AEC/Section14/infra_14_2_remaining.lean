@@ -97,7 +97,7 @@ theorem infra_14_2_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbou
                 (∀ a ∈ freshY, ∀ b, oldY.onVertex s b ≠ a) := by
   obtain ⟨HX, HY, hcard, hspanX, hspanY, hbasX, hbasY, hface⟩ :=
     infra_14_2_partitions K D hD γ κ A X Y PX PY h hpt hassign htop hγ hls0 hmax hreach
-  obtain ⟨UX, UY, PUX, PUY, intoX, intoY, hU⟩ :=
+  obtain ⟨UX, UY, PUX, PUY, intoX, intoY, -, -, hU⟩ :=
     infra_14_2_subcubes K D hD γ χ κ A X Y PX PY h hpt hassign htop hγ hls0 hγ0 hγΔ hγbasis hχ hχκ hmax
       hreach hsmall HX HY hcard hspanX hspanY hbasX hbasY hface reqX reqY hreqX hreqY
   exact ⟨HX, HY, hcard, hspanX, hspanY, hbasX, hbasY, hface, UX, UY, PUX, PUY, intoX, intoY, hU⟩

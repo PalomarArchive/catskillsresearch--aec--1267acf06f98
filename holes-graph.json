@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T18:03:16Z",
+ "updated": "2026-12-15T18:05:50Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 12,
- "doneCount": 2000,
+ "sorryCount": 11,
+ "doneCount": 2001,
  "counts": {
   "open": 9,
-  "blocked": 3,
+  "blocked": 2,
   "provisional": 17,
-  "done": 2000,
+  "done": 2001,
   "idk": 0
  },
  "goalCounts": {
@@ -19,9 +19,9 @@
  },
  "subgoalCounts": {
   "open": 9,
-  "blocked": 3,
+  "blocked": 2,
   "provisional": 12,
-  "done": 1800,
+  "done": 1801,
   "idk": 0
  },
  "legend": {
@@ -55,7 +55,7 @@
   "blocked": {
    "T1": 0,
    "T2": 0,
-   "T3": 1,
+   "T3": 0,
    "T4": 2,
    "T5": 0
   },
@@ -22434,17 +22434,16 @@
    "file": "AEC/Section14/infra_14_3_st_cubes.lean",
    "detail": "For the initial stage, choose χ < κ bounding γ, the retained pieces, and the sizes of the requested initial enumeration segments. Apply Lemma 14.2 on both sides.",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 14.3 (Exact lifting at every larger cardinal): Apply Lemma 14.2 on both sides",
    "sectionTitle": "Section 14",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -22697,7 +22696,7 @@
    "file": "AEC/Section14/infra_14_3_st_initial.lean",
    "detail": "For the initial stage, choose χ < κ bounding γ, the retained pieces, and the sizes of the requested initial enumeration segments. Apply Lemma 14.2 on both sides. This gives systems with the same piece sizes and maximum below κ, whose proper-face maps are the restrictions of the given prescription. The induction hypothesis at that maximum supplies $ f_{0}. $",
    "path": "main",
-   "status": "blocked",
+   "status": "open",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 14.3 (Exact lifting at every larger cardinal): The induction hypothesis at that maximum supplies f_0",
@@ -22717,9 +22716,7 @@
     "infra_14_3_st_init_assign",
     "infra_14_3_st_restrict"
    ],
-   "blockers": [
-    "infra_14_3_st_cubes"
-   ],
+   "blockers": [],
    "column": 2,
    "difficulty": {
     "features": {
@@ -79171,7 +79168,6 @@
   }
  ],
  "frontier": [
-  "infra_14_3_st_cubes",
   "infra_14_3_st_ext_assign",
   "infra_14_3_st_final",
   "infra_14_3_st_glue",
