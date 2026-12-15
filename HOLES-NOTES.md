@@ -5919,3 +5919,12 @@ Open leaves (5 sorry: 3 open, 2 blocked), in paper order:
 * `infra_12_3_act_lower` proved from the new stub `infra_12_3_vertex_card` (REPAIR OF STUB DECOMPOSITION: at a uniform level above the Corollary 10.10 threshold every vertex has size µ, generalizing `infra_11_10_zero_card`; needed so the comparison can pass through the lower top, aec.tex 4694).
 * `infra_12_3_vertex_card` proved (Corollary 10.10 rank = size on the span `GeometricSystem.lower t` of the piece images below t, which has size µ; threshold max(lam, ℵ₀)). This closes `infra_12_3_act_lower`.
 * `infra_12_3_act_zero` proved from `infra_12_2_step_zero` (zero-axis Theorem 12.2 = pointed categoricity, aec.tex 4676): the strong top isomorphism compares the empty boundary lists.
+
+### Handoff (Dec 15, after bc8b634e)
+
+Done this session (from a2d16c53): Section 12 machinery as definitions fc725cae (`GeometricSystem.splitArrow` + `splitArrow_isStepOfShape` + `PrescribedBoundaryIso.splitLower/splitUpper` in SplitLastAxis.lean; `BranchTree` in BranchTree.lean; `TiledOrders.IsRationallyTiledAt/HasTopOnlyTile` in TopOnlyTile.lean); `infra_12_3_active` split 5b75566b/84e289b2 (assembly proved; new def `PrescribedBoundaryIso.JointDiagramAt`); `infra_12_3_act_lower` e126a924 (via new `infra_12_3_vertex_card`); `infra_12_3_vertex_card` 9692aed8; `infra_12_3_act_zero` bc8b634e.
+
+Open leaves (5 sorry: 3 open, 2 blocked), in paper order:
+* `infra_12_3_act_upper` (open, next): split per its file note (a)–(h). Reuse Claim 11.10's machinery for the scale and the count: `TreeScale` (Section11/Claim1110.lean, with an existence lemma below a strong limit right after it), `OrbitFamily`/`infra_11_10_orbit_bound` (`general_lemma_6_1_scheme`). The split arrow and the upper boundary prescription are `splitArrow` and `splitUpper`; pointedness of the layers is built inside `infra_11_5_split` (extract it as a def if a stub needs it). The tree data is `BranchTree` (C, R, b, incC/incR, copyF, testFace/test/test_same).
+* `infra_12_2_succ_active` (open): split after 12.3's upper case, along 4768–4786: boundary union h from Lemma 12.3 specialized to `ih` (level refinement), tiled presentations with a top-only tile (`HasTopOnlyTile`, Prop 11.6 `tsysPres`), invariant (15), forward step (Lemma 6.4 placement + Lemma 12.5 bound + Lemma 12.6 strip realization), backward step by symmetry, union along a countable alternating chain (cf(µ) = ℵ₀).
+* `infra_12_5_raw` (open), `infra_12_6_above`, `infra_14_3_step` (blocked): unchanged; split first, then fill.
