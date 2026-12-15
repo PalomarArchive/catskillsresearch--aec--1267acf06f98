@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T11:15:03Z",
+ "updated": "2026-12-15T11:16:28Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 6,
- "doneCount": 1878,
+ "sorryCount": 5,
+ "doneCount": 1879,
  "counts": {
-  "open": 4,
+  "open": 3,
   "blocked": 2,
   "provisional": 33,
-  "done": 1878,
+  "done": 1879,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 4,
+  "open": 3,
   "blocked": 2,
   "provisional": 24,
-  "done": 1682,
+  "done": 1683,
   "idk": 0
  },
  "legend": {
@@ -45,12 +45,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_3_act_lower",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_12_3_vertex_card",
+   "id": "infra_12_3_act_zero",
    "from": "open",
    "to": "done"
   }
@@ -58,7 +53,7 @@
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 1,
+   "T2": 0,
    "T3": 0,
    "T4": 1,
    "T5": 2
@@ -17367,17 +17362,16 @@
    "file": "AEC/Section12/infra_12_3_act_zero.lean",
    "detail": "aec.tex 4676 \"We prove the theorem by induction on the number of axes. At zero axes it is pointed categoricity.\"; 4680 \"We may assume the top label is active.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 12.3 (Joint boundary comparisons): zero axes: the boundary is empty, so the only boundary list is empty; its diagrams in the two tops agree by pointed categoricity",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -17426,8 +17420,7 @@
     "infra_12_3_act_zero"
    ],
    "blockers": [
-    "infra_12_3_act_upper",
-    "infra_12_3_act_zero"
+    "infra_12_3_act_upper"
    ],
    "difficulty": {
     "features": {
@@ -74370,7 +74363,6 @@
  "frontier": [
   "infra_12_2_succ_active",
   "infra_12_3_act_upper",
-  "infra_12_3_act_zero",
   "infra_12_5_raw"
  ],
  "columnCount": 2

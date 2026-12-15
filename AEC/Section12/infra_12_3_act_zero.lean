@@ -3,12 +3,14 @@ module
 public import AEC.Section12.ResultsSupport
 public import AEC.Section12.JointDiagram
 public import AEC.Section10.ResultsSupport
+public import AEC.Section12.infra_12_2_step_zero
 
 /-!
 - result: Lemma 12.3 (Joint boundary comparisons)
 - source: aec.tex:4676
 - step: zero axes: the boundary is empty, so the only boundary list is empty; its diagrams in the two tops agree by pointed categoricity.
 - excerpt: aec.tex 4676 "We prove the theorem by induction on the number of axes. At zero axes it is pointed categoricity."; 4680 "We may assume the top label is active."
+- note: proved (Dec 15) from the zero-axis case of Theorem 12.2 (`infra_12_2_step_zero`, pointed categoricity): the strong top isomorphism compares the (empty) boundary lists.
 - note: REPAIR OF STUB DECOMPOSITION (Dec 15): the zero-axis instance of `infra_12_3_active` (the paper's splitting needs a last axis k, aec.tex 4682; at zero axes Lemma 12.3 is the comparison of the empty list, i.e. of the two tops).
 -/
 @[expose] public section
@@ -32,7 +34,13 @@ theorem infra_12_3_act_zero (K : AbstractElementaryClass.{u}) [CategoricalUnboun
         ∀ {α : Type u} (occ : α → Σ s : {s : Finset (Fin 0) // s ≠ Finset.univ},
             (X.vertex s.1).carrier),
           #α < μ → h.JointDiagramAt SD occ := by
-  sorry
+  obtain ⟨T, hT, hlift⟩ := infra_12_2_step_zero K D hD hD0 hls0
+    (L := ({∅} : Set (Finset (Fin 0)))) Admissible.nil
+  refine ⟨T, hT.2.1, fun μ hμ X Y PX PY hX hY h hh α occ hα σ hσ hσinf hXc hYc => ?_⟩
+  obtain ⟨e, he, -, -, -⟩ := hlift μ hμ X Y PX PY hX hY h hh
+  have huniv : ∀ s : Finset (Fin 0), s = Finset.univ := fun s => Subsingleton.elim _ _
+  exact SD.of_strong hσ (X.inK _) (Y.inK _) hXc hYc _ _ (e Finset.univ).toEmbedding hσinf (he _)
+    (fun i => absurd (huniv _) (occ i).1.2)
 
 end
 end AEC
