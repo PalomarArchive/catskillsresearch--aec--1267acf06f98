@@ -2,12 +2,15 @@ module
 
 public import AEC.Section12.ResultsSupport
 public import AEC.Section10.ResultsSupport
+public import AEC.Section12.infra_12_3_inactive
+public import AEC.Section12.infra_12_3_active
 
 /-!
 - result: Lemma 12.3 (Joint boundary comparisons)
 - source: AEC/Section12/text.md:20
 - step: Assume exact geometric boundary lifting for all allowed shapes on fewer than n axes.
 - excerpt: Assume exact geometric boundary lifting for all allowed shapes on fewer than n axes. At a sufficiently closed uniform level, a prescribed boundary isomorphism between two n-axis systems preserves the bounded K-diagram of every occurrence-tagged boundary list, computed in the respective top models.
+- note: REPAIR OF STUB DECOMPOSITION (Dec 15): assembled by cases on the top label (aec.tex 4680 "If the top label is inactive ... We may assume the top label is active.") from `infra_12_3_inactive` and `infra_12_3_active`.
 -/
 
 @[expose] public section
@@ -39,31 +42,9 @@ theorem infra_12_3_above (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
             SD.same hσ (X.inK Finset.univ) (Y.inK Finset.univ) hX hY
               (fun i => X.le (Finset.subset_univ _) (occ i).2)
               (fun i => Y.le (Finset.subset_univ _) (h.onFace (occ i).1.1 (occ i).1.2 (occ i).2)) := by
-  /- Proof notes for a later attempt:
-     * Re-assessed (Dec 11): a massive project. The splitting-tree argument needs a formal notion
-       of an occurrence-tagged splitting tree over several faces, coherent lifts of the
-       prescribed boundary maps on overlapping subfaces (the hypothesis `ExactBoundaryLiftingAt`
-       only lifts one boundary at a time), and the orbit-bound contradiction at the level; none
-       of this is in the repo (Section 12 modules contain only placeholders). It is also one of
-       the three lemmas (12.3, 12.5, 12.6) whose global assembly depends on Theorem 12.2, so it
-       is best proved together with `infra_12_2_step` as a mutual induction package.
-     * The lower-dimensional `ExactBoundaryLiftingAt` hypotheses extend one
-       prescribed boundary at a time; they do not directly identify the joint
-       diagram of occurrences on incomparable faces.
-     * A differing diagram needs a bounded splitting-tree witness. At each
-       split, lift the prescribed maps on proper subfaces coherently, retain
-       the occurrence tags, and pass the distinguishing query to the top
-       models. The resulting number of distinct branches must contradict the
-       working-scheme orbit bound at a sufficiently closed level.
-     * The direct induction on faces does not close by applying
-       `ExactBoundaryLiftingAt` independently: those extensions need not agree
-       on overlapping subfaces, so the resulting top-model comparisons need
-       not preserve the joint diagram of `occ`.
-     * The generic overlap counterexample does not refute this strengthened
-       statement: its hypotheses do not supply the lower-dimensional exact
-       boundary lifts.
-  -/
-  sorry
+  by_cases htop : Finset.univ ∈ L
+  · exact infra_12_3_active K D hD hD0 hls0 SD hL htop
+  · exact infra_12_3_inactive K D hD hD0 hls0 SD hL htop
 
 end
 end AEC

@@ -8891,5 +8891,29 @@
   "score": 90,
   "tier": "T5",
   "tierName": "major"
+ },
+ "infra_12_3_inactive": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Inactive top: move occurrences to the largest active label u via Corollary 10.10 bijections; transport the diagram along h_u and the strong inclusions.",
+  "score": 55,
+  "tier": "T3",
+  "tierName": "medium"
+ },
+ "infra_12_3_active": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Active top: binary tree of branch worlds in G_L and orbit-count contradiction (aec.tex 4682-4760); needs new Section 12 machinery.",
+  "score": 95,
+  "tier": "T5",
+  "tierName": "major"
  }
 }

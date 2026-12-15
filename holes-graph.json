@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-15T09:59:31Z",
+ "updated": "2026-12-15T10:01:59Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 6,
+ "sorryCount": 7,
  "doneCount": 1865,
  "counts": {
-  "open": 4,
+  "open": 5,
   "blocked": 2,
-  "provisional": 34,
+  "provisional": 35,
   "done": 1865,
   "idk": 0
  },
@@ -18,9 +18,9 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 4,
+  "open": 5,
   "blocked": 2,
-  "provisional": 25,
+  "provisional": 26,
   "done": 1669,
   "idk": 0
  },
@@ -45,18 +45,18 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_10_3_swap_head",
+   "id": "infra_12_3_above",
    "from": "open",
-   "to": "done"
+   "to": "provisional"
   }
  ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 0,
-   "T4": 2,
-   "T5": 2
+   "T3": 1,
+   "T4": 1,
+   "T5": 3
   },
   "blocked": {
    "T1": 0,
@@ -17013,20 +17013,26 @@
    "label": "Lem 12.3 above a threshold",
    "section": 12,
    "file": "AEC/Section12/infra_12_3_above.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "Fewer-axis exact lifting makes a boundary isomorphism preserve bounded diagrams in the two tops.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Fewer-axis exact lifting makes a boundary isomorphism preserve bounded diagrams in the two tops.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lem 12.3 above a threshold",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_12_3_active",
+    "infra_12_3_inactive"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_12_3_active",
+    "infra_12_3_inactive"
+   ],
    "idk": false,
    "axioms": [
     "propext",
@@ -17048,6 +17054,44 @@
    },
    "column": 1,
    "startStep": "Formalize the occurrence-tagged boundary-list conclusion before attempting the return-tree argument."
+  },
+  {
+   "id": "infra_12_3_active",
+   "label": "Lemma 12.3 (Joint boundary comparisons): top label active: split off the last axis k, read both systems as steps of shape Q in G_L on a, and refute a failing comparison by the binary tree of branch worlds and the orbit bound of Lemma 6.1",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_3_active.lean",
+   "detail": "aec.tex 4680 \"We may assume the top label is active.\"; 4682 \"Write the axis set as a ∪ \\{k\\}, with k last and \\textbar a\\textbar{} = n - 1. Splitting off k writes the two systems as $X^{-} \\longrightarrow Y^{-}, X^{+} \\longrightarrow Y^{+}$ in the scheme $ G_{L}$ on a.\"; \"If joint comparison fails, choose bounded lists f from $ X^{-}$ and $ d^{-}$ from the proper vertices of $ Y^{-}$ witnessing failure\"; \"We construct a binary tree of branch worlds $ C_{η}$ in $ G_{L},$ for η ∈ ≤ϵ2, and a single increasing reference chain $ (R_{i}: i ≤$ ϵ)\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 12.3 (Joint boundary comparisons): top label active: split off the last axis k, read both systems as steps of shape Q in G_L on a, and refute a failing comparison by the binary tree of branch worlds and the orbit bound of Lemma 6.1",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Active top: binary tree of branch worlds in G_L and orbit-count contradiction (aec.tex 4682-4760); needs new Section 12 machinery.",
+    "score": 95,
+    "tier": "T5",
+    "tierName": "major"
+   },
+   "column": 1
   },
   {
    "id": "infra_12_3_assemble",
@@ -17094,6 +17138,44 @@
     "tierName": "medium"
    },
    "column": 60
+  },
+  {
+   "id": "infra_12_3_inactive",
+   "label": "Lemma 12.3 (Joint boundary comparisons): top label inactive: every vertex is the vertex at its largest active lower label, contained in the largest active label u, so the prescribed map at u gives all comparisons",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_3_inactive.lean",
+   "detail": "aec.tex 4680 \"If the top label is inactive, let u be the largest active label. It is a proper subset of the axis set, and the top vertex is $ X_{u}.$ Every vertex is the vertex at its largest active lower label, which is contained in u. Thus the map at u already gives all the comparisons in question.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 12.3 (Joint boundary comparisons): top label inactive: every vertex is the vertex at its largest active lower label, contained in the largest active label u, so the prescribed map at u gives all comparisons",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Inactive top: move occurrences to the largest active label u via Corollary 10.10 bijections; transport the diagram along h_u and the strong inclusions.",
+    "score": 55,
+    "tier": "T3",
+    "tierName": "medium"
+   },
+   "column": 1
   },
   {
    "id": "infra_12_3_remaining",
@@ -73655,6 +73737,16 @@
    "kind": "hard"
   },
   {
+   "from": "infra_12_3_active",
+   "to": "infra_12_3_above",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_3_inactive",
+   "to": "infra_12_3_above",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -73847,7 +73939,8 @@
  "frontier": [
   "infra_10_3_swap_tail",
   "infra_12_2_succ_active",
-  "infra_12_3_above",
+  "infra_12_3_active",
+  "infra_12_3_inactive",
   "infra_12_5_raw"
  ],
  "columnCount": 2
