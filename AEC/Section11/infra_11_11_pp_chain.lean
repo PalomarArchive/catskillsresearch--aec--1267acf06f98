@@ -36,7 +36,15 @@ theorem infra_11_11_pp_chain (K : AbstractElementaryClass.{u}) (S : SystemShape.
       (b : ∀ i, ((Gd.G Y).vertex (labs i)).carrier),
       JointlyFreshIndexed geo labs hlabs b →
       infra_11_11_ppChain K S W Gd X Y sf hsf k labs hlabs b := by
-  sorry
+  intro k
+  induction k with
+  | zero =>
+    intro labs hlabs b hfr
+    exact ⟨Y, sf, hsf, geo, hpt, hface, b, hfr, ⟨fun p => Fin.elim0 p.1⟩⟩
+  | succ k ih =>
+    intro labs hlabs b hfr
+    exact infra_11_11_pp_step K S W hpack Gd T hT hfree hlift μ hμ X Y sf hsf geo k labs hlabs b
+      hpt hface hfr (ih _ _ _ (hfr.comp Fin.castSucc (Fin.castSucc_injective k)))
 
 end
 end AEC
