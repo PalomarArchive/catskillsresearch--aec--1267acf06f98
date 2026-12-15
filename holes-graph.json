@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T06:24:33Z",
+ "updated": "2026-12-15T06:26:21Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 10,
- "doneCount": 1827,
+ "sorryCount": 9,
+ "doneCount": 1828,
  "counts": {
   "open": 5,
-  "blocked": 10,
+  "blocked": 9,
   "provisional": 41,
-  "done": 1827,
+  "done": 1828,
   "idk": 0
  },
  "goalCounts": {
@@ -19,9 +19,9 @@
  },
  "subgoalCounts": {
   "open": 5,
-  "blocked": 10,
+  "blocked": 9,
   "provisional": 28,
-  "done": 1635,
+  "done": 1636,
   "idk": 0
  },
  "legend": {
@@ -45,7 +45,12 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_11_fl_value_diag",
+   "id": "infra_11_11_fl_approx",
+   "from": "blocked",
+   "to": "open"
+  },
+  {
+   "id": "infra_11_11_fl_fresh_free",
    "from": "open",
    "to": "done"
   }
@@ -54,16 +59,16 @@
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 1,
+   "T3": 0,
    "T4": 3,
-   "T5": 1
+   "T5": 2
   },
   "blocked": {
    "T1": 0,
    "T2": 1,
    "T3": 1,
    "T4": 6,
-   "T5": 2
+   "T5": 1
   },
   "idk": {
    "T1": 0,
@@ -11729,7 +11734,7 @@
    "label": "Claim 11.11: comparison tuples from Lemma 6.9 approximations and the working package",
    "section": 11,
    "file": "AEC/Section11/infra_11_11_fl_approx.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "aec.tex 4454-4456: Lemma 6.9 approximations (infra_69s_exists_seq), majority, greedy choice of m entries, push along X → V, isomorphisms F_i fixing c. Assembly of nine stubs.",
    "path": "main",
@@ -11740,9 +11745,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_11_11_fl_fresh_free"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_11_11_fl_choose",
@@ -11761,7 +11764,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 2,
+   "column": 1,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -11897,7 +11900,7 @@
    "label": "Claim 11.11: a fresh coordinate is independent over cl(g[A] ∪ D_s)",
    "section": 11,
    "file": "AEC/Section11/infra_11_11_fl_fresh_free.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4454 'consequently independent modulo D_s(X)'; 4608.",
    "path": "main",
@@ -11910,7 +11913,6 @@
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -11964,7 +11966,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 3,
+   "column": 2,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -12327,7 +12329,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 4,
+   "column": 3,
    "startStep": "Translate failure of freshness into a rank bound and isolate the contradiction with the fresh singleton."
   },
   {
@@ -13418,7 +13420,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 5,
+   "column": 4,
    "startStep": "Extract the witnessing chain and isolate a stage where a_n and d have the required product over X.",
    "difficulty": {
     "features": {
@@ -13766,7 +13768,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 6
+   "column": 5
   },
   {
    "id": "infra_11_12_finite_chain",
@@ -14084,7 +14086,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 5
+   "column": 4
   },
   {
    "id": "infra_11_13_embed",
@@ -14130,7 +14132,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 6
+   "column": 5
   },
   {
    "id": "infra_11_13_enum_fresh",
@@ -15472,7 +15474,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 7,
+   "column": 6,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -15810,7 +15812,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 7,
+   "column": 6,
    "startStep": "State the boundary-diagram and inside-target extension substeps separately; start with the exact occurrence-tagged boundary invariant."
   },
   {
@@ -15851,7 +15853,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 7,
+   "column": 6,
    "startStep": "Formalize the occurrence-tagged boundary-list conclusion before attempting the return-tree argument."
   },
   {
@@ -16344,7 +16346,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 7,
+   "column": 6,
    "startStep": "Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound."
   },
   {
@@ -16467,7 +16469,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 8,
+   "column": 7,
    "startStep": "First prove a μ-sized convex strip can avoid the old tuple supports, then state realization over the outside layout."
   },
   {
@@ -17626,7 +17628,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 8
+   "column": 7
   },
   {
    "id": "infra_14_4_assemble",
@@ -18245,7 +18247,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 9
+   "column": 8
   },
   {
    "id": "infra_14_5_remaining",
@@ -72882,7 +72884,7 @@
   }
  ],
  "frontier": [
-  "infra_11_11_fl_fresh_free"
+  "infra_11_11_fl_approx"
  ],
- "columnCount": 9
+ "columnCount": 8
 }
