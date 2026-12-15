@@ -8639,5 +8639,29 @@
   "score": 35,
   "tier": "T3",
   "tierName": "moderate"
+ },
+ "infra_12_2_step_succ": {
+  "score": 118,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "The induction must turn unbounded proper-shape lifting levels into one uniform threshold, preserve occurrence-tagged boundary diagrams, and extend partial matches inside the target while commuting every face inclusion. The global 12.3/12.5/12.6 routes are circular. Re-assessed Dec 11: a massive project. It is the induction step for Theorem 12.2 and needs the occurrence-tagged boundary comparison (Lemma 12.3, `infra_12_3_above`) and testing on tiled orders (`in Hardness incremented by 10.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
+ },
+ "infra_12_2_step_zero": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Zero-axis case: no proper boundary; the exact lift is the pointed root isomorphism of infra_11_9_sc_root_iso, transported to the single face.",
+  "score": 20,
+  "tier": "T2",
+  "tierName": "easy"
  }
 }

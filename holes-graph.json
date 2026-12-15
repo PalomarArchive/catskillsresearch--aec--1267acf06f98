@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-15T08:50:09Z",
+ "updated": "2026-12-15T08:52:06Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 6,
+ "sorryCount": 7,
  "doneCount": 1850,
  "counts": {
-  "open": 3,
+  "open": 4,
   "blocked": 3,
-  "provisional": 28,
+  "provisional": 29,
   "done": 1850,
   "idk": 0
  },
@@ -18,9 +18,9 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 3,
+  "open": 4,
   "blocked": 3,
-  "provisional": 19,
+  "provisional": 20,
   "done": 1654,
   "idk": 0
  },
@@ -43,11 +43,17 @@
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed.",
   "Open tasks require a manually reviewed startStep and satisfied hard predecessors; difficulty scores only help choose among open tasks."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_12_2_step",
+   "from": "open",
+   "to": "provisional"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 0,
+   "T2": 1,
    "T3": 0,
    "T4": 3,
    "T5": 0
@@ -16227,20 +16233,26 @@
    "label": "Thm 12.2 one shape",
    "section": 12,
    "file": "AEC/Section12/infra_12_2_step.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "Exact lifting on fewer axes gives exact lifting for one shape above a threshold.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Exact lifting on fewer axes gives exact lifting for one shape above a threshold.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Thm 12.2 one shape",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_12_2_step_succ",
+    "infra_12_2_step_zero"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_12_2_step_succ",
+    "infra_12_2_step_zero"
+   ],
    "idk": false,
    "axioms": [
     "propext",
@@ -16262,6 +16274,82 @@
    },
    "column": 1,
    "startStep": "State the boundary-diagram and inside-target extension substeps separately; start with the exact occurrence-tagged boundary invariant."
+  },
+  {
+   "id": "infra_12_2_step_succ",
+   "label": "Theorem 12.2 (Exact geometric boundary lifting): The induction at a positive number of axes has two parts: preserving the joint diagrams of the entire boundary, and realizing successive extensions of a partial match inside the given target",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_2_step_succ.lean",
+   "detail": "aec.tex 4676 \"The induction at a positive number of axes has two parts: preserving the joint diagrams of the entire boundary, and realizing successive extensions of a partial match inside the given target. The first part supplies, among other things, the missing compatibility on actual intersections.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 12.2 (Exact geometric boundary lifting): The induction at a positive number of axes has two parts: preserving the joint diagrams of the entire boundary, and realizing successive extensions of a partial match inside the given target",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "score": 118,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "The induction must turn unbounded proper-shape lifting levels into one uniform threshold, preserve occurrence-tagged boundary diagrams, and extend partial matches inside the target while commuting every face inclusion. The global 12.3/12.5/12.6 routes are circular. Re-assessed Dec 11: a massive project. It is the induction step for Theorem 12.2 and needs the occurrence-tagged boundary comparison (Lemma 12.3, `infra_12_3_above`) and testing on tiled orders (`in Hardness incremented by 10.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_12_2_step_zero",
+   "label": "Theorem 12.2 (Exact geometric boundary lifting): At zero axes it is pointed categoricity",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_2_step_zero.lean",
+   "detail": "aec.tex 4676 \"We prove the theorem by induction on the number of axes. At zero axes it is pointed categoricity.\"; 3657 \"For n = 0 the boundary is empty.\"; 4420 \"On no axes, the first assertion is exactly the assertion that a prescribed isomorphism of the root models is an isomorphism of the systems.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 12.2 (Exact geometric boundary lifting): At zero axes it is pointed categoricity",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Zero-axis case: no proper boundary; the exact lift is the pointed root isomorphism of infra_11_9_sc_root_iso, transported to the single face.",
+    "score": 20,
+    "tier": "T2",
+    "tierName": "easy"
+   },
+   "column": 1
   },
   {
    "id": "infra_12_3_above",
@@ -72707,6 +72795,16 @@
    "kind": "hard"
   },
   {
+   "from": "infra_12_2_step_succ",
+   "to": "infra_12_2_step",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_2_step_zero",
+   "to": "infra_12_2_step",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -72897,7 +72995,8 @@
   }
  ],
  "frontier": [
-  "infra_12_2_step",
+  "infra_12_2_step_succ",
+  "infra_12_2_step_zero",
   "infra_12_3_above",
   "infra_12_5_raw"
  ],

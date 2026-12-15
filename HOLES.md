@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-15T08:50:09Z\
-**`sorry` tokens in `AEC/`:** 6 · 3 open · 3 blocked · 0 idk · 1850 done + 28 provisional · 1884 nodes.
+**Updated:** 2026-12-15T08:52:06Z\
+**`sorry` tokens in `AEC/`:** 7 · 4 open · 3 blocked · 0 idk · 1850 done + 29 provisional · 1886 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,13 +16,16 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-_None._
+| Id | Was | Now |
+|---|---|---|
+| `infra_12_2_step` | open | provisional |
 
 ## Open now
 
 | Node | Kind | Label | File | Start here | Blocked by |
 |---|---|---|---|---|---|
-| `infra_12_2_step` | infra | Thm 12.2 one shape | `AEC/Section12/infra_12_2_step.lean` | State the boundary-diagram and inside-target extension substeps separately; start with the exact occurrence-tagged boundary invariant. |  |
+| `infra_12_2_step_succ` | infra | Theorem 12.2 (Exact geometric boundary lifting): The induction at a positive number of axes has two parts: preserving the joint diagrams of the entire boundary, and realizing successive extensions of a partial match inside the given target | `AEC/Section12/infra_12_2_step_succ.lean` |  |  |
+| `infra_12_2_step_zero` | infra | Theorem 12.2 (Exact geometric boundary lifting): At zero axes it is pointed categoricity | `AEC/Section12/infra_12_2_step_zero.lean` |  |  |
 | `infra_12_3_above` | infra | Lem 12.3 above a threshold | `AEC/Section12/infra_12_3_above.lean` | Formalize the occurrence-tagged boundary-list conclusion before attempting the return-tree argument. |  |
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` | Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound. |  |
 
@@ -2129,7 +2132,9 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 |---|---|---|---|---|
 | provisional | `infra_12_2_assemble` | infra | theorem_12_2 assemble | `infra_12_2_remaining` |
 | provisional | `infra_12_2_remaining` | infra | infra_12_2_remaining: remaining hole upstream of infra_12_2_assemble | `infra_12_2_step` |
-| open | `infra_12_2_step` | infra | Thm 12.2 one shape |  |
+| provisional | `infra_12_2_step` | infra | Thm 12.2 one shape | `infra_12_2_step_succ`, `infra_12_2_step_zero` |
+| open | `infra_12_2_step_succ` | infra | Theorem 12.2 (Exact geometric boundary lifting): The induction at a positive number of axes has two parts: preserving the joint diagrams of the entire boundary, and realizing successive extensions of a partial match inside the given target |  |
+| open | `infra_12_2_step_zero` | infra | Theorem 12.2 (Exact geometric boundary lifting): At zero axes it is pointed categoricity |  |
 | open | `infra_12_3_above` | infra | Lem 12.3 above a threshold |  |
 | provisional | `infra_12_3_assemble` | infra | lemma_12_3 assemble | `infra_12_3_remaining`, `theorem_12_2` |
 | provisional | `infra_12_3_remaining` | infra | infra_12_3_remaining: remaining hole upstream of infra_12_3_assemble | `infra_12_3_above` |
