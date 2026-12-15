@@ -1178,7 +1178,6 @@
   ],
   "infra_11_10_tb_transport": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7596,7 +7595,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T04:02:38Z",
+ "generated": "2026-12-15T04:09:59Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",
