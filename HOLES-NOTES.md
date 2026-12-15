@@ -5542,3 +5542,24 @@ REPAIR OF STUB DECOMPOSITION: the stub now takes `hls0 : ls K ≤ D.lam0` (a hyp
 ### infra_11_10_tb_leaf_rich proved (Dec 14)
 
 aec.tex 4496: "At every leaf make a further rich extension by Proposition 11.6, so that the root has complementary rank µ over the original X_∅." `hrich` gives a rich extension of the end stage, `Gb.realize` makes it an object, and `arrow_exists` gives the scheme arrow. The complementary pieces over X are the old ones carried forward plus the new complementary pieces (`infra_11_10_tb_fresh_stack`). The root rank is µ: it contains the new root complement (rank µ) and lies in the root piece (size µ). The diagrams of every level move along the permitted arrow (`diagram_preserved`, `infra_11_11_occ_map`).
+
+
+### Handoff (Dec 14, after d5c6b621)
+
+Commits this session (all on origin/main):
+- `2ca4da0e`: split of `infra_11_10_tb_build` (INTERPRETATION: per-branch construction; REPAIR OF STUB DECOMPOSITION: stage definitions in `infra_11_10_tb_stage.lean`, eleven stubs, `tb_build` is now the assembly of `tb_branch` and `tb_leaf_rich`). The 30 placeholder goals `infra_11_{7,9,10,11,12,13}_{setup,...,closure} : True := trivial` were deleted, along with their board nodes. The pending board refresh from e0a02f6a went into this commit.
+- `2f43d41f`: `infra_11_10_tb_return_iso` (and `infra_11_10_tb_fresh_stack`, in the same commit).
+- `513b9783`: `infra_11_10_tb_le_refl`. `1eff2291`: `infra_11_10_tb_le_trans`. `155f7dcf`: `infra_11_10_tb_base` (REPAIR OF STUB DECOMPOSITION: adds `hls0`, a hypothesis of tb_build). `d5c6b621`: `infra_11_10_tb_leaf_rich`.
+
+Board: sorryCount 16, done 1784, open 8, blocked 15, provisional 45. Frontier: `infra_11_10_tb_exchange`.
+
+Open Claim 11.10 tree stubs and the plan for each:
+- `infra_11_10_tb_exchange` (frontier): show each `g(R_s) ∪ extra_s` is a relative basis of Y at s, then `infra_11_4_assemble` (Lemma114Replace). Work in `(PY.mat hD hls0 hY s).contract (piecesStrictBelow Q s)` with Q the named pieces of Y (`indepOver_iff_strict`, `relativeSpan_eq_closure`, `inP_eq_closure` in `infra_11_4_criterion_fwd.lean` / `infra_11_4_lower_span.lean`). R_s and the named piece of X at s are both relative bases of X at s (`infra_11_4_piece_relbasis`), so their images have the same closure in the contraction (`f.mat_comap`). Then `Matroid.contract_closure_eq` gives (N／g(R_s)).Indep extra_s, and `Indep.contract_indep_iff` gives independence of the union; the span is the same closure. LargeVertices of a pointed system: `D.lam0 ≤ card` via `(P.copy t).injective` and `D.card_eq` (as in `infra_11_10_li_root`).
+- `infra_11_10_tb_transport`: the return isomorphism d : V → X (`tb_return_iso`), then h = d ; w.sf c (`W.comp`, permitted). The face of h is a PointedSystemMap q = (w.g c) ∘ d' (`Gb.permitted_iff`). Take R = d'(pieces of V) (a witnessing partition of X: `GLObjectCode.imageWitness`) and repiece G (Y c) by `tb_exchange` (`GeometricSystem.repiece`, `infra_11_12_repiecePointed`). Then realize (`Gb.realize`), as `infra_11_12_cu_realize` does. The diagram clause is `diagram_refl` in Y c transported along the realizing isomorphism, since h(sf(f j)) = (w.sf c)(f j).
+- `infra_11_10_tb_succ`: if η ∈ a.done use `tb_le_refl`. Otherwise use `tb_transport` with c = b η and `tb_fresh_stack`. The new marks are `fun p => if p.1 = η then m' p.2 else kg (a.m p)`, with no cast since the type depends only on p.2. Old diagrams move along the permitted child arrow exactly as in the proof of `tb_leaf_rich`.
+- `infra_11_10_tb_limit`: copy `infra_11_12_bd_limit`. The chain maps are the given coherent `kg`, so no common upper bound is needed. Use `infra_11_5_union_system` (needs D.lam0 ≤ μ: μ is a vertex size via uniformity and copies, or record if not derivable) and `Gb.realize`. Marks and diagrams come from any stage where the level was passed, and are well defined by coherence and `TbLe`'s marks clause.
+- `infra_11_10_tb_branch`: a coherent-chain recursion over `WithTop J`. `infra_78_coherent_chain_engine` (AEC/Section7/ChainEngine.lean) needs exact function equalities of non-dependent maps, which fails off-domain when stages share objects. So copy-modify it with on-domain equality, or carry the coherent geometric arrows in a custom well-founded recursion. Successor at β ⋖ k adds level β via `tb_succ`; limits use `tb_limit`; the root is `tb_base` (now takes `hls0`). Pass `hls0` to `tb_base`.
+
+Nodes with their own sorry outside the tree (from `grep`): 11.9 `infra_11_9_second`; 11.11 `infra_11_11_product_pos`, `infra_11_11_free_lift`; 11.12 `infra_11_12_fb_product`, `infra_11_12_fh_image`; Section 12 `infra_12_2_step`, `infra_12_3_above`, `infra_12_5_raw`, `infra_12_6_above`; Section 14 `infra_14_3_step`, `infra_14_5_point`. Provisional nodes need no work and turn done when their dependencies are proved.
+
+Next leaf: `infra_11_10_tb_exchange`.
