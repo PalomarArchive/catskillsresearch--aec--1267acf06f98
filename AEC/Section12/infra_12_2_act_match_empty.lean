@@ -3,6 +3,7 @@ module
 public import AEC.Section12.BoundaryMatch
 public import AEC.Section10.ResultsSupport
 public import AEC.Section11.infra_11_9_sc_root_iso
+public import AEC.Section12.infra_12_3_remaining
 
 /-!
 - result: Theorem 12.2 (Exact geometric boundary lifting)
@@ -33,7 +34,12 @@ theorem infra_12_2_act_match_empty (K : AbstractElementaryClass.{u}) [Categorica
         X.UniformAt μ → Y.UniformAt μ →
         ∀ h : PrescribedBoundaryIso K X Y, h.IsPointed PX PY →
         BoundaryMatch SD h μ (PEmpty.elim : PEmpty.{u + 1} → _) PEmpty.elim := by
-  sorry
+  obtain ⟨T, hT, hT3⟩ := infra_12_3_remaining K D hD hD0 hls0 SD hL
+  refine ⟨T, hT, fun μ hμ hfew X Y PX PY hXu hYu h hP => ?_⟩
+  intro γ occ hlt σ hσ hσinf hX hY
+  have H := hT3 μ hμ hfew X Y PX PY hXu hYu h hP (α := PEmpty.{u + 1} ⊕ γ)
+    (Sum.elim PEmpty.elim occ) hlt σ hσ hσinf hX hY
+  convert H using 2 <;> rename_i i <;> rcases i with i | i <;> first | exact i.elim | rfl
 
 end
 end AEC

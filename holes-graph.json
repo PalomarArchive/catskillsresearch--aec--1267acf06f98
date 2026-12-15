@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T14:23:22Z",
+ "updated": "2026-12-15T14:25:13Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 10,
- "doneCount": 1925,
+ "sorryCount": 9,
+ "doneCount": 1926,
  "counts": {
-  "open": 7,
+  "open": 6,
   "blocked": 3,
   "provisional": 31,
-  "done": 1925,
+  "done": 1926,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 7,
+  "open": 6,
   "blocked": 3,
   "provisional": 22,
-  "done": 1729,
+  "done": 1730,
   "idk": 0
  },
  "legend": {
@@ -45,7 +45,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_2_act_fewer",
+   "id": "infra_12_2_act_match_empty",
    "from": "open",
    "to": "done"
   }
@@ -53,7 +53,7 @@
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 3,
+   "T2": 2,
    "T3": 2,
    "T4": 1,
    "T5": 1
@@ -17098,17 +17098,16 @@
    "file": "AEC/Section12/infra_12_2_act_match_empty.lean",
    "detail": "aec.tex 4776 \"It includes the equality comparisons needed for a partial injection, and initially holds with the empty tuple by Lemma 12.3.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 12.2 (Exact geometric boundary lifting): (d) the invariant (15) holds for the empty match, by Lemma 12.3",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -17498,7 +17497,6 @@
     "infra_12_2_act_card",
     "infra_12_2_act_chain",
     "infra_12_2_act_forward",
-    "infra_12_2_act_match_empty",
     "infra_12_2_act_unionmap"
    ],
    "difficulty": {
