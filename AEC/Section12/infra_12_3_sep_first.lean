@@ -35,7 +35,16 @@ theorem infra_12_3_sep_first {ϵ : Ordinal.{u}} (η1 η2 : Set.Iio ϵ → Bool) 
     ∃ (i : Ordinal.{u}) (hi : Order.succ i ≤ ϵ),
       branchRestrict ((Order.le_succ i).trans hi) η1 = branchRestrict ((Order.le_succ i).trans hi) η2 ∧
       η1 ⟨i, (Order.lt_succ i).trans_le hi⟩ ≠ η2 ⟨i, (Order.lt_succ i).trans_le hi⟩ := by
-  sorry
+  have hex : {x : Set.Iio ϵ | η1 x ≠ η2 x}.Nonempty := by
+    by_contra hc
+    exact h (funext fun x => by
+      by_contra hx
+      exact hc ⟨x, hx⟩)
+  obtain ⟨x, hxs, hm⟩ := WellFounded.has_min wellFounded_lt _ hex
+  refine ⟨x.1, Order.succ_le_of_lt x.2, ?_, hxs⟩
+  funext y
+  by_contra hne
+  exact hm ⟨y.1, _⟩ hne y.2
 
 end
 end AEC

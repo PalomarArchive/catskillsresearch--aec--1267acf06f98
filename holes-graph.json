@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T12:55:43Z",
+ "updated": "2026-12-15T12:56:56Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 10,
- "doneCount": 1900,
+ "sorryCount": 9,
+ "doneCount": 1901,
  "counts": {
-  "open": 8,
+  "open": 7,
   "blocked": 2,
   "provisional": 35,
-  "done": 1900,
+  "done": 1901,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 8,
+  "open": 7,
   "blocked": 2,
   "provisional": 26,
-  "done": 1704,
+  "done": 1705,
   "idk": 0
  },
  "legend": {
@@ -45,7 +45,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_3_sep_count",
+   "id": "infra_12_3_sep_first",
    "from": "open",
    "to": "done"
   }
@@ -53,7 +53,7 @@
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 2,
+   "T2": 1,
    "T3": 2,
    "T4": 2,
    "T5": 2
@@ -18146,17 +18146,16 @@
    "file": "AEC/Section12/infra_12_3_sep_first.lean",
    "detail": "aec.tex 4718 \"At a leaf, apply the induction hypothesis once more ... Obtain a full isomorphism j_η: C_η ≃ R_ϵ. Let A be the list of all reference images of the splitting tests. Its length is at most χ, since there were at most χ splitting nodes and each test had length at most σ.\"; 4720 \"For two different leaves, use their first splitting node. The associated test has the same image in A on both branches, whereas its comparison with the images of f is opposite. Arrow preservation of diagrams carries this distinction to the leaves, and j_η preserves it in R_ϵ. Consequently the 2^ϵ lists j_η(f_η) lie in different orbits over A.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 12.3 (Joint boundary comparisons): (g3) the first splitting node of two different leaves: a stage i with succ i ≤ ϵ below which the two leaves agree and at which they differ",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -18591,7 +18590,6 @@
    ],
    "blockers": [
     "infra_12_3_sep_bridge",
-    "infra_12_3_sep_first",
     "infra_12_3_sep_node_arrow",
     "infra_12_3_sep_params",
     "infra_12_3_sep_transfer"
@@ -75578,7 +75576,6 @@
  "frontier": [
   "infra_12_2_succ_active",
   "infra_12_3_sep_bridge",
-  "infra_12_3_sep_first",
   "infra_12_3_sep_node_arrow",
   "infra_12_3_sep_params",
   "infra_12_3_sep_transfer",
