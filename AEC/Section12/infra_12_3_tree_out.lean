@@ -26,7 +26,32 @@ theorem infra_12_3_tree_out {K : AbstractElementaryClass.{u}} {D : MinimalData K
     {f : α → (X.vertex Finset.univ).carrier} {ϵ : Ordinal.{u}}
     (T : StrictTree K D SD L Q μ (Order.succ ϵ) β X PX f) :
     ∃ Tr : BranchTree K D L Q μ ϵ β X f, Tr.Splits SD := by
-  sorry
+  have s : ∀ {i : Ordinal.{u}}, i ≤ ϵ → i < Order.succ ϵ := fun h => Order.lt_succ_of_le h
+  refine ⟨{ C := fun i hi η => T.C i (s hi) η
+            R := fun i hi => T.R i (s hi)
+            PC := fun i hi η => T.PC i (s hi) η
+            PR := fun i hi => T.PR i (s hi)
+            C_uniform := fun i hi η => T.C_uniform i (s hi) η
+            R_uniform := fun i hi => T.R_uniform i (s hi)
+            incC := fun hij hj η => T.incC hij (s hj) η
+            incR := fun hij hj => T.incR hij (s hj)
+            incC_pointed := fun hij hj η => T.incC_pointed hij (s hj) η
+            incR_pointed := fun hij hj => T.incR_pointed hij (s hj)
+            R_step := fun i hi => T.R_step i (s hi)
+            copyF := fun i hi η => T.copyF i (s hi) η
+            copyF_inc := fun hij hj η => T.copyF_inc hij (s hj) η
+            b := fun i hi η => T.b i (s hi) η
+            b_pointed := fun i hi η => T.b_pointed i (s hi) η
+            b_comm := fun hij hj η => T.b_comm hij (s hj) η
+            testFace := fun i hi => T.testFace i (s hi)
+            test := fun i hi => T.test i (s hi)
+            test_same := fun i hi => T.test_same i (s hi)
+            C_root := T.C_root (s (branchRoot_le ϵ))
+            R_root := T.R_root (s (branchRoot_le ϵ))
+            copyF_root := T.copyF_root (s (branchRoot_le ϵ))
+            b_root := T.b_root (s (branchRoot_le ϵ)) }, ?_⟩
+  intro i hi η
+  exact T.splits i (s hi) η
 
 end
 end AEC

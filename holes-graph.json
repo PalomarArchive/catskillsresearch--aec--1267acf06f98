@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T13:17:44Z",
+ "updated": "2026-12-15T13:19:15Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 11,
- "doneCount": 1906,
+ "sorryCount": 10,
+ "doneCount": 1907,
  "counts": {
-  "open": 8,
+  "open": 7,
   "blocked": 3,
   "provisional": 35,
-  "done": 1906,
+  "done": 1907,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 8,
+  "open": 7,
   "blocked": 3,
   "provisional": 26,
-  "done": 1710,
+  "done": 1711,
   "idk": 0
  },
  "legend": {
@@ -45,19 +45,14 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_3_up_tree",
+   "id": "infra_12_3_tree_out",
    "from": "open",
-   "to": "provisional"
-  },
-  {
-   "id": "infra_12_3_tree_zorn",
-   "from": "open",
-   "to": "blocked"
+   "to": "done"
   }
  ],
  "difficultyCounts": {
   "open": {
-   "T1": 1,
+   "T1": 0,
    "T2": 1,
    "T3": 2,
    "T4": 3,
@@ -18373,17 +18368,16 @@
    "file": "AEC/Section12/infra_12_3_tree_out.lean",
    "detail": "aec.tex 4698 \"We construct a binary tree of branch worlds C_η in G_L, for η ∈ ≤ϵ2, and a single increasing reference chain (R_i: i ≤ ϵ) in that scheme.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 12.3 (Joint boundary comparisons): (t4) a stage of strict height succ ϵ (levels i < succ ϵ, i.e. i ≤ ϵ) is a BranchTree of height ϵ with the splitting property: reindex the bounds along Order.lt_succ_iff",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -18523,7 +18517,7 @@
    "label": "Lemma 12.3 (Joint boundary comparisons): (t3) the recursion: a stage of strict height succ ϵ exists, by Zorn's lemma on stages of strict heights in [1, succ ϵ] ordered by agreement (chains: unions; a maximal stage of height ℓ ≤ ϵ would extend by a successor or limit top level)",
    "section": 12,
    "file": "AEC/Section12/infra_12_3_tree_zorn.lean",
-   "detail": "TRANSITIVE-BLOCKED on infra_12_3_tree_extend, infra_12_3_tree_limit, infra_12_3_tree_root, infra_12_3_tree_succ, infra_12_3_tree_union. aec.tex 4706 \"Suppose the objects at level i have been constructed.\"; 4716 \"Thus the invariant persists.\"",
+   "detail": "aec.tex 4706 \"Suppose the objects at level i have been constructed.\"; 4716 \"Thus the invariant persists.\"",
    "path": "main",
    "status": "blocked",
    "kind": "infra",
@@ -18907,7 +18901,6 @@
     "infra_12_3_tree_zorn"
    ],
    "blockers": [
-    "infra_12_3_tree_out",
     "infra_12_3_tree_zorn"
    ],
    "difficulty": {

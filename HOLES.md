@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-15T13:17:44Z\
-**`sorry` tokens in `AEC/`:** 11 · 8 open · 3 blocked · 0 idk · 1906 done + 35 provisional · 1952 nodes.
+**Updated:** 2026-12-15T13:19:15Z\
+**`sorry` tokens in `AEC/`:** 10 · 7 open · 3 blocked · 0 idk · 1907 done + 35 provisional · 1952 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,8 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_12_3_up_tree` | open | provisional |
-| `infra_12_3_tree_zorn` | open | blocked |
+| `infra_12_3_tree_out` | open | done |
 
 ## Open now
 
@@ -28,7 +27,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_12_2_succ_active` | infra | Theorem 12.2 (Exact geometric boundary lifting): Suppose the top is active and exact lifting is available on fewer axes: boundary union, tiled presentations, alternating forth and back matches, union | `AEC/Section12/infra_12_2_succ_active.lean` |  |  |
 | `infra_12_3_tree_extend` | infra | Lemma 12.3 (Joint boundary comparisons): (t3b) adding a top level: a stage of strict height ℓ > 0 together with the data of a new top level ℓ extends to a stage of strict height succ ℓ restricting to it | `AEC/Section12/infra_12_3_tree_extend.lean` |  |  |
 | `infra_12_3_tree_limit` | infra | Lemma 12.3 (Joint boundary comparisons): (t2) a limit level ℓ (ℓ.card < µ) over a stage of strict height ℓ: unions along each branch and in the reference chain (the chain-union property over Iio ℓ), with the union of the boundary maps (well defined by commutation and injectivity, onto by the cover clause); no reference step or test is needed at a limit | `AEC/Section12/infra_12_3_tree_limit.lean` |  |  |
-| `infra_12_3_tree_out` | infra | Lemma 12.3 (Joint boundary comparisons): (t4) a stage of strict height succ ϵ (levels i < succ ϵ, i.e. i ≤ ϵ) is a BranchTree of height ϵ with the splitting property: reindex the bounds along Order.lt_succ_iff | `AEC/Section12/infra_12_3_tree_out.lean` |  |  |
 | `infra_12_3_tree_root` | infra | Lemma 12.3 (Joint boundary comparisons): (t3a) the root stage of strict height 1: C_∅ = R_0 = X⁻ with the copy f and the identity boundary map | `AEC/Section12/infra_12_3_tree_root.lean` |  |  |
 | `infra_12_3_tree_succ` | infra | Lemma 12.3 (Joint boundary comparisons): (t1) the successor level i+1 over a stage of strict height i+1: the reference step R_i → R_{i+1} is the minus child of the return transport over R_i (arrow from X⁻ = R_0); the two children of each C_η are the return transport over C_η (arrow from C_∅ = X⁻); their boundary maps onto ∂R_{i+1} come from the plus-child boundary extension; the upper test and the opposite comparisons are those of the children | `AEC/Section12/infra_12_3_tree_succ.lean` |  |  |
 | `infra_12_3_tree_union` | infra | Lemma 12.3 (Joint boundary comparisons): (t3c) a nonempty chain of stages (ordered by agreement), of bounded heights, has an upper bound: the stage of strict height the supremum of the heights whose level i is that of any member of height > i | `AEC/Section12/infra_12_3_tree_union.lean` |  |  |
@@ -2192,7 +2190,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_12_3_sep_transfer` | infra | Lemma 12.3 (Joint boundary comparisons): (g4) arrow preservation of diagrams: a difference of stable diagrams of two lists is carried by strong embeddings of their models into one model ("Arrow preservation of diagrams carries this distinction to the leaves, and j_η preserves it") |  |
 | open | `infra_12_3_tree_extend` | infra | Lemma 12.3 (Joint boundary comparisons): (t3b) adding a top level: a stage of strict height ℓ > 0 together with the data of a new top level ℓ extends to a stage of strict height succ ℓ restricting to it |  |
 | open | `infra_12_3_tree_limit` | infra | Lemma 12.3 (Joint boundary comparisons): (t2) a limit level ℓ (ℓ.card < µ) over a stage of strict height ℓ: unions along each branch and in the reference chain (the chain-union property over Iio ℓ), with the union of the boundary maps (well defined by commutation and injectivity, onto by the cover clause); no reference step or test is needed at a limit |  |
-| open | `infra_12_3_tree_out` | infra | Lemma 12.3 (Joint boundary comparisons): (t4) a stage of strict height succ ϵ (levels i < succ ϵ, i.e. i ≤ ϵ) is a BranchTree of height ϵ with the splitting property: reindex the bounds along Order.lt_succ_iff |  |
+| done | `infra_12_3_tree_out` | infra | Lemma 12.3 (Joint boundary comparisons): (t4) a stage of strict height succ ϵ (levels i < succ ϵ, i.e. i ≤ ϵ) is a BranchTree of height ϵ with the splitting property: reindex the bounds along Order.lt_succ_iff |  |
 | open | `infra_12_3_tree_root` | infra | Lemma 12.3 (Joint boundary comparisons): (t3a) the root stage of strict height 1: C_∅ = R_0 = X⁻ with the copy f and the identity boundary map |  |
 | open | `infra_12_3_tree_succ` | infra | Lemma 12.3 (Joint boundary comparisons): (t1) the successor level i+1 over a stage of strict height i+1: the reference step R_i → R_{i+1} is the minus child of the return transport over R_i (arrow from X⁻ = R_0); the two children of each C_η are the return transport over C_η (arrow from C_∅ = X⁻); their boundary maps onto ∂R_{i+1} come from the plus-child boundary extension; the upper test and the opposite comparisons are those of the children |  |
 | open | `infra_12_3_tree_union` | infra | Lemma 12.3 (Joint boundary comparisons): (t3c) a nonempty chain of stages (ordered by agreement), of bounded heights, has an upper bound: the stage of strict height the supremum of the heights whose level i is that of any member of height > i |  |
@@ -2205,7 +2203,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_12_3_up_return` | infra | Lemma 12.3 (Joint boundary comparisons): (c) successor stage: over a branch world C receiving an arrow from X⁻ (taking f to f_η), a return isomorphism X⁻ ≃ C taking f to f_η, and the minus and plus extensions transported along it: children of C with opposite comparisons to f_η and the given identification of their proper upper vertices |  |
 | done | `infra_12_3_up_scale` | infra | Lemma 12.3 (Joint boundary comparisons): (a) levels and scale: the working scheme G_L on a (categoricity by Theorem 11.9, working package by Proposition 11.7) with its presentation, at strong-limit levels; for every infinite σ < µ a scale χ < µ with χ^σ = χ above the template labels, and ϵ least with 2^ϵ > χ, 2^ϵ < µ |  |
 | done | `infra_12_3_up_separate` | infra | Lemma 12.3 (Joint boundary comparisons): (g) separation: with A the reference images of the splitting tests (at most χ), the 2^ϵ lists j_η(f_η), read in an object of G_L presenting R_ϵ, lie in pairwise different orbits over A |  |
-| provisional | `infra_12_3_up_tree` | infra | Lemma 12.3 (Joint boundary comparisons): the tree of branch worlds and the reference chain of height ϵ < µ⁺ with invariant (14) and opposite comparisons at every splitting node, by transfinite recursion: the root X⁻, successor stages from the return transport and the plus-child boundary extension, limit stages from unions | `infra_12_3_tree_out`, `infra_12_3_tree_zorn` |
+| provisional | `infra_12_3_up_tree` | infra | Lemma 12.3 (Joint boundary comparisons): the tree of branch worlds and the reference chain of height ϵ < µ⁺ with invariant (14) and opposite comparisons at every splitting node, by transfinite recursion: the root X⁻, successor stages from the return transport and the plus-child boundary extension, limit stages from unions | `infra_12_3_tree_zorn` |
 | done | `infra_12_3_vertex_card` | infra | Lemma 12.3 (Joint boundary comparisons): every vertex of a pointed system uniform at a level µ above the Corollary 10.10 threshold has cardinality µ: its points are spanned by finitely many independent pieces of size µ, and rank equals size |  |
 | provisional | `infra_12_5_assemble` | infra | lemma_12_5 assemble | `infra_12_5_remaining`, `lemma_12_3` |
 | open | `infra_12_5_raw` | infra | Lem 12.5 testing bound |  |
