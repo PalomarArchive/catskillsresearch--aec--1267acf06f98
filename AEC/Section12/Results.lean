@@ -29,11 +29,6 @@ theorem infra_12_2_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnboun
     {L : Set (Finset (Fin n))} (hL : Admissible n L) :
     ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
       ∀ μ ∈ T, ExactBoundaryLiftingAt D n L μ := by
-  have := infra_12_2_setup
-  have := infra_12_2_main_construction
-  have := infra_12_2_key_estimate
-  have := infra_12_2_coherence
-  have := infra_12_2_closure
   exact infra_12_2_remaining K D hD hD0 hls0 hL
 /-- **Theorem 12.2** (Exact geometric boundary lifting). For every finite allowed shape, at all
 sufficiently closed uniform levels, every prescribed boundary isomorphism between two systems of
@@ -69,11 +64,6 @@ theorem infra_12_3_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnboun
             SD.same hσ (X.inK Finset.univ) (Y.inK Finset.univ) hX hY
               (fun i => X.le (Finset.subset_univ _) (occ i).2)
               (fun i => Y.le (Finset.subset_univ _) (h.onFace (occ i).1.1 (occ i).1.2 (occ i).2)) := by
-  have := infra_12_3_setup
-  have := infra_12_3_main_construction
-  have := infra_12_3_key_estimate
-  have := infra_12_3_coherence
-  have := infra_12_3_closure
   exact infra_12_3_remaining K D hD hD0 hls0 SD hL
 /-- **Lemma 12.3** (Joint boundary comparisons). Assume exact geometric boundary lifting for all
 allowed shapes on fewer than `n` axes. At a sufficiently closed uniform level, a prescribed
@@ -105,11 +95,6 @@ theorem lemma_12_3 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
   infra_12_3_assemble K D hD hD0 hls0 SD hL
 theorem infra_12_5_assemble (K : AbstractElementaryClass.{u}) (E : OrderPresentation K)
     (D : StableDiagram K) : Lemma125Conclusion K E D := by
-  have := infra_12_5_setup
-  have := infra_12_5_main_construction
-  have := infra_12_5_key_estimate
-  have := infra_12_5_coherence
-  have := infra_12_5_closure
   exact infra_12_5_remaining K E D
 /-- **Lemma 12.5** (Testing on rationally tiled parameter orders). There is a monotone bound
 `g(σ, τ)` such that two placements of tuples of length at most `σ` in order enlargements of `J`,
@@ -140,11 +125,6 @@ theorem infra_12_6_assemble (K : AbstractElementaryClass.{u}) (E : OrderPresenta
               ∀ (κ : Cardinal.{u}) (hq : #(α ⊕ ι) ≤ κ), κ < μ →
                 SameNaturalDiagram K E D κ hq
                   (Sum.elim z q) (Sum.elim zStar (fun k => SupportTerm.along incl (q k))) := by
-  have := infra_12_6_setup
-  have := infra_12_6_main_construction
-  have := infra_12_6_key_estimate
-  have := infra_12_6_coherence
-  have := infra_12_6_closure
   exact infra_12_6_remaining K E D
 /-- **Lemma 12.6** (Realization using an unoccupied strip). Let `E(J)` be a pointed presentation
 of cardinality `μ` at a sufficiently closed uniform level, `V ⊆ J` a convex substrip of

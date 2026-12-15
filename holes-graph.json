@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T08:46:26Z",
+ "updated": "2026-12-15T08:50:09Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 6,
- "doneCount": 1870,
+ "doneCount": 1850,
  "counts": {
   "open": 3,
   "blocked": 3,
   "provisional": 28,
-  "done": 1870,
+  "done": 1850,
   "idk": 0
  },
  "goalCounts": {
@@ -21,7 +21,7 @@
   "open": 3,
   "blocked": 3,
   "provisional": 19,
-  "done": 1674,
+  "done": 1654,
   "idk": 0
  },
  "legend": {
@@ -43,38 +43,7 @@
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed.",
   "Open tasks require a manually reviewed startStep and satisfied hard predecessors; difficulty scores only help choose among open tasks."
  ],
- "statusChanges": [
-  {
-   "id": "infra_11_9_assemble",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_11_9_remaining",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_11_9_sc_root_card",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_11_9_sc_root_iso",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_11_9_second",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "theorem_11_9",
-   "from": "provisional",
-   "to": "done"
-  }
- ],
+ "statusChanges": [],
  "difficultyCounts": {
   "open": {
    "T1": 0,
@@ -16182,12 +16151,7 @@
    "holes": [],
    "deps": [
     "infra_11_pointed_system",
-    "infra_12_2_closure",
-    "infra_12_2_coherence",
-    "infra_12_2_key_estimate",
-    "infra_12_2_main_construction",
     "infra_12_2_remaining",
-    "infra_12_2_setup",
     "theorem_11_9"
    ],
    "blockers": [
@@ -16208,142 +16172,6 @@
      "unfinishedBlockers": 0
     },
     "reason": "Assemble English-step tips into theorem_12_2; paper goal is glue with no sorry.",
-    "score": 50,
-    "tier": "T3",
-    "tierName": "medium"
-   },
-   "column": 58
-  },
-  {
-   "id": "infra_12_2_closure",
-   "label": "theorem_12_2: closure / packaging into the stated conclusion",
-   "section": 12,
-   "file": "AEC/Section12/Results.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "English proof-step stub for theorem_12_2: closure / packaging into the stated conclusion.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "theorem_12_2: closure / packaging into the stated conclusion",
-   "sectionTitle": "Section 12",
-   "verified": false,
-   "sorryCount": 1,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [],
-   "declKind": "theorem",
-   "difficulty": {
-    "features": {
-     "hardDeclaredDeps": 0,
-     "sorryAxInAxioms": true,
-     "statementTokens": null,
-     "unfinishedBlockers": 0
-    },
-    "reason": "English proof-step stub for theorem_12_2: closure / packaging into the stated conclusion.",
-    "score": 50,
-    "tier": "T3",
-    "tierName": "medium"
-   },
-   "column": 58
-  },
-  {
-   "id": "infra_12_2_coherence",
-   "label": "theorem_12_2: coherence / arrows / diagrams",
-   "section": 12,
-   "file": "AEC/Section12/Results.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "English proof-step stub for theorem_12_2: coherence / arrows / diagrams.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "theorem_12_2: coherence / arrows / diagrams",
-   "sectionTitle": "Section 12",
-   "verified": false,
-   "sorryCount": 1,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [],
-   "declKind": "theorem",
-   "difficulty": {
-    "features": {
-     "hardDeclaredDeps": 0,
-     "sorryAxInAxioms": true,
-     "statementTokens": null,
-     "unfinishedBlockers": 0
-    },
-    "reason": "English proof-step stub for theorem_12_2: coherence / arrows / diagrams.",
-    "score": 50,
-    "tier": "T3",
-    "tierName": "medium"
-   },
-   "column": 58
-  },
-  {
-   "id": "infra_12_2_key_estimate",
-   "label": "theorem_12_2: key estimate / bound / isolation step",
-   "section": 12,
-   "file": "AEC/Section12/Results.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "English proof-step stub for theorem_12_2: key estimate / bound / isolation step.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "theorem_12_2: key estimate / bound / isolation step",
-   "sectionTitle": "Section 12",
-   "verified": false,
-   "sorryCount": 1,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [],
-   "declKind": "theorem",
-   "difficulty": {
-    "features": {
-     "hardDeclaredDeps": 0,
-     "sorryAxInAxioms": true,
-     "statementTokens": null,
-     "unfinishedBlockers": 0
-    },
-    "reason": "English proof-step stub for theorem_12_2: key estimate / bound / isolation step.",
-    "score": 50,
-    "tier": "T3",
-    "tierName": "medium"
-   },
-   "column": 58
-  },
-  {
-   "id": "infra_12_2_main_construction",
-   "label": "theorem_12_2: main construction or reduction from English",
-   "section": 12,
-   "file": "AEC/Section12/Results.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "English proof-step stub for theorem_12_2: main construction or reduction from English.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "theorem_12_2: main construction or reduction from English",
-   "sectionTitle": "Section 12",
-   "verified": false,
-   "sorryCount": 1,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [],
-   "declKind": "theorem",
-   "difficulty": {
-    "features": {
-     "hardDeclaredDeps": 0,
-     "sorryAxInAxioms": true,
-     "statementTokens": null,
-     "unfinishedBlockers": 0
-    },
-    "reason": "English proof-step stub for theorem_12_2: main construction or reduction from English.",
     "score": 50,
     "tier": "T3",
     "tierName": "medium"
@@ -16393,40 +16221,6 @@
     "Quot.sound"
    ],
    "idk": false
-  },
-  {
-   "id": "infra_12_2_setup",
-   "label": "theorem_12_2: setup / hypotheses / standing conventions",
-   "section": 12,
-   "file": "AEC/Section12/Results.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "English proof-step stub for theorem_12_2: setup / hypotheses / standing conventions.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "theorem_12_2: setup / hypotheses / standing conventions",
-   "sectionTitle": "Section 12",
-   "verified": false,
-   "sorryCount": 1,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [],
-   "declKind": "theorem",
-   "difficulty": {
-    "features": {
-     "hardDeclaredDeps": 0,
-     "sorryAxInAxioms": true,
-     "statementTokens": null,
-     "unfinishedBlockers": 0
-    },
-    "reason": "English proof-step stub for theorem_12_2: setup / hypotheses / standing conventions.",
-    "score": 50,
-    "tier": "T3",
-    "tierName": "medium"
-   },
-   "column": 58
   },
   {
    "id": "infra_12_2_step",
@@ -16528,12 +16322,7 @@
    "holes": [],
    "deps": [
     "infra_11_pointed_system",
-    "infra_12_3_closure",
-    "infra_12_3_coherence",
-    "infra_12_3_key_estimate",
-    "infra_12_3_main_construction",
     "infra_12_3_remaining",
-    "infra_12_3_setup",
     "theorem_12_2"
    ],
    "blockers": [
@@ -16555,142 +16344,6 @@
      "unfinishedBlockers": 0
     },
     "reason": "Assemble English-step tips into lemma_12_3; paper goal is glue with no sorry.",
-    "score": 50,
-    "tier": "T3",
-    "tierName": "medium"
-   },
-   "column": 60
-  },
-  {
-   "id": "infra_12_3_closure",
-   "label": "lemma_12_3: closure / packaging into the stated conclusion",
-   "section": 12,
-   "file": "AEC/Section12/Results.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "English proof-step stub for lemma_12_3: closure / packaging into the stated conclusion.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "lemma_12_3: closure / packaging into the stated conclusion",
-   "sectionTitle": "Section 12",
-   "verified": false,
-   "sorryCount": 1,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [],
-   "declKind": "theorem",
-   "difficulty": {
-    "features": {
-     "hardDeclaredDeps": 0,
-     "sorryAxInAxioms": true,
-     "statementTokens": null,
-     "unfinishedBlockers": 0
-    },
-    "reason": "English proof-step stub for lemma_12_3: closure / packaging into the stated conclusion.",
-    "score": 50,
-    "tier": "T3",
-    "tierName": "medium"
-   },
-   "column": 60
-  },
-  {
-   "id": "infra_12_3_coherence",
-   "label": "lemma_12_3: coherence / arrows / diagrams",
-   "section": 12,
-   "file": "AEC/Section12/Results.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "English proof-step stub for lemma_12_3: coherence / arrows / diagrams.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "lemma_12_3: coherence / arrows / diagrams",
-   "sectionTitle": "Section 12",
-   "verified": false,
-   "sorryCount": 1,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [],
-   "declKind": "theorem",
-   "difficulty": {
-    "features": {
-     "hardDeclaredDeps": 0,
-     "sorryAxInAxioms": true,
-     "statementTokens": null,
-     "unfinishedBlockers": 0
-    },
-    "reason": "English proof-step stub for lemma_12_3: coherence / arrows / diagrams.",
-    "score": 50,
-    "tier": "T3",
-    "tierName": "medium"
-   },
-   "column": 60
-  },
-  {
-   "id": "infra_12_3_key_estimate",
-   "label": "lemma_12_3: key estimate / bound / isolation step",
-   "section": 12,
-   "file": "AEC/Section12/Results.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "English proof-step stub for lemma_12_3: key estimate / bound / isolation step.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "lemma_12_3: key estimate / bound / isolation step",
-   "sectionTitle": "Section 12",
-   "verified": false,
-   "sorryCount": 1,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [],
-   "declKind": "theorem",
-   "difficulty": {
-    "features": {
-     "hardDeclaredDeps": 0,
-     "sorryAxInAxioms": true,
-     "statementTokens": null,
-     "unfinishedBlockers": 0
-    },
-    "reason": "English proof-step stub for lemma_12_3: key estimate / bound / isolation step.",
-    "score": 50,
-    "tier": "T3",
-    "tierName": "medium"
-   },
-   "column": 60
-  },
-  {
-   "id": "infra_12_3_main_construction",
-   "label": "lemma_12_3: main construction or reduction from English",
-   "section": 12,
-   "file": "AEC/Section12/Results.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "English proof-step stub for lemma_12_3: main construction or reduction from English.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "lemma_12_3: main construction or reduction from English",
-   "sectionTitle": "Section 12",
-   "verified": false,
-   "sorryCount": 1,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [],
-   "declKind": "theorem",
-   "difficulty": {
-    "features": {
-     "hardDeclaredDeps": 0,
-     "sorryAxInAxioms": true,
-     "statementTokens": null,
-     "unfinishedBlockers": 0
-    },
-    "reason": "English proof-step stub for lemma_12_3: main construction or reduction from English.",
     "score": 50,
     "tier": "T3",
     "tierName": "medium"
@@ -16742,40 +16395,6 @@
    "idk": false
   },
   {
-   "id": "infra_12_3_setup",
-   "label": "lemma_12_3: setup / hypotheses / standing conventions",
-   "section": 12,
-   "file": "AEC/Section12/Results.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "English proof-step stub for lemma_12_3: setup / hypotheses / standing conventions.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "lemma_12_3: setup / hypotheses / standing conventions",
-   "sectionTitle": "Section 12",
-   "verified": false,
-   "sorryCount": 1,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [],
-   "declKind": "theorem",
-   "difficulty": {
-    "features": {
-     "hardDeclaredDeps": 0,
-     "sorryAxInAxioms": true,
-     "statementTokens": null,
-     "unfinishedBlockers": 0
-    },
-    "reason": "English proof-step stub for lemma_12_3: setup / hypotheses / standing conventions.",
-    "score": 50,
-    "tier": "T3",
-    "tierName": "medium"
-   },
-   "column": 60
-  },
-  {
    "id": "infra_12_5_assemble",
    "label": "lemma_12_5 assemble",
    "section": 12,
@@ -16792,12 +16411,7 @@
    "sorryCount": 0,
    "holes": [],
    "deps": [
-    "infra_12_5_closure",
-    "infra_12_5_coherence",
-    "infra_12_5_key_estimate",
-    "infra_12_5_main_construction",
     "infra_12_5_remaining",
-    "infra_12_5_setup",
     "lemma_12_3",
     "lemma_4_7"
    ],
@@ -16820,142 +16434,6 @@
      "unfinishedBlockers": 0
     },
     "reason": "Assemble English-step tips into lemma_12_5; paper goal is glue with no sorry.",
-    "score": 50,
-    "tier": "T3",
-    "tierName": "medium"
-   },
-   "column": 62
-  },
-  {
-   "id": "infra_12_5_closure",
-   "label": "lemma_12_5: closure / packaging into the stated conclusion",
-   "section": 12,
-   "file": "AEC/Section12/Results.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "English proof-step stub for lemma_12_5: closure / packaging into the stated conclusion.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "lemma_12_5: closure / packaging into the stated conclusion",
-   "sectionTitle": "Section 12",
-   "verified": false,
-   "sorryCount": 1,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [],
-   "declKind": "theorem",
-   "difficulty": {
-    "features": {
-     "hardDeclaredDeps": 0,
-     "sorryAxInAxioms": true,
-     "statementTokens": null,
-     "unfinishedBlockers": 0
-    },
-    "reason": "English proof-step stub for lemma_12_5: closure / packaging into the stated conclusion.",
-    "score": 50,
-    "tier": "T3",
-    "tierName": "medium"
-   },
-   "column": 62
-  },
-  {
-   "id": "infra_12_5_coherence",
-   "label": "lemma_12_5: coherence / arrows / diagrams",
-   "section": 12,
-   "file": "AEC/Section12/Results.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "English proof-step stub for lemma_12_5: coherence / arrows / diagrams.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "lemma_12_5: coherence / arrows / diagrams",
-   "sectionTitle": "Section 12",
-   "verified": false,
-   "sorryCount": 1,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [],
-   "declKind": "theorem",
-   "difficulty": {
-    "features": {
-     "hardDeclaredDeps": 0,
-     "sorryAxInAxioms": true,
-     "statementTokens": null,
-     "unfinishedBlockers": 0
-    },
-    "reason": "English proof-step stub for lemma_12_5: coherence / arrows / diagrams.",
-    "score": 50,
-    "tier": "T3",
-    "tierName": "medium"
-   },
-   "column": 62
-  },
-  {
-   "id": "infra_12_5_key_estimate",
-   "label": "lemma_12_5: key estimate / bound / isolation step",
-   "section": 12,
-   "file": "AEC/Section12/Results.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "English proof-step stub for lemma_12_5: key estimate / bound / isolation step.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "lemma_12_5: key estimate / bound / isolation step",
-   "sectionTitle": "Section 12",
-   "verified": false,
-   "sorryCount": 1,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [],
-   "declKind": "theorem",
-   "difficulty": {
-    "features": {
-     "hardDeclaredDeps": 0,
-     "sorryAxInAxioms": true,
-     "statementTokens": null,
-     "unfinishedBlockers": 0
-    },
-    "reason": "English proof-step stub for lemma_12_5: key estimate / bound / isolation step.",
-    "score": 50,
-    "tier": "T3",
-    "tierName": "medium"
-   },
-   "column": 62
-  },
-  {
-   "id": "infra_12_5_main_construction",
-   "label": "lemma_12_5: main construction or reduction from English",
-   "section": 12,
-   "file": "AEC/Section12/Results.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "English proof-step stub for lemma_12_5: main construction or reduction from English.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "lemma_12_5: main construction or reduction from English",
-   "sectionTitle": "Section 12",
-   "verified": false,
-   "sorryCount": 1,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [],
-   "declKind": "theorem",
-   "difficulty": {
-    "features": {
-     "hardDeclaredDeps": 0,
-     "sorryAxInAxioms": true,
-     "statementTokens": null,
-     "unfinishedBlockers": 0
-    },
-    "reason": "English proof-step stub for lemma_12_5: main construction or reduction from English.",
     "score": 50,
     "tier": "T3",
     "tierName": "medium"
@@ -17048,40 +16526,6 @@
    "idk": false
   },
   {
-   "id": "infra_12_5_setup",
-   "label": "lemma_12_5: setup / hypotheses / standing conventions",
-   "section": 12,
-   "file": "AEC/Section12/Results.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "English proof-step stub for lemma_12_5: setup / hypotheses / standing conventions.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "lemma_12_5: setup / hypotheses / standing conventions",
-   "sectionTitle": "Section 12",
-   "verified": false,
-   "sorryCount": 1,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [],
-   "declKind": "theorem",
-   "difficulty": {
-    "features": {
-     "hardDeclaredDeps": 0,
-     "sorryAxInAxioms": true,
-     "statementTokens": null,
-     "unfinishedBlockers": 0
-    },
-    "reason": "English proof-step stub for lemma_12_5: setup / hypotheses / standing conventions.",
-    "score": 50,
-    "tier": "T3",
-    "tierName": "medium"
-   },
-   "column": 62
-  },
-  {
    "id": "infra_12_6_above",
    "label": "Lem 12.6 above a threshold",
    "section": 12,
@@ -17143,12 +16587,7 @@
    "sorryCount": 0,
    "holes": [],
    "deps": [
-    "infra_12_6_closure",
-    "infra_12_6_coherence",
-    "infra_12_6_key_estimate",
-    "infra_12_6_main_construction",
     "infra_12_6_remaining",
-    "infra_12_6_setup",
     "lemma_12_5",
     "lemma_6_14"
    ],
@@ -17171,142 +16610,6 @@
      "unfinishedBlockers": 0
     },
     "reason": "Assemble English-step tips into lemma_12_6; paper goal is glue with no sorry.",
-    "score": 50,
-    "tier": "T3",
-    "tierName": "medium"
-   },
-   "column": 64
-  },
-  {
-   "id": "infra_12_6_closure",
-   "label": "lemma_12_6: closure / packaging into the stated conclusion",
-   "section": 12,
-   "file": "AEC/Section12/Results.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "English proof-step stub for lemma_12_6: closure / packaging into the stated conclusion.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "lemma_12_6: closure / packaging into the stated conclusion",
-   "sectionTitle": "Section 12",
-   "verified": false,
-   "sorryCount": 1,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [],
-   "declKind": "theorem",
-   "difficulty": {
-    "features": {
-     "hardDeclaredDeps": 0,
-     "sorryAxInAxioms": true,
-     "statementTokens": null,
-     "unfinishedBlockers": 0
-    },
-    "reason": "English proof-step stub for lemma_12_6: closure / packaging into the stated conclusion.",
-    "score": 50,
-    "tier": "T3",
-    "tierName": "medium"
-   },
-   "column": 64
-  },
-  {
-   "id": "infra_12_6_coherence",
-   "label": "lemma_12_6: coherence / arrows / diagrams",
-   "section": 12,
-   "file": "AEC/Section12/Results.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "English proof-step stub for lemma_12_6: coherence / arrows / diagrams.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "lemma_12_6: coherence / arrows / diagrams",
-   "sectionTitle": "Section 12",
-   "verified": false,
-   "sorryCount": 1,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [],
-   "declKind": "theorem",
-   "difficulty": {
-    "features": {
-     "hardDeclaredDeps": 0,
-     "sorryAxInAxioms": true,
-     "statementTokens": null,
-     "unfinishedBlockers": 0
-    },
-    "reason": "English proof-step stub for lemma_12_6: coherence / arrows / diagrams.",
-    "score": 50,
-    "tier": "T3",
-    "tierName": "medium"
-   },
-   "column": 64
-  },
-  {
-   "id": "infra_12_6_key_estimate",
-   "label": "lemma_12_6: key estimate / bound / isolation step",
-   "section": 12,
-   "file": "AEC/Section12/Results.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "English proof-step stub for lemma_12_6: key estimate / bound / isolation step.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "lemma_12_6: key estimate / bound / isolation step",
-   "sectionTitle": "Section 12",
-   "verified": false,
-   "sorryCount": 1,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [],
-   "declKind": "theorem",
-   "difficulty": {
-    "features": {
-     "hardDeclaredDeps": 0,
-     "sorryAxInAxioms": true,
-     "statementTokens": null,
-     "unfinishedBlockers": 0
-    },
-    "reason": "English proof-step stub for lemma_12_6: key estimate / bound / isolation step.",
-    "score": 50,
-    "tier": "T3",
-    "tierName": "medium"
-   },
-   "column": 64
-  },
-  {
-   "id": "infra_12_6_main_construction",
-   "label": "lemma_12_6: main construction or reduction from English",
-   "section": 12,
-   "file": "AEC/Section12/Results.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "English proof-step stub for lemma_12_6: main construction or reduction from English.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "lemma_12_6: main construction or reduction from English",
-   "sectionTitle": "Section 12",
-   "verified": false,
-   "sorryCount": 1,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [],
-   "declKind": "theorem",
-   "difficulty": {
-    "features": {
-     "hardDeclaredDeps": 0,
-     "sorryAxInAxioms": true,
-     "statementTokens": null,
-     "unfinishedBlockers": 0
-    },
-    "reason": "English proof-step stub for lemma_12_6: main construction or reduction from English.",
     "score": 50,
     "tier": "T3",
     "tierName": "medium"
@@ -17356,40 +16659,6 @@
     "Quot.sound"
    ],
    "idk": false
-  },
-  {
-   "id": "infra_12_6_setup",
-   "label": "lemma_12_6: setup / hypotheses / standing conventions",
-   "section": 12,
-   "file": "AEC/Section12/Results.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "English proof-step stub for lemma_12_6: setup / hypotheses / standing conventions.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "lemma_12_6: setup / hypotheses / standing conventions",
-   "sectionTitle": "Section 12",
-   "verified": false,
-   "sorryCount": 1,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [],
-   "declKind": "theorem",
-   "difficulty": {
-    "features": {
-     "hardDeclaredDeps": 0,
-     "sorryAxInAxioms": true,
-     "statementTokens": null,
-     "unfinishedBlockers": 0
-    },
-    "reason": "English proof-step stub for lemma_12_6: setup / hypotheses / standing conventions.",
-    "score": 50,
-    "tier": "T3",
-    "tierName": "medium"
-   },
-   "column": 64
   },
   {
    "id": "infra_14_2_assemble",
@@ -67235,31 +66504,6 @@
    "kind": "hard"
   },
   {
-   "from": "infra_12_6_setup",
-   "to": "infra_12_6_assemble",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_12_6_main_construction",
-   "to": "infra_12_6_assemble",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_12_6_key_estimate",
-   "to": "infra_12_6_assemble",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_12_6_coherence",
-   "to": "infra_12_6_assemble",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_12_6_closure",
-   "to": "infra_12_6_assemble",
-   "kind": "hard"
-  },
-  {
    "from": "lemma_12_5",
    "to": "infra_12_6_assemble",
    "kind": "hard"
@@ -67281,31 +66525,6 @@
    "kind": "hard"
   },
   {
-   "from": "infra_12_5_setup",
-   "to": "infra_12_5_assemble",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_12_5_main_construction",
-   "to": "infra_12_5_assemble",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_12_5_key_estimate",
-   "to": "infra_12_5_assemble",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_12_5_coherence",
-   "to": "infra_12_5_assemble",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_12_5_closure",
-   "to": "infra_12_5_assemble",
-   "kind": "hard"
-  },
-  {
    "from": "lemma_12_3",
    "to": "infra_12_5_assemble",
    "kind": "hard"
@@ -67321,31 +66540,6 @@
    "kind": "hard"
   },
   {
-   "from": "infra_12_3_setup",
-   "to": "infra_12_3_assemble",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_12_3_main_construction",
-   "to": "infra_12_3_assemble",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_12_3_key_estimate",
-   "to": "infra_12_3_assemble",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_12_3_coherence",
-   "to": "infra_12_3_assemble",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_12_3_closure",
-   "to": "infra_12_3_assemble",
-   "kind": "hard"
-  },
-  {
    "from": "infra_11_pointed_system",
    "to": "infra_12_3_assemble",
    "kind": "hard"
@@ -67358,31 +66552,6 @@
   {
    "from": "infra_12_3_assemble",
    "to": "lemma_12_3",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_12_2_setup",
-   "to": "infra_12_2_assemble",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_12_2_main_construction",
-   "to": "infra_12_2_assemble",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_12_2_key_estimate",
-   "to": "infra_12_2_assemble",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_12_2_coherence",
-   "to": "infra_12_2_assemble",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_12_2_closure",
-   "to": "infra_12_2_assemble",
    "kind": "hard"
   },
   {

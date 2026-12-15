@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-15T08:46:26Z\
-**`sorry` tokens in `AEC/`:** 6 · 3 open · 3 blocked · 0 idk · 1870 done + 28 provisional · 1904 nodes.
+**Updated:** 2026-12-15T08:50:09Z\
+**`sorry` tokens in `AEC/`:** 6 · 3 open · 3 blocked · 0 idk · 1850 done + 28 provisional · 1884 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,14 +16,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-| Id | Was | Now |
-|---|---|---|
-| `infra_11_9_assemble` | provisional | done |
-| `infra_11_9_remaining` | provisional | done |
-| `infra_11_9_sc_root_card` | open | done |
-| `infra_11_9_sc_root_iso` | provisional | done |
-| `infra_11_9_second` | provisional | done |
-| `theorem_11_9` | provisional | done |
+_None._
 
 ## Open now
 
@@ -2135,37 +2128,17 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
 | provisional | `infra_12_2_assemble` | infra | theorem_12_2 assemble | `infra_12_2_remaining` |
-| done | `infra_12_2_closure` | infra | theorem_12_2: closure / packaging into the stated conclusion |  |
-| done | `infra_12_2_coherence` | infra | theorem_12_2: coherence / arrows / diagrams |  |
-| done | `infra_12_2_key_estimate` | infra | theorem_12_2: key estimate / bound / isolation step |  |
-| done | `infra_12_2_main_construction` | infra | theorem_12_2: main construction or reduction from English |  |
 | provisional | `infra_12_2_remaining` | infra | infra_12_2_remaining: remaining hole upstream of infra_12_2_assemble | `infra_12_2_step` |
-| done | `infra_12_2_setup` | infra | theorem_12_2: setup / hypotheses / standing conventions |  |
 | open | `infra_12_2_step` | infra | Thm 12.2 one shape |  |
 | open | `infra_12_3_above` | infra | Lem 12.3 above a threshold |  |
 | provisional | `infra_12_3_assemble` | infra | lemma_12_3 assemble | `infra_12_3_remaining`, `theorem_12_2` |
-| done | `infra_12_3_closure` | infra | lemma_12_3: closure / packaging into the stated conclusion |  |
-| done | `infra_12_3_coherence` | infra | lemma_12_3: coherence / arrows / diagrams |  |
-| done | `infra_12_3_key_estimate` | infra | lemma_12_3: key estimate / bound / isolation step |  |
-| done | `infra_12_3_main_construction` | infra | lemma_12_3: main construction or reduction from English |  |
 | provisional | `infra_12_3_remaining` | infra | infra_12_3_remaining: remaining hole upstream of infra_12_3_assemble | `infra_12_3_above` |
-| done | `infra_12_3_setup` | infra | lemma_12_3: setup / hypotheses / standing conventions |  |
 | provisional | `infra_12_5_assemble` | infra | lemma_12_5 assemble | `infra_12_5_remaining`, `lemma_12_3` |
-| done | `infra_12_5_closure` | infra | lemma_12_5: closure / packaging into the stated conclusion |  |
-| done | `infra_12_5_coherence` | infra | lemma_12_5: coherence / arrows / diagrams |  |
-| done | `infra_12_5_key_estimate` | infra | lemma_12_5: key estimate / bound / isolation step |  |
-| done | `infra_12_5_main_construction` | infra | lemma_12_5: main construction or reduction from English |  |
 | open | `infra_12_5_raw` | infra | Lem 12.5 testing bound |  |
 | provisional | `infra_12_5_remaining` | infra | infra_12_5_remaining: remaining hole upstream of infra_12_5_assemble | `infra_12_5_raw` |
-| done | `infra_12_5_setup` | infra | lemma_12_5: setup / hypotheses / standing conventions |  |
 | blocked | `infra_12_6_above` | infra | Lem 12.6 above a threshold | `lemma_12_5` |
 | provisional | `infra_12_6_assemble` | infra | lemma_12_6 assemble | `infra_12_6_remaining`, `lemma_12_5` |
-| done | `infra_12_6_closure` | infra | lemma_12_6: closure / packaging into the stated conclusion |  |
-| done | `infra_12_6_coherence` | infra | lemma_12_6: coherence / arrows / diagrams |  |
-| done | `infra_12_6_key_estimate` | infra | lemma_12_6: key estimate / bound / isolation step |  |
-| done | `infra_12_6_main_construction` | infra | lemma_12_6: main construction or reduction from English |  |
 | provisional | `infra_12_6_remaining` | infra | infra_12_6_remaining: remaining hole upstream of infra_12_6_assemble | `infra_12_6_above` |
-| done | `infra_12_6_setup` | infra | lemma_12_6: setup / hypotheses / standing conventions |  |
 | provisional | `lemma_12_3` | goal | Lem 12.3 | `infra_12_3_assemble` |
 | provisional | `lemma_12_5` | goal | Lem 12.5 | `infra_12_5_assemble` |
 | provisional | `lemma_12_6` | goal | Lem 12.6 | `infra_12_6_assemble` |
