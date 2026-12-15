@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T18:59:51Z",
+ "updated": "2026-12-15T19:01:13Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 4,
- "doneCount": 2020,
+ "sorryCount": 3,
+ "doneCount": 2021,
  "counts": {
-  "open": 4,
+  "open": 3,
   "blocked": 0,
   "provisional": 18,
-  "done": 2020,
+  "done": 2021,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 4,
+  "open": 3,
   "blocked": 0,
   "provisional": 13,
-  "done": 1820,
+  "done": 1821,
   "idk": 0
  },
  "legend": {
@@ -45,7 +45,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_14_3_st_ch_reqsize",
+   "id": "infra_14_3_st_ch_init",
    "from": "open",
    "to": "done"
   }
@@ -55,7 +55,7 @@
    "T1": 0,
    "T2": 0,
    "T3": 1,
-   "T4": 3,
+   "T4": 2,
    "T5": 0
   },
   "blocked": {
@@ -22501,17 +22501,16 @@
    "file": "AEC/Section14/infra_14_3_st_ch_init.lean",
    "detail": "For the initial stage, choose χ < κ bounding γ, the retained pieces, and the sizes of the requested initial enumeration segments. Apply Lemma 14.2 on both sides. ... The induction hypothesis at that maximum supplies $ f_{0}. $",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 14.3 (Exact lifting at every larger cardinal): For the initial stage, choose χ < κ bounding γ, the retained pieces, and the sizes of the requested initial enumeration segments",
    "sectionTitle": "Section 14",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -22764,7 +22763,6 @@
    ],
    "blockers": [
     "infra_14_3_st_ch_cover",
-    "infra_14_3_st_ch_init",
     "infra_14_3_st_ch_limit",
     "infra_14_3_st_ch_succ"
    ],
@@ -79739,7 +79737,6 @@
  ],
  "frontier": [
   "infra_14_3_st_ch_cover",
-  "infra_14_3_st_ch_init",
   "infra_14_3_st_ch_limit",
   "infra_14_3_st_ch_succ"
  ],

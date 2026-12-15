@@ -6313,3 +6313,5 @@ Split into: infra_14_3_st_ch_rec (recursion with history), _ch_cofinal (index or
 - infra_14_3_st_ch_bound proved (Dec 15): χ = γ ⊔ the finite supremum. No new labelled items.
 
 - infra_14_3_st_ch_reqsize proved (Dec 15): #(Iio a) < κ in κ.ord.ToType (mk_Iio_lt, type_toType) and su_card_sigma over the finitely many vertices. No new labelled items.
+
+- infra_14_3_st_ch_init proved (Dec 15): χ from infra_14_3_st_ch_bound over γ, the request sizes and the small κ_s (aec.tex 5262 "choose χ < κ bounding γ, the retained pieces, and the sizes of the requested initial enumeration segments"), then infra_14_3_st_initial; uniform growth because every growing piece of the stage has size ρ. No new labelled items.
