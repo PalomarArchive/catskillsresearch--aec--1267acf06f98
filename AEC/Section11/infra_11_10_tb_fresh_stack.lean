@@ -33,7 +33,24 @@ theorem infra_11_10_tb_fresh_stack {K : AbstractElementaryClass.{u}} {n : ℕ}
     (h1 : IsPieceExtension g extra) (h2 : IsPieceExtension kg extra') :
     IsPieceExtension gc (fun s hs => kg.onVertex s '' extra s hs ∪ extra' s hs) ∧
       ∀ s (hs : s ∈ L), Disjoint (kg.onVertex s '' extra s hs) (extra' s hs) := by
-  sorry
+  have himg : ∀ s (hs : s ∈ L), gc.onVertex s '' X.piece s hs =
+      kg.onVertex s '' (g.onVertex s '' X.piece s hs) := by
+    intro s hs
+    rw [Set.image_image]
+    exact Set.image_congr (fun x _ => (DFunLike.congr_fun (hgc s) x).symm)
+  have hdis : ∀ s (hs : s ∈ L), Disjoint (kg.onVertex s '' extra s hs) (extra' s hs) := by
+    intro s hs
+    refine (h2 s hs).1.mono_left (Set.image_mono ?_)
+    rw [← (h1 s hs).2]
+    exact Set.subset_union_right
+  refine ⟨fun s hs => ⟨?_, ?_⟩, hdis⟩
+  · rw [himg s hs]
+    refine Disjoint.union_right ?_ ?_
+    · exact (Set.disjoint_image_iff (kg.onVertex s).injective).mpr (h1 s hs).1
+    · refine (h2 s hs).1.mono_left (Set.image_mono ?_)
+      rw [← (h1 s hs).2]
+      exact Set.subset_union_left
+  · rw [himg s hs, ← Set.union_assoc, ← Set.image_union, (h1 s hs).2, (h2 s hs).2]
 
 end
 end AEC

@@ -31,7 +31,9 @@ theorem infra_11_10_tb_return_iso {K : AbstractElementaryClass.{u}} {S : SystemS
     (f : β → Occurrence K S (W.asSystem hμ X)) (hβ : #β < μ) :
     ∃ d : SystemArrow K S (W.asSystem hμ V) (W.asSystem hμ X),
       W.IsStructIso V X d ∧ ∀ j, d.mapOcc (sf.mapOcc (f j)) = f j := by
-  sorry
+  have hd := W.diagram_preserved X V sf hsf f hβ hβ
+  obtain ⟨d, hd1, hd2⟩ := (W.diagram_iso V X _ f hβ).mp (W.diagram_symm _ _ _ _ hd)
+  exact ⟨d, hd1, fun j => (hd2 j).symm⟩
 
 end
 end AEC

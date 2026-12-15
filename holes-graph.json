@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T03:48:05Z",
+ "updated": "2026-12-15T03:49:24Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 22,
- "doneCount": 1778,
+ "sorryCount": 20,
+ "doneCount": 1780,
  "counts": {
-  "open": 13,
-  "blocked": 16,
+  "open": 12,
+  "blocked": 15,
   "provisional": 45,
-  "done": 1778,
+  "done": 1780,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 13,
-  "blocked": 16,
+  "open": 12,
+  "blocked": 15,
   "provisional": 31,
-  "done": 1587,
+  "done": 1589,
   "idk": 0
  },
  "legend": {
@@ -10953,7 +10953,7 @@
    "label": "Claim 11.10: complementary pieces stack along a composite",
    "section": 11,
    "file": "AEC/Section11/infra_11_10_tb_fresh_stack.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "Pieces of X → V and of V → V' give pieces of X → V' (aec.tex 4494 'Extend chosen basis pieces at every step').",
    "path": "main",
@@ -10970,7 +10970,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -11070,7 +11069,7 @@
    "label": "Claim 11.10: the rich leaf",
    "section": 11,
    "file": "AEC/Section11/infra_11_10_tb_leaf_rich.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "From a full stage, a root-rich extension of X with jointly fresh marks and the diagrams of every level (aec.tex 4496).",
    "path": "main",
@@ -11081,9 +11080,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_11_10_tb_fresh_stack"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_11_10_tb_fresh_stack"
@@ -11132,7 +11129,7 @@
    "label": "Claim 11.10: return isomorphism V ≃ X fixing f",
    "section": 11,
    "file": "AEC/Section11/infra_11_10_tb_return_iso.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "A permitted arrow X → V preserves the diagram of f; bounded homogeneity gives a structural isomorphism V ≃ X taking the image of f back to f (aec.tex 4494).",
    "path": "main",
@@ -11149,7 +11146,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -11173,7 +11169,6 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_11_10_tb_fresh_stack",
     "infra_11_10_tb_le_refl",
     "infra_11_10_tb_transport"
    ],
@@ -11210,8 +11205,7 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_11_10_tb_exchange",
-    "infra_11_10_tb_return_iso"
+    "infra_11_10_tb_exchange"
    ],
    "declKind": "theorem",
    "deps": [
@@ -71596,8 +71590,7 @@
   }
  ],
  "frontier": [
-  "infra_11_10_tb_exchange",
-  "infra_11_10_tb_return_iso"
+  "infra_11_10_tb_exchange"
  ],
  "columnCount": 13
 }

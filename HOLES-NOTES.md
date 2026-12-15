@@ -5517,3 +5517,8 @@ REPAIR OF STUB DECOMPOSITION: `infra_11_10_tb_build` is now the assembly of `inf
 No hypothesis beyond `infra_11_10_tb_build`'s own.
 
 Board hygiene: the placeholder theorems `infra_11_{7,9,10,11,12,13}_{setup,main_construction,key_estimate,coherence,closure} : True := trivial` in `AEC/Section11/ResultsSupport.lean` are deleted (obsolete goals), with their `have :=` uses in `AEC/Section11/Results.lean` and their board nodes and edges.
+
+
+### infra_11_10_tb_return_iso proved (Dec 14)
+
+aec.tex 4494: "Bounded-tuple homogeneity therefore supplies an isomorphism X ≃ V fixing f." The permitted arrow X → V preserves the diagram of f (`diagram_preserved`, #β < µ); `diagram_symm` and `diagram_iso` at µ give a structural isomorphism V → X taking the image of f to f.
