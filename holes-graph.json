@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T11:55:36Z",
+ "updated": "2026-12-15T11:56:47Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 11,
- "doneCount": 1885,
+ "sorryCount": 10,
+ "doneCount": 1886,
  "counts": {
-  "open": 9,
+  "open": 8,
   "blocked": 2,
   "provisional": 35,
-  "done": 1885,
+  "done": 1886,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 9,
+  "open": 8,
   "blocked": 2,
   "provisional": 26,
-  "done": 1689,
+  "done": 1690,
   "idk": 0
  },
  "legend": {
@@ -45,7 +45,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_3_fail_image_witness",
+   "id": "infra_12_3_fail_reindex",
    "from": "open",
    "to": "done"
   }
@@ -53,7 +53,7 @@
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 1,
+   "T2": 0,
    "T3": 0,
    "T4": 3,
    "T5": 5
@@ -17655,17 +17655,16 @@
    "file": "AEC/Section12/infra_12_3_fail_reindex.lean",
    "detail": "aec.tex 4690 \"choose bounded lists f from X⁻ and d⁻ from the proper vertices of Y⁻ witnessing failure ... All occurrences from the lower layer may be included in f; all the remaining occurrences lie in these upper proper vertices.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 12.3 (Joint boundary comparisons): (b4) reindexing: a difference of bounded diagrams persists under a bijective reindexing of the lists (used to read the failing occurrence list as f followed by the upper test)",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -74973,7 +74972,6 @@
   "infra_12_2_succ_active",
   "infra_12_3_fail_lists",
   "infra_12_3_fail_plus",
-  "infra_12_3_fail_reindex",
   "infra_12_3_up_plus",
   "infra_12_3_up_return",
   "infra_12_3_up_separate",
