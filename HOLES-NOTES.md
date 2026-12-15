@@ -5522,3 +5522,8 @@ Board hygiene: the placeholder theorems `infra_11_{7,9,10,11,12,13}_{setup,main_
 ### infra_11_10_tb_return_iso proved (Dec 14)
 
 aec.tex 4494: "Bounded-tuple homogeneity therefore supplies an isomorphism X ≃ V fixing f." The permitted arrow X → V preserves the diagram of f (`diagram_preserved`, #β < µ); `diagram_symm` and `diagram_iso` at µ give a structural isomorphism V → X taking the image of f to f.
+
+
+### infra_11_10_tb_le_refl proved (Dec 14)
+
+The identity: `SystemArrow.refl` (permitted by `isStructIso_refl` and `structural_iso`) with `GeometricArrow.idArrow`. (`infra_11_10_tb_fresh_stack` was proved in the previous commit `2f43d41f` together with the return isomorphism: the pieces of X → V and of V → V' stack by injectivity of the vertex maps.)

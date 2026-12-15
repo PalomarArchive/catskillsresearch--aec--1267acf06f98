@@ -28,7 +28,12 @@ theorem infra_11_10_tb_le_refl {K : AbstractElementaryClass.{u}} {S : SystemShap
     {labs : Fin k → Finset (Fin n)} {hlabs : ∀ i, labs i ∈ L} {w : TbWitness Gb hμ X labs hlabs} {β : Type u} {f : β → Occurrence K S (W.asSystem hμ X)}
     {J : Type u} {b : J → Bool} (a : TbStage w f b) :
     TbLe a a (GeometricArrow.idArrow (Gb.G a.V)) := by
-  sorry
+  refine ⟨SystemArrow.refl (W.asSystem hμ a.V),
+    W.structural_iso _ _ _ (W.isStructIso_refl _), fun t => by ext; rfl,
+    fun v => ⟨rfl, fun x => rfl⟩, fun t => by ext; rfl, SystemArrow.ext (fun v => rfl),
+    subset_rfl, fun p _ => rfl, ?_⟩
+  rintro s hs _ ⟨y, hy, rfl⟩
+  exact hy
 
 end
 end AEC

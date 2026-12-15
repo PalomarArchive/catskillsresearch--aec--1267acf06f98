@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-15T03:49:24Z\
-**`sorry` tokens in `AEC/`:** 20 · 12 open · 15 blocked · 0 idk · 1780 done + 45 provisional · 1852 nodes.
+**Updated:** 2026-12-15T03:51:54Z\
+**`sorry` tokens in `AEC/`:** 19 · 11 open · 15 blocked · 0 idk · 1781 done + 45 provisional · 1852 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -24,7 +24,6 @@ _None._
 |---|---|---|---|---|---|
 | `infra_11_10_tb_base` | infra | Claim 11.10: root stage X | `AEC/Section11/infra_11_10_tb_base.lean` | idArrow, empty complementary pieces. |  |
 | `infra_11_10_tb_exchange` | infra | Claim 11.10: exchange of chosen basis pieces | `AEC/Section11/infra_11_10_tb_exchange.lean` | Show each g(R_s) ∪ extra_s is a relative basis (matroid contraction, closures equal), then infra_11_4_assemble. |  |
-| `infra_11_10_tb_le_refl` | infra | Claim 11.10: identity arrow of a stage | `AEC/Section11/infra_11_10_tb_le_refl.lean` | idArrow, SystemArrow.refl, isStructIso_refl. |  |
 | `infra_11_10_tb_le_trans` | infra | Claim 11.10: composition of arrows of stages | `AEC/Section11/infra_11_10_tb_le_trans.lean` | compArrow, W.comp, SystemArrow.comp associativity. |  |
 | `infra_11_10_tb_leaf_rich` | infra | Claim 11.10: the rich leaf | `AEC/Section11/infra_11_10_tb_leaf_rich.lean` | hrich, Gb.realize, fresh_stack, diagram_preserved. |  |
 | `infra_11_10_tb_limit` | infra | Claim 11.10: limit step of a branch | `AEC/Section11/infra_11_10_tb_limit.lean` | infra_11_5_union_system, Gb.realize, as in infra_11_12_bd_limit. |  |
@@ -1971,18 +1970,18 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_10_separating` | infra | Claim 11.10 bounded testing |  |
 | done | `infra_11_10_strong_part` | infra | Claim 11.10: strong limits of an eligible subclass |  |
 | open | `infra_11_10_tb_base` | infra | Claim 11.10: root stage X |  |
-| blocked | `infra_11_10_tb_branch` | infra | Claim 11.10: the whole branch | `infra_11_10_tb_base`, `infra_11_10_tb_le_refl`, `infra_11_10_tb_le_trans`, `infra_11_10_tb_limit`, `infra_11_10_tb_succ` |
+| blocked | `infra_11_10_tb_branch` | infra | Claim 11.10: the whole branch | `infra_11_10_tb_base`, `infra_11_10_tb_le_trans`, `infra_11_10_tb_limit`, `infra_11_10_tb_succ` |
 | blocked | `infra_11_10_tb_build` | infra | Claim 11.10: tree of extensions and rich leaves | `infra_11_10_tb_branch`, `infra_11_10_tb_leaf_rich` |
 | done | `infra_11_10_tb_common` | infra | Claim 11.10: common system U with reserved coordinates |  |
 | open | `infra_11_10_tb_exchange` | infra | Claim 11.10: exchange of chosen basis pieces |  |
 | done | `infra_11_10_tb_fresh_stack` | infra | Claim 11.10: complementary pieces stack along a composite |  |
-| open | `infra_11_10_tb_le_refl` | infra | Claim 11.10: identity arrow of a stage |  |
+| done | `infra_11_10_tb_le_refl` | infra | Claim 11.10: identity arrow of a stage |  |
 | open | `infra_11_10_tb_le_trans` | infra | Claim 11.10: composition of arrows of stages |  |
 | done | `infra_11_10_tb_leaf_iso` | infra | Claim 11.10: leaf isomorphism W ≃ U |  |
 | open | `infra_11_10_tb_leaf_rich` | infra | Claim 11.10: the rich leaf |  |
 | open | `infra_11_10_tb_limit` | infra | Claim 11.10: limit step of a branch |  |
 | done | `infra_11_10_tb_return_iso` | infra | Claim 11.10: return isomorphism V ≃ X fixing f |  |
-| blocked | `infra_11_10_tb_succ` | infra | Claim 11.10: successor step of a branch | `infra_11_10_tb_le_refl`, `infra_11_10_tb_transport` |
+| blocked | `infra_11_10_tb_succ` | infra | Claim 11.10: successor step of a branch | `infra_11_10_tb_transport` |
 | blocked | `infra_11_10_tb_transport` | infra | Claim 11.10: transport of a witness to a child of V | `infra_11_10_tb_exchange` |
 | done | `infra_11_10_tbc_rich` | infra | Claim 11.10: rich extensions at categorical levels |  |
 | blocked | `infra_11_10_tree` | infra | Claim 11.10 extension tree | `infra_11_10_tree_leaves` |

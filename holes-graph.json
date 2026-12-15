@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T03:49:24Z",
+ "updated": "2026-12-15T03:51:54Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 20,
- "doneCount": 1780,
+ "sorryCount": 19,
+ "doneCount": 1781,
  "counts": {
-  "open": 12,
+  "open": 11,
   "blocked": 15,
   "provisional": 45,
-  "done": 1780,
+  "done": 1781,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 12,
+  "open": 11,
   "blocked": 15,
   "provisional": 31,
-  "done": 1589,
+  "done": 1590,
   "idk": 0
  },
  "legend": {
@@ -10822,7 +10822,6 @@
    "holes": [],
    "blockers": [
     "infra_11_10_tb_base",
-    "infra_11_10_tb_le_refl",
     "infra_11_10_tb_le_trans",
     "infra_11_10_tb_limit",
     "infra_11_10_tb_succ"
@@ -10981,7 +10980,7 @@
    "label": "Claim 11.10: identity arrow of a stage",
    "section": 11,
    "file": "AEC/Section11/infra_11_10_tb_le_refl.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "The identity of a stage is an arrow of stages.",
    "path": "main",
@@ -10998,7 +10997,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -11169,7 +11167,6 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_11_10_tb_le_refl",
     "infra_11_10_tb_transport"
    ],
    "declKind": "theorem",

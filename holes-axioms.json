@@ -1143,7 +1143,6 @@
   ],
   "infra_11_10_tb_le_refl": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7601,7 +7600,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T03:49:19Z",
+ "generated": "2026-12-15T03:51:51Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",
