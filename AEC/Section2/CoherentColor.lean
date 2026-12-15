@@ -35,11 +35,6 @@ theorem extendColor_of_le {n : ℕ} (d : (m : ℕ) → m ≤ n → 0 < m → Fam
     extendColor d c m hm hm0 = d m h hm0 := by
   simp [extendColor, h]
 
-theorem extendColor_top {n : ℕ} (d : (m : ℕ) → m ≤ n → 0 < m → FamilyCode K m)
-    (c : FamilyCode K (n + 1)) :
-    extendColor d c (n + 1) le_rfl (Nat.succ_pos n) = c := by
-  have hnot : ¬ n + 1 ≤ n := Nat.not_le.mpr (Nat.lt_succ_self n)
-  simp [extendColor, hnot]
 
 /-- A sample of size at least `κ` whose every positive `m`-tuple, `m ≤ n`, has diagram `d m`. -/
 def JointSample (n : ℕ) (d : (m : ℕ) → m ≤ n → 0 < m → FamilyCode K m)

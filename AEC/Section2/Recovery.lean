@@ -20,14 +20,6 @@ open FirstOrder Cardinal
 
 variable {K : AbstractElementaryClass.{u}}
 
-/-- The canonical language for AECs of Löwenheim–Skolem bound `lam`. -/
-def canTau (lam : Cardinal.{u}) : Tau.{u} where
-  Functions _ := Below lam
-  Relations _ := Below lam
-
-/-- The type of small codes over the canonical language of bound `lam`. -/
-def CanCode (lam : Cardinal.{u}) : Type u :=
-  SmallCode (canTau lam) lam
 
 /-- A valid ordinal code: an ordinal language together with a valid small code. -/
 def ValidOrdCode (lam : Cardinal.{u}) : Type u :=

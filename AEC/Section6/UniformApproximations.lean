@@ -57,15 +57,6 @@ variable {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} {W : WorkingSch
 
 /-! ## Lemma 5.5 exports (English step 1) -/
 
-/-- Dense rich order of size `2^η` (Lemma 5.5, first clause). -/
-theorem exists_denseRichOrder (η : Cardinal.{u}) (hη : aleph0 ≤ η) :
-    ∃ (Q : Type u) (_ : LinearOrder Q),
-      #Q = (2 : Cardinal.{u}) ^ η ∧
-      (∀ a b : Q, a < b → ∃ c, a < c ∧ c < b) ∧
-      (∀ a : Q, ∃ b, b < a) ∧ (∀ a : Q, ∃ c, a < c) ∧
-      ∀ (L R : Set Q), #L ≤ η → #R ≤ η → (∀ a ∈ L, ∀ b ∈ R, a < b) →
-        ∃ x : Q, (∀ a ∈ L, a < x) ∧ (∀ b ∈ R, x < b) :=
-  (lemma_5_5 η hη).1
 
 /-- Rich padded order at a strong limit (Lemma 5.5, second clause). -/
 theorem exists_richPaddedOrder (η : Cardinal.{u}) (hη : aleph0 ≤ η)
@@ -79,24 +70,6 @@ theorem exists_richPaddedOrder (η : Cardinal.{u}) (hη : aleph0 ≤ η)
 
 /-! ## English step 4 — pattern richness (Lemma 5.5 equivalence) -/
 
-/-- English Lemma 5.5 (equivalence): "every extension of an order pattern with at most η old and
-at most η added positions can be realized over its old positions."
-
-On any `Q` with `η`-bounded cut filling (`OrderFillsCuts`), use
-`orderPatternRealized_of_fillsCuts` (`AEC/Section5/OrderPatternRealization.lean`). Rich padded
-charts from step 1 satisfy cut filling via `lemma_5_5`. -/
-abbrev EnglishOrderPatternRealized (η : Cardinal.{u}) : Prop :=
-  ∀ {Q : Type u} [LinearOrder Q], OrderFillsCuts η Q → OrderPatternRealized η Q
-
-theorem english_orderPattern_realized_over_old (η : Cardinal.{u}) (hη : aleph0 ≤ η) :
-    EnglishOrderPatternRealized η := by
-  intro Q _ hfill
-  exact orderPatternRealized_of_fillsCuts hη hfill
-
-/-- Cut filling on the rich `Pt η` chart implies pattern realization (Lemma 5.5 specialization). -/
-theorem english_orderPattern_realized_pt (η : Cardinal.{u}) (hη : aleph0 ≤ η) :
-    OrderPatternRealized η (Pt η) :=
-  orderPatternRealized_pt η hη
 
 /-! ## NOT a Lemma 6.9 proof
 
@@ -104,47 +77,6 @@ theorem english_orderPattern_realized_pt (η : Cardinal.{u}) (hη : aleph0 ≤ �
 retained for tests. They are **not** the proof of Lemma 6.9 (which is
 `SingleModelData.exists_approximationSequence`). -/
 
-/-- At level `μ`, data in the base with reflexive inclusion (in-base actual type).
-**NOT a Lemma 6.9 proof.** -/
-structure TupleOver.InBase {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
-    {base : W.Object μ hμ} where
-  idx : Type u
-  val : idx → Occurrence K S (W.asSystem hμ base)
-  hincl : W.permitted (X := base) (Y := base) (SystemArrow.refl (W.asSystem hμ base))
-
-/-- The corresponding `TupleOver` for `InBase` data. -/
-def TupleOver.InBase.toOver {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
-    {base : W.Object μ hμ} (d : TupleOver.InBase (base := base)) :
-    TupleOver K S W hμ base :=
-  ⟨μ, hμ, base, SystemArrow.refl (W.asSystem hμ base), d.hincl, d.idx, d.val⟩
-
-/-- Constant `κ`-sequence with the same realizing tuple at every index.
-**NOT a Lemma 6.9 proof** (not English support-copy). -/
-def ApproximationSequence.ofConstFamily
-    {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {base : W.Object μ hμ}
-    (p : TupleOver K S W hμ base) {κ τ : Cardinal.{u}}
-    (κIndex : Type u) (hκ : #κIndex = κ)
-    (f : p.idx → Occurrence K S (W.asSystem hμ base))
-    (hconcat : #(κIndex × p.idx) < μ)
-    (hreal : ∀ {ι : Type u} (Z : ι → Occurrence K S (W.asSystem hμ base)),
-      #ι ≤ τ →
-        W.DiagramEq (X := p.host) (Y := base)
-          (typeJoint (p := p) Z) (seqJoint f Z)) :
-    ApproximationSequence p where
-  τ := τ
-  κIndex := κIndex
-  family := fun _ => f
-  concat_bounded := hconcat
-  few_exceptions := by
-    intro ι Z hι
-    have h0 :
-        #{i : κIndex // ¬ W.DiagramEq (X := p.host) (Y := base)
-            (typeJoint (p := p) Z) (seqJoint f Z)} = 0 := by
-      rw [Cardinal.mk_eq_zero_iff, isEmpty_subtype]
-      intro i h
-      exact h (hreal (ι := ι) (Z := Z) hι)
-    rw [h0]
-    simp
 
 /-! ## Infra board stubs (English Lem 6.9 proof sentences; board `infra_69_*`)
 
@@ -185,136 +117,6 @@ theorem infra_69_present_padded
     ⟨A, fun v => hpres.present_equiv hμ A I hIcard v,
       fun v => hpres.present_equiv hμ A I hIcard v⟩⟩
 
-/-- **Infra `infra_69_chart_iso`:** The presentation is an object of the current scheme;
-categoricity in the package gives an isomorphism with `A`.
-
-Lemma 5.4 supplies the scheme object of the padded presentation. Categoricity at `μ` identifies
-that object with `A`, and transporting along the presentation equivalence is the chart of `A`. -/
-theorem infra_69_chart_iso
-    (F : TermTemplate K S) [hpres : HasPresentations W F]
-    (hpack : HasChainUnions W)
-    (hcat : ∀ μ' ∈ W.eligible, Categorical K μ')
-    {μ : Cardinal.{u}} (hμ : μ ∈ W.eligible)
-    (I : Type u) [LinearOrder I] [Nonempty I] [IsPadded I] (hI : #I = μ)
-    (A : W.Object μ hμ) :
-    ∃ X : W.Object μ hμ,
-      (∀ v, Nonempty (((F.present I).obj v).carrier ≃[K.τ]
-        ((W.asSystem hμ X).obj v).carrier)) ∧
-      (∀ v, Nonempty (((W.asSystem hμ X).obj v).carrier ≃[K.τ]
-        ((W.asSystem hμ A).obj v).carrier)) ∧
-      ∀ v, Nonempty (((F.present I).obj v).carrier ≃[K.τ]
-        ((W.asSystem hμ A).obj v).carrier) := by
-  let X : W.Object μ hμ := A
-  have hX : ∀ v, Nonempty (((F.present I).obj v).carrier ≃[K.τ]
-      ((W.asSystem hμ X).obj v).carrier) := fun v => hpres.present_equiv hμ A I hI v
-  refine ⟨X, hX, ?_, ?_⟩
-  · intro v
-    exact (hcat μ hμ).unique_model
-      ((W.asSystem hμ X).obj v) ((W.asSystem hμ A).obj v)
-      ((W.asSystem hμ X).inK v) ((W.asSystem hμ A).inK v)
-      (W.vertex_card hμ X v) (W.vertex_card hμ A v)
-  · intro v
-    obtain ⟨ePX⟩ := hX v
-    obtain ⟨eXA⟩ := (hcat μ hμ).unique_model
-      ((W.asSystem hμ X).obj v) ((W.asSystem hμ A).obj v)
-      ((W.asSystem hμ X).inK v) ((W.asSystem hμ A).inK v)
-      (W.vertex_card hμ X v) (W.vertex_card hμ A v)
-    exact ⟨eXA.comp ePX⟩
-
-/-- **Infra `infra_69_place_type`:** Lemma 6.5, or its compact-placement proof in the padded
-chart, places `p` correctly at size `τ`.
-
-English (eventual.pdf §6.2): "Lemma 6.5, or its compact-placement proof in the padded chart,
-places `p` correctly at size `τ`."
-
-Lemma 5.5's padded chart `I` is dense. `IsPadded` supplies a skeleton `s ⊆ I` with
-`#s = #I = μ` and `WellFoundedLT s` (the inclusion into the padded chart is
-`OrderEmbedding.subtype (· ∈ s)`). Categoricity identifies `E(s)` with the base, and `p.incl`
-carries that chart into the host of `p`. The tuple `d` is `p` read in the host. So `s` is a
-well-ordered presentation of `A` of size `μ`, in the sense of Lemma 6.5, sitting inside the
-padded index. The placement is over `s`. It is not a placement over the dense order `I`, and
-`I` is not treated as `WellFoundedLT`.
-
-`exists_boundedDiagramLift` needs one function that is both a `PlacedTester` and a strict
-closure bound of `μ`. `exists_placedTester P.E P.D` gives `placedTestBound`, while
-`μ ∈ P.eligible` is only `IsClosurePoint {P.D.t, P.g}` (`P.g` is the closure bound of the
-eligible levels). Nothing puts `placedTestBound θ < μ` for every infinite `θ < μ`, so the full
-`LiftsBounded` witness (every query of size `< μ`) is not obtained from these APIs. Compact
-placement (`exists_placement_lifting`) at one `χ` with `max σ τ ≤ χ < μ`, `χ ^ σ = χ`, and
-`ℓ + σ < χ` does not need a tester. The resulting placement realizes every joint of size at
-most `max σ τ`, hence every query of size at most `τ` together with `p`.
-
-A general `WorkingScheme` still has no `Placement`: this statement is for `SingleModelData`,
-whose template is the order presentation `E`. No constant-family substitute is used. -/
-theorem infra_69_place_type
-    (P : SingleModelData K)
-    {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
-    (base : P.scheme.Object μ hμ)
-    (p : TupleOver K oneVertexShape P.scheme hμ base)
-    (hνμ : p.ν = μ)
-    {σ τ : Cardinal.{u}} (hσ : ℵ₀ ≤ σ) (hσμ : σ < μ) (hidx : #p.idx ≤ σ)
-    (hτ : ℵ₀ ≤ τ) (hτμ : τ < μ)
-    (I : Type u) [LinearOrder I] [Nonempty I] [IsPadded I] (hI : #I = μ) :
-    ∃ (s : Set I) (_ : Nonempty s) (_ : WellFoundedLT s),
-      #s = μ ∧
-      ∃ (e : (P.E.obj s).carrier ≃[K.τ] base.model.carrier)
-        (incl : Language.Embedding K.τ (P.E.obj s).carrier p.host.model.carrier)
-        (d : p.idx → p.host.model.carrier),
-        K.Strong incl ∧
-        (∀ a, incl a = (p.incl.onVertex PUnit.unit) (e a)) ∧
-        (∀ i, d i = p.host.val (p.val i)) ∧
-        Model.card p.host.model = μ ∧
-        ∃ Q : Placement P.E.lab P.E.arity s p.idx,
-          ∀ {β : Type u} (ρ : Cardinal.{u}), ℵ₀ ≤ ρ → ρ ≤ max σ τ →
-            ∀ (q : β → (P.E.obj s).carrier) (hj : #(p.idx ⊕ β) ≤ ρ),
-              Q.Lifts P.E P.D p.host.mem incl d ρ hj q := by
-  obtain ⟨s, hsCard, hsWF⟩ := IsPadded.padded (I := I)
-  have hsμ : #s = μ := hsCard.trans hI
-  let _ : WellFoundedLT s := hsWF
-  have hsNe : Nonempty s :=
-    mk_ne_zero_iff.mp (by
-      rw [hsμ]
-      exact ne_of_gt (aleph0_pos.trans_le (P.aleph0_le hμ)))
-  let _ : Nonempty s := hsNe
-  have : CategoricalUnbounded K := P.D.categoricalUnbounded
-  obtain ⟨e⟩ := P.hasPresentations.present_equiv hμ base s hsμ PUnit.unit
-  let incl : Language.Embedding K.τ (P.E.obj s).carrier p.host.model.carrier :=
-    (p.incl.onVertex PUnit.unit).comp e.toEmbedding
-  let d : p.idx → p.host.model.carrier := fun i => p.host.val (p.val i)
-  have hstrong : K.Strong incl :=
-    K.strong_trans e.toEmbedding (p.incl.onVertex PUnit.unit)
-      (strong_of_equiv K e (P.hE s)) (p.incl.onVertex_strong PUnit.unit)
-  have hcardB : Model.card p.host.model = μ := by simpa [hνμ] using p.host.card
-  have hcardS : Model.card (P.E.obj s) = μ := P.card_obj_eq hμ s hsμ
-  have hμinf : ℵ₀ ≤ μ := P.aleph0_le hμ
-  have hsum : ls K + σ < μ := add_lt_of_lt hμinf (P.ls_lt hμ) hσμ
-  have hκμ : max τ (ls K + σ) < μ := max_lt hτμ hsum
-  obtain ⟨χ, hχgt, hχμ, hpow⟩ :=
-    exists_power_fixed_below hμ.1.working.strongLimit hσ hσμ hκμ
-  have hτχ : τ < χ := (le_max_left τ (ls K + σ)).trans_lt hχgt
-  have hlsχ : ls K + σ < χ := (le_max_right τ (ls K + σ)).trans_lt hχgt
-  have hσχ : σ < χ := (self_le_add_left σ (ls K)).trans_lt hlsχ
-  have hmaxχ : max σ τ < χ := max_lt hσχ hτχ
-  have hρχμ : σ + χ < μ := add_lt_of_lt hμinf hσμ hχμ
-  have hρinf : ℵ₀ ≤ σ + χ := (hτ.trans hτχ.le).trans (self_le_add_left χ σ)
-  have ht : P.D.t (σ + χ) ≤ μ := (P.t_lt hμ hρinf hρχμ).le
-  obtain ⟨Q, hQ⟩ := exists_placement_lifting (hB := p.host.mem) (incl := incl) (d := d)
-    hstrong (P.categorical hμ) hcardB hcardS hσ hidx hlsχ hpow ht
-  refine ⟨s, hsNe, hsWF, hsμ, e, incl, d, hstrong, fun _ => rfl, fun _ => rfl, hcardB, Q, ?_⟩
-  intro β ρ hρinf' hρτ q hj
-  have hβχ : #β ≤ χ := by
-    refine le_trans ?_ (hj.trans (hρτ.trans hmaxχ.le))
-    rw [mk_sum, lift_id, lift_id]
-    exact self_le_add_left _ _
-  have hjχ : #(p.idx ⊕ β) ≤ σ + χ :=
-    hj.trans (hρτ.trans (hmaxχ.le.trans (self_le_add_left χ σ)))
-  have hls : ls K ≤ σ + χ :=
-    (self_le_add_right (ls K) σ).trans (hlsχ.le.trans (self_le_add_left χ σ))
-  have hBc : P.D.t (σ + χ) ≤ Model.card p.host.model := ht.trans hcardB.ge
-  have hJc : P.D.t (σ + χ) ≤ Model.card (P.E.obj Q.J) :=
-    (ht.trans hcardS.ge).trans (mk_le_of_injective (P.E.map Q.f).injective)
-  exact (hQ hβχ q hjχ).relevel hρinf hρinf' le_rfl
-    (hρτ.trans (hmaxχ.le.trans (self_le_add_left χ σ))) hls hBc hJc hj id
 
 /-! ## Profile-count cardinals
 
@@ -332,236 +134,6 @@ every infinite `β₀ < ℶ_ω` has relative supremum `ℶ_ω`
 (`exists_closurePoint_profileSup_eq`). A start below `θ₀` is a different tower.
 `D.t σ ≥ σ⁺` does not escape one power set (`succ_le_two_pow`). -/
 
-/-- One English profile step stays strictly below a strong limit. -/
-theorem profileStep_lt_of_strongLimit {μ β σ b : Cardinal.{u}} (hμ : μ.IsStrongLimit)
-    (hβ : β < μ) (hσ : σ < μ) (hb : b < μ) :
-    (2 : Cardinal.{u}) ^ β + σ + b < μ := by
-  have h2 : (2 : Cardinal.{u}) ^ β < μ := hμ.isStrongPrelimit hβ
-  exact add_lt_of_lt hμ.aleph0_le (add_lt_of_lt hμ.aleph0_le h2 hσ) hb
-
-/-- Eligible levels kill each single power set. -/
-theorem eligible_pow_lt (P : SingleModelData K) {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
-    {β : Cardinal.{u}} (hβ : β < μ) : (2 : Cardinal.{u}) ^ β < μ :=
-  hμ.1.working.strongLimit.isStrongPrelimit hβ
-
-/-- `ℶ_ω` is a strong limit. -/
-theorem isStrongLimit_beth_omega : IsStrongLimit (beth (Ordinal.omega0 : Ordinal.{u})) :=
-  isStrongLimit_beth.mpr Ordinal.isSuccLimit_omega0.isSuccPrelimit
-
-/-- The `ω`-iteration of the beth function is `ℶ_ω` itself. -/
-theorem iSup_nat_beth_eq_beth_omega :
-    (⨆ n : ℕ, beth (n : Ordinal.{u})) = beth (Ordinal.omega0 : Ordinal.{u}) := by
-  refine le_antisymm
-      (ciSup_le fun n => beth_mono (le_of_lt (Ordinal.natCast_lt_omega0 n))) ?_
-  rw [beth_limit Ordinal.isSuccLimit_omega0]
-  have : Nonempty ↑(Set.Iio (Ordinal.omega0 : Ordinal.{u})) :=
-    ⟨⟨(0 : ℕ), Ordinal.natCast_lt_omega0 0⟩⟩
-  refine ciSup_le fun a => ?_
-  rcases Ordinal.eq_natCast_or_omega0_le a.1 with ⟨n, hn⟩ | hω
-  · rw [hn]
-    exact le_ciSup (f := fun n : ℕ => beth (n : Ordinal.{u})) bddAbove_of_small n
-  · exact absurd hω (not_le_of_gt a.2)
-
-/-- `ℶ_ω` has cofinality `ℵ₀`, as a cardinal. -/
-theorem cof_ord_beth_omega :
-    Ordinal.cof (beth (Ordinal.omega0 : Ordinal.{u})).ord = ℵ₀ := by
-  have hEq : (beth (Ordinal.omega0 : Ordinal.{u})).ord =
-      ⨆ n : ℕ, (beth (n : Ordinal.{u})).ord := by
-    rw [← Ordinal.iSup_ord, iSup_nat_beth_eq_beth_omega]
-  rw [hEq]
-  have h := Ordinal.lift_cof_iSup (β := ℕ)
-    (f := fun n => (beth (n : Ordinal.{u})).ord)
-    (fun a b hab => Cardinal.ord_lt_ord.mpr (beth_strictMono (Nat.cast_lt.mpr hab)))
-  rw [Order.cof_nat, Cardinal.lift_uzero, Cardinal.lift_aleph0] at h
-  exact h
-
-/-- The relative power-set tower from `β`: `β`, `2^β`, `2^(2^β)`, …. -/
-def profileTower (β : Cardinal.{u}) : ℕ → Cardinal.{u}
-  | 0 => β
-  | n + 1 => (2 : Cardinal.{u}) ^ profileTower β n
-
-theorem profileTower_mono_start {a b : Cardinal.{u}} (h : a ≤ b) (n : ℕ) :
-    profileTower a n ≤ profileTower b n := by
-  induction n with
-  | zero => exact h
-  | succ _ ih => exact power_le_power_left two_ne_zero ih
-
-theorem profileTower_aleph0 (n : ℕ) : profileTower ℵ₀ n = beth (n : Ordinal.{u}) := by
-  induction n with
-  | zero => simp [profileTower, beth_zero]
-  | succ n ih =>
-    rw [show profileTower ℵ₀ (n + 1) = (2 : Cardinal.{u}) ^ profileTower ℵ₀ n from rfl, ih,
-      ← beth_add_one]
-    simp [Nat.cast_succ]
-
-/-- The absolute tower from `ℵ₀` is `ℶ_ω`. -/
-theorem iSup_profileTower_aleph0_eq_beth_omega :
-    (⨆ n, profileTower (ℵ₀ : Cardinal.{u}) n) = beth (Ordinal.omega0 : Ordinal.{u}) := by
-  rw [← iSup_nat_beth_eq_beth_omega]
-  refine le_antisymm ?_ ?_
-  · refine ciSup_le fun n => ?_
-    rw [profileTower_aleph0]
-    exact le_ciSup (f := fun n : ℕ => beth (n : Ordinal.{u})) bddAbove_of_small n
-  · refine ciSup_le fun n => ?_
-    rw [← profileTower_aleph0]
-    exact le_ciSup (f := fun n : ℕ => profileTower (ℵ₀ : Cardinal.{u}) n) bddAbove_of_small n
-
-/-- A cardinal successor lies under one power set. `σ⁺ ≤ D.t σ` does not exceed `2^σ`. -/
-theorem succ_le_two_pow (a : Cardinal.{u}) : Order.succ a ≤ (2 : Cardinal.{u}) ^ a :=
-  Order.succ_le_of_lt (cantor a)
-
-theorem closureTower_succ_of_absorbed (t g : Cardinal.{u} → Cardinal.{u}) (κ : Cardinal.{u})
-    (n : ℕ) (habs : closureBound t g (closureTower t g κ n) ≤
-      (2 : Cardinal.{u}) ^ closureTower t g κ n) :
-    closureTower t g κ (n + 1) =
-      Order.succ ((2 : Cardinal.{u}) ^ closureTower t g κ n) := by
-  have hmax : (2 : Cardinal.{u}) ^ closureTower t g κ n ⊔
-      closureBound t g (closureTower t g κ n) =
-      (2 : Cardinal.{u}) ^ closureTower t g κ n := max_eq_left habs
-  have hdef : closureTower t g κ (n + 1) =
-      Order.succ ((2 : Cardinal.{u}) ^ closureTower t g κ n ⊔
-        closureBound t g (closureTower t g κ n)) := rfl
-  rw [hdef, hmax]
-
-theorem profileTower_le_closureTower (t g : Cardinal.{u} → Cardinal.{u}) {κ : Cardinal.{u}}
-    (hκ : ℵ₀ ≤ κ)
-    (habs : ∀ n, closureBound t g (closureTower t g κ n) ≤
-      (2 : Cardinal.{u}) ^ closureTower t g κ n)
-    (n : ℕ) : profileTower κ n ≤ closureTower t g κ n := by
-  induction n with
-  | zero =>
-    have h0 : closureTower t g κ 0 = κ := by
-      change max κ ℵ₀ = κ
-      exact max_eq_left hκ
-    rw [show profileTower κ 0 = κ from rfl, h0]
-  | succ n ih =>
-    change (2 : Cardinal.{u}) ^ profileTower κ n ≤ closureTower t g κ (n + 1)
-    exact (power_le_power_left two_ne_zero ih).trans (by
-      rw [closureTower_succ_of_absorbed t g κ n (habs n)]
-      exact (Order.lt_succ _).le)
-
-theorem closureTower_le_profileTower_even (t g : Cardinal.{u} → Cardinal.{u})
-    {κ : Cardinal.{u}} (hκ : ℵ₀ ≤ κ)
-    (habs : ∀ n, closureBound t g (closureTower t g κ n) ≤
-      (2 : Cardinal.{u}) ^ closureTower t g κ n)
-    (n : ℕ) : closureTower t g κ n ≤ profileTower κ (2 * n) := by
-  induction n with
-  | zero =>
-    have h0 : closureTower t g κ 0 = κ := by
-      change max κ ℵ₀ = κ
-      exact max_eq_left hκ
-    rw [h0]
-    exact le_of_eq (show κ = profileTower κ 0 from rfl)
-  | succ n ih =>
-    rw [closureTower_succ_of_absorbed t g κ n (habs n)]
-    refine le_trans (Order.succ_le_succ (power_le_power_left two_ne_zero ih)) ?_
-    refine le_trans (Order.succ_le_of_lt (cantor _)) ?_
-    have hstep : (2 : Cardinal.{u}) ^ ((2 : Cardinal.{u}) ^ profileTower κ (2 * n)) =
-        profileTower κ (2 * (n + 1)) := by
-      have h1 : (2 : Cardinal.{u}) ^ profileTower κ (2 * n) =
-          profileTower κ (2 * n + 1) := rfl
-      have h2 : (2 : Cardinal.{u}) ^ profileTower κ (2 * n + 1) =
-          profileTower κ (2 * n + 2) := rfl
-      have h3 : 2 * n + 2 = 2 * (n + 1) := (Nat.mul_succ 2 n).symm
-      rw [h1, h2, h3]
-    exact le_of_eq hstep
-
-/-- Under absorption, the relative tower from the base of a closure tower is the closure point. -/
-theorem iSup_profileTower_eq_iSup_closureTower (t g : Cardinal.{u} → Cardinal.{u})
-    {κ : Cardinal.{u}} (hκ : ℵ₀ ≤ κ)
-    (habs : ∀ n, closureBound t g (closureTower t g κ n) ≤
-      (2 : Cardinal.{u}) ^ closureTower t g κ n) :
-    (⨆ n, profileTower κ n) = ⨆ n, closureTower t g κ n := by
-  refine le_antisymm
-      (ciSup_le fun n => (profileTower_le_closureTower t g hκ habs n).trans
-        (closureTower_le_iSup t g κ n)) ?_
-  refine ciSup_le fun n => (closureTower_le_profileTower_even t g hκ habs n).trans ?_
-  exact le_ciSup (f := profileTower κ) bddAbove_of_small (2 * n)
-
-/-- A relative tower that starts at or above the base of an absorbed closure tower, and
-strictly below the closure point, is cofinal: its supremum equals the closure point.
-Cofinality `ℵ₀` is used only through that equality. A start below `θ₀` is not claimed. -/
-theorem iSup_profileTower_eq_of_ge (t g : Cardinal.{u} → Cardinal.{u})
-    {κ β₀ : Cardinal.{u}} (hκ : ℵ₀ ≤ κ)
-    (habs : ∀ n, closureBound t g (closureTower t g κ n) ≤
-      (2 : Cardinal.{u}) ^ closureTower t g κ n)
-    (hβ : κ ≤ β₀) (hβμ : β₀ < ⨆ n, closureTower t g κ n) :
-    (⨆ n, profileTower β₀ n) = ⨆ n, closureTower t g κ n := by
-  have hSL : (⨆ n, closureTower t g κ n).IsStrongLimit :=
-    (closureTower_iSup_isWorkingLevel t g κ).strongLimit
-  have hstep : ∀ n, profileTower β₀ n < ⨆ k, closureTower t g κ k := by
-    intro n
-    induction n with
-    | zero => exact hβμ
-    | succ _ ih => exact hSL.isStrongPrelimit ih
-  refine le_antisymm (ciSup_le fun n => (hstep n).le) ?_
-  rw [← iSup_profileTower_eq_iSup_closureTower t g hκ habs]
-  refine ciSup_le fun n => (profileTower_mono_start hβ n).trans ?_
-  exact le_ciSup (f := profileTower β₀) bddAbove_of_small n
-
-theorem closureBound_aleph0 (κ : Cardinal.{u}) :
-    closureBound (fun _ : Cardinal.{u} => ℵ₀) (fun _ : Cardinal.{u} => ℵ₀) κ = ℵ₀ := by
-  have : Nonempty (Set.Iic κ) := ⟨⟨κ, Set.mem_Iic.mpr le_rfl⟩⟩
-  unfold closureBound
-  simp only [sup_idem]
-  exact ciSup_const
-
-theorem absorbed_const_aleph0 (n : ℕ) :
-    closureBound (fun _ : Cardinal.{u} => ℵ₀) (fun _ : Cardinal.{u} => ℵ₀)
-        (closureTower (fun _ : Cardinal.{u} => ℵ₀) (fun _ : Cardinal.{u} => ℵ₀) ℵ₀ n) ≤
-      (2 : Cardinal.{u}) ^
-        closureTower (fun _ : Cardinal.{u} => ℵ₀) (fun _ : Cardinal.{u} => ℵ₀) ℵ₀ n := by
-  rw [closureBound_aleph0]
-  have h0 : ℵ₀ ≤ closureTower (fun _ : Cardinal.{u} => ℵ₀) (fun _ : Cardinal.{u} => ℵ₀) ℵ₀ 0 := by
-    change ℵ₀ ≤ max ℵ₀ ℵ₀
-    exact le_max_left _ _
-  have hθ : ℵ₀ ≤
-      closureTower (fun _ : Cardinal.{u} => ℵ₀) (fun _ : Cardinal.{u} => ℵ₀) ℵ₀ n :=
-    h0.trans ((closureTower_strictMono (fun _ : Cardinal.{u} => ℵ₀)
-      (fun _ : Cardinal.{u} => ℵ₀) ℵ₀).monotone (Nat.zero_le n))
-  exact hθ.trans (le_of_lt (cantor _))
-
-theorem iSup_const_closureTower_eq_beth_omega :
-    (⨆ n, closureTower (fun _ : Cardinal.{u} => ℵ₀) (fun _ : Cardinal.{u} => ℵ₀) ℵ₀ n) =
-      beth (Ordinal.omega0 : Ordinal.{u}) := by
-  rw [← iSup_profileTower_eq_iSup_closureTower (fun _ : Cardinal.{u} => ℵ₀)
-      (fun _ : Cardinal.{u} => ℵ₀) le_rfl absorbed_const_aleph0]
-  exact iSup_profileTower_aleph0_eq_beth_omega
-
-theorem isClosurePoint_const_aleph0 :
-    IsClosurePoint {(fun _ : Cardinal.{u} => ℵ₀), (fun _ : Cardinal.{u} => ℵ₀)}
-      (⨆ n, closureTower (fun _ : Cardinal.{u} => ℵ₀) (fun _ : Cardinal.{u} => ℵ₀) ℵ₀ n) := by
-  let t : Cardinal.{u} → Cardinal.{u} := fun _ => ℵ₀
-  let g : Cardinal.{u} → Cardinal.{u} := fun _ => ℵ₀
-  refine ⟨closureTower_iSup_isWorkingLevel t g ℵ₀, fun u hu => ⟨fun θ _ hθμ => ?_⟩⟩
-  have h := closureTower_iSup_closed t g ℵ₀ θ hθμ
-  rcases Set.mem_insert_iff.mp hu with rfl | hu
-  · exact le_sup_left.trans_lt h
-  · rw [Set.mem_singleton_iff] at hu
-    subst hu
-    exact le_sup_right.trans_lt h
-
-/-- The zero-bound closure point is `ℶ_ω`. Every infinite `β₀` below it has relative
-power-set supremum equal to the closure point, not strictly below it. -/
-theorem exists_closurePoint_profileSup_eq :
-    ∃ (t g : Cardinal.{u} → Cardinal.{u}) (μ : Cardinal.{u}),
-      IsClosurePoint {t, g} μ ∧
-      μ = beth (Ordinal.omega0 : Ordinal.{u}) ∧
-      ∀ β₀, ℵ₀ ≤ β₀ → β₀ < μ → (⨆ n, profileTower β₀ n) = μ := by
-  let t : Cardinal.{u} → Cardinal.{u} := fun _ => ℵ₀
-  let g : Cardinal.{u} → Cardinal.{u} := fun _ => ℵ₀
-  refine ⟨t, g, ⨆ n, closureTower t g ℵ₀ n, isClosurePoint_const_aleph0,
-    iSup_const_closureTower_eq_beth_omega, fun β₀ hβ hβμ => ?_⟩
-  exact iSup_profileTower_eq_of_ge t g le_rfl absorbed_const_aleph0 hβ hβμ
-
-theorem not_profileSup_lt_const_closurePoint {β₀ : Cardinal.{u}} (hβ : ℵ₀ ≤ β₀)
-    (hβμ : β₀ < ⨆ n, closureTower (fun _ : Cardinal.{u} => ℵ₀)
-      (fun _ : Cardinal.{u} => ℵ₀) ℵ₀ n) :
-    ¬ (⨆ n, profileTower β₀ n) <
-        ⨆ n, closureTower (fun _ : Cardinal.{u} => ℵ₀) (fun _ : Cardinal.{u} => ℵ₀) ℵ₀ n := by
-  rw [iSup_profileTower_eq_of_ge (fun _ : Cardinal.{u} => ℵ₀) (fun _ : Cardinal.{u} => ℵ₀)
-      le_rfl absorbed_const_aleph0 hβ hβμ]
-  exact lt_irrefl _
 
 /-- **Infra `infra_69_place_on_fills`:** Lemma 6.4, padded clause, at one test size.
 
@@ -819,9 +391,6 @@ theorem exists_old_index {a : J} (ha : a ∈ C.anchors) : ∃ i : I, C.old i = a
   · rcases hsep with ⟨_p, rfl⟩
     exact ⟨C.sepAt _, rfl⟩
 
-/-- Strict slot over the anchor set. -/
-def SameSlot (x y : J) : Prop :=
-  ∀ a ∈ C.anchors, a < x ↔ a < y
 
 /-- Old indices of anchors strictly to the left of `x`. -/
 def anchorLeft (x : J) : Set I :=
@@ -1063,59 +632,6 @@ theorem slotCarrier_convex (x : J) : IsConvexRegion (C.slotCarrier x) := by
 
 end ChartSupport
 
-/-- **Infra `infra_69_shared_supports`:** Keep every extra supporting position that belongs to
-the old chart. -/
-theorem infra_69_shared_supports {I J : Type u} [LinearOrder I] [LinearOrder J]
-    (C : ChartSupport I J) :
-    (∀ x : J, x ∈ C.shared ↔ x ∈ C.support ∧ x ∈ Set.range (⇑C.old)) ∧
-    C.shared ∪ C.unshared = C.support ∧
-    Disjoint C.shared C.unshared := by
-  refine ⟨fun x => by simp [ChartSupport.shared, Set.mem_inter_iff], ?_, ?_⟩
-  · ext x
-    constructor
-    · rintro (hx | hx)
-      · exact hx.1
-      · exact hx.1
-    · intro hx
-      by_cases h : x ∈ Set.range (⇑C.old)
-      · exact Or.inl ⟨hx, h⟩
-      · exact Or.inr ⟨hx, h⟩
-  · rw [Set.disjoint_iff]
-    intro x hx
-    exact hx.2.2 hx.1.2
-
-/-- **Infra `infra_69_cut_clusters`:** Partition the other supporting positions into clusters
-according to their strict cut over the entire old order. -/
-theorem infra_69_cut_clusters {I J : Type u} [LinearOrder I] [LinearOrder J]
-    (C : ChartSupport I J) :
-    Function.Surjective C.clusterMk ∧
-    ∀ x y : C.unshared, C.clusterMk x = C.clusterMk y ↔ C.SameCut x.1 y.1 := by
-  refine ⟨?_, ?_⟩
-  · intro q
-    obtain ⟨x, hx⟩ := Quotient.exists_rep q
-    exact ⟨x, hx⟩
-  · intro x y
-    simp only [ChartSupport.clusterMk]
-    exact
-      ⟨fun h => Quotient.exact (s := C.cutSetoid C.unshared) h,
-        fun h => Quotient.sound (s := C.cutSetoid C.unshared) h⟩
-
-/-- **Infra `infra_69_separators`:** For every pair of distinct cuts choose an old position
-separating them. The chosen position is an anchor. -/
-theorem infra_69_separators {I J : Type u} [LinearOrder I] [LinearOrder J]
-    (C : ChartSupport I J) :
-    ∀ x y : J, x ∈ C.unshared → y ∈ C.unshared → ¬ C.SameCut x y →
-      ∃ i : I, C.old i ∈ C.anchors ∧ (C.old i < x) ≠ (C.old i < y) := by
-  intro x y hx hy hcut
-  let p : C.sepIndex := ⟨(x, y), hx, hy, hcut⟩
-  refine ⟨C.sepAt p, ?_, C.sepAt_spec p⟩
-  exact Or.inr ⟨p, rfl⟩
-
-/-- **Infra `infra_69_include_shared`:** Include the shared supporting positions as well. -/
-theorem infra_69_include_shared {I J : Type u} [LinearOrder I] [LinearOrder J]
-    (C : ChartSupport I J) :
-    C.shared ⊆ C.anchors ∧ C.anchors = C.shared ∪ C.sepImage :=
-  ⟨fun _ hx => Or.inl hx, rfl⟩
 
 /-- **Infra `infra_69_anchor_bound`:** This gives a bounded anchor set of size at most
 `σ + ℵ₀`. -/
@@ -1124,20 +640,6 @@ theorem infra_69_anchor_bound {I J : Type u} [LinearOrder I] [LinearOrder J]
     #C.anchors ≤ σ + ℵ₀ :=
   C.anchor_card_le hσ hsup
 
-/-- **Infra `infra_69_slot_assignment`:** Each unshared cluster belongs to a different strict
-slot over the anchors. -/
-theorem infra_69_slot_assignment {I J : Type u} [LinearOrder I] [LinearOrder J]
-    (C : ChartSupport I J) {x y : J} (hx : x ∈ C.unshared) (hy : y ∈ C.unshared) :
-    C.SameCut x y ↔ C.SameSlot x y := by
-  constructor
-  · intro hcut a ha
-    obtain ⟨i, rfl⟩ := C.exists_old_index ha
-    exact hcut i
-  · intro hslot
-    by_contra hcut
-    let p : C.sepIndex := ⟨(x, y), hx, hy, hcut⟩
-    have ha : C.old (C.sepAt p) ∈ C.anchors := Or.inr ⟨p, rfl⟩
-    exact C.sepAt_spec p (propext (hslot _ ha))
 
 /-- **Infra `infra_69_disjoint_regions`:** In each such anchor slot, choose `κ` pairwise
 disjoint convex regions in the old order.
@@ -1309,27 +811,6 @@ theorem encode_seed_lt_seed {i j : κIndex} :
   · intro hij
     exact Or.inl hij
 
-theorem not_encode_seed_lt_left (i : κIndex) (a : Left) :
-    ¬ encode (Pos.seed i : Pos κIndex Cluster Left Right) <
-        encode (Pos.left a : Pos κIndex Cluster Left Right) := by
-  intro h
-  simp only [encode] at h
-  rw [Sum.Lex.inl_lt_inl_iff] at h
-  exact Sum.Lex.not_inr_lt_inl h
-
-theorem not_encode_right_lt_left (a : Right) (b : Left) :
-    ¬ encode (Pos.right a : Pos κIndex Cluster Left Right) <
-        encode (Pos.left b : Pos κIndex Cluster Left Right) := by
-  intro h
-  simp only [encode] at h
-  exact Sum.Lex.not_inr_lt_inl h
-
-theorem not_encode_right_lt_seed (a : Right) (i : κIndex) :
-    ¬ encode (Pos.right a : Pos κIndex Cluster Left Right) <
-        encode (Pos.seed i : Pos κIndex Cluster Left Right) := by
-  intro h
-  simp only [encode] at h
-  exact Sum.Lex.not_inr_lt_inl h
 
 theorem encode_left_lt_copy (a : Left) (i : κIndex) (y : Cluster) :
     encode (Pos.left a : Pos κIndex Cluster Left Right) <
@@ -1497,16 +978,6 @@ end
 
 end SupportCopy
 
-/-- The old index of a supporting position off the old chart. -/
-def ChartSupport.asUnshared {I J : Type u} [LinearOrder I] [LinearOrder J]
-    {C : ChartSupport I J} (s : C.support) (hs : s.1 ∉ Set.range (⇑C.old)) : C.unshared :=
-  ⟨s.1, s.2, hs⟩
-
-/-- That position, read in its own cut-cluster. -/
-def ChartSupport.asCluster {I J : Type u} [LinearOrder I] [LinearOrder J]
-    {C : ChartSupport I J} (s : C.support) (hs : s.1 ∉ Set.range (⇑C.old)) :
-    ↥(C.clusterAt s.1) :=
-  ⟨s.1, ⟨s.2, hs⟩, C.sameCut_refl s.1⟩
 
 /-- **Infra `infra_69_copy_cluster`:** In the `i`th region, put a copy of the corresponding
 cluster with its internal order.
@@ -1704,119 +1175,6 @@ theorem infra_69_copy_cluster {I J : Type u} [LinearOrder I] [LinearOrder J]
     exact ⟨by simpa [copy, OrderEmbedding.coe_ofStrictMono] using hanchor i y a,
       by simpa [copy, OrderEmbedding.coe_ofStrictMono] using hanchorR i y a⟩
 
-/-- **Infra `infra_69_interpret_copies`:** Use the original labels and the unchanged shared
-positions to obtain `vᵢ ∈ A`.
-
-Shared positions stay on their old indices. Each unshared position is replaced by its copy,
-which is an index of the old chart, so every position of `vᵢ` lies on the chart of `A`.
-Labels are the original ones. -/
-theorem infra_69_interpret_copies
-    {I J Lab : Type u} [LinearOrder I] [LinearOrder J]
-    (C : ChartSupport I J) (label : C.support → Lab) {κIndex : Type u}
-    (copy : ∀ x : C.unshared, κIndex → ↥(C.clusterAt x.1) ↪o I) :
-    ∃ (position : κIndex → C.support → I) (label' : κIndex → C.support → Lab),
-      (∀ i s, label' i s = label s) ∧
-      (∀ i s, (hs : s.1 ∈ C.shared) → C.old (position i s) = s.1) ∧
-      (∀ i s, (hu : s.1 ∉ Set.range (⇑C.old)) →
-        position i s = copy (C.asUnshared s hu) i (C.asCluster s hu)) := by
-  classical
-  let position : κIndex → C.support → I := fun i s =>
-    if h : ∃ j : I, C.old j = s.1 then
-      Classical.choose h
-    else
-      copy
-        (C.asUnshared s (by
-          intro hr
-          exact h (Set.mem_range.mp hr)))
-        i
-        (C.asCluster s (by
-          intro hr
-          exact h (Set.mem_range.mp hr)))
-  refine ⟨position, fun _ s => label s, fun _ _ => rfl, ?_, ?_⟩
-  · intro i s hs
-    have hex : ∃ j : I, C.old j = s.1 := Set.mem_range.mp hs.2
-    simp only [position]
-    split
-    · next h => exact Classical.choose_spec h
-    · next h => exact absurd hex h
-  · intro i s hu
-    simp only [position]
-    split
-    · next h => exact absurd (Set.mem_range.mpr h) hu
-    · rfl
-
-/-- **Infra `infra_69_choose_supports`:** Choose a query `Z` and one finite support for each
-of its elements. -/
-theorem infra_69_choose_supports {J Z : Type u} (avail : Z → Set (Set J))
-    (hfin : ∀ z s, s ∈ avail z → s.Finite) (hne : ∀ z, (avail z).Nonempty) :
-    ∃ support : Z → Set J, ∀ z, support z ∈ avail z ∧ (support z).Finite := by
-  classical
-  exact ⟨fun z => Classical.choose (hne z),
-    fun z => ⟨Classical.choose_spec (hne z), hfin z _ (Classical.choose_spec (hne z))⟩⟩
-
-/-- **Infra `infra_69_whole_block_diff`:** If these supports avoid every region used for the
-`i`th copies, then each copied cluster and the original cluster can differ relative to the
-query only by passing whole blocks of parameter positions.
-
-A query set disjoint from a convex region lies entirely to one side of any block inside that
-region. An old-chart query cannot split the original cluster: a point of the old chart is not
-an unshared cluster point, and the cluster is one strict cut. -/
-theorem infra_69_whole_block_diff {I J : Type u} [LinearOrder I] [LinearOrder J]
-    (C : ChartSupport I J) {x : J} (_hx : x ∈ C.unshared)
-    {region block queryI : Set I} (hconv : IsConvexRegion region) (hblock : block ⊆ region)
-    (havoidI : Disjoint queryI region) {queryJ : Set J}
-    (hq : queryJ ⊆ Set.range (⇑C.old)) :
-    (∀ q ∈ queryI, (∀ b ∈ block, b < q) ∨ (∀ b ∈ block, q < b)) ∧
-    (∀ q ∈ queryJ, (∀ y ∈ C.clusterAt x, y < q) ∨ (∀ y ∈ C.clusterAt x, q < y)) := by
-  refine ⟨?_, ?_⟩
-  · intro q hqmem
-    by_contra hbad
-    rw [not_or] at hbad
-    obtain ⟨b1, hb1⟩ := not_forall.mp hbad.1
-    obtain ⟨b2, hb2⟩ := not_forall.mp hbad.2
-    rw [not_imp] at hb1
-    rw [not_imp] at hb2
-    obtain ⟨hb1, h1⟩ := hb1
-    obtain ⟨hb2, h2⟩ := hb2
-    have hqreg : q ∈ region :=
-      hconv b2 (hblock hb2) b1 (hblock hb1) q (le_of_not_gt h2) (le_of_not_gt h1)
-    exact (Set.mem_empty_iff_false q).1 ((Set.disjoint_iff.mp havoidI) ⟨hqmem, hqreg⟩)
-  · intro q hqmem
-    obtain ⟨i, rfl⟩ := hq hqmem
-    by_contra hbad
-    rw [not_or] at hbad
-    obtain ⟨y, hyimp⟩ := not_forall.mp hbad.1
-    obtain ⟨z, hzimp⟩ := not_forall.mp hbad.2
-    rw [not_imp] at hyimp
-    rw [not_imp] at hzimp
-    obtain ⟨hy, hynot⟩ := hyimp
-    obtain ⟨hz, hznot⟩ := hzimp
-    have hiy : C.old i ≤ y := le_of_not_gt hynot
-    have hzi : z ≤ C.old i := le_of_not_gt hznot
-    by_cases hqe : C.old i = y
-    · exact hy.1.2 ⟨i, hqe⟩
-    · by_cases hqz : C.old i = z
-      · exact hz.1.2 ⟨i, hqz⟩
-      · have hltz : z < C.old i := lt_of_le_of_ne hzi (Ne.symm hqz)
-        have hlty : C.old i < y := lt_of_le_of_ne hiy hqe
-        have hcut : C.SameCut y z := C.sameCut_trans (C.sameCut_symm hy.2) hz.2
-        exact not_lt_of_gt hltz ((hcut i).1 hlty)
-
-/-- **Infra `infra_69_no_internal_hits`:** There are no hits or separations inside a cluster.
-A cluster point lies off the old chart, two points of one cluster determine the same strict
-cut, and no old position lies strictly between them. -/
-theorem infra_69_no_internal_hits {I J : Type u} [LinearOrder I] [LinearOrder J]
-    (C : ChartSupport I J) {x : J} :
-    (∀ y ∈ C.clusterAt x, y ∉ Set.range (⇑C.old)) ∧
-    (∀ y ∈ C.clusterAt x, ∀ z ∈ C.clusterAt x, C.SameCut y z) ∧
-    (∀ y ∈ C.clusterAt x, ∀ z ∈ C.clusterAt x, ∀ i : I,
-      ¬ (y < C.old i ∧ C.old i < z)) := by
-  refine ⟨fun y hy => hy.1.2, ?_, ?_⟩
-  · intro y hy z hz
-    exact C.sameCut_trans (C.sameCut_symm hy.2) hz.2
-  · intro y hy z hz i ⟨hyl, hiz⟩
-    have hcut : C.SameCut y z := C.sameCut_trans (C.sameCut_symm hy.2) hz.2
-    exact not_lt_of_gt hyl ((hcut i).2 hiz)
 
 namespace ChartSupport
 
@@ -2353,36 +1711,6 @@ theorem infra_69_finitary_exceptions {α ι Z : Type u} (region : ι → Set α)
       exact Subtype.ext (congrArg (fun s : ↥(⋃ z, hitSet z) => (s : ι)) h)
   exact hsub.trans (hunion.trans hmul)
 
-/-- **Infra `infra_69_subtuple_uniform`:** The same set of good indices works for every
-subtuple of `v`. This is `ApproximationSequence.subtuple_uniform`: a bad index for a
-subtuple is already bad for the full tuple, so the `|Z| + ℵ₀` bound carries over. -/
-theorem infra_69_subtuple_uniform
-    {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {base : W.Object μ hμ}
-    (p : TupleOver K S W hμ base) (seq : ApproximationSequence p) :
-    seq.HasSubtupleBound :=
-  seq.subtuple_uniform
-
-/-- **Infra `infra_69_uniformity_bounds`:** Only bounded support patterns, the fixed labels,
-rich orders at bounded arities, and the compact-placement bounds were used.
-
-The cardinals that the construction spends are determined by `b`, `σ`, `τ`, `κ`, and the
-fixed scheme (`ls K`). The level and the type do not appear. -/
-theorem infra_69_uniformity_bounds (b σ τ κ χ : Cardinal.{u})
-    (hσ : ℵ₀ ≤ σ) (hτ : ℵ₀ ≤ τ) (hκ : ℵ₀ ≤ κ)
-    (hpow : χ ^ σ = χ) (hb : b + σ < χ)
-    (hχ : ls K + (2 : Cardinal.{u}) ^ ((2 : Cardinal.{u}) ^ σ) ≤ χ) :
-    σ + ℵ₀ ≤ σ + κ ∧
-    σ + κ = max σ κ ∧
-    (σ + κ) * (σ + κ) = σ + κ ∧
-    (∀ z : Cardinal.{u}, z ≤ τ → z + ℵ₀ ≤ τ + ℵ₀) ∧
-    χ ^ σ = χ ∧
-    b + σ < χ ∧
-    ls K + (2 : Cardinal.{u}) ^ ((2 : Cardinal.{u}) ^ σ) ≤ χ ∧
-    τ + κ = max τ κ := by
-  refine ⟨add_le_add le_rfl hκ, add_eq_max hσ, ?_, ?_, hpow, hb, hχ, add_eq_max hτ⟩
-  · rw [mul_eq_self (hσ.trans (self_le_add_right σ κ))]
-  · intro z hz
-    exact add_le_add hz le_rfl
 
 /-! ## The κ-family (support copies, then the finitary hit set) -/
 
@@ -3047,8 +2375,6 @@ theorem infra_69_assemble
   exact infra_69_support_copy_sequence P hμ base p hνμ σ τ κ hσ hσμ hidx hτ hτμ hκ hκμ
     hprod hIcard hfill e incl d (fun _ => rfl) (fun _ => rfl) Q hQ
 
-/-- Deprecated mega-name: use `infra_69_assemble`. -/
-abbrev support_copy_exception_and_assembly := @infra_69_assemble
 
 /-! ## Recursion-closed eligible levels -/
 
@@ -3162,12 +2488,6 @@ image of `P.scheme.DiagramEq` under a categoricity carrier equivalence, so the s
 chain does not apply. Lemma 6.9 is `SingleModelData.exists_approximationSequence`
 (`infra_69_assemble`). -/
 
-/-- Push a one-vertex occurrence along a carrier equivalence. The vertex is `PUnit.unit`. -/
-def infra_69_pushOcc {SP SW : SystemObject K oneVertexShape}
-    (e : (SP.obj PUnit.unit).carrier ≃[K.τ] (SW.obj PUnit.unit).carrier)
-    (x : Occurrence K oneVertexShape SP) : Occurrence K oneVertexShape SW :=
-  ⟨PUnit.unit,
-    e (cast (congrArg (fun v => (SP.obj v).carrier) (Subsingleton.elim x.1 PUnit.unit)) x.2)⟩
 
 /-- The `SystemArrow` of a one-vertex carrier equivalence between single-model objects. -/
 noncomputable def infra_69_equivArrow
@@ -3178,63 +2498,6 @@ noncomputable def infra_69_equivArrow
     SystemArrow K oneVertexShape (P.scheme.asSystem hμ B) (P.scheme.asSystem hμ A) :=
   oneVertexArrow e.toEmbedding (strong_of_equiv K e B.mem)
 
-theorem infra_69_pushOcc_equivArrow
-    (P : SingleModelData K) {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
-    (A B : P.scheme.Object μ hμ)
-    (e : ((P.scheme.asSystem hμ B).obj PUnit.unit).carrier ≃[K.τ]
-      ((P.scheme.asSystem hμ A).obj PUnit.unit).carrier)
-    (x : Occurrence K oneVertexShape (P.scheme.asSystem hμ B)) :
-    infra_69_pushOcc e x =
-      ⟨x.1, (infra_69_equivArrow P hμ A B e).onVertex x.1 x.2⟩ := by
-  refine Sigma.ext (Subsingleton.elim _ _) ?_
-  cases x with
-  | mk v a =>
-    have hv : v = PUnit.unit := Subsingleton.elim _ _
-    cases hv
-    rfl
-
-/-- **Infra `infra_69_diagram_transport`.** Inside `P.scheme`, a carrier equivalence of
-one-vertex objects is a permitted bijective arrow, so it moves `DiagramEq`.
-
-This is not claimed for a general `WorkingScheme`: `Categorical.unique_model` is only a
-language equivalence of carriers, and an arbitrary scheme's `DiagramEq` is not the image of
-`P.D.same`. -/
-theorem infra_69_diagram_transport
-    (P : SingleModelData K)
-    {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
-    (A B : P.scheme.Object μ hμ)
-    (e : ((P.scheme.asSystem hμ B).obj PUnit.unit).carrier ≃[K.τ]
-      ((P.scheme.asSystem hμ A).obj PUnit.unit).carrier)
-    {α : Type u}
-    (xs ys : α → Occurrence K oneVertexShape (P.scheme.asSystem hμ B))
-    (hα : #α < μ)
-    (h : P.scheme.DiagramEq (X := B) (Y := B) xs ys) :
-    P.scheme.DiagramEq (X := A) (Y := A)
-      (fun i => infra_69_pushOcc e (xs i))
-      (fun i => infra_69_pushOcc e (ys i)) := by
-  let f := infra_69_equivArrow P hμ A B e
-  have hpush (zs : α → Occurrence K oneVertexShape (P.scheme.asSystem hμ B)) :
-      (fun i => infra_69_pushOcc e (zs i)) =
-        fun i => ⟨(zs i).1, f.onVertex (zs i).1 (zs i).2⟩ :=
-    funext fun i => infra_69_pushOcc_equivArrow P hμ A B e (zs i)
-  have hxs : P.scheme.DiagramEq (X := B) (Y := A) xs
-      (fun i => infra_69_pushOcc e (xs i)) := by
-    rw [hpush]
-    exact P.scheme.diagram_preserved B A f trivial xs hα hα
-  have hys : P.scheme.DiagramEq (X := B) (Y := A) ys
-      (fun i => infra_69_pushOcc e (ys i)) := by
-    rw [hpush]
-    exact P.scheme.diagram_preserved B A f trivial ys hα hα
-  exact (hxs.symm.trans h).trans hys
-
-/-- **Infra `infra_69_transfer_tuple`.** Push a one-vertex occurrence list along a carrier
-equivalence. Inside `P.scheme` this matches the arrow of `infra_69_equivArrow`. -/
-def infra_69_transfer_tuple
-    {SP SW : SystemObject K oneVertexShape}
-    (e : (SP.obj PUnit.unit).carrier ≃[K.τ] (SW.obj PUnit.unit).carrier)
-    {α : Type u} (xs : α → Occurrence K oneVertexShape SP) :
-    α → Occurrence K oneVertexShape SW :=
-  fun i => infra_69_pushOcc e (xs i)
 
 /- `infra_69_transfer_sequence` (cross-scheme sequence transfer) was removed: it was retired,
 unused, and stated without the level hypotheses of Lemma 6.9 (`pA` is not the image of `pB`).

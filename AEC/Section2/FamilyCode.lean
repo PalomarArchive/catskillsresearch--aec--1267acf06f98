@@ -24,15 +24,6 @@ structure FamilyCode (K : AbstractElementaryClass.{u}) (n : ℕ) where
 
 variable {n : ℕ} (base : Fin n → M.carrier)
 
-/-- The displayed elements of a nonempty subset, in increasing position. -/
-def subsetSeed (t : {s : Finset (Fin n) // s.Nonempty}) : Fin t.1.card → M.carrier :=
-  fun i => base (t.1.orderEmbOfFin rfl i)
-
-theorem subsetSeed_injective (hbase : Function.Injective base)
-    (t : {s : Finset (Fin n) // s.Nonempty}) :
-    Function.Injective (subsetSeed base t) := by
-  intro i j hij
-  exact (t.1.orderEmbOfFin rfl).injective (hbase hij)
 
 theorem displayed_covered (t : {s : Finset (Fin n) // s.Nonempty}) {i : Fin n}
     (hi : i ∈ t.1) : base i ∈ (subHull hM base t).1 := by

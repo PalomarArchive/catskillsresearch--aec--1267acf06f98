@@ -232,25 +232,6 @@ theorem freshOrder_card {μ : Cardinal.{u}} (hμ : ℵ₀ ≤ μ) :
   simp only [Cardinal.lift_id']
   exact mul_eq_right hμ hμ aleph0_ne_zero
 
-/-- **Infra `infra_615_strip`.** The terminal strip `H = ℕ ×ₗ lvlOrder μ`, its fibers, and the
-left inclusion of `J`. -/
-theorem infra_615_strip {J : Type u} [LinearOrder J] [WellFoundedLT J] [Nonempty J]
-    {μ : Cardinal.{u}} (hμ : ℵ₀ ≤ μ) (hJ : #J = μ) :
-    ∃ (H : Type u) (_ : LinearOrder H) (_ : WellFoundedLT H) (_ : Nonempty H)
-      (emb : J ↪o (J ⊕ₗ H)),
-      #H = μ ∧
-      (∃ V : ℕ → Set (J ⊕ₗ H),
-        (∀ n, IsConvexRegion (V n) ∧ #(V n) = μ) ∧
-        Pairwise (Disjoint on V) ∧
-        (∀ n, V n ⊆ Set.range Sum.inr)) ∧
-      H = (ℕ ×ₗ lvlOrder μ) ∧ emb = sumLexEmbedLeftIncl J H := by
-  refine ⟨ℕ ×ₗ lvlOrder μ, inferInstance, inferInstance, ?_, sumLexEmbedLeftIncl J _,
-    freshOrder_card hμ, ?_, rfl, rfl⟩
-  · rw [← mk_ne_zero_iff, freshOrder_card hμ]
-    exact (aleph0_pos.trans_le hμ).ne'
-  · refine ⟨freshFiber μ, ?_⟩
-    refine ⟨fun n => ⟨freshFiber_convex μ n, freshFiber_card hμ n⟩, freshFiber_disjoint μ,
-      freshFiber_subset_inr μ⟩
 
 /-! ## Realizing one bounded tuple in the next fiber -/
 

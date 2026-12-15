@@ -92,10 +92,6 @@ theorem blockOrig_lt {c₁ c₂} (hs : X.slot c₁ = X.slot c₂) (p) :
   rw [← X.not_leftOrig_iff, ← X.not_leftOrig_iff]
   exact not_congr (X.blockOrig hs p)
 
-theorem blockCopy_lt {c₁ c₂} (hs : X.slot c₁ = X.slot c₂) (p) :
-    X.embCopy c₁ < X.embParm p ↔ X.embCopy c₂ < X.embParm p := by
-  rw [← X.not_leftCopy_iff, ← X.not_leftCopy_iff]
-  exact not_congr (X.blockCopy hs p)
 
 theorem crosses_slot {c₁ c₂} (hs : X.slot c₁ = X.slot c₂) {p} :
     X.crosses c₁ p ↔ X.crosses c₂ p := by
@@ -255,7 +251,6 @@ def sumCopy (v : Cl ⊕ Parm) : Amb :=
   | Sum.inl c => X.embCopy c
   | Sum.inr p => X.embParm p
 
-@[simp] theorem sumOrig_inl (c : Cl) : X.sumOrig (Sum.inl c) = X.embCl c := rfl
 
 @[simp] theorem sumOrig_inr (p : Parm) : X.sumOrig (Sum.inr p) = X.embParm p := rfl
 

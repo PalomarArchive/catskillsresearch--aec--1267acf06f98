@@ -153,20 +153,6 @@ theorem pull_push {L L' : Tau.{u}} (e : L ≃ᴸ L') (M : Model L) :
       congrFun (congrFun (congrArg Language.LHom.onRelation e.left_inv) n) f
     simp [hto]
 
-/-- Cast an embedding along equal structure instances. -/
-def castEmbedding {L : Tau.{u}} {α β : Type u}
-    {sα sα' : L.Structure α} {sβ sβ' : L.Structure β}
-    (hα : sα = sα') (hβ : sβ = sβ')
-    (f : @Language.Embedding L α β sα sβ) :
-    @Language.Embedding L α β sα' sβ' := by
-  subst hα; subst hβ; exact f
-
-theorem castEmbedding_apply {L : Tau.{u}} {α β : Type u}
-    {sα sα' : L.Structure α} {sβ sβ' : L.Structure β}
-    (hα : sα = sα') (hβ : sβ = sβ')
-    (f : @Language.Embedding L α β sα sβ) (x : α) :
-    castEmbedding hα hβ f x = f x := by
-  subst hα; subst hβ; rfl
 
 /-- Cast an equivalence along equal structure instances. -/
 def castEquiv {L : Tau.{u}} {α β : Type u}
@@ -226,9 +212,6 @@ def pullEmbedding {L L' : Tau.{u}} (ϕ : L →ᴸ L') {M N : Model L'}
     Language.Embedding L (Model.pull ϕ M).carrier (Model.pull ϕ N).carrier :=
   embedding_reduct (sM := M.str) (sN := N.str) ϕ f
 
-theorem pullEmbedding_apply {L L' : Tau.{u}} (ϕ : L →ᴸ L') {M N : Model L'}
-    (f : Language.Embedding L' M.carrier N.carrier) (x : M.carrier) :
-    pullEmbedding ϕ f x = f x := rfl
 
 theorem pullEmbedding_refl {L L' : Tau.{u}} (ϕ : L →ᴸ L') (M : Model L') :
     pullEmbedding ϕ (Language.Embedding.refl L' M.carrier) =
@@ -344,26 +327,6 @@ theorem OrdinalChain.pull_map_comp {L L' : Tau.{u}} (ϕ : L →ᴸ L')
   ext x
   exact congr_fun (congrArg DFunLike.coe (h i j k hi hj hk hij hjk)) x
 
-/-- Push a model of the original language along `e`, recovering it by `pull_push`. -/
-def pushFromPull {L L' : Tau.{u}} (e : L ≃ᴸ L') (M0 : Model L) : Model L' :=
-  M0.push e
-
-theorem pull_pushFromPull {L L' : Tau.{u}} (e : L ≃ᴸ L') (M0 : Model L) :
-    Model.pull e.toLHom (pushFromPull e M0) = M0 :=
-  pull_push e M0
-
-/-- Cast an embedding out of a pushed model into a pulled-model embedding. -/
-def embedding_from_push {L L' : Tau.{u}} (e : L ≃ᴸ L')
-    {M0 : Model L} {N : Model L'}
-    (f : Language.Embedding L M0.carrier (Model.pull e.toLHom N).carrier) :
-    Language.Embedding L (Model.pull e.toLHom (pushFromPull e M0)).carrier
-      (Model.pull e.toLHom N).carrier :=
-  (pull_pushFromPull e M0).symm ▸ f
-
-theorem pushEmbedding_pullEmbedding {L L' : Tau.{u}} (e : L ≃ᴸ L') {M N : Model L'}
-    (f : Language.Embedding L' M.carrier N.carrier) :
-    pushEmbedding e (pullEmbedding e.toLHom f) = f := by
-  ext x; rfl
 
 theorem pullEmbedding_pushEmbedding {L L' : Tau.{u}} (e : L ≃ᴸ L') {M N : Model L'}
     (f : Language.Embedding L (Model.pull e.toLHom M).carrier

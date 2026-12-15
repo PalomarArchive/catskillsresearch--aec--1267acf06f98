@@ -123,11 +123,6 @@ theorem AtomCode.apply_eq {E F : Enumerated K} (h : AtomCode.read E = AtomCode.r
     (AtomCode.read E).apply f xs = (AtomCode.read F).apply f xs := by
   rw [h]
 
-/-- The name chosen for an element may be replaced by any name of the same element. -/
-theorem AtomCode.enum_choose_eq (E : Enumerated K) (x : E.model.carrier) (η : Enum K)
-    (hη : E.enum η = x) :
-    E.enum (Classical.choose (E.surj x)) = E.enum η := by
-  rw [Classical.choose_spec (E.surj x), hη]
 
 /-- A chosen name for `x` in `E`. -/
 noncomputable def Enumerated.name (E : Enumerated K) (x : E.model.carrier) : Enum K :=

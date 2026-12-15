@@ -75,16 +75,6 @@ def oneVertexOcc {M : Model K.τ} {hM : K.Mem M} (a : M.carrier) :
     Occurrence K oneVertexShape (oneVertexObject K M hM) :=
   ⟨PUnit.unit, a⟩
 
-@[simp]
-theorem oneVertexVal_occ {M : Model K.τ} {hM : K.Mem M} (a : M.carrier) :
-    oneVertexVal (hM := hM) (oneVertexOcc a) = a :=
-  rfl
-
-@[simp]
-theorem oneVertexOcc_val {M : Model K.τ} {hM : K.Mem M}
-    (x : Occurrence K oneVertexShape (oneVertexObject K M hM)) :
-    oneVertexOcc (oneVertexVal x) = x :=
-  rfl
 
 /-- The term template of an order presentation: `I ↦ E(I)`, with `E.map` on order embeddings. -/
 def orderPresentationTemplate (E : OrderPresentation K)

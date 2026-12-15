@@ -636,12 +636,6 @@ noncomputable def canonicalOfTuple {K : AbstractElementaryClass.{u}} (E : OrderP
     CanonicalRecord E.lab E.arity θ :=
   (orbitRecordOfTuple E xs).toCanonical hι (orbitRecordOfTuple_slot_card E hθ hι xs)
 
-theorem canonicalOfTuple_same {K : AbstractElementaryClass.{u}} (E : OrderPresentation K)
-    {I : Type u} [LinearOrder I] [Nonempty I] {ι : Type u} {θ : Cardinal.{u}}
-    (hθ : aleph0 ≤ θ) (hι : #ι ≤ θ) (xs : ι → (E.obj I).carrier) :
-    OrbitRecord.Same (orbitRecordOfTuple E xs)
-      (CanonicalRecord.toOrbitRecord (canonicalOfTuple E hθ hι xs)) :=
-  (orbitRecordOfTuple E xs).toCanonical_same hι (orbitRecordOfTuple_slot_card E hθ hι xs)
 
 /-- Index equivalence for `canonicalOfTuple`; depends only on `ι` and `θ`, not the tuple. -/
 noncomputable def canonicalOfTupleIndexEquiv {K : AbstractElementaryClass.{u}}

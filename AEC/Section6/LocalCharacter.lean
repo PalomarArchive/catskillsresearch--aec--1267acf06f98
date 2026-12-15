@@ -62,21 +62,6 @@ theorem seqJoint_pushOcc {idx ι : Type u} {X Y : SystemObject K oneVertexShape}
   funext t
   cases t <;> rfl
 
-/-- At one level the single-model composition proof is `trivial`, so restrictions
-associate on the nose once the underlying arrows do. -/
-theorem TupleOver.restrict_comp_single
-    {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
-    {X A B : P.scheme.Object μ hμ}
-    (g : SystemArrow K oneVertexShape (P.scheme.asSystem hμ X) (P.scheme.asSystem hμ A))
-    (hg : P.scheme.permitted (X := X) (Y := A) g)
-    (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ A) (P.scheme.asSystem hμ B))
-    (hf : P.scheme.permitted (X := A) (Y := B) f)
-    (q : TupleOver K oneVertexShape P.scheme hμ B) :
-    (q.restrict f hf).restrict g hg =
-      q.restrict (SystemArrow.comp g f) (P.scheme.comp g f hg hf) := by
-  cases q
-  simp only [TupleOver.restrict]
-  congr 1
 
 theorem IsFreeFrom.congr_arrow
     {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
@@ -558,74 +543,6 @@ theorem infra_613_local
 
 /-! ## Transitivity -/
 
-/-- Type-joint transitivity at one level. A code in `X` that computes `q ↾ A`, and a code
-in `A` that computes `q`, together compute `q` from `X`. Lemma 6.11 turns that into
-`IsFreeFrom`. -/
-theorem infra_613_strong_trans
-    (P : SingleModelData K) (σ : Cardinal.{u}) (hσ : aleph0 ≤ σ)
-    {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
-    (hrec : μ ∈ recursionClosedLevels P σ) (hσSucc : Order.succ σ ≤ μ)
-    {X A B : P.scheme.Object μ hμ}
-    (g : SystemArrow K oneVertexShape (P.scheme.asSystem hμ X) (P.scheme.asSystem hμ A))
-    (hg : P.scheme.permitted (X := X) (Y := A) g)
-    (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ A) (P.scheme.asSystem hμ B))
-    (hf : P.scheme.permitted (X := A) (Y := B) f)
-    (q : TupleOver K oneVertexShape P.scheme hμ B)
-    (hνμ : q.ν = μ) (hidx : #q.idx ≤ σ) (hidxμ : #q.idx < μ)
-    (seqA : ApproximationSequence (q.restrict f hf))
-    (hκA : seqA.τ + aleph0 < #seqA.κIndex)
-    (hmajA : ∀ {ι : Type u}
-      (Z : ι → Occurrence K oneVertexShape (P.scheme.asSystem hμ B)),
-      #ι ≤ seqA.τ →
-      ∃ ZA : ι → Occurrence K oneVertexShape (P.scheme.asSystem hμ A),
-        IsMajorityValue seqA ZA q.hν q.host (typeJoint (p := q) Z))
-    (seqX : ApproximationSequence ((q.restrict f hf).restrict g hg))
-    (hτle : seqX.τ ≤ seqA.τ)
-    (hτXμ : seqX.τ < μ)
-    (hκX : seqX.τ + aleph0 < #seqX.κIndex)
-    (hκXμ : #seqX.κIndex < μ)
-    (hmajX : ∀ {ι : Type u}
-      (ZA : ι → Occurrence K oneVertexShape (P.scheme.asSystem hμ A)),
-      #ι ≤ seqX.τ →
-      ∃ ZX : ι → Occurrence K oneVertexShape (P.scheme.asSystem hμ X),
-        IsMajorityValue seqX ZX (q.restrict f hf).hν (q.restrict f hf).host
-          (typeJoint (p := q.restrict f hf) ZA)) :
-    IsFreeFrom (SystemArrow.comp g f) (P.scheme.comp g f hg hf) q := by
-  let hcomp := P.scheme.comp g f hg hf
-  have hincl : ((q.restrict f hf).restrict g hg).incl =
-      (q.restrict (SystemArrow.comp g f) hcomp).incl :=
-    (SystemArrow.comp_assoc g f q.incl).symm
-  let seqR : ApproximationSequence (q.restrict (SystemArrow.comp g f) hcomp) :=
-    { τ := seqX.τ
-      κIndex := seqX.κIndex
-      family := seqX.family
-      concat_bounded := seqX.concat_bounded
-      few_exceptions := fun {β} Z hβ => by
-        have hty : typeJoint (p := (q.restrict f hf).restrict g hg) Z =
-            typeJoint (p := q.restrict (SystemArrow.comp g f) hcomp) Z := by
-          funext t
-          cases t <;> rfl
-        rw [← hty]
-        exact seqX.few_exceptions Z hβ }
-  have hmajR : ∀ {ι : Type u}
-      (Z : ι → Occurrence K oneVertexShape (P.scheme.asSystem hμ B)),
-      #ι ≤ seqR.τ →
-      ∃ ZX : ι → Occurrence K oneVertexShape (P.scheme.asSystem hμ X),
-        IsMajorityValue seqR ZX q.hν q.host (typeJoint (p := q) Z) := by
-    intro ι Z hι
-    have hιA : #ι ≤ seqA.τ := hι.trans hτle
-    obtain ⟨ZA, hZA⟩ := hmajA Z hιA
-    have hP : IsMajorityValue seqA ZA (q.restrict f hf).hν (q.restrict f hf).host
-        (typeJoint (p := q.restrict f hf) ZA) :=
-      infra_610_majority_eq_type seqA ZA hιA
-    have hbound : #ι + aleph0 < #seqA.κIndex := (add_le_add hιA le_rfl).trans_lt hκA
-    have hEq := infra_610_majority_unique seqA ZA
-      (typeJoint (p := q.restrict f hf) ZA) (typeJoint (p := q) Z) hP hZA hbound
-    obtain ⟨ZX, hZX⟩ := hmajX ZA hι
-    exact ⟨ZX, infra_611_majority_transport seqX ZX
-      (typeJoint (p := q.restrict f hf) ZA) (typeJoint (p := q) Z) hZX hEq⟩
-  exact infra_611_isFreeFrom P σ hσ hμ hrec hσSucc
-    (SystemArrow.comp g f) hcomp q seqR hνμ hidx hidxμ hτXμ hκX hκXμ hmajR
 
 /-- Same-level E11. `IsFreeFrom` along `A → B` and along `X → A` give `IsFreeFrom`
 along `X → B`. The base code is the one carried by freeness from `X`; its majority

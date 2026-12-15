@@ -170,113 +170,6 @@ def infra_612_swap3' (a b c : Type u) : (a ⊕ b) ⊕ c ≃ b ⊕ (a ⊕ c) wher
   left_inv := by rintro ((x | y) | z) <;> rfl
   right_inv := by rintro (y | x | z) <;> rfl
 
-set_option maxHeartbeats 1600000 in
-/-- **Independence of `p ⊗ q`, single level (proved).** Two tied products of `p` and `q`
-whose realizations, free lifts and joints all sit at the level `μ` of `A` have one Galois type.
-
-For a test list `Y` in `A`, take a long sequence for `q` and a move `Z₀` of `(x₁, Y)` along
-`x₁`; since `x₁` and `x₂` both realize `p`, `Z₀` is also a move of `(x₂, Y)` along `x₂`
-(`infra_72_diagramEq_of_sameGalois` on the parameter list `seq_i ⌢ Y`). Tied freeness gives
-both `(y_k, x_k, Y)` the type of `q` on `Z₀`; Theorem 6.6 (`infra_73_differing_test`) closes. -/
-theorem infra_612_tied_indep_same_level
-    (P : SingleModelData K) (σ : Cardinal.{u}) (hσ : aleph0 ≤ σ)
-    {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
-    (hrec : μ ∈ recursionClosedLevels P σ) (hσμ : Order.succ σ ≤ μ)
-    {A : P.scheme.Object μ hμ}
-    (p q : TupleOver K oneVertexShape P.scheme hμ A)
-    (hνp : p.ν = μ) (hνq : q.ν = μ) (hpσ : #p.idx ≤ σ) (hqσ : #q.idx ≤ σ)
-    (j₁ j₂ : TupleOver K oneVertexShape P.scheme hμ A)
-    (e₁ : p.idx ⊕ q.idx ≃ j₁.idx) (e₂ : p.idx ⊕ q.idx ≃ j₂.idx)
-    (x₁ x₂ : TupleOver K oneVertexShape P.scheme hμ A)
-    (ex₁ : p.idx ≃ x₁.idx) (ex₂ : p.idx ≃ x₂.idx)
-    (hS₁ : SameGaloisType p x₁ ex₁ (Equiv.refl x₁.idx))
-    (hS₂ : SameGaloisType p x₂ ex₂ (Equiv.refl x₂.idx))
-    (y₁ : TupleOver K oneVertexShape P.scheme x₁.hν x₁.host)
-    (y₂ : TupleOver K oneVertexShape P.scheme x₂.hν x₂.host)
-    (ey₁ : q.idx ≃ y₁.idx) (ey₂ : q.idx ≃ y₂.idx)
-    (hT₁ : IsTiedFreeMixed x₁.incl q y₁ ey₁) (hT₂ : IsTiedFreeMixed x₂.incl q y₂ ey₂)
-    (hJ₁ : SameGaloisType j₁ (x₁.join y₁)
-      (e₁.symm.trans (Equiv.sumCongr ex₁ ey₁)) (Equiv.refl (x₁.idx ⊕ y₁.idx)))
-    (hJ₂ : SameGaloisType j₂ (x₂.join y₂)
-      (e₂.symm.trans (Equiv.sumCongr ex₂ ey₂)) (Equiv.refl (x₂.idx ⊕ y₂.idx)))
-    (hx₁ : x₁.ν = μ) (hx₂ : x₂.ν = μ) (hy₁ : y₁.ν = μ) (hy₂ : y₂.ν = μ)
-    (hj₁ : j₁.ν = μ) (hj₂ : j₂.ν = μ) :
-    SameGaloisType j₁ j₂ e₁.symm e₂.symm := by
-  classical
-  have hσlt : σ < μ := (Order.lt_succ σ).trans_le hσμ
-  have hpμ : #p.idx < μ := hpσ.trans_lt hσlt
-  have hqμ : #q.idx < μ := hqσ.trans_lt hσlt
-  have hpqσ : #(p.idx ⊕ q.idx) ≤ σ := by
-    rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
-    exact Cardinal.add_le_of_le hσ hpσ hqσ
-  have hj₁σ : #j₁.idx ≤ σ := (Cardinal.mk_congr e₁).symm.trans_le hpqσ
-  -- the realizations, reindexed by `p`
-  have hS'₁ : SameGaloisType p x₁ (Equiv.refl p.idx) ex₁.symm := by
-    have h := infra_612_sameGalois_trans_equiv hS₁ ex₁.symm
-    rwa [Equiv.self_trans_symm, Equiv.refl_trans] at h
-  have hS'₂ : SameGaloisType p x₂ (Equiv.refl p.idx) ex₂.symm := by
-    have h := infra_612_sameGalois_trans_equiv hS₂ ex₂.symm
-    rwa [Equiv.self_trans_symm, Equiv.refl_trans] at h
-  have hJ'₁ : SameGaloisType j₁ (x₁.join y₁) e₁.symm (Equiv.sumCongr ex₁ ey₁).symm := by
-    have h := infra_612_sameGalois_trans_equiv hJ₁ (Equiv.sumCongr ex₁ ey₁).symm
-    rw [Equiv.trans_assoc, Equiv.self_trans_symm, Equiv.trans_refl] at h
-    exact h
-  have hJ'₂ : SameGaloisType j₂ (x₂.join y₂) e₂.symm (Equiv.sumCongr ex₂ ey₂).symm := by
-    have h := infra_612_sameGalois_trans_equiv hJ₂ (Equiv.sumCongr ex₂ ey₂).symm
-    rw [Equiv.trans_assoc, Equiv.self_trans_symm, Equiv.trans_refl] at h
-    exact h
-  by_contra hneq
-  obtain ⟨β, Y, hβ, hnot⟩ :=
-    infra_73_differing_test P σ hσ hμ hrec hσμ j₁ j₂ e₁.symm e₂.symm hj₁ hj₂ hj₁σ
-      (hj₁σ.trans_lt hσlt) hneq
-  apply hnot
-  have hβμ : #β < μ := by
-    have hg : P.g σ < μ :=
-      (hμ.1.closed P.g (Set.mem_insert_of_mem _ rfl)).below σ hσ hσlt
-    exact hβ.trans_lt (add_lt_of_lt (P.aleph0_le hμ) hg (P.ls_lt hμ))
-  have hpβμ : #(p.idx ⊕ β) < μ := by
-    rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
-    exact Cardinal.add_lt_of_lt (P.aleph0_le hμ) hpμ hβμ
-  have hqβμ : #(q.idx ⊕ β) < μ := by
-    rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
-    exact Cardinal.add_lt_of_lt (P.aleph0_le hμ) hqμ hβμ
-  obtain ⟨seq, hτlo, -, hlong⟩ :=
-    infra_78_exists_seq_ge P σ hσ hμ hrec hσμ q hνq hqσ hpβμ
-  let W₁ : p.idx ⊕ β → Occurrence K oneVertexShape (P.scheme.asSystem x₁.hν x₁.host) :=
-    fun t => typeJoint (p := x₁) Y (Equiv.sumCongr ex₁ (Equiv.refl β) t)
-  let W₂ : p.idx ⊕ β → Occurrence K oneVertexShape (P.scheme.asSystem x₂.hν x₂.host) :=
-    fun t => typeJoint (p := x₂) Y (Equiv.sumCongr ex₂ (Equiv.refl β) t)
-  obtain ⟨Z0, hZ0⟩ := infra_78_move_query_mixed x₁.incl x₁.incl_arrow hx₁.ge seq W₁ hpβμ
-  -- `Z₀` is also a move of `W₂` along `x₂`
-  have hmove₂ : infra_78_isMoveMixed x₂.incl seq W₂ Z0 := by
-    intro i
-    let Z' : q.idx ⊕ β → Occurrence K oneVertexShape (P.scheme.asSystem hμ A) :=
-      Sum.elim (seq.family i) Y
-    have D₁ := infra_72_diagramEq_of_sameGalois (P := P) hS'₁ Z' hνp hx₁ hpμ hqβμ
-    have D₂ := infra_72_diagramEq_of_sameGalois (P := P) hS'₂ Z' hνp hx₂ hpμ hqβμ
-    have M := P.scheme.diagram_trans _ _ _ _ _ _ (P.scheme.diagram_symm _ _ _ _ D₁) D₂
-    have M' := infra_612_dEq_transport M (infra_612_swap3 q.idx p.idx β)
-      (xs' := seqJoint (fun j => (⟨(seq.family i j).1,
-        x₁.incl.onVertex (seq.family i j).1 (seq.family i j).2⟩ :
-          Occurrence K oneVertexShape (P.scheme.asSystem x₁.hν x₁.host))) W₁)
-      (ys' := seqJoint (fun j => (⟨(seq.family i j).1,
-        x₂.incl.onVertex (seq.family i j).1 (seq.family i j).2⟩ :
-          Occurrence K oneVertexShape (P.scheme.asSystem x₂.hν x₂.host))) W₂)
-      (by rintro (j | k | b) <;> rfl) (by rintro (j | k | b) <;> rfl)
-    exact P.scheme.diagram_trans _ _ _ _ _ _ (hZ0 i) M'
-  have hιτ : #(p.idx ⊕ β) ≤ seq.τ := hτlo
-  have T₁ := hT₁ seq W₁ Z0 hlong hιτ hpβμ hZ0
-  have T₂ := hT₂ seq W₂ Z0 hlong hιτ hpβμ hmove₂
-  have N := P.scheme.diagram_trans _ _ _ _ _ _ (P.scheme.diagram_symm _ _ _ _ T₁) T₂
-  have G := infra_612_dEq_transport N (infra_612_swap3' p.idx q.idx β)
-    (xs' := alignJoint (Equiv.sumCongr ex₁ ey₁).symm (typeJoint (p := x₁.join y₁) Y))
-    (ys' := alignJoint (Equiv.sumCongr ex₂ ey₂).symm (typeJoint (p := x₂.join y₂) Y))
-    (by rintro ((k | j) | b) <;> rfl) (by rintro ((k | j) | b) <;> rfl)
-  have hpqμ : #(p.idx ⊕ q.idx) < μ := hpqσ.trans_lt hσlt
-  have DJ₁ := infra_72_diagramEq_of_sameGalois (P := P) hJ'₁ Y hj₁ hy₁ hpqμ hβμ
-  have DJ₂ := infra_72_diagramEq_of_sameGalois (P := P) hJ'₂ Y hj₂ hy₂ hpqμ hβμ
-  exact P.scheme.diagram_trans _ _ _ _ _ _ DJ₁
-    (P.scheme.diagram_trans _ _ _ _ _ _ G (P.scheme.diagram_symm _ _ _ _ DJ₂))
 
 /-- Every tuple over `A` (level `μ`) has its host at a level `≥ μ`. -/
 theorem infra_612_le_nu {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
@@ -1681,7 +1574,6 @@ theorem infra_612_comb : ∀ (n : ℕ) (κ : Fin n → Type u) {c : Cardinal.{u}
       exact hk' j
 
 
-
 /-- Finite tied products with every partial product at the level of `A`. -/
 def IsFiniteProductTiedLevel {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
     {A : P.scheme.Object μ hμ} :
@@ -2184,47 +2076,6 @@ def infra_612_sigmaLast {n : ℕ} (β : Fin (n + 1) → Type u) :
     · simp [Fin.lastCases_castSucc]
     · simp [Fin.lastCases_last]
 
-theorem infra_612_sigmaLast_castSucc {n : ℕ} (β : Fin (n + 1) → Type u) (i : Fin n)
-    (k : β i.castSucc) : infra_612_sigmaLast β ⟨i.castSucc, k⟩ = Sum.inl ⟨i, k⟩ := by
-  simp only [infra_612_sigmaLast, Equiv.coe_fn_mk, Fin.lastCases_castSucc]
-
-theorem infra_612_sigmaLast_last {n : ℕ} (β : Fin (n + 1) → Type u) (k : β (Fin.last n)) :
-    infra_612_sigmaLast β ⟨Fin.last n, k⟩ = Sum.inr k := by
-  simp only [infra_612_sigmaLast, Equiv.coe_fn_mk, Fin.lastCases_last]
-
-/-- **Level-form finite products exist (proved, cycle 93; soundness of Prop 6.12 (5), (6)).**
-Given any level-`μ` tuple `seed` over `A` (used only for the empty product), every finite family
-of bounded `μ`-types has a finite product all of whose partial products (and the product itself)
-are `μ`-types: iterate `infra_612_tied_exists_witness_aux`. So the level-form hypotheses of
-clauses 5 and 6 are satisfiable. -/
-theorem infra_612_finiteLevel_exists
-    (P : SingleModelData K) (σ : Cardinal.{u}) (hσ : aleph0 ≤ σ)
-    {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
-    (hrec : μ ∈ recursionClosedLevels P σ) (hσμ : Order.succ σ ≤ μ)
-    {A : P.scheme.Object μ hμ} (seed : TupleOver K oneVertexShape P.scheme hμ A)
-    (hseed : seed.ν = μ) :
-    ∀ (n : ℕ) (b : Fin n → TupleOver K oneVertexShape P.scheme hμ A),
-      (∀ i, (b i).ν = μ ∧ #(b i).idx ≤ σ) →
-      ∃ (j : TupleOver K oneVertexShape P.scheme hμ A) (E : (Σ i, (b i).idx) ≃ j.idx),
-        IsFiniteProductTiedLevel n b j E ∧ j.ν = μ
-  | 0, b, _ => by
-      refine ⟨⟨seed.ν, seed.hν, seed.host, seed.incl, seed.incl_arrow, PEmpty, PEmpty.elim⟩,
-        Equiv.equivOfIsEmpty _ _, ?_, hseed⟩
-      show IsEmpty PEmpty
-      infer_instance
-  | n + 1, b, hb => by
-      obtain ⟨left, El, hL, hlν⟩ := infra_612_finiteLevel_exists P σ hσ hμ hrec hσμ seed hseed n
-        (fun i => b i.castSucc) (fun i => hb i.castSucc)
-      obtain ⟨y, ey, hyν, -, hprod⟩ := infra_612_tied_exists_witness_aux P σ hσ hμ hrec hσμ hlν
-        left.hν left.host left.incl left.incl_arrow left.idx left.val (b (Fin.last n)) (hb _).1
-        (hb _).2
-      refine ⟨left.join y, (infra_612_sigmaLast (fun i => (b i).idx)).trans
-        (Equiv.sumCongr El ey), ⟨left, El, hlν, hL, Equiv.sumCongr (Equiv.refl _) ey, hprod,
-        ?_, ?_⟩, hyν⟩
-      · intro i k
-        exact congrArg (Equiv.sumCongr El ey) (infra_612_sigmaLast_castSucc (fun i => (b i).idx) i k)
-      · intro k
-        exact congrArg (Equiv.sumCongr El ey) (infra_612_sigmaLast_last (fun i => (b i).idx) k)
 
 /-- **Proposition 6.12** (Products of bounded types). For bounded types `p(x)`, `q(y)` over
 `A`, realize `p` in an extension `B ≥ A` and then realize `q^B` (the free lift) in a further
@@ -2413,34 +2264,6 @@ theorem infra_78_copies_persist_at_limits
   have hF := infra_78_tiedFree_base_mono P σ hσ hμ hrec hσSucc g hg f hf q hνμ hidx hfree
   exact ⟨infra_612_pushSeq f hf le_rfl (q.restrict f hf) q (Equiv.refl _) hF s hs hsμ, rfl,
     Equiv.refl _, fun _ _ => rfl⟩
-
-/-- **Copies persist along a chain (chain form; proved).** For a same-level chain and `p` over
-its union with `#p.idx < cf δ`, past some stage `j`, for all `j ≤ k ≤ i`, every long
-approximation sequence of `p ↾ X_k` pushed to `X_i` is an approximation sequence of `p ↾ X_i`
-(`infra_78_fixed_list_eventually_free` + `infra_612_pushSeq`). -/
-theorem infra_78_copies_persist_chain
-    (P : SingleModelData K) (σ : Cardinal.{u}) (hσ : aleph0 ≤ σ)
-    {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
-    (hrec : μ ∈ recursionClosedLevels P σ) (hσSucc : Order.succ σ ≤ μ)
-    (C : SameLevelChain P hμ)
-    (p : TupleOver K oneVertexShape P.scheme hμ C.unionObj)
-    (hνμ : p.ν = μ) (hidx : #p.idx ≤ σ) (hcof : #p.idx < C.δ.cof) :
-    ∃ j : Ordinal.{u}, ∃ _hj : j < C.δ, ∀ (k i : Ordinal.{u}) (hk : k < C.δ) (hi : i < C.δ),
-      j ≤ k → ∀ hki : k ≤ i,
-      ∀ s : ApproximationSequence
-          ((p.restrict (C.toUnion i hi) (C.toUnion_arrow i hi)).restrict (C.le hk hi hki)
-            (C.le_arrow hk hi hki)),
-        s.τ + ℵ₀ < #s.κIndex → s.τ < μ →
-        ∃ seq : ApproximationSequence (p.restrict (C.toUnion i hi) (C.toUnion_arrow i hi)),
-          seq.τ = s.τ ∧ ∃ e : seq.κIndex ≃ s.κIndex,
-            ∀ a b, seq.family a b = pushOcc (C.le hk hi hki) (s.family (e a) b) := by
-  obtain ⟨j, hj, hF⟩ := infra_78_fixed_list_eventually_free P σ hσ hμ hrec hσSucc C p hνμ hidx hcof
-  refine ⟨j, hj, fun k i hk hi hjk hki s hs hsμ => ?_⟩
-  exact ⟨infra_612_pushSeq (C.le hk hi hki) (C.le_arrow hk hi hki) le_rfl
-    ((p.restrict (C.toUnion i hi) (C.toUnion_arrow i hi)).restrict (C.le hk hi hki)
-      (C.le_arrow hk hi hki))
-    (p.restrict (C.toUnion i hi) (C.toUnion_arrow i hi)) (Equiv.refl _)
-    (hF k i hk hi hjk hki) s hs hsμ, rfl, Equiv.refl _, fun _ _ => rfl⟩
 
 
 end

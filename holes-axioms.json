@@ -2915,32 +2915,7 @@
    "Classical.choice",
    "Quot.sound"
   ],
-  "infra_610_galois_tests_of_placement": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "infra_610_hPlace_empty": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "infra_610_hPlace_full": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
   "infra_610_isFreeLift_same_galois": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "infra_610_majority_matches_root": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "infra_610_majority_of_placement": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -2965,27 +2940,7 @@
    "Classical.choice",
    "Quot.sound"
   ],
-  "infra_610_param_freeing_qPres": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
   "infra_610_place_on_B": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "infra_610_place_prescriptions": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "infra_610_place_z_as_free_lift": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "infra_610_place_z_prop49": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -3010,26 +2965,6 @@
    "Classical.choice",
    "Quot.sound"
   ],
-  "infra_610_pull_z_to_B": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "infra_610_qPres_inl_matches_empty": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "infra_610_reflect_joint_eB": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "infra_610_reflected_matches_chartRoot": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
   "infra_610_root_galois": [
    "propext",
    "Classical.choice",
@@ -3045,17 +2980,7 @@
    "Classical.choice",
    "Quot.sound"
   ],
-  "infra_610_same_galois_tests_chartRoot": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
   "infra_610_tied_free_lift": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "infra_610_transport_joint": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -3126,11 +3051,6 @@
    "Quot.sound"
   ],
   "infra_612_finiteLevel_copy": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "infra_612_finiteLevel_exists": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -3215,11 +3135,6 @@
    "Classical.choice",
    "Quot.sound"
   ],
-  "infra_612_tied_indep_same_level": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
   "infra_612_tied_symm_copies": [
    "propext",
    "Classical.choice",
@@ -3300,21 +3215,6 @@
    "Classical.choice",
    "Quot.sound"
   ],
-  "infra_615T_pushOcc_comp": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "infra_615T_scheme_arrow_glue": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "infra_615_gap_transfer_arbitrary": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
   "infra_615_order_amalgam": [
    "propext",
    "Classical.choice",
@@ -3351,11 +3251,6 @@
    "Quot.sound"
   ],
   "infra_615_stripTower_of_strip": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "infra_615_strip_enlargement": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -3415,24 +3310,7 @@
    "Classical.choice",
    "Quot.sound"
   ],
-  "infra_69_chart_iso": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "infra_69_choose_supports": [
-   "Classical.choice"
-  ],
   "infra_69_copy_cluster": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "infra_69_cut_clusters": [
-   "propext",
-   "Quot.sound"
-  ],
-  "infra_69_diagram_transport": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -3452,23 +3330,10 @@
    "Classical.choice",
    "Quot.sound"
   ],
-  "infra_69_include_shared": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "infra_69_interpret_copies": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
   "infra_69_lem61_off_hits": [
    "propext",
    "Classical.choice",
    "Quot.sound"
-  ],
-  "infra_69_no_internal_hits": [
-   "propext"
   ],
   "infra_69_off_hit_diagramEq": [
    "propext",
@@ -3481,11 +3346,6 @@
    "Quot.sound"
   ],
   "infra_69_pad_downset": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "infra_69_pad_exists_closed": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -3515,11 +3375,6 @@
    "Classical.choice",
    "Quot.sound"
   ],
-  "infra_69_place_type": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
   "infra_69_present_padded": [
    "propext",
    "Classical.choice",
@@ -3531,41 +3386,6 @@
    "Quot.sound"
   ],
   "infra_69_richness_arity": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "infra_69_separators": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "infra_69_shared_supports": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "infra_69_slot_assignment": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "infra_69_subtuple_uniform": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "infra_69_transfer_tuple": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "infra_69_uniformity_bounds": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "infra_69_whole_block_diff": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -6455,16 +6275,6 @@
    "Classical.choice",
    "Quot.sound"
   ],
-  "infra_freeLift_congr_src": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "infra_freeLift_push_tgt": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
   "infra_galois_transport_permitted": [
    "propext",
    "Classical.choice",
@@ -7016,7 +6826,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T20:41:10Z",
+ "generated": "2026-12-15T20:56:04Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",
@@ -7601,35 +7411,20 @@
   "infra_610_choose_chi": "theorem",
   "infra_610_closed_level": "theorem",
   "infra_610_free_root": "theorem",
-  "infra_610_galois_tests_of_placement": "theorem",
-  "infra_610_hPlace_empty": "theorem",
-  "infra_610_hPlace_full": "theorem",
   "infra_610_isFreeLift_same_galois": "theorem",
-  "infra_610_majority_matches_root": "theorem",
-  "infra_610_majority_of_placement": "theorem",
   "infra_610_majority_prescription": "theorem",
   "infra_610_majority_qPres": "theorem",
   "infra_610_move_query": "theorem",
   "infra_610_moved_majority": "theorem",
-  "infra_610_param_freeing_qPres": "theorem",
   "infra_610_place_on_B": "theorem",
-  "infra_610_place_prescriptions": "theorem",
-  "infra_610_place_z_as_free_lift": "theorem",
-  "infra_610_place_z_prop49": "def",
   "infra_610_placement_mu_hull": "theorem",
   "infra_610_placement_root_on_B": "theorem",
   "infra_610_placement_saturate_to_B": "theorem",
   "infra_610_pull_root_agrees_free_ref": "theorem",
-  "infra_610_pull_z_to_B": "theorem",
-  "infra_610_qPres_inl_matches_empty": "theorem",
-  "infra_610_reflect_joint_eB": "theorem",
-  "infra_610_reflected_matches_chartRoot": "theorem",
   "infra_610_root_galois": "theorem",
   "infra_610_root_majority": "theorem",
   "infra_610_same_galois": "theorem",
-  "infra_610_same_galois_tests_chartRoot": "theorem",
   "infra_610_tied_free_lift": "theorem",
-  "infra_610_transport_joint": "theorem",
   "infra_610s_exist": "theorem",
   "infra_610s_move_mixed": "theorem",
   "infra_610s_ta_answer": "theorem",
@@ -7644,7 +7439,6 @@
   "infra_612_exists_level_copy": "theorem",
   "infra_612_exists_level_copy_arrow": "theorem",
   "infra_612_finiteLevel_copy": "theorem",
-  "infra_612_finiteLevel_exists": "theorem",
   "infra_612_galois_trans_cross_level_of_base_end": "theorem",
   "infra_612_galois_trans_last_base": "theorem",
   "infra_612_galois_trans_mid_any": "theorem",
@@ -7661,7 +7455,6 @@
   "infra_612_tied_finite_proj_level": "theorem",
   "infra_612_tied_indep_copies": "theorem",
   "infra_612_tied_indep_level_joints": "theorem",
-  "infra_612_tied_indep_same_level": "theorem",
   "infra_612_tied_symm_copies": "theorem",
   "infra_612_tied_symm_core": "theorem",
   "infra_612_tied_symm_level_joints": "theorem",
@@ -7678,9 +7471,6 @@
   "infra_613s_trans": "theorem",
   "infra_613s_trap": "theorem",
   "infra_613s_upto": "theorem",
-  "infra_615T_pushOcc_comp": "theorem",
-  "infra_615T_scheme_arrow_glue": "theorem",
-  "infra_615_gap_transfer_arbitrary": "theorem",
   "infra_615_order_amalgam": "theorem",
   "infra_615_realize_in_substrip": "theorem",
   "infra_615_scheme_arrow_glue": "theorem",
@@ -7689,7 +7479,6 @@
   "infra_615_scheme_strong_of_lifts": "theorem",
   "infra_615_scheme_vertex_tower": "theorem",
   "infra_615_stripTower_of_strip": "theorem",
-  "infra_615_strip_enlargement": "theorem",
   "infra_615s_level_iso": "theorem",
   "infra_61s_profile_card": "theorem",
   "infra_61s_profile_embed": "theorem",
@@ -7701,38 +7490,22 @@
   "infra_67s_strip_embed": "theorem",
   "infra_69_anchor_bound": "theorem",
   "infra_69_assemble": "theorem",
-  "infra_69_chart_iso": "theorem",
-  "infra_69_choose_supports": "theorem",
   "infra_69_copy_cluster": "theorem",
-  "infra_69_cut_clusters": "theorem",
-  "infra_69_diagram_transport": "theorem",
   "infra_69_disjoint_regions": "theorem",
   "infra_69_finitary_exceptions": "theorem",
   "infra_69_hit_bound": "theorem",
-  "infra_69_include_shared": "theorem",
-  "infra_69_interpret_copies": "theorem",
   "infra_69_lem61_off_hits": "theorem",
-  "infra_69_no_internal_hits": "theorem",
   "infra_69_off_hit_diagramEq": "theorem",
   "infra_69_pad_count": "theorem",
   "infra_69_pad_downset": "theorem",
-  "infra_69_pad_exists_closed": "theorem",
   "infra_69_pad_obstruction": "theorem",
   "infra_69_pad_recursion": "def",
   "infra_69_pad_recursion_closed": "def",
   "infra_69_pad_stage_card": "theorem",
   "infra_69_place_on_fills": "theorem",
-  "infra_69_place_type": "theorem",
   "infra_69_present_padded": "theorem",
   "infra_69_recursion_tail": "theorem",
   "infra_69_richness_arity": "theorem",
-  "infra_69_separators": "theorem",
-  "infra_69_shared_supports": "theorem",
-  "infra_69_slot_assignment": "theorem",
-  "infra_69_subtuple_uniform": "theorem",
-  "infra_69_transfer_tuple": "def",
-  "infra_69_uniformity_bounds": "theorem",
-  "infra_69_whole_block_diff": "theorem",
   "infra_69s_exists_seq": "theorem",
   "infra_711_induction": "theorem",
   "infra_711_limit": "theorem",
@@ -8310,8 +8083,6 @@
   "infra_9_8_above": "theorem",
   "infra_9_8_assemble": "theorem",
   "infra_9_8_remaining": "theorem",
-  "infra_freeLift_congr_src": "theorem",
-  "infra_freeLift_push_tgt": "theorem",
   "infra_galois_transport_permitted": "theorem",
   "infra_general_tail_closed_under_subclass": "theorem",
   "infra_pm_augment": "theorem",

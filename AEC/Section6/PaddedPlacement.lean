@@ -172,46 +172,6 @@ theorem infra_69_pad_recursion_pow_start_le (σ b β₀ : Cardinal.{u}) (hσ : �
 
 /-! ## Such levels exist -/
 
-/-- Countable iteration of one full `σ⁺` recursion. -/
-noncomputable def padLevelTower (σ b κ : Cardinal.{u}) : ℕ → Cardinal.{u}
-  | 0 => max κ (max σ (max b ℵ₀))
-  | n + 1 => Order.succ (infra_69_pad_recursion σ b (padLevelTower σ b κ n) (Order.succ σ).ord)
-
-theorem padLevelTower_strictMono (σ b κ : Cardinal.{u}) : StrictMono (padLevelTower σ b κ) := by
-  refine strictMono_nat_of_lt_succ fun n => ?_
-  exact (infra_69_pad_recursion_ge_start _ _ _ _).trans_lt (Order.lt_succ _)
-
-theorem padLevelTower_le_iSup (σ b κ : Cardinal.{u}) (n : ℕ) :
-    padLevelTower σ b κ n ≤ ⨆ n, padLevelTower σ b κ n :=
-  le_ciSup (f := padLevelTower σ b κ) bddAbove_of_small n
-
-/-- **Infra `infra_69_pad_exists_closed`.** Above any start there is a strong limit of
-cofinality `ℵ₀` closed under the `σ⁺` profile recursion at every smaller test size. -/
-theorem infra_69_pad_exists_closed (σ b κ : Cardinal.{u}) (hσ : ℵ₀ ≤ σ) (_hb : ℵ₀ ≤ b) :
-    ∃ μ, κ ≤ μ ∧ IsWorkingLevel μ ∧
-      ∀ β₀, β₀ < μ → infra_69_pad_recursion_closed σ b β₀ μ := by
-  refine ⟨⨆ n, padLevelTower σ b κ n,
-    (le_max_left κ _).trans (padLevelTower_le_iSup σ b κ 0), ?_, ?_⟩
-  · have hinf : ℵ₀ ≤ ⨆ n, padLevelTower σ b κ n :=
-      (le_max_of_le_right (le_max_of_le_right (le_max_right _ _))).trans
-        (padLevelTower_le_iSup σ b κ 0)
-    refine ⟨hinf, ⟨(aleph0_pos.trans_le hinf).ne', fun x hx => ?_⟩, ?_⟩
-    · obtain ⟨n, hn⟩ := (lt_ciSup_iff' (f := padLevelTower σ b κ) bddAbove_of_small).mp hx
-      have hxle : x ≤ padLevelTower σ b κ n := le_of_lt hn
-      have hpow : (2 : Cardinal.{u}) ^ x ≤ (2 : Cardinal.{u}) ^ padLevelTower σ b κ n :=
-        power_le_power_left two_ne_zero hxle
-      have hF : (2 : Cardinal.{u}) ^ padLevelTower σ b κ n ≤
-          infra_69_pad_recursion σ b (padLevelTower σ b κ n) (Order.succ σ).ord :=
-        infra_69_pad_recursion_pow_start_le σ b _ hσ
-      exact hpow.trans_lt (hF.trans_lt ((Order.lt_succ _).trans_le
-        (padLevelTower_le_iSup σ b κ (n + 1))))
-    · rw [Ordinal.iSup_ord]
-      exact cof_iSup_nat_of_strictMono (fun n => (padLevelTower σ b κ n).ord)
-        fun m n hmn => ord_lt_ord.mpr (padLevelTower_strictMono σ b κ hmn)
-  · intro β₀ hβ
-    obtain ⟨n, hn⟩ := (lt_ciSup_iff' (f := padLevelTower σ b κ) bddAbove_of_small).mp hβ
-    exact (infra_69_pad_recursion_mono_start (le_of_lt hn) _).trans_lt
-      ((Order.lt_succ _).trans_le (padLevelTower_le_iSup σ b κ (n + 1)))
 
 /-! ## Down-set profile codes -/
 

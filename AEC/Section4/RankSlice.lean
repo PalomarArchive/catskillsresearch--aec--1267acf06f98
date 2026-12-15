@@ -39,13 +39,6 @@ noncomputable def BoundVec.decode {C : Type u} {β : Ordinal.{u}}
     (f : BoundVec C β) : C → Ordinal.{u} :=
   fun c => (f c : Ordinal.{u})
 
-theorem BoundVec.decode_lt {C : Type u} {β : Ordinal.{u}} (f : BoundVec C β) (c : C) :
-    BoundVec.decode f c < β :=
-  (ToType.toOrd (f c)).2
-
-theorem BoundVec.decode_valuesBelow {C : Type u} {β : Ordinal.{u}} (f : BoundVec C β) :
-    ValuesBelow β (BoundVec.decode f) :=
-  BoundVec.decode_lt f
 
 /-- Encode a values-below-`β` vector as a `BoundVec`. -/
 noncomputable def BoundVec.encode {C : Type u} {β : Ordinal.{u}}
@@ -70,9 +63,6 @@ theorem Slice.decode_holds {C : Type u} {holds : (C → Ordinal.{u}) → Prop}
     {β : Ordinal.{u}} (f : Slice C holds β) : holds (Slice.decode f) :=
   f.2
 
-theorem Slice.decode_valuesBelow {C : Type u} {holds : (C → Ordinal.{u}) → Prop}
-    {β : Ordinal.{u}} (f : Slice C holds β) : ValuesBelow β (Slice.decode f) :=
-  BoundVec.decode_valuesBelow f.1
 
 /-- The slice generates every `holds`-vector upward. -/
 def GeneratesFromSlice {C : Type u}
@@ -125,12 +115,6 @@ theorem escapeVec_lt_escapeBound {C : Type u}
   exact (Ordinal.le_iSup (escapeVec holds hnone β) c).trans_lt <|
     (le_max_right β _).trans_lt (Order.lt_succ _)
 
-theorem lt_escapeBound_of_lt_beta {C : Type u}
-    (holds : (C → Ordinal.{u}) → Prop)
-    (hnone : ∀ β, ¬ GeneratesFromSlice holds β) {β γ : Ordinal.{u}} (hγ : γ < β) :
-    γ < escapeBound holds hnone β := by
-  dsimp [escapeBound]
-  exact hγ.trans_le <| (le_max_left _ _).trans (Order.le_succ _)
 
 /-- Ladder of ranks along a well-order: at `i`, take a strict upper bound of all earlier
 `escapeBound`s. -/

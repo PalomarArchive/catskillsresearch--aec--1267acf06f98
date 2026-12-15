@@ -359,47 +359,6 @@ theorem SameProfile.pos_eq_iff {S : Set I} {P P' : Placement lab arity I α}
 
 /-! ### The link with `SupportProfile` -/
 
-/-- The support profile of a placement over the old positions `S`, in the sense of
-`SupportProfile`: the labels, the formal support `T₀` (the positions used by the terms), and
-the comparisons of the formal support positions with `S`. -/
-def Placement.profile (P : Placement lab arity I α) (S : Set I) : SupportProfile lab arity ↥S :=
-  SupportProfile.ofTerms P.z (fun s : ↥S => P.f s)
-
-/-- `SameProfile` is agreement of the support profiles. -/
-theorem sameProfile_iff_agree {S : Set I} {P P' : Placement lab arity I α} :
-    SameProfile S P P' ↔ (P.profile S).Agree (P'.profile S) id := by
-  constructor
-  · rintro ⟨h1, h2, h3⟩
-    refine ⟨h1, fun a b k l hk hl hk' hl' => h2 a b k l hk hl hk' hl', fun a k hk hk' s => ?_⟩
-    exact compare_eq_compare_iff.mpr ⟨(h3 a k hk hk' s.1 s.2).2, (h3 a k hk hk' s.1 s.2).1⟩
-  · rintro ⟨h1, h2, h3⟩
-    refine ⟨h1, fun a b k l hk hl hk' hl' => h2 a b k l hk hl hk' hl',
-      fun a k hk hk' s hs => ?_⟩
-    have h := compare_eq_compare_iff.mp (h3 a k hk hk' ⟨s, hs⟩)
-    exact ⟨h.2, h.1⟩
-
-/-- The formal support `T₀` of the profile of a tuple of length at most `σ` has size at most
-`σ`. -/
-theorem Placement.mk_profile_support_le {σ : Cardinal.{u}} (hσinf : aleph0 ≤ σ) (hα : #α ≤ σ)
-    (P : Placement lab arity I α) (S : Set I) : #(P.profile S).support ≤ σ := by
-  have hmem : ∀ x : (P.profile S).support, x.1 ∈ tupleSupport P.z := by
-    rintro ⟨x, a, k, h⟩
-    exact Set.mem_iUnion.mpr ⟨a, k, h⟩
-  have hinj : Function.Injective
-      (fun x : (P.profile S).support => (⟨x.1, hmem x⟩ : ↥(tupleSupport P.z))) :=
-    fun x y h => Subtype.ext (congrArg (fun w : ↥(tupleSupport P.z) => w.1) h)
-  exact (mk_le_of_injective hinj).trans
-    ((mk_tupleSupport_le hα P.z).trans (max_le hσinf le_rfl))
-
-/-- The clusters of the profile are the classes of `Placement.SameCut`. -/
-theorem Placement.profile_sameSlot_iff (P : Placement lab arity I α) (S : Set I)
-    (x y : (P.profile S).support) :
-    (P.profile S).SameSlot x y ↔ P.SameCut S x.1 y.1 := by
-  constructor
-  · intro h s hs
-    exact (compare_gt_iff_gt.symm.trans (h ⟨s, hs⟩)).trans compare_gt_iff_gt
-  · intro h s
-    exact (compare_gt_iff_gt.trans (h s.1 s.2)).trans compare_gt_iff_gt.symm
 
 /-! ### Codes: a well-order of size at most `χ` has at most `χ` cuts -/
 

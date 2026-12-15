@@ -126,40 +126,6 @@ theorem pairDescentColor_of_lt {C ι : Type u} [LinearOrder C] [WellFoundedLT C]
   dsimp [pairDescentColor]
   simp only [orderedPairOfCardTwo_of_lt hab]
 
-/-- **Infra: pair-color glue.** Meeting the Lemma 2.5 bound for pairs / `#C` colors, no
-well-ordered index can carry ordinal vectors that descend on every increasing pair. -/
-theorem pair_coloring_glue {C ι : Type u}
-    [LinearOrder C] [WellFoundedLT C] [LinearOrder ι] [WellFoundedLT ι]
-    (hC : aleph0 ≤ #C)
-    (u : ι → C → Ordinal.{u})
-    (hdesc : ∀ ⦃i j : ι⦄, i < j → ∃ c : C, u j c < u i c) :
-    ∃ R : Cardinal.{u}, aleph0 ≤ R ∧ (R ≤ #ι → False) := by
-  classical
-  obtain ⟨R, hRinf, hpart, _⟩ := lemma_2_5 (#C) aleph0 2 hC le_rfl (Nat.succ_pos 1)
-  refine ⟨R, hRinf, fun hRι => ?_⟩
-  obtain ⟨H, hH, c₀, hc⟩ := hpart ι hRι C rfl (pairDescentColor u hdesc)
-  have : Infinite ↥H := Cardinal.infinite_iff.mpr (by simpa using hH)
-  obtain ⟨f₀, hmono | hanti⟩ := Infinite.exists_strictMono_or_strictAnti ↥H
-  · let f : ℕ → ι := fun n => (f₀ n).1
-    have hfH (n : ℕ) : f n ∈ H := (f₀ n).2
-    have hfmono : StrictMono f := fun n m hnm => Subtype.coe_lt_coe.mpr (hmono hnm)
-    have hantiOrd : StrictAnti (fun n : ℕ => u (f n) c₀) := by
-      intro n m hnm
-      have hfm : f n < f m := hfmono hnm
-      have hsub : ∀ x ∈ ({f n, f m} : Finset ι), x ∈ H := by
-        intro x hx
-        simp only [Finset.mem_insert, Finset.mem_singleton] at hx
-        rcases hx with rfl | rfl <;> [exact hfH n; exact hfH m]
-      have hcolor :
-          pairDescentColor u hdesc ⟨{f n, f m}, card_two_pair (ne_of_lt hfm)⟩ = c₀ :=
-        hc _ _ hsub
-      have hEq := pairDescentColor_of_lt u hdesc hfm
-      have hmem := firstDescentCoord_mem u (hdesc hfm)
-      rw [← hEq, hcolor] at hmem
-      exact hmem
-    exact (not_strictAnti_of_wellFoundedLT (fun n => u (f n) c₀) hantiOrd).elim
-  · exact (not_strictAnti_of_wellFoundedLT (fun n => (f₀ n : ι))
-      (fun n m hnm => Subtype.coe_lt_coe.mpr (hanti hnm))).elim
 
 end
 end AEC

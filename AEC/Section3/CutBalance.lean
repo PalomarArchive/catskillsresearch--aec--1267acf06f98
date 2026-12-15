@@ -512,13 +512,6 @@ lemma bump_self (x : HOrder δ) (g : Gamma δ) : bump x g (coeff x g) = x := by
     rw [coeff_bump_self]
   · rw [coeff_bump_ne x g i _ hi]
 
-lemma bump_mono {x : HOrder δ} {g : Gamma δ} {p q : ℚ} (h : p < q) : bump x g p < bump x g q := by
-  rw [Colex.lt_iff]
-  refine ⟨g, ?_, ?_⟩
-  · intro j hj
-    rw [← coeff, ← coeff, coeff_bump_ne x g j p hj.ne', coeff_bump_ne x g j q hj.ne']
-  · rw [← coeff, ← coeff, coeff_bump_self, coeff_bump_self]
-    exact h
 
 def hAgrees (g : Gamma δ) (head x : HOrder δ) : Prop :=
   ∀ j, g < j → coeff x j = coeff head j

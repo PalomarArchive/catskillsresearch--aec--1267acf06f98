@@ -115,11 +115,6 @@ theorem colorWitness_nonempty (n : ℕ) (hn : 0 < n) : Nonempty (ColorWitness K 
 noncomputable def colorWitness (n : ℕ) (hn : 0 < n) : ColorWitness K n hn :=
   Classical.choice (colorWitness_nonempty n hn)
 
-theorem colorWitness_irrel {n : ℕ} (hn hn' : 0 < n) :
-    HEq (colorWitness (K := K) n hn) (colorWitness (K := K) n hn') := by
-  have h := Subsingleton.elim hn hn'
-  subst h
-  rfl
 
 /-- The whole index `Fin n`, as a nonempty set of positions. -/
 def fullSet (n : ℕ) (hn : 0 < n) : {t : Finset (Fin n) // t.Nonempty} :=
@@ -343,8 +338,6 @@ theorem rangeSet_trans {m p n : ℕ} (hm : 0 < m) (e : Fin m ↪o Fin p) (f : Fi
   simp only [rangeSet]
   exact (mapped_trans e f (fullSet m hm)).symm
 
-theorem rangeSet_full {n : ℕ} (hn : 0 < n) (e : Fin n ↪o Fin n) :
-    mapped e (fullSet n hn) = rangeSet hn e := rfl
 
 /-- Passing to a larger index set and then to a still larger one is the direct passage. -/
 theorem arityMap_trans {m p n : ℕ} (hm : 0 < m) (hp : 0 < p) (hn : 0 < n)
@@ -766,11 +759,6 @@ theorem systemImage_trans {I J P : Type u} [LinearOrder I] [LinearOrder J] [Line
   · rintro ⟨z, ⟨y, hy, rfl⟩, rfl⟩
     exact ⟨y, hy, rfl⟩
 
-theorem eqMp_trans {α β γ : Sort _} (h : α = β) (k : β = γ) (x : α) :
-    Eq.mp k (Eq.mp h x) = Eq.mp (h.trans k) x := by
-  subst h
-  subst k
-  rfl
 
 theorem eqMp_triple {α β γ δ : Sort _} (h₁ : α = β) (h₂ : β = γ) (h₃ : γ = δ) (h : α = δ)
     (x : α) : Eq.mp h x = Eq.mp h₃ (Eq.mp h₂ (Eq.mp h₁ x)) := by
@@ -862,11 +850,6 @@ def termIndex {I : Type u} [LinearOrder I] [Nonempty I]
   ⟨Finset.univ.map ⟨t.pos, t.increasing.injective⟩,
    Finset.map_nonempty.mpr Finset.univ_nonempty⟩
 
-theorem termIndex_card {I : Type u} [LinearOrder I] [Nonempty I]
-    (t : SupportTerm (EMLab K) (emArity K) I) :
-    (termIndex (K := K) t).1.card = emArity K t.label := by
-  haveI : Nonempty (Fin (emArity K t.label)) := ⟨⟨0, emArity_pos K t.label⟩⟩
-  simp [termIndex, Finset.card_map]
 
 /-- The element of the small model named by the term's label. -/
 noncomputable def termElem {I : Type u} [LinearOrder I] [Nonempty I]

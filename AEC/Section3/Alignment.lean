@@ -106,30 +106,6 @@ theorem softPush_strong {K : AbstractElementaryClass.{u}} (E : OrderPresentation
     K.Strong (E.map (softPush eδ eβ φ)) :=
   E.map_strong (softPush eδ eβ φ)
 
-/-- Names agree when a shared assign identifies the two canonical records up to `Same`. -/
-theorem name_eq_of_assign {K : AbstractElementaryClass.{u}}
-    (E : OrderPresentation K) (θ : Cardinal.{u}) (N : OrbitNaming K θ) (hθ : aleph0 ≤ θ)
-    (assign : CanonicalRecord E.lab E.arity θ → Option (OrbitName K θ))
-    {I J : Type u} [LinearOrder I] [LinearOrder J] [Nonempty I] [Nonempty J]
-    {ι : Type u} (hι : #ι ≤ θ)
-    (xs : ι → (E.obj I).carrier) (ys : ι → (E.obj J).carrier)
-    (hassignI : assign (canonicalOfTuple E hθ hι xs) =
-      some (N.name (orderPresentation_obj_mem E I) xs hι))
-    (hassignJ : assign (canonicalOfTuple E hθ hι ys) =
-      some (N.name (orderPresentation_obj_mem E J) ys hι))
-    (hsame : OrbitRecord.Same
-      (CanonicalRecord.toOrbitRecord (canonicalOfTuple E hθ hι xs))
-      (CanonicalRecord.toOrbitRecord (canonicalOfTuple E hθ hι ys)))
-    (hassign_same : ∀ r s : CanonicalRecord E.lab E.arity θ,
-      OrbitRecord.Same (CanonicalRecord.toOrbitRecord r) (CanonicalRecord.toOrbitRecord s) →
-        assign r = assign s) :
-    N.name (orderPresentation_obj_mem E I) xs hι =
-      N.name (orderPresentation_obj_mem E J) ys hι := by
-  have h := hassign_same _ _ hsame
-  have : some (N.name (orderPresentation_obj_mem E I) xs hι) =
-      some (N.name (orderPresentation_obj_mem E J) ys hι) := by
-    rw [← hassignI, ← hassignJ, h]
-  exact Option.some.inj this
 
 /-- Choose a profile ordinal `δ` strictly above the order type of `T₀`. -/
 theorem exists_profile_delta {θ a : Cardinal.{u}} (ha : aleph0 ≤ a) {β : _root_.Ordinal.{u}}

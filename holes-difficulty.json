@@ -2879,18 +2879,6 @@
   "tier": "T3",
   "tierName": "medium"
  },
- "infra_615_gap_transfer_arbitrary": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Re-run the ~1000-line MTop tower with abstract substrips; end-cut cases; reindexing the order of the tower.",
-  "score": 72,
-  "tier": "T4",
-  "tierName": "hard"
- },
  "infra_615_order_amalgam": {
   "features": {
    "hardDeclaredDeps": 0,

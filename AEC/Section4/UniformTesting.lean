@@ -194,10 +194,6 @@ def SupportTerm.restrict (t : SupportTerm lab arity I) (X : Set I) (h : termSupp
   pos := fun k => ⟨t.pos k, h (Set.mem_range_self k)⟩
   increasing := fun _ _ hab => t.increasing hab
 
-@[simp]
-theorem SupportTerm.restrict_label (t : SupportTerm lab arity I) (X : Set I)
-    (h : termSupport t ⊆ X) : (t.restrict X h).label = t.label :=
-  rfl
 
 /-- Pushing a restricted term back along the inclusion `X ↪o I` recovers the term. -/
 @[simp]

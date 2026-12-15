@@ -53,32 +53,6 @@ theorem reversalProperty_iff_orbitArrow_symmetric (K : AbstractElementaryClass.{
   · intro hsym M f ι xs hM hcard hfS hι
     exact hsym M xs (fun i => f (xs i)) hM hcard hι ⟨f, hfS, fun _ => rfl⟩
 
-/-- It suffices to treat length exactly `θ`: pad a nonempty shorter tuple by a surjection
-from a type of cardinality `θ`, and use the identity for the empty tuple. -/
-theorem reversalProperty_of_exact_length (K : AbstractElementaryClass.{u})
-    (θ κ : Cardinal.{u}) (hθ : aleph0 ≤ θ)
-    (hexact : ∀ (M : Model K.τ) (f : Language.Embedding K.τ M.carrier M.carrier)
-      {ι : Type u} (xs : ι → M.carrier),
-      K.Mem M → Model.card M = κ → K.Strong f → #ι = θ →
-        ∃ g : Language.Embedding K.τ M.carrier M.carrier,
-          K.Strong g ∧ ∀ i, g (f (xs i)) = xs i) :
-    ReversalProperty K θ κ := by
-  intro M f ι xs hM hc hfS hι
-  by_cases hne : Nonempty ι
-  · have hex : ∃ (β : Type u) (e : β → ι), #β = θ ∧ Function.Surjective e := by
-      refine ⟨Below θ ⊕ ι, Sum.elim (fun _ => Classical.choice hne) id, ?_, ?_⟩
-      · have hsum : #(Below θ ⊕ ι) = θ + #ι := by
-          rw [mk_sum, mk_ord_toType, lift_id, lift_id]
-        rw [hsum, add_eq_left hθ hι]
-      · intro i; exact ⟨Sum.inr i, rfl⟩
-    obtain ⟨β, e, hβ, hsurj⟩ := hex
-    let ys : β → M.carrier := fun b => xs (e b)
-    obtain ⟨g, hgS, hg⟩ := hexact M f ys hM hc hfS hβ
-    refine ⟨g, hgS, fun i => ?_⟩
-    obtain ⟨b, hb⟩ := hsurj i
-    simpa [ys, hb] using hg b
-  · refine ⟨Language.Embedding.refl _ _, K.strong_refl M hM, fun i => ?_⟩
-    exact (not_nonempty_iff.mp hne).elim i
 
 /-- Failure of reversal yields an asymmetric orbit arrow. -/
 theorem exists_asymmetric_orbitArrow (K : AbstractElementaryClass.{u})
@@ -219,30 +193,6 @@ def NamedArrow (K : AbstractElementaryClass.{u}) (θ κ : Cardinal.{u})
     N.name hM xs (by rw [mk_ord_toType]) = p ∧
       N.name hM ys (by rw [mk_ord_toType]) = r ∧ OrbitArrow K M xs ys
 
-theorem namedArrow_refl (K : AbstractElementaryClass.{u}) (θ κ : Cardinal.{u})
-    (N : OrbitNaming K θ) (p : OrbitName K θ)
-    (hp : ∃ (M : Model K.τ) (hM : K.Mem M), Model.card M = κ ∧
-      ∃ (xs : Below θ → M.carrier), N.name hM xs (by rw [mk_ord_toType]) = p) :
-    NamedArrow K θ κ N p p := by
-  obtain ⟨M, hM, hc, xs, hxs⟩ := hp
-  exact ⟨M, hM, hc, xs, xs, hxs, hxs,
-    ⟨Language.Embedding.refl _ _, K.strong_refl M hM, fun _ => rfl⟩⟩
-
-/-- A copy of `C_a` with no name-`p` θ-tuple contradicts occurrence of `p` (text.md 200–201). -/
-theorem killed_copy_impossible (K : AbstractElementaryClass.{u})
-    (θ a : Cardinal.{u}) (N : OrbitNaming K θ)
-    (hcat : Categorical K a) (p : OrbitName K θ)
-    (hp : ∃ (M : Model K.τ) (hM : K.Mem M), Model.card M = a ∧
-      ∃ (ι : Type u) (hι : #ι ≤ θ) (xs : ι → M.carrier), N.name hM xs hι = p)
-    (hkill : ∃ (A : Model K.τ) (hA : K.Mem A), Model.card A = a ∧
-      ∀ {ι : Type u} (hι : #ι ≤ θ) (xs : ι → A.carrier), N.name hA xs hι ≠ p) :
-    False := by
-  obtain ⟨A, hA, hAcard, hno⟩ := hkill
-  obtain ⟨M, hM, hMcard, ι, hι, xs, hxs⟩ := hp
-  obtain ⟨φ⟩ := hcat.unique_model M A hM hA hMcard hAcard
-  have : N.name hA (fun i => φ (xs i)) hι = p := by
-    rw [← N.name_iso φ hM hA xs hι, hxs]
-  exact (hno hι (fun i => φ (xs i))) this
 
 /-- Alignment package matching the conclusion of Proposition 3.9. -/
 def AlignmentProperty (K : AbstractElementaryClass.{u}) (θ a μ : Cardinal.{u})
@@ -496,17 +446,6 @@ theorem orbitArrow_of_sameAutOrbit (K : AbstractElementaryClass.{u}) {M : Model 
     simpa [Language.Equiv.symm_apply_apply] using this.symm
   rw [hx', hg, hf]
 
-/-- Pad a short nonempty tuple to exact length `θ` along a surjection from `Below θ`. -/
-noncomputable def padTuple {α : Type u} {ι : Type u} (θ : Cardinal.{u})
-    (hθ : aleph0 ≤ θ) (hne : Nonempty ι) (xs : ι → α) : Below θ → α :=
-  fun b => xs (Classical.choice hne)
-
-theorem padTuple_orbitArrow (K : AbstractElementaryClass.{u}) (M : Model K.τ)
-    {ι : Type u} (θ : Cardinal.{u}) (hθ : aleph0 ≤ θ) (hne : Nonempty ι)
-    {xs ys : ι → M.carrier} (h : OrbitArrow K M xs ys) :
-    OrbitArrow K M (padTuple θ hθ hne xs) (padTuple θ hθ hne ys) := by
-  obtain ⟨f, hfS, hf⟩ := h
-  exact ⟨f, hfS, fun _ => hf _⟩
 
 /-- Surjective padding `Below θ ⊕ ι → ι` so `# = θ` and coordinates of `ι` appear. -/
 noncomputable def exactPad {ι : Type u} (θ : Cardinal.{u}) (hne : Nonempty ι) :
@@ -590,78 +529,6 @@ structure FailProfile (K : AbstractElementaryClass.{u}) (E : OrderPresentation K
   arrow : OrbitName K θ → OrbitName K θ → Bool
   assign : CanonicalRecord E.lab E.arity θ → Option (OrbitName K θ)
 
-/-- Assign a canonical record its elim-orbit name when realized in the soft model of size `κ`.
-Uses only the record's own index: a realization of `toOrbitRecord r` on `(toOrbitRecord r).index`. -/
-noncomputable def softAssign (K : AbstractElementaryClass.{u}) (E : OrderPresentation K)
-    (θ : Cardinal.{u}) (hθ : aleph0 ≤ θ) (κ : Cardinal.{u})
-    (hle : max (ls K) (Order.succ θ) ≤ κ) (hcat : Categorical K κ)
-    (N : OrbitNaming K θ) (r : CanonicalRecord E.lab E.arity θ) :
-    Option (OrbitName K θ) := by
-  classical
-  let soft := catSoftIndex K E θ κ hθ hle hcat
-  let I := soft.I
-  let ι := (CanonicalRecord.toOrbitRecord r).index
-  let hι := canonical_record_card_index r
-  exact
-    if h : ∃ (place : (CanonicalRecord.toOrbitRecord r).slot → I)
-        (xs : ι → (E.obj I).carrier),
-        RealizesOrbitRecord (I := I) E (CanonicalRecord.toOrbitRecord r) place xs then
-      let place := Classical.choose h
-      let xs := Classical.choose (Classical.choose_spec h)
-      some (N.name soft.mem xs hι)
-    else
-      none
-
-/-- `softAssign` of a canon returns the name of its realizing reindexed tuple
-(uniqueness on `r.index` via `same_record_sameAutOrbit` + `name_spec`).
-The further identity `N.name (canonicalTupleReindex xs) = N.name xs` is deferred
-(text.md 186–201: profile pigeonhole → Prop 3.9 → renaming kill). -/
-theorem softAssign_canonical (K : AbstractElementaryClass.{u}) (E : OrderPresentation K)
-    (θ : Cardinal.{u}) (hθ : aleph0 ≤ θ) (κ : Cardinal.{u})
-    (hle : max (ls K) (Order.succ θ) ≤ κ) (hcat : Categorical K κ)
-    (N : OrbitNaming K θ) {ι : Type u} (hι : #ι ≤ θ)
-    (xs : ι → (E.obj (catSoftIndex K E θ κ hθ hle hcat).I).carrier) :
-    softAssign K E θ hθ κ hle hcat N (canonicalOfTuple E hθ hι xs) =
-      some (N.name (catSoftIndex K E θ κ hθ hle hcat).mem
-        (canonicalTupleReindex E hθ hι xs)
-        (canonical_record_card_index (canonicalOfTuple E hθ hι xs))) := by
-  classical
-  let soft := catSoftIndex K E θ κ hθ hle hcat
-  let r := canonicalOfTuple E hθ hι xs
-  let zs := canonicalTupleReindex E hθ hι xs
-  let hιr := canonical_record_card_index r
-  have hreal := realizes_canonicalOfTuple E hθ hι xs
-  have hne : ∃ (place : (CanonicalRecord.toOrbitRecord r).slot → soft.I)
-      (ys : (CanonicalRecord.toOrbitRecord r).index → (E.obj soft.I).carrier),
-      RealizesOrbitRecord (I := soft.I) E (CanonicalRecord.toOrbitRecord r) place ys :=
-    ⟨canonicalPlaceOfTuple E hθ hι xs, zs, hreal⟩
-  dsimp [softAssign]
-  split_ifs with h
-  · let place := Classical.choose h
-    let ys := Classical.choose (Classical.choose_spec h)
-    have hys : RealizesOrbitRecord (I := soft.I) E (CanonicalRecord.toOrbitRecord r)
-        place ys := Classical.choose_spec (Classical.choose_spec h)
-    let δ := categoricityOrdinal κ θ
-    have hδlim := categoricityOrdinal_isSuccLimit (κ := κ) (θ := θ) hθ
-    have hδcof := categoricityOrdinal_cof (κ := κ) (θ := θ) hθ
-    have hθlt : θ < Ordinal.cof δ := by rw [hδcof]; exact Order.lt_succ θ
-    have horb := same_record_sameAutOrbit E δ θ hδlim hθ hθlt soft.e
-      (CanonicalRecord.toOrbitRecord r) (canonical_record_card_slot r)
-      place (canonicalPlaceOfTuple E hθ hι xs) ys zs hys hreal
-    have hcard : Model.card (E.obj soft.I) = κ := soft.card_eq
-    have hleM : max (ls K) (Order.succ θ) ≤ Model.card (E.obj soft.I) := by
-      rw [hcard]; exact hle
-    have hcatM : Categorical K (Model.card (E.obj soft.I)) := by
-      rw [hcard]; exact hcat
-    exact congrArg some ((N.name_spec soft.mem ys zs hιr hleM hcatM).2 horb)
-  · exact (h hne).elim
-
-noncomputable def failProfileAt (K : AbstractElementaryClass.{u}) (E : OrderPresentation K)
-    (θ : Cardinal.{u}) (hθ : aleph0 ≤ θ) (κ : Cardinal.{u})
-    (hle : max (ls K) (Order.succ θ) ≤ κ) (hcat : Categorical K κ)
-    (N : OrbitNaming K θ) : FailProfile K E θ where
-  arrow p r := (Classical.dec (NamedArrow K θ κ N p r)).decide
-  assign := softAssign K E θ hθ κ hle hcat N
 
 private theorem orbitRecordBound_aleph0 (K : AbstractElementaryClass.{u}) (θ : Cardinal.{u}) :
     aleph0 ≤ orbitRecordBound (ls K) θ := by
@@ -749,110 +616,6 @@ theorem mk_failProfile_le (K : AbstractElementaryClass.{u}) (E : OrderPresentati
     rw [Cardinal.mul_eq_self hPinf]
   exact hmul
 
-/-- Pigeonhole on the `P⁺`-sequence of failing sizes: two sizes share a fail-profile. -/
-theorem exists_common_fail_profile (K : AbstractElementaryClass.{u}) (E : OrderPresentation K)
-    (θ : Cardinal.{u}) (hθ : aleph0 ≤ θ) (N : OrbitNaming K θ)
-    (hUnb : ∀ B : Cardinal.{u}, ∃ κ, FailsReversal K θ κ ∧ B < κ) :
-    ∃ (a μ : Cardinal.{u}) (haFail : FailsReversal K θ a) (hμFail : FailsReversal K θ μ)
-      (hale : max (ls K) (Order.succ θ) ≤ a) (hμle : max (ls K) (Order.succ θ) ≤ μ),
-      a < μ ∧ a ^ θ ≤ μ ∧
-        failProfileAt K E θ hθ a hale haFail.1 N =
-          failProfileAt K E θ hθ μ hμle hμFail.1 N := by
-  classical
-  let P := profilePaletteBound K θ
-  let Idx := Below (Order.succ P)
-  have hIdx : #Idx = Order.succ P := mk_ord_toType _
-  have hPinf : aleph0 ≤ P := profilePaletteBound_aleph0_le K θ hθ
-  have hIdxinf : aleph0 ≤ #Idx := by
-    rw [hIdx]; exact hPinf.trans (Order.le_succ P)
-  let f : Idx → FailProfile K E θ := fun i =>
-    failProfileAt K E θ hθ (failingSequence K θ hUnb i)
-      (failingSequence_spec K θ hUnb i).2.1 (failingSequence_spec K θ hUnb i).1.1 N
-  have hcod : #(FailProfile K E θ) < (#Idx).ord.cof := by
-    rw [hIdx, (isRegular_succ hPinf).cof_ord]
-    exact lt_of_le_of_lt (mk_failProfile_le K E θ hθ) (Order.lt_succ P)
-  obtain ⟨Φ, hfiber⟩ := infinite_pigeonhole f hIdxinf hcod
-  have h2 : (2 : Cardinal.{u}) ≤ #(f ⁻¹' {Φ}) := by
-    rw [hfiber, hIdx]
-    exact (le_of_lt (Nat.cast_lt.mpr (by decide : 2 < 3))).trans
-      ((natCast_le_aleph0 (n := 3)).trans (hPinf.trans (Order.le_succ P)))
-  have hnontriv : Nontrivial (f ⁻¹' {Φ}) :=
-    Cardinal.one_lt_iff_nontrivial.mp (lt_of_lt_of_le one_lt_two h2)
-  obtain ⟨x, y, hxy⟩ := exists_pair_ne (f ⁻¹' {Φ})
-  let i : Idx := x.1
-  let j : Idx := y.1
-  have hfi : f i = Φ := x.2
-  have hfj : f j = Φ := y.2
-  have hne : i ≠ j := fun heq => hxy (Subtype.ext heq)
-  rcases lt_trichotomy i j with hij | heq | hji
-  · refine ⟨failingSequence K θ hUnb i, failingSequence K θ hUnb j,
-      (failingSequence_spec K θ hUnb i).1, (failingSequence_spec K θ hUnb j).1,
-      (failingSequence_spec K θ hUnb i).2.1, (failingSequence_spec K θ hUnb j).2.1,
-      failingSequence_strict K θ hUnb hij, failingSequence_power_le K θ hUnb hij, ?_⟩
-    change f i = f j; rw [hfi, hfj]
-  · exact False.elim (hne heq)
-  · refine ⟨failingSequence K θ hUnb j, failingSequence K θ hUnb i,
-      (failingSequence_spec K θ hUnb j).1, (failingSequence_spec K θ hUnb i).1,
-      (failingSequence_spec K θ hUnb j).2.1, (failingSequence_spec K θ hUnb i).2.1,
-      failingSequence_strict K θ hUnb hji, failingSequence_power_le K θ hUnb hji, ?_⟩
-    change f j = f i; rw [hfj, hfi]
-
-/-- Shared fail-profiles carry the same named-arrow relation. -/
-theorem namedArrow_of_failProfile_eq (K : AbstractElementaryClass.{u}) (E : OrderPresentation K)
-    (θ : Cardinal.{u}) (hθ : aleph0 ≤ θ) (N : OrbitNaming K θ)
-    (a μ : Cardinal.{u})
-    (hale : max (ls K) (Order.succ θ) ≤ a) (hμle : max (ls K) (Order.succ θ) ≤ μ)
-    (hcatA : Categorical K a) (hcatμ : Categorical K μ)
-    (hΦ : failProfileAt K E θ hθ a hale hcatA N =
-            failProfileAt K E θ hθ μ hμle hcatμ N)
-    (p r : OrbitName K θ) :
-    NamedArrow K θ a N p r ↔ NamedArrow K θ μ N p r := by
-  classical
-  have harr :
-      (failProfileAt K E θ hθ a hale hcatA N).arrow p r =
-        (failProfileAt K E θ hθ μ hμle hcatμ N).arrow p r := by
-    rw [hΦ]
-  -- `arrow` is `decide` of `NamedArrow` under classical decidability.
-  dsimp [failProfileAt] at harr
-  constructor
-  · intro h
-    by_cases hμ : NamedArrow K θ μ N p r
-    · exact hμ
-    · have : (false : Bool) = true := by
-        simpa [h, hμ, Bool.decide_false, Bool.decide_true] using harr.symm
-      cases this
-  · intro h
-    by_cases ha' : NamedArrow K θ a N p r
-    · exact ha'
-    · have : (false : Bool) = true := by
-        simpa [h, ha', Bool.decide_false, Bool.decide_true] using harr
-      cases this
-
-/-- From the pigeonhole: two failing sizes with a shared profile and an asymmetric named arrow. -/
-theorem exists_asymmetric_common_fail (K : AbstractElementaryClass.{u}) (E : OrderPresentation K)
-    (θ : Cardinal.{u}) (hθ : aleph0 ≤ θ) (N : OrbitNaming K θ)
-    (hUnb : ∀ B : Cardinal.{u}, ∃ κ, FailsReversal K θ κ ∧ B < κ) :
-    ∃ (a μ : Cardinal.{u}) (haFail : FailsReversal K θ a) (hμFail : FailsReversal K θ μ)
-      (hale : max (ls K) (Order.succ θ) ≤ a) (hμle : max (ls K) (Order.succ θ) ≤ μ),
-      a < μ ∧ a ^ θ ≤ μ ∧
-        failProfileAt K E θ hθ a hale haFail.1 N =
-          failProfileAt K E θ hθ μ hμle hμFail.1 N ∧
-        ∃ p r : OrbitName K θ,
-          NamedArrow K θ a N p r ∧ ¬ NamedArrow K θ a N r p ∧
-            NamedArrow K θ μ N p r ∧ ¬ NamedArrow K θ μ N r p ∧
-            (∃ (M : Model K.τ) (hM : K.Mem M), Model.card M = a ∧
-              ∃ xs : Below θ → M.carrier, N.name hM xs (by rw [mk_ord_toType]) = p) := by
-  obtain ⟨a, μ, haFail, hμFail, hale, hμle, hlt, hpow, hΦ⟩ :=
-    exists_common_fail_profile K E θ hθ N hUnb
-  obtain ⟨p, r, hpr, hrp, hpOcc⟩ :=
-    exists_asymmetric_namedArrow K θ a N hθ haFail hale
-  have hprμ : NamedArrow K θ μ N p r :=
-    (namedArrow_of_failProfile_eq K E θ hθ N a μ hale hμle haFail.1 hμFail.1 hΦ p r).1 hpr
-  have hrpμ : ¬ NamedArrow K θ μ N r p := by
-    intro h
-    exact hrp
-      ((namedArrow_of_failProfile_eq K E θ hθ N a μ hale hμle haFail.1 hμFail.1 hΦ r p).2 h)
-  exact ⟨a, μ, haFail, hμFail, hale, hμle, hlt, hpow, hΦ, p, r, hpr, hrp, hprμ, hrpμ, hpOcc⟩
 
 end
 end AEC

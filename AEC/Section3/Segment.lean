@@ -47,8 +47,6 @@ abbrev rightHalf (a b : L) : Set L := {x | a < x ∧ x ≤ b}
 
 abbrev openMid (a b : L) : Set L := {x | a < x ∧ x < b}
 
-lemma mem_openMid_Ioo {a b : L} {x : L} : x ∈ openMid a b ↔ x ∈ Ioo a b := by
-  simp [openMid, mem_Ioo]
 
 noncomputable def halfTo {a b c d : L} (hcd : c < d)
     (e : ↥(openMid a b) ≃o ↥(openMid c d)) (x : ↥(rightHalf a b)) : ↥(rightHalf c d) :=
@@ -279,16 +277,6 @@ lemma botIndex_no_lt (ε : Cardinal.{u}) (hε : ℵ₀ ≤ ε) {j : ε.ord.ToTyp
   rw [typein_botIndex ε hε] at hlt
   exact not_lt_of_ge (bot_le (a := typein (α := ε.ord.ToType) (· < ·) j)) hlt
 
-lemma eq_botIndex_of_no_lt {ε : Cardinal.{u}} (hε : ℵ₀ ≤ ε) {i : ε.ord.ToType}
-    (h : ∀ j : ε.ord.ToType, ¬ j < i) : i = botIndex ε hε := by
-  have htype : typein (α := ε.ord.ToType) (· < ·) i = 0 := by
-    rcases lt_trichotomy (typein (α := ε.ord.ToType) (· < ·) i) 0 with hlt | heq | hgt
-    · exact (not_lt_of_ge (bot_le (a := typein (α := ε.ord.ToType) (· < ·) i)) hlt).elim
-    · exact heq
-    · exact (h (botIndex ε hε) ((typein_lt_typein (· < ·)).1
-        (by simpa [typein_botIndex ε hε] using hgt))).elim
-  exact (typein (α := ε.ord.ToType) (· < ·)).injective
-    (htype.trans (typein_botIndex ε hε).symm)
 
 /-- A point of `s` strictly above every previously chosen value and every enumerated value
 up through `i`. -/
@@ -1020,10 +1008,6 @@ lemma dualCut_interior {c : Cut L} (hc : Cut.IsInteriorNonprincipal c) :
     obtain ⟨y, hy, hxy⟩ := hc.lower_no_greatest x hx
     exact ⟨OrderDual.toDual y, ⟨y, hy, rfl⟩, OrderDual.toDual_lt_toDual.mpr hxy⟩
 
-lemma dualCut_balanced {c : Cut L} (hcb : Cut.IsBalanced c) : Cut.IsBalanced (dualCut c) :=
-  ⟨by
-    rw [dual_lower_cofinality, dual_upper_coinitiality]
-    exact hcb.characters.symm⟩
 
 lemma dualCharacters {ε : Cardinal.{u}} {c : Cut L} (h : c.characters = (ε, ε)) :
     (dualCut c).characters = (ε, ε) := by

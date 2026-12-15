@@ -81,20 +81,6 @@ noncomputable def OrbitNaming.normalize {K : AbstractElementaryClass.{u}} {θ : 
   name_iso {M₁ M₂} φ hM₁ hM₂ {ι} xs hι :=
     N₀.name_iso φ hM₁ hM₂ (normTuple hι xs) (mk_subBelow_le _)
 
-/-- In a presentation, the normalized name of `xs` is the base name of the canonically
-reindexed tuple `canonicalTupleReindex xs`.
-
-The identity `N.name (canonicalTupleReindex xs) = N.name xs` with one naming `N` on both
-sides is not available: the two tuples have different index types, and the axioms of
-`OrbitNaming` relate only tuples over one index type. -/
-theorem OrbitNaming.normalize_name_eq {K : AbstractElementaryClass.{u}}
-    (E : OrderPresentation K) {θ : Cardinal.{u}} (hθ : aleph0 ≤ θ) (N₀ : OrbitNaming K θ)
-    {I : Type u} [LinearOrder I] [Nonempty I] {ι : Type u} (hι : #ι ≤ θ)
-    (xs : ι → (E.obj I).carrier) :
-    N₀.normalize.name (orderPresentation_obj_mem E I) xs hι =
-      N₀.name (orderPresentation_obj_mem E I) (canonicalTupleReindex E hθ hι xs)
-        (canonical_record_card_index (canonicalOfTuple E hθ hι xs)) :=
-  rfl
 
 /-- Names of tuples indexed by equal subsets of `θ` agree when the tuples agree. -/
 theorem OrbitNaming.name_congr_set {K : AbstractElementaryClass.{u}} {θ : Cardinal.{u}}

@@ -108,58 +108,6 @@ def IsLimitInClass (K : AbstractElementaryClass.{u}) {S : DirectedSystem K.τ}
         ∃ f : Language.Embedding K.τ L.obj.carrier N.carrier,
           K.Strong f ∧ ∀ i, f.comp (L.canon i) = g i
 
-/-- A directed system with a greatest index has the member at that index as its limit. -/
-lemma directLimit_of_maximum (K : AbstractElementaryClass.{u}) (S : DirectedSystem K.τ)
-    (hmem : ∀ i, K.Mem (S.obj i))
-    (hstrong : ∀ {i j} (hij : S.rel i j), K.Strong (S.map hij))
-    (m : Index S) (hm : ∀ i, i ≤ m) : ∃ L : DirectLimit S, IsLimitInClass K L := by
-  let L := algebraicLimit S
-  have hsurj : Function.Surjective (L.canon m) := by
-    intro z
-    obtain ⟨i, y, hy⟩ := L.joint z
-    refine ⟨S.map (hm i) y, ?_⟩
-    have hcomp : (L.canon m).comp (S.map (hm i)) = L.canon i := L.compat (hm i)
-    have happ : (L.canon m) (S.map (hm i) y) = L.canon i y := by
-      simpa [Language.Embedding.comp_apply] using congrFun (congrArg DFunLike.coe hcomp) y
-    exact happ.trans hy
-  let e : (S.obj m).carrier ≃[K.τ] L.obj.carrier :=
-    embeddingEquivOfSurjective (L.canon m) hsurj
-  have hcoe : e.toEmbedding = L.canon m := rfl
-  have hcanm : K.Strong (L.canon m) := by
-    simpa [hcoe] using strong_of_equiv K e (hmem m)
-  have hmemL : K.Mem L.obj := K.strong_mem_cod (L.canon m) hcanm
-  have hcan (i : Index S) : K.Strong (L.canon i) := by
-    rw [← L.compat (hm i)]
-    exact K.strong_trans (S.map (hm i)) (L.canon m) (hstrong (hm i)) hcanm
-  refine ⟨L, hmemL, hcan, ?_⟩
-  intro N g _ hg hcompat
-  let Hg : ∀ (i j : Index S) (hij : i ≤ j) (x : (S.obj i).carrier),
-      g j (S.map hij x) = g i x :=
-    fun i j hij x => congrFun (congrArg DFunLike.coe (hcompat hij)) x
-  let induced := Language.DirectLimit.lift K.τ (Index S)
-    (fun i : Index S => (S.obj i).carrier) (fun i j (h : i ≤ j) => S.map h) g Hg
-  have hfactor : induced = (g m).comp e.symm.toEmbedding := by
-    ext z
-    obtain ⟨y, rfl⟩ := hsurj z
-    have hleft : induced (L.canon m y) = g m y := by
-      simp only [induced, L, algebraicLimit]
-      exact Language.DirectLimit.lift_of (L := K.τ) (ι := Index S)
-        (G := fun i : Index S => (S.obj i).carrier)
-        (f := fun i j (h : i ≤ j) => S.map h) g Hg (i := m) y
-    have hright : ((g m).comp e.symm.toEmbedding) (L.canon m y) = g m y := by
-      simp [Language.Embedding.comp_apply, Language.Equiv.coe_toEmbedding]
-      exact e.left_inv y
-    exact hleft.trans hright.symm
-  have hsym : K.Strong e.symm.toEmbedding := strong_of_equiv K e.symm hmemL
-  refine ⟨induced, ?_, ?_⟩
-  · rw [hfactor]
-    exact K.strong_trans e.symm.toEmbedding (g m) hsym (hg m)
-  · intro i
-    ext x
-    simp only [induced, L, algebraicLimit, Language.Embedding.comp_apply]
-    exact Language.DirectLimit.lift_of (L := K.τ) (ι := Index S)
-      (G := fun i : Index S => (S.obj i).carrier)
-      (f := fun i j (h : i ≤ j) => S.map h) g Hg (i := i) x
 
 /-- A proof that two models are equal induces a structure equivalence. -/
 def equivOfEq {τ : Tau.{u}} {M N : Model τ} (h : M = N) :
@@ -206,8 +154,6 @@ noncomputable def cofinalSeq {τ : Tau.{u}} (S : DirectedSystem τ) (enum : ℕ 
     Nat.rec (motive := fun _ => Index S) (enum 0)
       (fun k prev => Classical.choose (S.directed prev (enum (k + 1)))) n
 
-lemma cofinalSeq_zero {τ : Tau.{u}} (S : DirectedSystem τ) (enum : ℕ → Index S) :
-    cofinalSeq S enum 0 = enum 0 := rfl
 
 lemma cofinalSeq_succ {τ : Tau.{u}} (S : DirectedSystem τ) (enum : ℕ → Index S) (n : ℕ) :
     cofinalSeq S enum (n + 1) =

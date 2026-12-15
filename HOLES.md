@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-15T20:41:02Z\
-**`sorry` tokens in `AEC/`:** 0 · 0 open · 0 blocked · 0 idk · 1689 done + 0 provisional · 1689 nodes.
+**Updated:** 2026-12-15T20:56:04Z\
+**`sorry` tokens in `AEC/`:** 0 · 0 open · 0 blocked · 0 idk · 1650 done + 0 provisional · 1650 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -356,35 +356,20 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_610_choose_chi` | infra | E5a choose chi |  |
 | done | `infra_610_closed_level` | infra | Infra: ClosedLevel for P.g |  |
 | done | `infra_610_free_root` | infra | E5a empty-good free-root |  |
-| done | `infra_610_galois_tests_of_placement` | infra | Infra: E7 Galois diagram tests |  |
-| done | `infra_610_hPlace_empty` | infra | place_z: empty hPlace z~qPres0 |  |
-| done | `infra_610_hPlace_full` | infra | place_z: full hPlace joint |  |
 | done | `infra_610_isFreeLift_same_galois` | infra | E5 restore SameGaloisType in IsFreeLift |  |
-| done | `infra_610_majority_matches_root` | infra | E5d match majority to placed root |  |
-| done | `infra_610_majority_of_placement` | infra | Infra: majority clause after placement |  |
 | done | `infra_610_majority_prescription` | infra | Infra: majority prescriptions on chart of B |  |
 | done | `infra_610_majority_qPres` | infra | E5b majority qPres |  |
 | done | `infra_610_move_query` | infra | Infra: move query B→A over sequence |  |
 | done | `infra_610_moved_majority` | infra | E5d moved majority |  |
-| done | `infra_610_param_freeing_qPres` | infra | E5b param-freeing qPres |  |
 | done | `infra_610_place_on_B` | infra | Infra: place majority on chart of B |  |
-| done | `infra_610_place_prescriptions` | infra | Infra: E6 Lem 6.4 place prescriptions |  |
-| done | `infra_610_place_z_as_free_lift` | infra | E6 Lem 6.4 / Thm 6.6 p vs chartRoot |  |
-| done | `infra_610_place_z_prop49` | infra | place_z: Prop 4.9 z/hPlace package |  |
 | done | `infra_610_placement_mu_hull` | infra | E6 μ-hull of chart∪z in E(J) |  |
 | done | `infra_610_placement_root_on_B` | infra | E6 Lem 6.4 placement root on B |  |
 | done | `infra_610_placement_saturate_to_B` | infra | E6 saturate Prop 4.9 placement into B |  |
 | done | `infra_610_pull_root_agrees_free_ref` | infra | E6 pull-root free via AgreeOn vs r0 |  |
-| done | `infra_610_pull_z_to_B` | infra | E6 pull zN into B via empty exists_transport |  |
-| done | `infra_610_qPres_inl_matches_empty` | infra | place_z: qPres head ~ empty via hcoh |  |
-| done | `infra_610_reflect_joint_eB` | infra | place_z: reflect joint E(I)→B |  |
-| done | `infra_610_reflected_matches_chartRoot` | infra | E5 glue: reflected vs chartRoot |  |
 | done | `infra_610_root_galois` | infra | E5e placed-root galois |  |
 | done | `infra_610_root_majority` | infra | E5d root majority |  |
 | done | `infra_610_same_galois` | infra | Infra: SameGaloisType for free lift |  |
-| done | `infra_610_same_galois_tests_chartRoot` | infra | E7 glue: chartRoot Galois tests |  |
 | done | `infra_610_tied_free_lift` | infra | Infra 6.10 tied free lift |  |
-| done | `infra_610_transport_joint` | infra | E6 per-param transport joint into B |  |
 | done | `infra_610s_exist` | infra | Thm 6.10 (scheme): existence of the tied free lift |  |
 | done | `infra_610s_move_mixed` | infra | Thm 6.10 (scheme): moving a bounded query into A |  |
 | done | `infra_610s_ta_answer` | infra | Thm 6.10 (scheme): the majority answer is independent of the move |  |
@@ -399,7 +384,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_612_exists_level_copy` | infra | Level-mu copy of a tuple hosted at any level (direct witness) |  |
 | done | `infra_612_exists_level_copy_arrow` | infra | Level-mu copy of a tuple with its arrow into the original host |  |
 | done | `infra_612_finiteLevel_copy` | infra | A level-mu copy of a finite product (partial products mu-types) is one |  |
-| done | `infra_612_finiteLevel_exists` | infra | Level-form finite products exist (soundness of 6.12 (5),(6)) |  |
 | done | `infra_612_galois_trans_cross_level_of_base_end` | infra | Galois transitivity through a mu-level middle, one end at mu |  |
 | done | `infra_612_galois_trans_last_base` | infra | Galois transitivity with the last host at mu (first and middle any level) |  |
 | done | `infra_612_galois_trans_mid_any` | infra | Galois transitivity with ends at mu, middle host at any level |  |
@@ -419,7 +403,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_612_tied_finite_proj_level` | infra | Prop 6.12 (6) projections, products at A's level (tied) |  |
 | done | `infra_612_tied_indep_copies` | infra | Prop 6.12 (2) independence for mu-level copies of joints (tied) |  |
 | done | `infra_612_tied_indep_level_joints` | infra | Prop 6.12 (2) independence, joints at A's level (tied) |  |
-| done | `infra_612_tied_indep_same_level` | infra | Prop 6.12 (2) independence, single level (tied) |  |
 | done | `infra_612_tied_independence` | infra | Prop 6.12 (2) independence of choices (tied) |  |
 | done | `infra_612_tied_symm_copies` | infra | Symmetry for level-mu copies of joints at any levels |  |
 | done | `infra_612_tied_symm_core` | infra | Symmetry core (diagram-form joint hypotheses) |  |
@@ -438,8 +421,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_613s_trans` | infra | Prop 6.13 (scheme): transitivity of tied freeness |  |
 | done | `infra_613s_trap` | infra | Prop 6.13 (scheme): long sequence trapped in one stage |  |
 | done | `infra_613s_upto` | infra | Prop 6.13 (scheme): testing reduction for tied freeness |  |
-| done | `infra_615T_pushOcc_comp` | infra | strip composition for an arbitrary template |  |
-| done | `infra_615T_scheme_arrow_glue` | infra | strip arrow for an arbitrary template |  |
 | done | `infra_615_terminal` | infra | Infra: terminal fresh strip |  |
 | done | `infra_615s_level_iso` | infra | Prop 6.15 (scheme, presentation-invariant form): F(J) ≅ any object at its level |  |
 | done | `infra_61s_profile_card` | infra | Lemma 6.1 (scheme): at most χ profiles |  |
@@ -452,43 +433,25 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_67s_strip_embed` | infra | Cor 6.7 (scheme): Prop 6.15 at the source level ν for a strip appended after J |  |
 | done | `infra_69_anchor_bound` | infra | Infra: anchor bound |  |
 | done | `infra_69_assemble` | infra | Infra: assemble approx seq |  |
-| done | `infra_69_chart_iso` | infra | Infra: chart iso |  |
-| done | `infra_69_choose_supports` | infra | Infra: choose supports |  |
 | done | `infra_69_copy_cluster` | infra | Infra: copy cluster |  |
-| done | `infra_69_cut_clusters` | infra | Infra: cut clusters |  |
-| done | `infra_69_diagram_transport` | infra | Infra: diagram transport |  |
 | done | `infra_69_disjoint_regions` | infra | Infra: disjoint regions |  |
 | done | `infra_69_finitary_exceptions` | infra | Infra: finitary exceptions |  |
 | done | `infra_69_hit_bound` | infra | Infra: hit bound |  |
-| done | `infra_69_include_shared` | infra | Infra: include shared |  |
-| done | `infra_69_interpret_copies` | infra | Infra: interpret copies |  |
 | done | `infra_69_lem61_off_hits` | infra | Infra: Lem 6.1 off hits |  |
-| done | `infra_69_no_internal_hits` | infra | Infra: no internal hits |  |
 | done | `infra_69_off_hit_diagramEq` | infra | Infra: off-hit DiagramEq |  |
 | done | `infra_69_pad_count` | infra | Infra: down-set profile count |  |
 | done | `infra_69_pad_downset` | infra | Infra: down-set profile code |  |
-| done | `infra_69_pad_exists_closed` | infra | Infra: recursion-closed levels |  |
 | done | `infra_69_pad_obstruction` | infra | Infra: padded profile obstruction |  |
 | done | `infra_69_pad_recursion` | infra | Infra: σ⁺ profile recursion |  |
 | done | `infra_69_pad_recursion_closed` | infra | Infra: recursion below the level |  |
 | done | `infra_69_pad_stage_card` | infra | Infra: σ⁺ stage cardinals |  |
 | done | `infra_69_place_on_fills` | infra | Infra: place on cut-filling chart |  |
-| done | `infra_69_place_type` | infra | Infra: place type |  |
 | done | `infra_69_present_padded` | infra | Infra: present padded |  |
 | done | `infra_69_recursion_tail` | infra | Infra: recursion-closed tail |  |
 | done | `infra_69_richness_arity` | infra | Infra: richness arity |  |
-| done | `infra_69_separators` | infra | Infra: separators |  |
-| done | `infra_69_shared_supports` | infra | Infra: shared supports |  |
-| done | `infra_69_slot_assignment` | infra | Infra: slot assignment |  |
-| done | `infra_69_subtuple_uniform` | infra | Infra: subtuple uniform |  |
-| done | `infra_69_transfer_tuple` | infra | Infra: push occurrences |  |
-| done | `infra_69_uniformity_bounds` | infra | Infra: uniformity bounds |  |
-| done | `infra_69_whole_block_diff` | infra | Infra: whole-block diff |  |
 | done | `infra_69s_exists_seq` | infra | Lemma 6.9 (scheme): long approximation sequences |  |
 | done | `infra_78_copies_persist_at_limits` | infra | Prop 7.8: copies persist over X_i at cf > lambda limits |  |
 | done | `infra_78_tied_local_character` | infra | Tied local character + base monotonicity (Prop 6.13 tied form) |  |
-| done | `infra_freeLift_congr_src` | infra | free lift transported along the source type |  |
-| done | `infra_freeLift_push_tgt` | infra | free lift pushed along the target host |  |
 | done | `infra_general_tail_closed_under_subclass` | infra | general_tail_closed_under strengthened to EligibleSubclass |  |
 | done | `lemma_6_1` | goal | Lem 6.1 |  |
 | done | `lemma_6_11` | goal | Lem 6.11 |  |
@@ -1023,7 +986,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `general_theorem_6_6` | goal | general Theorem 6.6: amalgamation and types for a scheme (over G(I)) |  |
 | done | `general_theorem_7_13` | goal | Thm 7.13 (Path A only) |  |
 | done | `general_theorem_7_9` | goal | Thm 7.9 (Path A only) |  |
-| done | `infra_615_gap_transfer_arbitrary` | infra | 6.15 gap transfer for an arbitrary strip |  |
 | done | `infra_615_order_amalgam` | infra | infra 6.15: amalgam of two orders over a common suborder, of bounded size |  |
 | done | `infra_615_realize_in_substrip` | infra | 6.15 one-substrip realization (arbitrary convex substrip) |  |
 | done | `infra_615_scheme_arrow_glue` | infra | Scheme tower exhaust: union + SystemArrow + permitted + base |  |
@@ -1032,7 +994,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_615_scheme_strong_of_lifts` | infra | Scheme exists_strong_of_liftsTuple: strong images of stage enumerations |  |
 | done | `infra_615_scheme_vertex_tower` | infra | Scheme tower exhaust: vertexwise strong towers covering B |  |
 | done | `infra_615_stripTower_of_strip` | infra | 6.15 omega-tower of a fresh strip (StripTower) |  |
-| done | `infra_615_strip_enlargement` | infra | 6.15 standard enlargement J + (N x lvlOrder mu) with its extension embedding |  |
 | done | `infra_72_ext_align_mixed` | infra | Lemma 7.2 mixed, step (b): hExt alignment across levels |  |
 | done | `infra_72_level_hull` | infra | Level-nu hull between A and B containing a small list |  |
 | done | `infra_72_marginal_over_A_mixed` | infra | Lemma 7.2 mixed, step (a): same u-marginal over A |  |

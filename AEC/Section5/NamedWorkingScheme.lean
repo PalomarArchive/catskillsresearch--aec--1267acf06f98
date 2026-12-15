@@ -112,34 +112,6 @@ variable {μ ν ρ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {hν : ν ∈ W.eli
 abbrev NamedObject.system (X : NamedObject W X0 c μ hμ) : SystemObject K S :=
   W.asSystem hμ X.base
 
-/-- `X0` with the list `c` itself as names. -/
-def NamedObject.self (W : WorkingScheme K S) {μ0 : Cardinal.{u}} {hμ0 : μ0 ∈ W.eligible}
-    (X0 : W.Object μ0 hμ0) {ι : Type u} (c : ι → Occurrence K S (W.asSystem hμ0 X0)) :
-    NamedObject W X0 c μ0 hμ0 where
-  base := X0
-  names := c
-  realizes := W.diagram_refl X0 c
-
-/-- An arrow out of `X0` that preserves the diagram of `c` names its target. This is the shape
-of the realization clause in the statement of Proposition 5.7. -/
-def NamedObject.ofArrow (Y : W.Object μ hμ)
-    (arr : SystemArrow K S (W.asSystem hμ0 X0) (W.asSystem hμ Y))
-    (h : W.DiagramEq X0 Y c (fun i => ⟨(c i).1, arr.onVertex (c i).1 (c i).2⟩)) :
-    NamedObject W X0 c μ hμ where
-  base := Y
-  names i := arr.mapOcc (c i)
-  realizes := h
-
-/-- Transport the names of a named object along a structural isomorphism at the same level.
-The list of names is bounded at that level. -/
-def NamedObject.mapIso (X : NamedObject W X0 c μ hμ) (Y : W.Object μ hμ)
-    (f : SystemArrow K S X.system (W.asSystem hμ Y))
-    (hIso : W.IsStructIso X.base Y f) (hιμ : #ι < μ) : NamedObject W X0 c μ hμ where
-  base := Y
-  names i := f.mapOcc (X.names i)
-  realizes :=
-    W.diagram_trans X0 X.base Y c X.names _ X.realizes
-      ((W.diagram_iso X.base Y X.names _ hιμ).mpr ⟨f, hIso, fun _ => rfl⟩)
 
 /-! ### Arrows preserving names -/
 
@@ -162,11 +134,6 @@ theorem preservesNames_refl (X : NamedObject W X0 c μ hμ) :
     PreservesNames X X (SystemArrow.refl X.system) :=
   fun _ => rfl
 
-theorem preservesNames_mapIso (X : NamedObject W X0 c μ hμ) (Y : W.Object μ hμ)
-    (f : SystemArrow K S X.system (W.asSystem hμ Y))
-    (hIso : W.IsStructIso X.base Y f) (hιμ : #ι < μ) :
-    PreservesNames X (X.mapIso Y f hIso hιμ) f :=
-  fun _ => rfl
 
 theorem PreservesNames.comp {X : NamedObject W X0 c μ hμ} {Y : NamedObject W X0 c ν hν}
     {Z : NamedObject W X0 c ρ hρ} {f : SystemArrow K S X.system Y.system}
@@ -187,10 +154,6 @@ theorem PreservesNames.of_comp_eq {X : NamedObject W X0 c μ hμ} {Y : NamedObje
   apply yz.mapOcc_injective
   rw [← hyz i, hxz i, SystemArrow.mapOcc_of_comp_eq xy xz yz h]
 
-/-- The identity is an arrow of the named scheme. -/
-theorem namedPermitted_refl (X : NamedObject W X0 c μ hμ) :
-    NamedPermitted X X (SystemArrow.refl X.system) :=
-  ⟨W.structural_iso X.base X.base _ (W.isStructIso_refl X.base), preservesNames_refl X⟩
 
 theorem namedStructIso_refl (X : NamedObject W X0 c μ hμ) :
     NamedStructIso X X (SystemArrow.refl X.system) :=
@@ -272,21 +235,6 @@ theorem namedDiagramEq_iff_iso {α : Type u} (X Y : NamedObject W X0 c μ hμ)
     · exact hn i
     · exact hx i
 
-/-- The form of Proposition 5.8 for the named scheme: equal diagrams over the names are
-exactly the lists matched by a named structural iso that is permitted. -/
-theorem namedDiagramEq_iff_namedPermitted_iso {α : Type u} (X Y : NamedObject W X0 c μ hμ)
-    (xs : α → Occurrence K S X.system) (ys : α → Occurrence K S Y.system)
-    (hb : #(ι ⊕ α) < μ) :
-    NamedDiagramEq X Y xs ys ↔
-      ∃ f : SystemArrow K S X.system Y.system,
-        NamedStructIso X Y f ∧ NamedPermitted X Y f ∧
-        ∀ i, ys i = f.mapOcc (xs i) := by
-  rw [namedDiagramEq_iff_iso X Y xs ys hb]
-  constructor
-  · rintro ⟨f, hIso, hx⟩
-    exact ⟨f, hIso, namedPermitted_of_structIso X Y f hIso, hx⟩
-  · rintro ⟨f, hIso, _hp, hx⟩
-    exact ⟨f, hIso, hx⟩
 
 /-- Two named objects at one level, at which the list of names is bounded, are isomorphic by
 an arrow of the named scheme. -/
@@ -299,15 +247,6 @@ theorem exists_namedPermitted_iso (X Y : NamedObject W X0 c μ hμ) (hιμ : #ι
   obtain ⟨f, hIso, hf⟩ := (W.diagram_iso X.base Y.base _ _ hιμ).mp h
   exact ⟨f, ⟨hIso, hf⟩, namedPermitted_of_structIso X Y f ⟨hIso, hf⟩⟩
 
-/-- At one level, the empty lists of any two named objects have the same diagram over the
-names. -/
-theorem namedDiagramEq_empty (X Y : NamedObject W X0 c μ hμ) (hιμ : #ι < μ) :
-    NamedDiagramEq X Y (fun i : PEmpty.{u + 1} => i.elim) (fun i : PEmpty.{u + 1} => i.elim) := by
-  obtain ⟨f, hIso, _hp⟩ := exists_namedPermitted_iso X Y hιμ
-  have hb : #(ι ⊕ PEmpty.{u + 1}) < μ := by
-    rw [Cardinal.mk_congr (Equiv.sumEmpty ι PEmpty.{u + 1})]
-    exact hιμ
-  exact (namedDiagramEq_iff_iso X Y _ _ hb).mpr ⟨f, hIso, fun i => i.elim⟩
 
 /-- Equal diagrams over the names restrict to equal diagrams of the further lists in `W`. -/
 theorem NamedDiagramEq.diagramEq {α : Type u} {X : NamedObject W X0 c μ hμ}
@@ -316,12 +255,6 @@ theorem NamedDiagramEq.diagramEq {α : Type u} {X : NamedObject W X0 c μ hμ}
     (h : NamedDiagramEq X Y xs ys) : W.DiagramEq X.base Y.base xs ys :=
   (W.diagram_restrict X.base Y.base X.names Y.names xs ys h).2
 
-/-- At one level, a named structural iso preserves every bounded diagram over the names. -/
-theorem namedDiagramEq_mapOcc {α : Type u} (X Y : NamedObject W X0 c μ hμ)
-    (f : SystemArrow K S X.system Y.system) (hIso : NamedStructIso X Y f)
-    (xs : α → Occurrence K S X.system) (hb : #(ι ⊕ α) < μ) :
-    NamedDiagramEq X Y xs (fun i => f.mapOcc (xs i)) :=
-  (namedDiagramEq_iff_iso X Y xs _ hb).mpr ⟨f, hIso, fun _ => rfl⟩
 
 /-- Reindexing for named diagrams, via reindexing of the concatenated `W`-diagrams. -/
 theorem namedDiagramEq_reindex {α β : Type u} (X : NamedObject W X0 c μ hμ)

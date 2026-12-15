@@ -141,33 +141,6 @@ theorem subIncl_covers (s : {t : Finset (Fin n) // t.Nonempty})
     ∃ x, subIncl hM base s x = a :=
   (subHull hM base s).2.covers a ha
 
-/-- A smaller hull sits inside a larger one. The two inclusions into `M` determine the
-factor, and coherence makes that factor strong. -/
-noncomputable def subInclFactor
-    (t s : {t : Finset (Fin n) // t.Nonempty})
-    (hsub : t.1 ⊆ s.1) (hlt : t.1.card < s.1.card) :
-    Language.Embedding K.τ (subModel hM base t).carrier (subModel hM base s).carrier :=
-  factorEmbedding (subIncl hM base t) (subIncl hM base s) fun x => by
-    have htmem : t.1 ∈ properSubs s.1 := mem_properSubs.mpr ⟨hsub, t.2, hlt⟩
-    have hrange : subIncl hM base t x ∈ (subHull hM base s).1 := by
-      rw [subHull_eq hM base s]
-      refine Or.inr ?_
-      refine Set.mem_iUnion.mpr ?_
-      refine ⟨ULift.up ⟨t.1, htmem⟩, ?_⟩
-      exact ⟨x, rfl⟩
-    exact subIncl_covers hM base s hrange
-
-theorem subInclFactor_comp (t s : {t : Finset (Fin n) // t.Nonempty})
-    (hsub : t.1 ⊆ s.1) (hlt : t.1.card < s.1.card) :
-    (subIncl hM base s).comp (subInclFactor hM base t s hsub hlt) = subIncl hM base t :=
-  factorEmbedding_comp _ _ _
-
-theorem subInclFactor_strong (t s : {t : Finset (Fin n) // t.Nonempty})
-    (hsub : t.1 ⊆ s.1) (hlt : t.1.card < s.1.card) :
-    K.Strong (subInclFactor hM base t s hsub hlt) :=
-  K.coherence (subInclFactor hM base t s hsub hlt) (subIncl hM base t) (subIncl hM base s)
-    (subIncl_strong hM base t) (subIncl_strong hM base s)
-    (subInclFactor_comp hM base t s hsub hlt)
 
 /-- Finitely many smaller hulls, each of size at most `LS(K)`, still have size at most `LS(K)`. -/
 theorem subModel_card (s : {t : Finset (Fin n) // t.Nonempty}) :

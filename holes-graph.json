@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T20:41:02Z",
+ "updated": "2026-12-15T20:56:04Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 0,
- "doneCount": 1689,
+ "doneCount": 1650,
  "counts": {
   "open": 0,
   "blocked": 0,
   "provisional": 0,
-  "done": 1689,
+  "done": 1650,
   "idk": 0
  },
  "goalCounts": {
@@ -21,7 +21,7 @@
   "open": 0,
   "blocked": 0,
   "provisional": 0,
-  "done": 1484,
+  "done": 1445,
   "idk": 0
  },
  "legend": {
@@ -24945,8 +24945,7 @@
    "deps": [
     "infra_610_chart_of_B",
     "infra_610_choose_chi",
-    "infra_610_free_root",
-    "infra_610_param_freeing_qPres"
+    "infra_610_free_root"
    ],
    "blockers": [],
    "axioms": [
@@ -25032,85 +25031,6 @@
    "declKind": "theorem"
   },
   {
-   "id": "infra_610_galois_tests_of_placement",
-   "label": "Infra: E7 Galois diagram tests",
-   "section": 6,
-   "file": "AEC/Section6/StationaryFreeExtension.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "Done: unfold chart-root packaging of data.hgalois (identity reindexing / restrict = comp f refl).",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Infra: E7 Galois diagram tests",
-   "sectionTitle": "Section 6",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [
-    "infra_610_place_prescriptions"
-   ],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
-   "id": "infra_610_hPlace_empty",
-   "label": "place_z: empty hPlace z~qPres0",
-   "status": "done",
-   "file": "AEC/Section6/StationaryFreeExtension.lean",
-   "section": 6,
-   "detail": "Empty β specialization of hPlace + same_relevel Sum.inl. | OFF-PATH (Nov 19): not a hard-edge ancestor of theorem_1_2/theorem_1_3; no further work (ruling: prove only what the goal theorems use).",
-   "path": "off",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "place_z: empty hPlace z~qPres0",
-   "sectionTitle": "Section 6",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [
-    "infra_610_place_z_prop49"
-   ],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
-   "id": "infra_610_hPlace_full",
-   "label": "place_z: full hPlace joint",
-   "status": "done",
-   "file": "AEC/Section6/StationaryFreeExtension.lean",
-   "section": 6,
-   "detail": "Full hPlace joint Sum.elim z (E.map params) ~ E.map ∘ qPres. | OFF-PATH (Nov 19): not a hard-edge ancestor of theorem_1_2/theorem_1_3; no further work (ruling: prove only what the goal theorems use).",
-   "path": "off",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "place_z: full hPlace joint",
-   "sectionTitle": "Section 6",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [
-    "infra_610_place_z_prop49"
-   ],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
    "id": "infra_610_isFreeLift_same_galois",
    "label": "E5 restore SameGaloisType in IsFreeLift",
    "status": "done",
@@ -25127,65 +25047,9 @@
    "sorryCount": 0,
    "holes": [],
    "deps": [
-    "infra_610_place_z_as_free_lift",
     "infra_610_root_galois",
     "infra_610_same_galois",
-    "infra_610_same_galois_tests_chartRoot",
     "proposition_4_9"
-   ],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
-   "id": "infra_610_majority_matches_root",
-   "label": "E5d match majority to placed root",
-   "status": "done",
-   "file": "AEC/Section6/StationaryFreeExtension.lean",
-   "section": 6,
-   "blocker": null,
-   "detail": "Done: majority qPres witness vs reflected eB∘qPres joint (definitionally xs; diagram_refl). No empty-majority soft join. | OFF-PATH (Nov 19): not a hard-edge ancestor of theorem_1_2/theorem_1_3; no further work (ruling: prove only what the goal theorems use).",
-   "path": "off",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "E5d match majority to placed root",
-   "sectionTitle": "Section 6",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [
-    "infra_610_chart_support"
-   ],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
-   "id": "infra_610_majority_of_placement",
-   "label": "Infra: majority clause after placement",
-   "section": 6,
-   "file": "AEC/Section6/StationaryFreeExtension.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "Done: packaging of chart-root hmajority (structure takes seq; E2–E3 obligation on E5 data).",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Infra: majority clause after placement",
-   "sectionTitle": "Section 6",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [
-    "infra_610_place_prescriptions"
    ],
    "blockers": [],
    "axioms": [
@@ -25212,11 +25076,7 @@
    "sorryCount": 0,
    "holes": [],
    "deps": [
-    "infra_610_chart_prescriptions",
-    "infra_610_galois_tests_of_placement",
-    "infra_610_majority_matches_root",
-    "infra_610_majority_of_placement",
-    "infra_610_place_prescriptions"
+    "infra_610_chart_prescriptions"
    ],
    "blockers": [],
    "axioms": [
@@ -25304,30 +25164,6 @@
    "declKind": "theorem"
   },
   {
-   "id": "infra_610_param_freeing_qPres",
-   "label": "E5b param-freeing qPres",
-   "status": "done",
-   "file": "AEC/Section6/StationaryFreeExtension.lean",
-   "section": 6,
-   "path": "off",
-   "detail": " | OFF-PATH (Nov 19): not a hard-edge ancestor of theorem_1_2/theorem_1_3; no further work (ruling: prove only what the goal theorems use).",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "E5b param-freeing qPres",
-   "sectionTitle": "Section 6",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
    "id": "infra_610_place_on_B",
    "label": "Infra: place majority on chart of B",
    "section": 6,
@@ -25355,87 +25191,6 @@
    "declKind": "theorem"
   },
   {
-   "id": "infra_610_place_prescriptions",
-   "label": "Infra: E6 Lem 6.4 place prescriptions",
-   "section": 6,
-   "file": "AEC/Section6/StationaryFreeExtension.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "Done: proposition_4_9 / Lem 6.4 on E5 data, then chart-root TupleOver over B with q.ν=μ.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Infra: E6 Lem 6.4 place prescriptions",
-   "sectionTitle": "Section 6",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [
-    "infra_610_chart_prescriptions"
-   ],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
-   "id": "infra_610_place_z_as_free_lift",
-   "label": "E6 Lem 6.4 / Thm 6.6 p vs chartRoot",
-   "status": "done",
-   "file": "AEC/Section6/StationaryFreeExtension.lean",
-   "section": 6,
-   "detail": "Done: Galois tests of p against eB∘qPres (data.hgalois). | OFF-PATH (Nov 19): not a hard-edge ancestor of theorem_1_2/theorem_1_3; no further work (ruling: prove only what the goal theorems use).",
-   "blocker": null,
-   "path": "off",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "E6 Lem 6.4 / Thm 6.6 p vs chartRoot",
-   "sectionTitle": "Section 6",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [
-    "infra_610_hPlace_empty",
-    "infra_610_hPlace_full",
-    "infra_610_reflect_joint_eB",
-    "infra_610_reflected_matches_chartRoot"
-   ],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
-   "id": "infra_610_place_z_prop49",
-   "label": "place_z: Prop 4.9 z/hPlace package",
-   "status": "done",
-   "file": "AEC/Section6/StationaryFreeExtension.lean",
-   "section": 6,
-   "detail": "Thin wrapper of proposition_4_9 on chart qPres/hnat/hcoh. | OFF-PATH (Nov 19): not a hard-edge ancestor of theorem_1_2/theorem_1_3; no further work (ruling: prove only what the goal theorems use).",
-   "path": "off",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "place_z: Prop 4.9 z/hPlace package",
-   "sectionTitle": "Section 6",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "def"
-  },
-  {
    "id": "infra_610_placement_mu_hull",
    "file": "AEC/Section6/StationaryFreeExtension.lean",
    "section": 6,
@@ -25451,10 +25206,7 @@
    "verified": true,
    "sorryCount": 0,
    "holes": [],
-   "deps": [
-    "infra_610_hPlace_full",
-    "infra_610_place_z_prop49"
-   ],
+   "deps": [],
    "blockers": [],
    "axioms": [
     "propext",
@@ -25509,12 +25261,8 @@
    "holes": [],
    "deps": [
     "infra_610_closed_level",
-    "infra_610_hPlace_full",
-    "infra_610_place_z_prop49",
     "infra_610_placement_mu_hull",
-    "infra_610_pull_root_agrees_free_ref",
-    "infra_610_pull_z_to_B",
-    "infra_610_transport_joint"
+    "infra_610_pull_root_agrees_free_ref"
    ],
    "blockers": [],
    "axioms": [
@@ -25541,109 +25289,6 @@
    "sorryCount": 0,
    "holes": [],
    "deps": [],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
-   "id": "infra_610_pull_z_to_B",
-   "file": "AEC/Section6/StationaryFreeExtension.lean",
-   "section": 6,
-   "label": "E6 pull zN into B via empty exists_transport",
-   "status": "done",
-   "blocker": null,
-   "detail": "Done: empty-base exists_transport + of_strong. | OFF-PATH (Nov 19): not a hard-edge ancestor of theorem_1_2/theorem_1_3; no further work (ruling: prove only what the goal theorems use).",
-   "path": "off",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "E6 pull zN into B via empty exists_transport",
-   "sectionTitle": "Section 6",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [
-    "infra_610_placement_mu_hull"
-   ],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
-   "id": "infra_610_qPres_inl_matches_empty",
-   "file": "AEC/Section6/StationaryFreeExtension.lean",
-   "section": 6,
-   "label": "place_z: qPres head ~ empty via hcoh",
-   "status": "done",
-   "blocker": null,
-   "detail": "Done helper: hcoh empty reindex + same_relevel. α-head only. | OFF-PATH (Nov 19): not a hard-edge ancestor of theorem_1_2/theorem_1_3; no further work (ruling: prove only what the goal theorems use).",
-   "path": "off",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "place_z: qPres head ~ empty via hcoh",
-   "sectionTitle": "Section 6",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
-   "id": "infra_610_reflect_joint_eB",
-   "label": "place_z: reflect joint E(I)→B",
-   "status": "done",
-   "file": "AEC/Section6/StationaryFreeExtension.lean",
-   "section": 6,
-   "detail": "of_strong along eB; proved. | OFF-PATH (Nov 19): not a hard-edge ancestor of theorem_1_2/theorem_1_3; no further work (ruling: prove only what the goal theorems use).",
-   "path": "off",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "place_z: reflect joint E(I)→B",
-   "sectionTitle": "Section 6",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
-   "id": "infra_610_reflected_matches_chartRoot",
-   "label": "E5 glue: reflected vs chartRoot",
-   "status": "done",
-   "file": "AEC/Section6/StationaryFreeExtension.lean",
-   "section": 6,
-   "blocker": null,
-   "detail": "Done: per-query realizing head from hPlaceRoot. Not a uniform chartRoot joint. | OFF-PATH (Nov 19): not a hard-edge ancestor of theorem_1_2/theorem_1_3; no further work (ruling: prove only what the goal theorems use).",
-   "path": "off",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "E5 glue: reflected vs chartRoot",
-   "sectionTitle": "Section 6",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [
-    "infra_610_placement_root_on_B"
-   ],
    "blockers": [],
    "axioms": [
     "propext",
@@ -25724,35 +25369,7 @@
    "holes": [],
    "deps": [
     "infra_610_closed_level",
-    "infra_610_galois_tests_of_placement",
     "infra_610_majority_prescription"
-   ],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
-   "id": "infra_610_same_galois_tests_chartRoot",
-   "label": "E7 glue: chartRoot Galois tests",
-   "status": "done",
-   "file": "AEC/Section6/StationaryFreeExtension.lean",
-   "section": 6,
-   "blocker": null,
-   "detail": "Done: thin wrapper of place_z_as_free_lift (prescription tests). | OFF-PATH (Nov 19): not a hard-edge ancestor of theorem_1_2/theorem_1_3; no further work (ruling: prove only what the goal theorems use).",
-   "path": "off",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "E7 glue: chartRoot Galois tests",
-   "sectionTitle": "Section 6",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [
-    "infra_610_place_z_as_free_lift"
    ],
    "blockers": [],
    "axioms": [
@@ -25779,33 +25396,6 @@
    "sorryCount": 0,
    "holes": [],
    "deps": [],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
-   "id": "infra_610_transport_joint",
-   "file": "AEC/Section6/StationaryFreeExtension.lean",
-   "section": 6,
-   "label": "E6 per-param transport joint into B",
-   "status": "done",
-   "blocker": null,
-   "detail": "Done: exists_transport + of_strong + same_of_common_hull; also returns root' ~ zN. | OFF-PATH (Nov 19): not a hard-edge ancestor of theorem_1_2/theorem_1_3; no further work (ruling: prove only what the goal theorems use).",
-   "path": "off",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "E6 per-param transport joint into B",
-   "sectionTitle": "Section 6",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [
-    "infra_610_placement_mu_hull"
-   ],
    "blockers": [],
    "axioms": [
     "propext",
@@ -26193,31 +25783,6 @@
    "deps": [
     "infra_612_isProductTied_copy"
    ],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
-   "id": "infra_612_finiteLevel_exists",
-   "label": "Level-form finite products exist (soundness of 6.12 (5),(6))",
-   "section": 6,
-   "file": "AEC/Section6/ProductTied.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "PROVED cycle 93 (axioms clean): given a level-mu seed tuple (only for the empty product), every finite family of bounded mu-types has an IsFiniteProductTiedLevel product at level mu, by iterating infra_612_tied_exists_witness_aux (sigma split infra_612_sigmaLast). Closes the vacuity check for the level-form hypotheses of clauses 5 and 6. | OFF-PATH (Nov 19): not a hard-edge ancestor of theorem_1_2/theorem_1_3; no further work (ruling: prove only what the goal theorems use).",
-   "path": "off",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Level-form finite products exist (soundness of 6.12 (5),(6))",
-   "sectionTitle": "Section 6",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [],
    "blockers": [],
    "axioms": [
     "propext",
@@ -26711,31 +26276,6 @@
    "declKind": "theorem"
   },
   {
-   "id": "infra_612_tied_indep_same_level",
-   "label": "Prop 6.12 (2) independence, single level (tied)",
-   "section": 6,
-   "file": "AEC/Section6/ProductTied.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "Done (no sorry; axioms propext/choice/Quot.sound): infra_612_tied_indep_same_level. Recursion-closed mu >= sigma^+, p q over A (nu = mu, size <= sigma); two tied products (x_k, ex_k, y_k, ey_k, joint j_k) with x_k.nu = y_k.nu = j_k.nu = mu: SameGaloisType j1 j2 e1.symm e2.symm. Proof: Thm 6.6 test list Y; long sequence of q; a mixed move Z0 of (x1,Y) along x1 is also a move of (x2,Y) along x2 (infra_72_diagramEq_of_sameGalois through p on seq_i ^ Y); tied freeness gives both (y_k, x_k, Y) the type of q on Z0; transport to the joints. | OFF-PATH (Nov 19): not a hard-edge ancestor of theorem_1_2/theorem_1_3; no further work (ruling: prove only what the goal theorems use).",
-   "path": "off",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Prop 6.12 (2) independence, single level (tied)",
-   "sectionTitle": "Section 6",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
    "id": "infra_612_tied_independence",
    "label": "Prop 6.12 (2) independence of choices (tied)",
    "section": 6,
@@ -26753,8 +26293,7 @@
    "holes": [],
    "deps": [
     "infra_612_tied_indep_copies",
-    "infra_612_tied_indep_level_joints",
-    "infra_612_tied_indep_same_level"
+    "infra_612_tied_indep_level_joints"
    ],
    "blockers": []
   },
@@ -27258,101 +26797,6 @@
    "column": 6
   },
   {
-   "id": "infra_615T_pushOcc_comp",
-   "label": "strip composition for an arbitrary template",
-   "section": 6,
-   "file": "AEC/Section6/NaturalPresentationT.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "Moving along s and then t is moving along s.trans t, for any term template.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "strip composition for an arbitrary template",
-   "sectionTitle": "Section 6",
-   "verified": false,
-   "sorryCount": 0,
-   "holes": [],
-   "blockers": [],
-   "declKind": "theorem",
-   "deps": [],
-   "idk": false,
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "column": 1
-  },
-  {
-   "id": "infra_615T_scheme_arrow_glue",
-   "label": "strip arrow for an arbitrary template",
-   "section": 6,
-   "file": "AEC/Section6/NaturalPresentationT.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "The strip arrow into the presentation of an arbitrary term template.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "strip arrow for an arbitrary template",
-   "sectionTitle": "Section 6",
-   "verified": false,
-   "sorryCount": 0,
-   "holes": [],
-   "blockers": [],
-   "declKind": "theorem",
-   "deps": [],
-   "idk": false,
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "column": 1
-  },
-  {
-   "id": "infra_615_gap_transfer_arbitrary",
-   "label": "6.15 gap transfer for an arbitrary strip",
-   "section": 8,
-   "file": "AEC/Section6/FreshStripGeneral.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "infra_615_gap_transfer with the hypothesis 'W contains the standard fibers' replaced by the paper's: |W|=mu with countably many disjoint convex substrips of size mu; cut at any lower set. omega-tower of infra_615_middle_exhaust, each stage via infra_615_realize_in_substrip in the next V n.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "6.15 gap transfer for an arbitrary strip",
-   "sectionTitle": "Section 8",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem",
-   "deps": [
-    "fid_615_arbitrary_strip",
-    "infra_615_realize_in_substrip"
-   ],
-   "blockers": [],
-   "difficulty": {
-    "score": 72,
-    "tier": "T4",
-    "tierName": "hard",
-    "reason": "Re-run the ~1000-line MTop tower with abstract substrips; end-cut cases; reindexing the order of the tower.",
-    "features": {
-     "statementTokens": null,
-     "hardDeclaredDeps": 0,
-     "unfinishedBlockers": 0,
-     "sorryAxInAxioms": false
-    }
-   },
-   "column": 2
-  },
-  {
    "id": "infra_615_order_amalgam",
    "label": "infra 6.15: amalgam of two orders over a common suborder, of bounded size",
    "section": 8,
@@ -27643,33 +27087,6 @@
    "blockers": []
   },
   {
-   "id": "infra_615_strip_enlargement",
-   "label": "6.15 standard enlargement J + (N x lvlOrder mu) with its extension embedding",
-   "section": 8,
-   "file": "AEC/Section6/FreshStripGeneral.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "fid_615_arbitrary_strip for the standard terminal strip; supplies a concrete J-plus for infra_83_samples_strip, replacing infra_615_two_sided (deleted).",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "6.15 standard enlargement J + (N x lvlOrder mu) with its extension embedding",
-   "sectionTitle": "Section 8",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem",
-   "deps": [
-    "fid_615_arbitrary_strip"
-   ],
-   "blockers": []
-  },
-  {
    "id": "infra_615_terminal",
    "label": "Infra: terminal fresh strip",
    "section": 6,
@@ -27939,9 +27356,7 @@
    "verified": true,
    "sorryCount": 0,
    "holes": [],
-   "deps": [
-    "infra_69_include_shared"
-   ],
+   "deps": [],
    "blockers": [],
    "axioms": [
     "propext",
@@ -27969,34 +27384,6 @@
    "deps": [
     "infra_69_off_hit_diagramEq",
     "infra_69_place_on_fills",
-    "infra_69_present_padded",
-    "infra_69_uniformity_bounds"
-   ],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
-   "id": "infra_69_chart_iso",
-   "label": "Infra: chart iso",
-   "section": 6,
-   "file": "AEC/Section6/UniformApproximations.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "English ¶1: Presentation is a scheme object; categoricity gives an isomorphism with A. Lean: X := A; no lemma_5_4 call. | OFF-PATH (Nov 19): not a hard-edge ancestor of theorem_1_2/theorem_1_3; no further work (ruling: prove only what the goal theorems use).",
-   "path": "off",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Infra: chart iso",
-   "sectionTitle": "Section 6",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [
     "infra_69_present_padded"
    ],
    "blockers": [],
@@ -28004,31 +27391,6 @@
     "propext",
     "Classical.choice",
     "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
-   "id": "infra_69_choose_supports",
-   "label": "Infra: choose supports",
-   "section": 6,
-   "file": "AEC/Section6/UniformApproximations.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "English ¶4: Choose a query Z and one finite support for each of its elements.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Infra: choose supports",
-   "sectionTitle": "Section 6",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [
-    "infra_69_interpret_copies"
-   ],
-   "blockers": [],
-   "axioms": [
-    "Classical.choice"
    ],
    "declKind": "theorem"
   },
@@ -28061,57 +27423,6 @@
    "declKind": "theorem"
   },
   {
-   "id": "infra_69_cut_clusters",
-   "label": "Infra: cut clusters",
-   "section": 6,
-   "file": "AEC/Section6/UniformApproximations.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "English ¶2: Partition the other supporting positions into clusters by strict cut over the entire old order.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Infra: cut clusters",
-   "sectionTitle": "Section 6",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [
-    "infra_69_shared_supports"
-   ],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
-   "id": "infra_69_diagram_transport",
-   "label": "Infra: diagram transport",
-   "section": 6,
-   "file": "AEC/Section6/UniformApproximations.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "Done inside P.scheme: a carrier equivalence is a permitted bijective one-vertex arrow, so diagram_preserved moves DiagramEq. Not claimed for a general WorkingScheme. | OFF-PATH (Nov 19): not a hard-edge ancestor of theorem_1_2/theorem_1_3; no further work (ruling: prove only what the goal theorems use).",
-   "path": "off",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Infra: diagram transport",
-   "sectionTitle": "Section 6",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
    "id": "infra_69_disjoint_regions",
    "label": "Infra: disjoint regions",
    "section": 6,
@@ -28127,9 +27438,7 @@
    "verified": true,
    "sorryCount": 0,
    "holes": [],
-   "deps": [
-    "infra_69_slot_assignment"
-   ],
+   "deps": [],
    "blockers": [],
    "axioms": [
     "propext",
@@ -28191,60 +27500,6 @@
    "declKind": "theorem"
   },
   {
-   "id": "infra_69_include_shared",
-   "label": "Infra: include shared",
-   "section": 6,
-   "file": "AEC/Section6/UniformApproximations.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "English ¶2: Include the shared supporting positions as well.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Infra: include shared",
-   "sectionTitle": "Section 6",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [
-    "infra_69_separators"
-   ],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
-   "id": "infra_69_interpret_copies",
-   "label": "Infra: interpret copies",
-   "section": 6,
-   "file": "AEC/Section6/UniformApproximations.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "English ¶3: Use the original labels and the unchanged shared positions to obtain vᵢ ∈ A.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Infra: interpret copies",
-   "sectionTitle": "Section 6",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [
-    "infra_69_copy_cluster"
-   ],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
    "id": "infra_69_lem61_off_hits",
    "label": "Infra: Lem 6.1 off hits",
    "section": 6,
@@ -28261,7 +27516,6 @@
    "sorryCount": 0,
    "holes": [],
    "deps": [
-    "infra_69_no_internal_hits",
     "lemma_4_6",
     "lemma_6_1"
    ],
@@ -28270,31 +27524,6 @@
     "propext",
     "Classical.choice",
     "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
-   "id": "infra_69_no_internal_hits",
-   "label": "Infra: no internal hits",
-   "section": 6,
-   "file": "AEC/Section6/UniformApproximations.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "English ¶4: There are no hits or separations inside a cluster.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Infra: no internal hits",
-   "sectionTitle": "Section 6",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [
-    "infra_69_whole_block_diff"
-   ],
-   "blockers": [],
-   "axioms": [
-    "propext"
    ],
    "declKind": "theorem"
   },
@@ -28369,33 +27598,6 @@
    "sorryCount": 0,
    "holes": [],
    "deps": [],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
-   "id": "infra_69_pad_exists_closed",
-   "label": "Infra: recursion-closed levels",
-   "section": 6,
-   "file": "AEC/Section6/PaddedPlacement.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "Above any start, a strong limit of cofinality ℵ₀ closed under the recursion at every smaller test size. Assemble does not switch to this level. | OFF-PATH (Nov 19): not a hard-edge ancestor of theorem_1_2/theorem_1_3; no further work (ruling: prove only what the goal theorems use).",
-   "path": "off",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Infra: recursion-closed levels",
-   "sectionTitle": "Section 6",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [
-    "infra_69_pad_recursion_closed"
-   ],
    "blockers": [],
    "axioms": [
     "propext",
@@ -28541,34 +27743,6 @@
    "declKind": "theorem"
   },
   {
-   "id": "infra_69_place_type",
-   "label": "Infra: place type",
-   "section": 6,
-   "file": "AEC/Section6/UniformApproximations.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "Done: places p at queries ≤τ on the well-ordered IsPadded skeleton s⊆I (exists_placement_lifting + Lifts.relevel). Not full LiftsBounded on dense I; eligible μ not known closed under placedTestBound. | OFF-PATH (Nov 19): not a hard-edge ancestor of theorem_1_2/theorem_1_3; no further work (ruling: prove only what the goal theorems use).",
-   "path": "off",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Infra: place type",
-   "sectionTitle": "Section 6",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [
-    "infra_69_chart_iso",
-    "lemma_6_5"
-   ],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
    "id": "infra_69_present_padded",
    "label": "Infra: present padded",
    "section": 6,
@@ -28639,192 +27813,6 @@
    "holes": [],
    "deps": [
     "infra_55_pattern_realize"
-   ],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
-   "id": "infra_69_separators",
-   "label": "Infra: separators",
-   "section": 6,
-   "file": "AEC/Section6/UniformApproximations.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "English ¶2: For every pair of distinct cuts choose an old position separating them.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Infra: separators",
-   "sectionTitle": "Section 6",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [
-    "infra_69_cut_clusters"
-   ],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
-   "id": "infra_69_shared_supports",
-   "label": "Infra: shared supports",
-   "section": 6,
-   "file": "AEC/Section6/UniformApproximations.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "English ¶2: Keep every extra supporting position that belongs to the old chart.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Infra: shared supports",
-   "sectionTitle": "Section 6",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
-   "id": "infra_69_slot_assignment",
-   "label": "Infra: slot assignment",
-   "section": 6,
-   "file": "AEC/Section6/UniformApproximations.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "English ¶2: Each unshared cluster belongs to a different strict slot over the anchors.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Infra: slot assignment",
-   "sectionTitle": "Section 6",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [
-    "infra_69_anchor_bound"
-   ],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
-   "id": "infra_69_subtuple_uniform",
-   "label": "Infra: subtuple uniform",
-   "section": 6,
-   "file": "AEC/Section6/UniformApproximations.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "English ¶4: The same set of good indices works for every subtuple of v.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Infra: subtuple uniform",
-   "sectionTitle": "Section 6",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [
-    "infra_69_finitary_exceptions"
-   ],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
-   "id": "infra_69_transfer_tuple",
-   "label": "Infra: push occurrences",
-   "section": 6,
-   "file": "AEC/Section6/UniformApproximations.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "Pushes a one-vertex occurrence list along a carrier equivalence. Matches the P.scheme arrow of infra_69_equivArrow. | OFF-PATH (Nov 19): not a hard-edge ancestor of theorem_1_2/theorem_1_3; no further work (ruling: prove only what the goal theorems use).",
-   "path": "off",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Infra: push occurrences",
-   "sectionTitle": "Section 6",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "def"
-  },
-  {
-   "id": "infra_69_uniformity_bounds",
-   "label": "Infra: uniformity bounds",
-   "section": 6,
-   "file": "AEC/Section6/UniformApproximations.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "English ¶4: Only bounded support patterns, fixed labels, rich orders at bounded arities, and compact-placement bounds were used.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Infra: uniformity bounds",
-   "sectionTitle": "Section 6",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [
-    "infra_69_subtuple_uniform"
-   ],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
-   "id": "infra_69_whole_block_diff",
-   "label": "Infra: whole-block diff",
-   "section": 6,
-   "file": "AEC/Section6/UniformApproximations.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "English ¶4: If supports avoid region i, copied vs original differ relative to the query only by whole parameter blocks.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Infra: whole-block diff",
-   "sectionTitle": "Section 6",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [
-    "infra_69_choose_supports",
-    "lemma_4_6"
    ],
    "blockers": [],
    "axioms": [
@@ -38311,9 +37299,7 @@
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
-   "deps": [
-    "infra_69_subtuple_uniform"
-   ],
+   "deps": [],
    "idk": false,
    "axioms": [
     "propext",
@@ -50848,60 +49834,6 @@
    "blockers": []
   },
   {
-   "id": "infra_freeLift_congr_src",
-   "label": "free lift transported along the source type",
-   "section": 6,
-   "file": "AEC/Section6/infra_freeLift_congr_src.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "Internal: IsFreeLift moves across SameGaloisType of the source, using amalgamation and a host-level bound on the sequence. Not a paper statement.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "free lift transported along the source type",
-   "sectionTitle": "Section 6",
-   "verified": false,
-   "sorryCount": 0,
-   "holes": [],
-   "blockers": [],
-   "declKind": "theorem",
-   "deps": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "idk": false,
-   "column": 1
-  },
-  {
-   "id": "infra_freeLift_push_tgt",
-   "label": "free lift pushed along the target host",
-   "section": 6,
-   "file": "AEC/Section6/infra_freeLift_push_tgt.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "Internal: push IsFreeLift along a permitted arrow of the target host. Not a paper statement.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "free lift pushed along the target host",
-   "sectionTitle": "Section 6",
-   "verified": false,
-   "sorryCount": 0,
-   "holes": [],
-   "blockers": [],
-   "declKind": "theorem",
-   "deps": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "idk": false,
-   "column": 1
-  },
-  {
    "id": "infra_galois_transport_permitted",
    "label": "Galois type is unchanged along a permitted arrow of the host",
    "section": 7,
@@ -54730,11 +53662,6 @@
    "note": "Existence builds q by placing majority answers on a chart of B."
   },
   {
-   "from": "infra_610_same_galois_tests_chartRoot",
-   "to": "infra_610_isFreeLift_same_galois",
-   "kind": "hard"
-  },
-  {
    "from": "infra_610_root_galois",
    "to": "infra_610_isFreeLift_same_galois",
    "kind": "hard",
@@ -55199,46 +54126,6 @@
    "kind": "hard"
   },
   {
-   "from": "infra_69_present_padded",
-   "to": "infra_69_chart_iso",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_69_chart_iso",
-   "to": "infra_69_place_type",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_69_shared_supports",
-   "to": "infra_69_cut_clusters",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_69_cut_clusters",
-   "to": "infra_69_separators",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_69_separators",
-   "to": "infra_69_include_shared",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_69_include_shared",
-   "to": "infra_69_anchor_bound",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_69_anchor_bound",
-   "to": "infra_69_slot_assignment",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_69_slot_assignment",
-   "to": "infra_69_disjoint_regions",
-   "kind": "hard"
-  },
-  {
    "from": "infra_69_disjoint_regions",
    "to": "infra_69_copy_cluster",
    "kind": "hard"
@@ -55249,48 +54136,8 @@
    "kind": "hard"
   },
   {
-   "from": "infra_69_copy_cluster",
-   "to": "infra_69_interpret_copies",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_69_interpret_copies",
-   "to": "infra_69_choose_supports",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_69_choose_supports",
-   "to": "infra_69_whole_block_diff",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_69_whole_block_diff",
-   "to": "infra_69_no_internal_hits",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_69_no_internal_hits",
-   "to": "infra_69_lem61_off_hits",
-   "kind": "hard"
-  },
-  {
    "from": "infra_69_hit_bound",
    "to": "infra_69_finitary_exceptions",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_69_finitary_exceptions",
-   "to": "infra_69_subtuple_uniform",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_69_subtuple_uniform",
-   "to": "infra_69_uniformity_bounds",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_69_uniformity_bounds",
-   "to": "infra_69_assemble",
    "kind": "hard"
   },
   {
@@ -55317,22 +54164,10 @@
    "note": "English cite routed into the matching Lem 6.9 infra atom."
   },
   {
-   "from": "lemma_6_5",
-   "to": "infra_69_place_type",
-   "kind": "hard",
-   "note": "English cite routed into the matching Lem 6.9 infra atom."
-  },
-  {
    "from": "lemma_6_1",
    "to": "infra_69_lem61_off_hits",
    "kind": "hard",
    "note": "English cite of the sentence. The orbit bound is not the identification; the proved half is Lemma 4.6."
-  },
-  {
-   "from": "lemma_4_6",
-   "to": "infra_69_whole_block_diff",
-   "kind": "hard",
-   "note": "English cite routed into the matching Lem 6.9 infra atom."
   },
   {
    "from": "lemma_4_6",
@@ -55345,12 +54180,6 @@
    "to": "infra_69_pad_recursion_closed",
    "kind": "hard",
    "note": "The predicate is the value of the recursion at (σ⁺).ord."
-  },
-  {
-   "from": "infra_69_pad_recursion_closed",
-   "to": "infra_69_pad_exists_closed",
-   "kind": "hard",
-   "note": "Countable iteration of one full recursion produces levels satisfying the predicate."
   },
   {
    "from": "infra_69_pad_recursion_closed",
@@ -55444,41 +54273,6 @@
   },
   {
    "from": "infra_610_chart_prescriptions",
-   "to": "infra_610_place_prescriptions",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_610_place_prescriptions",
-   "to": "infra_610_galois_tests_of_placement",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_610_galois_tests_of_placement",
-   "to": "infra_610_majority_prescription",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_610_chart_prescriptions",
-   "to": "infra_610_majority_prescription",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_610_place_prescriptions",
-   "to": "infra_610_majority_prescription",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_610_galois_tests_of_placement",
-   "to": "infra_610_same_galois",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_610_place_prescriptions",
-   "to": "infra_610_majority_of_placement",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_610_majority_of_placement",
    "to": "infra_610_majority_prescription",
    "kind": "hard"
   },
@@ -55495,16 +54289,6 @@
   {
    "from": "infra_610_free_root",
    "to": "infra_610_chart_support",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_610_param_freeing_qPres",
-   "to": "infra_610_chart_support",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_610_chart_support",
-   "to": "infra_610_majority_matches_root",
    "kind": "hard"
   },
   {
@@ -55533,11 +54317,6 @@
    "kind": "hard"
   },
   {
-   "from": "infra_610_majority_matches_root",
-   "to": "infra_610_majority_prescription",
-   "kind": "hard"
-  },
-  {
    "from": "infra_610_move_query",
    "to": "infra_610_free_root",
    "kind": "hard"
@@ -55548,88 +54327,10 @@
    "kind": "hard"
   },
   {
-   "from": "infra_610_place_z_as_free_lift",
-   "to": "infra_610_isFreeLift_same_galois",
-   "kind": "hard",
-   "note": "SameGaloisType packaging blocked on place_z tip."
-  },
-  {
-   "from": "infra_610_place_z_prop49",
-   "to": "infra_610_hPlace_empty",
-   "kind": "hard",
-   "note": "empty hPlace needs Prop 4.9 package"
-  },
-  {
-   "from": "infra_610_place_z_prop49",
-   "to": "infra_610_hPlace_full",
-   "kind": "hard",
-   "note": "full hPlace needs Prop 4.9 package"
-  },
-  {
-   "from": "infra_610_reflect_joint_eB",
-   "to": "infra_610_place_z_as_free_lift",
-   "kind": "hard",
-   "note": "place_z assembles onB reflect"
-  },
-  {
-   "from": "infra_610_hPlace_empty",
-   "to": "infra_610_place_z_as_free_lift",
-   "kind": "hard",
-   "note": "empty hPlace witness for Path B tip"
-  },
-  {
-   "from": "infra_610_hPlace_full",
-   "to": "infra_610_place_z_as_free_lift",
-   "kind": "hard",
-   "note": "full hPlace witness for Path B tip"
-  },
-  {
-   "from": "infra_610_place_z_as_free_lift",
-   "to": "infra_610_same_galois_tests_chartRoot",
-   "kind": "hard",
-   "note": "thin wrapper of tip Galois tests"
-  },
-  {
-   "from": "infra_610_placement_root_on_B",
-   "to": "infra_610_reflected_matches_chartRoot",
-   "kind": "hard",
-   "note": "placeRoot fills hPlaceRoot"
-  },
-  {
-   "from": "infra_610_reflected_matches_chartRoot",
-   "to": "infra_610_place_z_as_free_lift",
-   "kind": "hard",
-   "note": "hchart in tip assembly"
-  },
-  {
-   "from": "infra_610_place_z_prop49",
-   "to": "infra_610_placement_mu_hull",
-   "kind": "hard",
-   "note": "hull needs Prop 4.9 z on E(J)"
-  },
-  {
-   "from": "infra_610_hPlace_full",
-   "to": "infra_610_placement_mu_hull",
-   "kind": "hard",
-   "note": "full hPlace supplies z/chart image"
-  },
-  {
    "from": "infra_610_placement_mu_hull",
    "to": "infra_610_placement_root_on_B",
    "kind": "hard",
    "note": "hull supplies N,i,j,zN"
-  },
-  {
-   "from": "infra_610_place_z_prop49",
-   "to": "infra_610_placement_saturate_to_B",
-   "kind": "hard",
-   "note": "saturation pullback of Prop 4.9 z"
-  },
-  {
-   "from": "infra_610_hPlace_full",
-   "to": "infra_610_placement_saturate_to_B",
-   "kind": "hard",
-   "note": "full hPlace joints to saturate"
   },
   {
    "from": "infra_610_placement_mu_hull",
@@ -55638,34 +54339,10 @@
    "note": "hull supplies N,j,zN for pull/transport"
   },
   {
-   "from": "infra_610_placement_mu_hull",
-   "to": "infra_610_pull_z_to_B",
-   "kind": "hard",
-   "note": "hull zN pulled into B"
-  },
-  {
-   "from": "infra_610_placement_mu_hull",
-   "to": "infra_610_transport_joint",
-   "kind": "hard",
-   "note": "hull joint transported into B"
-  },
-  {
    "from": "infra_610_closed_level",
    "to": "infra_610_placement_saturate_to_B",
    "kind": "hard",
    "note": "categoricity / saturation at μ"
-  },
-  {
-   "from": "infra_610_pull_z_to_B",
-   "to": "infra_610_placement_saturate_to_B",
-   "kind": "hard",
-   "note": "canonical root from empty transport"
-  },
-  {
-   "from": "infra_610_transport_joint",
-   "to": "infra_610_placement_saturate_to_B",
-   "kind": "hard",
-   "note": "per-param root' + joint"
   },
   {
    "from": "infra_610_pull_root_agrees_free_ref",
@@ -55980,11 +54657,6 @@
   {
    "from": "infra_612_tied_independence",
    "to": "infra_612_tied_base_change",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_612_tied_indep_same_level",
-   "to": "infra_612_tied_independence",
    "kind": "hard"
   },
   {
@@ -58740,22 +57412,7 @@
   },
   {
    "from": "infra_615_realize_in_substrip",
-   "to": "infra_615_gap_transfer_arbitrary",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_615_realize_in_substrip",
    "to": "fid_615_arbitrary_strip",
-   "kind": "hard"
-  },
-  {
-   "from": "fid_615_arbitrary_strip",
-   "to": "infra_615_gap_transfer_arbitrary",
-   "kind": "hard"
-  },
-  {
-   "from": "fid_615_arbitrary_strip",
-   "to": "infra_615_strip_enlargement",
    "kind": "hard"
   },
   {
@@ -64285,11 +62942,6 @@
    "kind": "hard"
   },
   {
-   "from": "infra_69_subtuple_uniform",
-   "to": "infra_78s_sb_step",
-   "kind": "hard"
-  },
-  {
    "from": "infra_78s_eb_matrix",
    "to": "infra_78s_en_build",
    "kind": "hard"
@@ -67347,12 +65999,6 @@
    "note": "Via proposition_4_9 / compact_placement block interchange."
   },
   {
-   "from": "infra_69_place_type",
-   "to": "infra_69_shared_supports",
-   "kind": "soft",
-   "note": "English narrative order; Lean ChartSupport bookkeeping does not need LiftsBounded."
-  },
-  {
    "from": "infra_69_lem61_off_hits",
    "to": "infra_69_hit_bound",
    "kind": "soft",
@@ -67380,12 +66026,6 @@
    "to": "infra_713_realize",
    "kind": "soft",
    "note": "bounded marks in the general Prop 7.8 / Thm 7.9"
-  },
-  {
-   "from": "infra_612_finiteLevel_exists",
-   "to": "proposition_6_12",
-   "kind": "soft",
-   "note": "soundness check: the level-form hypotheses of clauses 5, 6 are satisfiable"
   },
   {
    "from": "infra_78_def77_meet_of_closed",

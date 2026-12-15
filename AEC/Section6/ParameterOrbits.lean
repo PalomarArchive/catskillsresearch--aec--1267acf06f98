@@ -70,12 +70,6 @@ def AssemblesStructIso (W : WorkingScheme K S) (b : Cardinal.{u}) : Prop :=
           W.IsStructIso (X := X) (Y := X) f ∧
           ∀ v x, f.onVertex v x = e v x
 
-/-- The bound `b` of `AssemblesStructIso` may be enlarged. -/
-theorem AssemblesStructIso.mono {W : WorkingScheme K S} {b b' : Cardinal.{u}}
-    (h : AssemblesStructIso W b) (hb : b ≤ b') : AssemblesStructIso W b' := by
-  intro μ hμ X
-  obtain ⟨B, hB, hBiso⟩ := h μ hμ X
-  exact ⟨B, hB.trans hb, hBiso⟩
 
 /-- If every vertexwise bijective arrow of an object to itself is a structural isomorphism
 (`IsStructIso := bijectiveStructIso`), then commuting strong vertex automorphisms assemble into
@@ -98,23 +92,6 @@ theorem SingleModelData.assemblesStructIso (P : SingleModelData K) (b : Cardinal
     AssemblesStructIso P.scheme b :=
   assemblesStructIso_bijective P.scheme (fun _ _ h => h) b
 
-/-- The named scheme of Proposition 5.7 assembles structural isomorphisms from vertex
-automorphisms that also fix the names: the bound grows by the number of names. -/
-theorem WorkingScheme.assemblesStructIso_named (W : WorkingScheme K S) {μ0 : Cardinal.{u}}
-    {hμ0 : μ0 ∈ W.eligible} (X0 : W.Object μ0 hμ0) {ι : Type u}
-    (c : ι → Occurrence K S (W.asSystem hμ0 X0))
-    (T : Set Cardinal.{u}) (hT : EligibleSubclass W.eligible T)
-    (hι : #ι < μ0) (hTail : ∀ μ ∈ T, μ0 ≤ μ) (hinf : ∀ μ ∈ T, aleph0 ≤ μ)
-    {b : Cardinal.{u}} (hiso : AssemblesStructIso W b) :
-    AssemblesStructIso (W.namedWorkingScheme X0 c T hT hι hTail hinf) (b + #ι) := by
-  intro μ hμ X
-  obtain ⟨B, hB, hBiso⟩ := hiso μ (EligibleSubclass.mem_source hT hμ) X.base
-  refine ⟨B ∪ Set.range X.names,
-    (mk_union_le _ _).trans (add_le_add hB mk_range_le), fun e hes hfix hcomm => ?_⟩
-  obtain ⟨f, hf, hfe⟩ := hBiso e hes (fun o ho => hfix o (Or.inl ho)) hcomm
-  refine ⟨f, ⟨hf, fun i => ?_⟩, hfe⟩
-  have h := hfix (X.names i) (Or.inr ⟨i, rfl⟩)
-  exact Sigma.ext rfl (heq_of_eq ((hfe _ _).trans h).symm)
 
 /-- **Lemma 4.5 for a finite family of models.** Let `σ` be infinite, `χ ^ σ = χ` and
 `χ ≥ ℓ + 2^(2^σ)`. At every sufficiently large categoricity cardinal `μ`, for a system `X`

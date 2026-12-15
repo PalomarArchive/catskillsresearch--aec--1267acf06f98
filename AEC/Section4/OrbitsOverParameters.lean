@@ -242,26 +242,6 @@ theorem joint_card {P ι : Type u} {χ : Cardinal.{u}} (hχinf : aleph0 ≤ χ)
   rw [mk_sum, lift_id, lift_id]
   exact (add_le_add hP hι).trans (le_of_eq (add_eq_self hχinf))
 
-/-- Equal joint soft canons ⇒ parameter-fixing strong automorphism (Theorem 3.5). -/
-theorem same_joint_canon_fixes_params {K : AbstractElementaryClass.{u}}
-    (E : OrderPresentation K) (δ : _root_.Ordinal.{u}) (χ : Cardinal.{u})
-    (hδ : Order.IsSuccLimit δ) (hχ : aleph0 ≤ χ) (hcf : χ < Ordinal.cof δ)
-    {I : Type u} [LinearOrder I] [Nonempty I] (eISO : HOrder δ ≃o I)
-    {P ι : Type u} (hP : #P ≤ χ) (hι : #ι ≤ χ)
-    (p : P → (E.obj I).carrier)
-    (xs ys : ι → (E.obj I).carrier)
-    (hcan : canonicalOfTuple E hχ (joint_card hχ hP hι) (Sum.elim p xs) =
-        canonicalOfTuple E hχ (joint_card hχ hP hι) (Sum.elim p ys)) :
-    SameOrbitOverParams K (E.obj I) (Set.range p) xs ys := by
-  classical
-  have hjoint : #(P ⊕ ι) ≤ χ := joint_card hχ hP hι
-  obtain ⟨Φ, hΦS, hΦ⟩ :=
-    same_canonical_sameAutOrbit E δ χ hδ hχ hcf eISO hjoint
-      (Sum.elim p xs) (Sum.elim p ys) hcan
-  refine ⟨Φ, hΦS, ?_, fun i => hΦ (Sum.inr i)⟩
-  intro q hq
-  obtain ⟨a, rfl⟩ := hq
-  exact hΦ (Sum.inl a)
 
 /-- Realized cuts of a well-ordered set. -/
 def RealizedCut {α : Type u} [LinearOrder α] (S : Set α) : Type u :=
@@ -402,30 +382,6 @@ noncomputable def softKeyEmbed {χ : Cardinal.{u}} (hχ : aleph0 ≤ χ)
     SoftKey T ↪ Below χ :=
   embedBelow (mk_softKey_le T hT hχ)
 
-theorem mk_softPoint_le {α : Type u} [LinearOrder α] [WellFoundedLT α]
-    {χ : Cardinal.{u}} (T : Set α) (hT : #T ≤ χ) (hχ : aleph0 ≤ χ) :
-    #(SoftPoint T) ≤ χ := by
-  classical
-  let e := softKeyEmbed hχ T hT
-  have hinj : Function.Injective
-      (fun p : SoftPoint T =>
-        (p.mapDomain (Finsupp.mapDomain (α := SoftKey T) (β := Below χ) (M := ℤ) (⇑e)) :
-          AbstractPoint χ)) := by
-    intro p q hpq
-    exact mapDomain_injective (mapDomain_injective e.injective) hpq
-  exact (mk_le_of_injective hinj).trans (le_of_eq (mk_abstractPoint χ hχ))
-
-
-noncomputable def cutOverWell {χ : Cardinal.{u}} (hχ : aleph0 ≤ χ)
-    {α : Type u} [LinearOrder α] [WellFoundedLT α] (S : Set α) (hS : #S ≤ χ) (x : α) :
-    Below χ := by
-  classical
-  have hS' : #↥S ≤ χ := hS
-  have hcuts : #(RealizedCut S) ≤ χ :=
-    (mk_realizedCut_le (S := S)).trans <|
-      (add_le_add hS' (one_le_aleph0.trans hχ)).trans
-        (le_of_eq (add_eq_self hχ))
-  exact (embedBelow hcuts).1 (cutAt S x)
 
 /-- Local index of a non-`T` ordinal among those of `y` in the same cut of `T` (0-based). -/
 noncomputable def gapIndex {δ : _root_.Ordinal.{u}} (T : Set δ.ToType) (y : HOrder δ)
@@ -451,14 +407,6 @@ noncomputable def softKeyOf {δ : _root_.Ordinal.{u}} (T : Set δ.ToType) (y : H
   letI : LinearOrder δ.ToType := inferInstance
   exact toLex (cutAt T (Ordinal.ToType.mk (asIio i)), softGap T y i)
 
-/-- Soft rename into `Below χ` (order-destroying packaging of `softKeyOf`). -/
-noncomputable def softRename {δ : _root_.Ordinal.{u}} {χ : Cardinal.{u}}
-    (hχ : aleph0 ≤ χ) (T : Set δ.ToType) (hT : #T ≤ χ) (y : HOrder δ)
-    (i : OrdIndex δ) : Below χ := by
-  classical
-  letI : LinearOrder δ.ToType := inferInstance
-  letI : WellFoundedLT δ.ToType := inferInstance
-  exact softKeyEmbed hχ T hT (softKeyOf T y i)
 
 /-- Soft point before embedding: colex keys ordered by cut inclusion then gap. -/
 noncomputable def abstractifySoft {δ : _root_.Ordinal.{u}} (T : Set δ.ToType)
@@ -499,19 +447,6 @@ theorem cutAt_injOn_T {α : Type u} [LinearOrder α] (T : Set α) :
     have hsets : (cutAt T x).1 = (cutAt T y).1 := congrArg Subtype.val hxy
     exact nmem (hsets.symm ▸ mem)
 
-theorem cutOverWell_injOn_T {χ : Cardinal.{u}} (hχ : aleph0 ≤ χ)
-    {α : Type u} [LinearOrder α] [WellFoundedLT α] (T : Set α) (hT : #T ≤ χ) :
-    Set.InjOn (cutOverWell (α := α) hχ T hT) T := by
-  classical
-  intro x hx y hy hxy
-  have hcuts : #(RealizedCut T) ≤ χ :=
-    (mk_realizedCut_le (S := T)).trans <|
-      (add_le_add hT (one_le_aleph0.trans hχ)).trans (le_of_eq (add_eq_self hχ))
-  have hcut : cutAt T x = cutAt T y := by
-    refine (embedBelow hcuts).injective ?_
-    change (embedBelow hcuts) (cutAt T x) = (embedBelow hcuts) (cutAt T y)
-    simpa [cutOverWell] using hxy
-  exact cutAt_injOn_T T hx hy hcut
 
 theorem softGap_of_mem_T {δ : _root_.Ordinal.{u}} (T : Set δ.ToType) (y : HOrder δ)
     {i : OrdIndex δ} (hi : Ordinal.ToType.mk (asIio i) ∈ T) :
@@ -525,33 +460,6 @@ theorem softGap_of_not_mem_T {δ : _root_.Ordinal.{u}} (T : Set δ.ToType) (y : 
   classical
   simp [softGap, hi]
 
-theorem softKeyOf_eq_iff {δ : _root_.Ordinal.{u}} (T : Set δ.ToType) (y : HOrder δ)
-    {i j : OrdIndex δ} :
-    softKeyOf T y i = softKeyOf T y j ↔
-      cutAt T (Ordinal.ToType.mk (asIio i)) = cutAt T (Ordinal.ToType.mk (asIio j)) ∧
-        softGap T y i = softGap T y j := by
-  classical
-  letI : LinearOrder δ.ToType := inferInstance
-  constructor
-  · intro h
-    have h' : ofLex (softKeyOf T y i) = ofLex (softKeyOf T y j) := congrArg ofLex h
-    exact ⟨congrArg Prod.fst h', congrArg Prod.snd h'⟩
-  · intro ⟨hcut, hgap⟩
-    exact congrArg toLex (Prod.ext hcut hgap)
-
-theorem softRename_eq_iff {δ : _root_.Ordinal.{u}} {χ : Cardinal.{u}}
-    (hχ : aleph0 ≤ χ) (T : Set δ.ToType) (hT : #T ≤ χ) (y : HOrder δ)
-    {i j : OrdIndex δ} :
-    softRename hχ T hT y i = softRename hχ T hT y j ↔
-      softKeyOf T y i = softKeyOf T y j := by
-  classical
-  letI : LinearOrder δ.ToType := inferInstance
-  letI : WellFoundedLT δ.ToType := inferInstance
-  constructor
-  · intro h
-    exact (softKeyEmbed hχ T hT).injective (by simpa [softRename] using h)
-  · intro h
-    simpa [softRename] using congrArg (softKeyEmbed hχ T hT) h
 
 theorem softKeyOf_of_mem_T {δ : _root_.Ordinal.{u}} (T : Set δ.ToType) (y : HOrder δ)
     {i : OrdIndex δ} (hi : Ordinal.ToType.mk (asIio i) ∈ T) :
@@ -560,15 +468,6 @@ theorem softKeyOf_of_mem_T {δ : _root_.Ordinal.{u}} (T : Set δ.ToType) (y : HO
   letI : LinearOrder δ.ToType := inferInstance
   simp [softKeyOf, softGap, hi]
 
-theorem softRename_of_mem_T {δ : _root_.Ordinal.{u}} {χ : Cardinal.{u}}
-    (hχ : aleph0 ≤ χ) (T : Set δ.ToType) (hT : #T ≤ χ) (y : HOrder δ)
-    {i : OrdIndex δ} (hi : Ordinal.ToType.mk (asIio i) ∈ T) :
-    softRename hχ T hT y i =
-      softKeyEmbed hχ T hT (toLex (cutAt T (Ordinal.ToType.mk (asIio i)), ⊤)) := by
-  classical
-  letI : LinearOrder δ.ToType := inferInstance
-  letI : WellFoundedLT δ.ToType := inferInstance
-  simp [softRename, softKeyOf_of_mem_T T y hi]
 
 theorem softKeyOf_eq_on_mem_T {δ : _root_.Ordinal.{u}} (T : Set δ.ToType)
     (y₁ y₂ : HOrder δ) {i : OrdIndex δ}
@@ -576,167 +475,6 @@ theorem softKeyOf_eq_on_mem_T {δ : _root_.Ordinal.{u}} (T : Set δ.ToType)
     softKeyOf T y₁ i = softKeyOf T y₂ i := by
   rw [softKeyOf_of_mem_T T y₁ hi, softKeyOf_of_mem_T T y₂ hi]
 
-theorem softRename_eq_on_mem_T {δ : _root_.Ordinal.{u}} {χ : Cardinal.{u}}
-    (hχ : aleph0 ≤ χ) (T : Set δ.ToType) (hT : #T ≤ χ)
-    (y₁ y₂ : HOrder δ) {i : OrdIndex δ}
-    (hi : Ordinal.ToType.mk (asIio i) ∈ T) :
-    softRename hχ T hT y₁ i = softRename hχ T hT y₂ i := by
-  rw [softRename_of_mem_T hχ T hT y₁ hi, softRename_of_mem_T hχ T hT y₂ hi]
-
-theorem softKeyOf_injOn_hSupport {δ : _root_.Ordinal.{u}} (T : Set δ.ToType) (y : HOrder δ) :
-    Set.InjOn (softKeyOf T y) (hSupport y) := by
-  classical
-  letI : DecidableEq (OrdIndex δ) := Classical.decEq _
-  letI : LinearOrder δ.ToType := inferInstance
-  letI : DecidablePred (· ∈ T) := Classical.decPred _
-  intro i hi j hj hij
-  obtain ⟨hcut, hgap⟩ := (softKeyOf_eq_iff T y).mp hij
-  by_cases hiT : Ordinal.ToType.mk (asIio i) ∈ T
-  · by_cases hjT : Ordinal.ToType.mk (asIio j) ∈ T
-    · have heq :
-          Ordinal.ToType.mk (asIio i) = Ordinal.ToType.mk (asIio j) :=
-        cutAt_injOn_T T hiT hjT hcut
-      have : asIio i = asIio j := (Ordinal.ToType.mk (o := δ)).injective heq
-      exact Subtype.ext (congrArg Subtype.val this)
-    · have htop : (⊤ : WithTop ℕ) = (gapIndex T y j : WithTop ℕ) := by
-        rw [softGap_of_mem_T T y hiT, softGap_of_not_mem_T T y hjT] at hgap
-        exact hgap
-      exact False.elim ((Option.some_ne_none (gapIndex T y j)).symm htop)
-  · by_cases hjT : Ordinal.ToType.mk (asIio j) ∈ T
-    · have htop : (gapIndex T y i : WithTop ℕ) = ⊤ := by
-        rw [softGap_of_not_mem_T T y hiT, softGap_of_mem_T T y hjT] at hgap
-        exact hgap
-      exact False.elim (Option.some_ne_none (gapIndex T y i) htop)
-    · have hgap' : gapIndex T y i = gapIndex T y j := by
-        have := hgap
-        rw [softGap_of_not_mem_T T y hiT, softGap_of_not_mem_T T y hjT] at this
-        exact WithTop.coe_injective this
-      by_contra hne
-      rcases lt_trichotomy i j with hlt | heq | hgt
-      · let Fi := (hSupport y).filter fun k =>
-          Ordinal.ToType.mk (asIio k) ∉ T ∧
-            cutAt T (Ordinal.ToType.mk (asIio k)) =
-                cutAt T (Ordinal.ToType.mk (asIio i)) ∧
-              k < i
-        let Fj := (hSupport y).filter fun k =>
-          Ordinal.ToType.mk (asIio k) ∉ T ∧
-            cutAt T (Ordinal.ToType.mk (asIio k)) =
-                cutAt T (Ordinal.ToType.mk (asIio j)) ∧
-              k < j
-        have hsub : Fi ⊂ Fj := by
-          refine Finset.ssubset_iff_subset_ne.mpr ⟨?_, ?_⟩
-          · intro k hk
-            obtain ⟨hkY, hkT, hkCr⟩ := Finset.mem_filter.mp hk
-            obtain ⟨hkC, hklt⟩ := hkCr
-            exact Finset.mem_filter.mpr ⟨hkY, hkT, hcut ▸ hkC, hklt.trans hlt⟩
-          · intro hEq
-            have himem : i ∈ Fj :=
-              Finset.mem_filter.mpr ⟨hi, hiT, hcut, hlt⟩
-            have : i ∈ Fi := by simpa [hEq] using himem
-            obtain ⟨_, _, _, hlt'⟩ := Finset.mem_filter.mp this
-            exact lt_irrefl i hlt'
-        have : gapIndex T y i < gapIndex T y j := by
-          change Fi.card < Fj.card
-          have hi' : gapIndex T y i = Fi.card := by simp [gapIndex, Fi]
-          have hj' : gapIndex T y j = Fj.card := by simp [gapIndex, Fj]
-          simpa [hi', hj'] using Finset.card_lt_card hsub
-        exact absurd this (by simp [hgap'])
-      · exact hne heq
-      · let Fi := (hSupport y).filter fun k =>
-          Ordinal.ToType.mk (asIio k) ∉ T ∧
-            cutAt T (Ordinal.ToType.mk (asIio k)) =
-                cutAt T (Ordinal.ToType.mk (asIio i)) ∧
-              k < i
-        let Fj := (hSupport y).filter fun k =>
-          Ordinal.ToType.mk (asIio k) ∉ T ∧
-            cutAt T (Ordinal.ToType.mk (asIio k)) =
-                cutAt T (Ordinal.ToType.mk (asIio j)) ∧
-              k < j
-        have hsub : Fj ⊂ Fi := by
-          refine Finset.ssubset_iff_subset_ne.mpr ⟨?_, ?_⟩
-          · intro k hk
-            obtain ⟨hkY, hkT, hkCr⟩ := Finset.mem_filter.mp hk
-            obtain ⟨hkC, hklt⟩ := hkCr
-            exact Finset.mem_filter.mpr ⟨hkY, hkT, hcut.symm ▸ hkC, hklt.trans hgt⟩
-          · intro hEq
-            have hjmem : j ∈ Fi :=
-              Finset.mem_filter.mpr ⟨hj, hjT, hcut.symm, hgt⟩
-            have : j ∈ Fj := by simpa [← hEq] using hjmem
-            obtain ⟨_, _, _, hlt'⟩ := Finset.mem_filter.mp this
-            exact lt_irrefl j hlt'
-        have : gapIndex T y j < gapIndex T y i := by
-          change Fj.card < Fi.card
-          have hi' : gapIndex T y i = Fi.card := by simp [gapIndex, Fi]
-          have hj' : gapIndex T y j = Fj.card := by simp [gapIndex, Fj]
-          simpa [hi', hj'] using Finset.card_lt_card hsub
-        exact absurd this (by simp [hgap'])
-
-theorem softRename_injOn_hSupport {δ : _root_.Ordinal.{u}} {χ : Cardinal.{u}}
-    (hχ : aleph0 ≤ χ) (T : Set δ.ToType) (hT : #T ≤ χ) (y : HOrder δ) :
-    Set.InjOn (softRename hχ T hT y) (hSupport y) := by
-  intro i hi j hj hij
-  exact softKeyOf_injOn_hSupport T y hi hj ((softRename_eq_iff hχ T hT y).mp hij)
-
-theorem softKeyOf_injOn_T {δ : _root_.Ordinal.{u}} (T : Set δ.ToType) (y : HOrder δ) :
-    Set.InjOn (softKeyOf T y)
-      {i : OrdIndex δ | Ordinal.ToType.mk (asIio i) ∈ T} := by
-  classical
-  intro i hi j hj hij
-  obtain ⟨hcut, _⟩ := (softKeyOf_eq_iff T y).mp hij
-  have heq :
-      Ordinal.ToType.mk (asIio i) = Ordinal.ToType.mk (asIio j) :=
-    cutAt_injOn_T T hi hj hcut
-  have : asIio i = asIio j := (Ordinal.ToType.mk (o := δ)).injective heq
-  exact Subtype.ext (congrArg Subtype.val this)
-
-theorem softRename_injOn_T {δ : _root_.Ordinal.{u}} {χ : Cardinal.{u}}
-    (hχ : aleph0 ≤ χ) (T : Set δ.ToType) (hT : #T ≤ χ) (y : HOrder δ) :
-    Set.InjOn (softRename hχ T hT y)
-      {i : OrdIndex δ | Ordinal.ToType.mk (asIio i) ∈ T} := by
-  intro i hi j hj hij
-  exact softKeyOf_injOn_T T y hi hj ((softRename_eq_iff hχ T hT y).mp hij)
-
-theorem softKeyOf_injOn_T_union_hSupport {δ : _root_.Ordinal.{u}}
-    (T : Set δ.ToType) (y : HOrder δ) :
-    Set.InjOn (softKeyOf T y)
-      ({i : OrdIndex δ | Ordinal.ToType.mk (asIio i) ∈ T} ∪ ↑(hSupport y)) := by
-  classical
-  letI : DecidablePred (· ∈ T) := Classical.decPred _
-  intro i hi j hj hij
-  have hi' : Ordinal.ToType.mk (asIio i) ∈ T ∨ i ∈ hSupport y := by
-    simpa [Set.mem_union] using hi
-  have hj' : Ordinal.ToType.mk (asIio j) ∈ T ∨ j ∈ hSupport y := by
-    simpa [Set.mem_union] using hj
-  obtain ⟨hcut, hgap⟩ := (softKeyOf_eq_iff T y).mp hij
-  by_cases hiT : Ordinal.ToType.mk (asIio i) ∈ T
-  · by_cases hjT : Ordinal.ToType.mk (asIio j) ∈ T
-    · exact softKeyOf_injOn_T T y hiT hjT hij
-    · have htop : (⊤ : WithTop ℕ) = (gapIndex T y j : WithTop ℕ) := by
-        rw [softGap_of_mem_T T y hiT, softGap_of_not_mem_T T y hjT] at hgap
-        exact hgap
-      exact False.elim ((Option.some_ne_none (gapIndex T y j)).symm htop)
-  · have hiY : i ∈ hSupport y := by
-      cases hi' with
-      | inl h => exact (hiT h).elim
-      | inr h => exact h
-    by_cases hjT : Ordinal.ToType.mk (asIio j) ∈ T
-    · have htop : (gapIndex T y i : WithTop ℕ) = ⊤ := by
-        rw [softGap_of_not_mem_T T y hiT, softGap_of_mem_T T y hjT] at hgap
-        exact hgap
-      exact False.elim (Option.some_ne_none (gapIndex T y i) htop)
-    · have hjY : j ∈ hSupport y := by
-        cases hj' with
-        | inl h => exact (hjT h).elim
-        | inr h => exact h
-      exact softKeyOf_injOn_hSupport T y hiY hjY hij
-
-theorem softRename_injOn_T_union_hSupport {δ : _root_.Ordinal.{u}} {χ : Cardinal.{u}}
-    (hχ : aleph0 ≤ χ) (T : Set δ.ToType) (hT : #T ≤ χ) (y : HOrder δ) :
-    Set.InjOn (softRename hχ T hT y)
-      ({i : OrdIndex δ | Ordinal.ToType.mk (asIio i) ∈ T} ∪ ↑(hSupport y)) := by
-  intro i hi j hj hij
-  exact softKeyOf_injOn_T_union_hSupport T y hi hj
-    ((softRename_eq_iff hχ T hT y).mp hij)
 
 theorem support_subset_hSupport {δ : _root_.Ordinal.{u}} (y : HOrder δ)
     {g : Gamma δ} (hg : g ∈ (ofColex y).support) :
@@ -857,91 +595,6 @@ theorem abstractifySoft_eq_of_abstractify {δ : _root_.Ordinal.{u}} {χ : Cardin
     exact mapDomain_injective (mapDomain_injective e.injective) hpq
   exact hinj hxy
 
-/-- `mapDomain` along soft rename recovers a `T`-supported `Γ` coefficient from soft codes. -/
-theorem abstractifySoft_apply_T_gamma {δ : _root_.Ordinal.{u}} (T : Set δ.ToType)
-    (x : HOrder δ)
-    (g : Gamma δ) (hg : ∀ i ∈ (ofColex g).support, Ordinal.ToType.mk (asIio i) ∈ T) :
-    abstractifySoft T x ((ofColex g).mapDomain (softKeyOf T x)) = (ofColex x) g := by
-  classical
-  letI : DecidableEq (OrdIndex δ) := Classical.decEq _
-  letI : DecidableEq (SoftKey T) := Classical.decEq _
-  letI : DecidableEq (Gamma δ) := Classical.decEq _
-  letI : LinearOrder δ.ToType := inferInstance
-  let S : Set (OrdIndex δ) :=
-    {i : OrdIndex δ | Ordinal.ToType.mk (asIio i) ∈ T} ∪ ↑(hSupport x)
-  let rename := softKeyOf T x
-  let pushG : Gamma δ → (SoftKey T →₀ ℤ) := fun g' => (ofColex g').mapDomain rename
-  let U : Set (Gamma δ) := {g' | ((ofColex g').support : Set (OrdIndex δ)) ⊆ S}
-  have hinjRename : Set.InjOn rename S := softKeyOf_injOn_T_union_hSupport T x
-  have hinjPush : Set.InjOn pushG U := by
-    intro g₁ hg₁ g₂ hg₂ heq
-    exact ofColex.injective (mapDomain_injOn (S := S) hinjRename hg₁ hg₂ heq)
-  have hxU : ((ofColex x).support : Set (Gamma δ)) ⊆ U := by
-    intro g' hg' i hi
-    exact Or.inr (support_subset_hSupport x hg' hi)
-  have hgU : g ∈ U := by
-    intro i hi
-    exact Or.inl (hg i hi)
-  change ((ofColex x).mapDomain pushG) (pushG g) = (ofColex x) g
-  exact mapDomain_apply' (S := U) (f := pushG) (ofColex x) hxU hinjPush hgU
-
-theorem abstractify_apply_T_gamma {δ : _root_.Ordinal.{u}} {χ : Cardinal.{u}}
-    (hχ : aleph0 ≤ χ) (T : Set δ.ToType) (hT : #T ≤ χ) (x : HOrder δ)
-    (g : Gamma δ) (hg : ∀ i ∈ (ofColex g).support, Ordinal.ToType.mk (asIio i) ∈ T) :
-    abstractify hχ T hT x ((ofColex g).mapDomain (softRename hχ T hT x)) =
-      (ofColex x) g := by
-  classical
-  letI : DecidableEq (OrdIndex δ) := Classical.decEq _
-  letI : DecidableEq (SoftKey T) := Classical.decEq _
-  letI : DecidableEq (Below χ) := Classical.decEq _
-  letI : LinearOrder δ.ToType := inferInstance
-  letI : WellFoundedLT δ.ToType := inferInstance
-  let e := softKeyEmbed hχ T hT
-  have hinj_e : Function.Injective
-      (Finsupp.mapDomain (α := SoftKey T) (β := Below χ) (M := ℤ) (⇑e)) :=
-    mapDomain_injective e.injective
-  have hren :
-      (ofColex g).mapDomain (softRename hχ T hT x) =
-        ((ofColex g).mapDomain (softKeyOf T x)).mapDomain (⇑e) := by
-    have hfun : softRename hχ T hT x = (⇑e ∘ softKeyOf T x) := by
-      funext i; rfl
-    rw [hfun, mapDomain_comp]
-  have hsoft := abstractifySoft_apply_T_gamma T x g hg
-  calc
-    abstractify hχ T hT x ((ofColex g).mapDomain (softRename hχ T hT x))
-        = abstractify hχ T hT x
-            (((ofColex g).mapDomain (softKeyOf T x)).mapDomain (⇑e)) := by rw [hren]
-    _ = abstractifySoft T x ((ofColex g).mapDomain (softKeyOf T x)) := by
-        change ((abstractifySoft T x).mapDomain
-            (Finsupp.mapDomain (α := SoftKey T) (β := Below χ) (M := ℤ) (⇑e)))
-          (((ofColex g).mapDomain (softKeyOf T x)).mapDomain (⇑e)) =
-          abstractifySoft T x ((ofColex g).mapDomain (softKeyOf T x))
-        exact mapDomain_apply_of_injective (M := ℚ) hinj_e _ _
-    _ = (ofColex x) g := hsoft
-
-/-- Equal soft codes agree on every `T`-supported `Γ`-coefficient. -/
-theorem abstractify_coeff_eq_of_T_support {δ : _root_.Ordinal.{u}} {χ : Cardinal.{u}}
-    (hχ : aleph0 ≤ χ) (T : Set δ.ToType) (hT : #T ≤ χ) (x y : HOrder δ)
-    (hxy : abstractify hχ T hT x = abstractify hχ T hT y)
-    (g : Gamma δ) (hg : ∀ i ∈ (ofColex g).support, Ordinal.ToType.mk (asIio i) ∈ T) :
-    (ofColex x) g = (ofColex y) g := by
-  classical
-  letI : DecidableEq (OrdIndex δ) := Classical.decEq _
-  have hren : ∀ i ∈ (ofColex g).support,
-      softRename hχ T hT x i = softRename hχ T hT y i := by
-    intro i hi
-    exact softRename_eq_on_mem_T hχ T hT x y (hg i hi)
-  have hpush :
-      (ofColex g).mapDomain (softRename hχ T hT x) =
-        (ofColex g).mapDomain (softRename hχ T hT y) :=
-    mapDomain_congr hren
-  have hx := abstractify_apply_T_gamma hχ T hT x g hg
-  have hy := abstractify_apply_T_gamma hχ T hT y g hg
-  calc
-    (ofColex x) g = abstractify hχ T hT x ((ofColex g).mapDomain (softRename hχ T hT x)) := hx.symm
-    _ = abstractify hχ T hT y ((ofColex g).mapDomain (softRename hχ T hT x)) := by rw [hxy]
-    _ = abstractify hχ T hT y ((ofColex g).mapDomain (softRename hχ T hT y)) := by rw [hpush]
-    _ = (ofColex y) g := hy
 
 /-- Soft support of a set of EM-model elements. -/
 noncomputable def paramSoftSupport {K : AbstractElementaryClass.{u}} (E : OrderPresentation K)
@@ -966,16 +619,6 @@ theorem paramSoftSupport_card {K : AbstractElementaryClass.{u}} (E : OrderPresen
     ciSup_le' fun x => hfin _
   exact (mul_le_mul' hP hsup).trans (le_of_eq (Cardinal.mul_eq_left hχ hχ aleph0_ne_zero))
 
-/-- Encode occupancy of a short sequence into a Bool table on `Below σ`. -/
-noncomputable def occTable {σ : Cardinal.{u}} {ι : Type u} (hι : #ι ≤ σ)
-    {α : Type u} [LinearOrder α] (xs : ι → α) :
-    Set (Below σ) → Set (Below σ) → Bool := by
-  classical
-  let e := embedBelow hι
-  exact fun L U =>
-    decide (Occupied
-      (xs '' ((↑) '' (e ⁻¹' L)))
-      (xs '' ((↑) '' (e ⁻¹' U))))
 
 /-- Occupancy of a new-slot cut `(L,U)` relative to ambient support `S` and placement `place`. -/
 noncomputable def relOccOf {σ : Cardinal.{u}} {α : Type u} [LinearOrder α]
@@ -1096,40 +739,6 @@ noncomputable def relCodeOf {K : AbstractElementaryClass.{u}} (E : OrderPresenta
   jointCanon :=
     relJointCanonOf E hχ hσle hP p (relFingerprintOf E hχ hσ eISO T hT S hS hι xs)
 
-/-- Equal corrected relative codes ⇒ equal joint soft canons. -/
-theorem equal_relCode_equal_joint_canon {K : AbstractElementaryClass.{u}}
-    (E : OrderPresentation K)
-    {δ : _root_.Ordinal.{u}} {χ σ : Cardinal.{u}} (hχ : aleph0 ≤ χ) (hσ : aleph0 ≤ σ)
-    (hσle : σ ≤ χ)
-    {I : Type u} [LinearOrder I] [Nonempty I] (eISO : HOrder δ ≃o I)
-    (T : Set δ.ToType) (hT : #T ≤ χ)
-    (S : Set I) (hS : #S ≤ χ)
-    {P ι : Type u} (hP : #P ≤ χ) (hι : #ι ≤ σ) (hιχ : #ι ≤ χ)
-    (p : P → (E.obj I).carrier) (xs ys : ι → (E.obj I).carrier)
-    (hcode : relCodeOf E hχ hσ hσle eISO T hT S hS hP hι hιχ p xs =
-        relCodeOf E hχ hσ hσle eISO T hT S hS hP hι hιχ p ys) :
-    (relCodeOf E hχ hσ hσle eISO T hT S hS hP hι hιχ p xs).jointCanon =
-      (relCodeOf E hχ hσ hσle eISO T hT S hS hP hι hιχ p ys).jointCanon :=
-  congrArg RelCode.jointCanon hcode
-
-/-- **Infra `infra_relcode_orbit_record`:** equal relative fingerprints determine the joint
-soft canon built by `relJointCanonOf` (image of `relCodeOf`). -/
-theorem equal_fingerprint_equal_joint_canon {K : AbstractElementaryClass.{u}}
-    (E : OrderPresentation K)
-    {δ : _root_.Ordinal.{u}} {χ σ : Cardinal.{u}} (hχ : aleph0 ≤ χ) (hσ : aleph0 ≤ σ)
-    (hσle : σ ≤ χ)
-    {I : Type u} [LinearOrder I] [Nonempty I] (eISO : HOrder δ ≃o I)
-    (T : Set δ.ToType) (hT : #T ≤ χ)
-    (S : Set I) (hS : #S ≤ χ)
-    {P ι : Type u} (hP : #P ≤ χ) (hι : #ι ≤ σ) (hιχ : #ι ≤ χ)
-    (p : P → (E.obj I).carrier) (xs ys : ι → (E.obj I).carrier)
-    (hfp : (relCodeOf E hχ hσ hσle eISO T hT S hS hP hι hιχ p xs).fingerprint =
-        (relCodeOf E hχ hσ hσle eISO T hT S hS hP hι hιχ p ys).fingerprint) :
-    (relCodeOf E hχ hσ hσle eISO T hT S hS hP hι hιχ p xs).jointCanon =
-      (relCodeOf E hχ hσ hσle eISO T hT S hS hP hι hιχ p ys).jointCanon := by
-  dsimp [relCodeOf] at hfp ⊢
-  exact congrArg (relJointCanonOf E hχ hσle hP p) hfp
-
 
 /-- From equal fingerprints, the σ-canons of the new tuples agree. -/
 theorem equal_fingerprint_equal_newCanon {K : AbstractElementaryClass.{u}}
@@ -1161,14 +770,6 @@ theorem mem_ordinalSupportOf_of_paramSoftSupport {K : AbstractElementaryClass.{u
   refine Set.mem_iUnion₂.mpr ⟨s, hx, ?_⟩
   exact Set.mem_image_of_mem _ hi
 
-/-- Every ordinal in `hSupport s` lies in `T`, so every `Γ` of `s` is `T`-supported. -/
-theorem hSupport_gamma_T {δ : _root_.Ordinal.{u}}
-    (T : Set δ.ToType) (s : HOrder δ)
-    (hs : ∀ i ∈ hSupport s, Ordinal.ToType.mk (asIio i) ∈ T)
-    {g : Gamma δ} (hg : g ∈ (ofColex s).support) :
-    ∀ i ∈ (ofColex g).support, Ordinal.ToType.mk (asIio i) ∈ T := by
-  intro i hi
-  exact hs i (support_subset_hSupport s hg hi)
 
 /-- Soft `Γ` after SoftKeyU rename (universe-aligned with `OrdIndex`). -/
 abbrev SoftGamma {α : Type u} [LinearOrder α] (T : Set α) : Type (u + 1) :=
@@ -2246,13 +1847,6 @@ theorem equal_fingerprint_same_orbit_over_params {K : AbstractElementaryClass.{u
     change (ψ ∘ pos₁) a = pos₂ (Fin.cast (congrArg E.arity rfl) a)
     simpa using hposψ a
 
-
-/-- Cardinality bound on soft positions of a short tuple. -/
-theorem tuplePositions_card_le {K : AbstractElementaryClass.{u}} (E : OrderPresentation K)
-    {I : Type u} [LinearOrder I] [Nonempty I] {ι : Type u} {σ : Cardinal.{u}}
-    (hσ : aleph0 ≤ σ) (hι : #ι ≤ σ) (xs : ι → (E.obj I).carrier) :
-    #(tuplePositions E xs) ≤ σ :=
-  orbitRecordOfTuple_slot_card E hσ hι xs
 
 /-- `σ ≤ χ` from the Lemma 4.5 cardinal arithmetic hypotheses. -/
 theorem sigma_le_chi_of_lemma45 {σ χ : Cardinal.{u}} (hσ : aleph0 ≤ σ)

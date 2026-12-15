@@ -529,27 +529,12 @@ theorem infra_55_pattern_realize {η : Cardinal.{u}} (hη : ℵ₀ ≤ η) {Q : 
   simpa [OrderEmbedding.coe_ofStrictMono] using
     patternRealizeFun_emb hfill pat f enum hrange a
 
-/-- Alias: prior name of `infra_55_pattern_realize`. -/
-abbrev order_pattern_realized_over_old := @infra_55_pattern_realize
 
 theorem orderPatternRealized_of_fillsCuts {η : Cardinal.{u}} (hη : ℵ₀ ≤ η) {Q : Type u}
     [LinearOrder Q] (hfill : OrderFillsCuts η Q) :
     OrderPatternRealized η Q :=
   fun pat f => infra_55_pattern_realize hη hfill pat f
 
-/-- Every order from Lemma 5.5 fills cuts and hence realizes patterns. -/
-theorem orderPatternRealized_of_lemma_5_5 (η : Cardinal.{u}) (hη : ℵ₀ ≤ η) {Q : Type u}
-    [LinearOrder Q] (hfill : OrderFillsCuts η Q) :
-    OrderPatternRealized η Q :=
-  orderPatternRealized_of_fillsCuts hη hfill
-
-/-- A dense rich `Pt η` order (Lemma 5.5) fills cuts and realizes patterns. -/
-theorem orderPatternRealized_pt (η : Cardinal.{u}) (hη : ℵ₀ ≤ η) :
-    OrderPatternRealized η (Pt η) :=
-  orderPatternRealized_of_fillsCuts hη (by
-    intro L R hL hR hcut
-    obtain ⟨x, hxL, hxR⟩ := pt_fills_cuts η hη L R hL hR hcut
-    exact ⟨x, hxL, hxR⟩)
 
 end
 end

@@ -37,16 +37,5 @@ theorem infra_general_tail_closed_under_subclass {W : WorkingScheme K S}
   obtain ⟨μ, hκ, hcl, h0, hg⟩ := general_closedTail_under C.P T5 hT5.2.1 hT5.2.2 g κ
   exact ⟨μ, hκ, hcl, h0, hg⟩
 
-/-- The Tail conclusion of `general_tail_closed_under`, from the subclass statement.
-`EligibleSubclass` forgets down to `Tail` by `⟨h.1, h.2.1⟩`. -/
-theorem infra_general_tail_closed_under_of_subclass {W : WorkingScheme K S}
-    {T5 : Set Cardinal.{u}} (_hT5 : EligibleSubclass W.eligible T5)
-    (C : LevelClosure W T5) (g : Cardinal.{u} → Cardinal.{u})
-    (h : ∃ T, EligibleSubclass W.eligible T ∧ T ⊆ C.tail ∧
-      ∀ μ ∈ T, ℵ₀ < μ ∧ ∀ σ, ℵ₀ ≤ σ → σ < μ → g σ < μ) :
-    ∃ T, Tail W.eligible T ∧ T ⊆ C.tail ∧
-      ∀ μ ∈ T, ℵ₀ < μ ∧ ∀ σ, ℵ₀ ≤ σ → σ < μ → g σ < μ := by
-  obtain ⟨T, hE, hsub, hcl⟩ := h
-  exact ⟨T, ⟨hE.1, hE.2.1⟩, hsub, hcl⟩
 
 end AEC.General

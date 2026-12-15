@@ -118,8 +118,6 @@ public import AEC.Section6.ApproximateRetraction
 public import AEC.Section6.infra_615s_level_iso
 public import AEC.Section6.ApproximationSequence
 public import AEC.Section6.FreeExtension
-public import AEC.Section6.infra_freeLift_congr_src
-public import AEC.Section6.infra_freeLift_push_tgt
 public import AEC.Section6.LargerLevelRealization
 public import AEC.Section6.MajorityValue
 public import AEC.Section6.LayoutTesting
@@ -596,3 +594,5 @@ public import AEC.Section8.infra_83_remaining
 public import AEC.Section6.infra_67s_strip_embed
 public import AEC.Section7.GeneralIsolation
 public import AEC.Section7.infra_72_testing_tail
+public import AEC.Section7.infra_79s_galois_trans
+public import AEC.Section7.infra_79s_tied_congr

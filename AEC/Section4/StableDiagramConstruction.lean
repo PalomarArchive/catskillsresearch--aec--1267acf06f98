@@ -131,11 +131,6 @@ theorem sameStrongClass_refl (K : AbstractElementaryClass.{u}) {α : Type u} {M 
     (hM : K.Mem M) (xs : α → M.carrier) : SameStrongClass K xs xs :=
   ⟨Language.Embedding.refl K.τ M.carrier, K.strong_refl M hM, fun _ => rfl⟩
 
-theorem sameStrongClass_of_equiv (K : AbstractElementaryClass.{u}) {α : Type u}
-    {M N : Model K.τ} (e : M.carrier ≃[K.τ] N.carrier) (hM : K.Mem M)
-    (xs : α → M.carrier) :
-    SameStrongClass K xs (fun i => e (xs i)) :=
-  ⟨e.toEmbedding, strong_of_equiv K e hM, fun _ => rfl⟩
 
 /-- Symmetry of strong-map classes at a categoricity cardinal with reversal. -/
 theorem sameStrongClass_symm (K : AbstractElementaryClass.{u}) (κ θ : Cardinal.{u})
@@ -329,43 +324,11 @@ noncomputable def stableThreshold (K : AbstractElementaryClass.{u}) [Categorical
     (σ : Cardinal.{u}) : Cardinal.{u} :=
   leastCategorical K (stableBound K σ)
 
-theorem stableThreshold_mono (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    {σ τ : Cardinal.{u}} (hle : σ ≤ τ) :
-    stableThreshold K σ ≤ stableThreshold K τ :=
-  leastCategorical_mono K (stableBound_mono K hle)
-
-theorem stableThreshold_categorical (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (σ : Cardinal.{u}) : Categorical K (stableThreshold K σ) :=
-  (leastCategorical_mem K (stableBound K σ)).2
 
 theorem stableThreshold_above_bound (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (σ : Cardinal.{u}) : stableBound K σ ≤ stableThreshold K σ :=
   (leastCategorical_mem K (stableBound K σ)).1
 
-theorem stableThreshold_above_tau (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (σ : Cardinal.{u}) (_hσ : aleph0 ≤ σ) : K.τ.card + σ < stableThreshold K σ := by
-  have h := stableThreshold_above_bound K σ
-  have hsucc : Order.succ (K.τ.card + σ) ≤ stableBound K σ :=
-    le_sup_of_le_left (le_sup_of_le_left (le_sup_of_le_left (le_sup_of_le_left le_rfl)))
-  exact (Order.lt_succ (K.τ.card + σ)).trans_le (hsucc.trans h)
-
-theorem stableThreshold_ge_ls (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (σ : Cardinal.{u}) : ls K ≤ stableThreshold K σ := by
-  have h := stableThreshold_above_bound K σ
-  have : ls K ≤ stableBound K σ :=
-    le_sup_of_le_left (le_sup_of_le_right (le_rfl : ls K ≤ ls K))
-  exact this.trans h
-
-theorem stableThreshold_ge_succ_sigma (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (σ : Cardinal.{u}) : Order.succ σ ≤ stableThreshold K σ := by
-  have h := stableThreshold_above_bound K σ
-  have : Order.succ σ ≤ stableBound K σ :=
-    le_sup_of_le_left (le_sup_of_le_left (le_sup_of_le_right le_rfl))
-  exact this.trans h
-
-theorem stableThreshold_ge_sigma (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (σ : Cardinal.{u}) : σ ≤ stableThreshold K σ :=
-  (Order.le_succ σ).trans (stableThreshold_ge_succ_sigma K σ)
 
 theorem stableThreshold_reversal (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (σ : Cardinal.{u}) :
@@ -381,14 +344,6 @@ theorem stableThreshold_reversal_of_le (K : AbstractElementaryClass.{u}) [Catego
     IsReversalThreshold K θ (stableThreshold K σ) :=
   isReversalThreshold_of_le_length K hle (stableThreshold_reversal K σ)
 
-/-- Diagram equality: agreement of `≡σκ`-classes at every categoricity cardinal from the
-threshold up to both ambient sizes (equivalent to the stabilized class after Prop. 4.2). -/
-def SameStableDiagram (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (σ : Cardinal.{u}) {α : Type u} {M N : Model K.τ}
-    (xs : α → M.carrier) (ys : α → N.carrier) : Prop :=
-  ∀ κ : Cardinal.{u}, stableThreshold K σ ≤ κ →
-    κ ≤ Model.card M → κ ≤ Model.card N → Categorical K κ →
-    SameDiagramAt K κ xs ys
 
 /-- Order embedding `Below κ ↪o Below γ` when `κ ≤ γ`. -/
 noncomputable def cardOrderEmbed {κ γ : Cardinal.{u}} (hle : κ ≤ γ) :

@@ -415,43 +415,6 @@ theorem exists_boundedDiagramLift (hg : PlacedTester K E D g)
       (hJcard P₀ (ht _ hρ₁inf hρ₁μ)) hj id
   exact ⟨P₀, hP₀b, fun P' hP' => hP₀b.agreeOn_univ hg hμ hσinf hσ hℓ hI hcard hα hP'⟩
 
-/-- **Restricting a lifted tuple gives a lift of the restricted diagrams.** (By uniqueness it
-is *the* lift of the restricted diagrams.) -/
-theorem Placement.LiftsBounded.reindex {P : Placement E.lab E.arity I α}
-    (h : P.LiftsBounded E D hB incl d μ) (hμinf : aleph0 ≤ μ) (hℓ : ls K < μ) (hαμ : #α < μ)
-    (ht : ∀ ρ, aleph0 ≤ ρ → ρ < μ → D.t ρ ≤ μ) (hcard : Model.card B = μ)
-    (hIc : Model.card (E.obj I) = μ) {α' : Type u} (ι : α' → α) :
-    (P.reindex ι).LiftsBounded E D hB incl (fun a => d (ι a)) μ := by
-  intro β ρ hρinf hρ p hj hBc hJc
-  have hβ : #β ≤ ρ := by
-    refine le_trans ?_ hj
-    rw [mk_sum, lift_id, lift_id]
-    exact self_le_add_left _ _
-  have hρ₀inf : aleph0 ≤ #α + ρ := hρinf.trans (self_le_add_left _ _)
-  have hρ₀μ : #α + ρ < μ := add_lt_of_lt hμinf hαμ hρ
-  have hρ₁inf : aleph0 ≤ (#α + ρ) ⊔ ls K := hρ₀inf.trans le_sup_left
-  have hρ₁μ : (#α + ρ) ⊔ ls K < μ := max_lt hρ₀μ hℓ
-  have hj₀ : #(α ⊕ β) ≤ #α + ρ := by
-    rw [mk_sum, lift_id, lift_id]
-    exact add_le_add le_rfl hβ
-  have hJμ : ∀ {κ : Cardinal.{u}}, D.t κ ≤ μ → D.t κ ≤ Model.card (E.obj P.J) := fun hκ =>
-    (hκ.trans hIc.ge).trans (mk_le_of_injective (E.map P.f).injective)
-  have hBc₀ : D.t (#α + ρ) ≤ Model.card B := (ht _ hρ₀inf hρ₀μ).trans hcard.ge
-  have h1 := D.same_relevel hj₀ hρ₀inf hρinf le_sup_left
-    ((self_le_add_left ρ #α).trans le_sup_left) le_sup_right hB
-    (orderPresentation_obj_mem E P.J) hBc₀ (hJμ (ht _ hρ₀inf hρ₀μ))
-    ((ht _ hρ₁inf hρ₁μ).trans hcard.ge) (hJμ (ht _ hρ₁inf hρ₁μ)) hBc hJc _ _
-    (h _ hρ₀inf hρ₀μ p hj₀ hBc₀ (hJμ (ht _ hρ₀inf hρ₀μ))) hj (Sum.map ι id)
-  have e1 : (fun c => Sum.elim d (fun b => incl (p b)) (Sum.map ι id c)) =
-      Sum.elim (fun a => d (ι a)) (fun b => incl (p b)) := by
-    funext c
-    rcases c with a | b <;> rfl
-  have e2 : (fun c => E.realize (P.joint (fun b => supportTermOf E (p b)) (Sum.map ι id c))) =
-      fun c => E.realize ((P.reindex ι).joint (fun b => supportTermOf E (p b)) c) := by
-    funext c
-    rcases c with a | b <;> rfl
-  rw [e1, e2] at h1
-  exact h1
 
 /-- **Lemma 4.10** (Unique lifts of bounded diagrams), in terms of a tuple `z` of `E(J)`.
 The bounded diagrams `D(d, p; B)` of `d` with the parameter tuples `p` of `A = E(I)` (at the
