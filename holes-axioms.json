@@ -2141,7 +2141,6 @@
   ],
   "infra_12_3_sep_transfer": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -8139,7 +8138,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T12:56:55Z",
+ "generated": "2026-12-15T12:58:23Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",

@@ -31,7 +31,12 @@ theorem infra_12_3_sep_transfer (K : AbstractElementaryClass.{u}) (SD : StableDi
     (hdiff : ¬ SD.same hγ h0 h1 c0 c1 x0 x1) :
     ∃ cN : SD.t σ ≤ Model.card N,
       ¬ SD.same hγ hN hN cN cN (fun k => g0 (x0 k)) (fun k => g1 (x1 k)) := by
-  sorry
+  have cN : SD.t σ ≤ Model.card N := c0.trans (Cardinal.mk_le_of_injective g0.injective)
+  refine ⟨cN, fun hsame => hdiff ?_⟩
+  have a0 := SD.of_strong hγ h0 hN c0 cN x0 _ g0 hσ hg0 (fun k => rfl)
+  have a1 := SD.of_strong hγ h1 hN c1 cN x1 _ g1 hσ hg1 (fun k => rfl)
+  exact SD.trans hγ h0 hN h1 c0 cN c1 _ _ _ (SD.trans hγ h0 hN hN c0 cN cN _ _ _ a0 hsame)
+    (SD.symm hγ h1 hN c1 cN _ _ a1)
 
 end
 end AEC
