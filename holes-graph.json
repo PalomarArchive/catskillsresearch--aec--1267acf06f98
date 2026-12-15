@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-15T16:19:15Z",
+ "updated": "2026-12-15T16:32:54Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 3,
+ "sorryCount": 17,
  "doneCount": 1949,
  "counts": {
-  "open": 1,
-  "blocked": 2,
-  "provisional": 36,
+  "open": 9,
+  "blocked": 8,
+  "provisional": 37,
   "done": 1949,
   "idk": 0
  },
@@ -18,9 +18,9 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 1,
-  "blocked": 2,
-  "provisional": 27,
+  "open": 9,
+  "blocked": 8,
+  "provisional": 28,
   "done": 1753,
   "idk": 0
  },
@@ -43,19 +43,55 @@
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed.",
   "Open tasks require a manually reviewed startStep and satisfied hard predecessors; difficulty scores only help choose among open tasks."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_12_5_raw",
+   "from": "open",
+   "to": "provisional"
+  },
+  {
+   "id": "infra_12_5_bound",
+   "from": "open",
+   "to": "blocked"
+  },
+  {
+   "id": "infra_12_5_freeze_card",
+   "from": "open",
+   "to": "blocked"
+  },
+  {
+   "id": "infra_12_5_query_in",
+   "from": "open",
+   "to": "blocked"
+  },
+  {
+   "id": "infra_12_5_reduce",
+   "from": "open",
+   "to": "blocked"
+  },
+  {
+   "id": "infra_12_5_slot",
+   "from": "open",
+   "to": "blocked"
+  },
+  {
+   "id": "infra_12_5_small",
+   "from": "open",
+   "to": "blocked"
+  }
+ ],
  "difficultyCounts": {
   "open": {
-   "T1": 0,
-   "T2": 0,
-   "T3": 0,
-   "T4": 1,
+   "T1": 2,
+   "T2": 5,
+   "T3": 2,
+   "T4": 0,
    "T5": 0
   },
   "blocked": {
    "T1": 0,
-   "T2": 0,
-   "T3": 0,
+   "T2": 1,
+   "T3": 5,
    "T4": 2,
    "T5": 0
   },
@@ -20363,24 +20399,465 @@
    "column": 62
   },
   {
+   "id": "infra_12_5_bound",
+   "label": "Lemma 12.5 (Testing on rationally tiled parameter orders): the uniform bound: supremum over frozen records of size at most ζ and over the descriptors (m, 𝒜), increased to dominate |E| and ℵ₀, monotone in ζ",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_5_bound.lean",
+   "detail": "TRANSITIVE-BLOCKED on infra_12_5_small. aec.tex 4748 \"Bound this cardinal over the set of witnesses and then over the set of frozen records. ... Increase the bound to dominate the input cardinals and take monotone majorants in σ and τ. This defines the required g_A independently of the level. Taking the same supremum over a fixed set of bounded descriptors proves the last uniformity assertion.\"",
+   "path": "main",
+   "status": "blocked",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 12.5 (Testing on rationally tiled parameter orders): the uniform bound: supremum over frozen records of size at most ζ and over the descriptors (m, 𝒜), increased to dominate |E| and ℵ₀, monotone in ζ",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_12_5_small"
+   ],
+   "blockers": [
+    "infra_12_5_small"
+   ],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Supremum of the per-record bounds over a small index (ζ' ≤ ζ, records, descriptors), max with |E| and ℵ₀ (aec.tex 4748).",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+   },
+   "column": 3
+  },
+  {
+   "id": "infra_12_5_cat",
+   "label": "Lemma 12.5 (Testing on rationally tiled parameter orders): categoricity in unboundedly many cardinals, from the thresholds of the stabilized K-diagrams (needed to compare diagrams at different query sizes)",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_5_cat.lean",
+   "detail": "aec.tex 4746 \"Diagrams on any particular set-sized query can be evaluated in a sufficiently large eligible padded presentation, as in Proposition 4.8.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 12.5 (Testing on rationally tiled parameter orders): categoricity in unboundedly many cardinals, from the thresholds of the stabilized K-diagrams (needed to compare diagrams at different query sizes)",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Categoricity at D.t (max κ ℵ₀) ≥ κ from StableDiagram.categoricity/above.",
+    "score": 15,
+    "tier": "T1",
+    "tierName": "trivial"
+   },
+   "column": 2
+  },
+  {
+   "id": "infra_12_5_col_mono",
+   "label": "Lemma 12.5 (Testing on rationally tiled parameter orders): the tile colour (0 on J₀, i + 1 on tile i) is monotone on J = J₀ + Σ_{i<m} (H_i × ℚ)",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_5_col_mono.lean",
+   "detail": "aec.tex 4726 \"J = J₀ + Σ_{i<m} (H_i × Q), with lexicographic order on each product.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 12.5 (Testing on rationally tiled parameter orders): the tile colour (0 on J₀, i + 1 on tile i) is monotone on J = J₀ + Σ_{i<m} (H_i × ℚ)",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Case analysis on the Lex sum/sigma order (aec.tex 4726).",
+    "score": 20,
+    "tier": "T1",
+    "tierName": "trivial"
+   },
+   "column": 3
+  },
+  {
+   "id": "infra_12_5_embed",
+   "label": "Lemma 12.5 (Testing on rationally tiled parameter orders): coordinatewise domination of valid vectors gives a colour-preserving order embedding of the configurations fixing the frozen data: embed the shorter ordinal interval into the longer one and the identity on each rational fibre",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_5_embed.lean",
+   "detail": "aec.tex 4744 \"If two valid vectors satisfy α_{i,u} ≤ β_{i,u} at every coordinate, embed the shorter ordinal interval into the longer one at each coordinate, and send each full rational fiber by the identity on its rational coordinate. Together with the identity on F, these maps give an order embedding of the two configurations, fixing the candidate supports and the old frozen data. Every old position stays in its tile\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 12.5 (Testing on rationally tiled parameter orders): coordinatewise domination of valid vectors gives a colour-preserving order embedding of the configurations fixing the frozen data: embed the shorter ordinal interval into the longer one and the identity on each rational fibre",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Copy CLayout.exists_embedding with ψ := ordinal embedding ×ₗ id on ℚ (aec.tex 4744).",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_12_5_exc_card",
+   "label": "Lemma 12.5 (Testing on rationally tiled parameter orders): at most |S| old fibres are exceptional: each position of S hits or splits at most one old fibre",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_5_exc_card.lean",
+   "detail": "aec.tex 4738 \"Each position of T hits or splits at most one old fiber: two distinct fibers are disjoint convex suborders. Hence at most ζ fibers are exceptional.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 12.5 (Testing on rationally tiled parameter orders): at most |S| old fibres are exceptional: each position of S hits or splits at most one old fibre",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Injection exceptional fibre -> chosen witness position of S; two fibres sharing a witness contradict the lexicographic order of fibres (aec.tex 4738).",
+    "score": 30,
+    "tier": "T2",
+    "tierName": "easy"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_12_5_exc_cut",
+   "label": "Lemma 12.5 (Testing on rationally tiled parameter orders): a nonexceptional old fibre lies wholly in one strict cut of F: every position of F lies below all or above all of its positions",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_5_exc_cut.lean",
+   "detail": "aec.tex 4742 \"Every nonexceptional old fiber lies wholly in one strict cut of F: it contains no point of F, no candidate support splits it, and distinct exceptional fibers are convex and disjoint from it.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 12.5 (Testing on rationally tiled parameter orders): a nonexceptional old fibre lies wholly in one strict cut of F: every position of F lies below all or above all of its positions",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Case on the frozen position: S (non-exceptionality), J₀ (below every tile), another exceptional fibre (lexicographic order of fibres) (aec.tex 4742).",
+    "score": 45,
+    "tier": "T3",
+    "tierName": "medium"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_12_5_freeze",
+   "label": "Lemma 12.5 (Testing on rationally tiled parameter orders): the frozen record: a set-sized copy (on a fixed set of size ζ) of an ordered set X ⊇ supports with its old positions, their colours and both candidate lists",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_5_freeze.lean",
+   "detail": "aec.tex 4740 \"Also freeze the following record: which positions of F are old, the tile label and rational coordinate of each old position in an exceptional fiber, the exceptional-fiber grouping, the labels and supporting lists of both candidates and c, and all order comparisons and equalities among these positions. ... Up to renaming the other positions on a set of size at most ζ, these records form a set.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 12.5 (Testing on rationally tiled parameter orders): the frozen record: a set-sized copy (on a fixed set of size ζ) of an ordered set X ⊇ supports with its old positions, their colours and both candidate lists",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Adapt exists_frozenData (Section4/PlacedTesting) with T := X and colours of base positions (aec.tex 4740).",
+    "score": 40,
+    "tier": "T2",
+    "tierName": "easy"
+   },
+   "column": 2
+  },
+  {
+   "id": "infra_12_5_freeze_card",
+   "label": "Lemma 12.5 (Testing on rationally tiled parameter orders): the frozen set F (S, all of J₀, every rational position of every exceptional fibre) has cardinality at most max(|S|, |J₀|, ℵ₀)",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_5_freeze_card.lean",
+   "detail": "TRANSITIVE-BLOCKED on infra_12_5_exc_card. aec.tex 4740 \"Freeze the entire initial order J₀, every rational position of every exceptional fiber, and all positions of T. The resulting ordered set F has cardinality at most ζ, since every fiber is countable.\"",
+   "path": "main",
+   "status": "blocked",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 12.5 (Testing on rationally tiled parameter orders): the frozen set F (S, all of J₀, every rational position of every exceptional fibre) has cardinality at most max(|S|, |J₀|, ℵ₀)",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_12_5_exc_card"
+   ],
+   "blockers": [
+    "infra_12_5_exc_card"
+   ],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Cardinal arithmetic: |S| + |J₀| + ℵ₀·#exceptional fibres, with infra_12_5_exc_card (aec.tex 4740).",
+    "score": 40,
+    "tier": "T2",
+    "tierName": "easy"
+   },
+   "column": 2
+  },
+  {
+   "id": "infra_12_5_frozen_iff",
+   "label": "Lemma 12.5 (Testing on rationally tiled parameter orders): an old position lies in F exactly when it lies in J₀ or in an exceptional fibre (a fibre containing a position of S is exceptional)",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_5_frozen_iff.lean",
+   "detail": "aec.tex 4738 \"Call an old fiber exceptional if it contains a position of T\"; 4740 \"Freeze the entire initial order J₀, every rational position of every exceptional fiber, and all positions of T.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 12.5 (Testing on rationally tiled parameter orders): an old position lies in F exactly when it lies in J₀ or in an exceptional fibre (a fibre containing a position of S is exceptional)",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Unfold frozenSet; a fibre position in S witnesses Exc with q' = q + 1 (aec.tex 4738, 4740).",
+    "score": 25,
+    "tier": "T2",
+    "tierName": "easy"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_12_5_query_in",
+   "label": "Lemma 12.5 (Testing on rationally tiled parameter orders): the hypothesis of Lemma 12.5 (agreement on every parameter query from B of size at most γ, with c fixed) gives agreement of the two placements on every set of at most γ designated terms, at every query size (diagram levels compared by categoricity)",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_5_query_in.lean",
+   "detail": "TRANSITIVE-BLOCKED on infra_12_5_cat. aec.tex 4730 \"Two placements of tuples of length at most σ in arbitrary order enlargements of J have the same comparison over B together with the fixed tuple c if they agree on every parameter query from B of size at most g_A(σ, τ), with c retained as fixed data.\"",
+   "path": "main",
+   "status": "blocked",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 12.5 (Testing on rationally tiled parameter orders): the hypothesis of Lemma 12.5 (agreement on every parameter query from B of size at most γ, with c fixed) gives agreement of the two placements on every set of at most γ designated terms, at every query size (diagram levels compared by categoricity)",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_12_5_cat"
+   ],
+   "blockers": [
+    "infra_12_5_cat"
+   ],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Restrict each designated term to its part (pullback along the subtype), apply the hypothesis with ι := Y, relevel and reindex (aec.tex 4730).",
+    "score": 55,
+    "tier": "T3",
+    "tierName": "medium"
+   },
+   "column": 3
+  },
+  {
+   "id": "infra_12_5_query_out",
+   "label": "Lemma 12.5 (Testing on rationally tiled parameter orders): agreement of the two placements on all designated terms is the conclusion of Lemma 12.5: the same comparison over B together with c, for queries of any size",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_5_query_out.lean",
+   "detail": "aec.tex 4730 \"Two placements ... have the same comparison over B together with the fixed tuple c\"; 4728 \"Let B be the union of the designated term sets E(J_A)\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 12.5 (Testing on rationally tiled parameter orders): agreement of the two placements on all designated terms is the conclusion of Lemma 12.5: the same comparison over B together with c, for queries of any size",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Part terms along the subtype are designated; AgreeOnTerms at level σ+τ+κ (aec.tex 4730).",
+    "score": 35,
+    "tier": "T2",
+    "tierName": "easy"
+   },
+   "column": 3
+  },
+  {
    "id": "infra_12_5_raw",
    "label": "Lem 12.5 testing bound",
    "section": 12,
    "file": "AEC/Section12/infra_12_5_raw.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "A testing bound in the maximum of the two lengths makes agreement on small queries yield every bounded query.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). A testing bound in the maximum of the two lengths makes agreement on small queries yield every bounded query.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lem 12.5 testing bound",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_12_5_bound",
+    "infra_12_5_cat",
+    "infra_12_5_col_mono",
+    "infra_12_5_query_in",
+    "infra_12_5_query_out",
+    "infra_12_5_reduce"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_12_5_bound",
+    "infra_12_5_cat",
+    "infra_12_5_col_mono",
+    "infra_12_5_query_in",
+    "infra_12_5_query_out",
+    "infra_12_5_reduce"
+   ],
    "idk": false,
    "axioms": [
     "propext",
@@ -20402,6 +20879,52 @@
    },
    "column": 1,
    "startStep": "Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound."
+  },
+  {
+   "id": "infra_12_5_reduce",
+   "label": "Lemma 12.5 (Testing on rationally tiled parameter orders): reduction of two candidates over the tiled order to a frozen record of size ζ and a valid configuration of the tiled form (base positions, colours, slots v × ℚ)",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_5_reduce.lean",
+   "detail": "TRANSITIVE-BLOCKED on infra_12_5_freeze, infra_12_5_freeze_card, infra_12_5_slot. aec.tex 4734 \"Let T be the union of the supporting positions of the two candidates and the chosen old supports of c. Put ζ = max σ, τ, |J₀|, |E|, ℵ₀.\"; 4744 \"The vector and frozen record determine the parameter order and both candidate support patterns up to the specified order identifications.\"",
+   "path": "main",
+   "status": "blocked",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 12.5 (Testing on rationally tiled parameter orders): reduction of two candidates over the tiled order to a frozen record of size ζ and a valid configuration of the tiled form (base positions, colours, slots v × ℚ)",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_12_5_freeze",
+    "infra_12_5_freeze_card",
+    "infra_12_5_slot"
+   ],
+   "blockers": [
+    "infra_12_5_freeze",
+    "infra_12_5_freeze_card",
+    "infra_12_5_slot"
+   ],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "S := supports of both lists; X := frozenSet; freeze, freeze_card, slot; colour from tileCol (aec.tex 4734–4744).",
+    "score": 45,
+    "tier": "T3",
+    "tierName": "medium"
+   },
+   "column": 3
   },
   {
    "id": "infra_12_5_remaining",
@@ -20448,6 +20971,132 @@
    "idk": false
   },
   {
+   "id": "infra_12_5_slot",
+   "label": "Lemma 12.5 (Testing on rationally tiled parameter orders): for each strict cut u of F and colour, the nonfrozen old positions in u of that colour form (horizontal positions of nonexceptional fibres of the tile in u, a well-ordered set of ordinal length α_{i,u}) × ℚ",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_5_slot.lean",
+   "detail": "TRANSITIVE-BLOCKED on infra_12_5_exc_cut, infra_12_5_frozen_iff. aec.tex 4742 \"For each tile label i and strict cut u of F, record the ordinal length α_{i,u} of the horizontal positions of nonexceptional fibers of tile i lying in that cut. These positions form an interval of the well-order H_i.\"",
+   "path": "main",
+   "status": "blocked",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 12.5 (Testing on rationally tiled parameter orders): for each strict cut u of F and colour, the nonfrozen old positions in u of that colour form (horizontal positions of nonexceptional fibres of the tile in u, a well-ordered set of ordinal length α_{i,u}) × ℚ",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_12_5_exc_cut",
+    "infra_12_5_frozen_iff"
+   ],
+   "blockers": [
+    "infra_12_5_exc_cut",
+    "infra_12_5_frozen_iff"
+   ],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Order isomorphism of the slot with {h nonexceptional in the cut} ×ₗ ℚ, then the well-order's ordinal type (aec.tex 4742).",
+    "score": 60,
+    "tier": "T3",
+    "tierName": "medium"
+   },
+   "column": 2
+  },
+  {
+   "id": "infra_12_5_small",
+   "label": "Lemma 12.5 (Testing on rationally tiled parameter orders): for a fixed frozen record, an unequal comparison in any valid configuration differs on designated parameter terms supported on a set of positions of bounded cardinality",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_5_small.lean",
+   "detail": "TRANSITIVE-BLOCKED on infra_12_5_embed, infra_12_5_witness. aec.tex 4746 \"Coordinatewise domination between the two valid configurations gives the embedding just constructed, so the query witnessing inequality in the smaller configuration still witnesses inequality after that embedding.\"; 4748 \"An unequal comparison in any valid configuration therefore differs on a designated parameter query of at most that bounded cardinality, retaining c as fixed data.\"",
+   "path": "main",
+   "status": "blocked",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 12.5 (Testing on rationally tiled parameter orders): for a fixed frozen record, an unequal comparison in any valid configuration differs on designated parameter terms supported on a set of positions of bounded cardinality",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_12_5_embed",
+    "infra_12_5_witness"
+   ],
+   "blockers": [
+    "infra_12_5_embed",
+    "infra_12_5_witness"
+   ],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Copy exists_small_disagreement_of_cfrozen with RLayout slots (aec.tex 4746–4748).",
+    "score": 45,
+    "tier": "T3",
+    "tierName": "medium"
+   },
+   "column": 2
+  },
+  {
+   "id": "infra_12_5_witness",
+   "label": "Lemma 12.5 (Testing on rationally tiled parameter orders): Lemma 4.7 on the class of valid unequal vectors of a fixed frozen record: a set of witnesses, every valid unequal vector dominating one, with a common bound on their base orders",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_5_witness.lean",
+   "detail": "aec.tex 4746 \"Apply Lemma 4.7 to obtain a set of valid unequal vectors such that every valid unequal vector dominates one of them.\"; 4748 \"The old parameter orders in this set of witnesses have a common cardinal bound.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 12.5 (Testing on rationally tiled parameter orders): Lemma 4.7 on the class of valid unequal vectors of a fixed frozen record: a set of witnesses, every valid unequal vector dominating one, with a common bound on their base orders",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "type_u_witness_set as in exists_cFrozenBound (aec.tex 4746).",
+    "score": 25,
+    "tier": "T2",
+    "tierName": "easy"
+   },
+   "column": 1
+  },
+  {
    "id": "infra_12_6_above",
    "label": "Lem 12.6 above a threshold",
    "section": 12,
@@ -20489,7 +21138,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2,
+   "column": 4,
    "startStep": "First prove a μ-sized convex strip can avoid the old tuple supports, then state realization over the outside layout."
   },
   {
@@ -77241,6 +77890,86 @@
    "kind": "hard"
   },
   {
+   "from": "infra_12_5_bound",
+   "to": "infra_12_5_raw",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_5_cat",
+   "to": "infra_12_5_raw",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_5_cat",
+   "to": "infra_12_5_query_in",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_5_col_mono",
+   "to": "infra_12_5_raw",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_5_embed",
+   "to": "infra_12_5_small",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_5_exc_card",
+   "to": "infra_12_5_freeze_card",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_5_exc_cut",
+   "to": "infra_12_5_slot",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_5_freeze",
+   "to": "infra_12_5_reduce",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_5_freeze_card",
+   "to": "infra_12_5_reduce",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_5_frozen_iff",
+   "to": "infra_12_5_slot",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_5_query_in",
+   "to": "infra_12_5_raw",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_5_query_out",
+   "to": "infra_12_5_raw",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_5_reduce",
+   "to": "infra_12_5_raw",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_5_slot",
+   "to": "infra_12_5_reduce",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_5_small",
+   "to": "infra_12_5_bound",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_5_witness",
+   "to": "infra_12_5_small",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -77431,7 +78160,11 @@
   }
  ],
  "frontier": [
-  "infra_12_5_raw"
+  "infra_12_5_embed",
+  "infra_12_5_exc_card",
+  "infra_12_5_exc_cut",
+  "infra_12_5_frozen_iff",
+  "infra_12_5_witness"
  ],
- "columnCount": 2
+ "columnCount": 4
 }

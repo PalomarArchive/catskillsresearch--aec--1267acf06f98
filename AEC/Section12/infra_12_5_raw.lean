@@ -1,6 +1,12 @@
 module
 
 public import AEC.Section12.ResultsSupport
+public import AEC.Section12.infra_12_5_reduce
+public import AEC.Section12.infra_12_5_col_mono
+public import AEC.Section12.infra_12_5_bound
+public import AEC.Section12.infra_12_5_cat
+public import AEC.Section12.infra_12_5_query_in
+public import AEC.Section12.infra_12_5_query_out
 
 /-!
 - result: Lemma 12.5 (Testing on rationally tiled parameter orders)
@@ -22,49 +28,71 @@ open FirstOrder Cardinal
 
 theorem infra_12_5_raw (K : AbstractElementaryClass.{u}) (E : OrderPresentation K)
     (D : StableDiagram K) : Lemma125Conclusion K E D := by
-  /- Proof notes for a later attempt:
-     * Dec 11: the well-ordered (untiled) case is now proved: `exists_designatedTester`
-       (`AEC/Section4/DesignatedTesting.lean`) handles a base with a monotone colouring and parts
-       given by labels and colours, with the coloured frozen data `CFrozen`/`CLayout` and the
-       colour-preserving configuration embedding `CLayout.exists_embedding`. Lemma 12.5 needs, on
-       top of this, the rational fibres: freeze `J₀`, every exceptional fibre (one containing a
-       position of `T` or split by one) with its tile label and rational coordinates, and take the
-       lengths `α_{i,u}` of the horizontal positions of non-exceptional fibres of tile `i` in each
-       strict cut `u` of the frozen order as the ordinal vector; the embedding must be the identity
-       on every fibre. The retained tuple `c` is part of the tuples (`σ + τ`).
-     * Re-assessed (Dec 11): a massive project. It needs a new tagged frozen-layout
-       representation (rational fibers partitioned by the designated parts `J_A`) and a
-       designated-part version of the bad-vector argument; the existing `PlacedTester`/`Layout`
-       API cannot express it, and the statement was already corrected once
-       (`AEC.Audit.lemma_12_5_original_false`).
-     * The existing `PlacedTester` from Proposition 4.8 bounds tests by small
-       sets of positions when agreement is known for every term supported
-       there. Here the hypothesis only tests terms that each lie in one
-       designated part `J_A`.
-     * Replacing the designated parts by their union is not justified: a term
-       supported across different parts need not be an allowed parameter, so
-       the stronger `PlacedTester` premise is unavailable.
-     * `PlacedTester` is stated for arbitrary tests supported on a small
-       position set in one well-order; `Lemma125Conclusion` instead tests a
-       tagged union of term sets, and a query may combine different part tags.
-     * The missing step is a designated-part version of the frozen-data /
-       bad-vector argument. It must preserve each query's part tag under the
-       coordinatewise embeddings and bound small witnesses uniformly over the
-       fixed descriptors and the retained tuple `c`.
-     * The paper's reduction freezes `J₀`, the candidate and `c` supports, and
-       every exceptional rational fiber; the remaining data are ordinal
-       lengths indexed by tile label and strict cuts of the frozen order.
-       Formalizing the valid-vector class and its coordinatewise embeddings is
-       the core gap before applying the existing witness-set lemma.
-     * Lemma 4.7 can bound a definable class of ordinal vectors once that class
-       is built, but the current `Layout`/`PlacedTester` API has no representation
-       of rational fibers partitioned by designated `J_A` tags. The first
-       reusable step is a tagged frozen-layout type with embeddings that
-       preserve each tag and the retained tuple `c`.
-     * Keep the corrected `hquery` bound, which includes `ι`; the earlier
-       statement omitting it is refuted by `AEC.Audit.lemma_12_5_original_false`.
-  -/
-  sorry
+  -- Assembly (aec.tex 4734–4748): reduce the two candidates (with `c` retained) to a frozen
+  -- record and a valid tiled configuration (`infra_12_5_reduce`), bound a disagreement by the
+  -- uniform bound (`infra_12_5_bound`), and compare with the hypothesis (`infra_12_5_query_in`)
+  -- and the conclusion (`infra_12_5_query_out`).
+  classical
+  intro J₀ _ _
+  haveI : CategoricalUnbounded K := infra_12_5_cat K D
+  obtain ⟨G, hGm, hG0, hGl, hG⟩ := infra_12_5_bound E D
+  let ζ : Cardinal.{u} → Cardinal.{u} → Cardinal.{u} := fun σ τ => max (max (σ + τ) #J₀) aleph0
+  refine ⟨fun σ τ => G (ζ σ τ), fun σ τ σ' τ' h1 h2 =>
+      hGm (max_le_max (max_le_max (add_le_add h1 h2) le_rfl) le_rfl), Set.univ,
+      ⟨subset_rfl, fun κ => ⟨κ, le_rfl, trivial⟩, ⟨fun _ _ _ => trivial⟩⟩, ?_⟩
+  intro μ _ m 𝒜 H _ _ hJ Istar _ _ incl α β σ τ hσ hτ hσinf _ _ _ _ t s c hyp
+  refine fun κ ι q hquery _ => infra_12_5_query_out K E D 𝒜 incl σ τ hσ hτ hσinf t s c ?_ κ ι q hquery
+  by_contra hbad
+  have hζ : aleph0 ≤ ζ σ τ := le_max_right _ _
+  have hαζ : #(α ⊕ β) ≤ ζ σ τ := by
+    rw [mk_sum, lift_id, lift_id]
+    exact (add_le_add hσ hτ).trans ((le_max_left _ _).trans (le_max_left _ _))
+  have hJζ : #J₀ ≤ ζ σ τ := (le_max_right _ _).trans (le_max_left _ _)
+  obtain ⟨F, ιT, ε, hbase, hcol, hcomp, hz, hz'⟩ :=
+    infra_12_5_reduce (lab := E.lab) (arity := E.arity) hζ hαζ hJζ incl
+      (Sum.elim t (fun b => SupportTerm.along incl (c b)))
+      (Sum.elim s (fun b => SupportTerm.along incl (c b)))
+  have e1 : (fun a => SupportTerm.along ιT (F.F.z (ε a))) =
+      Sum.elim t (fun b => SupportTerm.along incl (c b)) := funext hz
+  have e2 : (fun a => SupportTerm.along ιT (F.F.z' (ε a))) =
+      Sum.elim s (fun b => SupportTerm.along incl (c b)) := funext hz'
+  have hQbad : ¬ ({ J := Istar, f := incl, z := fun a => SupportTerm.along ιT (F.F.z a) } :
+        Placement E.lab E.arity (TiledOrder J₀ H) ↥F.F.A).AgreeOnTerms E D
+      { J := Istar, f := incl, z := fun a => SupportTerm.along ιT (F.F.z' a) }
+      {y | Designated (TiledTesting.designFam 𝒜) TiledTesting.tileCol y} := by
+    intro hag
+    have h := hag.reindex ε
+    simp only [Placement.reindex, e1, e2] at h
+    exact hbad h
+  obtain ⟨X, hXc, hXbad⟩ := hG m 𝒜 (ζ σ τ) F TiledTesting.tileCol infra_12_5_col_mono incl ιT
+    hbase hcol hcomp hQbad
+  apply hXbad
+  have hYc : #{y : SupportTerm E.lab E.arity (TiledOrder J₀ H) |
+      Designated (TiledTesting.designFam 𝒜) TiledTesting.tileCol y ∧ termSupport y ⊆ X} ≤
+      G (ζ σ τ) := by
+    let f : ↥{y : SupportTerm E.lab E.arity (TiledOrder J₀ H) |
+        Designated (TiledTesting.designFam 𝒜) TiledTesting.tileCol y ∧ termSupport y ⊆ X} →
+        {y : SupportTerm E.lab E.arity (TiledOrder J₀ H) // termSupport y ⊆ X} :=
+      fun y => ⟨y.1, y.2.2⟩
+    have hf : Function.Injective f := fun a b h => by
+      have h1 : (f a).1 = (f b).1 := congrArg (fun x => x.1) h
+      exact Subtype.ext h1
+    exact (Cardinal.mk_le_of_injective hf).trans
+      ((mk_terms_le X).trans (max_le (max_le hXc (hGl _)) (hG0 _)))
+  have hY := infra_12_5_query_in K E D 𝒜 incl σ τ hσ hτ hσinf t s c (G (ζ σ τ)) hyp
+    {y | Designated (TiledTesting.designFam 𝒜) TiledTesting.tileCol y ∧ termSupport y ⊆ X}
+    (fun y hy => hy.1) hYc
+  have h := hY.reindex ε.symm
+  have e1' : (fun a => (Sum.elim t (fun b => SupportTerm.along incl (c b))) (ε.symm a)) =
+      fun a => SupportTerm.along ιT (F.F.z a) := by
+    funext a
+    rw [← hz, Equiv.apply_symm_apply]
+  have e2' : (fun a => (Sum.elim s (fun b => SupportTerm.along incl (c b))) (ε.symm a)) =
+      fun a => SupportTerm.along ιT (F.F.z' a) := by
+    funext a
+    rw [← hz', Equiv.apply_symm_apply]
+  simp only [Placement.reindex, e1', e2'] at h
+  exact h
 
 end
 end AEC

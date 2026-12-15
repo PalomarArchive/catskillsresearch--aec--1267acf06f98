@@ -2412,13 +2412,100 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_12_5_bound": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_12_5_cat": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_12_5_col_mono": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_12_5_embed": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_12_5_exc_card": [
+   "propext",
+   "sorryAx",
+   "Quot.sound"
+  ],
+  "infra_12_5_exc_cut": [
+   "propext",
+   "sorryAx",
+   "Quot.sound"
+  ],
+  "infra_12_5_freeze": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_12_5_freeze_card": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_12_5_frozen_iff": [
+   "propext",
+   "sorryAx",
+   "Quot.sound"
+  ],
+  "infra_12_5_query_in": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_12_5_query_out": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_12_5_raw": [
    "propext",
    "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_12_5_reduce": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_12_5_remaining": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_12_5_slot": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_12_5_small": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_12_5_witness": [
    "propext",
    "sorryAx",
    "Classical.choice",
@@ -8347,7 +8434,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T16:19:15Z",
+ "generated": "2026-12-15T16:32:37Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",
@@ -8829,8 +8916,23 @@
   "infra_12_3_up_tree": "theorem",
   "infra_12_3_vertex_card": "theorem",
   "infra_12_5_assemble": "theorem",
+  "infra_12_5_bound": "theorem",
+  "infra_12_5_cat": "theorem",
+  "infra_12_5_col_mono": "theorem",
+  "infra_12_5_embed": "theorem",
+  "infra_12_5_exc_card": "theorem",
+  "infra_12_5_exc_cut": "theorem",
+  "infra_12_5_freeze": "theorem",
+  "infra_12_5_freeze_card": "theorem",
+  "infra_12_5_frozen_iff": "theorem",
+  "infra_12_5_query_in": "theorem",
+  "infra_12_5_query_out": "theorem",
   "infra_12_5_raw": "theorem",
+  "infra_12_5_reduce": "theorem",
   "infra_12_5_remaining": "theorem",
+  "infra_12_5_slot": "theorem",
+  "infra_12_5_small": "theorem",
+  "infra_12_5_witness": "theorem",
   "infra_12_6_above": "theorem",
   "infra_12_6_assemble": "theorem",
   "infra_12_6_remaining": "theorem",

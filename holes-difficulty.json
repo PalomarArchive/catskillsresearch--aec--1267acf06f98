@@ -9887,5 +9887,185 @@
   "score": 45,
   "tier": "T3",
   "tierName": "medium"
+ },
+ "infra_12_5_exc_card": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Injection exceptional fibre -> chosen witness position of S; two fibres sharing a witness contradict the lexicographic order of fibres (aec.tex 4738).",
+  "score": 30,
+  "tier": "T2",
+  "tierName": "easy"
+ },
+ "infra_12_5_freeze_card": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Cardinal arithmetic: |S| + |J₀| + ℵ₀·#exceptional fibres, with infra_12_5_exc_card (aec.tex 4740).",
+  "score": 40,
+  "tier": "T2",
+  "tierName": "easy"
+ },
+ "infra_12_5_frozen_iff": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Unfold frozenSet; a fibre position in S witnesses Exc with q' = q + 1 (aec.tex 4738, 4740).",
+  "score": 25,
+  "tier": "T2",
+  "tierName": "easy"
+ },
+ "infra_12_5_exc_cut": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Case on the frozen position: S (non-exceptionality), J₀ (below every tile), another exceptional fibre (lexicographic order of fibres) (aec.tex 4742).",
+  "score": 45,
+  "tier": "T3",
+  "tierName": "medium"
+ },
+ "infra_12_5_slot": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Order isomorphism of the slot with {h nonexceptional in the cut} ×ₗ ℚ, then the well-order's ordinal type (aec.tex 4742).",
+  "score": 60,
+  "tier": "T3",
+  "tierName": "medium"
+ },
+ "infra_12_5_freeze": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Adapt exists_frozenData (Section4/PlacedTesting) with T := X and colours of base positions (aec.tex 4740).",
+  "score": 40,
+  "tier": "T2",
+  "tierName": "easy"
+ },
+ "infra_12_5_reduce": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "S := supports of both lists; X := frozenSet; freeze, freeze_card, slot; colour from tileCol (aec.tex 4734–4744).",
+  "score": 45,
+  "tier": "T3",
+  "tierName": "medium"
+ },
+ "infra_12_5_col_mono": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Case analysis on the Lex sum/sigma order (aec.tex 4726).",
+  "score": 20,
+  "tier": "T1",
+  "tierName": "trivial"
+ },
+ "infra_12_5_embed": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Copy CLayout.exists_embedding with ψ := ordinal embedding ×ₗ id on ℚ (aec.tex 4744).",
+  "score": 50,
+  "tier": "T3",
+  "tierName": "medium"
+ },
+ "infra_12_5_witness": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "type_u_witness_set as in exists_cFrozenBound (aec.tex 4746).",
+  "score": 25,
+  "tier": "T2",
+  "tierName": "easy"
+ },
+ "infra_12_5_small": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Copy exists_small_disagreement_of_cfrozen with RLayout slots (aec.tex 4746–4748).",
+  "score": 45,
+  "tier": "T3",
+  "tierName": "medium"
+ },
+ "infra_12_5_bound": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Supremum of the per-record bounds over a small index (ζ' ≤ ζ, records, descriptors), max with |E| and ℵ₀ (aec.tex 4748).",
+  "score": 50,
+  "tier": "T3",
+  "tierName": "medium"
+ },
+ "infra_12_5_cat": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Categoricity at D.t (max κ ℵ₀) ≥ κ from StableDiagram.categoricity/above.",
+  "score": 15,
+  "tier": "T1",
+  "tierName": "trivial"
+ },
+ "infra_12_5_query_in": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Restrict each designated term to its part (pullback along the subtype), apply the hypothesis with ι := Y, relevel and reindex (aec.tex 4730).",
+  "score": 55,
+  "tier": "T3",
+  "tierName": "medium"
+ },
+ "infra_12_5_query_out": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Part terms along the subtype are designated; AgreeOnTerms at level σ+τ+κ (aec.tex 4730).",
+  "score": 35,
+  "tier": "T2",
+  "tierName": "easy"
  }
 }
