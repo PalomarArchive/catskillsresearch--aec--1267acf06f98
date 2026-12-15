@@ -2501,7 +2501,6 @@
   ],
   "infra_12_5_witness": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -8428,7 +8427,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T16:50:04Z",
+ "generated": "2026-12-15T16:51:27Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",

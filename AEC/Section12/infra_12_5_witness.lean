@@ -27,7 +27,11 @@ theorem infra_12_5_witness {K : AbstractElementaryClass.{u}} (E : OrderPresentat
     ∃ b : Cardinal.{u}, ∀ w, rBadVector E D 𝒜 F w →
       ∃ v, (∀ c, v c ≤ w c) ∧ ∃ W : RLayout F v,
         ¬ W.plc.AgreeOnTerms E D W.plc' {t | Designated 𝒜 W.κ t} ∧ #W.I ≤ b := by
-  sorry
+  obtain ⟨ι, v, hv, hdom⟩ := type_u_witness_set (rBadVector E D 𝒜 F)
+  choose W hW using hv
+  refine ⟨⨆ i, #(W i).I, fun w hw => ?_⟩
+  obtain ⟨i, hi⟩ := hdom w hw
+  exact ⟨v i, hi, W i, hW i, le_ciSup (f := fun i => #(W i).I) Cardinal.bddAbove_of_small i⟩
 
 end
 end AEC

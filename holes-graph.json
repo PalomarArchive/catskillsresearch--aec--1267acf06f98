@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T16:50:04Z",
+ "updated": "2026-12-15T16:51:28Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 8,
- "doneCount": 1958,
+ "sorryCount": 7,
+ "doneCount": 1959,
  "counts": {
   "open": 3,
-  "blocked": 5,
+  "blocked": 4,
   "provisional": 37,
-  "done": 1958,
+  "done": 1959,
   "idk": 0
  },
  "goalCounts": {
@@ -19,9 +19,9 @@
  },
  "subgoalCounts": {
   "open": 3,
-  "blocked": 5,
+  "blocked": 4,
   "provisional": 28,
-  "done": 1762,
+  "done": 1763,
   "idk": 0
  },
  "legend": {
@@ -45,7 +45,12 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_5_embed",
+   "id": "infra_12_5_small",
+   "from": "blocked",
+   "to": "open"
+  },
+  {
+   "id": "infra_12_5_witness",
    "from": "open",
    "to": "done"
   }
@@ -53,15 +58,15 @@
  "difficultyCounts": {
   "open": {
    "T1": 1,
-   "T2": 2,
-   "T3": 0,
+   "T2": 1,
+   "T3": 1,
    "T4": 0,
    "T5": 0
   },
   "blocked": {
    "T1": 0,
    "T2": 0,
-   "T3": 3,
+   "T3": 2,
    "T4": 2,
    "T5": 0
   },
@@ -20408,7 +20413,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 3
+   "column": 2
   },
   {
    "id": "infra_12_5_cat",
@@ -20446,7 +20451,7 @@
     "tier": "T1",
     "tierName": "trivial"
    },
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_12_5_col_mono",
@@ -20749,7 +20754,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 3
+   "column": 2
   },
   {
    "id": "infra_12_5_query_out",
@@ -20787,7 +20792,7 @@
     "tier": "T2",
     "tierName": "easy"
    },
-   "column": 3
+   "column": 2
   },
   {
    "id": "infra_12_5_raw",
@@ -20974,7 +20979,7 @@
    "file": "AEC/Section12/infra_12_5_small.lean",
    "detail": "aec.tex 4746 \"Coordinatewise domination between the two valid configurations gives the embedding just constructed, so the query witnessing inequality in the smaller configuration still witnesses inequality after that embedding.\"; 4748 \"An unequal comparison in any valid configuration therefore differs on a designated parameter query of at most that bounded cardinality, retaining c as fixed data.\"",
    "path": "main",
-   "status": "blocked",
+   "status": "open",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 12.5 (Testing on rationally tiled parameter orders): for a fixed frozen record, an unequal comparison in any valid configuration differs on designated parameter terms supported on a set of positions of bounded cardinality",
@@ -20993,9 +20998,7 @@
     "infra_12_5_embed",
     "infra_12_5_witness"
    ],
-   "blockers": [
-    "infra_12_5_witness"
-   ],
+   "blockers": [],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -21008,7 +21011,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_12_5_witness",
@@ -21017,17 +21020,16 @@
    "file": "AEC/Section12/infra_12_5_witness.lean",
    "detail": "aec.tex 4746 \"Apply Lemma 4.7 to obtain a set of valid unequal vectors such that every valid unequal vector dominates one of them.\"; 4748 \"The old parameter orders in this set of witnesses have a common cardinal bound.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 12.5 (Testing on rationally tiled parameter orders): Lemma 4.7 on the class of valid unequal vectors of a fixed frozen record: a set of witnesses, every valid unequal vector dominating one, with a common bound on their base orders",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -21090,7 +21092,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 4,
+   "column": 3,
    "startStep": "First prove a μ-sized convex strip can avoid the old tuple supports, then state realization over the outside layout."
   },
   {
@@ -78112,7 +78114,8 @@
   }
  ],
  "frontier": [
-  "infra_12_5_witness"
+  "infra_12_5_cat",
+  "infra_12_5_small"
  ],
- "columnCount": 4
+ "columnCount": 3
 }

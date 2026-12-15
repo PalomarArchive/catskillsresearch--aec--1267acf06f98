@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-15T16:50:04Z\
-**`sorry` tokens in `AEC/`:** 8 · 3 open · 5 blocked · 0 idk · 1958 done + 37 provisional · 2003 nodes.
+**Updated:** 2026-12-15T16:51:28Z\
+**`sorry` tokens in `AEC/`:** 7 · 3 open · 4 blocked · 0 idk · 1959 done + 37 provisional · 2003 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_12_5_embed` | open | done |
+| `infra_12_5_small` | blocked | open |
+| `infra_12_5_witness` | open | done |
 
 ## Open now
 
@@ -26,7 +27,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 |---|---|---|---|---|---|
 | `infra_12_5_cat` | infra | Lemma 12.5 (Testing on rationally tiled parameter orders): categoricity in unboundedly many cardinals, from the thresholds of the stabilized K-diagrams (needed to compare diagrams at different query sizes) | `AEC/Section12/infra_12_5_cat.lean` |  |  |
 | `infra_12_5_query_out` | infra | Lemma 12.5 (Testing on rationally tiled parameter orders): agreement of the two placements on all designated terms is the conclusion of Lemma 12.5: the same comparison over B together with c, for queries of any size | `AEC/Section12/infra_12_5_query_out.lean` |  |  |
-| `infra_12_5_witness` | infra | Lemma 12.5 (Testing on rationally tiled parameter orders): Lemma 4.7 on the class of valid unequal vectors of a fixed frozen record: a set of witnesses, every valid unequal vector dominating one, with a common bound on their base orders | `AEC/Section12/infra_12_5_witness.lean` |  |  |
+| `infra_12_5_small` | infra | Lemma 12.5 (Testing on rationally tiled parameter orders): for a fixed frozen record, an unequal comparison in any valid configuration differs on designated parameter terms supported on a set of positions of bounded cardinality | `AEC/Section12/infra_12_5_small.lean` |  |  |
 
 ## Blocked (IDK)
 
@@ -2253,8 +2254,8 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_12_5_reduce` | infra | Lemma 12.5 (Testing on rationally tiled parameter orders): reduction of two candidates over the tiled order to a frozen record of size ζ and a valid configuration of the tiled form (base positions, colours, slots v × ℚ) |  |
 | provisional | `infra_12_5_remaining` | infra | infra_12_5_remaining: remaining hole upstream of infra_12_5_assemble | `infra_12_5_raw` |
 | done | `infra_12_5_slot` | infra | Lemma 12.5 (Testing on rationally tiled parameter orders): for each strict cut u of F and colour, the nonfrozen old positions in u of that colour form (horizontal positions of nonexceptional fibres of the tile in u, a well-ordered set of ordinal length α_{i,u}) × ℚ |  |
-| blocked | `infra_12_5_small` | infra | Lemma 12.5 (Testing on rationally tiled parameter orders): for a fixed frozen record, an unequal comparison in any valid configuration differs on designated parameter terms supported on a set of positions of bounded cardinality | `infra_12_5_witness` |
-| open | `infra_12_5_witness` | infra | Lemma 12.5 (Testing on rationally tiled parameter orders): Lemma 4.7 on the class of valid unequal vectors of a fixed frozen record: a set of witnesses, every valid unequal vector dominating one, with a common bound on their base orders |  |
+| open | `infra_12_5_small` | infra | Lemma 12.5 (Testing on rationally tiled parameter orders): for a fixed frozen record, an unequal comparison in any valid configuration differs on designated parameter terms supported on a set of positions of bounded cardinality |  |
+| done | `infra_12_5_witness` | infra | Lemma 12.5 (Testing on rationally tiled parameter orders): Lemma 4.7 on the class of valid unequal vectors of a fixed frozen record: a set of witnesses, every valid unequal vector dominating one, with a common bound on their base orders |  |
 | blocked | `infra_12_6_above` | infra | Lem 12.6 above a threshold | `lemma_12_5` |
 | provisional | `infra_12_6_assemble` | infra | lemma_12_6 assemble | `infra_12_6_remaining`, `lemma_12_5` |
 | provisional | `infra_12_6_remaining` | infra | infra_12_6_remaining: remaining hole upstream of infra_12_6_assemble | `infra_12_6_above` |
