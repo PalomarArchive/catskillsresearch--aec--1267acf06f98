@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-15T04:19:26Z\
-**`sorry` tokens in `AEC/`:** 13 · 7 open · 13 blocked · 0 idk · 1788 done + 45 provisional · 1853 nodes.
+**Updated:** 2026-12-15T04:20:11Z\
+**`sorry` tokens in `AEC/`:** 12 · 7 open · 12 blocked · 0 idk · 1789 done + 45 provisional · 1853 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,13 +16,16 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-_None._
+| Id | Was | Now |
+|---|---|---|
+| `infra_11_10_tb_branch` | blocked | open |
+| `infra_11_10_tb_limit` | open | done |
 
 ## Open now
 
 | Node | Kind | Label | File | Start here | Blocked by |
 |---|---|---|---|---|---|
-| `infra_11_10_tb_limit` | infra | Claim 11.10: limit step of a branch | `AEC/Section11/infra_11_10_tb_limit.lean` | infra_11_5_union_system, Gb.realize, as in infra_11_12_bd_limit. |  |
+| `infra_11_10_tb_branch` | infra | Claim 11.10: the whole branch | `AEC/Section11/infra_11_10_tb_branch.lean` | Coherent-chain recursion (cf. infra_78_coherent_chain_engine) over WithTop J. |  |
 | `infra_11_11_free_lift` | infra | Claim 11.11 free lift | `AEC/Section11/infra_11_11_free_lift.lean` | Translate failure of freshness into a rank bound and isolate the contradiction with the fresh singleton. |  |
 | `infra_11_12_fb_product` | infra | 11.12 some a_n and d have product over X (G_L) | `AEC/Section11/infra_11_12_fb_product.lean` | Extract the witnessing chain and isolate a stage where a_n and d have the required product over X. |  |
 | `infra_11_12_fh_image` | infra | 11.12 the image U is a G_L subextension | `AEC/Section11/infra_11_12_fh_image.lean` | Decide how the re-pieced object U is obtained: GLSchemeBase.realize does not fix the face vertex bijection, so either strengthen realize (same SchemeFace, new pieces) or restate FiniteHullImage; then re-piece G Z along the Lemma 11.4 extension of the pieces of X (see proof notes). |  |
@@ -1966,7 +1969,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_10_separating` | infra | Claim 11.10 bounded testing |  |
 | done | `infra_11_10_strong_part` | infra | Claim 11.10: strong limits of an eligible subclass |  |
 | done | `infra_11_10_tb_base` | infra | Claim 11.10: root stage X |  |
-| blocked | `infra_11_10_tb_branch` | infra | Claim 11.10: the whole branch | `infra_11_10_tb_limit` |
+| open | `infra_11_10_tb_branch` | infra | Claim 11.10: the whole branch |  |
 | blocked | `infra_11_10_tb_build` | infra | Claim 11.10: tree of extensions and rich leaves | `infra_11_10_tb_branch` |
 | done | `infra_11_10_tb_common` | infra | Claim 11.10: common system U with reserved coordinates |  |
 | done | `infra_11_10_tb_exchange` | infra | Claim 11.10: exchange of chosen basis pieces |  |
@@ -1975,7 +1978,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_10_tb_le_trans` | infra | Claim 11.10: composition of arrows of stages |  |
 | done | `infra_11_10_tb_leaf_iso` | infra | Claim 11.10: leaf isomorphism W ≃ U |  |
 | done | `infra_11_10_tb_leaf_rich` | infra | Claim 11.10: the rich leaf |  |
-| open | `infra_11_10_tb_limit` | infra | Claim 11.10: limit step of a branch |  |
+| done | `infra_11_10_tb_limit` | infra | Claim 11.10: limit step of a branch |  |
 | done | `infra_11_10_tb_return_iso` | infra | Claim 11.10: return isomorphism V ≃ X fixing f |  |
 | done | `infra_11_10_tb_succ` | infra | Claim 11.10: successor step of a branch |  |
 | done | `infra_11_10_tb_transport` | infra | Claim 11.10: transport of a witness to a child of V |  |

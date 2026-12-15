@@ -1161,7 +1161,6 @@
   ],
   "infra_11_10_tb_limit": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7599,7 +7598,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T04:19:26Z",
+ "generated": "2026-12-15T04:20:11Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",
