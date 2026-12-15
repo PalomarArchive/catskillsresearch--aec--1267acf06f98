@@ -9635,5 +9635,101 @@
   "score": 25,
   "tier": "T2",
   "tierName": "moderate"
+ },
+ "infra_12_2_fw_datum": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Order construction: tiles and buffers H × ℚ with H a well-order of size µ, the top-only tile of type µ·µ, total size µ (aec.tex 4770).",
+  "score": 40,
+  "tier": "T2",
+  "tierName": "easy"
+ },
+ "infra_12_2_fw_present_transport": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Transport a tiled presentation along a vertexwise bijective pointed system map (aec.tex 4770).",
+  "score": 30,
+  "tier": "T2",
+  "tierName": "easy"
+ },
+ "infra_12_2_fw_present": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Present a pointed uniform system over any tiled datum: Proposition 11.6 plus Theorem 11.9(1) with the pointed root isomorphism (aec.tex 4770).",
+  "score": 60,
+  "tier": "T3",
+  "tierName": "moderate"
+ },
+ "infra_12_2_fw_strip": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "A convex substrip of size µ in the µ·µ top-only tile avoiding fewer than µ positions (aec.tex 4770, 4784).",
+  "score": 50,
+  "tier": "T3",
+  "tierName": "moderate"
+ },
+ "infra_12_2_fw_local": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Local possibility: realize one bounded transported request in the target top by bounded diagram homogeneity / saturation (aec.tex 4778–4780).",
+  "score": 90,
+  "tier": "T4",
+  "tierName": "hard"
+ },
+ "infra_12_2_fw_pad": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Lemma 6.4 padded clause at an OrderPresentation tiled order: placement through one bounded test size (aec.tex 4782); needs a bridge from the working-scheme form general_64_padded.",
+  "score": 150,
+  "tier": "T5",
+  "tierName": "major"
+ },
+ "infra_12_2_fw_ident": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Identification of placements at the Lemma 12.5 bound, amalgamating enlargements over J (aec.tex 4782).",
+  "score": 110,
+  "tier": "T4",
+  "tierName": "hard"
+ },
+ "infra_12_2_fw_realize": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Lemma 12.6 in the unoccupied strip, then transport of natural diagrams back to the target top to get (15) (aec.tex 4784).",
+  "score": 90,
+  "tier": "T4",
+  "tierName": "hard"
  }
 }

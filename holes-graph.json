@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-15T14:43:49Z",
+ "updated": "2026-12-15T14:54:33Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 4,
+ "sorryCount": 11,
  "doneCount": 1931,
  "counts": {
-  "open": 2,
-  "blocked": 2,
-  "provisional": 32,
+  "open": 8,
+  "blocked": 3,
+  "provisional": 33,
   "done": 1931,
   "idk": 0
  },
@@ -18,9 +18,9 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 2,
-  "blocked": 2,
-  "provisional": 23,
+  "open": 8,
+  "blocked": 3,
+  "provisional": 24,
   "done": 1735,
   "idk": 0
  },
@@ -43,19 +43,30 @@
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed.",
   "Open tasks require a manually reviewed startStep and satisfied hard predecessors; difficulty scores only help choose among open tasks."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_12_2_act_forward",
+   "from": "open",
+   "to": "provisional"
+  },
+  {
+   "id": "infra_12_2_fw_present",
+   "from": "open",
+   "to": "blocked"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 0,
-   "T3": 0,
-   "T4": 1,
+   "T2": 2,
+   "T3": 1,
+   "T4": 4,
    "T5": 1
   },
   "blocked": {
    "T1": 0,
    "T2": 0,
-   "T3": 0,
+   "T3": 1,
    "T4": 2,
    "T5": 0
   },
@@ -17049,15 +17060,15 @@
    "label": "Theorem 12.2 (Exact geometric boundary lifting): (e) forward step: a bounded match satisfying (15) extends to any requested bounded tuple of the source top, by a tuple of the actual target top (tiled presentations with a top-only tile, Lemma 6.4's padded clause at the Lemma 12.5 bound, realization by Lemma 12.6 in an unoccupied convex substrip)",
    "section": 12,
    "file": "AEC/Section12/infra_12_2_act_forward.lean",
-   "detail": "aec.tex 4778 \"For a forward step, enlarge a⁻ to a requested bounded tuple v⁻ in the source top. Prescribe its joint comparisons with B⁺ by transport along h, and prescribe the actual values a⁺ for the old coordinates.\"; 4784 \"Apply Lemma 12.6 to this substrip. It realizes the placed comparison by a tuple v⁺ inside the actual target, retaining a⁺ and satisfying (15) for the larger tuple. This completes the forward step.\"",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 4778 \"For a forward step, enlarge a⁻ to a requested bounded tuple v⁻ in the source top. Prescribe its joint comparisons with B⁺ by transport along h, and prescribe the actual values a⁺ for the old coordinates.\"; 4784 \"Apply Lemma 12.6 to this substrip. It realizes the placed comparison by a tuple v⁺ inside the actual target, retaining a⁺ and satisfying (15) for the larger tuple. This completes the forward step.\"",
    "path": "main",
-   "status": "open",
+   "status": "provisional",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 12.2 (Exact geometric boundary lifting): (e) forward step: a bounded match satisfying (15) extends to any requested bounded tuple of the source top, by a tuple of the actual target top (tiled presentations with a top-only tile, Lemma 6.4's padded clause at the Lemma 12.5 bound, realization by Lemma 12.6 in an unoccupied convex substrip)",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
@@ -17066,8 +17077,24 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "deps": [],
-   "blockers": [],
+   "deps": [
+    "infra_12_2_fw_datum",
+    "infra_12_2_fw_ident",
+    "infra_12_2_fw_local",
+    "infra_12_2_fw_pad",
+    "infra_12_2_fw_present",
+    "infra_12_2_fw_realize",
+    "infra_12_2_fw_strip"
+   ],
+   "blockers": [
+    "infra_12_2_fw_datum",
+    "infra_12_2_fw_ident",
+    "infra_12_2_fw_local",
+    "infra_12_2_fw_pad",
+    "infra_12_2_fw_present",
+    "infra_12_2_fw_realize",
+    "infra_12_2_fw_strip"
+   ],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -17239,6 +17266,314 @@
     "tierName": "medium"
    },
    "column": 58
+  },
+  {
+   "id": "infra_12_2_fw_datum",
+   "label": "Theorem 12.2 (Exact geometric boundary lifting): (f1) the tiled datum: over the initial order J₀ there are tiles and buffers H_i × ℚ with H_i a well-order of cardinality µ, dense of size µ, the top-only tile of order type µ·µ, and the whole order of cardinality µ",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_2_fw_datum.lean",
+   "detail": "aec.tex 4770 \"Choose each tile and buffer as H_i × Q, where H_i is a well-order of cardinality µ. In the top-only tile choose H_i of order type µ . µ; its µ consecutive intervals of order type µ give pairwise disjoint convex substrips of cardinality µ.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 12.2 (Exact geometric boundary lifting): (f1) the tiled datum: over the initial order J₀ there are tiles and buffers H_i × ℚ with H_i a well-order of cardinality µ, dense of size µ, the top-only tile of order type µ·µ, and the whole order of cardinality µ",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Order construction: tiles and buffers H × ℚ with H a well-order of size µ, the top-only tile of type µ·µ, total size µ (aec.tex 4770).",
+    "score": 40,
+    "tier": "T2",
+    "tierName": "easy"
+   },
+   "column": 2
+  },
+  {
+   "id": "infra_12_2_fw_ident",
+   "label": "Theorem 12.2 (Exact geometric boundary lifting): (f6) identification at the Lemma 12.5 bound: if placements exist at every bounded test size, one placement has the prescribed comparison on every bounded query (Lemma 12.5 with the old tuple as fixed data)",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_2_fw_ident.lean",
+   "detail": "aec.tex 4782 \"Choose the test size at least the bound from Lemma 12.5, including the old tuple as fixed data. Any two such outputs agree on that bound, so the lemma identifies their full placed comparisons. Fix one output. For any bounded query choose another output at a test size including that query; their equality proves that the fixed output also has the prescribed value there. Thus a bounded tuple v* has the required placed comparison on every bounded query, with the previous coordinate equalities included.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 12.2 (Exact geometric boundary lifting): (f6) identification at the Lemma 12.5 bound: if placements exist at every bounded test size, one placement has the prescribed comparison on every bounded query (Lemma 12.5 with the old tuple as fixed data)",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Identification of placements at the Lemma 12.5 bound, amalgamating enlargements over J (aec.tex 4782).",
+    "score": 110,
+    "tier": "T4",
+    "tierName": "hard"
+   },
+   "column": 2
+  },
+  {
+   "id": "infra_12_2_fw_local",
+   "label": "Theorem 12.2 (Exact geometric boundary lifting): (f4) local possibility: for a match satisfying (15), a bounded request v and one bounded boundary list, some tuple of the actual target top realizes the transported joint comparison over the list and the old tuple",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_2_fw_local.lean",
+   "detail": "aec.tex 4778–4780 \"Every bounded local request is possible in the target top. To see this, collect all its boundary parameters into one bounded list. The invariant matches that list jointly with a⁻. Bounded diagram homogeneity, or the equivalent saturation clause, then realizes the requested extension v⁻ over its target copy and the actual old tuple.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 12.2 (Exact geometric boundary lifting): (f4) local possibility: for a match satisfying (15), a bounded request v and one bounded boundary list, some tuple of the actual target top realizes the transported joint comparison over the list and the old tuple",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Local possibility: realize one bounded transported request in the target top by bounded diagram homogeneity / saturation (aec.tex 4778–4780).",
+    "score": 90,
+    "tier": "T4",
+    "tierName": "hard"
+   },
+   "column": 2
+  },
+  {
+   "id": "infra_12_2_fw_pad",
+   "label": "Theorem 12.2 (Exact geometric boundary lifting): (f5) padded placement at one test size: from locally possible prescriptions on every bounded boundary list, Lemma 6.4's padded-order clause gives, for each bounded test size κ, a placement of the requested tuple in an enlargement of the target's E-order, keeping the old tuple fixed, with the prescribed comparison on every boundary query of size at most κ",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_2_fw_pad.lean",
+   "detail": "aec.tex 4782 \"Apply Lemma 6.4 to the chosen boundary parameter set, keeping the old tuple fixed. The underlying E-order need not be well-ordered, so use its padded-order clause with the coherent locally possible prescriptions on every bounded subset. For each bounded desired test size, closure under the full profile-count recursion in that lemma supplies a placement in an enlargement of this E-order realizing all prescriptions through that size.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 12.2 (Exact geometric boundary lifting): (f5) padded placement at one test size: from locally possible prescriptions on every bounded boundary list, Lemma 6.4's padded-order clause gives, for each bounded test size κ, a placement of the requested tuple in an enlargement of the target's E-order, keeping the old tuple fixed, with the prescribed comparison on every boundary query of size at most κ",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Lemma 6.4 padded clause at an OrderPresentation tiled order: placement through one bounded test size (aec.tex 4782); needs a bridge from the working-scheme form general_64_padded.",
+    "score": 150,
+    "tier": "T5",
+    "tierName": "major"
+   },
+   "column": 2
+  },
+  {
+   "id": "infra_12_2_fw_present",
+   "label": "Theorem 12.2 (Exact geometric boundary lifting): (f2) presentation: at a sufficiently closed level every pointed system uniform at µ has a tiled presentation over every tiled datum at µ of one fixed pointed template (Proposition 11.6 and Theorem 11.9(1)), and the template's initial order is below µ",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_2_fw_present.lean",
+   "detail": "TRANSITIVE-BLOCKED on infra_12_2_fw_present_transport. aec.tex 4770 \"Use Proposition 11.6 and geometric categoricity to present the two systems by tiled presentations.\"",
+   "path": "main",
+   "status": "blocked",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 12.2 (Exact geometric boundary lifting): (f2) presentation: at a sufficiently closed level every pointed system uniform at µ has a tiled presentation over every tiled datum at µ of one fixed pointed template (Proposition 11.6 and Theorem 11.9(1)), and the template's initial order is below µ",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_12_2_fw_present_transport"
+   ],
+   "blockers": [
+    "infra_12_2_fw_present_transport"
+   ],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Present a pointed uniform system over any tiled datum: Proposition 11.6 plus Theorem 11.9(1) with the pointed root isomorphism (aec.tex 4770).",
+    "score": 60,
+    "tier": "T3",
+    "tierName": "moderate"
+   },
+   "column": 2
+  },
+  {
+   "id": "infra_12_2_fw_present_transport",
+   "label": "Theorem 12.2 (Exact geometric boundary lifting): (f2a) a tiled presentation transports along a pointed system isomorphism (bijective on every vertex) to the target system",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_2_fw_present_transport.lean",
+   "detail": "aec.tex 4770 \"Use Proposition 11.6 and geometric categoricity to present the two systems by tiled presentations.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 12.2 (Exact geometric boundary lifting): (f2a) a tiled presentation transports along a pointed system isomorphism (bijective on every vertex) to the target system",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Transport a tiled presentation along a vertexwise bijective pointed system map (aec.tex 4770).",
+    "score": 30,
+    "tier": "T2",
+    "tierName": "easy"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_12_2_fw_realize",
+   "label": "Theorem 12.2 (Exact geometric boundary lifting): (f7) realization: a placement with the prescribed comparison on every bounded query, retaining the old tuple whose representations avoid an unoccupied convex strip of cardinality µ in the top-only tile, is realized by Lemma 12.6 by a tuple of the actual target top satisfying (15) for the larger tuple",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_2_fw_realize.lean",
+   "detail": "aec.tex 4784 \"Apply Lemma 12.6 to this substrip. It realizes the placed comparison by a tuple v⁺ inside the actual target, retaining a⁺ and satisfying (15) for the larger tuple. This completes the forward step.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 12.2 (Exact geometric boundary lifting): (f7) realization: a placement with the prescribed comparison on every bounded query, retaining the old tuple whose representations avoid an unoccupied convex strip of cardinality µ in the top-only tile, is realized by Lemma 12.6 by a tuple of the actual target top satisfying (15) for the larger tuple",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Lemma 12.6 in the unoccupied strip, then transport of natural diagrams back to the target top to get (15) (aec.tex 4784).",
+    "score": 90,
+    "tier": "T4",
+    "tierName": "hard"
+   },
+   "column": 2
+  },
+  {
+   "id": "infra_12_2_fw_strip",
+   "label": "Theorem 12.2 (Exact geometric boundary lifting): (f3) unoccupied strip: in the top-only tile (order type µ·µ times ℚ) some convex substrip of cardinality µ avoids any given set of fewer than µ positions",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_2_fw_strip.lean",
+   "detail": "aec.tex 4770 \"its µ consecutive intervals of order type µ give pairwise disjoint convex substrips of cardinality µ\"; 4784 \"All boundary supports avoid the top-only tile, and the old matched tuple has boundedly many supporting positions. Some convex substrip of cardinality µ in that tile avoids those positions as well.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 12.2 (Exact geometric boundary lifting): (f3) unoccupied strip: in the top-only tile (order type µ·µ times ℚ) some convex substrip of cardinality µ avoids any given set of fewer than µ positions",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "A convex substrip of size µ in the µ·µ top-only tile avoiding fewer than µ positions (aec.tex 4770, 4784).",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "moderate"
+   },
+   "column": 2
   },
   {
    "id": "infra_12_2_inactive_bij",
@@ -19585,7 +19920,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1,
+   "column": 2,
    "startStep": "Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound."
   },
   {
@@ -19674,7 +20009,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2,
+   "column": 3,
    "startStep": "First prove a μ-sized convex strip can avoid the old tuple supports, then state realization over the outside layout."
   },
   {
@@ -20658,7 +20993,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2
+   "column": 3
   },
   {
    "id": "infra_14_4_assemble",
@@ -76311,6 +76646,46 @@
    "kind": "hard"
   },
   {
+   "from": "infra_12_2_fw_datum",
+   "to": "infra_12_2_act_forward",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_2_fw_ident",
+   "to": "infra_12_2_act_forward",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_2_fw_local",
+   "to": "infra_12_2_act_forward",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_2_fw_pad",
+   "to": "infra_12_2_act_forward",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_2_fw_present",
+   "to": "infra_12_2_act_forward",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_2_fw_present_transport",
+   "to": "infra_12_2_fw_present",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_2_fw_realize",
+   "to": "infra_12_2_act_forward",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_2_fw_strip",
+   "to": "infra_12_2_act_forward",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -76501,8 +76876,7 @@
   }
  ],
  "frontier": [
-  "infra_12_2_act_forward",
-  "infra_12_5_raw"
+  "infra_12_2_fw_present_transport"
  ],
- "columnCount": 2
+ "columnCount": 3
 }

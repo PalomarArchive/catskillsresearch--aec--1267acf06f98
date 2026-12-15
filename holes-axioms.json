@@ -2004,6 +2004,54 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_12_2_fw_datum": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_12_2_fw_ident": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_12_2_fw_local": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_12_2_fw_pad": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_12_2_fw_present": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_12_2_fw_present_transport": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_12_2_fw_realize": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_12_2_fw_strip": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_12_2_inactive_bij": [
    "propext",
    "Classical.choice",
@@ -8239,7 +8287,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T14:43:48Z",
+ "generated": "2026-12-15T14:54:24Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",
@@ -8641,6 +8689,14 @@
   "infra_12_2_act_tclosed": "theorem",
   "infra_12_2_act_unionmap": "theorem",
   "infra_12_2_assemble": "theorem",
+  "infra_12_2_fw_datum": "theorem",
+  "infra_12_2_fw_ident": "theorem",
+  "infra_12_2_fw_local": "theorem",
+  "infra_12_2_fw_pad": "theorem",
+  "infra_12_2_fw_present": "theorem",
+  "infra_12_2_fw_present_transport": "theorem",
+  "infra_12_2_fw_realize": "theorem",
+  "infra_12_2_fw_strip": "theorem",
   "infra_12_2_inactive_bij": "theorem",
   "infra_12_2_inactive_points": "theorem",
   "infra_12_2_remaining": "theorem",
