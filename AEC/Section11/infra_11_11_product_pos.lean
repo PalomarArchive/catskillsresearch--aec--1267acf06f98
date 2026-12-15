@@ -45,7 +45,13 @@ theorem infra_11_11_product_pos (K : AbstractElementaryClass.{u}) (S : SystemSha
       SameGaloisType ((freshList sf hsf (Gd.F Y) (fun j : ULift.{u} (Fin k) => labs j.down)
           (fun j => hlabs j.down) (fun j => b j.down)).subConcat k ULift.up) joint E
         (Equiv.refl joint.idx) := by
-  sorry
+  obtain ⟨Y', sf', hsf', geo', hpt', hface', c, hc, hprod⟩ :=
+    infra_11_11_pp_chain K S W hpack Gd T hT hfree hlift μ hμ X Y sf hsf geo hpt hface k labs
+      hlabs b hfr
+  exact ⟨(freshList sf' hsf' (Gd.F Y') (fun j : ULift.{u} (Fin k) => labs j.down)
+      (fun j => hlabs j.down) (fun j => c j.down)).subConcat k ULift.up, Equiv.refl _, hprod,
+    infra_11_11_pp_transfer K S W Gd μ (Tail.mem hT hμ) X Y Y' sf
+    hsf sf' hsf' geo geo' hpt hpt' hface hface' k labs hlabs b c hfr hc⟩
 
 end
 end AEC
