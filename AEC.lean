@@ -234,6 +234,7 @@ public import AEC.Section7.ClosureLevelT
 public import AEC.Section7.GeneralPlacedTesting
 public import AEC.Section7.GeneralDesignatedTesting
 public import AEC.Section7.GeneralCompactPlacement
+public import AEC.Section7.GeneralDesignatedCompactPlacement
 public import AEC.Section6.General615
 public import AEC.Section6.General615Designated
 public import AEC.Section6.NaturalPresentationT

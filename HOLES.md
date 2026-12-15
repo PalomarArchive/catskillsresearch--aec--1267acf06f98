@@ -2,7 +2,7 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-15T19:39:51Z\
+**Updated:** 2026-12-15T20:20:34Z\
 **`sorry` tokens in `AEC/`:** 0 · 0 open · 0 blocked · 0 idk · 2042 done + 0 provisional · 2042 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
@@ -177,7 +177,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `lemma_7_12` | Lem 7.12 | `AEC/Section7/Results.lean` |  |
 | done | `lemma_7_12_bounded` | Lemma 7.12(2) for bounded individual tuples | `AEC/Section7/Results.lean` |  |
 | done | `lemma_7_12_existence` | Lemma 7.12(1): product-independent lists have all-dominated-increment tied chains | `AEC/Section7/Lemma712Products.lean` |  |
-| done | `lemma_7_12_uniqueness` | Lemma 7.12(2): lists with tied chains and equal marginals have one whole amalgam | `AEC/Section7/Lemma712Uniqueness.lean` |  |
+| done | `lemma_7_12_of_marks` | Lemma 7.12(2): lists with tied chains and equal marginals have one whole amalgam | `AEC/Section7/Lemma712Uniqueness.lean` |  |
 | done | `lemma_7_2` | Lem 7.2 | `AEC/Section7/Results.lean` |  |
 | done | `lemma_7_2_mixed` | Lem 7.2 last sentence (mixed levels), Results statement | `AEC/Section7/Results.lean` |  |
 | done | `lemma_7_6` | Lem 7.6 | `AEC/Section7/Results.lean` |  |
@@ -913,7 +913,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `lemma_7_12` | goal | Lem 7.12 |  |
 | done | `lemma_7_12_bounded` | goal | Lemma 7.12(2) for bounded individual tuples |  |
 | done | `lemma_7_12_existence` | goal | Lemma 7.12(1): product-independent lists have all-dominated-increment tied chains |  |
-| done | `lemma_7_12_uniqueness` | goal | Lemma 7.12(2): lists with tied chains and equal marginals have one whole amalgam |  |
+| done | `lemma_7_12_of_marks` | goal | Lemma 7.12(2): lists with tied chains and equal marginals have one whole amalgam |  |
 | done | `lemma_7_2` | goal | Lem 7.2 |  |
 | done | `lemma_7_2_mixed` | goal | Lem 7.2 last sentence (mixed levels), Results statement |  |
 | done | `lemma_7_6` | goal | Lem 7.6 |  |

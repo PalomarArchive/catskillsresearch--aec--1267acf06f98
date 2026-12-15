@@ -6342,3 +6342,10 @@ Reference: `source/openai-tex/` (openai/math commit 1581d4cb). 2874 quoted passa
   * The corrected Section 3 and 4 text has `\bigcup_{i<θ^{+}}`. Pandoc turned the subscript into `\emph{\{...\}}`, and the repair in `scripts/repair_aec_latex.py` only restored subscripts without nested braces. The repair now also restores subscripts that contain one level of braces. The two formulas are written as `\( ... \bigcup_{i<\theta^+} ... \)`.
   * In `AEC/Section10/text.md` line 112 (a formalization note, not paper text), the quoted phrase `"$x_j$ has product with $Z$ over $M_0$"` broke the math delimiters. It now reads "the statement that $x_j$ has product with $Z$ over $M_0$".
   * Result: 388 pages, 0 LaTeX errors, no undefined citations or references. `OpenAI2026Eventual` renders as reference [1] and is cited on the title page. The title page still says "Work in Progress: currently 56 holes." (ABSTRACT_WIP); left unchanged.
+
+### Board and build fixes before dead-code removal (Dec 15, 2026)
+
+Checkpoint before the cleanup: tag pre-deadcode-2026-12-15 at df708f1a.
+- AEC/Section7/GeneralDesignatedCompactPlacement.lean holds the board goal PlacementRel.compact_designated_agreement ("Designated agreement for compact placements"), but no module imported it, so lake build never compiled it. It is now imported from AEC.lean, next to GeneralCompactPlacement. Bookkeeping only; no statement changed.
+- AEC/Section9/ProjectionNatDiag.lean is also imported by nothing, but it holds no board node and is not shown in the writeup, and none of its declarations is reachable from the paper results. It is left for the dead-code removal below.
+- Board node lemma_7_12_uniqueness (Lemma 7.12(2)) named no Lean declaration. The declaration in its file AEC/Section7/Lemma712Uniqueness.lean that proves clause (2) is lemma_7_12_of_marks (Lemma 7.12 from the marks statement; clause (2) via infra_712_trans_level). The node id is renamed to lemma_7_12_of_marks in the catalog, its edges and holes-verified.json. Bookkeeping only; no statement changed.

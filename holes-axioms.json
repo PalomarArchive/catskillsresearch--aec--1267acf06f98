@@ -8315,6 +8315,11 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "lemma_7_12_of_marks": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "lemma_7_2": [
    "propext",
    "Classical.choice",
@@ -8611,7 +8616,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T19:39:50Z",
+ "generated": "2026-12-15T20:20:33Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",
@@ -10279,6 +10284,7 @@
   "lemma_7_12": "theorem",
   "lemma_7_12_bounded": "theorem",
   "lemma_7_12_existence": "theorem",
+  "lemma_7_12_of_marks": "theorem",
   "lemma_7_2": "theorem",
   "lemma_7_2_mixed": "theorem",
   "lemma_7_6": "theorem",

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T19:39:51Z",
+ "updated": "2026-12-15T20:20:34Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 0,
  "doneCount": 2042,
@@ -62591,7 +62591,7 @@
     "lemma_7_11",
     "lemma_7_12_bounded",
     "lemma_7_12_existence",
-    "lemma_7_12_uniqueness"
+    "lemma_7_12_of_marks"
    ],
    "blockers": [],
    "axioms": [
@@ -62620,7 +62620,7 @@
    "deps": [
     "infra_712b_chain_succ",
     "infra_712b_free_pull",
-    "lemma_7_12_uniqueness"
+    "lemma_7_12_of_marks"
    ],
    "blockers": [],
    "axioms": [
@@ -62662,7 +62662,7 @@
    "declKind": "theorem"
   },
   {
-   "id": "lemma_7_12_uniqueness",
+   "id": "lemma_7_12_of_marks",
    "label": "Lemma 7.12(2): lists with tied chains and equal marginals have one whole amalgam",
    "section": 7,
    "file": "AEC/Section7/Lemma712Uniqueness.lean",
@@ -62683,7 +62683,13 @@
     "infra_712u_marks",
     "theorem_7_9"
    ],
-   "blockers": []
+   "blockers": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem"
   },
   {
    "id": "lemma_7_2",
@@ -67135,7 +67141,7 @@
    "kind": "hard"
   },
   {
-   "from": "lemma_7_12_uniqueness",
+   "from": "lemma_7_12_of_marks",
    "to": "lemma_7_12",
    "kind": "hard"
   },
@@ -67156,21 +67162,21 @@
   },
   {
    "from": "theorem_7_9",
-   "to": "lemma_7_12_uniqueness",
+   "to": "lemma_7_12_of_marks",
    "kind": "hard"
   },
   {
    "from": "infra_610_tied_free_lift",
-   "to": "lemma_7_12_uniqueness",
+   "to": "lemma_7_12_of_marks",
    "kind": "hard"
   },
   {
    "from": "infra_711_tied_chain",
-   "to": "lemma_7_12_uniqueness",
+   "to": "lemma_7_12_of_marks",
    "kind": "hard"
   },
   {
-   "from": "lemma_7_12_uniqueness",
+   "from": "lemma_7_12_of_marks",
    "to": "lemma_7_12_bounded",
    "kind": "hard"
   },
@@ -67420,7 +67426,7 @@
   },
   {
    "from": "infra_712u_marks",
-   "to": "lemma_7_12_uniqueness",
+   "to": "lemma_7_12_of_marks",
    "kind": "hard",
    "note": "lemma_7_12_of_marks"
   },

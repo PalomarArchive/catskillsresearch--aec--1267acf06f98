@@ -954,7 +954,7 @@ infra_610_same_galois_tests_chartRoot --> infra_610_isFreeLift_same_galois
 infra_610_tied_free_lift --> infra_711_succ_base_change
 infra_610_tied_free_lift --> infra_73_alt2_tied_marginal
 infra_610_tied_free_lift --> infra_75_tests_reduction
-infra_610_tied_free_lift --> lemma_7_12_uniqueness
+infra_610_tied_free_lift --> lemma_7_12_of_marks
 infra_610_transport_joint --> infra_610_placement_saturate_to_B
 infra_610s_exist --> general_theorem_6_10_scheme
 infra_610s_exist --> infra_612s_assoc
@@ -1207,7 +1207,7 @@ infra_711_tied_chain --> infra_712_prechain
 infra_711_tied_chain --> lemma_7_11
 infra_711_tied_chain --> lemma_7_12
 infra_711_tied_chain --> lemma_7_12_existence
-infra_711_tied_chain --> lemma_7_12_uniqueness
+infra_711_tied_chain --> lemma_7_12_of_marks
 infra_712_free_marks --> lemma_7_12_existence
 infra_712_free_step --> infra_712_free_marks
 infra_712_limit --> infra_712_prechain
@@ -1229,7 +1229,7 @@ infra_712u_good --> infra_712u_common_short
 infra_712u_limit --> infra_712u_marks
 infra_712u_limit_finish --> infra_712u_common_long
 infra_712u_marks --> general_lemma_7_12
-infra_712u_marks --> lemma_7_12_uniqueness
+infra_712u_marks --> lemma_7_12_of_marks
 infra_712u_nontriv_card --> infra_712u_common_long
 infra_712u_nontrivial_card --> infra_712u_common_long
 infra_712u_nontrivial_card --> infra_712u_nontriv_card
@@ -2801,8 +2801,8 @@ lemma_7_12 --> theorem_7_13
 lemma_7_12_bounded --> lemma_7_12
 lemma_7_12_existence --> general_lemma_7_12
 lemma_7_12_existence --> lemma_7_12
-lemma_7_12_uniqueness --> lemma_7_12
-lemma_7_12_uniqueness --> lemma_7_12_bounded
+lemma_7_12_of_marks --> lemma_7_12
+lemma_7_12_of_marks --> lemma_7_12_bounded
 lemma_7_2 --> infra_75_eval_product
 lemma_7_2 --> infra_75_product_free_level
 lemma_7_2 --> proposition_7_3
@@ -2921,7 +2921,7 @@ theorem_7_9 --> infra_712_succ
 theorem_7_9 --> infra_82_marked_pair_exists
 theorem_7_9 --> lemma_7_11
 theorem_7_9 --> lemma_7_12_existence
-theorem_7_9 --> lemma_7_12_uniqueness
+theorem_7_9 --> lemma_7_12_of_marks
 theorem_8_6 --> infra_9_1_assemble
 theorem_8_6 --> infra_9_3_succ
 theorem_9_3 --> infra_9_6_assemble
