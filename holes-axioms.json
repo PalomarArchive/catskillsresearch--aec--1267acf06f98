@@ -167,7 +167,6 @@
   ],
   "claim_11_10": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -1067,7 +1066,6 @@
   ],
   "infra_11_10_assemble": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -1088,7 +1086,6 @@
   ],
   "infra_11_10_remaining": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -1114,13 +1111,11 @@
   ],
   "infra_11_10_tb_branch": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_11_10_tb_build": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -1191,13 +1186,11 @@
   ],
   "infra_11_10_tree": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_11_10_tree_leaves": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7603,7 +7596,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T04:28:17Z",
+ "generated": "2026-12-15T04:29:02Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",

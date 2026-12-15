@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-15T04:28:18Z\
-**`sorry` tokens in `AEC/`:** 12 · 7 open · 12 blocked · 0 idk · 1790 done + 45 provisional · 1854 nodes.
+**Updated:** 2026-12-15T04:29:02Z\
+**`sorry` tokens in `AEC/`:** 11 · 7 open · 8 blocked · 0 idk · 1797 done + 42 provisional · 1854 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,14 +16,23 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-_None._
+| Id | Was | Now |
+|---|---|---|
+| `claim_11_10` | provisional | done |
+| `infra_11_10_assemble` | provisional | done |
+| `infra_11_10_remaining` | provisional | done |
+| `infra_11_10_tb_branch` | open | done |
+| `infra_11_10_tb_build` | blocked | done |
+| `infra_11_10_tree` | blocked | done |
+| `infra_11_10_tree_leaves` | blocked | done |
+| `infra_11_11_product_pos` | blocked | open |
 
 ## Open now
 
 | Node | Kind | Label | File | Start here | Blocked by |
 |---|---|---|---|---|---|
-| `infra_11_10_tb_branch` | infra | Claim 11.10: the whole branch | `AEC/Section11/infra_11_10_tb_branch.lean` | Coherent-chain recursion (cf. infra_78_coherent_chain_engine) over WithTop J. |  |
 | `infra_11_11_free_lift` | infra | Claim 11.11 free lift | `AEC/Section11/infra_11_11_free_lift.lean` | Translate failure of freshness into a rank bound and isolate the contradiction with the fresh singleton. |  |
+| `infra_11_11_product_pos` | infra | 11.11 a nonempty fresh tuple is a product | `AEC/Section11/infra_11_11_product_pos.lean` |  |  |
 | `infra_11_12_fb_product` | infra | 11.12 some a_n and d have product over X (G_L) | `AEC/Section11/infra_11_12_fb_product.lean` | Extract the witnessing chain and isolate a stage where a_n and d have the required product over X. |  |
 | `infra_11_12_fh_image` | infra | 11.12 the image U is a G_L subextension | `AEC/Section11/infra_11_12_fh_image.lean` | Decide how the re-pieced object U is obtained: GLSchemeBase.realize does not fix the face vertex bijection, so either strengthen realize (same SchemeFace, new pieces) or restate FiniteHullImage; then re-piece G Z along the Lemma 11.4 extension of the pieces of X (see proof notes). |  |
 | `infra_12_2_step` | infra | Thm 12.2 one shape | `AEC/Section12/infra_12_2_step.lean` | State the boundary-diagram and inside-target extension substeps separately; start with the exact occurrence-tagged boundary invariant. |  |
@@ -73,7 +82,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `TermTemplate.FiniteSupport.withFixedSupport` | Prop 5.7 proof: split labels over J make H ↦ F(J ⊕ₗ H) a finite-support term template (Def 5.2(2) term data for the named template; splitPattern, splitPos_pair) | `AEC/Section5/FixedSupportTerms.lean` |  |
 | done | `WorkingScheme.isWorkingPackageCore_withTemplate` | Prop 5.7 proof: replacing the template (withTemplate) keeps the four non-presentation clauses; the named scheme gets template F.withFixedSupport I0 | `AEC/Section5/NamedPresentation.lean` |  |
 | done | `bound84_lt` | 8.4 bound84 < nu | `AEC/Section8/Layout84Assembly.lean` |  |
-| provisional | `claim_11_10` | Clm 11.10 | `AEC/Section11/Results.lean` | `infra_11_10_assemble` |
+| done | `claim_11_10` | Clm 11.10 | `AEC/Section11/Results.lean` |  |
 | provisional | `claim_11_11` | Clm 11.11 | `AEC/Section11/Results.lean` | `infra_11_11_assemble` |
 | provisional | `claim_11_12` | Clm 11.12 | `AEC/Section11/Results.lean` | `infra_11_12_assemble` |
 | provisional | `claim_11_13` | Clm 11.13 | `AEC/Section11/Results.lean` | `infra_11_13_assemble` |
@@ -517,19 +526,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
-| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
-| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
-| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
-| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
-| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
-| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
-| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
-| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
-
-### Section 7
-
-| Status | Node | Kind | Label | Blocked by |
-|---|---|---|---|---|
 | done | `PlacementRel.compact_designated_agreement` | goal | Designated agreement for compact placements |  |
 | done | `audit_7_12_vacuous` | audit | Audit: lemma_7_12 vacuous (empty chain) |  |
 | done | `fid_72_mixed_sentence` | fid | fid_72_mixed_sentence |  |
@@ -944,6 +940,19 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `proposition_7_8` | goal | Prop 7.8 |  |
 | done | `theorem_7_13` | goal | Thm 7.13 |  |
 | done | `theorem_7_9` | goal | Thm 7.9 |  |
+
+### Section 7
+
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
+| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
+| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
+| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
+| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
+| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
+| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
+| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
+| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
 
 ### Section 8
 
@@ -1953,21 +1962,21 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
-| provisional | `claim_11_10` | goal | Clm 11.10 | `infra_11_10_assemble` |
+| done | `claim_11_10` | goal | Clm 11.10 |  |
 | provisional | `claim_11_11` | goal | Clm 11.11 | `infra_11_11_assemble` |
 | provisional | `claim_11_12` | goal | Clm 11.12 | `infra_11_12_assemble` |
 | provisional | `claim_11_13` | goal | Clm 11.13 | `infra_11_13_assemble` |
-| provisional | `infra_11_10_assemble` | infra | claim_11_10 assemble | `infra_11_10_remaining` |
+| done | `infra_11_10_assemble` | infra | claim_11_10 assemble |  |
 | done | `infra_11_10_li_match` | infra | infra_11_10_li_match |  |
 | done | `infra_11_10_li_root` | infra | infra_11_10_li_root |  |
 | done | `infra_11_10_orbit_bound` | infra | Claim 11.10 orbit bound |  |
-| provisional | `infra_11_10_remaining` | infra | infra_11_10_remaining: remaining hole upstream of infra_11_10_assemble | `infra_11_10_tree` |
+| done | `infra_11_10_remaining` | infra | infra_11_10_remaining: remaining hole upstream of infra_11_10_assemble |  |
 | done | `infra_11_10_sep_bridge` | infra | Claim 11.10: a level-μ amalgam is a G_L type |  |
 | done | `infra_11_10_separating` | infra | Claim 11.10 bounded testing |  |
 | done | `infra_11_10_strong_part` | infra | Claim 11.10: strong limits of an eligible subclass |  |
 | done | `infra_11_10_tb_base` | infra | Claim 11.10: root stage X |  |
-| open | `infra_11_10_tb_branch` | infra | Claim 11.10: the whole branch |  |
-| blocked | `infra_11_10_tb_build` | infra | Claim 11.10: tree of extensions and rich leaves | `infra_11_10_tb_branch` |
+| done | `infra_11_10_tb_branch` | infra | Claim 11.10: the whole branch |  |
+| done | `infra_11_10_tb_build` | infra | Claim 11.10: tree of extensions and rich leaves |  |
 | done | `infra_11_10_tb_common` | infra | Claim 11.10: common system U with reserved coordinates |  |
 | done | `infra_11_10_tb_engine` | infra | Claim 11.10: transfinite recursion engine for a branch (copy of infra_78_coherent_chain_engine, associativity on arrows) |  |
 | done | `infra_11_10_tb_exchange` | infra | Claim 11.10: exchange of chosen basis pieces |  |
@@ -1981,8 +1990,8 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_10_tb_succ` | infra | Claim 11.10: successor step of a branch |  |
 | done | `infra_11_10_tb_transport` | infra | Claim 11.10: transport of a witness to a child of V |  |
 | done | `infra_11_10_tbc_rich` | infra | Claim 11.10: rich extensions at categorical levels |  |
-| blocked | `infra_11_10_tree` | infra | Claim 11.10 extension tree | `infra_11_10_tree_leaves` |
-| blocked | `infra_11_10_tree_leaves` | infra | Claim 11.10: tree, rich leaves, leaf isomorphisms onto U | `infra_11_10_tb_build` |
+| done | `infra_11_10_tree` | infra | Claim 11.10 extension tree |  |
+| done | `infra_11_10_tree_leaves` | infra | Claim 11.10: tree, rich leaves, leaf isomorphisms onto U |  |
 | done | `infra_11_10_zero` | infra | Claim 11.10 at zero axes |  |
 | done | `infra_11_10_zero_card` | infra | Claim 11.10 zero axes: vertex size is the level |  |
 | done | `infra_11_10_zero_ktype` | infra | Claim 11.10 at zero axes: fresh tuples have one K-type over X_∅ (Prop 10.7 base change) |  |
@@ -1991,13 +2000,13 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_10_zk_fresh_indep` | infra | 11.10 (zero axes): a jointly fresh tuple is points independent over the image of X_∅ |  |
 | done | `infra_11_10_zk_glue` | infra | 11.10 (zero axes): glue the two amalgams over the known product at the closed level |  |
 | done | `infra_11_10_zk_transport` | infra | 11.10 (zero axes): finite independence transports along a copy-preserving isomorphism |  |
-| provisional | `infra_11_11_assemble` | infra | claim_11_11 assemble | `claim_11_10`, `infra_11_11_remaining` |
+| provisional | `infra_11_11_assemble` | infra | claim_11_11 assemble | `infra_11_11_remaining` |
 | done | `infra_11_11_dominated` | infra | Claim 11.11 dominated hull |  |
 | open | `infra_11_11_free_lift` | infra | Claim 11.11 free lift |  |
 | done | `infra_11_11_fresh_one` | infra | Claim 11.11 fresh singleton type unique |  |
 | done | `infra_11_11_fresh_pi` | infra | Claim 11.11 fresh list product-independent |  |
 | provisional | `infra_11_11_product` | infra | Claim 11.11 finite product | `infra_11_11_product_pos` |
-| blocked | `infra_11_11_product_pos` | infra | 11.11 a nonempty fresh tuple is a product | `claim_11_10` |
+| open | `infra_11_11_product_pos` | infra | 11.11 a nonempty fresh tuple is a product |  |
 | done | `infra_11_11_product_zero` | infra | 11.11 the empty fresh tuple is the empty product |  |
 | provisional | `infra_11_11_remaining` | infra | infra_11_11_remaining: remaining hole upstream of infra_11_11_assemble | `infra_11_11_free_lift`, `infra_11_11_product` |
 | done | `infra_11_11_type_bridge` | infra | Claim 11.11 pointed types are G_L Galois types |  |
@@ -2068,7 +2077,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_9_first_step` | infra | Theorem 11.9 first assertion at the next axis |  |
 | done | `infra_11_9_first_zero` | infra | Theorem 11.9 first assertion, no axes |  |
 | provisional | `infra_11_9_remaining` | infra | infra_11_9_remaining: remaining hole upstream of infra_11_9_assemble | `infra_11_9_second` |
-| blocked | `infra_11_9_second` | infra | Theorem 11.9 second assertion from the first | `claim_11_10`, `claim_11_12`, `claim_11_13` |
+| blocked | `infra_11_9_second` | infra | Theorem 11.9 second assertion from the first | `claim_11_12`, `claim_11_13` |
 | done | `infra_11_pointed_system` | infra | Pointed geometric systems |  |
 | done | `lemma_11_2` | goal | Lem 11.2 |  |
 | done | `lemma_11_4` | goal | Thm 11.4 |  |

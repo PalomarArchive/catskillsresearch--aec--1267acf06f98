@@ -1,27 +1,27 @@
 {
- "updated": "2026-12-15T04:28:18Z",
+ "updated": "2026-12-15T04:29:02Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 12,
- "doneCount": 1790,
+ "sorryCount": 11,
+ "doneCount": 1797,
  "counts": {
   "open": 7,
-  "blocked": 12,
-  "provisional": 45,
-  "done": 1790,
+  "blocked": 8,
+  "provisional": 42,
+  "done": 1797,
   "idk": 0
  },
  "goalCounts": {
   "open": 0,
   "blocked": 0,
-  "provisional": 14,
-  "done": 191,
+  "provisional": 13,
+  "done": 192,
   "idk": 0
  },
  "subgoalCounts": {
   "open": 7,
-  "blocked": 12,
-  "provisional": 31,
-  "done": 1599,
+  "blocked": 8,
+  "provisional": 29,
+  "done": 1605,
   "idk": 0
  },
  "legend": {
@@ -43,21 +43,62 @@
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed.",
   "Open tasks require a manually reviewed startStep and satisfied hard predecessors; difficulty scores only help choose among open tasks."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "claim_11_10",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_11_10_assemble",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_11_10_remaining",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_11_10_tb_branch",
+   "from": "open",
+   "to": "done"
+  },
+  {
+   "id": "infra_11_10_tb_build",
+   "from": "blocked",
+   "to": "done"
+  },
+  {
+   "id": "infra_11_10_tree",
+   "from": "blocked",
+   "to": "done"
+  },
+  {
+   "id": "infra_11_10_tree_leaves",
+   "from": "blocked",
+   "to": "done"
+  },
+  {
+   "id": "infra_11_11_product_pos",
+   "from": "blocked",
+   "to": "open"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 0,
+   "T3": 1,
    "T4": 4,
    "T5": 2
   },
   "blocked": {
    "T1": 0,
    "T2": 0,
-   "T3": 3,
+   "T3": 2,
    "T4": 5,
-   "T5": 4
+   "T5": 1
   },
   "idk": {
    "T1": 0,
@@ -1260,9 +1301,9 @@
    "label": "Clm 11.10",
    "section": 11,
    "file": "AEC/Section11/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Glue: claim_11_10 := infra_11_10_assemble (no sorry on paper goal). RESTATED (grokbot_01 Phase 0.10), open with sorry. Honest form: pointed systems/arrows for D, G_L categorical at the level, common type witnessed in a pointed system (SamePointedGeometricType). Old arbitrary form false (AEC.Audit.claim_11_10_arbitrary_false). Blocked on proposition_10_7, proposition_11_7. The level is a strong limit.",
+   "detail": "Glue: claim_11_10 := infra_11_10_assemble (no sorry on paper goal). RESTATED (grokbot_01 Phase 0.10), open with sorry. Honest form: pointed systems/arrows for D, G_L categorical at the level, common type witnessed in a pointed system (SamePointedGeometricType). Old arbitrary form false (AEC.Audit.claim_11_10_arbitrary_false). Blocked on proposition_10_7, proposition_11_7. The level is a strong limit.",
    "restated": true,
    "path": "main",
    "kind": "goal",
@@ -1275,12 +1316,9 @@
    "deps": [
     "infra_11_10_assemble"
    ],
-   "blockers": [
-    "infra_11_10_assemble"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -10495,9 +10533,9 @@
    "label": "claim_11_10 assemble",
    "section": 11,
    "file": "AEC/Section11/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Assemble English-step tips into claim_11_10; paper goal is glue with no sorry. The level is a strong limit.",
+   "detail": "Assemble English-step tips into claim_11_10; paper goal is glue with no sorry. The level is a strong limit.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -10511,12 +10549,9 @@
     "infra_11_pointed_system",
     "proposition_11_7"
    ],
-   "blockers": [
-    "infra_11_10_remaining"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -10636,9 +10671,9 @@
    "label": "infra_11_10_remaining: remaining hole upstream of infra_11_10_assemble",
    "section": 11,
    "file": "AEC/Section11/infra_11_10_remaining.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Claim 11.10 assembled from the zero-axis case, bounded testing, the extension tree, and the orbit bound. The level is a strong limit.",
+   "detail": "Claim 11.10 assembled from the zero-axis case, bounded testing, the extension tree, and the orbit bound. The level is a strong limit.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -10647,9 +10682,7 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_11_10_tree"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "difficulty": {
     "score": 50,
@@ -10674,7 +10707,6 @@
    "column": 1,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -10808,7 +10840,7 @@
    "label": "Claim 11.10: the whole branch",
    "section": 11,
    "file": "AEC/Section11/infra_11_10_tb_branch.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "A stage that has passed every level, by transfinite recursion from the root through successor and limit steps (aec.tex 4494).",
    "path": "main",
@@ -10832,7 +10864,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -10844,7 +10875,7 @@
    "label": "Claim 11.10: tree of extensions and rich leaves",
    "section": 11,
    "file": "AEC/Section11/infra_11_10_tb_build.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4494-4496: tree of extensions of X at level µ (homogeneity return isomorphism fixing f, transport of the two witness extensions, unions at limits, basis pieces extended), rich leaf extensions (Prop 11.6): per branch a root-rich leaf with jointly fresh marked tuples whose diagrams with f are D(b^{b η}, f).",
    "path": "main",
@@ -10855,9 +10886,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_11_10_tb_branch"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_11_10_tb_branch",
@@ -10866,7 +10895,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -11278,7 +11306,7 @@
    "label": "Claim 11.10 extension tree",
    "section": 11,
    "file": "AEC/Section11/infra_11_10_tree.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "Tree of extensions in G_L (restated Dec 8): 2^ε images of f in a common object with pairwise different D-diagrams over ≤ χ reserved coordinates (aec.tex 4494-4502). Assembled: branches separating at η give different D(f_W, c_η) (4502) from infra_11_10_tree_leaves.",
    "path": "main",
@@ -11289,9 +11317,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_11_10_tree_leaves"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_11_10_tree_leaves"
@@ -11299,7 +11325,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -11322,7 +11347,7 @@
    "label": "Claim 11.10: tree, rich leaves, leaf isomorphisms onto U",
    "section": 11,
    "file": "AEC/Section11/infra_11_10_tree_leaves.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4494-4502: assembled from infra_11_10_tb_build, infra_11_10_tb_common, infra_11_10_tb_leaf_iso: for each branch b and level η, D(c_η, f_b) = D(b^{b η}, f) (leaf isomorphisms preserve diagrams).",
    "path": "main",
@@ -11333,9 +11358,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_11_10_tb_build"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_11_10_tb_build",
@@ -11345,7 +11368,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -11670,7 +11692,6 @@
     "infra_11_11_remaining"
    ],
    "blockers": [
-    "claim_11_10",
     "infra_11_11_remaining"
    ],
    "axioms": [
@@ -11776,7 +11797,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 5,
+   "column": 1,
    "startStep": "Translate failure of freshness into a rank bound and isolate the contradiction with the fresh singleton."
   },
   {
@@ -11885,7 +11906,7 @@
    "label": "11.11 a nonempty fresh tuple is a product",
    "section": 11,
    "file": "AEC/Section11/infra_11_11_product_pos.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "A nonempty jointly fresh tuple is the product of its fresh singletons. Restated (Dec 8): conclusion is the tied product General.IsFiniteProductTied of the singleton types of freshList (aec.tex 4506).",
    "path": "main",
@@ -11894,7 +11915,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 5,
+   "column": 1,
    "paperGoal": false,
    "paper": "11.11 a nonempty fresh tuple is a product",
    "sectionTitle": "Section 11",
@@ -11908,9 +11929,7 @@
    "deps": [
     "claim_11_10"
    ],
-   "blockers": [
-    "claim_11_10"
-   ],
+   "blockers": [],
    "difficulty": {
     "score": 58,
     "tier": "T3",
@@ -12511,7 +12530,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 6,
+   "column": 2,
    "startStep": "Extract the witnessing chain and isolate a stage where a_n and d have the required product over X.",
    "difficulty": {
     "features": {
@@ -12552,7 +12571,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 6,
+   "column": 2,
    "startStep": "Decide how the re-pieced object U is obtained: GLSchemeBase.realize does not fix the face vertex bijection, so either strengthen realize (same SchemeFace, new pieces) or restate FiniteHullImage; then re-piece G Z along the Lemma 11.4 extension of the pieces of X (see proof notes).",
    "difficulty": {
     "features": {
@@ -12700,7 +12719,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 7
+   "column": 3
   },
   {
    "id": "infra_11_12_finite_chain",
@@ -12784,7 +12803,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 7
+   "column": 3
   },
   {
    "id": "infra_11_12_remaining",
@@ -13021,7 +13040,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 6
+   "column": 2
   },
   {
    "id": "infra_11_13_embed",
@@ -13067,7 +13086,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 7
+   "column": 3
   },
   {
    "id": "infra_11_13_enum_fresh",
@@ -14392,7 +14411,6 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "claim_11_10",
     "claim_11_12",
     "claim_11_13"
    ],
@@ -14410,7 +14428,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 8,
+   "column": 4,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -14748,7 +14766,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 8,
+   "column": 4,
    "startStep": "State the boundary-diagram and inside-target extension substeps separately; start with the exact occurrence-tagged boundary invariant."
   },
   {
@@ -14789,7 +14807,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 8,
+   "column": 4,
    "startStep": "Formalize the occurrence-tagged boundary-list conclusion before attempting the return-tree argument."
   },
   {
@@ -15282,7 +15300,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 8,
+   "column": 4,
    "startStep": "Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound."
   },
   {
@@ -15405,7 +15423,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 9,
+   "column": 5,
    "startStep": "First prove a μ-sized convex strip can avoid the old tuple supports, then state realization over the outside layout."
   },
   {
@@ -16564,7 +16582,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 9
+   "column": 5
   },
   {
    "id": "infra_14_4_assemble",
@@ -17183,7 +17201,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 10
+   "column": 6
   },
   {
    "id": "infra_14_5_remaining",
@@ -71650,7 +71668,8 @@
   }
  ],
  "frontier": [
-  "infra_11_10_tb_branch"
+  "infra_11_11_free_lift",
+  "infra_11_11_product_pos"
  ],
- "columnCount": 10
+ "columnCount": 6
 }

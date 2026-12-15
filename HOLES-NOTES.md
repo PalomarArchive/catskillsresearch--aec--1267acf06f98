@@ -5593,3 +5593,8 @@ aec.tex 4494: "At limit nodes take unions along the branch. ... The total size a
 
 ### infra_11_10_tb_engine added (Dec 14)
 - New node AEC/Section11/infra_11_10_tb_engine.lean: copy of infra_78_coherent_chain_engine (AEC/Section7/ChainEngine.lean) whose associativity hypothesis is only required on composable arrows (Arr s t f, Arr t u g, Arr u v h). REPAIR OF STUB DECOMPOSITION: the branch recursion of Claim 11.10 (aec.tex 4494, "Build a tree of extensions of X at level µ. ... At limit nodes take unions along the branch") tags arrows with their end stages, and that composition is associative only on composable pairs, so the Section 7 engine (global associativity) does not apply verbatim.
+
+
+
+### infra_11_10_tb_branch proved (Dec 14)
+- Coherent chain of stages over WithTop J by infra_11_10_tb_engine: root tb_base, successor tb_succ (passes the level b eta), limit tb_limit along Set.Iio k (#(Iio k) <= #J + 1 < mu). Arrows are tagged with their end stages (TbTagged, none = identity); helper defs TbTagged.comp / Arr / toArr live in the same file. Every eta : J is done at its successor and stays done (TbLe is monotone in done), so the top stage has done = univ. Statement unchanged; no new hypotheses.
