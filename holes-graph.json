@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T07:00:50Z",
+ "updated": "2026-12-15T07:02:18Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 11,
- "doneCount": 1843,
+ "sorryCount": 10,
+ "doneCount": 1844,
  "counts": {
   "open": 5,
-  "blocked": 6,
+  "blocked": 5,
   "provisional": 38,
-  "done": 1843,
+  "done": 1844,
   "idk": 0
  },
  "goalCounts": {
@@ -19,9 +19,9 @@
  },
  "subgoalCounts": {
   "open": 5,
-  "blocked": 6,
+  "blocked": 5,
   "provisional": 26,
-  "done": 1650,
+  "done": 1651,
   "idk": 0
  },
  "legend": {
@@ -46,23 +46,28 @@
  "statusChanges": [
   {
    "id": "infra_11_12_fb_congr",
+   "from": "blocked",
+   "to": "open"
+  },
+  {
+   "id": "infra_11_12_fb_source_congr",
    "from": "open",
-   "to": "blocked"
+   "to": "done"
   }
  ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 1,
+   "T2": 0,
    "T3": 0,
-   "T4": 4,
+   "T4": 5,
    "T5": 0
   },
   "blocked": {
    "T1": 0,
    "T2": 0,
    "T3": 0,
-   "T4": 5,
+   "T4": 4,
    "T5": 1
   },
   "idk": {
@@ -13303,9 +13308,9 @@
    "label": "Claim 11.12: tied products depend only on Galois types",
    "section": 11,
    "file": "AEC/Section11/infra_11_12_fb_congr.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_11_12_fb_source_congr. aec.tex 2688 'The joint type of (x, y) over A, denoted p (x) q, is independent of all choices.'",
+   "detail": "aec.tex 2688 'The joint type of (x, y) over A, denoted p (x) q, is independent of all choices.'",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -13324,9 +13329,7 @@
    "deps": [
     "infra_11_12_fb_source_congr"
    ],
-   "blockers": [
-    "infra_11_12_fb_source_congr"
-   ],
+   "blockers": [],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -13339,7 +13342,7 @@
     "tier": "T4",
     "tierName": "hard"
    },
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_11_12_fb_contra",
@@ -13523,7 +13526,7 @@
     "tier": "T4",
     "tierName": "hard"
    },
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_11_12_fb_product",
@@ -13563,7 +13566,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 3,
+   "column": 2,
    "startStep": "Extract the witnessing chain and isolate a stage where a_n and d have the required product over X.",
    "difficulty": {
     "features": {
@@ -13585,17 +13588,16 @@
    "file": "AEC/Section11/infra_11_12_fb_source_congr.lean",
    "detail": "aec.tex 2688 \"realize $ q^{B} $ in a further extension. The joint type of $ (x, y) $ over $ A $, denoted $ p \\otimes q $, is independent of all choices.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Claim 11.12: tied freeness of a lift depends only on the Galois type of the tuple it lifts: a lift of q' tied free over A is a tied free lift of every q with the same Galois type over A",
    "sectionTitle": "Section 11",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -15682,7 +15684,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 4,
+   "column": 3,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -16020,7 +16022,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 4,
+   "column": 3,
    "startStep": "State the boundary-diagram and inside-target extension substeps separately; start with the exact occurrence-tagged boundary invariant."
   },
   {
@@ -16061,7 +16063,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 4,
+   "column": 3,
    "startStep": "Formalize the occurrence-tagged boundary-list conclusion before attempting the return-tree argument."
   },
   {
@@ -16554,7 +16556,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 4,
+   "column": 3,
    "startStep": "Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound."
   },
   {
@@ -16677,7 +16679,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 5,
+   "column": 4,
    "startStep": "First prove a μ-sized convex strip can avoid the old tuple supports, then state realization over the outside layout."
   },
   {
@@ -17836,7 +17838,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 5
+   "column": 4
   },
   {
    "id": "infra_14_4_assemble",
@@ -18455,7 +18457,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 6
+   "column": 5
   },
   {
    "id": "infra_14_5_remaining",
@@ -73220,7 +73222,8 @@
   }
  ],
  "frontier": [
-  "infra_11_12_fb_source_congr"
+  "infra_11_12_fb_congr",
+  "infra_11_12_fb_local"
  ],
- "columnCount": 6
+ "columnCount": 5
 }

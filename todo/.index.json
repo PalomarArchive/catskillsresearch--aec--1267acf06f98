@@ -1,78 +1,6 @@
 {
  "files": [
   {
-   "file": "infra_9_3_succ.lean",
-   "hole": "AEC.infra_9_3_succ",
-   "orig": "AEC/Section9/infra_9_3_succ.lean",
-   "line": 23,
-   "lines": 2542,
-   "nfull": 114,
-   "nstmt": 23,
-   "flags": [
-    "cites Theorem 8.6, which is still OPEN in the repo"
-   ]
-  },
-  {
-   "file": "infra_9_1_above.lean",
-   "hole": "AEC.infra_9_1_above",
-   "orig": "AEC/Section9/infra_9_1_above.lean",
-   "line": 23,
-   "lines": 1078,
-   "nfull": 42,
-   "nstmt": 0,
-   "flags": []
-  },
-  {
-   "file": "infra_10_8_prescription.lean",
-   "hole": "AEC.infra_10_8_prescription",
-   "orig": "AEC/Section10/infra_10_8_prescription.lean",
-   "line": 23,
-   "lines": 527,
-   "nfull": 14,
-   "nstmt": 0,
-   "flags": []
-  },
-  {
-   "file": "infra_9_6_above.lean",
-   "hole": "AEC.infra_9_6_above",
-   "orig": "AEC/Section9/infra_9_6_above.lean",
-   "line": 23,
-   "lines": 963,
-   "nfull": 36,
-   "nstmt": 1,
-   "flags": []
-  },
-  {
-   "file": "infra_85_core.lean",
-   "hole": "AEC.infra_85_core",
-   "orig": "AEC/Section8/infra_85_core.lean",
-   "line": 23,
-   "lines": 1173,
-   "nfull": 45,
-   "nstmt": 0,
-   "flags": []
-  },
-  {
-   "file": "infra_9_7_above.lean",
-   "hole": "AEC.infra_9_7_above",
-   "orig": "AEC/Section9/infra_9_7_above.lean",
-   "line": 23,
-   "lines": 993,
-   "nfull": 39,
-   "nstmt": 1,
-   "flags": []
-  },
-  {
-   "file": "infra_11_12_finite_bound.lean",
-   "hole": "AEC.infra_11_12_finite_bound",
-   "orig": "AEC/Section11/infra_11_12_finite_bound.lean",
-   "line": 23,
-   "lines": 2173,
-   "nfull": 99,
-   "nstmt": 23,
-   "flags": []
-  },
-  {
    "file": "infra_11_9_extend.lean",
    "hole": "AEC.infra_11_9_extend",
    "orig": "AEC/Section11/infra_11_9_extend.lean",
@@ -81,28 +9,6 @@
    "nfull": 30,
    "nstmt": 0,
    "flags": []
-  },
-  {
-   "file": "infra_10_9_bad_pair.lean",
-   "hole": "AEC.infra_10_9_bad_pair",
-   "orig": "AEC/Section10/infra_10_9_bad_pair.lean",
-   "line": 23,
-   "lines": 468,
-   "nfull": 16,
-   "nstmt": 0,
-   "flags": []
-  },
-  {
-   "file": "infra_9_2_above.lean",
-   "hole": "AEC.infra_9_2_above",
-   "orig": "AEC/Section9/infra_9_2_above.lean",
-   "line": 23,
-   "lines": 1153,
-   "nfull": 43,
-   "nstmt": 2,
-   "flags": [
-    "cites Proposition 9.1, which is still OPEN in the repo"
-   ]
   },
   {
    "file": "infra_11_11_free_lift.lean",
@@ -131,36 +37,6 @@
    "line": 23,
    "lines": 1260,
    "nfull": 48,
-   "nstmt": 0,
-   "flags": []
-  },
-  {
-   "file": "infra_10_7_st_chain.lean",
-   "hole": "AEC.infra_10_7_st_chain",
-   "orig": "AEC/Section10/infra_10_7_st_chain.lean",
-   "line": 23,
-   "lines": 3231,
-   "nfull": 133,
-   "nstmt": 29,
-   "flags": []
-  },
-  {
-   "file": "infra_84_core.lean",
-   "hole": "AEC.infra_84_core",
-   "orig": "AEC/Section8/infra_84_core.lean",
-   "line": 23,
-   "lines": 1243,
-   "nfull": 47,
-   "nstmt": 1,
-   "flags": []
-  },
-  {
-   "file": "infra_11_12_chosen.lean",
-   "hole": "AEC.infra_11_12_chosen",
-   "orig": "AEC/Section11/infra_11_12_chosen.lean",
-   "line": 23,
-   "lines": 687,
-   "nfull": 37,
    "nstmt": 0,
    "flags": []
   },
@@ -242,40 +118,6 @@
    ]
   },
   {
-   "file": "infra_11_13_embed.lean",
-   "hole": "AEC.infra_11_13_embed",
-   "orig": "AEC/Section11/infra_11_13_embed.lean",
-   "line": 23,
-   "lines": 1971,
-   "nfull": 90,
-   "nstmt": 2,
-   "flags": [
-    "cites Claim 11.11, which is still OPEN in the repo"
-   ]
-  },
-  {
-   "file": "infra_11_12_finite_hull.lean",
-   "hole": "AEC.infra_11_12_finite_hull",
-   "orig": "AEC/Section11/infra_11_12_finite_hull.lean",
-   "line": 23,
-   "lines": 2950,
-   "nfull": 130,
-   "nstmt": 26,
-   "flags": []
-  },
-  {
-   "file": "infra_10_7_prime_hull.lean",
-   "hole": "AEC.infra_10_7_prime_hull",
-   "orig": "AEC/Section10/infra_10_7_prime_hull.lean",
-   "line": 31,
-   "lines": 1862,
-   "nfull": 71,
-   "nstmt": 7,
-   "flags": [
-    "cites Proposition 10.7, which is still OPEN in the repo"
-   ]
-  },
-  {
    "file": "infra_11_10_zero_ktype.lean",
    "hole": "AEC.infra_11_10_zero_ktype",
    "orig": "AEC/Section11/infra_11_10_zero_ktype.lean",
@@ -287,16 +129,6 @@
     "cites Proposition 10.7, which is still OPEN in the repo",
     "cites Corollary 10.10, which is still OPEN in the repo"
    ]
-  },
-  {
-   "file": "infra_10_7_st_local.lean",
-   "hole": "AEC.infra_10_7_st_local",
-   "orig": "AEC/Section10/infra_10_7_st_local.lean",
-   "line": 23,
-   "lines": 2341,
-   "nfull": 93,
-   "nstmt": 26,
-   "flags": []
   },
   {
    "file": "infra_12_5_raw.lean",
@@ -315,16 +147,6 @@
    "line": 23,
    "lines": 634,
    "nfull": 31,
-   "nstmt": 0,
-   "flags": []
-  },
-  {
-   "file": "infra_86_scheme.lean",
-   "hole": "AEC.infra_86_scheme",
-   "orig": "AEC/Section8/infra_86_scheme.lean",
-   "line": 23,
-   "lines": 1250,
-   "nfull": 48,
    "nstmt": 0,
    "flags": []
   },
@@ -351,28 +173,6 @@
    ]
   },
   {
-   "file": "infra_11_7_objects.lean",
-   "hole": "AEC.infra_11_7_objects",
-   "orig": "AEC/Section11/infra_11_7_objects.lean",
-   "line": 24,
-   "lines": 2124,
-   "nfull": 92,
-   "nstmt": 25,
-   "flags": [
-    "cites Proposition 11.6, which is still OPEN in the repo"
-   ]
-  },
-  {
-   "file": "infra_9_8_above.lean",
-   "hole": "AEC.infra_9_8_above",
-   "orig": "AEC/Section9/infra_9_8_above.lean",
-   "line": 23,
-   "lines": 966,
-   "nfull": 37,
-   "nstmt": 1,
-   "flags": []
-  },
-  {
    "file": "infra_12_2_step.lean",
    "hole": "AEC.infra_12_2_step",
    "orig": "AEC/Section12/infra_12_2_step.lean",
@@ -390,28 +190,6 @@
    "lines": 1330,
    "nfull": 49,
    "nstmt": 0,
-   "flags": []
-  },
-  {
-   "file": "infra_11_13_dominated.lean",
-   "hole": "AEC.infra_11_13_dominated",
-   "orig": "AEC/Section11/infra_11_13_dominated.lean",
-   "line": 23,
-   "lines": 1967,
-   "nfull": 89,
-   "nstmt": 2,
-   "flags": [
-    "cites Claim 11.11, which is still OPEN in the repo"
-   ]
-  },
-  {
-   "file": "infra_10_6_scheme.lean",
-   "hole": "AEC.infra_10_6_scheme",
-   "orig": "AEC/Section10/infra_10_6_scheme.lean",
-   "line": 23,
-   "lines": 1735,
-   "nfull": 63,
-   "nstmt": 6,
    "flags": []
   }
  ],

@@ -5716,3 +5716,5 @@ Fix (scripts only; statusChanges untouched):
 ### infra_11_12_fb_source_congr (stub, Dec 15)
 
 REPAIR OF STUB DECOMPOSITION: step (b) of the fb_congr plan is its own node, AEC/Section11/infra_11_12_fb_source_congr.lean: tied freeness of a lift depends only on the Galois type of the tuple it lifts (IsTiedFreeMixed f q' y e' and SameGaloisType q q' eq refl give IsTiedFreeMixed f q y (eq.trans e')). aec.tex 2688: "realize $ q^{B} $ in a further extension. The joint type of $ (x, y) $ over $ A $, denoted $ p \otimes q $, is independent of all choices." It reached the board through the header mechanism (no catalog hand edit).
+- infra_11_12_fb_source_congr proved (Dec 15): infra_79s_tiedFreeMixed_left_congr, with the diagram hypothesis from infra_79s_diagramEq_of_sameGalois reindexed along Equiv.sumCongr eq refl (round trip by Equiv.symm_apply_apply). sorryAx-free.
+- todo/: deleted the 21 standalone hole files whose nodes are solved (done, or provisional with no sorry of their own: infra_11_12_finite_bound), and their .index.json entries.
