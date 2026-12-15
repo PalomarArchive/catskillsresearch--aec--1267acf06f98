@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T06:17:58Z",
+ "updated": "2026-12-15T06:19:28Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 15,
- "doneCount": 1822,
+ "sorryCount": 14,
+ "doneCount": 1823,
  "counts": {
   "open": 9,
-  "blocked": 11,
+  "blocked": 10,
   "provisional": 41,
-  "done": 1822,
+  "done": 1823,
   "idk": 0
  },
  "goalCounts": {
@@ -19,9 +19,9 @@
  },
  "subgoalCounts": {
   "open": 9,
-  "blocked": 11,
+  "blocked": 10,
   "provisional": 28,
-  "done": 1630,
+  "done": 1631,
   "idk": 0
  },
  "legend": {
@@ -46,33 +46,13 @@
  "statusChanges": [
   {
    "id": "infra_11_11_fl_choose",
-   "from": "provisional",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_11_11_fl_closure_reflect",
-   "from": "provisional",
-   "to": "open"
-  },
-  {
-   "id": "infra_11_11_fl_fresh_free",
-   "from": "provisional",
+   "from": "blocked",
    "to": "open"
   },
   {
    "id": "infra_11_11_fl_indep_insert",
-   "from": "provisional",
-   "to": "open"
-  },
-  {
-   "id": "infra_11_11_fl_push_indep",
-   "from": "provisional",
-   "to": "open"
-  },
-  {
-   "id": "infra_11_11_fl_value_diag",
-   "from": "provisional",
-   "to": "open"
+   "from": "open",
+   "to": "done"
   }
  ],
  "difficultyCounts": {
@@ -86,7 +66,7 @@
   "blocked": {
    "T1": 0,
    "T2": 1,
-   "T3": 2,
+   "T3": 1,
    "T4": 6,
    "T5": 2
   },
@@ -11790,7 +11770,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 3,
+   "column": 2,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -11809,7 +11789,7 @@
    "label": "Claim 11.11: choose m good approximation indices independent over D_s",
    "section": 11,
    "file": "AEC/Section11/infra_11_11_fl_choose.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "aec.tex 4454 'Choose the family longer than the union of these finitely many exceptional sets.' REPAIR OF ENGLISH PROOF: entries chosen one at a time.",
    "path": "main",
@@ -11830,9 +11810,7 @@
    "deps": [
     "infra_11_11_fl_indep_insert"
    ],
-   "blockers": [
-    "infra_11_11_fl_indep_insert"
-   ],
+   "blockers": [],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -11845,7 +11823,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_11_11_fl_closure_reflect",
@@ -11884,7 +11862,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_11_11_fl_finite_char",
@@ -11962,7 +11940,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_11_11_fl_indep",
@@ -11997,7 +11975,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 4,
+   "column": 3,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -12016,7 +11994,7 @@
    "label": "Claim 11.11: exchange step for independence over D_s",
    "section": 11,
    "file": "AEC/Section11/infra_11_11_fl_indep_insert.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4338, 4456 relative rank.",
    "path": "main",
@@ -12029,7 +12007,6 @@
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -12201,7 +12178,7 @@
     "tier": "T2",
     "tierName": "easy"
    },
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_11_11_fl_rank",
@@ -12318,7 +12295,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_11_11_free_lift",
@@ -12363,7 +12340,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 5,
+   "column": 4,
    "startStep": "Translate failure of freshness into a rank bound and isolate the contradiction with the fresh singleton."
   },
   {
@@ -13454,7 +13431,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 6,
+   "column": 5,
    "startStep": "Extract the witnessing chain and isolate a stage where a_n and d have the required product over X.",
    "difficulty": {
     "features": {
@@ -13802,7 +13779,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 7
+   "column": 6
   },
   {
    "id": "infra_11_12_finite_chain",
@@ -14120,7 +14097,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 6
+   "column": 5
   },
   {
    "id": "infra_11_13_embed",
@@ -14166,7 +14143,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 7
+   "column": 6
   },
   {
    "id": "infra_11_13_enum_fresh",
@@ -15508,7 +15485,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 8,
+   "column": 7,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -15846,7 +15823,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 8,
+   "column": 7,
    "startStep": "State the boundary-diagram and inside-target extension substeps separately; start with the exact occurrence-tagged boundary invariant."
   },
   {
@@ -15887,7 +15864,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 8,
+   "column": 7,
    "startStep": "Formalize the occurrence-tagged boundary-list conclusion before attempting the return-tree argument."
   },
   {
@@ -16380,7 +16357,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 8,
+   "column": 7,
    "startStep": "Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound."
   },
   {
@@ -16503,7 +16480,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 9,
+   "column": 8,
    "startStep": "First prove a μ-sized convex strip can avoid the old tuple supports, then state realization over the outside layout."
   },
   {
@@ -17662,7 +17639,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 9
+   "column": 8
   },
   {
    "id": "infra_14_4_assemble",
@@ -18281,7 +18258,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 10
+   "column": 9
   },
   {
    "id": "infra_14_5_remaining",
@@ -72918,7 +72895,11 @@
   }
  ],
  "frontier": [
-  "infra_11_11_fl_indep_insert"
+  "infra_11_11_fl_choose",
+  "infra_11_11_fl_closure_reflect",
+  "infra_11_11_fl_fresh_free",
+  "infra_11_11_fl_push_indep",
+  "infra_11_11_fl_value_diag"
  ],
- "columnCount": 10
+ "columnCount": 9
 }
