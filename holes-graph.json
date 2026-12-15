@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T07:26:04Z",
+ "updated": "2026-12-15T07:27:10Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 17,
- "doneCount": 1854,
+ "sorryCount": 16,
+ "doneCount": 1855,
  "counts": {
-  "open": 11,
+  "open": 10,
   "blocked": 6,
   "provisional": 32,
-  "done": 1854,
+  "done": 1855,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 11,
+  "open": 10,
   "blocked": 6,
   "provisional": 22,
-  "done": 1659,
+  "done": 1660,
   "idk": 0
  },
  "legend": {
@@ -45,30 +45,15 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_9_second",
+   "id": "infra_11_9_sc_categorical",
    "from": "open",
-   "to": "provisional"
-  },
-  {
-   "id": "infra_11_9_sc_back",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_11_9_sc_core",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_11_9_sc_union",
-   "from": "open",
-   "to": "blocked"
+   "to": "done"
   }
  ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 2,
+   "T2": 1,
    "T3": 2,
    "T4": 5,
    "T5": 2
@@ -15639,7 +15624,7 @@
    "label": "Theorem 11.9 (Classification with prescribed basis maps): a back step: the forth step with the two targets interchanged",
    "section": 11,
    "file": "AEC/Section11/infra_11_9_sc_back.lean",
-   "detail": "TRANSITIVE-BLOCKED on infra_11_9_sc_forth. aec.tex 4494 \"A back step applies the same construction with the roles interchanged.\"",
+   "detail": "aec.tex 4494 \"A back step applies the same construction with the roles interchanged.\"",
    "path": "main",
    "status": "blocked",
    "kind": "infra",
@@ -15683,17 +15668,16 @@
    "file": "AEC/Section11/infra_11_9_sc_categorical.lean",
    "detail": "aec.tex 4413 \"In particular G_L is categorical at these levels.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 11.9 (Classification with prescribed basis maps): the first assertion with a root isomorphism gives categoricity of G_L at the level",
    "sectionTitle": "Section 11",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -15719,7 +15703,7 @@
    "label": "Theorem 11.9 (Classification with prescribed basis maps): the back-and-forth: alternating forth and back steps along the two exhaustions, then the union",
    "section": 11,
    "file": "AEC/Section11/infra_11_9_sc_core.lean",
-   "detail": "TRANSITIVE-BLOCKED on infra_11_9_sc_back, infra_11_9_sc_exhaust, infra_11_9_sc_forth, infra_11_9_sc_init, infra_11_9_sc_union. aec.tex 4492-4496 \"Construct alternating isomorphisms between subextensions of the two targets. ... A back step applies the same construction with the roles interchanged. The union of these countably many coherent isomorphisms covers both targets\"",
+   "detail": "aec.tex 4492-4496 \"Construct alternating isomorphisms between subextensions of the two targets. ... A back step applies the same construction with the roles interchanged. The union of these countably many coherent isomorphisms covers both targets\"",
    "path": "main",
    "status": "blocked",
    "kind": "infra",
@@ -16035,7 +16019,7 @@
    "label": "Theorem 11.9 (Classification with prescribed basis maps): the union of the coherent isomorphisms of an exhausting chain of stages is a system isomorphism over X realizing the prescribed bijections",
    "section": 11,
    "file": "AEC/Section11/infra_11_9_sc_union.lean",
-   "detail": "TRANSITIVE-BLOCKED on infra_11_9_sc_reflect. aec.tex 4496 \"The union of these countably many coherent isomorphisms covers both targets, since every list in both exhaustions is eventually included. It is therefore a system isomorphism over X. It realizes all prescribed basis bijections: every basis element is eventually in the domain, and the invariant determines its image.\"",
+   "detail": "aec.tex 4496 \"The union of these countably many coherent isomorphisms covers both targets, since every list in both exhaustions is eventually included. It is therefore a system isomorphism over X. It realizes all prescribed basis bijections: every basis element is eventually in the domain, and the invariant determines its image.\"",
    "path": "main",
    "status": "blocked",
    "kind": "infra",
@@ -16089,7 +16073,6 @@
    "sorryCount": 0,
    "holes": [],
    "blockers": [
-    "infra_11_9_sc_categorical",
     "infra_11_9_sc_core",
     "infra_11_9_sc_root_iso",
     "infra_11_9_sc_scheme",

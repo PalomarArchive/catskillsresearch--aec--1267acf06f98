@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-15T07:26:04Z\
-**`sorry` tokens in `AEC/`:** 17 · 11 open · 6 blocked · 0 idk · 1854 done + 32 provisional · 1903 nodes.
+**Updated:** 2026-12-15T07:27:10Z\
+**`sorry` tokens in `AEC/`:** 16 · 10 open · 6 blocked · 0 idk · 1855 done + 32 provisional · 1903 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,16 +18,12 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_11_9_second` | open | provisional |
-| `infra_11_9_sc_back` | open | blocked |
-| `infra_11_9_sc_core` | open | blocked |
-| `infra_11_9_sc_union` | open | blocked |
+| `infra_11_9_sc_categorical` | open | done |
 
 ## Open now
 
 | Node | Kind | Label | File | Start here | Blocked by |
 |---|---|---|---|---|---|
-| `infra_11_9_sc_categorical` | infra | Theorem 11.9 (Classification with prescribed basis maps): the first assertion with a root isomorphism gives categoricity of G_L at the level | `AEC/Section11/infra_11_9_sc_categorical.lean` |  |  |
 | `infra_11_9_sc_exhaust` | infra | Theorem 11.9 (Classification with prescribed basis maps): countable exhaustion of a target by bounded lists | `AEC/Section11/infra_11_9_sc_exhaust.lean` |  |  |
 | `infra_11_9_sc_forth` | infra | Theorem 11.9 (Classification with prescribed basis maps): a forth step: the next bounded list of the first target is taken into a larger stage | `AEC/Section11/infra_11_9_sc_forth.lean` |  |  |
 | `infra_11_9_sc_init` | infra | Theorem 11.9 (Classification with prescribed basis maps): the initial stage: X itself, with the identity | `AEC/Section11/infra_11_9_sc_init.lean` |  |  |
@@ -2116,7 +2112,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_9_first_zero` | infra | Theorem 11.9 first assertion, no axes |  |
 | provisional | `infra_11_9_remaining` | infra | infra_11_9_remaining: remaining hole upstream of infra_11_9_assemble | `infra_11_9_second` |
 | blocked | `infra_11_9_sc_back` | infra | Theorem 11.9 (Classification with prescribed basis maps): a back step: the forth step with the two targets interchanged | `infra_11_9_sc_forth` |
-| open | `infra_11_9_sc_categorical` | infra | Theorem 11.9 (Classification with prescribed basis maps): the first assertion with a root isomorphism gives categoricity of G_L at the level |  |
+| done | `infra_11_9_sc_categorical` | infra | Theorem 11.9 (Classification with prescribed basis maps): the first assertion with a root isomorphism gives categoricity of G_L at the level |  |
 | blocked | `infra_11_9_sc_core` | infra | Theorem 11.9 (Classification with prescribed basis maps): the back-and-forth: alternating forth and back steps along the two exhaustions, then the union | `infra_11_9_sc_back`, `infra_11_9_sc_exhaust`, `infra_11_9_sc_forth`, `infra_11_9_sc_init`, `infra_11_9_sc_union` |
 | open | `infra_11_9_sc_exhaust` | infra | Theorem 11.9 (Classification with prescribed basis maps): countable exhaustion of a target by bounded lists |  |
 | open | `infra_11_9_sc_forth` | infra | Theorem 11.9 (Classification with prescribed basis maps): a forth step: the next bounded list of the first target is taken into a larger stage |  |
@@ -2126,7 +2122,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | open | `infra_11_9_sc_scheme` | infra | Theorem 11.9 (Classification with prescribed basis maps): refine the levels: Proposition 11.7 gives G_L as a working package, Claim 11.10 its fresh types, Claims 11.12 and 11.13 their clauses, on levels of countable cofinality |  |
 | open | `infra_11_9_sc_transport` | infra | Theorem 11.9 (Classification with prescribed basis maps): transport to G_L: the second assertion for arbitrary pointed systems follows from the same assertion for objects of G_L with their faces |  |
 | blocked | `infra_11_9_sc_union` | infra | Theorem 11.9 (Classification with prescribed basis maps): the union of the coherent isomorphisms of an exhausting chain of stages is a system isomorphism over X realizing the prescribed bijections | `infra_11_9_sc_reflect` |
-| provisional | `infra_11_9_second` | infra | Theorem 11.9 second assertion from the first | `infra_11_9_sc_categorical`, `infra_11_9_sc_core`, `infra_11_9_sc_root_iso`, `infra_11_9_sc_scheme`, `infra_11_9_sc_transport` |
+| provisional | `infra_11_9_second` | infra | Theorem 11.9 second assertion from the first | `infra_11_9_sc_core`, `infra_11_9_sc_root_iso`, `infra_11_9_sc_scheme`, `infra_11_9_sc_transport` |
 | done | `infra_11_pointed_system` | infra | Pointed geometric systems |  |
 | done | `lemma_11_2` | goal | Lem 11.2 |  |
 | done | `lemma_11_4` | goal | Thm 11.4 |  |
