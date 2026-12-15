@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T16:43:47Z",
+ "updated": "2026-12-15T16:47:01Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 11,
- "doneCount": 1955,
+ "sorryCount": 10,
+ "doneCount": 1956,
  "counts": {
   "open": 5,
-  "blocked": 6,
+  "blocked": 5,
   "provisional": 37,
-  "done": 1955,
+  "done": 1956,
   "idk": 0
  },
  "goalCounts": {
@@ -19,9 +19,9 @@
  },
  "subgoalCounts": {
   "open": 5,
-  "blocked": 6,
+  "blocked": 5,
   "provisional": 28,
-  "done": 1759,
+  "done": 1760,
   "idk": 0
  },
  "legend": {
@@ -45,14 +45,14 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_5_exc_cut",
-   "from": "open",
-   "to": "done"
+   "id": "infra_12_5_reduce",
+   "from": "blocked",
+   "to": "open"
   },
   {
    "id": "infra_12_5_slot",
-   "from": "blocked",
-   "to": "open"
+   "from": "open",
+   "to": "done"
   }
  ],
  "difficultyCounts": {
@@ -66,7 +66,7 @@
   "blocked": {
    "T1": 0,
    "T2": 0,
-   "T3": 4,
+   "T3": 3,
    "T4": 2,
    "T5": 0
   },
@@ -20856,7 +20856,7 @@
    "file": "AEC/Section12/infra_12_5_reduce.lean",
    "detail": "aec.tex 4734 \"Let T be the union of the supporting positions of the two candidates and the chosen old supports of c. Put ζ = max σ, τ, |J₀|, |E|, ℵ₀.\"; 4744 \"The vector and frozen record determine the parameter order and both candidate support patterns up to the specified order identifications.\"",
    "path": "main",
-   "status": "blocked",
+   "status": "open",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 12.5 (Testing on rationally tiled parameter orders): reduction of two candidates over the tiled order to a frozen record of size ζ and a valid configuration of the tiled form (base positions, colours, slots v × ℚ)",
@@ -20876,9 +20876,7 @@
     "infra_12_5_freeze_card",
     "infra_12_5_slot"
    ],
-   "blockers": [
-    "infra_12_5_slot"
-   ],
+   "blockers": [],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -20944,17 +20942,16 @@
    "file": "AEC/Section12/infra_12_5_slot.lean",
    "detail": "aec.tex 4742 \"For each tile label i and strict cut u of F, record the ordinal length α_{i,u} of the horizontal positions of nonexceptional fibers of tile i lying in that cut. These positions form an interval of the well-order H_i.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 12.5 (Testing on rationally tiled parameter orders): for each strict cut u of F and colour, the nonfrozen old positions in u of that colour form (horizontal positions of nonexceptional fibres of the tile in u, a well-ordered set of ordinal length α_{i,u}) × ℚ",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
