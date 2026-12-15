@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T14:54:33Z",
+ "updated": "2026-12-15T14:56:03Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 11,
- "doneCount": 1931,
+ "sorryCount": 10,
+ "doneCount": 1932,
  "counts": {
   "open": 8,
-  "blocked": 3,
+  "blocked": 2,
   "provisional": 33,
-  "done": 1931,
+  "done": 1932,
   "idk": 0
  },
  "goalCounts": {
@@ -19,9 +19,9 @@
  },
  "subgoalCounts": {
   "open": 8,
-  "blocked": 3,
+  "blocked": 2,
   "provisional": 24,
-  "done": 1735,
+  "done": 1736,
   "idk": 0
  },
  "legend": {
@@ -45,28 +45,28 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_2_act_forward",
-   "from": "open",
-   "to": "provisional"
+   "id": "infra_12_2_fw_present",
+   "from": "blocked",
+   "to": "open"
   },
   {
-   "id": "infra_12_2_fw_present",
+   "id": "infra_12_2_fw_present_transport",
    "from": "open",
-   "to": "blocked"
+   "to": "done"
   }
  ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 2,
-   "T3": 1,
+   "T2": 1,
+   "T3": 2,
    "T4": 4,
    "T5": 1
   },
   "blocked": {
    "T1": 0,
    "T2": 0,
-   "T3": 1,
+   "T3": 0,
    "T4": 2,
    "T5": 0
   },
@@ -17303,7 +17303,7 @@
     "tier": "T2",
     "tierName": "easy"
    },
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_12_2_fw_ident",
@@ -17341,7 +17341,7 @@
     "tier": "T4",
     "tierName": "hard"
    },
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_12_2_fw_local",
@@ -17379,7 +17379,7 @@
     "tier": "T4",
     "tierName": "hard"
    },
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_12_2_fw_pad",
@@ -17417,16 +17417,16 @@
     "tier": "T5",
     "tierName": "major"
    },
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_12_2_fw_present",
    "label": "Theorem 12.2 (Exact geometric boundary lifting): (f2) presentation: at a sufficiently closed level every pointed system uniform at µ has a tiled presentation over every tiled datum at µ of one fixed pointed template (Proposition 11.6 and Theorem 11.9(1)), and the template's initial order is below µ",
    "section": 12,
    "file": "AEC/Section12/infra_12_2_fw_present.lean",
-   "detail": "TRANSITIVE-BLOCKED on infra_12_2_fw_present_transport. aec.tex 4770 \"Use Proposition 11.6 and geometric categoricity to present the two systems by tiled presentations.\"",
+   "detail": "aec.tex 4770 \"Use Proposition 11.6 and geometric categoricity to present the two systems by tiled presentations.\"",
    "path": "main",
-   "status": "blocked",
+   "status": "open",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 12.2 (Exact geometric boundary lifting): (f2) presentation: at a sufficiently closed level every pointed system uniform at µ has a tiled presentation over every tiled datum at µ of one fixed pointed template (Proposition 11.6 and Theorem 11.9(1)), and the template's initial order is below µ",
@@ -17444,9 +17444,7 @@
    "deps": [
     "infra_12_2_fw_present_transport"
    ],
-   "blockers": [
-    "infra_12_2_fw_present_transport"
-   ],
+   "blockers": [],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -17459,7 +17457,7 @@
     "tier": "T3",
     "tierName": "moderate"
    },
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_12_2_fw_present_transport",
@@ -17468,17 +17466,16 @@
    "file": "AEC/Section12/infra_12_2_fw_present_transport.lean",
    "detail": "aec.tex 4770 \"Use Proposition 11.6 and geometric categoricity to present the two systems by tiled presentations.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 12.2 (Exact geometric boundary lifting): (f2a) a tiled presentation transports along a pointed system isomorphism (bijective on every vertex) to the target system",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -17535,7 +17532,7 @@
     "tier": "T4",
     "tierName": "hard"
    },
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_12_2_fw_strip",
@@ -17573,7 +17570,7 @@
     "tier": "T3",
     "tierName": "moderate"
    },
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_12_2_inactive_bij",
@@ -19920,7 +19917,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2,
+   "column": 1,
    "startStep": "Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound."
   },
   {
@@ -20009,7 +20006,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3,
+   "column": 2,
    "startStep": "First prove a μ-sized convex strip can avoid the old tuple supports, then state realization over the outside layout."
   },
   {
@@ -20993,7 +20990,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3
+   "column": 2
   },
   {
    "id": "infra_14_4_assemble",
@@ -76876,7 +76873,14 @@
   }
  ],
  "frontier": [
-  "infra_12_2_fw_present_transport"
+  "infra_12_2_fw_datum",
+  "infra_12_2_fw_ident",
+  "infra_12_2_fw_local",
+  "infra_12_2_fw_pad",
+  "infra_12_2_fw_present",
+  "infra_12_2_fw_realize",
+  "infra_12_2_fw_strip",
+  "infra_12_5_raw"
  ],
- "columnCount": 3
+ "columnCount": 2
 }

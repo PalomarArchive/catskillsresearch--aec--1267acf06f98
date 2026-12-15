@@ -2,6 +2,7 @@ module
 
 public import AEC.Section11.TiledPresentation
 public import AEC.Section11.PointedSystem
+public import AEC.Section2.DirectedLimit
 
 /-!
 - result: Theorem 12.2 (Exact geometric boundary lifting)
@@ -27,7 +28,31 @@ theorem infra_12_2_fw_present_transport {K : AbstractElementaryClass.{u}} {D : M
     (d : TiledOrders Tm.J₀ σ) {X Y : GeometricSystem K n L} {PX : X.IsPointed D}
     {PY : Y.IsPointed D} (f : PointedSystemMap PX PY) (hf : ∀ t, Function.Bijective (f.onVertex t))
     (pX : TiledPresentation Tm d PX) : Nonempty (TiledPresentation Tm d PY) := by
-  sorry
+  classical
+  let e : ∀ t, (X.vertex t).carrier ≃[K.τ] (Y.vertex t).carrier :=
+    fun t => embeddingEquivOfSurjective (f.onVertex t) (hf t).2
+  have he : ∀ t x, e t x = f.onVertex t x := fun t x => rfl
+  have hsymm : ∀ t y, f.onVertex t ((e t).symm y) = y := fun t y => by
+    rw [← he]; exact (e t).apply_symm_apply y
+  refine ⟨{ iso := fun t => (pX.iso t).comp (e t).symm, comm := ?_, pointed := ?_ }⟩
+  · intro s t hst y
+    simp only [Language.Equiv.comp_apply]
+    rw [← pX.comm hst]
+    congr 1
+    apply (hf t).1
+    rw [hsymm]
+    have H := congrArg (fun g => g ((e s).symm y)) (f.comm hst)
+    simp only [Language.Embedding.comp_apply] at H
+    rw [H, hsymm]
+  · intro s a
+    simp only [Language.Equiv.comp_apply]
+    rw [← pX.pointed s a]
+    congr 1
+    apply (hf s).1
+    rw [hsymm]
+    have H := congrArg (fun g => g a) (f.pointed s)
+    simp only [Language.Embedding.comp_apply] at H
+    exact H.symm
 
 end
 end AEC

@@ -2036,7 +2036,6 @@
   ],
   "infra_12_2_fw_present_transport": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -8287,7 +8286,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T14:54:24Z",
+ "generated": "2026-12-15T14:56:02Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",
