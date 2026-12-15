@@ -11,37 +11,37 @@ Suppose the family is indexed by a set I of uncountable cardinality κ, and the 
 
 Let $ U_{α} $ be the union of the family on $ I_{α}. $ The induction hypothesis gives $ U_{α} ∈ $ K. For α < β, every member indexed by $ I_{α} $ is strong in $ U_{β}. $ The inductive common-upper-bound assertion therefore gives $ U_{α} ≤_{K} U_{β}. $ The chain axioms now give the required union over I. If the original
 
-Unbounded categoricity
+Unbounded categoricity. Order presentations and orbit reversal
 
-Orderand orbitpresentationsreversal
 
-Single-model diagrams
 
-Uniformcompacttestingplacementand
+Single-model diagrams. Uniform testing and compact placement
 
-Working schemes
 
-ExtensionsFreerelativecontrolledextensionisolationandby a mark
+
+Working schemes. Free extension and relative isolation. Extensions controlled by a mark
+
+
 
 Minimal type
 
 Fixed pointed models
 
-Finite marked systems
+Finite marked systems. Exact boundary lifting at fixed depth. [Side box:] Common marked level. All finite marked depths
 
-Exactatboundaryfixed depthlifting AllCommonfinite markedmarkeddepthslevel
 
-No proper extension
 
-withmodelBasisunchangedsizesizeonequalsapointstail
+No proper extension with unchanged points. Basis size equals model size on a tail
 
-Common geometric level
 
-Exact liftingGeometricand relativefor eachsystemsbasesfinite shape growthAllAbovefinitethresholdtheshapesno-
 
-Induction through
+Geometric systems and relative bases. Exact lifting for each finite shape. [Side box:] Common geometric level. All finite shapes. Above the no-growth threshold
 
-Categoricitylarger cardinalitieson a tail
+
+
+Induction through larger cardinalities. Categoricity on a tail
+
+
 
 Figure 1: The qualitative proof, ordered by its principal dependencies. The two dashed boxes are separate applications of Section 13. The first makes all finite marked depths available for the no-growth argument over the fixed point. The second is chosen after that argument and supplies the starting cardinal for the final transfer. These classes of common levels need not contain a tail. The small-code reduction then gives the uniform threshold of Theorem 1.2.
 
@@ -69,9 +69,9 @@ Conversely, suppose a structure M is the union of a nonempty directed family of 
 
 M is a union of a nonempty directed family of allowed small models, with all its directed inclusions allowed by the small-pair code.
 
-S
 
-nonemptyTo recoverdirectedthe strongsubfamilyrelation,E ⊆ Drequirewith Ma =directedS E. IfpresentationM $ ≤_{K} $ N, useND== D(ND of) thisand kindE = D(Mand);a
+
+To recover the strong relation, require a directed presentation $ N = \bigcup \mathcal{D} $ of this kind and a nonempty directed subfamily $ \mathcal{E} ⊆ \mathcal{D} $ with $ M = \bigcup \mathcal{E} $. If $ M ≤_{K} N $, use $ \mathcal{D} = \mathcal{D}(N) $ and $ \mathcal{E} = \mathcal{D}(M) $;
 
 transitivity makes the second a subfamily of the first. In the reverse direction, every member of
 

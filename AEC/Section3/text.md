@@ -133,9 +133,9 @@ Lemma 3.7 (Closure of ordinal supports). Let $ θ^{+} ≤ a $ be infinite cardin
 
 Proof. Construct increasing sets $ S_{i} ⊆ β $ for $ i < θ^{+}, $ starting with S. At a successor stage consider all strict slots over the entire well-ordered set $ S_{i}. $ There are at most $ |S_{i} | + 1 ≤ a $ of them. In each finite slot add every point; in each infinite slot add a countably infinite subset. Together with $ S_{i} $ this realizes every finite order/equality pattern over $ S_{i} $ which occurs in β. At limits take unions. The cardinality stays at most a throughout.
 
-S
 
-$ θ^{+}. SetForT_{0}a $ given= i<θfinite+ $ S_{i}. $ tuple,Every keepset Pany⊆ $ T_{0}coordinatesof $ size at mostalreadyθ $ isincontainedS_{i} $ and matchin $ someitsS_{i}other, $ by regularitycoordinatesof
+
+Set $ T_{0} = \bigcup_{i<θ^{+}} S_{i} $. Every set $ P ⊆ T_{0} $ of size at most θ is contained in some $ S_{i} $, by regularity of $ θ^{+} $. For a given finite tuple, keep any coordinates already in $ S_{i} $ and match its other coordinates
 
 in their respective slots using the next stage. This proves the asserted property over P. Since $ |T_{0} | ≤ a < $ cf(β), $ T_{0} $ is bounded in β. Each $ S_{i} $ is bounded too, and its uppermost slot is infinite. The next stage therefore contains points above all of $ S_{i}. $ Every at-most-θ subset of $ T_{0} $ is bounded in this way, proving $ cf(T_{0}) > $ θ.
 
@@ -145,7 +145,7 @@ Proof. Choose α < β above $ T_{0}. $ Indecomposability of β gives α + δ < �
 
 Fix a parameter subset P ⊆ T of size at most θ and a finite tuple in β. Match the coordinates below α into $ T_{0} $ over $ P ∩ T_{0} $ using Lemma 3.7. Keep coordinates in J fixed. The parameters in J, together with these finitely many retained coordinates, are bounded in J because cf(δ) > θ. Match all coordinates at or beyond the end of J by suitably many distinct points of J above that bound, retaining any repetitions. The three portions stay in their correct mutual order, and this gives the required finite tuple over P.
 
-A sequenceHere $ Γ_{T} $ of= $ Z^{(T)}at $ mostis identifiedθ points withof H(Tits)imageuses atin $ mostΓ_{β}, $ andθ ordinalH(T) $ =positionsQ^{(Γ_{T}}) $ within itsits finiteimagecodes.in H(β).A
+Here $ Γ_{T} = \mathbb{Z}^{(T)} $ is identified with its image in $ Γ_{β} $, and $ H(T) = \mathbb{Q}^{(Γ_{T})} $ with its image in $ H(β) $. A sequence of at most θ points of $ H(T) $ uses at most θ ordinal positions within its finite codes. A
 
 witness in H(β) to an occupied strict slot uses only finitely many additional ordinal positions. Match those into T over all the parameter positions and retain the integer and rational coefficients. Lemma 3.2 makes every comparison with the sequence unchanged. The resulting point of H(T) witnesses that slot. The reverse implication follows from inclusion.
 

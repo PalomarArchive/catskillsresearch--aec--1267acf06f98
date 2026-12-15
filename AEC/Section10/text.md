@@ -69,9 +69,9 @@ For completeness, a maximal independent subset of a set can be constructed by we
 
 For infinite bases H, J of the same closed set, choose for each j ∈ J a finite support $ S_{j} ⊆ $ H.
 
-S
 
-Thencannotcl(J)belong⊆ $ cl(^{S_{j∈J}}to $ the $ spanS_{j}). $ ofIndependencethe other members.of H impliesHence H|H|⊆≤ |J|;j∈J $ interchangingS_{j}, $ because athememberbases ofgivesH
+
+Then $ \operatorname{cl}(J) ⊆ \operatorname{cl}(\bigcup_{j∈J} S_{j}) $. Independence of H implies $ H ⊆ \bigcup_{j∈J} S_{j} $, because a member of H cannot belong to the span of the other members. Hence $ |H| ≤ |J| $; interchanging the bases gives
 
 the reverse inequality. The finite argument excludes the possibility of one basis finite and the other infinite. Finally, for a closed C, the operator U 7→ cl(C ∪ U) \ C on P (M) \ C satisfies the same closure and exchange axioms. Finite character follows by discarding all but the finitely many entries of U in a dependence witness. Applying the preceding constructions to this operator gives relative bases and their finite supports.
 

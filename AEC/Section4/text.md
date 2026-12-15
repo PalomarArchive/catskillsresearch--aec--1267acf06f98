@@ -109,9 +109,9 @@ A support profile over X records the labels for d, its formal support order $ T_
 
 Call a hit of a new parameter support on $ T_{0}, $ or the separation of two positions in one cluster by a new parameter support, a new event. For X' ⊇ X, all continuations of a profile with no new event over $ S_{X'} $ have the same natural diagram over X'. Within each old slot, the whole cluster can only change its position across a block of new parameter positions. The slots are disjoint, so Lemma 4.6 applies simultaneously.
 
-Suppose no placement solves all the prescriptions. Start with any $ X_{0} $ of size at most χ. Given $ X_{i}, $ choose for every profile over $ X_{i} a $ continuation with no new event over all of I. It fails a prescription on some set of at most χ parameters. Adjoin one such failing set for each profile to obtain $ X_{i+1}. $ At limits take unions, and carry out $ σ^{+} $ stages. Every set constructed, including S
+Suppose no placement solves all the prescriptions. Start with any $ X_{0} $ of size at most χ. Given $ X_{i}, $ choose for every profile over $ X_{i} a $ continuation with no new event over all of I. It fails a prescription on some set of at most χ parameters. Adjoin one such failing set for each profile to obtain $ X_{i+1}. $ At limits take unions, and carry out $ σ^{+} $ stages. Every set constructed, including
 
-$ X_{∗} $ Take= i<σa $ +placementX_{i}, $ has sizerealizingat $ mostq_{X_{∗}} $ χ,. Atbecauseeach $ stageσ^{+} ≤ $ itsχ. profile over $ X_{i} $ was considered. If it had no
+$ X_{∗} = \bigcup_{i<σ^{+}} X_{i} $, has size at most χ, because $ σ^{+} ≤ χ $. Take a placement realizing $ q_{X_{∗}} $. At each stage its profile over $ X_{i} $ was considered. If it had no
 
 new event between $ S_{X_{i}} $ and $ S_{X_{i+1}}, $ the preceding no-event comparison would identify its diagram on the selected failing set with that of the chosen continuation. This contradicts its realization of $ q_{X_{∗}}. $ Thus it has a new event at every stage. A support position can be newly hit only once, and a pair can be newly separated only once. There are at most $ σ + σ^{2} = σ $ such events. They cannot occur at $ σ^{+} $ different stages.
 
