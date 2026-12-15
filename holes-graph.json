@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T13:19:15Z",
+ "updated": "2026-12-15T13:21:27Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 10,
- "doneCount": 1907,
+ "sorryCount": 9,
+ "doneCount": 1908,
  "counts": {
-  "open": 7,
+  "open": 6,
   "blocked": 3,
   "provisional": 35,
-  "done": 1907,
+  "done": 1908,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 7,
+  "open": 6,
   "blocked": 3,
   "provisional": 26,
-  "done": 1711,
+  "done": 1712,
   "idk": 0
  },
  "legend": {
@@ -45,7 +45,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_3_tree_out",
+   "id": "infra_12_3_tree_root",
    "from": "open",
    "to": "done"
   }
@@ -53,7 +53,7 @@
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 1,
+   "T2": 0,
    "T3": 2,
    "T4": 3,
    "T5": 1
@@ -18405,17 +18405,16 @@
    "file": "AEC/Section12/infra_12_3_tree_root.lean",
    "detail": "aec.tex 4706 \"Start with C_∅ = R_0 = X⁻ and the identity boundary map. Suppose the objects at level i have been constructed.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 12.3 (Joint boundary comparisons): (t3a) the root stage of strict height 1: C_∅ = R_0 = X⁻ with the copy f and the identity boundary map",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -18544,7 +18543,6 @@
    "blockers": [
     "infra_12_3_tree_extend",
     "infra_12_3_tree_limit",
-    "infra_12_3_tree_root",
     "infra_12_3_tree_succ",
     "infra_12_3_tree_union"
    ],
@@ -75883,7 +75881,6 @@
   "infra_12_2_succ_active",
   "infra_12_3_tree_extend",
   "infra_12_3_tree_limit",
-  "infra_12_3_tree_root",
   "infra_12_3_tree_succ",
   "infra_12_3_tree_union"
  ],
