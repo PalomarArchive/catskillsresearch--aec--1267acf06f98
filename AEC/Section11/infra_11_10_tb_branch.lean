@@ -6,6 +6,7 @@ public import AEC.Section11.infra_11_10_tb_succ
 public import AEC.Section11.infra_11_10_tb_limit
 public import AEC.Section11.infra_11_10_tb_le_refl
 public import AEC.Section11.infra_11_10_tb_le_trans
+public import AEC.Section11.infra_11_10_tb_engine
 
 /-!
 - result: Claim 11.10, internal lemma

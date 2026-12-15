@@ -1129,6 +1129,11 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_11_10_tb_engine": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_11_10_tb_exchange": [
    "propext",
    "Classical.choice",
@@ -7598,7 +7603,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T04:20:11Z",
+ "generated": "2026-12-15T04:28:17Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",
@@ -7824,6 +7829,7 @@
   "infra_11_10_tb_branch": "theorem",
   "infra_11_10_tb_build": "theorem",
   "infra_11_10_tb_common": "theorem",
+  "infra_11_10_tb_engine": "theorem",
   "infra_11_10_tb_exchange": "theorem",
   "infra_11_10_tb_fresh_stack": "theorem",
   "infra_11_10_tb_le_refl": "theorem",

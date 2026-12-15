@@ -5588,3 +5588,8 @@ REPAIR OF STUB DECOMPOSITION, for the limit step of Claim 11.10. aec.tex 4362 (L
 ### infra_11_10_tb_limit proved (Dec 14)
 
 aec.tex 4494: "At limit nodes take unions along the branch. ... The total size along a branch is µ, so all unions are allowed." This follows `infra_11_12_bd_limit`, with the given coherent maps kg as the chain maps, so no common upper bound is needed. The union is taken by `infra_11_5_union_system_inf` (#I < µ), realized by `Gb.realize`, and the stages map into it by φ ∘ g0_i, which carry pieces into pieces. One scheme arrow sk_i comes from `arrow_exists` for each stage. All the composites sf_i ; sk_i are equal, because they agree with the same geometric arrow X → union and face carriers are injective. Passed levels are the union of the stages' passed levels. Marks are read at any stage where the level was passed, which is well defined by the marks clause of `TbLe` and coherence. Complementary pieces are the union of the images. Diagrams move along sk_i as in `tb_succ`.
+
+
+
+### infra_11_10_tb_engine added (Dec 14)
+- New node AEC/Section11/infra_11_10_tb_engine.lean: copy of infra_78_coherent_chain_engine (AEC/Section7/ChainEngine.lean) whose associativity hypothesis is only required on composable arrows (Arr s t f, Arr t u g, Arr u v h). REPAIR OF STUB DECOMPOSITION: the branch recursion of Claim 11.10 (aec.tex 4494, "Build a tree of extensions of X at level µ. ... At limit nodes take unions along the branch") tags arrows with their end stages, and that composition is associative only on composable pairs, so the Section 7 engine (global associativity) does not apply verbatim.

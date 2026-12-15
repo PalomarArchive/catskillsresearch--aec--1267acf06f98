@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T04:20:11Z",
+ "updated": "2026-12-15T04:28:18Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 12,
- "doneCount": 1789,
+ "doneCount": 1790,
  "counts": {
   "open": 7,
   "blocked": 12,
   "provisional": 45,
-  "done": 1789,
+  "done": 1790,
   "idk": 0
  },
  "goalCounts": {
@@ -21,7 +21,7 @@
   "open": 7,
   "blocked": 12,
   "provisional": 31,
-  "done": 1598,
+  "done": 1599,
   "idk": 0
  },
  "legend": {
@@ -43,18 +43,7 @@
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed.",
   "Open tasks require a manually reviewed startStep and satisfied hard predecessors; difficulty scores only help choose among open tasks."
  ],
- "statusChanges": [
-  {
-   "id": "infra_11_10_tb_branch",
-   "from": "blocked",
-   "to": "open"
-  },
-  {
-   "id": "infra_11_10_tb_limit",
-   "from": "open",
-   "to": "done"
-  }
- ],
+ "statusChanges": [],
  "difficultyCounts": {
   "open": {
    "T1": 0,
@@ -10834,6 +10823,7 @@
    "declKind": "theorem",
    "deps": [
     "infra_11_10_tb_base",
+    "infra_11_10_tb_engine",
     "infra_11_10_tb_le_refl",
     "infra_11_10_tb_le_trans",
     "infra_11_10_tb_limit",
@@ -10921,6 +10911,33 @@
     "Quot.sound"
    ],
    "column": 8
+  },
+  {
+   "id": "infra_11_10_tb_engine",
+   "label": "Claim 11.10: transfinite recursion engine for a branch (copy of infra_78_coherent_chain_engine, associativity on arrows)",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_10_tb_engine.lean",
+   "status": "done",
+   "blocker": null,
+   "detail": "Copy of infra_78_coherent_chain_engine where composition is only required associative on composable arrows; drives the branch recursion of Claim 11.10 (aec.tex 4494 'Build a tree of extensions ... At limit nodes take unions along the branch').",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Claim 11.10: transfinite recursion engine for a branch (copy of infra_78_coherent_chain_engine, associativity on arrows)",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 10
   },
   {
    "id": "infra_11_10_tb_exchange",
@@ -71435,6 +71452,11 @@
   {
    "from": "infra_11_5_union_system_inf",
    "to": "infra_11_10_tb_limit",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_10_tb_engine",
+   "to": "infra_11_10_tb_branch",
    "kind": "hard"
   },
   {
