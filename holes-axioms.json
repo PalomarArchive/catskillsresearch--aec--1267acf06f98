@@ -1828,7 +1828,6 @@
   ],
   "infra_11_9_sc_reflect": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7830,7 +7829,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T07:35:02Z",
+ "generated": "2026-12-15T07:37:30Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",

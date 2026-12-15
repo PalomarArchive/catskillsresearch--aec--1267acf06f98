@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T07:35:03Z",
+ "updated": "2026-12-15T07:37:30Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 12,
- "doneCount": 1859,
+ "sorryCount": 11,
+ "doneCount": 1860,
  "counts": {
   "open": 6,
-  "blocked": 6,
+  "blocked": 5,
   "provisional": 32,
-  "done": 1859,
+  "done": 1860,
   "idk": 0
  },
  "goalCounts": {
@@ -19,9 +19,9 @@
  },
  "subgoalCounts": {
   "open": 6,
-  "blocked": 6,
+  "blocked": 5,
   "provisional": 22,
-  "done": 1664,
+  "done": 1665,
   "idk": 0
  },
  "legend": {
@@ -45,24 +45,29 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_9_sc_init",
+   "id": "infra_11_9_sc_reflect",
    "from": "open",
    "to": "done"
+  },
+  {
+   "id": "infra_11_9_sc_union",
+   "from": "blocked",
+   "to": "open"
   }
  ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 1,
-   "T4": 3,
+   "T3": 0,
+   "T4": 4,
    "T5": 2
   },
   "blocked": {
    "T1": 0,
    "T2": 0,
    "T3": 2,
-   "T4": 4,
+   "T4": 3,
    "T5": 0
   },
   "idk": {
@@ -15865,17 +15870,16 @@
    "file": "AEC/Section11/infra_11_9_sc_reflect.lean",
    "detail": "aec.tex 4494 \"The span identities show that its complementary pieces are exactly the specified images of the new pieces\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 11.9 (Classification with prescribed basis maps): an arrow of G_L carrying the pieces of U into the pieces of Y reflects them: an element sent into a piece of Y lies in the piece of U with that label",
    "sectionTitle": "Section 11",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -16015,7 +16019,7 @@
    "file": "AEC/Section11/infra_11_9_sc_union.lean",
    "detail": "aec.tex 4496 \"The union of these countably many coherent isomorphisms covers both targets, since every list in both exhaustions is eventually included. It is therefore a system isomorphism over X. It realizes all prescribed basis bijections: every basis element is eventually in the domain, and the invariant determines its image.\"",
    "path": "main",
-   "status": "blocked",
+   "status": "open",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 11.9 (Classification with prescribed basis maps): the union of the coherent isomorphisms of an exhausting chain of stages is a system isomorphism over X realizing the prescribed bijections",
@@ -16033,9 +16037,7 @@
    "deps": [
     "infra_11_9_sc_reflect"
    ],
-   "blockers": [
-    "infra_11_9_sc_reflect"
-   ],
+   "blockers": [],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -73687,8 +73689,7 @@
   }
  ],
  "frontier": [
-  "infra_11_9_sc_forth",
-  "infra_11_9_sc_reflect"
+  "infra_11_9_sc_forth"
  ],
  "columnCount": 5
 }
