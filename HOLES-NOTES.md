@@ -5755,3 +5755,4 @@ REPAIR OF STUB DECOMPOSITION. `infra_11_9_second` is now the assembly of eleven 
 - INTERPRETATION (sc_defs): the current isomorphism U1 ≅ U2 between subextensions of Y and Z is one object U of G_L with arrows to Y and Z over X (`infra_11_9_Stage`); no new hypothesis.
 - The zero-axis second assertion is proved first inside the assembly, since Claim 11.10 uses it for n ≠ 0 (4500 "The already proved second assertion for zero axes").
 - No paper-result statement changed.
+- sc_forth proved (Dec 15): 4494 "apply Claim 11.12 over the current subextension on the first side ... Claim 11.13, transported by the current isomorphism, embeds the enlarged subextension into the second target". The joint freshness of the e-images is proved inline from the stage's matching and injectivity of e (no separate stub needed).

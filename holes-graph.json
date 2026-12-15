@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T07:37:30Z",
+ "updated": "2026-12-15T07:42:40Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 11,
- "doneCount": 1860,
+ "sorryCount": 10,
+ "doneCount": 1861,
  "counts": {
   "open": 6,
-  "blocked": 5,
+  "blocked": 4,
   "provisional": 32,
-  "done": 1860,
+  "done": 1861,
   "idk": 0
  },
  "goalCounts": {
@@ -19,9 +19,9 @@
  },
  "subgoalCounts": {
   "open": 6,
-  "blocked": 5,
+  "blocked": 4,
   "provisional": 22,
-  "done": 1665,
+  "done": 1666,
   "idk": 0
  },
  "legend": {
@@ -45,28 +45,28 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_9_sc_reflect",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_11_9_sc_union",
+   "id": "infra_11_9_sc_back",
    "from": "blocked",
    "to": "open"
+  },
+  {
+   "id": "infra_11_9_sc_forth",
+   "from": "open",
+   "to": "done"
   }
  ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 0,
+   "T3": 1,
    "T4": 4,
-   "T5": 2
+   "T5": 1
   },
   "blocked": {
    "T1": 0,
    "T2": 0,
-   "T3": 2,
+   "T3": 1,
    "T4": 3,
    "T5": 0
   },
@@ -15631,7 +15631,7 @@
    "file": "AEC/Section11/infra_11_9_sc_back.lean",
    "detail": "aec.tex 4494 \"A back step applies the same construction with the roles interchanged.\"",
    "path": "main",
-   "status": "blocked",
+   "status": "open",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 11.9 (Classification with prescribed basis maps): a back step: the forth step with the two targets interchanged",
@@ -15649,9 +15649,7 @@
    "deps": [
     "infra_11_9_sc_forth"
    ],
-   "blockers": [
-    "infra_11_9_sc_forth"
-   ],
+   "blockers": [],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -15664,7 +15662,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_11_9_sc_categorical",
@@ -15734,7 +15732,6 @@
    ],
    "blockers": [
     "infra_11_9_sc_back",
-    "infra_11_9_sc_forth",
     "infra_11_9_sc_union"
    ],
    "difficulty": {
@@ -15749,7 +15746,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 3
+   "column": 2
   },
   {
    "id": "infra_11_9_sc_exhaust",
@@ -15795,17 +15792,16 @@
    "file": "AEC/Section11/infra_11_9_sc_forth.lean",
    "detail": "aec.tex 4494 \"At a forth step, apply Claim 11.12 over the current subextension on the first side to include the next bounded list and to use only remaining specified coordinates. Its new complementary list is bounded. The corresponding coordinates on the second side are jointly fresh over its current subextension. Claim 11.13, transported by the current isomorphism, embeds the enlarged subextension into the second target over that isomorphism and realizes their prescribed matching. Its image is the next subextension there. The span identities show that its complementary pieces are exactly the specified images of the new pieces, so the invariant is preserved.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 11.9 (Classification with prescribed basis maps): a forth step: the next bounded list of the first target is taken into a larger stage",
    "sectionTitle": "Section 11",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -15936,7 +15932,7 @@
     "tier": "T5",
     "tierName": "major"
    },
-   "column": 3
+   "column": 2
   },
   {
    "id": "infra_11_9_sc_scheme",
@@ -16050,7 +16046,7 @@
     "tier": "T4",
     "tierName": "hard"
    },
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_11_9_second",
@@ -16429,7 +16425,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3,
+   "column": 2,
    "startStep": "State the boundary-diagram and inside-target extension substeps separately; start with the exact occurrence-tagged boundary invariant."
   },
   {
@@ -16470,7 +16466,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3,
+   "column": 2,
    "startStep": "Formalize the occurrence-tagged boundary-list conclusion before attempting the return-tree argument."
   },
   {
@@ -16963,7 +16959,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3,
+   "column": 2,
    "startStep": "Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound."
   },
   {
@@ -17086,7 +17082,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 4,
+   "column": 3,
    "startStep": "First prove a μ-sized convex strip can avoid the old tuple supports, then state realization over the outside layout."
   },
   {
@@ -18245,7 +18241,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 4
+   "column": 3
   },
   {
    "id": "infra_14_4_assemble",
@@ -18864,7 +18860,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 5
+   "column": 4
   },
   {
    "id": "infra_14_5_remaining",
@@ -73689,7 +73685,8 @@
   }
  ],
  "frontier": [
-  "infra_11_9_sc_forth"
+  "infra_11_9_sc_back",
+  "infra_11_9_sc_union"
  ],
- "columnCount": 5
+ "columnCount": 4
 }
