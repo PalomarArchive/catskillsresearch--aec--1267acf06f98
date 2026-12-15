@@ -28,7 +28,18 @@ theorem infra_12_3_tree_succ_ref (K : AbstractElementaryClass.{u}) (D : MinimalD
     {ℓ : Ordinal.{u}} (T : StrictTree K D SD L Q μ ℓ β X PX f) (i : Ordinal.{u}) (hi : i < ℓ) :
     ∃ (R' : GeometricSystem K m L) (PR' : R'.IsPointed D) (_ : R'.UniformAt μ)
       (r : GeometricArrow K (T.R i hi) R'), r.IsPointed (T.PR i hi) PR' ∧ r.IsStepOfShape Q μ := by
-  sorry
+  have key : ∀ (Z : GeometricSystem K m L) (PZ : Z.IsPointed D), Z = X → HEq PZ PX →
+      ∀ {W : GeometricSystem K m L} {PW : W.IsPointed D} (g : GeometricArrow K Z W),
+      g.IsPointed PZ PW → ∃ g' : GeometricArrow K X W, g'.IsPointed PX PW := by
+    rintro Z PZ rfl hP W PW g hg
+    obtain rfl := eq_of_heq hP
+    exact ⟨g, hg⟩
+  have h0 : (0 : Ordinal.{u}) < ℓ := lt_of_le_of_lt (zero_le : (0 : Ordinal.{u}) ≤ i) hi
+  obtain ⟨g, hg⟩ := key _ _ (T.R_root h0) (T.PR_root h0)
+    (T.incR (zero_le : (0 : Ordinal.{u}) ≤ i) hi) (T.incR_pointed _ hi)
+  obtain ⟨ch⟩ := hret (T.R i hi) (T.PR i hi) (T.R_uniform i hi) g hg
+  exact ⟨ch.child false, ch.P false, ch.uniform false, ch.inc false, ch.inc_pointed false,
+    ch.inc_step false⟩
 
 end
 end AEC

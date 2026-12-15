@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T13:43:15Z",
+ "updated": "2026-12-15T13:44:56Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 7,
- "doneCount": 1910,
+ "sorryCount": 6,
+ "doneCount": 1911,
  "counts": {
-  "open": 5,
+  "open": 4,
   "blocked": 2,
   "provisional": 37,
-  "done": 1910,
+  "done": 1911,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 5,
+  "open": 4,
   "blocked": 2,
   "provisional": 28,
-  "done": 1714,
+  "done": 1715,
   "idk": 0
  },
  "legend": {
@@ -45,15 +45,15 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_3_tree_succ",
+   "id": "infra_12_3_tree_succ_ref",
    "from": "open",
-   "to": "provisional"
+   "to": "done"
   }
  ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 2,
+   "T2": 1,
    "T3": 0,
    "T4": 2,
    "T5": 1
@@ -18461,8 +18461,7 @@
     "infra_12_3_tree_succ_ref"
    ],
    "blockers": [
-    "infra_12_3_tree_succ_children",
-    "infra_12_3_tree_succ_ref"
+    "infra_12_3_tree_succ_children"
    ],
    "difficulty": {
     "features": {
@@ -18523,17 +18522,16 @@
    "file": "AEC/Section12/infra_12_3_tree_succ_ref.lean",
    "detail": "aec.tex 4706 \"Choose a reference step R_i → R_{i+1} of shape Q. Such a step exists: categoricity of G_L identifies R_i with X⁻, and we transport the given extension X⁻ → Y⁻ along that identification.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 12.3 (Joint boundary comparisons): (t1a) the reference step R_i → R_{i+1}: a pointed uniform step of shape Q over R_i (the minus child of the return transport over R_i, along the arrow X⁻ = R_0 → R_i)",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -75969,7 +75967,6 @@
   "infra_12_2_succ_active",
   "infra_12_3_tree_limit",
   "infra_12_3_tree_succ_children",
-  "infra_12_3_tree_succ_ref",
   "infra_12_5_raw"
  ],
  "columnCount": 2
