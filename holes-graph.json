@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T05:12:22Z",
+ "updated": "2026-12-15T05:13:44Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 13,
- "doneCount": 1801,
+ "sorryCount": 12,
+ "doneCount": 1802,
  "counts": {
-  "open": 8,
+  "open": 7,
   "blocked": 12,
   "provisional": 42,
-  "done": 1801,
+  "done": 1802,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 8,
+  "open": 7,
   "blocked": 12,
   "provisional": 29,
-  "done": 1609,
+  "done": 1610,
   "idk": 0
  },
  "legend": {
@@ -45,25 +45,15 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_11_pp_lift",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_11_11_pp_present",
-   "from": "done",
-   "to": "open"
-  },
-  {
    "id": "infra_11_11_pp_push",
-   "from": "done",
-   "to": "open"
+   "from": "open",
+   "to": "done"
   }
  ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 1,
+   "T2": 0,
    "T3": 1,
    "T4": 4,
    "T5": 2
@@ -11938,7 +11928,7 @@
    "file": "AEC/Section11/infra_11_11_pp_lift.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_11_11_pp_present, infra_11_11_pp_push. aec.tex 4462 'The assertion just proved puts each new coordinate in a complementary piece over the preceding system.' hlift + hfree + permitted_iff.",
+   "detail": "aec.tex 4462 'The assertion just proved puts each new coordinate in a complementary piece over the preceding system.' hlift + hfree + permitted_iff.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -11948,8 +11938,7 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_11_11_pp_present",
-    "infra_11_11_pp_push"
+    "infra_11_11_pp_present"
    ],
    "declKind": "theorem",
    "deps": [
@@ -12052,7 +12041,7 @@
    "label": "Claim 11.11: a tied free lift stays tied free when its host is pushed along a permitted arrow",
    "section": 11,
    "file": "AEC/Section11/infra_11_11_pp_push.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4462. diagram_preserved + diagram_trans on the anchored lists.",
    "path": "main",
@@ -12069,7 +12058,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -72050,8 +72038,7 @@
   }
  ],
  "frontier": [
-  "infra_11_11_pp_present",
-  "infra_11_11_pp_push"
+  "infra_11_11_pp_present"
  ],
  "columnCount": 10
 }
