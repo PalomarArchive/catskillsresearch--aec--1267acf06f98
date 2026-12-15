@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-15T09:57:23Z\
-**`sorry` tokens in `AEC/`:** 8 · 6 open · 2 blocked · 0 idk · 1863 done + 34 provisional · 1905 nodes.
+**Updated:** 2026-12-15T09:58:32Z\
+**`sorry` tokens in `AEC/`:** 7 · 5 open · 2 blocked · 0 idk · 1864 done + 34 provisional · 1905 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,14 +18,13 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_10_3_sem_perm_swap` | open | provisional |
+| `infra_10_3_swap_inv` | open | done |
 
 ## Open now
 
 | Node | Kind | Label | File | Start here | Blocked by |
 |---|---|---|---|---|---|
 | `infra_10_3_swap_head` | infra | Definition 10.3 (products of copies of p₀): the first entry of a swapped pair: if `z` is outside a size-λ₀ model holding the copy of M₀, `xs` and `y`, then `xs ++ [z]` is a product of copies of p₀ (the same amalgam witnesses it) | `AEC/Section10/infra_10_3_swap_head.lean` |  |  |
-| `infra_10_3_swap_inv` | infra | Definition 10.3 (products of copies of p₀): inversion of the last step of a product of copies of p₀: a product `xs ++ [x]` comes from a product `xs`, a realization `x` of p₀, and (for nonempty `xs`) the amalgam witness that `x` is outside a size-λ₀ model holding the copy of M₀ and `xs` | `AEC/Section10/infra_10_3_swap_inv.lean` |  |  |
 | `infra_10_3_swap_tail` | infra | Definition 10.3 (products of copies of p₀): symmetry for the last two entries: if `y` is freely realized over the earlier entries `l`, and `z` is outside a size-λ₀ model holding the copy of M₀, `l` and `y`, then `y` is outside some size-λ₀ model holding the copy of M₀, `l` and `z` (in an amalgam with the section) | `AEC/Section10/infra_10_3_swap_tail.lean` |  |  |
 | `infra_12_2_succ_active` | infra | Theorem 12.2 (Exact geometric boundary lifting): Suppose the top is active and exact lifting is available on fewer axes: boundary union, tiled presentations, alternating forth and back matches, union | `AEC/Section12/infra_12_2_succ_active.lean` |  |  |
 | `infra_12_3_above` | infra | Lem 12.3 above a threshold | `AEC/Section12/infra_12_3_above.lean` | Formalize the occurrence-tagged boundary-list conclusion before attempting the return-tree argument. |  |
@@ -1824,14 +1823,14 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_10_3_sem_map_strong` | infra | Definition 10.3 (products of copies of p₀): product clause (map_strong): strong embeddings over M₀ preserve and reflect products |  |
 | done | `infra_10_3_sem_nodup` | infra | Definition 10.3 (products of copies of p₀): product clause (nodup): a product of copies of p₀ has distinct entries |  |
 | provisional | `infra_10_3_sem_perm` | infra | Definition 10.3 (products of copies of p₀): product clause (perm): products are permutation invariant | `infra_10_3_sem_perm_swap` |
-| provisional | `infra_10_3_sem_perm_swap` | infra | Definition 10.3 (products of copies of p₀): binary symmetry of products inside a size-λ₀ section: the last two entries of a product of copies of p₀ may be exchanged (Proposition 6.12, "Binary products are symmetric") | `infra_10_3_swap_head`, `infra_10_3_swap_inv`, `infra_10_3_swap_tail` |
+| provisional | `infra_10_3_sem_perm_swap` | infra | Definition 10.3 (products of copies of p₀): binary symmetry of products inside a size-λ₀ section: the last two entries of a product of copies of p₀ may be exchanged (Proposition 6.12, "Binary products are symmetric") | `infra_10_3_swap_head`, `infra_10_3_swap_tail` |
 | done | `infra_10_3_sem_step` | infra | Definition 10.3 (products of copies of p₀): product clause (step): a realization of p₀ outside a size-λ₀ section extends a product there |  |
 | done | `infra_10_3_sem_sublist` | infra | Definition 10.3 (products of copies of p₀): product clause (sublist): a sublist of a product is a product (coordinate projection) |  |
 | done | `infra_10_3_sem_tower` | infra | Definition 10.3 (products of copies of p₀): product clause (tower): a product xs ++ [x] in a size-λ₀ section is realized with x outside a size-λ₀ model holding M₀ and xs, inside an amalgam of size λ₀ |  |
 | done | `infra_10_3_sem_transfer_bwd` | infra | Definition 10.3 (products of copies of p₀): products computed in a section are reflected to a smaller section (compose the witness map with the strong map) |  |
 | done | `infra_10_3_sem_transfer_fwd` | infra | Definition 10.3 (products of copies of p₀): products computed in a size-λ₀ section are preserved by a strong map into a larger size-λ₀ section (amalgamate the witness amalgam with the larger section at λ₀) |  |
 | open | `infra_10_3_swap_head` | infra | Definition 10.3 (products of copies of p₀): the first entry of a swapped pair: if `z` is outside a size-λ₀ model holding the copy of M₀, `xs` and `y`, then `xs ++ [z]` is a product of copies of p₀ (the same amalgam witnesses it) |  |
-| open | `infra_10_3_swap_inv` | infra | Definition 10.3 (products of copies of p₀): inversion of the last step of a product of copies of p₀: a product `xs ++ [x]` comes from a product `xs`, a realization `x` of p₀, and (for nonempty `xs`) the amalgam witness that `x` is outside a size-λ₀ model holding the copy of M₀ and `xs` |  |
+| done | `infra_10_3_swap_inv` | infra | Definition 10.3 (products of copies of p₀): inversion of the last step of a product of copies of p₀: a product `xs ++ [x]` comes from a product `xs`, a realization `x` of p₀, and (for nonempty `xs`) the amalgam witness that `x` is outside a size-λ₀ model holding the copy of M₀ and `xs` |  |
 | open | `infra_10_3_swap_tail` | infra | Definition 10.3 (products of copies of p₀): symmetry for the last two entries: if `y` is freely realized over the earlier entries `l`, and `z` is outside a size-λ₀ model holding the copy of M₀, `l` and `y`, then `y` is outside some size-λ₀ model holding the copy of M₀, `l` and `z` (in an amalgam with the section) |  |
 | done | `infra_10_4_assemble` | infra | lemma_10_4 assemble |  |
 | done | `infra_10_4_closure` | infra | lemma_10_4: closure / packaging into the stated conclusion |  |

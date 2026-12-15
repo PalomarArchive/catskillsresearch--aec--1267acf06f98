@@ -33,7 +33,22 @@ theorem infra_10_3_swap_inv (K : AbstractElementaryClass.{u}) (D : MinimalData K
         K.Mem W ∧ K.Mem B ∧ K.Strong h ∧ K.Strong d0 ∧ K.Strong dW ∧
         Model.card B = D.lam0 ∧ h.comp f = dW.comp d0 ∧
         (∀ w ∈ xs, ∃ d, dW d = h w) ∧ ∀ d, dW d ≠ h x) := by
-  sorry
+  intro h
+  generalize hl : xs ++ [x] = L at h
+  cases h with
+  | nil => simp at hl
+  | single a ha =>
+    rcases xs with _ | ⟨b, t⟩
+    · simp only [List.nil_append, List.cons.injEq, and_true] at hl
+      subst hl
+      exact ⟨MinimalData.SemProductIn.nil, ha, fun hne => absurd rfl hne⟩
+    · simp at hl
+  | snoc ys y hys hy hw =>
+    obtain ⟨h1, h2⟩ := List.append_inj' hl rfl
+    simp only [List.cons.injEq, and_true] at h2
+    subst h1
+    subst h2
+    exact ⟨hys, hy, fun _ => hw⟩
 
 end
 end AEC

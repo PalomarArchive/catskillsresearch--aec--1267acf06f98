@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T09:57:23Z",
+ "updated": "2026-12-15T09:58:32Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 8,
- "doneCount": 1863,
+ "sorryCount": 7,
+ "doneCount": 1864,
  "counts": {
-  "open": 6,
+  "open": 5,
   "blocked": 2,
   "provisional": 34,
-  "done": 1863,
+  "done": 1864,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 6,
+  "open": 5,
   "blocked": 2,
   "provisional": 25,
-  "done": 1667,
+  "done": 1668,
   "idk": 0
  },
  "legend": {
@@ -45,14 +45,14 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_10_3_sem_perm_swap",
+   "id": "infra_10_3_swap_inv",
    "from": "open",
-   "to": "provisional"
+   "to": "done"
   }
  ],
  "difficultyCounts": {
   "open": {
-   "T1": 2,
+   "T1": 1,
    "T2": 0,
    "T3": 0,
    "T4": 2,
@@ -6372,7 +6372,6 @@
    ],
    "blockers": [
     "infra_10_3_swap_head",
-    "infra_10_3_swap_inv",
     "infra_10_3_swap_tail"
    ],
    "difficulty": {
@@ -6623,17 +6622,16 @@
    "file": "AEC/Section10/infra_10_3_swap_inv.lean",
    "detail": "aec.tex 3963 \"Products are permutation invariant, so independence is a property of the underlying finite set.\"; 2688 (Proposition 6.12) \"Binary products are symmetric, with the indicated permutation of coordinates.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Definition 10.3 (products of copies of p₀): inversion of the last step of a product of copies of p₀: a product `xs ++ [x]` comes from a product `xs`, a realization `x` of p₀, and (for nonempty `xs`) the amalgam witness that `x` is outside a size-λ₀ model holding the copy of M₀ and `xs`",
    "sectionTitle": "Section 10",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -73850,7 +73848,6 @@
  ],
  "frontier": [
   "infra_10_3_swap_head",
-  "infra_10_3_swap_inv",
   "infra_10_3_swap_tail",
   "infra_12_2_succ_active",
   "infra_12_3_above",
