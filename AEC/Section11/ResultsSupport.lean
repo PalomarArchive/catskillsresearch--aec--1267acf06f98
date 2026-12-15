@@ -70,16 +70,6 @@ def SchemeFacesAgreeP {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     Fy.carrier v (sf.onVertex v x) =
       castCarrier h (f.onVertex (Fx.vertex v) (Fx.carrier v x))
 
-/-- A pointed subextension `X → U → Y` of a pointed arrow `f : X → Y`: `U` is pointed, both
-arrows are pointed, `U → Y` reflects pieces, the composite is `f`, and `extra` is a
-complementary partition of `X → U`. -/
-def IsPointedSubextension {K : AbstractElementaryClass.{u}} (D : MinimalData K) {n : ℕ}
-    {L : Set (Finset (Fin n))} {X Y U : GeometricSystem K n L}
-    (PX : X.IsPointed D) (PY : Y.IsPointed D) (f : GeometricArrow K X Y)
-    (g : GeometricArrow K X U) (h : GeometricArrow K U Y)
-    (extra : ∀ s, s ∈ L → Set (U.vertex s).carrier) : Prop :=
-  ∃ PU : U.IsPointed D, g.IsPointed PX PU ∧ h.IsPointed PU PY ∧ h.ReflectsPieces ∧
-    FactorsThrough f g h ∧ IsPieceExtension g extra
 
 end
 end AEC

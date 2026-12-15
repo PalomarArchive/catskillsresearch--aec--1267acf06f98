@@ -82,35 +82,6 @@ namespace ListWitnessingChain
 
 variable {L : TupleList W hμ A} [LinearOrder L.δ]
 
-/-- **Definition 7.10.** All-dominated increments: `M_{i+1}` is all-dominated over `Mᵢ + bᵢ`. -/
-def AllDominatedIncrement (C : ListWitnessingChain L) : Prop :=
-  ∀ (i : L.δ) (j : WithTop L.δ) (h : (i : WithTop L.δ) ⋖ j),
-    AllDominated (C.step h.le) (C.step_arrow h.le) (L.indexAt i) (C.mark i j h.lt)
-
-/-- The finite selection `(b_{ix s})_s` of marks, as a tuple over `A` hosted with a coupled
-tuple `x` over `M_δ`. -/
-def selectionOver (C : ListWitnessingChain L) (x : TupleOver K S W hμ (C.stage ⊤)) (n : ℕ)
-    (ix : Fin n → L.δ) : TupleOver K S W hμ A where
-  ν := x.ν
-  hν := x.hν
-  host := x.host
-  incl := SystemArrow.comp (C.into ⊤) x.incl
-  incl_arrow := W.comp (C.into ⊤) x.incl (C.into_arrow ⊤) x.incl_arrow
-  idx := Σ s : Fin n, L.indexAt (ix s)
-  val := fun p => x.incl.mapOcc (C.mark (ix p.1) ⊤ (WithTop.coe_lt_top _) p.2)
-
-/-- Joint of a coupled tuple `x` with a finite selection of marks, over `A`. -/
-def jointWith (C : ListWitnessingChain L) (x : TupleOver K S W hμ (C.stage ⊤)) (n : ℕ)
-    (ix : Fin n → L.δ) : TupleOver K S W hμ A where
-  ν := x.ν
-  hν := x.hν
-  host := x.host
-  incl := SystemArrow.comp (C.into ⊤) x.incl
-  incl_arrow := W.comp (C.into ⊤) x.incl (C.into_arrow ⊤) x.incl_arrow
-  idx := x.idx ⊕ (Σ s : Fin n, L.indexAt (ix s))
-  val := fun
-    | Sum.inl k => x.val k
-    | Sum.inr p => x.incl.mapOcc (C.mark (ix p.1) ⊤ (WithTop.coe_lt_top _) p.2)
 
 end ListWitnessingChain
 

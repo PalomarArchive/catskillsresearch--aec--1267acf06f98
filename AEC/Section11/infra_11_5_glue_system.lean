@@ -138,8 +138,6 @@ noncomputable def le' {s t : Finset (Fin (n + 1))} (h : s ⊆ t) :
     · refine (mem_R f).mpr (Or.inr ⟨X.le (toOld_mono h) x, ?_⟩)
       rw [comm_apply, hx]; rfl)
 
-theorem le'_val {s t : Finset (Fin (n + 1))} (h : s ⊆ t) (c : (V f s).carrier) :
-    (le' f h c).1 = Y.le (toOld_mono h) c.1 := rfl
 
 /-- The glued pieces: `H_s` of `X` at `s`, the complement `C_s` at `s ∪ {k}`. -/
 def gPiece (hQ : Q ⊆ L) (C : ∀ s, s ∈ L → Set (Y.vertex s).carrier) (t : Finset (Fin (n + 1)))

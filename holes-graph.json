@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T20:56:04Z",
+ "updated": "2026-12-15T21:16:34Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 0,
- "doneCount": 1650,
+ "doneCount": 1619,
  "counts": {
   "open": 0,
   "blocked": 0,
   "provisional": 0,
-  "done": 1650,
+  "done": 1619,
   "idk": 0
  },
  "goalCounts": {
@@ -21,7 +21,7 @@
   "open": 0,
   "blocked": 0,
   "provisional": 0,
-  "done": 1445,
+  "done": 1414,
   "idk": 0
  },
  "legend": {
@@ -4573,7 +4573,6 @@
     "general_lemma_6_17",
     "general_levelClosure",
     "general_proposition_7_8",
-    "infra_79_existence",
     "infra_79_existence_general",
     "infra_79_primeness_mixed_bounded"
    ],
@@ -9477,76 +9476,6 @@
    "blockers": []
   },
   {
-   "id": "infra_10_7_prime_avoid",
-   "label": "Prop 10.7 helper: next entry of a product is omitted by the placed hull (avoiding form, scheme level)",
-   "section": 10,
-   "file": "AEC/Section10/infra_10_7_prime_avoid.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "aec.tex 4082 (Proposition 10.7): y nonalgebraic over X with product with ys over X is omitted by the all-dominated hull of X + ys placed in H by primeness (hull by Thm 7.9 / 7.13(3), freeness by Prop 7.5(3), outside by Lemma 10.1). No longer needed by infra_10_7_st_chain, which builds its chain by Lemma 7.12(1). Replaces the unsupported hypothesis 'y outside cl(P(B) ∪ ys)'.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Prop 10.7 helper: next entry of a product is omitted by the placed hull (avoiding form, scheme level)",
-   "sectionTitle": "Section 10",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "blockers": [],
-   "declKind": "theorem",
-   "deps": [
-    "infra_10_7_prime_hull"
-   ],
-   "idk": false,
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "column": 1,
-   "startStep": "",
-   "difficulty": {
-    "features": {
-     "hardDeclaredDeps": 1,
-     "sorryAxInAxioms": true,
-     "statementTokens": null,
-     "unfinishedBlockers": 0
-    },
-    "reason": "Hull placement is proved; omitting y needs a bridge from IsProductOverBase to single-model Galois types (Prop 7.5(3), Lemma 10.1). Initial score 60.",
-    "score": 60,
-    "tier": "T4",
-    "tierName": "hard"
-   }
-  },
-  {
-   "id": "infra_10_7_prime_hull",
-   "label": "Prop 10.7 helper: placed all-dominated hull (Thm 7.9 existence + same-level primeness)",
-   "section": 10,
-   "file": "AEC/Section10/infra_10_7_prime_hull.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "aec.tex 4082 (Proposition 10.7) \"One may keep the chain inside N: at each step primeness embeds the required all-dominated increment into N...\"; uses Theorem 7.9 / 7.13(3), aec.tex 3071: the all-dominated realization over X + ys embeds into H over these data. The earlier closure clause cl(P(A) ∪ ys) was not in the paper and was removed.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Prop 10.7 helper: placed all-dominated hull (Thm 7.9 existence + same-level primeness)",
-   "sectionTitle": "Section 10",
-   "verified": false,
-   "sorryCount": 0,
-   "holes": [],
-   "blockers": [],
-   "declKind": "theorem",
-   "deps": [],
-   "idk": false,
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "column": 1,
-   "startStep": ""
-  },
-  {
    "id": "infra_10_7_product_exchange",
    "label": "Prop 6.12: (a ⊗ p) ⊗ z = (a ⊗ z) ⊗ p",
    "section": 10,
@@ -12167,7 +12096,6 @@
     "infra_11_10_zero_card",
     "infra_11_10_zk_fresh_indep",
     "infra_11_10_zk_glue",
-    "infra_11_10_zk_transport",
     "proposition_10_7"
    ],
    "idk": false,
@@ -12301,33 +12229,6 @@
    "kind": "infra",
    "paperGoal": false,
    "paper": "11.10 (zero axes): glue the two amalgams over the known product at the closed level",
-   "sectionTitle": "Section 11",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "blockers": [],
-   "declKind": "theorem",
-   "deps": [],
-   "idk": false,
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "column": 11
-  },
-  {
-   "id": "infra_11_10_zk_transport",
-   "label": "11.10 (zero axes): finite independence transports along a copy-preserving isomorphism",
-   "section": 11,
-   "file": "AEC/Section11/infra_11_10_zk_transport.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "aec.tex 4486 'Types in the pointed scheme over a whole pointed base are the underlying K-types'",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "11.10 (zero axes): finite independence transports along a copy-preserving isomorphism",
    "sectionTitle": "Section 11",
    "verified": true,
    "sorryCount": 0,
@@ -27867,38 +27768,7 @@
    "verified": true,
    "sorryCount": 0,
    "holes": [],
-   "deps": [
-    "infra_711_limit"
-   ],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
-   "id": "infra_711_limit",
-   "label": "Lemma 7.11 limit step",
-   "section": 7,
-   "file": "AEC/Section7/Lemma711Limit.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "DONE cycle 73b (theorem infra_711_limit : infra_711_limit_statement P). Statement: a tail of levels (the tied Prop 6.13 tail at sigma = aleph0); TiedListWitnessingChain C, a limit stage j (no i covby j, some i < j); finite p over M_j with p.nu = mu; IH: for all i < j, IsTiedFree (A -> M_i) tp(p/A) tp(p/M_i)  ==>  IsTiedFree (A -> M_j) tp(p/A) tp(p/M_j). Proof: the stages below j re-indexed by their order type (Ordinal.enum) form a SameLevelChain with union M_j (infra_711_belowChain; limit-ness from no predecessor, joint from the continuous field); then the second clause of proposition_6_13 (local character + transitivity) with X = A, arrows identified by into_step (infra_711_tiedFree_arrow_congr). Axioms: propext, Classical.choice, Quot.sound.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Lemma 7.11 limit step",
-   "sectionTitle": "Section 7",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [
-    "infra_711_tied_chain",
-    "infra_78_tiedFree_trans",
-    "proposition_6_13"
-   ],
+   "deps": [],
    "blockers": [],
    "axioms": [
     "propext",
@@ -28084,49 +27954,6 @@
    "holes": [],
    "deps": [
     "infra_7_10_list_chain"
-   ],
-   "blockers": []
-  },
-  {
-   "id": "infra_712_free_marks",
-   "label": "7.12(1) freeness of marks",
-   "section": 7,
-   "file": "AEC/Section7/Lemma712Existence.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "VERIFIED (Dec 2): theorem infra_712_free_marks (Lemma712Products.lean) #print axioms clean. | CASCADE-BLOCKED on infra_712_free_step (proof itself sorry-free; not done while a hard predecessor is open). PROVED cycle 87: infra_712_free_marks := infra_712_free_marks_of_step P (infra_712_free_step P).",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "7.12(1) freeness of marks",
-   "sectionTitle": "Section 7",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [
-    "infra_712_free_step"
-   ],
-   "blockers": []
-  },
-  {
-   "id": "infra_712_free_step",
-   "label": "7.12(1) one freeness step",
-   "section": 7,
-   "file": "AEC/Section7/Lemma712Existence.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "VERIFIED (Dec 2): theorem infra_712_free_step (Lemma712Products.lean) #print axioms clean. | CASCADE-BLOCKED on lemma_7_11 (proof itself sorry-free; not done while a hard predecessor is open). PROVED cycle 87: infra_712_free_step := infra_712_free_step_of_products P (infra_712_products P).",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "7.12(1) one freeness step",
-   "sectionTitle": "Section 7",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [
-    "infra_712_products",
-    "lemma_7_11"
    ],
    "blockers": []
   },
@@ -28415,31 +28242,6 @@
    "declKind": "theorem"
   },
   {
-   "id": "infra_712u_chain_succ",
-   "label": "7.12(2) successor step in chain form (both witnessing chains)",
-   "section": 7,
-   "file": "AEC/Section7/Lemma712Uniqueness.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "PROVED cycle 88: infra_712u_chain_succ: compatible arrows M_j -> N, M'_{e j} -> N over A extend to N1 receiving M_{j1}, M'_{j1'} over the old stages and identifying b_j with b'_{e j} (via ei j). Helpers: TiedListWitnessingChain.toPre / free_at (freeness at any later stage), marginal_sameGalois (mark marginal = list entry type via C.top), marginals compared by infra_712_trans_level. Axioms clean.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "7.12(2) successor step in chain form (both witnessing chains)",
-   "sectionTitle": "Section 7",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
    "id": "infra_712u_common",
    "label": "7.12(2): common level-mu object receiving both chains' last stages, identifying marks",
    "section": 7,
@@ -28615,7 +28417,6 @@
    "sorryCount": 0,
    "holes": [],
    "deps": [
-    "infra_712u_chain_succ",
     "infra_712u_common",
     "infra_712u_limit",
     "infra_712u_step",
@@ -29286,9 +29087,7 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "deps": [
-    "infra_79_existence"
-   ],
+   "deps": [],
    "blockers": [],
    "axioms": [
     "propext",
@@ -31348,35 +31147,6 @@
    }
   },
   {
-   "id": "infra_72s_diagonal",
-   "label": "7.2 at every bound below the level",
-   "section": 7,
-   "file": "AEC/Section7/infra_72s_diagonal.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "interpretation of aec.tex 3401 and 3420: one tail on which Lemma 7.2 applies for every infinite sigma below the level",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "7.2 at every bound below the level",
-   "sectionTitle": "Section 7",
-   "verified": false,
-   "sorryCount": 0,
-   "holes": [],
-   "blockers": [],
-   "declKind": "theorem",
-   "deps": [
-    "infra_72s_tied_of_isolated_mixed"
-   ],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "idk": false,
-   "column": 1
-  },
-  {
    "id": "infra_72s_mi_over_A",
    "label": "Lem 7.2(2) Moreover, mixed, any scheme: competitor read over A",
    "section": 7,
@@ -31569,33 +31339,6 @@
    "deps": [
     "infra_general_tail_closed_under_subclass"
    ],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "idk": false,
-   "column": 1
-  },
-  {
-   "id": "infra_72s_same_level_congr",
-   "label": "7.2 same level along an equal cardinal",
-   "section": 7,
-   "file": "AEC/Section7/infra_72s_same_level_congr.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "INTERPRETATION: Lemma72SameLevel transports along an equality of cardinals by subst; membership proofs agree by proof irrelevance.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "7.2 same level along an equal cardinal",
-   "sectionTitle": "Section 7",
-   "verified": false,
-   "sorryCount": 0,
-   "holes": [],
-   "blockers": [],
-   "declKind": "theorem",
-   "deps": [],
    "axioms": [
     "propext",
     "Classical.choice",
@@ -33797,9 +33540,7 @@
    "verified": true,
    "sorryCount": 0,
    "holes": [],
-   "deps": [
-    "infra_78_theta_shrink_closure_level"
-   ],
+   "deps": [],
    "blockers": [],
    "axioms": [
     "propext",
@@ -33834,40 +33575,6 @@
    "declKind": "theorem"
   },
   {
-   "id": "infra_78_bookkeeping_assembly",
-   "label": "Prop 7.8: assemble R_i subset S_i along the matrix",
-   "section": 7,
-   "file": "AEC/Section7/Bookkeeping.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "Done (no sorry): infra_78_bookkeeping_assembly (AEC/Section7/Bookkeeping.lean). Over any Infra78Matrix with CompLaw and ContAtLimits (tracked obligations of infra_78_matrix_construction), aleph0 <= lambda < rho = rho^lambda, lambda < kappa, kappa recursion-closed at sigma >= lambda with succ sigma <= kappa, seeds of size <= rho: increasing continuous bookkeeping sets R_i subset X_i, S_i subset Y_i (one set in X_i + Y_i), R_i subset S_i along the pair, sizes <= rho, seeds at non-limit stages, closure requirement 1 (infra_78_bkReq1) and requirement 2 (length-lambda approximation sequences with copies in R_i, for every <= lambda top list) at every non-limit stage and every stage of cofinality > lambda. Split (all DONE): infra_78_cardinal_closure, infra_78_bookkeeping_sets_construction, infra_78_bookkeeping_req1_high_cof, infra_78_bookkeeping_req2_high_cof.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Prop 7.8: assemble R_i subset S_i along the matrix",
-   "sectionTitle": "Section 7",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [
-    "infra_78_bookkeeping_req1_high_cof",
-    "infra_78_bookkeeping_req2_high_cof",
-    "infra_78_bookkeeping_sets_construction",
-    "infra_78_cardinal_closure",
-    "infra_78_code_copies_bounded",
-    "infra_78_copies_persist_at_limits",
-    "infra_78_mixed_ls_pair",
-    "infra_78_stationary_combinatorics"
-   ],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
    "id": "infra_78_bookkeeping_closure",
    "label": "Prop 7.8: bookkeeping closures R_i subset S_i",
    "section": 7,
@@ -33884,7 +33591,6 @@
    "sorryCount": 0,
    "holes": [],
    "deps": [
-    "infra_78_bookkeeping_assembly",
     "infra_78_code_copies_bounded",
     "infra_78_copies_persist_at_limits",
     "infra_78_mixed_ls_pair"
@@ -33949,33 +33655,6 @@
    "declKind": "theorem"
   },
   {
-   "id": "infra_78_bookkeeping_sets_abstract",
-   "label": "Prop 7.8: bookkeeping sets along a directed system (successor/limit)",
-   "section": 7,
-   "file": "AEC/Section7/MixedDescent.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "Done (no sorry; axioms propext/choice/Quot.sound). infra_78_bookkeeping_sets_abstract: well-order W with #(Iio i) <= rho, carriers C i, step : C j -> C i (j < i), requests F i with #(F i s) <= rho for #s <= l, seeds #(seed i) <= rho, aleph0 <= l < rho = rho^l: exists R i subset C i with #R i <= rho, step '' R j subset R i, R i = Union_{j<i} step '' R j at limits, and at non-limit i: seed i subset R i and closed under F i. Stages infra_78_bkStage (well-founded fix; successor = infra_78_bkClose via infra_78_cardinal_closure, limit = union). rho^+ instance: infra_78_bookkeeping_sets_succ (via Cardinal.mk_Iio_lt).",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Prop 7.8: bookkeeping sets along a directed system (successor/limit)",
-   "sectionTitle": "Section 7",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [
-    "infra_78_cardinal_closure"
-   ],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
    "id": "infra_78_bookkeeping_sets_construction",
    "label": "Prop 7.8: build R_i subset S_i along a given pair-chain",
    "section": 7,
@@ -33992,44 +33671,12 @@
    "sorryCount": 0,
    "holes": [],
    "deps": [
-    "infra_78_bookkeeping_sets_abstract",
-    "infra_78_bookkeeping_sets_instantiate",
     "infra_78_cardinal_closure",
     "infra_78_code_copies_bounded",
     "infra_78_matrix",
     "infra_78_mixed_ls_pair"
    ],
    "blockers": []
-  },
-  {
-   "id": "infra_78_bookkeeping_sets_instantiate",
-   "label": "Prop 7.8: instantiate bookkeeping sets on the pair-chain",
-   "section": 7,
-   "file": "AEC/Section7/Bookkeeping.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "Done (no sorry; axioms propext/choice/Quot.sound). infra_78_bookkeeping_sets_instantiate (AEC/Section7/Bookkeeping.lean): for any M : Infra78Matrix P rho hkappa, lambda eligible with lambda <= kappa, aleph0 <= lambda < rho = rho^lambda, seeds of size <= rho: exists R i subset carrier(X_i) + carrier(Y_i) (left part = R_i, right part = S_i) with #R i <= rho, forward images along infra_78_bkStep (Sum.map stepX stepY) contained, R i = union of earlier images at limits, seeds at non-limit stages, pair closure (inl x in R i -> inr (pair x) in R i) at EVERY stage (well-founded induction; limits use only the comm law), and at non-limit stages: requirement-1 supply (every <= lambda s subset R i is covered by a level-lambda pair A <= V from infra_78_mixed_ls_pair whose images lie in R i) and requirement-2 supply (for kappa recursion-closed at sigma, succ sigma <= kappa, lambda < kappa, #(inr^-1 s) <= sigma: an ApproximationSequence of length lambda for the top points of s over X_i with all coordinates in R i). Request bound infra_78_bkRequests_card (each request adds <= rho points; lambda^+ <= rho) proved in the same file. Uses neither a composition law nor continuity of M.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Prop 7.8: instantiate bookkeeping sets on the pair-chain",
-   "sectionTitle": "Section 7",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [
-    "infra_78_bookkeeping_sets_abstract",
-    "infra_78_code_copies_bounded",
-    "infra_78_matrix",
-    "infra_78_mixed_ls_pair"
-   ],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
   },
   {
    "id": "infra_78_bookkeeping_stage_local",
@@ -34256,33 +33903,6 @@
    "declKind": "theorem"
   },
   {
-   "id": "infra_78_cross_level_galois",
-   "label": "Cross-level Galois identification (Thm 6.6, one host above base level)",
-   "section": 7,
-   "file": "AEC/Section7/MixedTiedLift.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "DEMOTED (grokbot_02): PROVED MODULO infra_78_tuple_amalgam_large (only sorryAx source). Reduction: diagram agreement below nu -> D.same tests (infra_78_test_of_diagram_ge, hosts of size >= nu) -> model amalgam of the nu-host and the large host over A (sub-tip) -> SMObject top at level q.nu. Not used downstream. | DONE cycle 93: re-proved directly from infra_612_same_galois_left_large (chart the large host onto E(lvlOrder), mu-sized sub-presentation, level-mu amalgam, exists_strong_embedding_over) + SameGaloisType.symm/unswap_refl; no longer uses infra_78_tuple_amalgam_large. Axioms clean. | OFF-PATH (Nov 19): not a hard-edge ancestor of theorem_1_2/theorem_1_3; no further work (ruling: prove only what the goal theorems use).",
-   "path": "off",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Cross-level Galois identification (Thm 6.6, one host above base level)",
-   "sectionTitle": "Section 7",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [
-    "infra_612_same_galois_left_large"
-   ],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
    "id": "infra_78_def77_at_congr",
    "label": "Def 7.7 at a level is invariant under Galois type",
    "section": 7,
@@ -34423,40 +34043,11 @@
    "deps": [
     "infra_78_bookkeeping_stage_local",
     "infra_78_coherent_chain_engine",
-    "infra_78_matrix_limit_step",
     "infra_78_matrix_operators",
     "infra_78_pair_chain_matrix",
     "infra_78_recursion_succ_stage"
    ],
    "blockers": []
-  },
-  {
-   "id": "infra_78_finite_continuity",
-   "label": "Infra 7.8 finite continuity",
-   "section": 7,
-   "file": "AEC/Section7/FiniteIsolation.lean",
-   "status": "done",
-   "detail": "Done (honest tied restatement; no sorry; axioms propext/choice/Quot.sound): infra_78_finite_continuity in AEC/Section7/FiniteIsolation.lean. Def 7.7 for Finite marks on SameLevelChain at recursion-closed levels mu >= sigma^+: (1) exists stage i with IsTiedFree (toUnion i) (p|A_i) p refl; (2) if every p|A_i is IsTiedFree from X along g;le(0,i), then p is IsTiedFree from X along g;toUnion 0. Proof: infra_78_tied_local, infra_78_tied_continuity (|p| < aleph0 <= cf delta). Untied IsFreeFrom form was vacuous (audit_free_from_vacuous). Not sufficient for Prop 7.8 existence (general bounded marks).",
-   "blocker": null,
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Infra 7.8 finite continuity",
-   "sectionTitle": "Section 7",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [
-    "infra_78_tied_local_character",
-    "proposition_6_13"
-   ],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
   },
   {
    "id": "infra_78_fixed_list_eventually_free",
@@ -34529,7 +34120,6 @@
    "deps": [
     "infra_78_def77_tail_meet",
     "infra_78_general_assembly",
-    "infra_78_general_finite",
     "infra_78_general_of_tail_meet"
    ],
    "blockers": [],
@@ -34558,8 +34148,7 @@
    "holes": [],
    "deps": [
     "infra_78_general_assembly_closed",
-    "infra_78_general_small_cof",
-    "infra_78_matrix_limit_step_gen"
+    "infra_78_general_small_cof"
    ],
    "blockers": []
   },
@@ -34621,31 +34210,6 @@
    "declKind": "theorem"
   },
   {
-   "id": "infra_78_general_finite",
-   "label": "Prop 7.8 general form, finite marks",
-   "section": 7,
-   "file": "AEC/Section7/Prop78General.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "PROVED cycle 93 (axioms clean): finite-mark case of infra_78_general_statement, = infra_78_marginal_general_level (Def 7.7 not needed).",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Prop 7.8 general form, finite marks",
-   "sectionTitle": "Section 7",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
    "id": "infra_78_general_limit_invariant",
    "label": "Prop 7.8 general: invariant (5) at a limit from freeness over some stage",
    "section": 7,
@@ -34662,34 +34226,6 @@
    "sorryCount": 0,
    "holes": [],
    "deps": [],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
-   "id": "infra_78_general_of_closed_def77",
-   "label": "General Prop 7.8 for marks with closed Def 7.7 levels",
-   "section": 7,
-   "file": "AEC/Section7/Prop78General.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "PROVED cycle 93 (axioms clean): infra_78_general_statement conclusion for a bounded mark whose Def 7.7 tail T lies within infra_78_closedTail (as produced by Theorem 7.13 (2)). | OFF-PATH (Nov 19): not a hard-edge ancestor of theorem_1_2/theorem_1_3; no further work (ruling: prove only what the goal theorems use).",
-   "path": "off",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "General Prop 7.8 for marks with closed Def 7.7 levels",
-   "sectionTitle": "Section 7",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [
-    "infra_78_def77_meet_of_closed",
-    "infra_78_general_closed"
-   ],
    "blockers": [],
    "axioms": [
     "propext",
@@ -34743,40 +34279,11 @@
    "holes": [],
    "deps": [
     "infra_78_general_limit_invariant",
-    "infra_78_hF_of_def77",
-    "infra_78_matrix_limit_step_def77",
     "infra_78_rc_inv5_all_def77",
     "infra_78_rc_stage_seed",
     "infra_78_tiedFree_cancel"
    ],
    "blockers": []
-  },
-  {
-   "id": "infra_78_hF_of_def77",
-   "label": "Def 7.7 discharges the continuity oracle",
-   "section": 7,
-   "file": "AEC/Section7/Prop78General.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "PROVED cycle 93 (axioms clean): SatisfiesContinuityTied p gives a tail T such that at recursion levels kappa in T above mu, a bounded mark over a chain union whose stage-0 restriction is the mixed tied free lift of p, with stage freeness from a base X_b, is tied free from stage 0 over the union (the hF oracle of infra_78_matrix_limit_step_gen at i = 0, given the stage-0 seed).",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Def 7.7 discharges the continuity oracle",
-   "sectionTitle": "Section 7",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [
-    "infra_78_chain_stage_free"
-   ],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
   },
   {
    "id": "infra_78_iso_rename",
@@ -34826,7 +34333,6 @@
     "infra_78_isolated_stage_core",
     "infra_78_isolated_stage_padding",
     "infra_78_matrix_construction",
-    "infra_78_recursion_outputs",
     "infra_78_stationary_combinatorics"
    ],
    "blockers": [],
@@ -34901,7 +34407,6 @@
    "holes": [],
    "deps": [
     "infra_78_isolated_stage",
-    "infra_78_lemma_7_6_mixed",
     "infra_78_theta_shrink"
    ],
    "blockers": [],
@@ -34932,39 +34437,11 @@
     "infra_78_anchor_iso",
     "infra_78_iso_rename",
     "infra_78_isolation_over_A",
-    "infra_78_lemma_7_6_mixed",
     "infra_78_marginal_anchor",
     "infra_78_theta_shrink",
     "infra_78_tied_free_lift_mixed"
    ],
    "blockers": []
-  },
-  {
-   "id": "infra_78_lemma_7_6_mixed",
-   "label": "Mixed-level Lemma 7.6",
-   "section": 7,
-   "file": "AEC/Section7/MixedDescent.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "DONE (grokbot_02; axioms propext/choice/Quot.sound): infra_78_lemma_7_6_mixed <- infra_78_tied_descent_mixed, now fed by the proved infra_78_tied_free_lift_mixed (diagram-form restriction used directly in the Galois chain).",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Mixed-level Lemma 7.6",
-   "sectionTitle": "Section 7",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [
-    "infra_78_tied_free_lift_mixed"
-   ],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
   },
   {
    "id": "infra_78_limit_inv5_cocone_def77",
@@ -34984,35 +34461,6 @@
    "holes": [],
    "deps": [
     "infra_78_chain_stage_free"
-   ],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
-   "id": "infra_78_limit_invariant5",
-   "label": "Prop 7.8 limit step: invariant (5) at limits (bounded-mark Def 7.7)",
-   "section": 7,
-   "file": "AEC/Section7/LimitStep.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "DONE (grokbot cycle 46, sorry-free: AEC/Section7/LimitStep.lean, infra_78_limit_invariant5 and infra_78_limit_invariant5_finite). At a level mu of the Prop 7.3 tail, for a SameLevelChain C with union X_delta, a mark p = tp(b/X_delta) with |b| <= sigma and |b| < cf delta (in particular every finite mark, any cofinality), and base g : X -> X_0: if tp(b/X_i) is the tied free lift of tp(b/X) along X -> X_i for every i < delta, the same holds over the union. Proof: infra_78_tied_continuity (English Prop 6.13: local character + transitivity), exactly the paper's argument after Def 7.7 ('Every finite-tuple marginal has this property ... including when the chain has small cofinality'). Bounded marks with cf delta <= |b|: the paper ASSUMES Def 7.7 for such a mark (hypothesis of the general Prop 7.8), tracked separately as infra_78_def77_bounded_marks; the Lean proposition_7_8 is the finite-mark statement.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Prop 7.8 limit step: invariant (5) at limits (bounded-mark Def 7.7)",
-   "sectionTitle": "Section 7",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [
-    "infra_78_chain_union_kappa",
-    "infra_78_finite_continuity",
-    "infra_78_tied_local_character"
    ],
    "blockers": [],
    "axioms": [
@@ -35265,91 +34713,6 @@
    "blockers": []
   },
   {
-   "id": "infra_78_matrix_limit_step",
-   "label": "Prop 7.8: matrix limit step (unions, CompLaw, ContAtLimits, (5) at limits)",
-   "section": 7,
-   "file": "AEC/Section7/LimitStep.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "DONE (grokbot cycle 47, sorry-free: AEC/Section7/LimitStep.lean, infra_78_matrix_limit_step; helpers infra_78_markTuple, infra_78_partialChain, infra_78_finite_lt_limit_cof). At a recursion-closed level kappa with sigma^+ <= kappa and the paper's rho^+ < kappa, for a limit delta < rho^+ and a partial matrix on Set.Iio delta (pairs X_j -> Y_j, identity + composition laws, commuting squares), a base g_j : X_b -> X_j compatible with the steps, and a fixed mark b (b_j in Y_j moved by the steps) with |b| <= sigma and |b| < cf delta (all finite marks: infra_78_finite_lt_limit_cof) satisfying invariant (5) at every stage (IsTiedFree g_j (markTuple_j restricted along g_j) markTuple_j, markTuple_j = b_j over X_j with host Y_j and inclusion pair_j): produces X_delta, Y_delta at level kappa, cocone arrows compatible with the steps, the pair arrow with commuting squares, continuity at delta, a single image g_delta of the base and b_delta of the mark, and invariant (5) at delta. Proof: infra_78_limit_pair, the stages below delta as a SameLevelChain over X_delta (infra_78_partialChain), host transfer of (5) from Y_j to Y_delta (infra_78_tiedFree_host_target/_source), infra_78_tied_continuity. Bounded marks at small cofinality: paper's Def 7.7 hypothesis, tracked as infra_78_def77_bounded_marks.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Prop 7.8: matrix limit step (unions, CompLaw, ContAtLimits, (5) at limits)",
-   "sectionTitle": "Section 7",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [
-    "infra_78_finite_continuity",
-    "infra_78_limit_invariant5",
-    "infra_78_limit_pair",
-    "infra_78_matrix"
-   ],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
-   "id": "infra_78_matrix_limit_step_def77",
-   "label": "Prop 7.8 matrix limit step under Def 7.7 (no cofinality)",
-   "section": 7,
-   "file": "AEC/Section7/Prop78General.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "PROVED cycle 93 (axioms clean): invariant (5) preserved at a limit for a bounded mark (|b| <= sigma) given the per-stage seed (stage mark is the mixed tied free lift of p along A -> X_b -> X_j) and Def 7.7 for p at kappa; no |b| < cf delta hypothesis.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Prop 7.8 matrix limit step under Def 7.7 (no cofinality)",
-   "sectionTitle": "Section 7",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [
-    "infra_78_chain_stage_free",
-    "infra_78_sameGalois_of_hostRel"
-   ],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
-   "id": "infra_78_matrix_limit_step_gen",
-   "label": "Prop 7.8 matrix limit step, cofinality hypothesis replaced by mark continuity",
-   "section": 7,
-   "file": "AEC/Section7/Prop78General.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "PROVED cycle 93 (axioms clean): infra_78_matrix_limit_step with |b| < cf delta replaced by hF (continuity of the mark along same-level chains at kappa), concluded via infra_78_general_limit_invariant.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Prop 7.8 matrix limit step, cofinality hypothesis replaced by mark continuity",
-   "sectionTitle": "Section 7",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [
-    "infra_78_general_limit_invariant"
-   ],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
    "id": "infra_78_matrix_mark_ops",
    "label": "Prop 7.8 recursion: concrete successor operator and limit mark data (mark/base as plain stage data)",
    "section": 7,
@@ -35416,40 +34779,9 @@
     "infra_78_bookkeeping_closure",
     "infra_78_bookkeeping_stage_local",
     "infra_78_matrix",
-    "infra_78_matrix_limit_step",
-    "infra_78_matrix_successor_step",
-    "infra_78_recursion_outputs",
     "infra_78_recursion_plumbing"
    ],
    "blockers": []
-  },
-  {
-   "id": "infra_78_matrix_successor_step",
-   "label": "Prop 7.8: matrix successor step (nonfree extension + amalgam, invariant (5))",
-   "section": 7,
-   "file": "AEC/Section7/SuccessorStep.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "DONE (grokbot cycle 43, sorry-free: AEC/Section7/SuccessorStep.lean, infra_78_matrix_successor_step). Failing-stage extension: given the stage-i tuple q = tp(b,d/X_i) (host Y_i, inclusion pair_i, q.nu = mu, #q.idx <= sigma), the u/c split e, invariant (5) for the b-marginal along g0 : X_0 -> X_i (IsTiedFree g0 ((q.marginal e).restrict g0) (q.marginal e) refl) and a failing list (not IsRelativelyIsolated q e), produces permitted stepX : X_i -> X_{i+1}, a level-mu tuple q' over X_{i+1} (host Y_{i+1}, inclusion pair_{i+1}, same index) and permitted stepY : Y_i -> Y_{i+1} with the commuting square stepY o pair_i = pair_{i+1} o stepX, stepY carrying the values of q to those of q', invariant (5) at X_{i+1} along stepX o g0 (infra_78_tiedFree_trans), the b-marginal tied free over the step, and tp(b,d/X_{i+1}) NOT tied free over X_i (nonfree extension). Built from infra_78_nonfree_extension_tied + infra_78_same_level_type_amalgam and new host-relation transfer lemmas (infra_78_HostRel, infra_78_hostRel_diag, infra_78_tiedFree_host_source/_source'/_target). Non-failing stages take the identity step; that case split is part of infra_78_matrix_recursion.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Prop 7.8: matrix successor step (nonfree extension + amalgam, invariant (5))",
-   "sectionTitle": "Section 7",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [
-    "infra_78_nonfree_extension_tied",
-    "infra_78_same_level_type_amalgam"
-   ],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
   },
   {
    "id": "infra_78_mixed_level_isolation",
@@ -35473,7 +34805,6 @@
     "infra_78_fodor",
     "infra_78_isolated_stage",
     "infra_78_isolation_transfer",
-    "infra_78_lemma_7_6_mixed",
     "infra_78_matrix",
     "infra_78_matrix_assembly_level",
     "infra_78_matrix_construction",
@@ -35481,7 +34812,6 @@
     "infra_78_same_level_type_amalgam",
     "infra_78_stationary_combinatorics",
     "infra_78_theta_shrink",
-    "infra_78_theta_shrink_closure_level",
     "infra_78_tied_free_lift_mixed",
     "infra_78_tied_local_character"
    ],
@@ -35554,8 +34884,7 @@
    "sorryCount": 0,
    "holes": [],
    "deps": [
-    "infra_78_coherent_chain_engine",
-    "infra_78_matrix_limit_step"
+    "infra_78_coherent_chain_engine"
    ],
    "blockers": []
   },
@@ -35637,28 +34966,6 @@
    "declKind": "theorem"
   },
   {
-   "id": "infra_78_recursion_outputs",
-   "label": "Prop 7.8 recursion: verification of the required outputs",
-   "section": 7,
-   "file": "AEC/Section7/MatrixRecursion.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "DONE (grokbot cycle 54, sorry-free, standard axioms; AEC/Section7/RecursionOutputs.lean). Seeds (paper: (5) is relative to X_0): base X_b = X_0 with the identity base map; seed stage infra_78_seedStage X_0 Y_0 p_0 id b_0 (infra_78_seedSet I_p b_0 y) (I_p on the X-side, b and one extra point y on the Y-side; |seeds| <= rho via infra_78_seedSet_card). (5) at the seed: infra_78_tiedFree_of_id (tied freeness along an identity arrow, from two good copies of a long approximation sequence) / infra_78_seedStage_inv5. (5) at every stage: infra_78_rc_inv5_all by induction (successor: infra_78_opMatrix_succ; limit: infra_78_limit_inv5_cocone = tied continuity on the engine's chosen covering cocone, with mark/base coherence infra_78_opMatrix_coherent), for marks shorter than every limit cofinality (finite marks: infra_78_finite_lt_stage_cof; bounded marks at small cofinality = infra_78_def77_bounded_marks, paper hypothesis). infra_78_recursion_outputs: IdLaw, CompLaw, ContAtLimits of infra_78_rcMatrix, (5) at every stage, b_k subset S_k, I_p (moved) subset R_k, and all bookkeeping outputs of infra_78_rnext_closure (sizes, forward closure, continuity, pair closure, S_k nonempty, requirement 1/2 at non-limit and cofinality > lambda stages). infra_78_rc_failing_list: the failing-list property at every successor pair beta < k for the S-part candidates. Interleaving: R_k depends only on the pair at stage k (infra_78_rcl).",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Prop 7.8 recursion: verification of the required outputs",
-   "sectionTitle": "Section 7",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [
-    "infra_78_recursion_plumbing",
-    "infra_78_rnext_closure"
-   ],
-   "blockers": []
-  },
-  {
    "id": "infra_78_recursion_plumbing",
    "label": "Prop 7.8 recursion: transfinite plumbing over rho^+ (coherent partial matrices)",
    "section": 7,
@@ -35678,7 +34985,6 @@
     "infra_78_bookkeeping_stage_local",
     "infra_78_coherent_chain_engine",
     "infra_78_engine_matrix_instantiate",
-    "infra_78_matrix_limit_step",
     "infra_78_recursion_succ_stage"
    ],
    "blockers": []
@@ -35987,61 +35293,7 @@
     "infra_78_isolated_stage",
     "infra_78_theta_chain",
     "infra_78_theta_free_identity",
-    "infra_78_theta_shrink_inj",
     "infra_78_theta_shrink_repeats"
-   ],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
-   "id": "infra_78_theta_shrink_closure_level",
-   "label": "Prop 7.8: the matrix level is recursion-closed at a sigma >= lambda >= theta^+ (closure hypothesis of infra_78_theta_shrink)",
-   "section": 7,
-   "file": "AEC/Section7/ClosureLevel.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "DONE (grokbot cycle 60, sorry-free, standard axioms; AEC/Section7/ClosureLevel.lean). Paper check: Prop 7.8 says 'Let lambda be a sufficiently closed eligible level ... For every infinite theta < lambda ... The closure requirements at the output level are uniform functions of bounded arities; they do not require theta to have been fixed before the level was chosen.' The tail is existential and the closure is uniform over all bounded arities, so choosing a better-closed tail is faithful (no hypothesis added to proposition_7_8, conclusion unchanged; no audit finding). infra_78_closedTail P := eligible mu with mu in infra_73_tailSet P sigma for EVERY infinite sigma < mu, and mu a limit of eligible levels. infra_78_closedTail_tail: it is a Tail of P.eligible (omega-tower as infra_615_tail; recursion closure passes to the sup via monotonicity of the profile recursion in sigma/start/length: infra_615_pad_mono_arg, infra_69_pad_recursion_mono_start, infra_69_pad_recursion_mono -- checked; h bounded on [0,x] by a small supremum infra_78_hBound, no monotonicity of h assumed; next eligible level infra_78_nextElig inserted each step). infra_78_theta_shrink_closure_level: for mu in the tail and theta < mu there are eligible lambda and rho = 2^lambda with theta^+ <= lambda < mu, mu in infra_73_tailSet P lambda (so sigma := lambda), lambda < rho, rho^lambda = rho, rho^+ < mu: every level hypothesis of infra_78_theta_shrink. proposition_7_8's assembly should take T = infra_78_closedTail P. CORRECTION (cycle 61): in the proposition_7_8 assembly the paper's lambda (the 7.8 level, where X lives) is the inner pair level ell of the matrix, and the matrix level (paper kappa) and rho are chosen AFTER theta ('Choose a much larger eligible level kappa and a cardinal rho such that lambda < rho = rho^lambda, rho^+ < kappa'), so lambda <= sigma is met by sigma := lambda with kappa chosen in the tail at sigma; the cycle-59 remark that a fixed tail forces lambda <= sigma to fail mis-identified the matrix level with the 7.8 level. infra_78_closedTail is still the right 7.8 tail: it supplies lambda in infra_73_tailSet P (infra_76_sigma2 sigma_d) for the Lemma 7.6 descent at every theta < lambda (infra_78_isolation_over_A).",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Prop 7.8: the matrix level is recursion-closed at a sigma >= lambda >= theta^+ (closure hypothesis of infra_78_theta_shrink)",
-   "sectionTitle": "Section 7",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
-   "id": "infra_78_theta_shrink_inj",
-   "label": "Prop 7.8 theta-shrink assembled at the recursion matrix (joint lists (b,c) without repeated entries)",
-   "section": 7,
-   "file": "AEC/Section7/ThetaShrink.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "DONE (grokbot cycle 58, sorry-free, standard axioms; AEC/Section7/ThetaShrink.lean). infra_78_theta_shrink_inj: at a stage i of cofinality > lambda of the recursion matrix, with lambda <= sigma (the matrix level mu in infra_73_tailSet P sigma, built from infra_69_recursion_tail, is recursion-closed at sigma >= lambda with succ sigma <= mu: this discharges the sufficiently-closed hypothesis of infra_78_theta_chain_rc), aleph0 <= theta, theta^+ <= lambda, |uIdx| <= theta, and a seed s0 subset R_i of size <= lambda containing the marked points b (and e.g. I_p): a level-lambda pair gu : A -> U with permitted jA : A -> X_i, jU : U -> Y_i, the square, s0 inside the images, images inside R_i, and for every list c : J -> U-points with |J| <= theta and (b,c) without repeated entries: IsTiedFreeMixed jA (q.restrict jA) q (Equiv.refl _) for q = markTuple pair_i (b, c) (the same tuple shape as infra_78_isolated_stage). Re-indexing: the bookkeeping sequence for the point set of (b,c) is restricted along the INJECTIVE coordinate map (ApproximationSequence.subtuple_uniform).",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Prop 7.8 theta-shrink assembled at the recursion matrix (joint lists (b,c) without repeated entries)",
-   "sectionTitle": "Section 7",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [
-    "infra_78_theta_chain",
-    "infra_78_theta_free_identity"
    ],
    "blockers": [],
    "axioms": [
@@ -36184,31 +35436,6 @@
    "kind": "infra",
    "paperGoal": false,
    "paper": "General mixed-mixed transitivity of tied freeness (arbitrary marks and bijections)",
-   "sectionTitle": "Section 7",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
-   "id": "infra_78_tiedFreeMixed_trans_mm",
-   "label": "Mixed-mixed transitivity of tied freeness",
-   "section": 7,
-   "file": "AEC/Section7/Prop78General.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "PROVED cycle 93 (axioms clean): infra_78_tiedFreeMixed_trans with both legs across levels (nu <= l <= mu). Ingredient for transferring Def 7.7 to the lifted mark in the bounded Thm 7.9 lift_isolate.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Mixed-mixed transitivity of tied freeness",
    "sectionTitle": "Section 7",
    "verified": true,
    "sorryCount": 0,
@@ -37759,31 +36986,6 @@
    "column": 1
   },
   {
-   "id": "infra_79_assemble",
-   "label": "Thm 7.9 assembly from its parts",
-   "section": 7,
-   "file": "AEC/Section7/Theorem79.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "DONE cycle 68. infra_79_assemble P : infra_79_existence_statement P AND infra_79_primeness_mixed_statement P -> theorem_7_9_statement P (case mu < nu: mixed; mu = nu: infra_79_primeness_same_level). theorem_7_9 is now `refine infra_79_assemble P ?_; sorry`.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Thm 7.9 assembly from its parts",
-   "sectionTitle": "Section 7",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
    "id": "infra_79_descent",
    "label": "Thm 7.9 descent: isolation over A descends to A' (Lemma 6.17 + mixed Lemma 7.6)",
    "section": 7,
@@ -37800,7 +37002,6 @@
    "sorryCount": 0,
    "holes": [],
    "deps": [
-    "infra_78_lemma_7_6_mixed",
     "lemma_6_17",
     "lemma_7_6"
    ],
@@ -37829,35 +37030,6 @@
    "sorryCount": 0,
    "holes": [],
    "deps": [],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
-   "id": "infra_79_existence",
-   "label": "Thm 7.9 existence: all-dominated realization of a finite p",
-   "section": 7,
-   "file": "AEC/Section7/RetractionPair.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "CASCADE-BLOCKED on infra_79_existence_of_parts (proof itself sorry-free; not done while a hard predecessor is open). DONE cycle 72 (theorem infra_79_existence := infra_79_existence_of_parts P <infra_79_tail P, infra_79_retraction_pair P>; statement unchanged). Axioms: propext, Classical.choice, Quot.sound. Cycle 71: infra_79_tail DONE; blocked only on infra_79_retraction_pair. Blocked (cycle 70 split). = infra_79_existence_of_parts (done) applied to infra_79_tail (open) and infra_79_retraction_pair (open); the other paper steps infra_79_lift_isolate, infra_79_descent, infra_79_identify are DONE (all with only propext, Classical.choice, Quot.sound). Statement unchanged (Lean def infra_79_existence_statement): exists a tail T such that for mu in T, X at mu and finite p over X (host any level) there are Y >= X at mu and b with AllDominated f hf p.idx b and SameGaloisType p (asTuple f hf b) refl refl. Previous: Open (cycle 68; Lean def infra_79_existence_statement). Exists a tail T such that for mu in T, X at mu and finite p over X (host any level) there are Y >= X at mu and b with AllDominated f hf p.idx b and SameGaloisType p (asTuple f hf b) refl refl. Paper proof (Theorem 7.9): lift X by a presentation arrow to a much larger level lambda and apply proposition_7_8 there with theta = nu (DONE); Corollary 6.16 retractions r_j : U -> A (j < nu) almost fixing A (DONE); mixed LS closure to a level-nu pair A' <= U' containing I_p, b with r_j[U'] in A' (closure under nu maps, countably many rounds); lemma_6_17 (tied, DONE) gives tp(b,d/A) = free lift of tp(b,d/A'); downward transfer (lemma_7_6_tied, DONE) gives isolation of tp(b,d/A') relative to b for every bounded d in U'; anchors + bounded diagram homogeneity give A' ~ X and transport (infra_78_anchor_iso / iso_rename pattern). Likely split: lift_isolate, retraction_pair, descent, identify. Tail must make Prop 7.8 (at lambda), lemma_6_17 (at nu and lambda) and the anchor isomorphism available.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Thm 7.9 existence: all-dominated realization of a finite p",
-   "sectionTitle": "Section 7",
-   "verified": false,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [
-    "infra_79_existence_of_parts",
-    "infra_79_retraction_pair",
-    "infra_79_tail"
-   ],
    "blockers": [],
    "axioms": [
     "propext",
@@ -37919,37 +37091,6 @@
    "declKind": "theorem"
   },
   {
-   "id": "infra_79_existence_of_parts",
-   "label": "Thm 7.9 existence clause from its parts",
-   "section": 7,
-   "file": "AEC/Section7/Theorem79Existence.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "CASCADE-BLOCKED on infra_79_lift_isolate, infra_79_descent (proof itself sorry-free; not done while a hard predecessor is open). DONE cycle 70. infra_79_existence_of_parts P : infra_79_tail_statement P AND infra_79_retraction_pair_statement P -> infra_79_existence_statement P, on the tail infra_78_closedTail P INTER infra_615_closed P: level-mu copy p' of p (infra_612_exists_level_copy), closed lambda > mu, lift_isolate, retraction pair, descent, identify, renaming along phi (infra_78_iso_rename_asTuple), and p ~ p' ~ b' (infra_612_galois_trans_cross_level_right_base). theorem_7_9 is now `refine infra_79_of_existence P (infra_79_existence_of_parts P ?_); sorry`. Axioms: propext, Classical.choice, Quot.sound.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Thm 7.9 existence clause from its parts",
-   "sectionTitle": "Section 7",
-   "verified": false,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [
-    "infra_612_exists_level_copy",
-    "infra_78_iso_rename",
-    "infra_79_descent",
-    "infra_79_identify",
-    "infra_79_lift_isolate"
-   ],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
    "id": "infra_79_general",
    "label": "General Thm 7.9: bounded marginal satisfying Def 7.7 (level-wise)",
    "section": 7,
@@ -37967,7 +37108,6 @@
    "holes": [],
    "deps": [
     "infra_78_general",
-    "infra_78_tiedFreeMixed_trans_mm",
     "infra_79_descent_bounded",
     "infra_79_existence_at_bounded",
     "infra_79_general_primeness",
@@ -46154,7 +45294,6 @@
    "blockers": [],
    "declKind": "theorem",
    "deps": [
-    "infra_72s_diagonal",
     "infra_72s_ret_subclass",
     "infra_72s_tied_of_isolated_mixed",
     "infra_84_cor67_general",
@@ -48678,33 +47817,6 @@
    "deps": [
     "infra_9_5_base_iso"
    ]
-  },
-  {
-   "id": "infra_9_5_joint_two",
-   "label": "Lem 9.5 joint at n = 2",
-   "section": 9,
-   "file": "AEC/Section9/infra_9_5_joint_above.lean",
-   "path": "main",
-   "detail": "Every mark-preserving boundary map of a two-axis iterated increment preserves all bounded joint boundary diagrams, including cross-face equalities. Applies the axiom-clean two-axis type claim through base-isomorphism replacement, pointed Lemma 8.2 and increment gluing.",
-   "sorryCount": 0,
-   "startStep": "DONE: independent theorem infra_9_5_joint_two has no sorryAx in its dependency closure.",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Lem 9.5 joint at n = 2",
-   "sectionTitle": "Section 9",
-   "verified": false,
-   "holes": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem",
-   "status": "done",
-   "deps": [
-    "infra_9_5_type_claim_two"
-   ],
-   "blockers": []
   },
   {
    "id": "infra_9_5_type_claim",
@@ -51542,7 +50654,6 @@
    "holes": [],
    "deps": [
     "infra_711_tied_chain",
-    "infra_712_free_marks",
     "infra_712_prechain",
     "lemma_7_11",
     "theorem_7_9"
@@ -52689,7 +51800,6 @@
    "deps": [
     "infra_73_tied_of_isolated",
     "infra_76_arbitrary_fragment",
-    "infra_78_finite_continuity",
     "infra_78_general",
     "infra_78_mixed_level_isolation",
     "lemma_7_6",
@@ -53372,8 +52482,6 @@
    "holes": [],
    "deps": [
     "fid_79_clauses",
-    "infra_79_assemble",
-    "infra_79_existence",
     "infra_79_existence_general",
     "infra_79_primeness_mixed",
     "infra_79_primeness_mixed_bounded",
@@ -54453,18 +53561,6 @@
    "note": "English clause 2 full IsRelativelyIsolated qB."
   },
   {
-   "from": "infra_78_finite_continuity",
-   "to": "proposition_7_8",
-   "kind": "hard",
-   "note": "Def 7.7 for finite marks; done; not sufficient for existence."
-  },
-  {
-   "from": "proposition_6_13",
-   "to": "infra_78_finite_continuity",
-   "kind": "hard",
-   "note": "Finite continuity packages Prop 6.13."
-  },
-  {
    "from": "infra_610_tied_free_lift",
    "to": "infra_73_alt2_tied_marginal",
    "kind": "hard",
@@ -54520,16 +53616,6 @@
    "kind": "hard"
   },
   {
-   "from": "infra_78_lemma_7_6_mixed",
-   "to": "infra_78_mixed_level_isolation",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_78_tied_free_lift_mixed",
-   "to": "infra_78_lemma_7_6_mixed",
-   "kind": "hard"
-  },
-  {
    "from": "infra_78_stationary_combinatorics",
    "to": "infra_78_mixed_level_isolation",
    "kind": "hard"
@@ -54567,11 +53653,6 @@
   {
    "from": "infra_78_tied_local_character",
    "to": "lemma_6_11",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_78_tied_local_character",
-   "to": "infra_78_finite_continuity",
    "kind": "hard"
   },
   {
@@ -54755,11 +53836,6 @@
    "kind": "hard"
   },
   {
-   "from": "infra_78_lemma_7_6_mixed",
-   "to": "infra_78_isolation_transfer",
-   "kind": "hard"
-  },
-  {
    "from": "infra_78_tied_free_lift_mixed",
    "to": "infra_78_isolation_transfer",
    "kind": "hard"
@@ -54820,31 +53896,6 @@
    "kind": "hard"
   },
   {
-   "from": "infra_78_bookkeeping_assembly",
-   "to": "infra_78_bookkeeping_closure",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_78_mixed_ls_pair",
-   "to": "infra_78_bookkeeping_assembly",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_78_code_copies_bounded",
-   "to": "infra_78_bookkeeping_assembly",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_78_copies_persist_at_limits",
-   "to": "infra_78_bookkeeping_assembly",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_78_stationary_combinatorics",
-   "to": "infra_78_bookkeeping_assembly",
-   "kind": "hard"
-  },
-  {
    "from": "infra_78_tied_local_character",
    "to": "infra_78_copies_persist_at_limits",
    "kind": "hard"
@@ -54856,26 +53907,6 @@
   },
   {
    "from": "infra_78_cardinal_closure",
-   "to": "infra_78_bookkeeping_assembly",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_78_bookkeeping_sets_construction",
-   "to": "infra_78_bookkeeping_assembly",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_78_bookkeeping_req1_high_cof",
-   "to": "infra_78_bookkeeping_assembly",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_78_bookkeeping_req2_high_cof",
-   "to": "infra_78_bookkeeping_assembly",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_78_cardinal_closure",
    "to": "infra_78_bookkeeping_sets_construction",
    "kind": "hard"
   },
@@ -54920,41 +53951,6 @@
    "kind": "hard"
   },
   {
-   "from": "infra_78_bookkeeping_sets_abstract",
-   "to": "infra_78_bookkeeping_sets_construction",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_78_bookkeeping_sets_instantiate",
-   "to": "infra_78_bookkeeping_sets_construction",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_78_cardinal_closure",
-   "to": "infra_78_bookkeeping_sets_abstract",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_78_bookkeeping_sets_abstract",
-   "to": "infra_78_bookkeeping_sets_instantiate",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_78_mixed_ls_pair",
-   "to": "infra_78_bookkeeping_sets_instantiate",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_78_code_copies_bounded",
-   "to": "infra_78_bookkeeping_sets_instantiate",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_78_matrix",
-   "to": "infra_78_bookkeeping_sets_instantiate",
-   "kind": "hard"
-  },
-  {
    "from": "infra_78_cardinal_closure",
    "to": "infra_78_bookkeeping_stage_local",
    "kind": "hard"
@@ -54967,40 +53963,10 @@
   {
    "from": "infra_78_code_copies_bounded",
    "to": "infra_78_bookkeeping_stage_local",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_78_nonfree_extension_tied",
-   "to": "infra_78_matrix_successor_step",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_78_same_level_type_amalgam",
-   "to": "infra_78_matrix_successor_step",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_78_finite_continuity",
-   "to": "infra_78_matrix_limit_step",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_78_matrix",
-   "to": "infra_78_matrix_limit_step",
    "kind": "hard"
   },
   {
    "from": "infra_78_bookkeeping_stage_local",
-   "to": "infra_78_matrix_recursion",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_78_matrix_successor_step",
-   "to": "infra_78_matrix_recursion",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_78_matrix_limit_step",
    "to": "infra_78_matrix_recursion",
    "kind": "hard"
   },
@@ -55030,31 +53996,6 @@
    "kind": "hard"
   },
   {
-   "from": "infra_78_chain_union_kappa",
-   "to": "infra_78_limit_invariant5",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_78_finite_continuity",
-   "to": "infra_78_limit_invariant5",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_78_limit_pair",
-   "to": "infra_78_matrix_limit_step",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_78_limit_invariant5",
-   "to": "infra_78_matrix_limit_step",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_78_tied_local_character",
-   "to": "infra_78_limit_invariant5",
-   "kind": "hard"
-  },
-  {
    "from": "infra_78_nonfree_extension_tied",
    "to": "infra_78_recursion_succ_stage",
    "kind": "hard"
@@ -55070,27 +54011,12 @@
    "kind": "hard"
   },
   {
-   "from": "infra_78_matrix_limit_step",
-   "to": "infra_78_recursion_plumbing",
-   "kind": "hard"
-  },
-  {
    "from": "infra_78_bookkeeping_stage_local",
    "to": "infra_78_recursion_plumbing",
    "kind": "hard"
   },
   {
    "from": "infra_78_recursion_plumbing",
-   "to": "infra_78_recursion_outputs",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_78_recursion_plumbing",
-   "to": "infra_78_matrix_recursion",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_78_recursion_outputs",
    "to": "infra_78_matrix_recursion",
    "kind": "hard"
   },
@@ -55110,11 +54036,6 @@
    "kind": "hard"
   },
   {
-   "from": "infra_78_matrix_limit_step",
-   "to": "infra_78_engine_matrix_instantiate",
-   "kind": "hard"
-  },
-  {
    "from": "infra_78_bookkeeping_stage_local",
    "to": "infra_78_engine_matrix_instantiate",
    "kind": "hard"
@@ -55126,11 +54047,6 @@
   },
   {
    "from": "infra_78_coherent_chain_engine",
-   "to": "infra_78_pair_chain_matrix",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_78_matrix_limit_step",
    "to": "infra_78_pair_chain_matrix",
    "kind": "hard"
   },
@@ -55220,16 +54136,6 @@
    "kind": "hard"
   },
   {
-   "from": "infra_78_rnext_closure",
-   "to": "infra_78_recursion_outputs",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_78_recursion_outputs",
-   "to": "infra_78_isolated_stage",
-   "kind": "hard"
-  },
-  {
    "from": "infra_78_isolated_stage_core",
    "to": "infra_78_isolated_stage",
    "kind": "hard"
@@ -55270,21 +54176,6 @@
    "kind": "hard"
   },
   {
-   "from": "infra_78_theta_free_identity",
-   "to": "infra_78_theta_shrink_inj",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_78_theta_chain",
-   "to": "infra_78_theta_shrink_inj",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_78_theta_shrink_inj",
-   "to": "infra_78_theta_shrink",
-   "kind": "hard"
-  },
-  {
    "from": "infra_78_theta_shrink_repeats",
    "to": "infra_78_theta_shrink",
    "kind": "hard"
@@ -55295,22 +54186,12 @@
    "kind": "hard"
   },
   {
-   "from": "infra_78_theta_shrink_closure_level",
-   "to": "infra_78_mixed_level_isolation",
-   "kind": "hard"
-  },
-  {
    "from": "infra_78_theta_shrink",
    "to": "infra_78_isolation_over_A",
    "kind": "hard"
   },
   {
    "from": "infra_78_isolated_stage",
-   "to": "infra_78_isolation_over_A",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_78_lemma_7_6_mixed",
    "to": "infra_78_isolation_over_A",
    "kind": "hard"
   },
@@ -55445,11 +54326,6 @@
    "kind": "hard"
   },
   {
-   "from": "infra_78_theta_shrink_closure_level",
-   "to": "infra_78_assembly_levels",
-   "kind": "hard"
-  },
-  {
    "from": "infra_78_tied_free_lift_mixed",
    "to": "infra_78_seed_stage",
    "kind": "hard"
@@ -55565,16 +54441,6 @@
    "kind": "hard"
   },
   {
-   "from": "infra_79_assemble",
-   "to": "theorem_7_9",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_79_existence",
-   "to": "theorem_7_9",
-   "kind": "hard"
-  },
-  {
    "from": "infra_79_primeness_mixed",
    "to": "theorem_7_9",
    "kind": "hard"
@@ -55630,11 +54496,6 @@
    "kind": "hard"
   },
   {
-   "from": "infra_78_lemma_7_6_mixed",
-   "to": "infra_79_descent",
-   "kind": "hard"
-  },
-  {
    "from": "lemma_7_6",
    "to": "infra_79_descent",
    "kind": "hard"
@@ -55660,46 +54521,6 @@
    "kind": "hard"
   },
   {
-   "from": "infra_79_lift_isolate",
-   "to": "infra_79_existence_of_parts",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_79_descent",
-   "to": "infra_79_existence_of_parts",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_79_identify",
-   "to": "infra_79_existence_of_parts",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_78_iso_rename",
-   "to": "infra_79_existence_of_parts",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_612_exists_level_copy",
-   "to": "infra_79_existence_of_parts",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_79_existence_of_parts",
-   "to": "infra_79_existence",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_79_retraction_pair",
-   "to": "infra_79_existence",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_79_tail",
-   "to": "infra_79_existence",
-   "kind": "hard"
-  },
-  {
    "from": "infra_711_tied_chain",
    "to": "lemma_7_11",
    "kind": "hard"
@@ -55710,28 +54531,8 @@
    "kind": "hard"
   },
   {
-   "from": "infra_711_limit",
-   "to": "infra_711_induction",
-   "kind": "hard"
-  },
-  {
    "from": "infra_78_tiedFree_trans",
    "to": "infra_711_successor",
-   "kind": "hard"
-  },
-  {
-   "from": "proposition_6_13",
-   "to": "infra_711_limit",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_78_tiedFree_trans",
-   "to": "infra_711_limit",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_711_tied_chain",
-   "to": "infra_711_limit",
    "kind": "hard"
   },
   {
@@ -55993,16 +54794,6 @@
    "kind": "hard"
   },
   {
-   "from": "infra_712_free_marks",
-   "to": "lemma_7_12_existence",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_712_free_step",
-   "to": "infra_712_free_marks",
-   "kind": "hard"
-  },
-  {
    "from": "theorem_7_9",
    "to": "infra_712_prechain",
    "kind": "hard"
@@ -56010,16 +54801,6 @@
   {
    "from": "infra_711_tied_chain",
    "to": "infra_712_prechain",
-   "kind": "hard"
-  },
-  {
-   "from": "lemma_7_11",
-   "to": "infra_712_free_step",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_712_products",
-   "to": "infra_712_free_step",
    "kind": "hard"
   },
   {
@@ -56081,11 +54862,6 @@
   },
   {
    "from": "infra_712u_limit",
-   "to": "infra_712u_marks",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_712u_chain_succ",
    "to": "infra_712u_marks",
    "kind": "hard"
   },
@@ -56291,12 +55067,6 @@
    "kind": "hard"
   },
   {
-   "from": "infra_612_same_galois_left_large",
-   "to": "infra_78_cross_level_galois",
-   "kind": "hard",
-   "note": "cycle 93 direct proof"
-  },
-  {
    "from": "infra_713_realize_finite",
    "to": "infra_713_realize",
    "kind": "hard",
@@ -56305,12 +55075,6 @@
   {
    "from": "infra_713_realize_infinite",
    "to": "infra_713_realize",
-   "kind": "hard",
-   "note": "cycle 93"
-  },
-  {
-   "from": "infra_79_existence",
-   "to": "infra_713_realize_finite",
    "kind": "hard",
    "note": "cycle 93"
   },
@@ -56433,11 +55197,6 @@
    "kind": "hard"
   },
   {
-   "from": "infra_78_general_finite",
-   "to": "infra_78_general",
-   "kind": "hard"
-  },
-  {
    "from": "infra_78_general_limit_invariant",
    "to": "infra_78_general_small_cof",
    "kind": "hard"
@@ -56453,43 +55212,8 @@
    "kind": "hard"
   },
   {
-   "from": "infra_78_general_limit_invariant",
-   "to": "infra_78_matrix_limit_step_gen",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_78_matrix_limit_step_gen",
-   "to": "infra_78_general_assembly",
-   "kind": "hard"
-  },
-  {
    "from": "infra_78_tiedFree_cancel",
    "to": "infra_78_chain_stage_free",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_78_chain_stage_free",
-   "to": "infra_78_hF_of_def77",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_78_hF_of_def77",
-   "to": "infra_78_general_small_cof",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_78_sameGalois_of_hostRel",
-   "to": "infra_78_matrix_limit_step_def77",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_78_chain_stage_free",
-   "to": "infra_78_matrix_limit_step_def77",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_78_matrix_limit_step_def77",
-   "to": "infra_78_general_small_cof",
    "kind": "hard"
   },
   {
@@ -56558,16 +55282,6 @@
    "kind": "hard"
   },
   {
-   "from": "infra_78_general_closed",
-   "to": "infra_78_general_of_closed_def77",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_78_def77_meet_of_closed",
-   "to": "infra_78_general_of_closed_def77",
-   "kind": "hard"
-  },
-  {
    "from": "infra_79_descent_bounded",
    "to": "infra_79_general",
    "kind": "hard"
@@ -56589,11 +55303,6 @@
   },
   {
    "from": "infra_79_retraction_pair_bounded",
-   "to": "infra_79_general",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_78_tiedFreeMixed_trans_mm",
    "to": "infra_79_general",
    "kind": "hard"
   },
@@ -57293,12 +56002,6 @@
    "from": "general_lemma_6_17",
    "to": "general_theorem_7_9",
    "kind": "hard"
-  },
-  {
-   "from": "infra_79_existence",
-   "to": "general_theorem_7_9",
-   "kind": "hard",
-   "note": "Finite existence at the specified level, via infra_79_existence_at."
   },
   {
    "from": "infra_79_existence_general",
@@ -60762,11 +59465,6 @@
    "kind": "hard"
   },
   {
-   "from": "infra_10_7_prime_hull",
-   "to": "infra_10_7_prime_avoid",
-   "kind": "hard"
-  },
-  {
    "from": "infra_713s_cont_finite",
    "to": "infra_713s_continuity",
    "kind": "hard"
@@ -60913,11 +59611,6 @@
   },
   {
    "from": "infra_11_10_zk_fresh_indep",
-   "to": "infra_11_10_zero_ktype",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_11_10_zk_transport",
    "to": "infra_11_10_zero_ktype",
    "kind": "hard"
   },
@@ -64202,22 +62895,12 @@
    "kind": "hard"
   },
   {
-   "from": "infra_72s_tied_of_isolated_mixed",
-   "to": "infra_72s_diagonal",
-   "kind": "hard"
-  },
-  {
    "from": "infra_general_tail_closed_under_subclass",
    "to": "infra_72s_ret_subclass",
    "kind": "hard"
   },
   {
    "from": "infra_72s_ret_subclass",
-   "to": "infra_84_ready_subclass",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_72s_diagonal",
    "to": "infra_84_ready_subclass",
    "kind": "hard"
   },
@@ -64436,12 +63119,6 @@
    "to": "infra_9_5_joint_above",
    "kind": "hard",
    "note": "infra_9_5_joint_succ proves n = m + 2 from the type claim (text.md:101)."
-  },
-  {
-   "from": "infra_9_5_type_claim_two",
-   "to": "infra_9_5_joint_two",
-   "kind": "hard",
-   "note": "The independent two-axis joint lemma uses the verified two-axis type claim."
   },
   {
    "from": "infra_9_6_one_upper",
@@ -66010,12 +64687,6 @@
    "kind": "soft"
   },
   {
-   "from": "infra_78_cross_level_galois",
-   "to": "infra_78_marginal_general_level",
-   "kind": "soft",
-   "note": "alternative route (cycle 64 check)"
-  },
-  {
    "from": "infra_78_def77_bounded_marks",
    "to": "theorem_7_9",
    "kind": "soft",
@@ -66073,12 +64744,6 @@
    "to": "infra_9_6_above",
    "kind": "soft",
    "note": "Not called by the final proof: designated_step applies compact placement and the designated tester directly, with the candidate diagrams pulled back to the source chart."
-  },
-  {
-   "from": "infra_9_5_joint_two",
-   "to": "infra_9_5_joint_above",
-   "kind": "soft",
-   "note": "Independent, axiom-clean n = 2 case of the joint lemma."
   },
   {
    "from": "infra_9_5_type_claim_two",

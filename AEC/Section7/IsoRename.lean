@@ -147,29 +147,6 @@ theorem infra_78_iso_rename {X A : P.scheme.Object ℓ hℓ}
         rw [hφψ]) h
   · exact infra_78_iso_rename_gen φ hφ t e _ (fun _ => rfl)
 
-/-- **Galois type under base change (proved, both directions).** -/
-theorem infra_78_iso_rename_galois {X A : P.scheme.Object ℓ hℓ}
-    (φ : SystemArrow K oneVertexShape (P.scheme.asSystem hℓ X) (P.scheme.asSystem hℓ A))
-    (hφ : P.scheme.IsStructIso (X := X) (Y := A) φ)
-    (t1 t2 : TupleOver K oneVertexShape P.scheme hℓ A) {idx : Type u}
-    (e1 : t1.idx ≃ idx) (e2 : t2.idx ≃ idx) :
-    SameGaloisType (infra_78_withIncl t1 (SystemArrow.comp φ t1.incl))
-      (infra_78_withIncl t2 (SystemArrow.comp φ t2.incl)) e1 e2 ↔
-      SameGaloisType t1 t2 e1 e2 := by
-  constructor
-  · intro H
-    obtain ⟨ψ, hφψ, _⟩ := infra_78_struct_inverse φ hφ
-    exact infra_78_sgt_base_change ψ (infra_78_withIncl t1 (SystemArrow.comp φ t1.incl))
-      (infra_78_withIncl t2 (SystemArrow.comp φ t2.incl)) e1 e2 t1.incl t2.incl
-      (fun a => by
-        show t1.incl.onVertex PUnit.unit a =
-          t1.incl.onVertex PUnit.unit (φ.onVertex PUnit.unit (ψ.onVertex PUnit.unit a))
-        rw [hφψ])
-      (fun a => by
-        show t2.incl.onVertex PUnit.unit a =
-          t2.incl.onVertex PUnit.unit (φ.onVertex PUnit.unit (ψ.onVertex PUnit.unit a))
-        rw [hφψ]) H
-  · exact infra_78_sgt_base_change φ t1 t2 e1 e2 _ _ (fun _ => rfl) (fun _ => rfl)
 
 /-- **Renamed extension in the `proposition_7_8` shape (proved).** With `f := φ ≫ gu : X → U`,
 the tuples `(bU, c)` from `U` over `X` (as `asTuple f`, joint list `seqJoint bU c`) are relatively

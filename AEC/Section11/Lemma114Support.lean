@@ -142,10 +142,6 @@ theorem Matroid.indep_comap_image {α β : Type*} {M : Matroid β} {f : α → �
   rw [Matroid.comap_indep_iff]
   exact ⟨fun h => h.1, fun h => ⟨h, hf.injOn⟩⟩
 
-omit [CategoricalUnbounded K] in
-/-- The relative span lies in the point set. -/
-theorem GeometricSystem.relativeSpan_subset (X : GeometricSystem K n L) (t : Finset (Fin n)) :
-    RelativeSpan K X t ⊆ {x | X.indep t {x}} := fun _ hx => hx.1
 
 theorem GeometricSystem.IsPointed.relativeSpan_subset_E (hD : D.ProductAxioms)
     (hls0 : ls K ≤ D.lam0) {X : GeometricSystem K n L} (PX : X.IsPointed D)

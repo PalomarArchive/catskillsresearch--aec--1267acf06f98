@@ -42,25 +42,6 @@ theorem infra_72_tail (P : SingleModelData K) (σ : Cardinal.{u}) (hσ : aleph0 
 
 /-! ## Helpers -/
 
-theorem infra_72_same_galois_reindex
-    {S : SystemShape.{u}} {W : WorkingScheme K S}
-    {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {base : W.Object μ hμ}
-    {t1 t2 : TupleOver K S W hμ base} {ι ι' : Type u}
-    {e1 : t1.idx ≃ ι} {e2 : t2.idx ≃ ι}
-    (h : SameGaloisType t1 t2 e1 e2) (ρ : ι' → ι) :
-    SameGaloisType (t1.reindex (fun j => e1.symm (ρ j)))
-      (t2.reindex (fun j => e2.symm (ρ j)))
-      (Equiv.refl ι') (Equiv.refl ι') := by
-  rcases h with ⟨ρ0, hρ0, top, f1, f2, hf1, hf2, hcomm, hval⟩
-  refine ⟨ρ0, hρ0, top, f1, f2, hf1, hf2, hcomm, ?_⟩
-  intro j
-  change
-      (⟨(t1.val (e1.symm (ρ j))).1,
-          f1.onVertex (t1.val (e1.symm (ρ j))).1 (t1.val (e1.symm (ρ j))).2⟩ :
-        Occurrence K S (W.asSystem hρ0 top)) =
-      ⟨(t2.val (e2.symm (ρ j))).1,
-          f2.onVertex (t2.val (e2.symm (ρ j))).1 (t2.val (e2.symm (ρ j))).2⟩
-  simpa [TupleOver.reindex] using hval (ρ j)
 
 def pushParams {P : SingleModelData K} {μ ν : Cardinal.{u}}
     {hμ : μ ∈ P.eligible} {hν : ν ∈ P.eligible}

@@ -405,14 +405,6 @@ theorem TiedListWitnessingChain.free_at_of_lt (C : TiedListWitnessingChain L) (k
       (asTuple (C.step hj.le) (C.step_arrow _) (C.mark k j hj)) (Equiv.refl _) :=
   C.toPre.free_pull_of_lt k hb (C.toPre_free k) j hj
 
-/-- **A chain mark's freeness at any later stage (proved, cycle 88).** -/
-theorem TiedListWitnessingChain.free_at [L.FiniteEach] (C : TiedListWitnessingChain L) (k : L.δ)
-    (j : WithTop L.δ) (hj : (k : WithTop L.δ) < j) :
-    IsTiedFree (C.into (k : WithTop L.δ))
-      ((asTuple (C.step hj.le) (C.step_arrow _) (C.mark k j hj)).restrict
-        (C.into (k : WithTop L.δ)) (C.into_arrow _))
-      (asTuple (C.step hj.le) (C.step_arrow _) (C.mark k j hj)) (Equiv.refl _) :=
-  C.toPre.free_pull k (C.toPre_free k) j hj
 
 /-- **A chain mark's marginal over `A` is the list entry's type (proved, cycle 88).** One
 amalgam: `C.top`. -/
@@ -492,35 +484,6 @@ theorem infra_712b_chain_succ (P : SingleModelData K) {μ : Cardinal.{u}} (hμ :
     (C.free_at_of_lt j hb j₁ hj) (C'.free_at_of_lt (e j) hb' j₁' hj') (ei j).symm hS
   exact ⟨N₁, h, k, k', H1, H2, fun a => H3 a⟩
 
-/-- **7.12(2) successor, finite entries (proved, cycle 88; corollary of `infra_712b_chain_succ`).** -/
-theorem infra_712u_chain_succ (P : SingleModelData K) {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
-    (h0 : μ ∈ recursionClosedLevels P ℵ₀) (h1 : Order.succ ℵ₀ ≤ μ)
-    {A : P.scheme.Object μ hμ} {L L' : TupleList P.scheme hμ A} [LinearOrder L.δ] [L.FiniteEach]
-    [LinearOrder L'.δ] (C : TiedListWitnessingChain L) (C' : TiedListWitnessingChain L')
-    (e : L.δ ≃o L'.δ) (ei : ∀ i, L.indexAt i ≃ L'.indexAt (e i))
-    (hm : ∀ i, SameGaloisType (L.one i) (L'.one (e i)) (ei i) (Equiv.refl _))
-    (j : L.δ) (j₁ : WithTop L.δ) (hj : (j : WithTop L.δ) < j₁)
-    (j₁' : WithTop L'.δ) (hj' : ((e j : L'.δ) : WithTop L'.δ) < j₁')
-    {N : P.scheme.Object μ hμ}
-    (g : SystemArrow K oneVertexShape (P.scheme.asSystem hμ (C.stage j))
-      (P.scheme.asSystem hμ N))
-    (g' : SystemArrow K oneVertexShape (P.scheme.asSystem hμ (C'.stage (e j)))
-      (P.scheme.asSystem hμ N))
-    (hcomm : SystemArrow.comp (C.into j) g = SystemArrow.comp (C'.into (e j)) g') :
-    ∃ (N₁ : P.scheme.Object μ hμ)
-      (h : SystemArrow K oneVertexShape (P.scheme.asSystem hμ N) (P.scheme.asSystem hμ N₁))
-      (k : SystemArrow K oneVertexShape (P.scheme.asSystem hμ (C.stage j₁))
-        (P.scheme.asSystem hμ N₁))
-      (k' : SystemArrow K oneVertexShape (P.scheme.asSystem hμ (C'.stage j₁'))
-        (P.scheme.asSystem hμ N₁)),
-      (∀ v, (k.onVertex v).comp ((C.step hj.le).onVertex v) = (h.onVertex v).comp (g.onVertex v)) ∧
-      (∀ v, (k'.onVertex v).comp ((C'.step hj'.le).onVertex v) =
-        (h.onVertex v).comp (g'.onVertex v)) ∧
-      ∀ a : L.indexAt j, (⟨(C.mark j j₁ hj a).1, k.onVertex _ (C.mark j j₁ hj a).2⟩ :
-          Occurrence K oneVertexShape (P.scheme.asSystem hμ N₁)) =
-        ⟨(C'.mark (e j) j₁' hj' (ei j a)).1, k'.onVertex _ (C'.mark (e j) j₁' hj' (ei j a)).2⟩ :=
-  infra_712b_chain_succ P hμ ℵ₀ le_rfl h0 h1 h0 C C' e ei hm j j₁ hj j₁' hj'
-    (haveI := L.finite_each j; (Cardinal.lt_aleph0_of_finite _).le) g g' hcomm
 
 end ChainSide
 

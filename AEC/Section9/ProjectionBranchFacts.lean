@@ -151,9 +151,6 @@ abbrev projList : TupleList D (P.levels hμ) (P.obj X) where
   indexAt := fun _ => α
   val := fun i => P.proj (mark P hC hμl hI x0 hx0 hS i ⊤ (WithTop.coe_lt_top i))
 
-instance : LinearOrder (projList P hC hμl hI x0 hx0 hS).δ := inferInstanceAs (LinearOrder I)
-
-instance : WellFoundedLT (projList P hC hμl hI x0 hx0 hS).δ := inferInstanceAs (WellFoundedLT I)
 
 /-- The projected branch chain is a `D`-witnessing chain of the projected marks. -/
 def projChain (hap : General.AmalgamationAt C hμ) (hTi : ∀ i, (T i).ν ≤ μ)

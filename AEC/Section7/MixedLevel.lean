@@ -585,60 +585,6 @@ theorem infra_78_tied_majority_mixed
   exact P.scheme.diagram_trans qA.host qA.host qB.host _ _ _
     (P.scheme.diagram_symm qA.host qA.host _ _ hagree) hans
 
-/-- **Galois-type transitivity through a middle tuple at a higher level (proved).** Port of
-`SameGaloisType.trans_via` with the middle host at any level `≥ μ` (only its size is used). -/
-theorem infra_78_trans_via_mixed
-    {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
-    {A : P.scheme.Object μ hμ}
-    {t1 t2 t3 : TupleOver K oneVertexShape P.scheme hμ A}
-    {e12 : t1.idx ≃ t2.idx} {e32 : t3.idx ≃ t2.idx}
-    (h12 : SameGaloisType t1 t2 e12 (Equiv.refl t2.idx))
-    (h32 : SameGaloisType t2 t3 (Equiv.refl t2.idx) e32)
-    (σ : Cardinal.{u}) (hσ : aleph0 ≤ σ) (hσμ : σ < μ)
-    (hidx : #t1.idx ≤ σ) (_hrec : μ ∈ recursionClosedLevels P σ)
-    (hν1 : t1.ν = μ) (hν2 : μ ≤ t2.ν) (hν3 : t3.ν = μ) :
-    SameGaloisType t1 t3 (e12.trans e32.symm) (Equiv.refl t3.idx) := by
-  have hL := infra_610_closed_level P σ hσ hμ _hrec
-  have hidx3 : #t3.idx ≤ σ := (Cardinal.mk_congr e32).trans_le
-    ((Cardinal.mk_congr e12).symm.trans_le hidx)
-  apply infra_612_same_galois t1 t3 (e12.trans e32.symm) σ hσ hσμ hidx hν1 hν3 hL
-  intro β hβ ρ0 hρinf hρμ params hjnt h0 h1
-  have hc2 : μ ≤ Model.card t2.host.model := by rw [t2.host.card]; exact hν2
-  have h2 : P.D.t ρ0 ≤ Model.card t2.host.model :=
-    (P.t_lt hμ hρinf hρμ).le.trans hc2
-  have h23 : #t3.idx = #t2.idx := Cardinal.mk_congr e32
-  have hj2 : #t2.idx + #β ≤ ρ0 := by simpa [h23] using hjnt
-  have hab := SameGaloisType.to_sameD h12 params ρ0 hρinf (by simpa using hj2) h0 h2
-  have hbc := SameGaloisType.to_sameD h32 params ρ0 hρinf (by simpa using hj2) h2 h1
-  have hmid := P.D.trans hj2 t1.host.mem t2.host.mem t3.host.mem h0 h2 h1 _ _ _
-    (by simpa [Equiv.refl_symm] using hab) (by simpa [Equiv.refl_symm] using hbc)
-  have hc1 : Model.card t1.host.model = μ := by simpa [hν1] using t1.host.card
-  have hc3 : Model.card t3.host.model = μ := by simpa [hν3] using t3.host.card
-  let σ' : Cardinal.{u} := max ρ0 (ls K)
-  have hσ'μ : σ' < μ := max_lt hρμ (P.ls_lt hμ)
-  have hσ'inf : aleph0 ≤ σ' := hρinf.trans (le_max_left _ _)
-  have ht' : P.D.t σ' ≤ μ := (P.t_lt hμ hσ'inf hσ'μ).le
-  let hι : (t3.idx ⊕ β) → (t2.idx ⊕ β) := Sum.map e32 id
-  have hL1 := P.D.same_relevel hj2 hρinf hρinf (le_max_left ρ0 (ls K)) (le_max_left ρ0 (ls K))
-    (le_max_right ρ0 (ls K)) t1.host.mem t3.host.mem h0 h1
-    (ht'.trans hc1.ge) (ht'.trans hc3.ge) h0 h1 _ _ hmid hjnt hι
-  convert hL1 using 1
-  · funext c
-    cases c with
-    | inl k =>
-      dsimp [hι, Sum.map]
-      rfl
-    | inr b =>
-      dsimp [hι, Sum.map]
-      exact congrArg (fun v => t1.incl.onVertex v (params b)) (Subsingleton.elim _ _)
-  · funext c
-    cases c with
-    | inl k =>
-      change t3.host.val (t3.val k) = t3.host.val (t3.val (e32.symm (e32 k)))
-      rw [Equiv.symm_apply_apply]
-    | inr b =>
-      dsimp [hι, Sum.map]
-      exact congrArg (fun v => t3.incl.onVertex v (params b)) (Subsingleton.elim _ _)
 
 /-- **Galois types from diagrams (proved).** At a closed level, two bounded tuples over `A`
 realized at that level have the same Galois type when their aligned joints with every

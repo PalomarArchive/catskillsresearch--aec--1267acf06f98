@@ -383,20 +383,4 @@ theorem infra_79_existence_at (P : SingleModelData K)
     exact h
 
 
-/-- **Existence clause of Theorem 7.9 from its open parts (proved).** On the tail
-`infra_78_closedTail P ∩ infra_615_closed P`: a level-`μ` copy `p'` of `p`
-(`infra_612_exists_level_copy`), a closed `λ > μ`, `infra_79_lift_isolate`, the retraction pair,
-`infra_79_descent` (all-dominated over `A' + b'`), `infra_79_identify` (`φ : X ≅ A'`), the renaming
-`infra_78_iso_rename_asTuple`, and cross-level Galois transitivity `p ~ p' ~ b'`. -/
-theorem infra_79_existence_of_parts (P : SingleModelData K)
-    (h : infra_79_tail_statement P ∧ infra_79_retraction_pair_statement P) :
-    infra_79_existence_statement P := by
-  classical
-  obtain ⟨htail, hrp⟩ := h
-  have hT : Tail P.eligible (infra_78_closedTail P ∩ infra_615_closed P) :=
-    ⟨fun μ hμ => hμ.1.1, fun κ => by
-      obtain ⟨μ, hκμ, h1, h2⟩ := htail κ
-      exact ⟨μ, hκμ, h1, h2⟩⟩
-  exact ⟨_, hT, fun μ hμ X p hfin => infra_79_existence_at P ⟨htail, hrp⟩ hμ X p hfin⟩
-
 end AEC

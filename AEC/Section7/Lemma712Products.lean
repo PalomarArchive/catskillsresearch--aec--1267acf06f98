@@ -409,13 +409,6 @@ theorem infra_712_products_L (P : SingleModelData K) : infra_712_products_L_stat
 theorem infra_712_products (P : SingleModelData K) : infra_712_products_statement P :=
   infra_712_products_of_L P (infra_712_products_L P)
 
-/-- **7.12(1), the free step (proved, cycle 87).** -/
-theorem infra_712_free_step (P : SingleModelData K) : infra_712_free_step_statement P :=
-  infra_712_free_step_of_products P (infra_712_products P)
-
-/-- **7.12(1), all marks free (proved, cycle 87).** -/
-theorem infra_712_free_marks (P : SingleModelData K) : infra_712_free_marks_statement P :=
-  infra_712_free_marks_of_step P (infra_712_free_step P)
 
 /-- **Lemma 7.12 (1) (proved, cycle 87).** At every level of `A` that is a Theorem 7.9 level
 (`infra_78_closedTail P ∩ infra_615_closed P`) and a Lemma 7.11 level (closed for the
@@ -448,19 +441,6 @@ theorem infra_712_levels_tail (P : SingleModelData K) : Tail P.eligible (infra_7
   exact ⟨μ, (le_max_left _ _).trans hle, ht, hc,
     (Order.lt_succ _).trans_le ((le_max_right _ _).trans hle)⟩
 
-/-- **Lemma 7.12 (1) on a tail (proved, cycle 88).** "At sufficiently closed eligible levels":
-on the tail `infra_712_levels P` every level satisfies the hypotheses of
-`lemma_7_12_existence`, so clause (1) of `lemma_7_12` holds there. -/
-theorem lemma_7_12_existence_tail (P : SingleModelData K) :
-    ∃ T, ∃ hT : Tail P.eligible T, ∀ μ (hμ : μ ∈ T) (A : P.scheme.Object μ (Tail.mem hT hμ)),
-      infra_712_existence_at P (Tail.mem hT hμ) A := by
-  refine ⟨infra_712_levels P, infra_712_levels_tail P, fun μ hμ A => ?_⟩
-  obtain ⟨ht, hc, hw⟩ := hμ
-  have hw0 : ℵ₀ ≤ infra_75_wide P ℵ₀ := le_self_add
-  have h0lt : ℵ₀ < μ := hw0.trans_lt hw
-  exact lemma_7_12_existence P _ ht hc (infra_712_recursionClosed_of_615 hc le_rfl h0lt)
-    (Order.succ_le_of_lt h0lt) (infra_712_recursionClosed_of_615 hc hw0 hw)
-    (Order.succ_le_of_lt hw) A
 
 end
 end AEC

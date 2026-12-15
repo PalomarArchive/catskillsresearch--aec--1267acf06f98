@@ -60,17 +60,6 @@ theorem infra_78_closedTowerT_succ_gt (P : SingleModelData K) (T : Set Cardinal.
       infra_78_closedTowerT P T hunb κ (n + 1) :=
   Order.succ_le_iff.mp (Classical.choose_spec (hunb _)).1
 
-theorem infra_78_closedTowerT_strictMono (P : SingleModelData K) (T : Set Cardinal.{u})
-    (hunb : ∀ κ : Cardinal.{u}, ∃ μ, κ ≤ μ ∧ μ ∈ T) (κ : Cardinal.{u}) :
-    StrictMono (infra_78_closedTowerT P T hunb κ) := by
-  refine strictMono_nat_of_lt_succ fun n => ?_
-  refine ((cantor _).trans_le ?_).trans (infra_78_closedTowerT_succ_gt P T hunb κ n)
-  exact le_sup_left.trans ((le_max_left _ _).trans (le_max_left _ _))
-
-theorem infra_78_closedTowerT_le_iSup (P : SingleModelData K) (T : Set Cardinal.{u})
-    (hunb : ∀ κ : Cardinal.{u}, ∃ μ, κ ≤ μ ∧ μ ∈ T) (κ : Cardinal.{u}) (n : ℕ) :
-    infra_78_closedTowerT P T hunb κ n ≤ ⨆ n, infra_78_closedTowerT P T hunb κ n :=
-  le_ciSup (f := infra_78_closedTowerT P T hunb κ) bddAbove_of_small n
 
 /-- **The supremum of an admissible tower lies in the closure tail.** Any `ω`-tower in `T` whose steps
 dominate the closure-tower step of `infra_78_closedTowerT` has its supremum in `closureTail P T`. -/

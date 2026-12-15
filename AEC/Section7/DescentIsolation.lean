@@ -46,31 +46,6 @@ theorem infra_76_tail (P : SingleModelData K) (σ : Cardinal.{u}) (hσ : ℵ₀ 
 
 /-! ## Small reindexings -/
 
-theorem infra_76_marginal_restrict
-    {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
-    {A B : P.scheme.Object μ hμ}
-    (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ A) (P.scheme.asSystem hμ B))
-    (hf : P.scheme.permitted (X := A) (Y := B) f)
-    (qB : TupleOver K oneVertexShape P.scheme hμ B)
-    {uIdx cIdx : Type u} (e : qB.idx ≃ uIdx ⊕ cIdx) :
-    (qB.marginal e).restrict f hf = (qB.restrict f hf).marginal e := by
-  rfl
-
-def infra_76_pushCopy
-    {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
-    {A B : P.scheme.Object μ hμ}
-    (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ A) (P.scheme.asSystem hμ B))
-    {idx : Type u}
-    (v : idx → Occurrence K oneVertexShape (P.scheme.asSystem hμ A)) :
-    idx → Occurrence K oneVertexShape (P.scheme.asSystem hμ B) :=
-  fun j => ⟨(v j).1, f.onVertex (v j).1 (v j).2⟩
-
-theorem infra_76_pushCopy_eq_pushParams
-    {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
-    {A B : P.scheme.Object μ hμ}
-    (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ A) (P.scheme.asSystem hμ B))
-    {ι : Type u} (Z : ι → Occurrence K oneVertexShape (P.scheme.asSystem hμ A)) :
-    infra_76_pushCopy f Z = pushParams f Z := rfl
 
 /-! ## Free-lift diagrams -/
 
@@ -122,40 +97,6 @@ theorem infra_76_diag_push
   rw [← hL, ← hR]
   exact hpre
 
-/-- The pushed good copy joint with the original query agrees with the free lift's joint
-with the push of the moved query. -/
-theorem infra_76_copy_bridge
-    {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
-    {A B : P.scheme.Object μ hμ}
-    (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ A) (P.scheme.asSystem hμ B))
-    (hf : P.scheme.permitted (X := A) (Y := B) f)
-    {q : TupleOver K oneVertexShape P.scheme hμ A}
-    {qB : TupleOver K oneVertexShape P.scheme hμ B}
-    (eB : q.idx ≃ qB.idx)
-    (hExt : SameGaloisType q (qB.restrict f hf) eB (Equiv.refl qB.idx))
-    (seq : ApproximationSequence q)
-    (hτμ : seq.τ < μ) (hκ : seq.τ + ℵ₀ < #seq.κIndex)
-    (hqν : q.ν = μ) (hBν : qB.ν = μ) (hidxμ : #q.idx < μ)
-    {ι : Type u} (Z : ι → Occurrence K oneVertexShape (P.scheme.asSystem hμ B))
-    (hι : #ι ≤ seq.τ) (hιμ : #ι < μ) :
-    ∃ (W0 : ι → Occurrence K oneVertexShape (P.scheme.asSystem hμ A)) (i : seq.κIndex),
-      P.scheme.DiagramEq (X := B) (Y := qB.host)
-        (seqJoint (infra_76_pushCopy f (seq.family i)) Z)
-        (infra_612_anchored eB qB.incl qB.val (pushParams f W0)) ∧
-      (∀ k : seq.κIndex,
-        P.scheme.DiagramEq (X := A) (Y := B)
-          (seqJoint (seq.family k) W0)
-          (seqJoint (infra_76_pushCopy f (seq.family k)) Z)) ∧
-      P.scheme.DiagramEq (X := A) (Y := q.host)
-        (seqJoint (seq.family i) W0) (typeJoint (p := q) W0) := by
-  obtain ⟨W0, i, hmove, hgood, _⟩ := infra_610_moved_majority f hf seq hτμ hκ Z hι
-  have h722 := infra_76_diag_push f hf eB hExt hqν hBν hidxμ W0 hιμ
-  have hbridge : P.scheme.DiagramEq (X := B) (Y := q.host)
-      (seqJoint (infra_76_pushCopy f (seq.family i)) Z) (typeJoint (p := q) W0) :=
-    P.scheme.diagram_trans B A q.host _ _ _
-      (P.scheme.diagram_symm A B _ _ (hmove i)) hgood
-  refine ⟨W0, i, ?_, hmove, hgood⟩
-  exact P.scheme.diagram_trans B q.host qB.host _ _ _ hbridge h722
 
 /-- Level-`μ` amalgam of a same-level Galois identification, with the vertex maps explicit.
 `infra_610_same_galois` rebuilds the witness from its diagram tests, so the host is an
@@ -249,28 +190,6 @@ theorem infra_76_amalgam
 
 /-! ## Descent -/
 
-theorem infra_76_marginal_of_free
-    {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
-    {A B : P.scheme.Object μ hμ}
-    (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ A) (P.scheme.asSystem hμ B))
-    (hf : P.scheme.permitted (X := A) (Y := B) f)
-    {q : TupleOver K oneVertexShape P.scheme hμ A}
-    {qB : TupleOver K oneVertexShape P.scheme hμ B}
-    (eB : q.idx ≃ qB.idx)
-    (h : SameGaloisType q (qB.restrict f hf) eB (Equiv.refl qB.idx))
-    {uIdx cIdx : Type u} (e : q.idx ≃ uIdx ⊕ cIdx) :
-    SameGaloisType (q.marginal e)
-      ((qB.marginal (eB.symm.trans e)).restrict f hf)
-      (Equiv.refl uIdx) (Equiv.refl uIdx) := by
-  rcases h with ⟨ρ, hρ, top, f1, f2, hf1, hf2, hcomm, hval⟩
-  refine ⟨ρ, hρ, top, f1, f2, hf1, hf2, hcomm, ?_⟩
-  intro a
-  have hix : (eB.symm.trans e).symm (Sum.inl a) = eB (e.symm (Sum.inl a)) := by
-    simp [Equiv.symm_trans_apply, Equiv.symm_symm, Equiv.apply_symm_apply]
-  have hv := hval (eB (e.symm (Sum.inl a)))
-  rw [Equiv.symm_apply_apply] at hv
-  simp only [Equiv.refl_apply, TupleOver.marginal, TupleOver.restrict] at hv ⊢
-  exact hv
 
 /-- Align the free-lift push diagram onto the `u ⊕ c` decomposition. -/
 theorem infra_76_aligned_push

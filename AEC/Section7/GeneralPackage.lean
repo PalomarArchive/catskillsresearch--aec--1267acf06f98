@@ -52,9 +52,6 @@ def levelClosure_single (P : SingleModelData K) : General.LevelClosure P.scheme 
   tail_unbounded := fun κ =>
     ⟨_, (infra_78_closedTower_sup_mem P κ).1, (infra_78_closedTower_sup_mem P κ).2.1⟩
 
-/-- The closure tail of `levelClosure_single` is the Prop 7.8 closure tail. -/
-theorem levelClosure_single_tail (P : SingleModelData K) :
-    (levelClosure_single P).tail = infra_78_closedTail P := rfl
 
 /-- The K-level data of Proposition 4.2 (stable diagram `D`), Theorem 2.6 (order presentation `E`) and
 Proposition 4.8 (placed-testing bound `g`) for a class categorical in unboundedly many cardinals, as

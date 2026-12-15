@@ -32,9 +32,6 @@ noncomputable def equivOfBij143r {L : Language} {M N : Type u} [L.Structure M]
   map_fun' := f.map_fun'
   map_rel' := f.map_rel'
 
-theorem equivOfBij143r_apply {L : Language} {M N : Type u} [L.Structure M]
-    [L.Structure N] (f : M ↪[L] N) (hb : Function.Bijective (f : M → N)) (x : M) :
-    equivOfBij143r f hb x = f x := rfl
 
 theorem infra_14_3_st_restrict {K : AbstractElementaryClass.{u}} {D : MinimalData K} {n : ℕ}
     {L : Set (Finset (Fin n))} {X Y : GeometricSystem K n L}

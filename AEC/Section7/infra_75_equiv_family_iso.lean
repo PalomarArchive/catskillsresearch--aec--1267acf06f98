@@ -33,10 +33,6 @@ def RecognizesIsoOverBase {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}
     W.permitted X Y i → W.permitted X Z j → SystemArrow.comp i f = j →
     (∀ v, Function.Bijective (f.onVertex v)) → W.IsStructIso Y Z f
 
-theorem IsOrdinaryScheme.recognizesIsoOverBase {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}} {W : WorkingScheme K S} (h : IsOrdinaryScheme W) :
-    RecognizesIsoOverBase W :=
-  fun _ _ f _ _ _ hf => (h _ _ f).2 hf
 
 theorem infra_75_equiv_family_iso {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (_hW : IsWorkingPackage W) (hiso : RecognizesIsoOverBase W)

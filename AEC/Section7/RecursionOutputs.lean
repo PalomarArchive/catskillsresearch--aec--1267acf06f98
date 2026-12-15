@@ -31,11 +31,6 @@ variable {K : AbstractElementaryClass.{u}}
 section LimitCocone
 variable {P : SingleModelData K} {ρ κ : Cardinal.{u}} {hκ : κ ∈ P.eligible}
 
-theorem infra_78_comp_apply {X Y Z : P.scheme.Object κ hκ}
-    (f : SystemArrow K oneVertexShape (P.scheme.asSystem hκ X) (P.scheme.asSystem hκ Y))
-    (g : SystemArrow K oneVertexShape (P.scheme.asSystem hκ Y) (P.scheme.asSystem hκ Z)) (x) :
-    (SystemArrow.comp f g).onVertex PUnit.unit x = g.onVertex PUnit.unit (f.onVertex PUnit.unit x) :=
-  rfl
 
 /-- **Invariant (5) at a limit for any covering cocone.** Same hypotheses as
 `infra_78_matrix_limit_step`, but the union pair `X_δ → Y_δ` with legs, the base `g_δ` and the
@@ -289,99 +284,6 @@ theorem infra_78_finite_lt_stage_cof [Finite uIdx] (δ : (Order.succ ρ).ord.ToT
   (Cardinal.mk_lt_aleph0_iff.2 ‹_›).trans_le
     (Ordinal.aleph0_le_cof_iff.mpr (Ordinal.one_lt_cof_iff.mpr (infra_78_stg_ord_limit δ hδ).2))
 
-include hρκ in
-/-- **`infra_78_recursion_outputs`.** The recursion matrix `infra_78_rcMatrix` built from the
-seed stage with base `X_b = X_0`, base map the identity, mark `b_0` and seeds
-`infra_78_seedSet I b_0 y` (`I = I_p`), for marks shorter than every limit cofinality (e.g.
-finite, `infra_78_finite_lt_stage_cof`): the matrix laws (`IdLaw`, `CompLaw`, `ContAtLimits`),
-invariant (5) at every stage, `b ⊆ S_k` and `I_p` (moved) `⊆ R_k` at every stage, and all
-bookkeeping outputs of `infra_78_rnext_closure` (sizes, forward closure, continuity, pair
-closure, `S_k ≠ ∅`, requirements 1/2 at non-limit and cofinality `> λ` stages). The failing-list
-property at every stage is `infra_78_rc_failing_list`. -/
-theorem infra_78_recursion_outputs (hidx : #(uIdx ⊕ cIdx) ≤ σ)
-    (hcof : ∀ δ : (Order.succ ρ).ord.ToType, Order.IsSuccLimit δ →
-      #uIdx < (Ordinal.ToType.toOrd δ).1.cof)
-    (hℓκ : ℓ ≤ μ) (hℓρ : ℓ < ρ) (hpow : ρ ^ ℓ = ρ)
-    {Y0 : P.scheme.Object μ (Tail.mem (infra_73_tail P σ hσ) hμT)} {p0 : μ.ord.ToType → μ.ord.ToType}
-    (hp0 : infra_78_IsArr Xb Y0 p0) (b0 : uIdx → μ.ord.ToType) (I : Set μ.ord.ToType)
-    (y : μ.ord.ToType) (hI : #I ≤ ρ) (hb : #uIdx ≤ ρ)
-    (hs0 : s0 = infra_78_seedStage ρ hℓel Xb Y0 p0 hp0 id b0 (infra_78_seedSet I b0 y)) :
-    (infra_78_rcMatrix hρκ Xb hℓel cand s0 e0).IdLaw ∧
-    (infra_78_rcMatrix hρκ Xb hℓel cand s0 e0).CompLaw ∧
-    (infra_78_rcMatrix hρκ Xb hℓel cand s0 e0).ContAtLimits ∧
-    (∀ k, infra_78_StageInv5 Xb (infra_78_rcObj Xb hℓel cand s0 e0 k)) ∧
-    (∀ k u, (Sum.inr ((infra_78_rcObj Xb hℓel cand s0 e0 k).e.b u) : μ.ord.ToType ⊕ μ.ord.ToType) ∈
-      (infra_78_rcObj Xb hℓel cand s0 e0 k).e.R) ∧
-    (∀ i k, IsMin i → ∀ x ∈ I, (Sum.inl ((infra_78_rcMap Xb hℓel cand s0 e0 i k).1 x) :
-      μ.ord.ToType ⊕ μ.ord.ToType) ∈ (infra_78_rcObj Xb hℓel cand s0 e0 k).e.R) ∧
-    (∀ i, #(infra_78_rcSets hρκ Xb hℓel cand s0 e0 i) ≤ ρ) ∧
-    (∀ {j i} (h : j < i), infra_78_bkStep (infra_78_rcMatrix hρκ Xb hℓel cand s0 e0) h ''
-        infra_78_rcSets hρκ Xb hℓel cand s0 e0 j ⊆ infra_78_rcSets hρκ Xb hℓel cand s0 e0 i) ∧
-    (∀ i, Order.IsSuccLimit i → infra_78_rcSets hρκ Xb hℓel cand s0 e0 i =
-      ⋃ j : Set.Iio i, infra_78_bkStep (infra_78_rcMatrix hρκ Xb hℓel cand s0 e0) j.2 ''
-        infra_78_rcSets hρκ Xb hℓel cand s0 e0 j.1) ∧
-    (∀ i x, (Sum.inl x : infra_78_bkCarrier (infra_78_rcMatrix hρκ Xb hℓel cand s0 e0) i) ∈
-        infra_78_rcSets hρκ Xb hℓel cand s0 e0 i →
-      (Sum.inr (((infra_78_rcMatrix hρκ Xb hℓel cand s0 e0).pair i).onVertex PUnit.unit x) :
-        infra_78_bkCarrier (infra_78_rcMatrix hρκ Xb hℓel cand s0 e0) i) ∈
-        infra_78_rcSets hρκ Xb hℓel cand s0 e0 i) ∧
-    (∀ i, ∃ y, y ∈ infra_78_Spart (infra_78_rcObj Xb hℓel cand s0 e0 i)) ∧
-    (∀ i, (¬ Order.IsSuccLimit i ∨ ℓ < Order.cof (Set.Iio i)) →
-      ∀ s ⊆ infra_78_rcSets hρκ Xb hℓel cand s0 e0 i, #s ≤ ℓ →
-      infra_78_bkReq1 (infra_78_rcMatrix hρκ Xb hℓel cand s0 e0) hℓel i s
-        (infra_78_rcSets hρκ Xb hℓel cand s0 e0 i)) ∧
-    (∀ σ' : Cardinal.{u}, ℵ₀ ≤ σ' → μ ∈ recursionClosedLevels P σ' → Order.succ σ' ≤ μ → ℓ < μ →
-      ∀ i, (¬ Order.IsSuccLimit i ∨ ℓ < Order.cof (Set.Iio i)) →
-      ∀ s ⊆ infra_78_rcSets hρκ Xb hℓel cand s0 e0 i, #s ≤ ℓ →
-      #(Sum.inr ⁻¹' s : Set ((infra_78_rcMatrix hρκ Xb hℓel cand s0 e0).Y i).model.carrier) ≤ σ' →
-      ∃ seq : ApproximationSequence
-          (infra_78_bkTuple (infra_78_rcMatrix hρκ Xb hℓel cand s0 e0) i s), seq.τ = ℓ ∧
-        ℓ + ℵ₀ < #seq.κIndex ∧
-        ∀ a b, (Sum.inl (((infra_78_rcMatrix hρκ Xb hℓel cand s0 e0).X i).val (seq.family a b)) :
-          infra_78_bkCarrier (infra_78_rcMatrix hρκ Xb hℓel cand s0 e0) i) ∈
-          infra_78_rcSets hρκ Xb hℓel cand s0 e0 i) := by
-  have hℓ : ℵ₀ ≤ ℓ := P.aleph0_le hℓel
-  have hρ : ℵ₀ ≤ ρ := hℓ.trans hℓρ.le
-  have hsop := infra_78_succOp_stageArr Xb (infra_78_rcl ρ hℓel) cand
-  have hseedc : #(infra_78_seedSet I b0 y) ≤ ρ := infra_78_seedSet_card hρ hI hb y
-  have h5seed : infra_78_StageInv5 Xb s0 := by
-    rw [hs0]; exact infra_78_seedStage_inv5 ρ hℓel Xb Y0 p0 hp0 b0 _
-  have h0 : #s0.e.R ≤ ρ := by
-    rw [hs0]; exact infra_78_seedStage_card ρ hℓel Xb Y0 p0 hp0 id b0 _ hseedc
-  have hseed : infra_78_PairClosed ρ hℓel (infra_78_toArr s0.hp) trivial s0.e.R := by
-    rw [hs0]; exact infra_78_seedStage_closed ρ hℓel Xb Y0 p0 hp0 id b0 _ hℓκ hℓρ hpow hseedc
-  have hsub : infra_78_seedSet I b0 y ⊆ s0.e.R := by
-    rw [hs0]; exact infra_78_seedStage_seeds ρ hℓel Xb Y0 p0 hp0 id b0 _
-  have hS0 : ∃ y, (Sum.inr y : μ.ord.ToType ⊕ μ.ord.ToType) ∈ s0.e.R :=
-    ⟨y, hsub (Or.inr ⟨y, Set.mem_insert _ _, rfl⟩)⟩
-  have hb0 : s0.e.b = b0 := by rw [hs0]; rfl
-  have h5 := infra_78_rc_inv5_all P σ hσ hμT hρκ Xb hℓel cand s0 e0 hidx hcof h5seed
-  have hmin : ∀ i, IsMin i → infra_78_rcObj Xb hℓel cand s0 e0 i = s0 := fun i hi =>
-    infra_78_pairMatrix_min s0 _ _ hi
-  refine ⟨infra_78_pairMatrix_idLaw hρκ s0 _ _ hsop, infra_78_pairMatrix_compLaw hρκ s0 _ _ hsop,
-    infra_78_pairMatrix_contAtLimits hρκ s0 _ _ hsop, h5, ?_, ?_,
-    (fun h => ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2.1, h.2.2.2.2.2.2.1⟩)
-      (infra_78_rnext_closure P σ hσ hμT hρκ Xb hℓel cand s0 e0 hidx h5 hℓκ hℓρ hpow h0 hseed
-        hS0)⟩
-  · intro k u
-    obtain ⟨i0, -, hi0⟩ := (wellFounded_lt (α := (Order.succ ρ).ord.ToType)).has_min Set.univ
-      ⟨k, trivial⟩
-    have hm : IsMin i0 := fun b _ => not_lt.1 (hi0 b trivial)
-    have hik : i0 ≤ k := not_lt.1 (hi0 k trivial)
-    have hmem : (Sum.inr (b0 u) : μ.ord.ToType ⊕ μ.ord.ToType) ∈
-        (infra_78_rcObj Xb hℓel cand s0 e0 i0).e.R := by
-      rw [hmin i0 hm]; exact hsub (Or.inr ⟨b0 u, Set.mem_insert_of_mem _ ⟨u, rfl⟩, rfl⟩)
-    have hfw := infra_78_rc_forward hρκ Xb hℓel cand s0 e0 i0 k hik ⟨_, hmem, rfl⟩
-    have hcoh := (infra_78_opMatrix_coherent hρκ Xb (infra_78_rcl ρ hℓel) cand s0 e0 i0 k hik).2
-    have hb' : (infra_78_rcObj Xb hℓel cand s0 e0 i0).e.b = b0 := by rw [hmin i0 hm]; exact hb0
-    rw [hcoh, hb']
-    exact hfw
-  · intro i k hi x hx
-    have hik : i ≤ k := (le_total i k).elim id fun h => hi h
-    have hmem : (Sum.inl x : μ.ord.ToType ⊕ μ.ord.ToType) ∈
-        (infra_78_rcObj Xb hℓel cand s0 e0 i).e.R := by
-      rw [hmin i hi]; exact hsub (Or.inl ⟨x, hx, rfl⟩)
-    exact infra_78_rc_forward hρκ Xb hℓel cand s0 e0 i k hik ⟨_, hmem, rfl⟩
 
 include hρκ in
 /-- **Failing-list property at every stage** of the recursion matrix with the concrete update and

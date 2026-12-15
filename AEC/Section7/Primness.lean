@@ -46,26 +46,6 @@ theorem infra_75_tail (P : SingleModelData K) (σ : Cardinal.{u}) (hσ : ℵ₀ 
 
 /-! ## Small lemmas -/
 
-theorem infra_75_onVertex_unit
-    {X Y : SystemObject K oneVertexShape}
-    (f : SystemArrow K oneVertexShape X Y) (v : oneVertexShape.Vertex) :
-    f.onVertex v = f.onVertex PUnit.unit := by
-  have hv : v = PUnit.unit := Subsingleton.elim _ _
-  rw [hv]
-
-theorem infra_75_occ_carrier_inl
-    {Y : SystemObject K oneVertexShape} {bIdx γ : Type u}
-    (b : bIdx → Occurrence K oneVertexShape Y)
-    (c : γ → Occurrence K oneVertexShape Y) (i : bIdx) :
-    (seqJoint b c (Sum.inl i)).2 = (b i).2 :=
-  rfl
-
-theorem infra_75_occ_carrier_inr
-    {Y : SystemObject K oneVertexShape} {bIdx γ : Type u}
-    (b : bIdx → Occurrence K oneVertexShape Y)
-    (c : γ → Occurrence K oneVertexShape Y) (j : γ) :
-    (seqJoint b c (Sum.inr j)).2 = (c j).2 :=
-  rfl
 
 theorem infra_75_add2_lt {μ a b : Cardinal.{u}} (hμ : ℵ₀ ≤ μ) (ha : a < μ) (hb : b < μ) :
     a + b < μ :=
@@ -73,7 +53,6 @@ theorem infra_75_add2_lt {μ a b : Cardinal.{u}} (hμ : ℵ₀ ≤ μ) (ha : a <
 
 theorem infra_75_refl_coe {α : Type u} (x : α) : (Equiv.refl α) x = x := rfl
 
-theorem infra_75_refl_symm_coe {α : Type u} (x : α) : (Equiv.refl α).symm x = x := rfl
 
 theorem infra_75_sum_lt {μ : Cardinal.{u}} (hμ : ℵ₀ ≤ μ) {α β : Type u}
     (hα : #α < μ) (hβ : #β < μ) : #(α ⊕ β) < μ := by
@@ -1120,39 +1099,3 @@ theorem infra_75_iso
     have hcoe : φ.onVertex PUnit.unit (b i).2 = e (b i).2 := rfl
     exact hφ.trans (hcoe.trans heq)
 
-theorem infra_75_lemma (P : SingleModelData K) (σ : Cardinal.{u}) (hσ : ℵ₀ ≤ σ) :
-    ∃ T, ∃ hT : Tail P.eligible T,
-      ∀ μ (hμ : μ ∈ T) (X Y : P.scheme.Object μ (Tail.mem hT hμ))
-        (incl : SystemArrow K oneVertexShape (P.scheme.asSystem _ X) (P.scheme.asSystem _ Y))
-        (hincl : P.scheme.permitted (X := X) (Y := Y) incl) {bIdx : Type u}
-        (b : bIdx → Occurrence K oneVertexShape (P.scheme.asSystem _ Y)),
-        #bIdx ≤ σ → #bIdx < μ → AllDominated incl hincl bIdx b →
-        (∀ (N : P.scheme.Object μ (Tail.mem hT hμ))
-          (f : SystemArrow K oneVertexShape (P.scheme.asSystem _ X) (P.scheme.asSystem _ N))
-          (hf : P.scheme.permitted (X := X) (Y := N) f)
-          (b' : bIdx → Occurrence K oneVertexShape (P.scheme.asSystem _ N)),
-          SameGaloisType (asTuple incl hincl b) (asTuple f hf b')
-            (Equiv.refl bIdx) (Equiv.refl bIdx) →
-          ∃ g : SystemArrow K oneVertexShape (P.scheme.asSystem _ Y) (P.scheme.asSystem _ N),
-            P.scheme.permitted (X := Y) (Y := N) g ∧
-            SystemArrow.comp incl g = f ∧
-            ∀ i, g.onVertex (b i).1 (b i).2 = (b' i).2) ∧
-        (∀ (Y₂ : P.scheme.Object μ (Tail.mem hT hμ))
-          (incl₂ : SystemArrow K oneVertexShape (P.scheme.asSystem _ X) (P.scheme.asSystem _ Y₂))
-          (hincl₂ : P.scheme.permitted (X := X) (Y := Y₂) incl₂)
-          (b₂ : bIdx → Occurrence K oneVertexShape (P.scheme.asSystem _ Y₂)),
-          AllDominated incl₂ hincl₂ bIdx b₂ →
-          SameGaloisType (asTuple incl hincl b) (asTuple incl₂ hincl₂ b₂)
-            (Equiv.refl bIdx) (Equiv.refl bIdx) →
-          ∃ φ : SystemArrow K oneVertexShape (P.scheme.asSystem _ Y) (P.scheme.asSystem _ Y₂),
-            P.scheme.IsStructIso (X := Y) (Y := Y₂) φ ∧
-            SystemArrow.comp incl φ = incl₂ ∧
-            ∀ i, φ.onVertex (b i).1 (b i).2 = (b₂ i).2) := by
-  refine ⟨infra_75_tailSet P σ, infra_75_tail P σ hσ, ?_⟩
-  intro μ hμ X Y incl hincl bIdx b _hbσ hbμ hAll
-  have hμel : μ ∈ P.eligible := hμ.1.1
-  refine ⟨?_, ?_⟩
-  · intro N f hf b' hGal
-    exact infra_75_embed hμel X Y N incl hincl f hf b b' hbμ hGal hAll
-  · intro Y₂ incl₂ hincl₂ b₂ hAll₂ hGal
-    exact infra_75_iso hμel X Y Y₂ incl hincl incl₂ hincl₂ b b₂ hbμ hAll hAll₂ hGal

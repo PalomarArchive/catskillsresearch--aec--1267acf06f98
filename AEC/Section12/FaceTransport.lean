@@ -40,9 +40,6 @@ def GeometricSystem.leEquiv (Z : GeometricSystem K n L) {s t : Finset (Fin n)} (
 @[simp] theorem GeometricSystem.leEquiv_apply (Z : GeometricSystem K n L) {s t : Finset (Fin n)}
     (h : s = t) (x : (Z.vertex s).carrier) : Z.leEquiv h x = Z.le h.le x := rfl
 
-@[simp] theorem GeometricSystem.leEquiv_symm_apply (Z : GeometricSystem K n L)
-    {s t : Finset (Fin n)} (h : s = t) (y : (Z.vertex t).carrier) :
-    (Z.leEquiv h).symm y = Z.le h.ge y := rfl
 
 end
 end AEC

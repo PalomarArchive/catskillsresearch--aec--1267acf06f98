@@ -143,32 +143,6 @@ def Realization.map {d' : TiledOrders T.J₀ σ} (a : r.Realization d)
     rw [a.arg_eq]
     rcases r.arg j k with x | ⟨i, x | x⟩ <;> rfl
 
-/-- The record-preserving map is witnessed by an actual pointed-system arrow. -/
-theorem Realization.exists_map_arrow {d' : TiledOrders T.J₀ σ}
-    {X Y : GeometricSystem K n L} {PX : X.IsPointed D} {PY : Y.IsPointed D}
-    (pX : TiledPresentation T d PX) (pY : TiledPresentation T d' PY)
-    {μ ν : Cardinal.{u}} (ha : Prop116Arrows T n L μ ν)
-    (hd : d.IsAt μ) (hd' : d'.IsAt ν) (a : r.Realization d)
-    (e : TiledOrders.Embedding d d')
-    (hb : ∀ i (l h : Set (r.bufferIndex i)),
-      Occupied (a.buffer i '' l) (a.buffer i '' h) ↔
-        Occupied ((fun k => e.onBuffer i (a.buffer i k)) '' l)
-          ((fun k => e.onBuffer i (a.buffer i k)) '' h))
-    (ht : ∀ i (l h : Set (r.tileIndex i)),
-      Occupied (a.tile i '' l) (a.tile i '' h) ↔
-        Occupied ((fun k => e.onTile i (a.tile i k)) '' l)
-          ((fun k => e.onTile i (a.tile i k)) '' h)) :
-    ∃ f : PointedSystemMap PX PY, ∀ j,
-      f.onVertex (r.vertex j)
-        ((pX.iso (r.vertex j)).symm (T.E.realize ⟨r.label j, a.pos j, a.increasing j⟩)) =
-      (pY.iso (r.vertex j)).symm
-        (T.E.realize ⟨r.label j, (a.map r e hb ht).pos j, (a.map r e hb ht).increasing j⟩) := by
-  obtain ⟨f, hf⟩ := ha σ d d' hd hd' X Y PX PY pX pY e
-  refine ⟨f, fun j => ?_⟩
-  apply (pY.iso (r.vertex j)).injective
-  rw [hf]
-  simp only [FirstOrder.Language.Equiv.apply_symm_apply]
-  exact T.E.realize_map (e.vertexMap (r.vertex j)) ⟨r.label j, a.pos j, a.increasing j⟩
 
 /-- Equal joint records in Hausdorff-order presentations give one actual system
 isomorphism matching the tuple with its original indexing. -/

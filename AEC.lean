@@ -152,7 +152,6 @@ public import AEC.Section7.RelativeIsolationTransfer
 public import AEC.Section7.IsolationBound
 public import AEC.Section7.TiedFreeLift
 public import AEC.Section7.AltTwoTied
-public import AEC.Section10.infra_10_7_prime_hull
 public import AEC.Section10.infra_10_7_prime_avoid
 public import AEC.Section7.BlockRestriction
 public import AEC.Section7.TiedDescent
@@ -191,7 +190,6 @@ public import AEC.Section6.DescentRetractionTied
 public import AEC.Section6.ProductTied
 public import AEC.Section7.DescentIsolation
 public import AEC.Section7.Primness
-public import AEC.Section7.FiniteIsolation
 public import AEC.Section7.Results
 public import AEC.Section7.TiedFreeProject
 public import AEC.Section7.Theorem713Products
@@ -228,7 +226,6 @@ public import AEC.Section6.infra_general_tail_closed_under_subclass
 public import AEC.Section7.GeneralPackage
 public import AEC.Section7.general_lemma_7_2_mixed
 public import AEC.Section7.infra_72s_diagonal
-public import AEC.Section7.infra_72s_same_level_congr
 public import AEC.Section7.infra_72s_ret_subclass
 public import AEC.Section7.GeneralTheorem79Scheme
 public import AEC.Section7.GeneralTheorem713Scheme
@@ -299,7 +296,6 @@ public import AEC.Section11.Results
 public import AEC.Section11.infra_11_7_prescheme
 public import AEC.Section11.infra_11_7_orbit_bound
 public import AEC.Section11.infra_11_7_aligned
-public import AEC.Section11.infra_11_7_union_partition
 public import AEC.Section11.infra_11_7_union_linear
 public import AEC.Section11.infra_11_7_profile_recur
 public import AEC.Section11.infra_11_7_profile
@@ -596,3 +592,6 @@ public import AEC.Section7.GeneralIsolation
 public import AEC.Section7.infra_72_testing_tail
 public import AEC.Section7.infra_79s_galois_trans
 public import AEC.Section7.infra_79s_tied_congr
+public import AEC.Section10.ResultsSupport
+public import AEC.Section11.infra_11_4_assemble
+public import AEC.Section11.infra_11_4_extend_relbasis

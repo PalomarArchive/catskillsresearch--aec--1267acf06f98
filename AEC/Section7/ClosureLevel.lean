@@ -186,20 +186,5 @@ theorem infra_78_closedTail_tail (P : SingleModelData K) :
   ⟨fun _ hμ => hμ.1, fun κ =>
     ⟨_, (infra_78_closedTower_sup_mem P κ).1, (infra_78_closedTower_sup_mem P κ).2.1⟩⟩
 
-/-- **`infra_78_theta_shrink_closure_level`.** At every level `μ` of the closure tail
-`infra_78_closedTail P` and for every infinite `θ < μ` there are an eligible level `λ` and a
-cardinal `ρ` meeting every level hypothesis of `infra_78_theta_shrink` with `σ := λ`:
-`θ⁺ ≤ λ`, `λ < μ`, `μ ∈ infra_73_tailSet P λ`, `λ < ρ`, `ρ ^ λ = ρ`, `ρ⁺ < μ` (`ρ = 2^λ`). -/
-theorem infra_78_theta_shrink_closure_level (P : SingleModelData K) {μ : Cardinal.{u}}
-    (hμ : μ ∈ infra_78_closedTail P) {θ : Cardinal.{u}} (hθμ : θ < μ) :
-    ∃ ℓ ρ : Cardinal.{u}, ℓ ∈ P.eligible ∧ Order.succ θ ≤ ℓ ∧ ℓ < μ ∧
-      μ ∈ infra_73_tailSet P ℓ ∧ ℓ < ρ ∧ ρ ^ ℓ = ρ ∧ Order.succ ρ < μ := by
-  obtain ⟨hel, htail, hcof⟩ := hμ
-  obtain ⟨ℓ, hℓel, hθℓ, hℓμ⟩ := hcof θ hθμ
-  have hℓ : ℵ₀ ≤ ℓ := P.aleph0_le hℓel
-  have hSL : μ.IsStrongLimit := hel.1.working.strongLimit
-  refine ⟨ℓ, 2 ^ ℓ, hℓel, Order.succ_le_of_lt hθℓ, hℓμ, htail ℓ hℓ hℓμ, cantor ℓ, ?_, ?_⟩
-  · rw [← power_mul, mul_eq_self hℓ]
-  · exact hSL.isSuccLimit.succ_lt (hSL.2 hℓμ)
 
 end AEC

@@ -39,10 +39,6 @@ variable {K : AbstractElementaryClass.{u}}
 section Carrier
 variable {P : SingleModelData K} {κ : Cardinal.{u}} {hκ : κ ∈ P.eligible}
 
-/-- The fixed-carrier premise, checked by `rfl`: every object of the single-model scheme at level
-`κ` lives on `κ.ord.ToType` (the scheme's objects are `SMObject K κ`). -/
-theorem infra_78_carrier_fixed (X : P.scheme.Object κ hκ) :
-    ((P.scheme.asSystem hκ X).obj PUnit.unit).carrier = κ.ord.ToType := rfl
 
 /-- A plain carrier map is an arrow `X → Y` of the scheme. -/
 def infra_78_IsArr (X Y : P.scheme.Object κ hκ) (f : κ.ord.ToType → κ.ord.ToType) : Prop :=
@@ -80,17 +76,10 @@ theorem infra_78_toArr_plain {X Y : P.scheme.Object κ hκ}
     infra_78_toArr (infra_78_isArr_plain a) = a :=
   infra_78_arrow_ext fun x => infra_78_toArr_apply _ x
 
-theorem infra_78_toArr_congr {X Y : P.scheme.Object κ hκ} {f g : κ.ord.ToType → κ.ord.ToType}
-    (hf : infra_78_IsArr X Y f) (hg : infra_78_IsArr X Y g) (h : f = g) :
-    infra_78_toArr hf = infra_78_toArr hg := by
-  subst h; rfl
 
 theorem infra_78_isArr_id (X : P.scheme.Object κ hκ) : infra_78_IsArr X X id :=
   ⟨SystemArrow.refl _, fun _ => rfl⟩
 
-theorem infra_78_toArr_id (X : P.scheme.Object κ hκ) (h : infra_78_IsArr X X id) :
-    infra_78_toArr h = SystemArrow.refl _ :=
-  infra_78_arrow_ext fun x => infra_78_toArr_apply h x
 
 theorem infra_78_isArr_comp {X Y Z : P.scheme.Object κ hκ} {f g : κ.ord.ToType → κ.ord.ToType}
     (hf : infra_78_IsArr X Y f) (hg : infra_78_IsArr Y Z g) : infra_78_IsArr X Z (g ∘ f) :=

@@ -68,19 +68,6 @@ def glTemplate (T : PointedOrderTemplate D) (σ : ActiveLabel L ↪ ℕ) :
         (T.E.map_comp ((glTiledEmb T.J₀ σ f).vertexMap v.down)
           ((glTiledEmb T.J₀ σ g).vertexMap v.down)))
 
-theorem glTemplate_obj (T : PointedOrderTemplate D) (σ : ActiveLabel L ↪ ℕ) (I : Type u)
-    [LinearOrder I] [Nonempty I] (v : (glShape n).Vertex) :
-    ((glTemplate T σ).present I).obj v = T.E.obj ((glTiled T.J₀ σ I).Vertex v.down) := rfl
-
-theorem glTemplate_edge (T : PointedOrderTemplate D) (σ : ActiveLabel L ↪ ℕ) (I : Type u)
-    [LinearOrder I] [Nonempty I] {i j : (glShape n).Vertex} (h : (glShape n).specified i j) :
-    ((glTemplate T σ).present I).edge h = T.E.map ((glTiled T.J₀ σ I).incl h) := rfl
-
-theorem glTemplate_onOrder (T : PointedOrderTemplate D) (σ : ActiveLabel L ↪ ℕ) {I J : Type u}
-    [LinearOrder I] [LinearOrder J] [Nonempty I] [Nonempty J] (f : I ↪o J)
-    (v : (glShape n).Vertex) :
-    ((glTemplate T σ).onOrder f).onVertex v =
-      T.E.map ((glTiledEmb T.J₀ σ f).vertexMap v.down) := rfl
 
 /-- **Labels** (Definition 5.2(2)): a label of arity `m` at vertex `s` is an element of `E` of
 the suborder retained at `s` in the tiled order of the finite order `Fin m`. -/

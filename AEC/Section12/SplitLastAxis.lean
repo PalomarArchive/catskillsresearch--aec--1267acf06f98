@@ -37,59 +37,6 @@ theorem withLast_ne_univ {s : Finset (Fin n)} (hs : s ≠ Finset.univ) :
   exact hs (Finset.eq_univ_of_forall fun i =>
     (withLast_subset_withLast_iff.mp h1) (Finset.mem_univ i))
 
-/-- **Splitting off the last axis** (aec.tex 4682): the arrow `X → Y` of `G_L` on `a` given by
-the layer inclusions `Z_s ≤ Z_{s∪{k}}`. -/
-def GeometricSystem.splitArrow [CategoricalUnbounded K] {D : MinimalData K}
-    (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) (hL : Admissible n L) (hQ : Q ⊆ L)
-    {Z : GeometricSystem K (n + 1) (extendFamily n L Q)} (PZ : Z.IsPointed D)
-    (hcard : ∀ t, D.lam0 ≤ Model.card (Z.vertex t)) :
-    GeometricArrow K (Z.lowerLayer hL) (Z.upperLayer hL hQ) where
-  onVertex := Z.layerMap hL hQ
-  onVertex_strong s := Z.le_strong _
-  comm {s t} h := by
-    ext x
-    show Z.le (castUp_subset_withLast t) (Z.le (castUp_mono h) x) =
-      Z.le (withLast_mono h) (Z.le (castUp_subset_withLast s) x)
-    exact (infra_11_5_le_le Z _ _ (castUp_subset_withLast_iff.mpr h) x).trans
-      (infra_11_5_le_le Z _ _ (castUp_subset_withLast_iff.mpr h) x).symm
-  extends_piece s hs := Set.subset_union_left
-  indep_image s S := infra_11_5_indep_le K D hD hls0 PZ hcard (castUp_subset_withLast s) S
-
-/-- The complementary piece of the split arrow at `s` is `H_{s∪{k}}` (empty off `Q`). -/
-theorem GeometricSystem.splitArrow_complementaryPiece [CategoricalUnbounded K] {D : MinimalData K}
-    (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) (hL : Admissible n L) (hQ : Q ⊆ L)
-    {Z : GeometricSystem K (n + 1) (extendFamily n L Q)} (PZ : Z.IsPointed D)
-    (hcard : ∀ t, D.lam0 ≤ Model.card (Z.vertex t)) (s : Finset (Fin n)) (hs : s ∈ L) :
-    (Z.splitArrow hD hls0 hL hQ PZ hcard).complementaryPiece s hs = Z.upperComplement s hs := by
-  ext y
-  constructor
-  · rintro ⟨hy | hy, hn⟩
-    · exact absurd hy hn
-    · exact hy
-  · intro hy
-    refine ⟨Or.inr hy, ?_⟩
-    rintro ⟨z, hz, rfl⟩
-    obtain ⟨hq, hy⟩ := hy
-    exact Set.disjoint_left.mp (PZ.piece_disjoint _ (castUp_mem_extendFamily hs) _
-        (withLast_mem_extendFamily hq) (fun e => last_not_mem_castUp n s (by rw [e]; exact last_mem_withLast n s)))
-      ⟨z, hz, rfl⟩ ⟨_, hy, infra_11_5_le_le Z _ _ _ z⟩
-
-/-- At a uniform level the split arrow is a **step of shape `Q`** (aec.tex 4684, 4364). -/
-theorem GeometricSystem.splitArrow_isStepOfShape [CategoricalUnbounded K] {D : MinimalData K}
-    (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) (hL : Admissible n L) (hQ : Q ⊆ L)
-    (hup : UpwardClosed L Q) {Z : GeometricSystem K (n + 1) (extendFamily n L Q)}
-    (PZ : Z.IsPointed D) (hcard : ∀ t, D.lam0 ≤ Model.card (Z.vertex t)) {μ : Cardinal.{u}}
-    (hZ : Z.UniformAt μ) :
-    (Z.splitArrow hD hls0 hL hQ PZ hcard).IsStepOfShape Q μ := by
-  refine ⟨hQ, hup, fun s hs hq => ?_, fun s hs hq => ?_⟩
-  · rw [GeometricArrow.complementaryRank, Z.splitArrow_complementaryPiece hD hls0 hL hQ PZ hcard]
-    have e : Z.upperComplement s hs = Z.piece (withLast n s) (withLast_mem_extendFamily hq) := by
-      ext y; exact ⟨fun ⟨_, hy⟩ => hy, fun hy => ⟨hq, hy⟩⟩
-    rw [e]; exact (Z.piece_card _ _).trans (hZ.2 _ _)
-  · rw [GeometricArrow.complementaryRank, Z.splitArrow_complementaryPiece hD hls0 hL hQ PZ hcard]
-    have e : Z.upperComplement s hs = ∅ := by
-      ext y; exact ⟨fun ⟨h, _⟩ => absurd h hq, fun h => h.elim⟩
-    rw [e]; simp
 
 variable {Z Z' : GeometricSystem K (n + 1) (extendFamily n L Q)}
 

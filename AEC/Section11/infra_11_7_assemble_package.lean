@@ -3,8 +3,9 @@ module
 public import AEC.Section11.infra_11_7_natural
 public import AEC.Section11.infra_11_7_prescheme
 public import AEC.Section11.infra_11_7_union_linear
-public import AEC.Section11.infra_11_7_downward_common
 public import AEC.Section11.ResultsSupport
+public import AEC.Section11.infra_11_7_downward
+public import AEC.Section4.ClosedLevels
 
 /-!
 - result: Proposition 11.7 (Conditional working package), assembly (Stage B10)

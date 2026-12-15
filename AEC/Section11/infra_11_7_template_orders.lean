@@ -41,9 +41,6 @@ def finUEmb {I : Type u} [LinearOrder I] {m : ℕ} (p : Fin m → I) (hp : Stric
     FinU.{u} m ↪o I :=
   OrderEmbedding.ofStrictMono (fun a => p a.down) (fun _ _ h => hp h)
 
-@[simp]
-theorem finUEmb_apply {I : Type u} [LinearOrder I] {m : ℕ} (p : Fin m → I) (hp : StrictMono p)
-    (a : FinU.{u} m) : finUEmb p hp a = p a.down := rfl
 
 theorem finUEmb_trans {I J : Type u} [LinearOrder I] [LinearOrder J] {m : ℕ} (p : Fin m → I)
     (hp : StrictMono p) (f : I ↪o J) :
@@ -65,12 +62,6 @@ def slotEmb {I J : Type u} [LinearOrder I] [LinearOrder J] (f : I ↪o J) : I ×
 theorem slotEmb_apply {I J : Type u} [LinearOrder I] [LinearOrder J] (f : I ↪o J) (i : I)
     (q : ℚ) : slotEmb f (toLex (i, q)) = toLex (f i, q) := rfl
 
-theorem slotEmb_refl {I : Type u} [LinearOrder I] (x : I ×ₗ ℚ) :
-    slotEmb (OrderIso.refl I).toOrderEmbedding x = x := rfl
-
-theorem slotEmb_trans {I J P : Type u} [LinearOrder I] [LinearOrder J] [LinearOrder P]
-    (f : I ↪o J) (g : J ↪o P) (x : I ×ₗ ℚ) :
-    slotEmb (f.trans g) x = slotEmb g (slotEmb f x) := rfl
 
 theorem mk_slot {I : Type u} (hI : ℵ₀ ≤ #I) : #(I ×ₗ ℚ) = #I := by
   change #(I × ℚ) = #I

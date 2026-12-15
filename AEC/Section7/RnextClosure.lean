@@ -390,17 +390,6 @@ theorem infra_78_seedStage_closed (hℓκ : ℓ ≤ κ) (hℓρ : ℓ < ρ) (hpo
       trivial (infra_78_seedStage ρ hℓel X0 Y0 p0 hp0 g0 b0 seeds).e.R :=
   infra_78_closeR_spec hℓel hℓκ hℓρ hpow hp0 hs
 
-/-- Pair closure of the seed stage in plain form. -/
-theorem infra_78_seedStage_pair (hℓκ : ℓ ≤ κ) (hℓρ : ℓ < ρ) (hpow : ρ ^ ℓ = ρ)
-    (hs : #seeds ≤ ρ) (x : κ.ord.ToType)
-    (hx : (Sum.inl x : κ.ord.ToType ⊕ κ.ord.ToType) ∈
-      (infra_78_seedStage ρ hℓel X0 Y0 p0 hp0 g0 b0 seeds).e.R) :
-    (Sum.inr (p0 x) : κ.ord.ToType ⊕ κ.ord.ToType) ∈
-      (infra_78_seedStage ρ hℓel X0 Y0 p0 hp0 g0 b0 seeds).e.R := by
-  have := (infra_78_seedStage_closed ρ hℓel X0 Y0 p0 hp0 g0 b0 seeds hℓκ hℓρ hpow hs).2.1 x hx
-  have e : ((infra_78_toArr hp0).onVertex PUnit.unit x : κ.ord.ToType) = p0 x :=
-    infra_78_toArr_apply hp0 x
-  exact e ▸ this
 
 /-- **Seeding `S_0 ≠ ∅`**: a seed on the `Y`-side (e.g. a coordinate of `b`) lies in `R_0`. -/
 theorem infra_78_seedStage_S_nonempty {y : κ.ord.ToType}

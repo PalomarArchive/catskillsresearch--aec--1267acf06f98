@@ -118,41 +118,6 @@ theorem infra_72_majority_congr
   intro i hi
   exact fun h => hi (P.scheme.diagram_trans A repr₁ repr₂ _ _ _ h hEq)
 
-theorem infra_72_typeJoint_restrict
-    {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
-    {A B : P.scheme.Object μ hμ}
-    (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ A) (P.scheme.asSystem hμ B))
-    (_hf : P.scheme.permitted (X := A) (Y := B) f)
-    (qB : TupleOver K oneVertexShape P.scheme hμ B)
-    {ι : Type u} (Z : ι → Occurrence K oneVertexShape (P.scheme.asSystem hμ A)) :
-    typeJoint (p := qB.restrict f _hf) Z =
-      fun t => match t with
-        | Sum.inl i => qB.val i
-        | Sum.inr j => ⟨(Z j).1,
-            qB.incl.onVertex (Z j).1 (f.onVertex (Z j).1 (Z j).2)⟩ := by
-  funext t; cases t with
-  | inl _ => rfl
-  | inr _ =>
-    simp only [typeJoint, TupleOver.restrict, SystemArrow.comp]; rfl
-
-/-- Strong maps (scheme arrows) preserve scheme `DiagramEq` of bounded lists. -/
-theorem infra_72_diagramEq_map_strong
-    {P : SingleModelData K} {μ ν : Cardinal.{u}} {hμ : μ ∈ P.eligible} {hν : ν ∈ P.eligible}
-    {B : P.scheme.Object μ hμ} {H : P.scheme.Object ν hν}
-    {β : Type u}
-    (xs ys : β → Occurrence K oneVertexShape (P.scheme.asSystem hμ B))
-    (h : P.scheme.DiagramEq (X := B) (Y := B) xs ys)
-    (incl : SystemArrow K oneVertexShape (P.scheme.asSystem hμ B) (P.scheme.asSystem hν H))
-    (hincl : P.scheme.permitted (X := B) (Y := H) incl)
-    (hβμ : #β < μ) (hβν : #β < ν) :
-    P.scheme.DiagramEq (X := H) (Y := H) (pushParams incl xs) (pushParams incl ys) := by
-  have hpush : P.scheme.DiagramEq (X := B) (Y := H) xs (pushParams incl xs) :=
-    P.scheme.diagram_preserved B H incl hincl xs hβμ hβν
-  have hpush' : P.scheme.DiagramEq (X := B) (Y := H) ys (pushParams incl ys) :=
-    P.scheme.diagram_preserved B H incl hincl ys hβμ hβν
-  exact P.scheme.diagram_trans H B H (pushParams incl xs) xs (pushParams incl ys)
-    (P.scheme.diagram_symm B H xs (pushParams incl xs) hpush)
-    (P.scheme.diagram_trans B B H xs ys (pushParams incl ys) h hpush')
 
 /-! ## IsFreeLift from extension -/
 

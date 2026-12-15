@@ -809,58 +809,6 @@ theorem infra_78_theta_shrink (hidx : #(uIdx ⊕ cIdx) ≤ σ)
   rcases o with ⟨⟨⟩, x⟩
   rfl
 
-include hρκ in
-/-- **`infra_78_theta_shrink_inj`** (Prop 7.8 `θ⁺` shrink, lists without repeated entries; now a corollary of `infra_78_theta_shrink`). At
-a stage `i` of cofinality `> λ` of the recursion matrix, with `λ ≤ σ` (so the matrix level
-`μ ∈ infra_73_tailSet P σ` — built from `infra_69_recursion_tail` — is recursion-closed at
-`σ ≥ λ`, discharging the requirement-2 closure hypothesis of `infra_78_theta_chain_rc`), every
-small seed `s₀ ⊆ R_i` containing the marked tuple `b` lies in a level-`λ` pair `A ≤ U` inside
-`X_i ≤ Y_i` with images in `R_i`, such that for every list `c` from `U` of length `≤ θ` for which
-the joint list `(b, c)` has no repeated entries, `tp(b, c / X_i)` is the TIED free extension of its
-restriction to `A` (`IsTiedFreeMixed`, `infra_78_theta_free_identity`). The marked tuple is
-re-indexed from the bookkeeping tuple of its point set along the injective coordinate map. -/
-theorem infra_78_theta_shrink_inj (hidx : #(uIdx ⊕ cIdx) ≤ σ)
-    (h5 : ∀ β, infra_78_StageInv5 Xb (infra_78_rcObj Xb hℓel cand s0 e0 β))
-    (hℓκ : ℓ ≤ μ) (hℓρ : ℓ < ρ) (hpow : ρ ^ ℓ = ρ) (h0 : #s0.e.R ≤ ρ)
-    (hseed : infra_78_PairClosed ρ hℓel (infra_78_toArr s0.hp) trivial s0.e.R)
-    (hS0 : ∃ y, (Sum.inr y : μ.ord.ToType ⊕ μ.ord.ToType) ∈ s0.e.R)
-    (hℓσ : ℓ ≤ σ) {θ : Cardinal.{u}} (hθ : ℵ₀ ≤ θ) (hθℓ : Order.succ θ ≤ ℓ) (hu : #uIdx ≤ θ)
-    (i : (Order.succ ρ).ord.ToType) (hcof : ℓ < Order.cof (Set.Iio i))
-    (s₀ : Set (infra_78_bkCarrier (infra_78_rcMatrix hρκ Xb hℓel cand s0 e0) i))
-    (hs₀ : s₀ ⊆ infra_78_rcSets hρκ Xb hℓel cand s0 e0 i) (hs₀l : #s₀ ≤ ℓ)
-    (hb : ∀ k, (Sum.inr ((infra_78_rcObj Xb hℓel cand s0 e0 i).e.b k) :
-      infra_78_bkCarrier (infra_78_rcMatrix hρκ Xb hℓel cand s0 e0) i) ∈ s₀) :
-    ∃ (A U : P.scheme.Object ℓ hℓel)
-      (jA : SystemArrow K oneVertexShape (P.scheme.asSystem hℓel A)
-        (P.scheme.asSystem _ ((infra_78_rcMatrix hρκ Xb hℓel cand s0 e0).X i)))
-      (jU : SystemArrow K oneVertexShape (P.scheme.asSystem hℓel U)
-        (P.scheme.asSystem _ ((infra_78_rcMatrix hρκ Xb hℓel cand s0 e0).Y i)))
-      (gu : SystemArrow K oneVertexShape (P.scheme.asSystem hℓel A) (P.scheme.asSystem hℓel U))
-      (hjA : P.scheme.permitted (X := A) (Y := (infra_78_rcMatrix hρκ Xb hℓel cand s0 e0).X i) jA),
-      P.scheme.permitted (X := U) (Y := (infra_78_rcMatrix hρκ Xb hℓel cand s0 e0).Y i) jU ∧
-      P.scheme.permitted (X := A) (Y := U) gu ∧
-      SystemArrow.comp gu jU =
-        SystemArrow.comp jA ((infra_78_rcMatrix hρκ Xb hℓel cand s0 e0).pair i) ∧
-      s₀ ⊆ Sum.inl '' Set.range (jA.onVertex PUnit.unit) ∪
-        Sum.inr '' Set.range (jU.onVertex PUnit.unit) ∧
-      Sum.inl '' Set.range (jA.onVertex PUnit.unit) ⊆ infra_78_rcSets hρκ Xb hℓel cand s0 e0 i ∧
-      Sum.inr '' Set.range (jU.onVertex PUnit.unit) ⊆ infra_78_rcSets hρκ Xb hℓel cand s0 e0 i ∧
-      ∀ (J : Type u), #J ≤ θ → ∀ c : J → μ.ord.ToType,
-        Set.range c ⊆ Set.range (jU.onVertex PUnit.unit) →
-        Function.Injective (Sum.elim (infra_78_rcObj Xb hℓel cand s0 e0 i).e.b c) →
-        IsTiedFreeMixed jA
-          ((infra_78_markTuple (infra_78_toArr (infra_78_rcObj Xb hℓel cand s0 e0 i).hp)
-            (Sum.elim (infra_78_stageMark (infra_78_rcObj Xb hℓel cand s0 e0 i))
-              (fun x => ⟨PUnit.unit, c x⟩))).restrict jA hjA)
-          (infra_78_markTuple (infra_78_toArr (infra_78_rcObj Xb hℓel cand s0 e0 i).hp)
-            (Sum.elim (infra_78_stageMark (infra_78_rcObj Xb hℓel cand s0 e0 i))
-              (fun x => ⟨PUnit.unit, c x⟩)))
-          (Equiv.refl _) := by
-  obtain ⟨A, U, jA, jU, gu, hjA, h⟩ :=
-    infra_78_theta_shrink P σ hσ hμT hρκ Xb hℓel cand s0 e0 hidx h5 hℓκ hℓρ hpow h0 hseed hS0
-      hℓσ hθ hθℓ hu i hcof s₀ hs₀ hs₀l hb
-  exact ⟨A, U, jA, jU, gu, hjA, h.1, h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2.1,
-    fun J hJ c hcU _ => h.2.2.2.2.2.2 J hJ c hcU⟩
 
 end ThetaShrinkInj
 end AEC

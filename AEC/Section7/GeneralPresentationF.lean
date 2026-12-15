@@ -44,16 +44,6 @@ theorem isPadded_of_embedding {I J : Type u} [LinearOrder I] [LinearOrder J] (hI
           rw [← f.lt_iff_lt, hg x, hg y] }
     exact hrel.wellFounded hwf
 
-/-- A substrip built padded makes every `S ∪ V` with bounded `S` padded: `S ∪ V ⊇ V` has the cardinality
-`µ` of `V`. This is the hypothesis `hVadm` of `general_proposition_6_15` for `G = F`. -/
-theorem isPadded_union_bounded {Γ : Type u} [LinearOrder Γ] {μ : Cardinal.{u}} (hμ : ℵ₀ ≤ μ)
-    (V : Set Γ) (hV : IsPadded ↥V) (hVc : #V = μ) (S0 : Set Γ) (hS0 : #S0 < μ) :
-    IsPadded ↥(S0 ∪ V) := by
-  refine isPadded_of_embedding hV
-    (OrderEmbedding.ofStrictMono (fun x => ⟨x.1, Set.subset_union_right x.2⟩) (fun _ _ h => h)) ?_
-  rw [hVc]
-  refine le_antisymm ((mk_union_le _ _).trans ?_) (hVc ▸ mk_le_mk_of_subset Set.subset_union_right)
-  rw [hVc]; exact (add_eq_right hμ hS0.le).le
 
 end
 

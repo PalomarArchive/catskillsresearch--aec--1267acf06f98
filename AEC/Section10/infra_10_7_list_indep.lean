@@ -54,9 +54,6 @@ theorem M0equiv_strong (K : AbstractElementaryClass.{u}) (D : MinimalData K) :
     K.Strong (M0equiv K D).toEmbedding :=
   strong_of_equiv K (M0equiv K D) D.inM0
 
-theorem M0equiv_symm_strong (K : AbstractElementaryClass.{u}) (D : MinimalData K) :
-    K.Strong (M0equiv K D).symm.toEmbedding :=
-  strong_of_equiv K (M0equiv K D).symm (M0obj K D).mem
 
 /-- A strong map between λ₀-models as an arrow between their coding objects. -/
 noncomputable def codedArrow (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]

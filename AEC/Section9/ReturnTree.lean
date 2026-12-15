@@ -151,46 +151,6 @@ theorem boundaryMap_chain_lift (working : C.IsMarked)
   · obtain ⟨k, rfl⟩ := σ.surjective j
     simpa only [Equiv.trans_apply, Equiv.symm_apply_apply] using key k
 
-/-- The limit operation at the original level: a chain with at most `μ` stages of size `μ`
-has a covering union of size `μ`, and its coherent marked boundary maps pass to that union. -/
-theorem boundary_chain_union (working : C.IsMarked)
-    {μ : Cardinal.{u}} {hμ : μ ∈ C.W.eligible}
-    {I : Type u} [LinearOrder I] [Nonempty I] (hI : #I ≤ μ) (X : I → C.W.Object μ hμ)
-    (le : ∀ i j : I, i ≤ j →
-      SystemArrow K _ (C.W.asSystem hμ (X i)) (C.W.asSystem hμ (X j)))
-    (hle : ∀ i j hij, C.W.permitted (X := X i) (Y := X j) (le i j hij))
-    (hid : ∀ i, le i i le_rfl = SystemArrow.refl _)
-    (hcomp : ∀ i j k (hij : i ≤ j) (hjk : j ≤ k),
-      (le i j hij).comp (le j k hjk) = le i k (hij.trans hjk))
-    (A : C.W.Object μ hμ)
-    (q : ∀ i, BoundaryMap K (C.faces hμ (X i)) (C.faces hμ A))
-    (hm : ∀ i, (q i).PreservesMarks C)
-    (hq : ∀ i j (hij : i ≤ j) s (hs : IsProper s) x,
-      (q j).onFace hs ((le i j hij).onVertex ⟨s⟩ x) = (q i).onFace hs x) :
-    ∃ (U : C.W.Object μ hμ)
-      (incl : ∀ i, SystemArrow K _ (C.W.asSystem hμ (X i)) (C.W.asSystem hμ U))
-      (Q : BoundaryMap K (C.faces hμ U) (C.faces hμ A)),
-      (∀ i, C.W.permitted (X := X i) (Y := U) (incl i)) ∧
-      (∀ i j (hij : i ≤ j), (le i j hij).comp (incl j) = incl i) ∧
-      (∀ v x, ∃ i y, (incl i).onVertex v y = x) ∧ Q.PreservesMarks C ∧
-      ∀ i s (hs : IsProper s) x, Q.onFace hs ((incl i).onVertex ⟨s⟩ x) = (q i).onFace hs x := by
-  have hsize v : #(Σ i, ((C.W.asSystem hμ (X i)).obj v).carrier) ≤ μ := by
-    rw [mk_sigma]
-    calc
-      Cardinal.sum (fun i => #((C.W.asSystem hμ (X i)).obj v).carrier) =
-          Cardinal.sum (fun _ : I => μ) := by
-            congr 1
-            funext i
-            exact C.W.vertex_card hμ (X i) v
-      _ = #I * μ := Cardinal.sum_const' I μ
-      _ ≤ μ * μ := mul_le_mul' hI le_rfl
-      _ = μ := Cardinal.mul_eq_self (C.W.eligible_infinite μ hμ)
-  obtain ⟨U, incl, hi, hc, hcov, -⟩ :=
-    working.package.1.union hμ I X le hle hid hcomp (fun v =>
-      ⟨Set.univ, by simpa only [Cardinal.mk_univ] using hsize v,
-        fun i x => ⟨⟨i, x⟩, trivial, i, le_rfl, le_rfl, rfl⟩⟩)
-  obtain ⟨Q, hQ, hQc⟩ := C.boundaryMap_chain_lift working X le hid hcomp U A incl hi hc hcov q hm hq
-  exact ⟨U, incl, Q, hi, hc, hcov, hQ, hQc⟩
 
 /-- The return-tree orbit bound. Once all leaves are installed in a common accumulator,
 a family separated pairwise by the retained split tests has at most `χ` members. -/

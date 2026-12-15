@@ -126,9 +126,6 @@ noncomputable def arrowEquiv {X Y : SystemObject K (cubeShape n).doubled} :
   refine ⟨arrow, back, fun f => SystemArrow.ext ?_, fun f => SystemArrow.ext (val f)⟩
   exact fun v => congrFun (fam.symm_apply_apply f.onVertex) v
 
-theorem arrow_comp {X Y Z : SystemObject K (cubeShape n).doubled}
-    (f : SystemArrow K _ X Y) (g : SystemArrow K _ Y Z) :
-    arrow (f.comp g) = (arrow f).comp (arrow g) := rfl
 
 noncomputable def occEquiv (X : SystemObject K (cubeShape n).doubled) :
     Occurrence K _ (system X) ≃ Occurrence K _ X :=

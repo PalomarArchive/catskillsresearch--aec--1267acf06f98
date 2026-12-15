@@ -127,9 +127,6 @@ def glueAt (g : step.LayerArrows A B) (b : Bool) (s : (cubeShape.{u} n).Vertex)
         (((step.layer b).iso A s).toEmbedding.comp
           (embeddingOfEq (congrArg (D.W.asSystem hμ A).obj hw.symm)))))
 
-theorem glueAt_self (g : step.LayerArrows A B) (b : Bool) (s : (cubeShape.{u} n).Vertex) (x) :
-    step.glueAt g b s _ rfl x =
-      ((step.layer b).iso B s).symm ((g b).onVertex s ((step.layer b).iso A s x)) := rfl
 
 theorem glueAt_eq (g : step.LayerArrows A B) {b b' : Bool} {s s' : (cubeShape.{u} n).Vertex}
     (hw : (step.layer b').vmap s' = (step.layer b).vmap s) (x) :
@@ -165,17 +162,6 @@ theorem glueVertex_strong (g : step.LayerArrows A B) (w : (cubeShape.{u} (n + 1)
     (strong_of_equiv K ((step.layer b).iso B s).symm
       ((C.W.asSystem ((step.layer b).levels hν) ((step.layer b).obj B)).inK s))
 
-theorem glueVertex_bijective (g : step.LayerArrows A B)
-    (hg : ∀ b s, Function.Bijective ((g b).onVertex s)) (w : (cubeShape.{u} (n + 1)).Vertex) :
-    Function.Bijective (step.glueVertex g w) := by
-  obtain ⟨b, s, rfl⟩ := step.exists_layer_vmap w
-  have heq : ⇑(step.glueVertex g ((step.layer b).vmap s)) =
-      ((step.layer b).iso B s).symm ∘ ((g b).onVertex s) ∘ ((step.layer b).iso A s) := by
-    funext x
-    exact step.glueVertex_apply g b s x
-  rw [heq]
-  exact ((step.layer b).iso B s).symm.bijective.comp
-    ((hg b s).comp ((step.layer b).iso A s).bijective)
 
 theorem layer_subset {b : Bool} {s t : (cubeShape.{u} n).Vertex}
     (h : ((step.layer b).vmap s).down ⊆ ((step.layer b).vmap t).down) : s.down ⊆ t.down := by

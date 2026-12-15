@@ -72,10 +72,6 @@ def GeometricArrow.IsPointed {K : AbstractElementaryClass.{u}} {D : MinimalData 
     (PX : X.IsPointed D) (PY : Y.IsPointed D) (f : GeometricArrow K X Y) : Prop :=
   ∀ t, (f.onVertex t).comp (PX.copy t) = PY.copy t
 
-/-- `U → Y` reflects pieces: a piece element of `Y` in the image comes from a piece of `U`. -/
-def GeometricArrow.ReflectsPieces {K : AbstractElementaryClass.{u}} {n : ℕ}
-    {L : Set (Finset (Fin n))} {U Y : GeometricSystem K n L} (h : GeometricArrow K U Y) : Prop :=
-  ∀ s (hs : s ∈ L), h.onVertex s '' U.piece s hs = Y.piece s hs ∩ Set.range (h.onVertex s)
 
 /-- `R` is a witnessing partition of `X` (Definition 11.1): the pieces are disjoint in the top,
 their union is independent there, and every `P(X_t)` is the closure of the pieces below `t`.

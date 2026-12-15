@@ -26,22 +26,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-/-- **Lemma 9.5 in dimension two**, independently of the higher-dimensional hole. -/
-theorem infra_9_5_joint_two (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (C : CubeScheme K 2) (hC : C.IsMarked) {W : WorkingScheme K oneVertexShape}
-    {r : StationaryPrescription K _ W} {p : StationaryPrescription K _ C.W}
-    (hIter : CubeScheme.IteratedIncrement W r 2 C p) :
-    ∃ T, EligibleSubclass C.W.eligible T ∧
-      ∀ μ (hμ : μ ∈ C.W.eligible), μ ∈ T → ∀ (J Kf : C.W.Object μ hμ)
-        (h : BoundaryMap K (C.faces hμ J) (C.faces hμ Kf)), h.PreservesMarks C →
-        ∀ {α : Type u} (xs : α → BoundaryElt (C.faces hμ J)), #α < μ →
-          C.W.DiagramEq (X := J) (Y := Kf)
-            (fun i => C.boundaryOcc J (xs i).1.1 (xs i).2)
-            (fun i => C.boundaryOcc Kf (xs i).1.1 (h.onFace (xs i).1.2 (xs i).2)) := by
-  cases hIter with
-  | succ prev working step lift iso tied =>
-    exact infra_9_5_joint_succ K prev working step lift iso tied hC
-      (infra_9_5_type_claim_two K prev working step hC)
 
 /-- **Lemma 9.5, joint form.** `C_n` is the output of the iterated construction
 (`CubeScheme.IteratedIncrement`), the boundary map consists of compatible strong face maps

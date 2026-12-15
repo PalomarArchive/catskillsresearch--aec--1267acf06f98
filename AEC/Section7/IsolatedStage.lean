@@ -161,12 +161,6 @@ theorem infra_78_stationary_unbounded {T : Set (Order.succ ρ).ord.ToType} (hT :
   obtain ⟨i, hi, hai⟩ := hT hclub
   exact ⟨i, hi, hai⟩
 
-/-- Stage cardinals: a mark shorter than the cofinality of a stage has size `≤ ρ`. -/
-theorem infra_78_lt_stage_cof_le {I : Type u} (δ : (Order.succ ρ).ord.ToType)
-    (h : #I < (Ordinal.ToType.toOrd δ).1.cof) : #I ≤ ρ := by
-  have h1 := h.le.trans (Ordinal.cof_le_card _)
-  have h2 : (Ordinal.ToType.toOrd δ).1.card < Order.succ ρ := Cardinal.lt_ord.1 (Ordinal.ToType.toOrd δ).2
-  exact Order.lt_succ_iff.1 (h1.trans_lt h2)
 
 end StageFacts
 

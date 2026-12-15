@@ -103,9 +103,6 @@ theorem permitted_refl {μ} {hμ : μ ∈ P.eligible} (X : P.Object μ hμ) :
           rintro _ ⟨x, hx, rfl⟩; exact hx⟩ }
   exact ⟨f, SystemArrow.ext fun _ => rfl⟩
 
-theorem isStructIso_refl {μ} {hμ : μ ∈ P.eligible} (X : P.Object μ hμ) :
-    P.IsStructIso X X (SystemArrow.refl (P.asSystem hμ X)) :=
-  ⟨P.permitted_refl X, fun _ => Function.bijective_id⟩
 
 theorem comp {μ ν ρ} {hμ : μ ∈ P.eligible} {hν : ν ∈ P.eligible}
     {hρ : ρ ∈ P.eligible} {X : P.Object μ hμ} {Y : P.Object ν hν} {Z : P.Object ρ hρ}

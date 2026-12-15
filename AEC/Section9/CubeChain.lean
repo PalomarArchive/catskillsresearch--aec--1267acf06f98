@@ -139,10 +139,6 @@ noncomputable def ofZero (C0 : CubeScheme K 0) (p0 : StationaryPrescription K _ 
     (h0 : C0.IsMarked) (it0 : CubeScheme.IteratedIncrement W r 0 C0 p0) :
     (ofZero (W := W) (r := r) C0 p0 h0 it0).C 0 = C0 := rfl
 
-/-- **A compatible chain from any marked zero stage.** -/
-theorem exists_of_zero (C0 : CubeScheme K 0) (p0 : StationaryPrescription K _ C0.W)
-    (h0 : C0.IsMarked) (it0 : CubeScheme.IteratedIncrement W r 0 C0 p0) :
-    Nonempty (CubeChain W r) := ⟨ofZero C0 p0 h0 it0⟩
 
 end CubeChain
 

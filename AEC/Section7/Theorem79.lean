@@ -123,18 +123,6 @@ theorem infra_79_primeness_same_level {P : SingleModelData K} {μ : Cardinal.{u}
   exact infra_75_embed hμ X Y N f hf g hg b b'
     (hidx.trans_lt (P.aleph0_lt hμ)) hYN hAll
 
-/-- **Existence clause of Theorem 7.9 (open).** -/
-def infra_79_existence_statement (P : SingleModelData K) : Prop :=
-  ∃ T, ∃ hT : Tail P.eligible T,
-    ∀ μ (hμ : μ ∈ T) (X : P.scheme.Object μ (Tail.mem hT hμ))
-      (p : TupleOver K oneVertexShape P.scheme (Tail.mem hT hμ) X),
-      Finite p.idx →
-      ∃ (Y : P.scheme.Object μ (Tail.mem hT hμ))
-        (f : SystemArrow K oneVertexShape (P.scheme.asSystem _ X) (P.scheme.asSystem _ Y))
-        (hf : P.scheme.permitted (X := X) (Y := Y) f)
-        (b : p.idx → Occurrence K oneVertexShape (P.scheme.asSystem _ Y)),
-        AllDominated f hf p.idx b ∧
-        SameGaloisType p (asTuple f hf b) (Equiv.refl p.idx) (Equiv.refl p.idx)
 
 /-- **Embedding clause of Theorem 7.9, ambient above the level of `X` (open).** The mixed-level
 form of Proposition 7.5 (1) for an all-dominated realization of a finite-tuple type. -/
@@ -160,48 +148,6 @@ def infra_79_primeness_mixed_statement (P : SingleModelData K) : Prop :=
           SystemArrow.comp f h = g ∧
           ∀ i, h.onVertex (b i).1 (b i).2 = (b' i).2
 
-/-- **The conclusion of `theorem_7_9`.** -/
-def theorem_7_9_statement (P : SingleModelData K) : Prop :=
-  ∃ T, ∃ hT : Tail P.eligible T,
-    ∀ μ (hμ : μ ∈ T) (X : P.scheme.Object μ (Tail.mem hT hμ))
-      (p : TupleOver K oneVertexShape P.scheme (Tail.mem hT hμ) X),
-      Finite p.idx →
-      (∃ (Y : P.scheme.Object μ (Tail.mem hT hμ))
-        (f : SystemArrow K oneVertexShape (P.scheme.asSystem _ X) (P.scheme.asSystem _ Y))
-        (hf : P.scheme.permitted (X := X) (Y := Y) f)
-        (b : p.idx → Occurrence K oneVertexShape (P.scheme.asSystem _ Y)),
-        AllDominated f hf p.idx b ∧
-        SameGaloisType p (asTuple f hf b) (Equiv.refl p.idx) (Equiv.refl p.idx)) ∧
-      ∀ (Y : P.scheme.Object μ (Tail.mem hT hμ))
-        (f : SystemArrow K oneVertexShape (P.scheme.asSystem _ X) (P.scheme.asSystem _ Y))
-        (hf : P.scheme.permitted (X := X) (Y := Y) f)
-        (b : p.idx → Occurrence K oneVertexShape (P.scheme.asSystem _ Y)),
-        AllDominated f hf p.idx b →
-        SameGaloisType p (asTuple f hf b) (Equiv.refl p.idx) (Equiv.refl p.idx) →
-        ∀ ν (hν : ν ∈ P.eligible) (N : P.scheme.Object ν hν)
-          (g : SystemArrow K oneVertexShape (P.scheme.asSystem _ X) (P.scheme.asSystem hν N))
-          (hg : P.scheme.permitted (X := X) (Y := N) g)
-          (b' : p.idx → Occurrence K oneVertexShape (P.scheme.asSystem hν N)),
-          μ ≤ ν →
-          SameGaloisType p (⟨ν, hν, N, g, hg, p.idx, b'⟩ :
-            TupleOver K oneVertexShape P.scheme (Tail.mem hT hμ) X)
-            (Equiv.refl p.idx) (Equiv.refl p.idx) →
-          ∃ h : SystemArrow K oneVertexShape (P.scheme.asSystem _ Y) (P.scheme.asSystem hν N),
-            P.scheme.permitted (X := Y) (Y := N) h ∧
-            SystemArrow.comp f h = g ∧
-            ∀ i, h.onVertex (b i).1 (b i).2 = (b' i).2
-
-/-- **Assembly of Theorem 7.9 from its open parts (proved).** -/
-theorem infra_79_assemble (P : SingleModelData K)
-    (h : infra_79_existence_statement P ∧ infra_79_primeness_mixed_statement P) :
-    theorem_7_9_statement P := by
-  obtain ⟨⟨T, hT, hE⟩, hM⟩ := h
-  refine ⟨T, hT, fun μ hμ X p hfin => ⟨hE μ hμ X p hfin, ?_⟩⟩
-  intro Y f hf b hAll hp ν hν N g hg b' hμν hN
-  rcases hμν.lt_or_eq with hlt | heq
-  · exact hM μ (Tail.mem hT hμ) X p hfin Y f hf b hAll hp ν hν N g hg b' hlt hN
-  · subst heq
-    exact infra_79_primeness_same_level (Tail.mem hT hμ) X p hfin Y f hf b hAll hp N g hg b' hN
 
 /-- **Level-`μ` copy with its arrow (proved).** As `infra_612_exists_level_copy`, exposing the
 arrow `r : copy host → t.host` over the base that carries the copied tuple onto `t`'s tuple. -/
@@ -402,9 +348,5 @@ theorem infra_79_primeness_mixed (P : SingleModelData K) :
     rw [hb0 i]
     exact hval _ i
 
-/-- **Theorem 7.9 from its existence clause (proved).** -/
-theorem infra_79_of_existence (P : SingleModelData K) (h : infra_79_existence_statement P) :
-    theorem_7_9_statement P :=
-  infra_79_assemble P ⟨h, infra_79_primeness_mixed P⟩
 
 end AEC

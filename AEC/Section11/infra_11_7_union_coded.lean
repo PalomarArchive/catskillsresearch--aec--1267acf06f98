@@ -142,41 +142,6 @@ theorem GLPreScheme.exists_coded_union
     rw [hψφ t ((g i).onVertex t x)]
     exact DFunLike.congr_fun (hv i t) x
 
-/-- The small-index chain-union clause for coded objects, including factorization into common
-upper bounds. The transition arrows' witnesses are assembled coherently by Lemma 11.5. -/
-theorem GLPreScheme.chain_union
-    {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K] {D : MinimalData K}
-    {n : ℕ} {L : Set (Finset (Fin n))} (P : GLPreScheme D n L)
-    (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) (hL : Admissible n L)
-    {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible) (hμ0 : D.lam0 ≤ μ)
-    (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ≤ μ)
-    (obj : ∀ i, P.Object μ hμ)
-    (f : ∀ {i j : I}, i ≤ j → PointedSystemMap (P.point hμ (obj i)) (P.point hμ (obj j)))
-    (hf : ∀ {i j k : I} (hij : i ≤ j) (hjk : j ≤ k) t,
-      (f (hij.trans hjk)).onVertex t =
-        ((f hjk).onVertex t).comp ((f hij).onVertex t)) :
-    ∃ U : P.Object μ hμ,
-      ∃ incl : (i : I) →
-        SystemArrow K (glShape n) (P.asSystem hμ (obj i)) (P.asSystem hμ U),
-        (∀ i, P.permitted (obj i) U (incl i)) ∧
-        (∀ i j (h : i ≤ j), SystemArrow.comp
-          (f h).toSystemArrow (incl j) = incl i) ∧
-        (∀ v (x : ((P.asSystem hμ U).obj v).carrier),
-          ∃ i y, (incl i).onVertex v y = x) ∧
-        ∀ {ν : Cardinal.{u}} (hν : ν ∈ P.eligible) (Z : P.Object ν hν)
-          (toZ : ∀ i, PointedSystemMap (P.point hμ (obj i)) (P.point hν Z)),
-          (∀ {i j : I} (hij : i ≤ j) t,
-            ((toZ j).onVertex t).comp ((f hij).onVertex t) = (toZ i).onVertex t) →
-          μ ≤ ν →
-          ∃ toU : PointedSystemMap (P.point hμ U) (P.point hν Z),
-            ∀ i t, (toU.onVertex t).comp
-              ((incl i).onVertex (⟨t⟩ : (glShape n).Vertex)) =
-              (toZ i).onVertex t := by
-  let X : I → GeometricSystem K n L := fun i => P.face hμ (obj i)
-  let PX : ∀ i, (X i).IsPointed D := fun i => P.point hμ (obj i)
-  obtain ⟨R, hR, hRf⟩ := infra_11_5_union_pieces K D hD hls0 hL μ hμ0 I X PX
-    (fun i => P.uniform hμ (obj i)) f hf
-  exact P.exists_coded_union hD hls0 hL hμ hμ0 I obj f hf (Or.inl hI) R hR hRf
 
 /-- The chain-union clause under its total-cardinality hypothesis: a bounded set of representatives
 at every vertex, rather than a bound on the number of chain stages. -/

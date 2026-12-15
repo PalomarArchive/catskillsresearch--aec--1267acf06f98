@@ -88,12 +88,6 @@ theorem lift_drop {X Y : SystemObject K oneVertexShape}
   intro v
   exact (onVertex_eq f v v0).symm
 
-theorem lift_comp {X Y Z : SystemObject K oneVertexShape} (f : SystemArrow K oneVertexShape X Y)
-    (g : SystemArrow K oneVertexShape Y Z) :
-    liftArr (SystemArrow.comp f g) = SystemArrow.comp (liftArr f) (liftArr g) := by
-  apply SystemArrow.ext
-  intro _
-  rfl
 
 def liftOcc {X : SystemObject K oneVertexShape} (a : Occurrence K oneVertexShape X) :
     Occurrence K (cubeShape 0) (liftSys X) :=

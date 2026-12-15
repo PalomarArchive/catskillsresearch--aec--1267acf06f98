@@ -159,21 +159,5 @@ theorem exists_retraction_closed_pair (hdown : HasMixedDownward W) (hu : HasChai
     obtain ⟨n, hn⟩ := Set.mem_iUnion.mp hx
     exact Set.mem_iUnion.mpr ⟨n + 1, ls n (Or.inr (Set.mem_iUnion.mpr ⟨i, ⟨x, hn, rfl⟩⟩))⟩
 
-/-- Select `ν` indices from the approximate retractions at `lam` and close one lower pair
-under all of them. The original finite-exception property is inherited by the restriction. -/
-theorem exists_approximate_retraction_pair (hpack : IsWorkingPackage W)
-    (hνlam : ν ≤ lam) {B U : W.Object lam hlam} (f : ObjectArrow B U) (hf : W.permitted B U f)
-    (R : ApproximateRetraction K S W hlam B U f)
-    (s : Set (Occurrence K S (W.asSystem hlam B))) (hs : #s ≤ ν)
-    (t : Set (Occurrence K S (W.asSystem hlam U))) (ht : #t ≤ ν) :
-    ∃ (A : LevelSubobject hν B) (V : LevelSubobject hν U) (g : ObjectArrow A.obj V.obj)
-      (I : Set R.index),
-      W.permitted A.obj V.obj g ∧ g.comp V.into = A.into.comp f ∧
-      s ⊆ A.image ∧ t ⊆ V.image ∧ #I = ν ∧
-      ∀ i : I, (R.retr i.1).mapOcc '' V.image ⊆ A.image := by
-  obtain ⟨I, hI⟩ := le_mk_iff_exists_set.mp (R.index_card.symm ▸ hνlam)
-  obtain ⟨A, V, g, hg, hsq, hA, hV, hR⟩ := exists_retraction_closed_pair
-    hpack.2.1 hpack.1 hνlam f hf hI.le (fun i : I => R.retr i.1) s hs t ht
-  exact ⟨A, V, g, I, hg, hsq, hA, hV, hI, hR⟩
 
 end AEC.General

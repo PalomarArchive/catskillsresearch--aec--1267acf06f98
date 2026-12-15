@@ -31,10 +31,6 @@ def TiedLiftLevels {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} (W : 
     p.ν = μ → #p.idx < μ →
     ∃ (qB : TupleOver K S W hμ B) (eB : p.idx ≃ qB.idx), qB.ν = μ ∧ General.IsTiedFree f p qB eB
 
-theorem TiedLiftLevels.mono {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    {W : WorkingScheme K S} {T T' : Set Cardinal.{u}} (hsub : T' ⊆ T) (h : TiedLiftLevels W T) :
-    TiedLiftLevels W T' :=
-  fun μ hμ => h μ (hsub hμ)
 
 /-- Every eligible subclass refines to one carrying same-level tied free lifts. -/
 theorem infra_11_11_pp_levels {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}

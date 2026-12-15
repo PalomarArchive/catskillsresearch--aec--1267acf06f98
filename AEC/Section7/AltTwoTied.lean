@@ -34,21 +34,6 @@ noncomputable section
 
 variable {K : AbstractElementaryClass.{u}}
 
-/-- Two small exception sets of a long index set miss a common index. -/
-theorem infra_73_common_good {κ : Type u} {c : Cardinal.{u}} (S1 S2 : Set κ)
-    (h1 : #S1 ≤ c + ℵ₀) (h2 : #S2 ≤ c + ℵ₀) (hκ : c + ℵ₀ < #κ) :
-    ∃ i, i ∉ S1 ∧ i ∉ S2 := by
-  by_contra h
-  have hall : (Set.univ : Set κ) ⊆ S1 ∪ S2 := by
-    intro i _
-    by_contra hi
-    simp only [Set.mem_union, not_or] at hi
-    exact h ⟨i, hi⟩
-  have hinf : ℵ₀ ≤ #κ := (le_add_self (a := ℵ₀) (b := c)).trans (le_of_lt hκ)
-  have hle : #κ ≤ (c + ℵ₀) + (c + ℵ₀) := by
-    rw [← mk_univ (α := κ)]
-    exact (mk_le_mk_of_subset hall).trans ((mk_union_le _ _).trans (add_le_add h1 h2))
-  exact (not_le_of_gt (add_lt_of_lt hinf hκ hκ)) hle
 
 /-- An arrow fixing the copies pointwise keeps their joint with a query and its image. -/
 theorem infra_73_fixed_joint
@@ -354,21 +339,6 @@ theorem infra_73_uniform_of_block
     exact False.elim (hUntied (infra_73_tied_of_isolated P σ hσ hμel hrec hσSucc f hf q qB eB
       e hqν hBν hidx hidxμ hIso hExt hTied))
 
-/-- **Proposition 7.3 (English uniform form), given the block restriction.** -/
-theorem proposition_7_3_uniform_of_block
-    (P : SingleModelData K) (σ : Cardinal.{u}) (hσ : ℵ₀ ≤ σ)
-    (hBlock : Infra73BlockRestriction P σ hσ) :
-    ∃ h : Cardinal.{u} → Cardinal.{u}, ∃ T, ∃ hT : Tail P.eligible T,
-      ∀ μ (hμ : μ ∈ T) (A : P.scheme.Object μ (Tail.mem hT hμ))
-        (q : TupleOver K oneVertexShape P.scheme (Tail.mem hT hμ) A)
-        {uIdx cIdx : Type u} (e : q.idx ≃ uIdx ⊕ cIdx),
-        q.ν = μ → #q.idx ≤ σ → #q.idx < μ → IsRelativelyIsolated q e →
-        ∃ (ι : Type u)
-          (Z : ι → Occurrence K oneVertexShape (P.scheme.asSystem (Tail.mem hT hμ) A)),
-          #ι ≤ h σ ∧ IsIsolatingFragment q e Z :=
-  ⟨infra_73_h P, infra_73_tailSet P σ, infra_73_tail P σ hσ,
-    fun _ hμ _ q _ _ e hqν hidx hidxμ hIso =>
-      infra_73_uniform_of_block P σ hσ hBlock hμ q e hqν hidx hidxμ hIso⟩
 
 end
 end

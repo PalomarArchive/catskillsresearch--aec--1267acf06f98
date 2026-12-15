@@ -731,19 +731,6 @@ theorem infra_73_block_restriction (P : SingleModelData K) (σ : Cardinal.{u})
         rw [hY j]
         rfl
 
-/-- **English Proposition 7.3 (uniform form).** For `σ ≥ ℵ₀` there are `h(σ)` and a tail of
-levels such that every relatively isolated `q` with `#idx ≤ σ` has an isolating fragment of
-size at most `h(σ)`. -/
-theorem proposition_7_3_uniform (P : SingleModelData K) (σ : Cardinal.{u}) (hσ : ℵ₀ ≤ σ) :
-    ∃ h : Cardinal.{u} → Cardinal.{u}, ∃ T, ∃ hT : Tail P.eligible T,
-      ∀ μ (hμ : μ ∈ T) (A : P.scheme.Object μ (Tail.mem hT hμ))
-        (q : TupleOver K oneVertexShape P.scheme (Tail.mem hT hμ) A)
-        {uIdx cIdx : Type u} (e : q.idx ≃ uIdx ⊕ cIdx),
-        q.ν = μ → #q.idx ≤ σ → #q.idx < μ → IsRelativelyIsolated q e →
-        ∃ (ι : Type u)
-          (Z : ι → Occurrence K oneVertexShape (P.scheme.asSystem (Tail.mem hT hμ) A)),
-          #ι ≤ h σ ∧ IsIsolatingFragment q e Z :=
-  proposition_7_3_uniform_of_block P σ hσ (infra_73_block_restriction P σ hσ)
 
 /-- **Prop 7.3 dichotomy with tied marginal (proved).** At a tail level, a tuple `q` with
 `#idx ≤ σ` either has an isolating fragment of size at most `h(σ)`, or has a same-level

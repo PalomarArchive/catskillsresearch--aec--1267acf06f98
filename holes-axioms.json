@@ -1010,16 +1010,6 @@
    "Classical.choice",
    "Quot.sound"
   ],
-  "infra_10_7_prime_avoid": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "infra_10_7_prime_hull": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
   "infra_10_7_product_exchange": [
    "propext",
    "Classical.choice",
@@ -1346,11 +1336,6 @@
    "Quot.sound"
   ],
   "infra_11_10_zk_glue": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "infra_11_10_zk_transport": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -3400,11 +3385,6 @@
    "Classical.choice",
    "Quot.sound"
   ],
-  "infra_711_limit": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
   "infra_711_succ_base_change": [
    "propext",
    "Classical.choice",
@@ -3451,11 +3431,6 @@
    "Quot.sound"
   ],
   "infra_712u_base": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "infra_712u_chain_succ": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -3945,11 +3920,6 @@
    "Classical.choice",
    "Quot.sound"
   ],
-  "infra_72s_diagonal": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
   "infra_72s_mi_over_A": [
    "propext",
    "Classical.choice",
@@ -3981,11 +3951,6 @@
    "Quot.sound"
   ],
   "infra_72s_ret_subclass": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "infra_72s_same_level_congr": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -4320,27 +4285,12 @@
    "Classical.choice",
    "Quot.sound"
   ],
-  "infra_78_bookkeeping_assembly": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
   "infra_78_bookkeeping_req1_high_cof": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_78_bookkeeping_req2_high_cof": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "infra_78_bookkeeping_sets_abstract": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "infra_78_bookkeeping_sets_instantiate": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -4380,11 +4330,6 @@
    "Classical.choice",
    "Quot.sound"
   ],
-  "infra_78_cross_level_galois": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
   "infra_78_def77_at_congr": [
    "propext",
    "Classical.choice",
@@ -4401,11 +4346,6 @@
    "Quot.sound"
   ],
   "infra_78_def77_transfer_lift": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "infra_78_finite_continuity": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -4435,27 +4375,12 @@
    "Classical.choice",
    "Quot.sound"
   ],
-  "infra_78_general_finite": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
   "infra_78_general_limit_invariant": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "infra_78_general_of_closed_def77": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
   "infra_78_general_of_tail_meet": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "infra_78_hF_of_def77": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -4480,17 +4405,7 @@
    "Classical.choice",
    "Quot.sound"
   ],
-  "infra_78_lemma_7_6_mixed": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
   "infra_78_limit_inv5_cocone_def77": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "infra_78_limit_invariant5": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -4516,26 +4431,6 @@
    "Quot.sound"
   ],
   "infra_78_matrix_assembly_level": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "infra_78_matrix_limit_step": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "infra_78_matrix_limit_step_def77": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "infra_78_matrix_limit_step_gen": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "infra_78_matrix_successor_step": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -4615,16 +4510,6 @@
    "Classical.choice",
    "Quot.sound"
   ],
-  "infra_78_theta_shrink_closure_level": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "infra_78_theta_shrink_inj": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
   "infra_78_theta_union": [
    "propext",
    "Classical.choice",
@@ -4646,11 +4531,6 @@
    "Quot.sound"
   ],
   "infra_78_tiedFreeMixed_trans_gen2": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "infra_78_tiedFreeMixed_trans_mm": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -4905,11 +4785,6 @@
    "Classical.choice",
    "Quot.sound"
   ],
-  "infra_79_assemble": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
   "infra_79_descent": [
    "propext",
    "Classical.choice",
@@ -4920,22 +4795,12 @@
    "Classical.choice",
    "Quot.sound"
   ],
-  "infra_79_existence": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
   "infra_79_existence_at_bounded": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_79_existence_general": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "infra_79_existence_of_parts": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -6195,11 +6060,6 @@
    "Classical.choice",
    "Quot.sound"
   ],
-  "infra_9_5_joint_two": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
   "infra_9_5_type_claim": [
    "propext",
    "Classical.choice",
@@ -6826,7 +6686,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T20:56:04Z",
+ "generated": "2026-12-15T21:16:34Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",
@@ -7030,8 +6890,6 @@
   "infra_10_7_list_indep": "theorem",
   "infra_10_7_local_product": "theorem",
   "infra_10_7_outside": "theorem",
-  "infra_10_7_prime_avoid": "theorem",
-  "infra_10_7_prime_hull": "theorem",
   "infra_10_7_product_exchange": "theorem",
   "infra_10_7_product_unique": "theorem",
   "infra_10_7_remaining": "theorem",
@@ -7098,7 +6956,6 @@
   "infra_11_10_zero_shrink": "theorem",
   "infra_11_10_zk_fresh_indep": "theorem",
   "infra_11_10_zk_glue": "theorem",
-  "infra_11_10_zk_transport": "theorem",
   "infra_11_11_assemble": "theorem",
   "infra_11_11_dominated": "theorem",
   "infra_11_11_fl_approx": "theorem",
@@ -7508,7 +7365,6 @@
   "infra_69_richness_arity": "theorem",
   "infra_69s_exists_seq": "theorem",
   "infra_711_induction": "theorem",
-  "infra_711_limit": "theorem",
   "infra_711_succ_base_change": "theorem",
   "infra_711_succ_pair": "theorem",
   "infra_711_succ_product": "theorem",
@@ -7519,7 +7375,6 @@
   "infra_712_trans_level": "theorem",
   "infra_712b_chain_succ": "theorem",
   "infra_712u_base": "theorem",
-  "infra_712u_chain_succ": "theorem",
   "infra_712u_common": "theorem",
   "infra_712u_common_long": "theorem",
   "infra_712u_common_short": "theorem",
@@ -7617,7 +7472,6 @@
   "infra_72_tied_of_isolated_mixed": "theorem",
   "infra_72_tied_of_isolated_scheme": "theorem",
   "infra_72_tied_of_isolated_scheme_pos": "theorem",
-  "infra_72s_diagonal": "theorem",
   "infra_72s_mi_over_A": "theorem",
   "infra_72s_mixed_answer": "theorem",
   "infra_72s_mixed_ext": "theorem",
@@ -7625,7 +7479,6 @@
   "infra_72s_mixed_marg": "theorem",
   "infra_72s_mixed_move": "theorem",
   "infra_72s_ret_subclass": "theorem",
-  "infra_72s_same_level_congr": "theorem",
   "infra_72s_tiedFree_restrict_factor": "theorem",
   "infra_72s_tied_of_isolated_mixed": "theorem",
   "infra_73_block_restriction": "theorem",
@@ -7692,11 +7545,8 @@
   "infra_78_anchor_transport": "theorem",
   "infra_78_assembly_levels": "theorem",
   "infra_78_assembly_levels_in": "theorem",
-  "infra_78_bookkeeping_assembly": "theorem",
   "infra_78_bookkeeping_req1_high_cof": "theorem",
   "infra_78_bookkeeping_req2_high_cof": "theorem",
-  "infra_78_bookkeeping_sets_abstract": "theorem",
-  "infra_78_bookkeeping_sets_instantiate": "theorem",
   "infra_78_cardinal_closure": "theorem",
   "infra_78_chain_stage_free": "theorem",
   "infra_78_chain_union_kappa": "theorem",
@@ -7704,38 +7554,27 @@
   "infra_78_code_copies_bounded": "theorem",
   "infra_78_coherent_chain_engine": "theorem",
   "infra_78_copies_persist_at_limits": "theorem",
-  "infra_78_cross_level_galois": "theorem",
   "infra_78_def77_at_congr": "theorem",
   "infra_78_def77_meet_of_closed": "theorem",
   "infra_78_def77_tail_meet": "theorem",
   "infra_78_def77_transfer_lift": "theorem",
-  "infra_78_finite_continuity": "theorem",
   "infra_78_fixed_list_eventually_free": "theorem",
   "infra_78_fodor": "theorem",
   "infra_78_general": "theorem",
   "infra_78_general_assembly_closed": "theorem",
   "infra_78_general_closed": "theorem",
-  "infra_78_general_finite": "theorem",
   "infra_78_general_limit_invariant": "theorem",
-  "infra_78_general_of_closed_def77": "theorem",
   "infra_78_general_of_tail_meet": "theorem",
-  "infra_78_hF_of_def77": "theorem",
   "infra_78_iso_rename": "theorem",
   "infra_78_isolated_stage": "theorem",
   "infra_78_isolated_stage_core": "theorem",
   "infra_78_isolation_over_A": "theorem",
-  "infra_78_lemma_7_6_mixed": "theorem",
   "infra_78_limit_inv5_cocone_def77": "theorem",
-  "infra_78_limit_invariant5": "theorem",
   "infra_78_limit_pair": "theorem",
   "infra_78_marginal_general_level": "theorem",
   "infra_78_marginal_identify_level": "theorem",
   "infra_78_marginal_section": "theorem",
   "infra_78_matrix_assembly_level": "theorem",
-  "infra_78_matrix_limit_step": "theorem",
-  "infra_78_matrix_limit_step_def77": "theorem",
-  "infra_78_matrix_limit_step_gen": "theorem",
-  "infra_78_matrix_successor_step": "theorem",
   "infra_78_mixed_ls_pair": "theorem",
   "infra_78_nonfree_extension_tied": "theorem",
   "infra_78_presentation_arrow": "theorem",
@@ -7751,14 +7590,11 @@
   "infra_78_theta_chain": "theorem",
   "infra_78_theta_free_identity": "theorem",
   "infra_78_theta_shrink": "theorem",
-  "infra_78_theta_shrink_closure_level": "theorem",
-  "infra_78_theta_shrink_inj": "theorem",
   "infra_78_theta_union": "theorem",
   "infra_78_tiedFreeMixed_forward": "theorem",
   "infra_78_tiedFreeMixed_left_congr": "theorem",
   "infra_78_tiedFreeMixed_trans": "theorem",
   "infra_78_tiedFreeMixed_trans_gen2": "theorem",
-  "infra_78_tiedFreeMixed_trans_mm": "theorem",
   "infra_78_tiedFree_cancel": "theorem",
   "infra_78_tiedFree_trans": "theorem",
   "infra_78_tiedFree_trans_gen": "theorem",
@@ -7809,13 +7645,10 @@
   "infra_78s_tied_base_mono": "theorem",
   "infra_78s_tied_reindex": "theorem",
   "infra_78s_tied_restrict": "theorem",
-  "infra_79_assemble": "theorem",
   "infra_79_descent": "theorem",
   "infra_79_descent_bounded": "theorem",
-  "infra_79_existence": "theorem",
   "infra_79_existence_at_bounded": "theorem",
   "infra_79_existence_general": "theorem",
-  "infra_79_existence_of_parts": "theorem",
   "infra_79_general": "theorem",
   "infra_79_general_primeness": "theorem",
   "infra_79_identify": "theorem",
@@ -8067,7 +7900,6 @@
   "infra_9_5_joint_of_completion": "theorem",
   "infra_9_5_joint_one": "theorem",
   "infra_9_5_joint_succ": "theorem",
-  "infra_9_5_joint_two": "theorem",
   "infra_9_5_type_claim": "theorem",
   "infra_9_5_type_claim_of_completion": "theorem",
   "infra_9_5_type_claim_two": "theorem",

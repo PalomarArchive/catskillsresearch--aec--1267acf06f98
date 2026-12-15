@@ -206,15 +206,6 @@ abbrev BoundedLimitStep (T : Set Cardinal.{u}) (hT : Tail W.eligible T) : Prop :
 
 variable {K S W Gd}
 
-theorem BoundedSuccStep.mono {T T' : Set Cardinal.{u}} {hT : Tail W.eligible T}
-    {hT' : Tail W.eligible T'} (hsub : T' ⊆ T)
-    (h : BoundedSuccStep K S W Gd T hT) : BoundedSuccStep K S W Gd T' hT' :=
-  fun μ hμ => h μ (hsub hμ)
-
-theorem BoundedLimitStep.mono {T T' : Set Cardinal.{u}} {hT : Tail W.eligible T}
-    {hT' : Tail W.eligible T'} (hsub : T' ⊆ T)
-    (h : BoundedLimitStep K S W Gd T hT) : BoundedLimitStep K S W Gd T' hT' :=
-  fun μ hμ => h μ (hsub hμ)
 
 end
 end AEC

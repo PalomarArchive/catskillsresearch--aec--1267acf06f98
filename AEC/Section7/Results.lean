@@ -4,7 +4,6 @@ public import AEC.Section7.RelativeIsolationTransfer
 public import AEC.Section7.DescentIsolation
 public import AEC.Section7.IsolationBound
 public import AEC.Section7.Primness
-public import AEC.Section7.FiniteIsolation
 public import AEC.Section7.AllDominated
 public import AEC.Section7.PrescribedMatch
 public import AEC.Section7.ContinuityCondition
@@ -29,6 +28,7 @@ public import AEC.Section6.Results
 public import AEC.Section7.Theorem713
 public import AEC.Section7.Prop78General
 public import AEC.Section7.Lemma72Mixed
+public import AEC.Section7.TiedLocalCharacter
 
 @[expose] public section
 

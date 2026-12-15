@@ -51,18 +51,6 @@ def fdLexMapRight {α β δ : Type u} [LinearOrder α] [LinearOrder β] [LinearO
       | inl b => exact absurd h Sum.Lex.not_inr_lt_inl
       | inr b => exact Sum.Lex.inr_lt_inr_iff.mpr (g.strictMono (Sum.Lex.inr_lt_inr_iff.mp h)))
 
-@[simp] theorem fdLexMapRight_inl {α β δ : Type u} [LinearOrder α] [LinearOrder β] [LinearOrder δ]
-    (g : β ↪o δ) (a : α) : fdLexMapRight g (toLex (Sum.inl a)) = toLex (Sum.inl a) := rfl
-
-@[simp] theorem fdLexMapRight_inr {α β δ : Type u} [LinearOrder α] [LinearOrder β] [LinearOrder δ]
-    (g : β ↪o δ) (b : β) : fdLexMapRight (α := α) g (toLex (Sum.inr b)) = toLex (Sum.inr (g b)) :=
-  rfl
-
-@[simp] theorem fdLexInl_apply (α β : Type u) [LinearOrder α] [LinearOrder β] (a : α) :
-    fdLexInl α β a = toLex (Sum.inl a) := rfl
-
-@[simp] theorem fdLexInr_apply (α β : Type u) [LinearOrder α] [LinearOrder β] (b : β) :
-    fdLexInr α β b = toLex (Sum.inr b) := rfl
 
 instance fdLexSum_nonempty_left {α β : Type u} [Nonempty α] : Nonempty (α ⊕ₗ β) :=
   ⟨toLex (Sum.inl (Classical.arbitrary α))⟩

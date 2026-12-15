@@ -235,8 +235,5 @@ theorem infra_79_retraction_pair (P : SingleModelData K) :
     refine ⟨(lA (a + 1)).onVertex PUnit.unit z, (hlA' _ z).trans (hz.trans ?_)⟩
     rw [← hyx, hlU']
 
-/-- **Existence clause of Theorem 7.9 (proved, cycle 72).** -/
-theorem infra_79_existence (P : SingleModelData K) : infra_79_existence_statement P :=
-  infra_79_existence_of_parts P ⟨infra_79_tail P, infra_79_retraction_pair P⟩
 
 end AEC

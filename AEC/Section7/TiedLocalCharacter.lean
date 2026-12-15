@@ -267,15 +267,6 @@ def IsTiedFreeUpTo
       (typeJoint (p := q) Z0)
       (infra_612_anchored eB qB.incl qB.val Z)
 
-theorem IsTiedFree.upTo
-    {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
-    {A B : P.scheme.Object μ hμ}
-    {f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ A) (P.scheme.asSystem hμ B)}
-    {q : TupleOver K oneVertexShape P.scheme hμ A}
-    {qB : TupleOver K oneVertexShape P.scheme hμ B}
-    {eB : q.idx ≃ qB.idx} (h : IsTiedFree f q qB eB) (τ₀ : Cardinal.{u}) :
-    IsTiedFreeUpTo f q qB eB τ₀ :=
-  fun seq _ Z Z0 hκ hι hιμ _ hmove => h seq Z Z0 hκ hι hιμ hmove
 
 /-- A Lemma 6.9 sequence over the union of a chain, at query size `τ₀`, with a regular
 length placed on one side of `cf(δ)` (the hypotheses of `infra_613_trap_in_stage`). -/

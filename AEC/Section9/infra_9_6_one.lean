@@ -15,19 +15,6 @@ universe u
 
 open FirstOrder Cardinal
 
-private theorem cubeShape_one_vertex_cases (v : (cubeShape.{u} 1).Vertex) :
-    v = ⟨∅⟩ ∨ v = ⟨Set.univ⟩ := by
-  by_cases h : (0 : Fin 1) ∈ v.down
-  · right
-    apply ULift.ext
-    ext i
-    fin_cases i
-    simp [h]
-  · left
-    apply ULift.ext
-    ext i
-    fin_cases i
-    simp [h]
 
 /-- In the first marked increment, a boundary map extends to the upper layer by
 Proposition 7.5: the axis tuple is all-dominated and its type is transported by

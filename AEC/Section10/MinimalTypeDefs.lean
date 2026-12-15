@@ -123,10 +123,6 @@ theorem Extends.trans [CategoricalUnbounded K] (hL : LamClosedLevel K lam0)
     amalg_trans hL q.mem p.card q.card r.card hP1 hP2 h1 h2 k1 k2 hh1 hh2 hk1 hk2
   exact ⟨P, l1, l3, hP, hl1, hl3, fun x => hl _ _ _ (hg x) (hg' (e x)), hl _ _ _ hc hc'⟩
 
-theorem Extends.symm_same [CategoricalUnbounded K] {p q : LamType K lam0 A} (h : Same p q) :
-    Same q p := by
-  obtain ⟨P, h1, h2, hP, hh1, hh2, hg, hc⟩ := h
-  exact ⟨P, h2, h1, hP, hh2, hh1, fun x => (hg x).symm, hc.symm⟩
 
 theorem Same.symm {p q : LamType K lam0 A} (h : Same p q) : Same q p := by
   obtain ⟨P, h1, h2, hP, hh1, hh2, hg, hc⟩ := h

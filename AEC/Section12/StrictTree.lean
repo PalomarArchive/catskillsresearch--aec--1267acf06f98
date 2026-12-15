@@ -133,8 +133,6 @@ theorem StrictTree.restrict_restrict {ℓ ℓ' ℓ'' : Ordinal.{u}} (h : ℓ ≤
     (T : StrictTree K D SD L Q μ ℓ'' β X PX f) :
     (T.restrict h').restrict h = T.restrict (h.trans h') := rfl
 
-theorem StrictTree.restrict_self {ℓ : Ordinal.{u}} (T : StrictTree K D SD L Q μ ℓ β X PX f) :
-    T.restrict (le_refl ℓ) = T := rfl
 
 /-- Two stages of the same height are equal when their data agree pointwise (the propositional
 fields then agree by proof irrelevance). -/

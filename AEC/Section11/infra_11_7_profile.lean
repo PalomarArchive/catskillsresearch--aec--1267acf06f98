@@ -114,9 +114,6 @@ def PointedSystemMap.mapTuple (f : PointedSystemMap PX PY)
     (xs : ι → Σ t, (X.vertex t).carrier) : ι → Σ t, (Y.vertex t).carrier :=
   fun j => ⟨(xs j).1, f.onVertex (xs j).1 (xs j).2⟩
 
-theorem PointedSystemMap.mapTuple_refl (xs : ι → Σ t, (X.vertex t).carrier) :
-    (PointedSystemMap.refl PX).mapTuple xs = xs :=
-  rfl
 
 theorem PointedSystemMap.mapTuple_of_apply {f : PointedSystemMap PX PY}
     {g : PointedSystemMap PY PZ} {h : PointedSystemMap PX PZ}
@@ -321,15 +318,6 @@ theorem systemAssign_of_realizes (N : SystemNaming D n L ι Name) {T : PointedOr
     (HPresentation.sameOrbitType_of_realizes hθ hι hδ hcard hcf harr hc _ _ c _ _
       (Classical.choose_spec (Classical.choose_spec h)) hx))
 
-/-- A record with no realization over `H(δ)` at level `κ` is outside the domain. -/
-theorem systemAssign_eq_none (N : SystemNaming D n L ι Name) {T : PointedOrderTemplate D}
-    {σ : ActiveLabel L ↪ ℕ} {κ : Cardinal.{u}} {δ : Ordinal.{u}} (c : TiledRecordCode T σ ι)
-    (h : ¬ ∃ (R : HPresentation T σ κ δ) (xs : ι → Σ t, (R.X.vertex t).carrier),
-      c.RealizesTuple R.pres xs) :
-    systemAssign N T σ κ δ c = none := by
-  classical
-  unfold systemAssign
-  rw [dite_eq_right h]
 
 /-- The palette of profiles (`text.md:118`, "This is again a bounded palette"): a named arrow
 relation and a partial map from records to names. It is one type of the universe `u`, not
@@ -486,46 +474,6 @@ theorem recordNaming_numbersAt [CategoricalUnbounded K] (hD : D.ProductAxioms)
 
 /-! ### The uniform bound on the names in use -/
 
-/-- The names used by `N` at level `μ`. -/
-def SystemNaming.namesAt (N : SystemNaming D n L ι Name) (μ : Cardinal.{u}) : Set Name :=
-  {p | ∃ (X : GeometricSystem K n L) (PX : X.IsPointed D), X.UniformAt μ ∧
-    ∃ xs : ι → Σ t, (X.vertex t).carrier, N.name PX xs = p}
-
-/-- **The palette is bounded** (`text.md:116`–`118`: "the system orbits at that arity have a
-uniform set bound. Number these orbits ... This is again a bounded palette"). With the bound
-`B` of `infra_11_7_orbit_bound`, every numbering of the orbits of a sufficiently large
-categorical level uses at most `B` names, whatever name set it takes its values in. Thus the
-named arrow relation and the record-to-name map of a profile live on at most `B` names, and
-`B` depends only on the arity, the finite shape and the template. -/
-theorem infra_11_7_names_bound (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls : ls K ≤ D.lam0)
-    {n : ℕ} {L : Set (Finset (Fin n))} (hL : Admissible n L) (ι : Type u) :
-    ∃ b B : Cardinal.{u}, ∀ μ, b ≤ μ → GLCategoricalAt D n L μ →
-      ∀ {Name : Type u} (N : SystemNaming D n L ι Name), N.NumbersAt μ →
-        #(N.namesAt μ) ≤ B := by
-  obtain ⟨b, B, hB⟩ := infra_11_7_orbit_bound K D hD hD0 hls hL ι
-  refine ⟨b, B, fun μ hμ cat Name N hN => ?_⟩
-  classical
-  by_cases hne : ∃ (X : GeometricSystem K n L) (PX : X.IsPointed D), X.UniformAt μ
-  · obtain ⟨X, PX, hX⟩ := hne
-    have key : ∀ p : N.namesAt μ,
-        ∃ xs : ι → Σ t, (X.vertex t).carrier, N.name PX xs = p.1 := by
-      rintro ⟨p, Y, PY, hY, ys, rfl⟩
-      obtain ⟨φ, hφ⟩ := cat Y X PY PX hY hX
-      exact ⟨φ.mapTuple ys, ((hN PY PX hY hX _ _).mpr ⟨φ, hφ, rfl⟩).symm⟩
-    choose rep hrep using key
-    apply hB μ hμ cat X PX hX rep
-    intro p q hpq horb
-    apply hpq
-    apply Subtype.ext
-    rw [← hrep p, ← hrep q]
-    exact (hN PX PX hX hX _ _).mpr horb.toOrbitType
-  · have hempty : IsEmpty (N.namesAt μ) :=
-      ⟨fun p => by
-        obtain ⟨p, X, PX, hX, -⟩ := p
-        exact hne ⟨X, PX, hX⟩⟩
-    rw [Cardinal.mk_eq_zero]
-    exact zero_le
 
 /-! ### Repeated profiles -/
 

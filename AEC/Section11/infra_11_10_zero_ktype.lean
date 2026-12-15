@@ -6,7 +6,6 @@ public import AEC.Section10.infra_10_7_same_type
 public import AEC.Section10.infra_10_7_known_product
 public import AEC.Section11.infra_11_10_zero_card
 public import AEC.Section11.infra_11_10_zk_fresh_indep
-public import AEC.Section11.infra_11_10_zk_transport
 public import AEC.Section11.infra_11_10_zk_glue
 
 /-!
@@ -32,30 +31,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-/-- Strong limits are closed under suprema of strictly increasing countable sequences. -/
-theorem infra_11_10_strongLimit_sup (f : ℕ → Cardinal.{u}) (hf : ∀ n, (f n).IsStrongLimit) :
-    (sSup (Set.range f)).IsStrongLimit := by
-  have hle : ∀ n, f n ≤ sSup (Set.range f) := fun n =>
-    le_csSup bddAbove_of_small (Set.mem_range_self n)
-  refine ⟨fun h => (hf 0).ne_zero (le_antisymm ((hle 0).trans h.le) bot_le), fun x hx => ?_⟩
-  obtain ⟨_, ⟨n, rfl⟩, hn⟩ := (lt_csSup_iff bddAbove_of_small (Set.range_nonempty f)).1 hx
-  exact ((hf n).isStrongPrelimit hn).trans_le (hle n)
-
-/-- Claim 11.10's zero-axis levels: the strong-limit members of Proposition 10.7's class above a
-threshold form an eligible subclass of the strong limits (Convention 5.3; aec.tex 4466
-"at all sufficiently closed uniform levels µ"). -/
-theorem infra_11_10_level_eligible {T1 : Set Cardinal.{u}} (M : Cardinal.{u})
-    (hunb : ∀ κ : Cardinal.{u}, ∃ μ, κ ≤ μ ∧ μ ∈ T1 ∧ μ.IsStrongLimit)
-    (hsup : CountablySupClosed T1) :
-    EligibleSubclass {μ : Cardinal.{u} | μ.IsStrongLimit}
-      {μ | μ ∈ T1 ∧ M < μ ∧ μ.IsStrongLimit} := by
-  refine ⟨fun μ hμ => hμ.2.2, fun κ => ?_, ⟨fun f hf hs => ?_⟩⟩
-  · obtain ⟨μ, hκμ, hμT, hsl⟩ := hunb (max κ (Order.succ M))
-    exact ⟨μ, le_trans (le_max_left _ _) hκμ,
-      hμT, lt_of_lt_of_le (Order.lt_succ _) (le_trans (le_max_right _ _) hκμ), hsl⟩
-  · exact ⟨hsup.sup f (fun n => (hf n).1) hs,
-      (hf 0).2.1.trans_le (le_csSup bddAbove_of_small (Set.mem_range_self 0)),
-      infra_11_10_strongLimit_sup f (fun n => (hf n).2.2)⟩
 
 theorem infra_11_10_zero_ktype (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)

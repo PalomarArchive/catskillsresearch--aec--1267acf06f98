@@ -32,10 +32,6 @@ noncomputable def infra_79s_vertexEquiv {K : AbstractElementaryClass.{u}} {S : S
     (X.obj v).carrier ≃[K.τ] (Y.obj v).carrier :=
   ⟨Equiv.ofBijective (φ.onVertex v) (hb v), (φ.onVertex v).map_fun', (φ.onVertex v).map_rel'⟩
 
-theorem infra_79s_vertexEquiv_apply {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    {X Y : SystemObject K S} (φ : SystemArrow K S X Y)
-    (hb : ∀ v, Function.Bijective (φ.onVertex v)) (v : S.Vertex) (x : (X.obj v).carrier) :
-    infra_79s_vertexEquiv φ hb v x = φ.onVertex v x := rfl
 
 /-- The inverse system arrow of a vertexwise bijective system arrow. Strongness of the inverse is
 coherence (`φ ∘ φ⁻¹ = id`). -/

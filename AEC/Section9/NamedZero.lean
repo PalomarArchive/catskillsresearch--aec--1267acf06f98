@@ -25,8 +25,6 @@ variable {K : AbstractElementaryClass.{u}}
 def dropOcc (x : Occurrence K (cubeShape 0) (liftSys X)) : Occurrence K oneVertexShape X :=
   ⟨u0, x.2⟩
 
-@[simp] theorem drop_liftOcc (x : Occurrence K oneVertexShape X) :
-    dropOcc (liftOcc x) = x := rfl
 
 @[simp] theorem lift_dropOcc (x : Occurrence K (cubeShape 0) (liftSys X)) :
     liftOcc (dropOcc x) = x := by

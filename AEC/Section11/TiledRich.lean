@@ -93,9 +93,6 @@ def enlargeEmb (d : TiledOrders J₀ σ) : Embedding d d.enlarge where
   onBuffer i := (OrderIso.refl (d.buffer i)).toOrderEmbedding
   onTile i := OrderEmbedding.ofMapLEIff (d.oldPt i) (fun _ _ => Sum.Lex.inl_le_inl_iff)
 
-omit [LinearOrder J₀] in
-theorem enlargeEmb_onTile (d : TiledOrders J₀ σ) (i : SlotLabel σ) (x : d.tile i) :
-    d.enlargeEmb.onTile i x = d.oldPt i x := rfl
 
 omit [LinearOrder J₀] in
 /-- The enlarged tiles are again dense without endpoints of size `µ`. -/

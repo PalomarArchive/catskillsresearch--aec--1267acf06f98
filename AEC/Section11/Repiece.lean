@@ -40,26 +40,6 @@ def GeometricSystem.repiece (Y : GeometricSystem K n L)
   piece_card _ _ := rfl
   span _ := rfl
 
-/-- `f : X → Y` as an arrow into `Y` re-pieced by the image of `X`'s pieces. -/
-def GeometricArrow.toRepiece {X Y : GeometricSystem K n L} (f : GeometricArrow K X Y) :
-    GeometricArrow K X (Y.repiece fun s hs => f.onVertex s '' X.piece s hs) where
-  onVertex := f.onVertex
-  onVertex_strong := f.onVertex_strong
-  comm := f.comm
-  extends_piece _ _ := subset_rfl
-  indep_image := f.indep_image
-
-/-- The identity from a re-piecing with smaller pieces. -/
-def GeometricSystem.repieceOut (Y : GeometricSystem K n L)
-    (P : ∀ s, s ∈ L → Set (Y.vertex s).carrier) (hP : ∀ s hs, P s hs ⊆ Y.piece s hs) :
-    GeometricArrow K (Y.repiece P) Y where
-  onVertex t := Language.Embedding.refl K.τ (Y.vertex t).carrier
-  onVertex_strong t := K.strong_refl _ (Y.inK t)
-  comm _ := by ext; rfl
-  extends_piece s hs := by
-    rintro _ ⟨z, hz, rfl⟩
-    exact hP s hs hz
-  indep_image t S := iff_of_eq (congrArg (Y.indep t) (Set.image_id S).symm)
 
 end
 end AEC

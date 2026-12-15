@@ -294,7 +294,6 @@ theorem infra_78_majority_reindex_mixed
     (P.scheme.diagram_symm B B _ _ hxsPush')
 
 
-
 /-- **E5d.** After `move_query`, a `Z0`-good approximation pushed along `f` is a majority
 value of `seq` on `Z`. Requires `seq.τ + ℵ₀ < #κIndex` so every `≤ τ` query has a good index. -/
 theorem infra_78_moved_majority_mixed
@@ -1210,102 +1209,6 @@ theorem infra_78_tuple_amalgam_large_categorical [CategoricalUnbounded K]
     rw [hg₀', hg₁']
     exact hdd i
 
-/-- `infra_612_test_of_diagram` with hosts of size at least `μ` (not exactly `μ`). -/
-theorem infra_78_test_of_diagram_ge
-    {P : SingleModelData K}
-    {ν₁ ν₂ : Cardinal.{u}} {hν₁ : ν₁ ∈ P.eligible} {hν₂ : ν₂ ∈ P.eligible}
-    {Y₁ : P.scheme.Object ν₁ hν₁} {Y₂ : P.scheme.Object ν₂ hν₂}
-    {α : Type u}
-    (xs : α → Occurrence K oneVertexShape (P.scheme.asSystem hν₁ Y₁))
-    (ys : α → Occurrence K oneVertexShape (P.scheme.asSystem hν₂ Y₂))
-    (hDE : P.scheme.DiagramEq (X := Y₁) (Y := Y₂) xs ys)
-    (hα₁ : #α < ν₁) (hα₂ : #α < ν₂)
-    (μ : Cardinal.{u}) (hμ : μ ∈ P.eligible)
-    (hc₁ : μ ≤ Model.card Y₁.model) (hc₂ : μ ≤ Model.card Y₂.model)
-    {β : Type u} {ρ : Cardinal.{u}} (hρinf : aleph0 ≤ ρ) (hρμ : ρ < μ)
-    (hjoint : #β ≤ ρ) (ι : β → α) (hαle : #α ≤ ρ)
-    (h₀ : P.D.t ρ ≤ Model.card Y₁.model) (h₁ : P.D.t ρ ≤ Model.card Y₂.model) :
-    P.D.same hjoint Y₁.mem Y₂.mem h₀ h₁
-      (fun c => Y₁.val (xs (ι c))) (fun c => Y₂.val (ys (ι c))) := by
-  have hSame : P.D.SameD Y₁.model Y₂.model (fun t => Y₁.val (xs t)) (fun t => Y₂.val (ys t)) :=
-    (SingleModelData.diagramEq_iff_sameD (P := P) (α := α) hν₁ hν₂ Y₁ Y₂
-      (fun t => Y₁.val (xs t)) (fun t => Y₂.val (ys t)) hα₁ hα₂).mp hDE
-  obtain ⟨_, _, hMc, hNc, hs⟩ := hSame
-  let ρ0 : Cardinal.{u} := max #α aleph0
-  let ρ' : Cardinal.{u} := max ρ (ls K)
-  have hρ0inf : aleph0 ≤ ρ0 := le_max_right _ _
-  have hρ0le : ρ0 ≤ ρ' :=
-    max_le (hαle.trans (le_max_left _ _)) (hρinf.trans (le_max_left _ _))
-  have hls : ls K ≤ ρ' := le_max_right _ _
-  have hρle' : ρ ≤ ρ' := le_max_left _ _
-  have hρ'μ : ρ' < μ := max_lt hρμ (P.ls_lt hμ)
-  have hρ'inf : aleph0 ≤ ρ' := hρinf.trans hρle'
-  have hMc' : P.D.t ρ' ≤ Model.card Y₁.model := (P.t_lt hμ hρ'inf hρ'μ).le.trans hc₁
-  have hNc' : P.D.t ρ' ≤ Model.card Y₂.model := (P.t_lt hμ hρ'inf hρ'μ).le.trans hc₂
-  exact P.D.same_relevel (σ := ρ0) (τ := ρ) (σ' := ρ')
-    (le_max_left _ _) hρ0inf hρinf hρ0le hρle' hls Y₁.mem Y₂.mem hMc hNc hMc' hNc' h₀ h₁
-    _ _ hs hjoint ι
-
-/-- **Cross-level Galois identification (proved).** Re-proved from
-`infra_612_same_galois_left_large` (cycle 93); it no longer depends on the retired
-`infra_78_tuple_amalgam_large`.
-Theorem 6.6 with one host above the base level: if `p` over `A` is realized at the closed level
-`ν` and `q` over `A` is realized at any level `≥ ν`, and their joint diagrams agree on every
-parameter list from `A` bounded below `ν`, then they have the same Galois type over `A`. -/
-theorem infra_78_cross_level_galois
-    (P : SingleModelData K) (σ : Cardinal.{u}) (hσ : ℵ₀ ≤ σ)
-    {ν : Cardinal.{u}} (hν : ν ∈ P.eligible)
-    (hrec : ν ∈ recursionClosedLevels P σ) (hσν : Order.succ σ ≤ ν)
-    {A : P.scheme.Object ν hν}
-    (p q : TupleOver K oneVertexShape P.scheme hν A) (e : p.idx ≃ q.idx)
-    (hidx : #p.idx ≤ σ) (hpν : p.ν = ν) (hqν : ν ≤ q.ν)
-    (hD : ∀ {β : Type u} (Z : β → Occurrence K oneVertexShape (P.scheme.asSystem hν A)),
-      #β < ν →
-      P.scheme.DiagramEq (X := p.host) (Y := q.host)
-        (typeJoint (p := p) Z) (alignJoint e.symm (typeJoint (p := q) Z))) :
-    SameGaloisType p q e (Equiv.refl q.idx) := by
-  classical
-  haveI : CategoricalUnbounded K := P.D.categoricalUnbounded
-  have hL := infra_610_closed_level P σ hσ hν hrec
-  have hσlt : σ < ν := (Order.lt_succ σ).trans_le hσν
-  have hνinf : aleph0 ≤ ν := P.aleph0_le hν
-  have hg : P.g σ < ν := (hν.1.closed P.g (Set.mem_insert_of_mem _ rfl)).below σ hσ hσlt
-  have hgls : P.g σ + ls K < ν := add_lt_of_lt hνinf hg (P.ls_lt hν)
-  have hidxq : #q.idx ≤ σ := (Cardinal.mk_congr e).symm.trans_le hidx
-  have hc₀ : Model.card p.host.model = ν := by simpa [hpν] using p.host.card
-  have hcq : Model.card q.host.model = q.ν := q.host.card
-  have hc₁ : ν ≤ Model.card q.host.model := by rw [hcq]; exact hqν
-  have h := infra_612_same_galois_left_large (P := P) q p e.symm σ hσ hσlt hidxq hpν hL
-    (by
-      intro β hβ ρ hρinf hρν params hjoint h₀ h₁
-      let Z : β → Occurrence K oneVertexShape (P.scheme.asSystem hν A) :=
-        fun b => A.occ (params b)
-      have hβν : #β < ν := hβ.trans_lt hgls
-      have hDE := P.scheme.diagram_symm p.host q.host _ _ (hD Z hβν)
-      have hαν : #(p.idx ⊕ β) < ν := hjoint.trans_lt hρν
-      have hαq : #(p.idx ⊕ β) < q.ν := hαν.trans_le hqν
-      have hαp : #(p.idx ⊕ β) < p.ν := by rw [hpν]; exact hαν
-      have h := infra_78_test_of_diagram_ge
-        (alignJoint e.symm (typeJoint (p := q) Z)) (typeJoint (p := p) Z) hDE hαq hαp ν hν
-        hc₁ hc₀.ge hρinf hρν hjoint id hjoint h₀ h₁
-      convert h using 1
-      · funext c
-        cases c with
-        | inl i =>
-          simp only [alignJoint, typeJoint, id, Equiv.symm_symm]
-          rfl
-        | inr b =>
-          change q.incl.onVertex PUnit.unit (params b) = q.host.val
-            ⟨(Z b).1, q.incl.onVertex (Z b).1 (Z b).2⟩
-          rfl
-      · funext c
-        cases c with
-        | inl i => rfl
-        | inr b =>
-          change p.incl.onVertex PUnit.unit (params b) = p.host.val
-            ⟨(Z b).1, p.incl.onVertex (Z b).1 (Z b).2⟩
-          rfl)
-  exact SameGaloisType.unswap_refl (SameGaloisType.symm h)
 
 end
 end

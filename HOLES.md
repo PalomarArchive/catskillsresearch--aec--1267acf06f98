@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-15T20:56:04Z\
-**`sorry` tokens in `AEC/`:** 0 · 0 open · 0 blocked · 0 idk · 1650 done + 0 provisional · 1650 nodes.
+**Updated:** 2026-12-15T21:16:34Z\
+**`sorry` tokens in `AEC/`:** 0 · 0 open · 0 blocked · 0 idk · 1619 done + 0 provisional · 1619 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -485,11 +485,8 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `general_theorem_7_9_scheme` | goal | Theorem 7.9 (any working scheme) |  |
 | done | `general_theorem_7_9_scheme_exists` | goal | 7.9 (any scheme) existence |  |
 | done | `infra_711_induction` | infra | Lemma 7.11 induction assembly |  |
-| done | `infra_711_limit` | infra | Lemma 7.11 limit step |  |
 | done | `infra_711_successor` | infra | Lemma 7.11 successor step |  |
 | done | `infra_711_tied_chain` | infra | Def 7.10 tied list-linked witnessing chain |  |
-| done | `infra_712_free_marks` | infra | 7.12(1) freeness of marks |  |
-| done | `infra_712_free_step` | infra | 7.12(1) one freeness step |  |
 | done | `infra_712_limit` | infra | 7.12(1) limit step |  |
 | done | `infra_712_prechain` | infra | 7.12(1) pre-chain construction |  |
 | done | `infra_712_products` | infra | 7.12(1) products of b_i with earlier marks |  |
@@ -502,7 +499,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_712b_chain_succ` | infra | 7.12(2) bounded: successor step of the common-object recursion for bounded entries |  |
 | done | `infra_712b_free_pull` | infra | 7.12(2) bounded: free_pull for a bounded entry |  |
 | done | `infra_712u_base` | infra | 7.12(2) base of the common objects: first stage maps back onto A |  |
-| done | `infra_712u_chain_succ` | infra | 7.12(2) successor step in chain form (both witnessing chains) |  |
 | done | `infra_712u_common` | infra | 7.12(2): common level-mu object receiving both chains' last stages, identifying marks |  |
 | done | `infra_712u_common_long` | infra | 7.12(2) common object for lists with |delta| > mu (total length <= mu, so all but <= mu entries empty) |  |
 | done | `infra_712u_common_short` | infra | 7.12(2) common object for lists with |delta| <= mu |  |
@@ -599,7 +595,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_72_over_B_isolation` | infra | Infra 7.2 over-B isolation |  |
 | done | `infra_72_tied_of_isolated_scheme` | infra | Lem 7.2 tied extension on a scheme |  |
 | done | `infra_72_tied_of_isolated_scheme_pos` | infra | Lem 7.2 tied extension with extra points |  |
-| done | `infra_72s_diagonal` | infra | 7.2 at every bound below the level |  |
 | done | `infra_72s_mi_over_A` | infra | Lem 7.2(2) Moreover, mixed, any scheme: competitor read over A |  |
 | done | `infra_72s_mixed_answer` | infra | Lem 7.2 mixed (scheme): answer in the sections carried back to the host of qB |  |
 | done | `infra_72s_mixed_ext` | infra | Lem 7.2 mixed (scheme): extension hypothesis read in the level-ν sections |  |
@@ -607,7 +602,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_72s_mixed_marg` | infra | Lem 7.2 mixed (scheme): marginal tp(u/B) = tp(u/A)_{B^fr} read in the level-ν sections |  |
 | done | `infra_72s_mixed_move` | infra | Lem 7.2 mixed (scheme): a query from B read in a level-ν section B₀ |  |
 | done | `infra_72s_ret_subclass` | infra | retraction tail as an eligible subclass |  |
-| done | `infra_72s_same_level_congr` | infra | 7.2 same level along an equal cardinal |  |
 | done | `infra_72s_tiedFree_restrict_factor` | infra | 7.2 restrict mixed lift |  |
 | done | `infra_72s_tied_of_isolated_mixed` | infra | Lem 7.2(2) mixed-level form, any scheme |  |
 | done | `infra_73_alt2_tied_marginal` | infra | Infra 7.3 alt2 tied marginal |  |
@@ -676,13 +670,10 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_78_assembly_glue` | infra | Prop 7.8 assembly glue for p realized at the level of X |  |
 | done | `infra_78_assembly_levels` | infra | Prop 7.8: level choices rho = 2^lambda, kappa > rho^+, closures at lambda, theta, sigma2 theta |  |
 | done | `infra_78_assembly_levels_in` | infra | Prop 7.8 level choices inside a cofinal set of closed levels |  |
-| done | `infra_78_bookkeeping_assembly` | infra | Prop 7.8: assemble R_i subset S_i along the matrix |  |
 | done | `infra_78_bookkeeping_closure` | infra | Prop 7.8: bookkeeping closures R_i subset S_i |  |
 | done | `infra_78_bookkeeping_req1_high_cof` | infra | Prop 7.8: closure requirement 1 at cf > lambda |  |
 | done | `infra_78_bookkeeping_req2_high_cof` | infra | Prop 7.8: closure requirement 2 at cf > lambda |  |
-| done | `infra_78_bookkeeping_sets_abstract` | infra | Prop 7.8: bookkeeping sets along a directed system (successor/limit) |  |
 | done | `infra_78_bookkeeping_sets_construction` | infra | Prop 7.8: build R_i subset S_i along a given pair-chain |  |
-| done | `infra_78_bookkeeping_sets_instantiate` | infra | Prop 7.8: instantiate bookkeeping sets on the pair-chain |  |
 | done | `infra_78_bookkeeping_stage_local` | infra | Prop 7.8: stage-local bookkeeping closure for one pair |  |
 | done | `infra_78_cand_coverage` | infra | Prop 7.8 recursion: candidate lists from S_i, list count, failing-list/coverage property |  |
 | done | `infra_78_cardinal_closure` | infra | Prop 7.8: cardinal closure for lambda^+ steps |  |
@@ -690,35 +681,28 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_78_chain_union_kappa` | infra | Prop 7.8 limit step: chain unions of objects at level kappa |  |
 | done | `infra_78_code_copies_bounded` | infra | Prop 7.8: bounded Lemma 6.9 copies (closure req. 2 supply) |  |
 | done | `infra_78_coherent_chain_engine` | infra | Prop 7.8 recursion: generic coherent-chain engine from successor/limit operators |  |
-| done | `infra_78_cross_level_galois` | infra | Cross-level Galois identification (Thm 6.6, one host above base level) |  |
 | done | `infra_78_def77_at_congr` | infra | Def 7.7 at a level is invariant under Galois type |  |
 | done | `infra_78_def77_bounded_marks` | infra | Def 7.7 for bounded marks at small cofinality (paper hypothesis of the general Prop 7.8) |  |
 | done | `infra_78_def77_meet_of_closed` | infra | Tail meet when the Def 7.7 levels are closed |  |
 | done | `infra_78_def77_tail_meet` | infra | Def 7.7 tail meets the matrix closure tail |  |
 | done | `infra_78_def77_transfer_lift` | infra | Def 7.7 transfers to a mixed tied free lift |  |
 | done | `infra_78_engine_matrix_instantiate` | infra | Prop 7.8 recursion: instantiate the chain engine for the rho^+ matrix |  |
-| done | `infra_78_finite_continuity` | infra | Infra 7.8 finite continuity |  |
 | done | `infra_78_fixed_list_eventually_free` | infra | Prop 7.8: fixed list eventually free along a chain |  |
 | done | `infra_78_fodor` | infra | Pressing-down on rho^+ (Fodor) |  |
 | done | `infra_78_general` | infra | General Prop 7.8: bounded mark satisfying Def 7.7, |b| <= theta |  |
 | done | `infra_78_general_assembly` | infra | Prop 7.8 general: matrix assembly for bounded marks |b| <= theta |  |
 | done | `infra_78_general_assembly_closed` | infra | Prop 7.8 assembly for bounded marks (closed-level Def 7.7) |  |
 | done | `infra_78_general_closed` | infra | General Prop 7.8 under the closed-level reading of Def 7.7 |  |
-| done | `infra_78_general_finite` | infra | Prop 7.8 general form, finite marks |  |
 | done | `infra_78_general_limit_invariant` | infra | Prop 7.8 general: invariant (5) at a limit from freeness over some stage |  |
-| done | `infra_78_general_of_closed_def77` | infra | General Prop 7.8 for marks with closed Def 7.7 levels |  |
 | done | `infra_78_general_of_tail_meet` | infra | infra_78_general from the tail meet |  |
 | done | `infra_78_general_small_cof` | infra | Prop 7.8 general: invariant (5) at matrix limits with cf(delta) <= |b| |  |
-| done | `infra_78_hF_of_def77` | infra | Def 7.7 discharges the continuity oracle |  |
 | done | `infra_78_iso_rename` | infra | Prop 7.8: base change of relative isolation / Galois type along a structural isomorphism X ~ A (renaming U) |  |
 | done | `infra_78_isolated_stage` | infra | Prop 7.8: a stage where every list is isolated |  |
 | done | `infra_78_isolated_stage_core` | infra | Prop 7.8: a stage where every cIdx-list from S_i is isolated (Fodor contradiction) |  |
 | done | `infra_78_isolated_stage_padding` | infra | Prop 7.8: shorter lists at the isolated stage (padding / subtuple projection) |  |
 | done | `infra_78_isolation_over_A` | infra | Prop 7.8: Lemma 7.6 at the shrink: tp(b,c/A) (in the level-lambda section U) isolated relative to b for every c in U, |c| <= theta |  |
 | done | `infra_78_isolation_transfer` | infra | Prop 7.8: Lemma 7.6 transfer and A ~ X transport |  |
-| done | `infra_78_lemma_7_6_mixed` | infra | Mixed-level Lemma 7.6 |  |
 | done | `infra_78_limit_inv5_cocone_def77` | infra | Invariant (5) at a limit for a covering cocone under Def 7.7 |  |
-| done | `infra_78_limit_invariant5` | infra | Prop 7.8 limit step: invariant (5) at limits (bounded-mark Def 7.7) |  |
 | done | `infra_78_limit_pair` | infra | Prop 7.8 limit step: union pair, cocone arrows, comm square, ContAtLimits at delta |  |
 | done | `infra_78_marginal_anchor` | infra | Prop 7.8: I_p still determines the marginal; tp(b/A) carried to p by the anchor isomorphism |  |
 | done | `infra_78_marginal_general_level` | infra | Prop 7.8: marginal identification for p hosted above the level of X |  |
@@ -728,13 +712,9 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_78_matrix_assembly_level` | infra | Prop 7.8 assembly for p realized at the level of X |  |
 | done | `infra_78_matrix_bookkeeping_ops` | infra | Prop 7.8 recursion: concrete bookkeeping update Rnext and candidate-list selection cand |  |
 | done | `infra_78_matrix_construction` | infra | Prop 7.8: rho^+ matrix with invariant (5) |  |
-| done | `infra_78_matrix_limit_step` | infra | Prop 7.8: matrix limit step (unions, CompLaw, ContAtLimits, (5) at limits) |  |
-| done | `infra_78_matrix_limit_step_def77` | infra | Prop 7.8 matrix limit step under Def 7.7 (no cofinality) |  |
-| done | `infra_78_matrix_limit_step_gen` | infra | Prop 7.8 matrix limit step, cofinality hypothesis replaced by mark continuity |  |
 | done | `infra_78_matrix_mark_ops` | infra | Prop 7.8 recursion: concrete successor operator and limit mark data (mark/base as plain stage data) |  |
 | done | `infra_78_matrix_operators` | infra | Prop 7.8 recursion: concrete successor/limit operators for the pair-chain engine |  |
 | done | `infra_78_matrix_recursion` | infra | Prop 7.8: interleaved rho^+ recursion of pairs and bookkeeping sets |  |
-| done | `infra_78_matrix_successor_step` | infra | Prop 7.8: matrix successor step (nonfree extension + amalgam, invariant (5)) |  |
 | done | `infra_78_mixed_level_isolation` | infra | Infra 7.8 mixed-level isolation |  |
 | done | `infra_78_mixed_ls_pair` | infra | Prop 7.8: mixed Lowenheim-Skolem for pairs (closure req. 1) |  |
 | done | `infra_78_nonfree_extension_tied` | infra | Prop 7.8: tied nonfree extension at a failing stage |  |
@@ -742,7 +722,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_78_presentation_arrow` | infra | Prop 7.8: a level-kappa object X_0 with an arrow X -> X_0 |  |
 | done | `infra_78_rc_inv5_all_def77` | infra | Invariant (5) at every recursion stage under Def 7.7 |  |
 | done | `infra_78_rc_stage_seed` | infra | Every recursion stage with (5) carries the seed |  |
-| done | `infra_78_recursion_outputs` | infra | Prop 7.8 recursion: verification of the required outputs |  |
 | done | `infra_78_recursion_plumbing` | infra | Prop 7.8 recursion: transfinite plumbing over rho^+ (coherent partial matrices) |  |
 | done | `infra_78_recursion_succ_stage` | infra | Prop 7.8 recursion: successor stage in pair form (identity or nonfree extension) |  |
 | done | `infra_78_rnext_closure` | infra | Prop 7.8 recursion: concrete bookkeeping update Rnext (stage-local closure) and its properties |  |
@@ -756,15 +735,12 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_78_theta_chain` | infra | Prop 7.8 theta-shrink: theta^+ recursion of pairs A_alpha <= U_alpha with approximation copies |  |
 | done | `infra_78_theta_free_identity` | infra | Prop 7.8 theta-shrink: tied majority free-extension identity tp(b,c/X_i) = tp(b,c/A)^fr |  |
 | done | `infra_78_theta_shrink` | infra | Prop 7.8: theta^+ shrink to level-lambda A <= U |  |
-| done | `infra_78_theta_shrink_closure_level` | infra | Prop 7.8: the matrix level is recursion-closed at a sigma >= lambda >= theta^+ (closure hypothesis of infra_78_theta_shrink) |  |
-| done | `infra_78_theta_shrink_inj` | infra | Prop 7.8 theta-shrink assembled at the recursion matrix (joint lists (b,c) without repeated entries) |  |
 | done | `infra_78_theta_shrink_repeats` | infra | Prop 7.8 theta-shrink for joint lists (b,c) with repeated entries |  |
 | done | `infra_78_theta_union` | infra | Prop 7.8 theta-shrink: union of a directed family of level-lambda pairs into X_i -> Y_i |  |
 | done | `infra_78_tiedFreeMixed_forward` | infra | Prop 7.8: mixed tied freeness and small-test diagrams carried forward along the upper arrow of a commuting square |  |
 | done | `infra_78_tiedFreeMixed_left_congr` | infra | Prop 7.8: mixed tied freeness depends only on the small-test diagrams of the restricted type |  |
 | done | `infra_78_tiedFreeMixed_trans` | infra | Prop 7.8: mixed transitivity of tied freeness (seed free lift + invariant (5)) |  |
 | done | `infra_78_tiedFreeMixed_trans_gen2` | infra | General mixed-mixed transitivity of tied freeness (arbitrary marks and bijections) |  |
-| done | `infra_78_tiedFreeMixed_trans_mm` | infra | Mixed-mixed transitivity of tied freeness |  |
 | done | `infra_78_tiedFree_cancel` | infra | Cancellation of tied freeness X -> A -> B |  |
 | done | `infra_78_tiedFree_trans` | infra | Transitivity of tied freeness |  |
 | done | `infra_78_tiedFree_trans_gen` | infra | Transitivity of tied freeness, general top |  |
@@ -818,13 +794,10 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_78s_tied_base_mono` | infra | Prop 7.8 (scheme): base monotonicity of tied freeness |  |
 | done | `infra_78s_tied_reindex` | infra | Prop 7.8 (scheme): tied freeness of a marked list is invariant under reindexing |  |
 | done | `infra_78s_tied_restrict` | infra | Prop 7.8 (scheme): restriction of tied freeness along X → A → B |  |
-| done | `infra_79_assemble` | infra | Thm 7.9 assembly from its parts |  |
 | done | `infra_79_descent` | infra | Thm 7.9 descent: isolation over A descends to A' (Lemma 6.17 + mixed Lemma 7.6) |  |
 | done | `infra_79_descent_bounded` | infra | Thm 7.9 descent step for a bounded mark |  |
-| done | `infra_79_existence` | infra | Thm 7.9 existence: all-dominated realization of a finite p |  |
 | done | `infra_79_existence_at_bounded` | infra | Thm 7.9 existence clause for a bounded mark with Def 7.7, at one level |  |
 | done | `infra_79_existence_general` | infra | Thm 7.9 general existence, any host level |  |
-| done | `infra_79_existence_of_parts` | infra | Thm 7.9 existence clause from its parts |  |
 | done | `infra_79_general` | infra | General Thm 7.9: bounded marginal satisfying Def 7.7 (level-wise) |  |
 | done | `infra_79_general_primeness` | infra | Primeness clause of general Thm 7.9 |  |
 | done | `infra_79_identify` | infra | Thm 7.9 identify A' with X carrying the marginal of b to p |  |
@@ -1324,7 +1297,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_9_5_joint_of_completion` | infra | Lem 9.5 at n + 1 from Thm 9.6 at n |  |
 | done | `infra_9_5_joint_one` | infra | Lem 9.5 joint at n = 1 |  |
 | done | `infra_9_5_joint_succ` | infra | Lem 9.5 succ: boundary diagrams from the type claim |  |
-| done | `infra_9_5_joint_two` | infra | Lem 9.5 joint at n = 2 |  |
 | done | `infra_9_5_type_claim` | infra | Lem 9.5 succ: type claim over X⁻ |  |
 | done | `infra_9_5_type_claim_of_completion` | infra | Lem 9.5 succ: type claim from completion for C |  |
 | done | `infra_9_5_type_claim_two` | infra | Lem 9.5: type claim at n = 2 |  |
@@ -1507,8 +1479,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_10_7_local_product` | infra | 10.7 converse: the test passes a product of free points |  |
 | done | `infra_10_7_main_construction` | infra | proposition_10_7: main construction or reduction from English |  |
 | done | `infra_10_7_outside` | infra | 10.7 independent entries lie outside the base |  |
-| done | `infra_10_7_prime_avoid` | infra | Prop 10.7 helper: next entry of a product is omitted by the placed hull (avoiding form, scheme level) |  |
-| done | `infra_10_7_prime_hull` | infra | Prop 10.7 helper: placed all-dominated hull (Thm 7.9 existence + same-level primeness) |  |
 | done | `infra_10_7_product_exchange` | infra | Prop 6.12: (a ⊗ p) ⊗ z = (a ⊗ z) ⊗ p |  |
 | done | `infra_10_7_product_unique` | infra | Prop 6.12: p ⊗ q depends only on the Galois type of p |  |
 | done | `infra_10_7_remaining` | infra | infra_10_7_remaining: remaining hole upstream of infra_10_7_assemble |  |
@@ -1612,7 +1582,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_10_zero_shrink` | infra | Claim 11.10 zero axes: K-amalgam cut down to the level |  |
 | done | `infra_11_10_zk_fresh_indep` | infra | 11.10 (zero axes): a jointly fresh tuple is points independent over the image of X_∅ |  |
 | done | `infra_11_10_zk_glue` | infra | 11.10 (zero axes): glue the two amalgams over the known product at the closed level |  |
-| done | `infra_11_10_zk_transport` | infra | 11.10 (zero axes): finite independence transports along a copy-preserving isomorphism |  |
 | done | `infra_11_11_assemble` | infra | claim_11_11 assemble |  |
 | done | `infra_11_11_dominated` | infra | Claim 11.11 dominated hull |  |
 | done | `infra_11_11_fl_approx` | infra | Claim 11.11: comparison tuples from Lemma 6.9 approximations and the working package |  |

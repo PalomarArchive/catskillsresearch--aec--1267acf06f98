@@ -107,13 +107,6 @@ def RetainedOver.restrict {μ ν : Cardinal.{u}} {hμ : μ ∈ C.eligible} {hν 
     P.RetainedOver hμ X :=
   ⟨q.ν, q.hν, q.host, SystemArrow.comp f q.incl, C.comp f q.incl hf q.incl_arrow, q.idx, q.val⟩
 
-@[simp]
-theorem RetainedOver.toFull_restrict {μ ν : Cardinal.{u}} {hμ : μ ∈ C.eligible}
-    {hν : ν ∈ C.eligible} {X : C.Object μ hμ} {Y : C.Object ν hν}
-    (f : SystemArrow K S (C.asSystem hμ X) (C.asSystem hν Y))
-    (hf : C.permitted (X := X) (Y := Y) f) (q : P.RetainedOver hν Y) :
-    (RetainedOver.restrict P f hf q).toFull = AEC.TupleOver.restrict f hf q.toFull :=
-  rfl
 
 /-- The projected arrow, read through the vertex isomorphisms. -/
 theorem arr_apply {μ ν : Cardinal.{u}} {hμ : μ ∈ C.eligible} {hν : ν ∈ C.eligible}
@@ -141,14 +134,6 @@ theorem arr_comp {μ ν ρ : Cardinal.{u}} {hμ : μ ∈ C.eligible} {hν : ν �
   simp only [P.arr_apply, SystemArrow.comp, Language.Embedding.comp_apply,
     Language.Equiv.symm_apply_apply]
 
-theorem RetainedOver.toProj_restrict {μ ν : Cardinal.{u}} {hμ : μ ∈ C.eligible}
-    {hν : ν ∈ C.eligible} {X : C.Object μ hμ} {Y : C.Object ν hν}
-    (f : SystemArrow K S (C.asSystem hμ X) (C.asSystem hν Y))
-    (hf : C.permitted (X := X) (Y := Y) f) (q : P.RetainedOver hν Y) :
-    (RetainedOver.restrict P f hf q).toProj =
-      AEC.TupleOver.restrict (P.arr X Y f hf) (P.arr_permitted X Y f hf) q.toProj := by
-  have h := P.arr_comp X Y q.host f q.incl hf q.incl_arrow
-  simp only [RetainedOver.toProj, RetainedOver.restrict, AEC.TupleOver.restrict, h]
 
 theorem sameGaloisType_toFull_restrict {μ ν : Cardinal.{u}} {hμ : μ ∈ C.eligible}
     {hν : ν ∈ C.eligible} {X : C.Object μ hμ} {Y : C.Object ν hν}

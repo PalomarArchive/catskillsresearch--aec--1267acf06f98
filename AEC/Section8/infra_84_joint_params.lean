@@ -5,10 +5,10 @@ public import AEC.Section8.infra_84_joint_restrict
 public import AEC.Section8.infra_84_joint_U_ext
 public import AEC.Section7.GeneralIsolation
 public import AEC.Section7.GeneralPackage
-public import AEC.Section7.infra_72s_same_level_congr
 public import AEC.Section6.FreeExtension
 public import AEC.Section5.NamedWorkingScheme
 public import AEC.Section7.infra_79s_galois_trans
+public import AEC.Section7.infra_72s_diagonal
 
 /-!
 - result: Lemma 8.4 (Testing beside an isolated small upper object)

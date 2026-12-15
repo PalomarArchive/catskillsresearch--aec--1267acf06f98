@@ -308,21 +308,6 @@ theorem PointedCopies.IsLargeObject.card_eq {K : AbstractElementaryClass.{u}} {D
   obtain ⟨μ, hμ, X, hT, hle, rfl⟩ := h
   exact ⟨μ, hμ, hT, hle, W.vertex_card hμ X PUnit.unit⟩
 
-/-- The base's level is eligible: `Model.card B.M ∈ W.eligible`. -/
-theorem PointedCopies.IsLargeObject.card_mem {K : AbstractElementaryClass.{u}} {D : MinimalData K}
-    {W : WorkingScheme K oneVertexShape.{u}} {C : PointedCopies D W} {T : Set Cardinal.{u}}
-    {lam : Cardinal.{u}} {B : PointedModel K D} (h : C.IsLargeObject T lam B) :
-    Model.card B.M ∈ W.eligible := by
-  obtain ⟨μ, hμ, -, -, he⟩ := h.card_eq
-  exact he ▸ hμ
-
-/-- The base's level lies in the closed class `T`. -/
-theorem PointedCopies.IsLargeObject.card_mem_T {K : AbstractElementaryClass.{u}} {D : MinimalData K}
-    {W : WorkingScheme K oneVertexShape.{u}} {C : PointedCopies D W} {T : Set Cardinal.{u}}
-    {lam : Cardinal.{u}} {B : PointedModel K D} (h : C.IsLargeObject T lam B) :
-    Model.card B.M ∈ T := by
-  obtain ⟨μ, -, hT, -, he⟩ := h.card_eq
-  exact he ▸ hT
 
 theorem PointedCopies.IsLargeObject.card_le {K : AbstractElementaryClass.{u}} {D : MinimalData K}
     {W : WorkingScheme K oneVertexShape.{u}} {C : PointedCopies D W} {T : Set Cardinal.{u}}

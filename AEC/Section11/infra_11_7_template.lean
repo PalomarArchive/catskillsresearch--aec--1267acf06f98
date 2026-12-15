@@ -239,13 +239,6 @@ noncomputable def GLPreScheme.tiledTermPresentations (P : GLPreScheme D n L)
       mk_lvlOrder (P.eligible_infinite μ hμ),
       P.exists_structIso_of_categorical hμ (hcat μ hμ hb) _ X⟩
 
-@[simp]
-theorem GLPreScheme.tiledTermPresentations_template (P : GLPreScheme D n L)
-    (T : PointedOrderTemplate D) (σ : ActiveLabel L ↪ ℕ) (b : Cardinal.{u})
-    (hpres : ∀ μ ∈ P.eligible, b ≤ μ → Prop116Presents T n L μ)
-    (harr : ∀ μ ∈ P.eligible, ∀ ν ∈ P.eligible, b ≤ μ → b ≤ ν → Prop116Arrows T n L μ ν)
-    (hcat : ∀ μ ∈ P.eligible, b ≤ μ → GLCategoricalAt D n L μ) :
-    (P.tiledTermPresentations T σ b hpres harr hcat).template = glTemplate T σ := rfl
 
 /-- **Proposition 11.7, term presentations** (`text.md:114`): "Proposition 11.6 supplies term
 presentations and mixed presentation arrows before categoricity. By the assumed categoricity,
