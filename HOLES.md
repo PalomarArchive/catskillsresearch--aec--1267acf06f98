@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-15T15:56:29Z\
-**`sorry` tokens in `AEC/`:** 6 · 4 open · 2 blocked · 0 idk · 1945 done + 34 provisional · 1985 nodes.
+**Updated:** 2026-12-15T15:58:03Z\
+**`sorry` tokens in `AEC/`:** 5 · 3 open · 2 blocked · 0 idk · 1946 done + 34 provisional · 1985 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_12_2_id_query_in` | open | done |
+| `infra_12_2_id_levels` | open | done |
 
 ## Open now
 
@@ -26,7 +26,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 |---|---|---|---|---|---|
 | `infra_12_2_fw_realize` | infra | Theorem 12.2 (Exact geometric boundary lifting): (f7) realization: a placement with the prescribed comparison on every bounded query, retaining the old tuple whose representations avoid an unoccupied convex strip of cardinality µ in the top-only tile, is realized by Lemma 12.6 by a tuple of the actual target top satisfying (15) for the larger tuple | `AEC/Section12/infra_12_2_fw_realize.lean` |  |  |
 | `infra_12_2_id_bridge` | infra | Theorem 12.2 (Exact geometric boundary lifting): (i2) the top order of a rationally tiled datum is Lemma 12.5's order J₀ + Σ_{i<m} (H_i × ℚ) (tiles and buffers are the m tile labels), and the vertex orders of the proper faces are exactly its designated parts J_A for a finite family 𝒜 | `AEC/Section12/infra_12_2_id_bridge.lean` |  |  |
-| `infra_12_2_id_levels` | infra | Theorem 12.2 (Exact geometric boundary lifting): (i1) levels: an eligible class of levels above a given cardinal, closed under the diagram threshold and under a given cardinal bound in two arguments (the testing bound of Lemma 12.5) | `AEC/Section12/infra_12_2_id_levels.lean` |  |  |
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` | Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound. |  |
 
 ## Blocked (IDK)
@@ -2160,7 +2159,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_12_2_act_unionmap` | infra | Theorem 12.2 (Exact geometric boundary lifting): (g') the union map: a matched family covering both tops whose finite parts satisfy (15) is a K-isomorphism of the tops restricting to the prescribed h_s on every proper face |  |
 | provisional | `infra_12_2_assemble` | infra | theorem_12_2 assemble | `infra_12_2_remaining` |
 | done | `infra_12_2_fw_datum` | infra | Theorem 12.2 (Exact geometric boundary lifting): (f1) the tiled datum: over the initial order J₀ there are tiles and buffers H_i × ℚ with H_i a well-order of cardinality µ, dense of size µ, the top-only tile of order type µ·µ, and the whole order of cardinality µ |  |
-| provisional | `infra_12_2_fw_ident` | infra | Theorem 12.2 (Exact geometric boundary lifting): (f6) identification at the Lemma 12.5 bound: if placements exist at every bounded test size, one placement has the prescribed comparison on every bounded query (Lemma 12.5 with the old tuple as fixed data) | `infra_12_2_id_bridge`, `infra_12_2_id_levels` |
+| provisional | `infra_12_2_fw_ident` | infra | Theorem 12.2 (Exact geometric boundary lifting): (f6) identification at the Lemma 12.5 bound: if placements exist at every bounded test size, one placement has the prescribed comparison on every bounded query (Lemma 12.5 with the old tuple as fixed data) | `infra_12_2_id_bridge` |
 | done | `infra_12_2_fw_local` | infra | Theorem 12.2 (Exact geometric boundary lifting): (f4) local possibility: for a match satisfying (15), a bounded request v and one bounded boundary list, some tuple of the actual target top realizes the transported joint comparison over the list and the old tuple |  |
 | done | `infra_12_2_fw_pad` | infra | Theorem 12.2 (Exact geometric boundary lifting): (f5) padded placement at one test size: from locally possible prescriptions on every bounded boundary list, Lemma 6.4's padded-order clause gives, for each bounded test size κ, a placement of the requested tuple in an enlargement of the target's E-order, keeping the old tuple fixed, with the prescribed comparison on every boundary query of size at most κ |  |
 | done | `infra_12_2_fw_present` | infra | Theorem 12.2 (Exact geometric boundary lifting): (f2) presentation: at a sufficiently closed level every pointed system uniform at µ has a tiled presentation over every tiled datum at µ of one fixed pointed template (Proposition 11.6 and Theorem 11.9(1)), and the template's initial order is below µ |  |
@@ -2170,7 +2169,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_12_2_id_agree` | infra | Theorem 12.2 (Exact geometric boundary lifting): (i5) two outputs with the placed comparison through a test size have the same natural diagram jointly with every boundary query of that size (they both have the joint K-diagram of the source tuple with the query) |  |
 | done | `infra_12_2_id_back` | infra | Theorem 12.2 (Exact geometric boundary lifting): (i6) transfer of the prescribed value: if a second output has the placed comparison at a boundary query and the same natural diagram as the first jointly with it, the first output has the prescribed joint K-diagram there |  |
 | open | `infra_12_2_id_bridge` | infra | Theorem 12.2 (Exact geometric boundary lifting): (i2) the top order of a rationally tiled datum is Lemma 12.5's order J₀ + Σ_{i<m} (H_i × ℚ) (tiles and buffers are the m tile labels), and the vertex orders of the proper faces are exactly its designated parts J_A for a finite family 𝒜 |  |
-| open | `infra_12_2_id_levels` | infra | Theorem 12.2 (Exact geometric boundary lifting): (i1) levels: an eligible class of levels above a given cardinal, closed under the diagram threshold and under a given cardinal bound in two arguments (the testing bound of Lemma 12.5) |  |
+| done | `infra_12_2_id_levels` | infra | Theorem 12.2 (Exact geometric boundary lifting): (i1) levels: an eligible class of levels above a given cardinal, closed under the diagram threshold and under a given cardinal bound in two arguments (the testing bound of Lemma 12.5) |  |
 | done | `infra_12_2_id_query_in` | infra | Theorem 12.2 (Exact geometric boundary lifting): (i4) every term of a designated part J_A that is the vertex order of a proper face, read in the top, is the transport along h of a boundary occurrence |  |
 | done | `infra_12_2_id_query_out` | infra | Theorem 12.2 (Exact geometric boundary lifting): (i3) every boundary occurrence of the target, read in the top through the tiled presentation, is represented by a term of a designated part J_A whose vertex order contains the face's |  |
 | done | `infra_12_2_inactive_bij` | infra | Theorem 12.2 (Exact geometric boundary lifting): above Corollary 10.10's threshold, the inclusion of the vertex at the largest active lower label is a bijection (Corollary 10.10, no growth) |  |

@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T15:56:29Z",
+ "updated": "2026-12-15T15:58:03Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 6,
- "doneCount": 1945,
+ "sorryCount": 5,
+ "doneCount": 1946,
  "counts": {
-  "open": 4,
+  "open": 3,
   "blocked": 2,
   "provisional": 34,
-  "done": 1945,
+  "done": 1946,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 4,
+  "open": 3,
   "blocked": 2,
   "provisional": 25,
-  "done": 1749,
+  "done": 1750,
   "idk": 0
  },
  "legend": {
@@ -45,7 +45,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_2_id_query_in",
+   "id": "infra_12_2_id_levels",
    "from": "open",
    "to": "done"
   }
@@ -54,7 +54,7 @@
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 1,
+   "T3": 0,
    "T4": 3,
    "T5": 0
   },
@@ -17325,8 +17325,7 @@
     "infra_12_2_id_query_out"
    ],
    "blockers": [
-    "infra_12_2_id_bridge",
-    "infra_12_2_id_levels"
+    "infra_12_2_id_bridge"
    ],
    "difficulty": {
     "features": {
@@ -17691,17 +17690,16 @@
    "file": "AEC/Section12/infra_12_2_id_levels.lean",
    "detail": "aec.tex 4728 \"There is a monotone cardinal bound g_A(σ, τ), depending also on E and J_0, with the following property whenever |J| = µ and µ is a sufficiently closed level above the input cardinals, |J_0|, and this bound.\"; 4770 \"Use its testing bound for this layout in the following placement and realization arguments.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 12.2 (Exact geometric boundary lifting): (i1) levels: an eligible class of levels above a given cardinal, closed under the diagram threshold and under a given cardinal bound in two arguments (the testing bound of Lemma 12.5)",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -77311,7 +77309,6 @@
  "frontier": [
   "infra_12_2_fw_realize",
   "infra_12_2_id_bridge",
-  "infra_12_2_id_levels",
   "infra_12_5_raw"
  ],
  "columnCount": 2
