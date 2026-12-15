@@ -5644,3 +5644,11 @@ aec.tex 4654 "Take a sufficiently long bounded family of approximations, inside 
 ### FiniteHullImage gains the finiteness of d (Dec 15)
 
 INTERPRETATION. aec.tex 4524: "A finite tuple d of Y is contained in a subextension X → U → Y whose complementary pieces have finite sizes." The internal abbrev `FiniteHullImage` (Claim1112.lean) now takes `#ι < ℵ₀`, which its only caller `infra_11_12_finite_hull` already has (`hd`). `infra_11_12_fh_dominated` takes `#ι < μ`: all-domination moves along the isomorphism Z ≅ U through `W.diagram_preserved`, which is stated for bounded lists. No paper-result statement changed.
+
+### Handoff (Dec 15, after 533dee1c)
+
+Remaining `sorry` (9 tokens; the word in Section7/MixedLevel.lean is only a comment):
+- `infra_11_11_fl_approx` (open): needs Lemma 6.9 for the scheme G_L. The repo's `lemma_6_9` covers single-model schemes only, and it also needs the support-copy property. Plan: see "infra_11_11_fl_approx: blocker" above. Split it first into (1) general-scheme approximation sequences with support copies for G_L, (2) a fresh m-tuple at label s, (3) a common majority index, (4) diagram equality giving an isomorphism fixing c, (5) independence modulo D_s along X → V. When it is done, `fl_indep`, `free_lift` and `claim_11_11` close, since their assemblies are proved.
+- `infra_11_12_fb_product` (open): see the proof notes in its file. It needs a scheme-level witnessing chain for an ω-list inside a given object U (Theorem 7.13's chain clause exists for single-model schemes only), plus local character (`infra_613s_local`) at cofinality ω and base change (`general_proposition_6_12_scheme`). Split it along aec.tex 4530-4534.
+- `infra_11_9_second`: blocked on claim_11_12 / claim_11_13, which wait on fb_product and claim_11_11.
+- Section 12 (`infra_12_2_step`, `infra_12_3_above`, `infra_12_5_raw`, `infra_12_6_above`) and Section 14 (`infra_14_3_step`, `infra_14_5_point`): unchanged. See the in-file notes (the occurrence-tagged splitting tree, the tagged frozen layout, and the mutual induction package).
