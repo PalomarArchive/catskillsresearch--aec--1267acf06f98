@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-15T05:55:17Z\
-**`sorry` tokens in `AEC/`:** 12 · 8 open · 11 blocked · 0 idk · 1814 done + 41 provisional · 1874 nodes.
+**Updated:** 2026-12-15T05:56:28Z\
+**`sorry` tokens in `AEC/`:** 11 · 7 open · 11 blocked · 0 idk · 1815 done + 41 provisional · 1874 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_11_12_fh_occ` | open | done |
+| `infra_11_12_fh_faces` | open | done |
 
 ## Open now
 
@@ -27,7 +27,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_11_11_fl_approx` | infra | Claim 11.11: comparison tuples from Lemma 6.9 approximations and the working package | `AEC/Section11/infra_11_11_fl_approx.lean` |  |  |
 | `infra_11_12_fb_product` | infra | 11.12 some a_n and d have product over X (G_L) | `AEC/Section11/infra_11_12_fb_product.lean` | Extract the witnessing chain and isolate a stage where a_n and d have the required product over X. |  |
 | `infra_11_12_fh_dominated` | infra | Claim 11.12: all-domination transfers along an isomorphism Z ≅ U | `AEC/Section11/infra_11_12_fh_dominated.lean` |  |  |
-| `infra_11_12_fh_faces` | infra | Claim 11.12: face agreement is compatible with composition | `AEC/Section11/infra_11_12_fh_faces.lean` |  |  |
 | `infra_11_12_fh_present` | infra | Claim 11.12: the re-pieced hull realized as an object U ≅ Z | `AEC/Section11/infra_11_12_fh_present.lean` |  |  |
 | `infra_12_2_step` | infra | Thm 12.2 one shape | `AEC/Section12/infra_12_2_step.lean` | State the boundary-diagram and inside-target extension substeps separately; start with the exact occurrence-tagged boundary invariant. |  |
 | `infra_12_3_above` | infra | Lem 12.3 above a threshold | `AEC/Section12/infra_12_3_above.lean` | Formalize the occurrence-tagged boundary-list conclusion before attempting the return-tree argument. |  |
@@ -2036,8 +2035,8 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_12_fb_dominated` | infra | 11.12 domination makes tp(a_n/U) free from X (G_L) |  |
 | open | `infra_11_12_fb_product` | infra | 11.12 some a_n and d have product over X (G_L) |  |
 | open | `infra_11_12_fh_dominated` | infra | Claim 11.12: all-domination transfers along an isomorphism Z ≅ U |  |
-| open | `infra_11_12_fh_faces` | infra | Claim 11.12: face agreement is compatible with composition |  |
-| blocked | `infra_11_12_fh_image` | infra | 11.12 the image U is a G_L subextension | `infra_11_12_fh_dominated`, `infra_11_12_fh_faces`, `infra_11_12_fh_present` |
+| done | `infra_11_12_fh_faces` | infra | Claim 11.12: face agreement is compatible with composition |  |
+| blocked | `infra_11_12_fh_image` | infra | 11.12 the image U is a G_L subextension | `infra_11_12_fh_dominated`, `infra_11_12_fh_present` |
 | done | `infra_11_12_fh_occ` | infra | Claim 11.12: reading an occurrence through agreeing faces |  |
 | open | `infra_11_12_fh_present` | infra | Claim 11.12: the re-pieced hull realized as an object U ≅ Z |  |
 | done | `infra_11_12_fh_scheme` | infra | 11.12 all-dominated hull over X + d embedded into Y (scheme) |  |

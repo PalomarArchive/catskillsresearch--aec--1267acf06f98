@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T05:55:17Z",
+ "updated": "2026-12-15T05:56:28Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 12,
- "doneCount": 1814,
+ "sorryCount": 11,
+ "doneCount": 1815,
  "counts": {
-  "open": 8,
+  "open": 7,
   "blocked": 11,
   "provisional": 41,
-  "done": 1814,
+  "done": 1815,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 8,
+  "open": 7,
   "blocked": 11,
   "provisional": 28,
-  "done": 1622,
+  "done": 1623,
   "idk": 0
  },
  "legend": {
@@ -45,7 +45,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_12_fh_occ",
+   "id": "infra_11_12_fh_faces",
    "from": "open",
    "to": "done"
   }
@@ -53,7 +53,7 @@
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 1,
+   "T2": 0,
    "T3": 1,
    "T4": 4,
    "T5": 2
@@ -13161,7 +13161,7 @@
    "label": "Claim 11.12: face agreement is compatible with composition",
    "section": 11,
    "file": "AEC/Section11/infra_11_12_fh_faces.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "h ∘ g = f when g, h, f agree with sg, sh, sg ; sh.",
    "path": "main",
@@ -13178,7 +13178,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -13214,7 +13213,6 @@
    "holes": [],
    "blockers": [
     "infra_11_12_fh_dominated",
-    "infra_11_12_fh_faces",
     "infra_11_12_fh_present"
    ],
    "declKind": "theorem",

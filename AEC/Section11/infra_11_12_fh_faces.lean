@@ -1,13 +1,14 @@
 module
 
 public import AEC.Section11.Claim1112
+public import AEC.Section11.infra_11_12_fh_occ
 
 /-!
 - result: Claim 11.12, internal lemma
 - source: aec.tex:4528
 - step: G_L maps agreeing with sg, sh and sg ; sh compose to the map agreeing with the composite.
 - excerpt: aec.tex 4528 "Call its image U."; 4332 "The basis partition witnesses the definition; it is not named in the system structure."
-- note: stub (Dec 15), REPAIR OF STUB DECOMPOSITION: split of `infra_11_12_fh_image` ("Call its image U", aec.tex 4528). Route: SchemeFacesAgree at each vertex; face vertex maps are equivalences, carriers are equivalences.
+- note: proved (Dec 15). Split (Dec 15), REPAIR OF STUB DECOMPOSITION: split of `infra_11_12_fh_image` ("Call its image U", aec.tex 4528). Route: SchemeFacesAgree at each vertex; face vertex maps are equivalences, carriers are equivalences.
 -/
 
 @[expose] public section
@@ -20,6 +21,17 @@ universe u
 set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
+
+theorem castCarrier_trans_faces {K : AbstractElementaryClass.{u}} {n : ℕ}
+    {L : Set (Finset (Fin n))} {Y : GeometricSystem K n L} {a b c : Finset (Fin n)}
+    (e1 : a = b) (e2 : b = c) (x : (Y.vertex a).carrier) :
+    castCarrier e2 (castCarrier e1 x) = castCarrier (e1.trans e2) x := by
+  subst e1; subst e2; rfl
+
+theorem castCarrier_inj_faces {K : AbstractElementaryClass.{u}} {n : ℕ}
+    {L : Set (Finset (Fin n))} {Y : GeometricSystem K n L} {a b : Finset (Fin n)}
+    (e : a = b) {x y : (Y.vertex a).carrier} (h : castCarrier e x = castCarrier e y) : x = y := by
+  subst e; exact h
 
 /-- Agreement with faces is compatible with composition (aec.tex 4528). -/
 theorem infra_11_12_fh_faces {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
@@ -34,7 +46,18 @@ theorem infra_11_12_fh_faces {K : AbstractElementaryClass.{u}} {S : SystemShape.
     (hg : SchemeFacesAgree g sg Fx Fu) (hh : SchemeFacesAgreeP h sh Fu Fy)
     (hf : SchemeFacesAgreeP f (SystemArrow.comp sg sh) Fx Fy) :
     ∀ t, (h.onVertex t).comp (g.onVertex t) = f.onVertex t := by
-  sorry
+  intro t
+  obtain ⟨w, rfl⟩ := Fx.vertex.surjective t
+  ext z
+  obtain ⟨x, rfl⟩ := (Fx.carrier w).surjective z
+  obtain ⟨e1, h1⟩ := hg w
+  obtain ⟨e2, h2⟩ := hh w
+  obtain ⟨e3, h3⟩ := hf w
+  apply castCarrier_inj_faces e3
+  rw [← h3]
+  change _ = Fy.carrier w (sh.onVertex w (sg.onVertex w x))
+  rw [h2, h1, PointedSystemMap.onVertex_castCarrier_occ, castCarrier_trans_faces]
+  rfl
 
 end
 end AEC

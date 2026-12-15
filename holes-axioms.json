@@ -1454,7 +1454,6 @@
   ],
   "infra_11_12_fh_faces": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7699,7 +7698,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T05:55:16Z",
+ "generated": "2026-12-15T05:56:28Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",
