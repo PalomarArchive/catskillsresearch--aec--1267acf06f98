@@ -9851,5 +9851,41 @@
   "score": 30,
   "tier": "T2",
   "tierName": "easy"
+ },
+ "infra_12_2_rl_layout": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Representing terms of boundary occurrences pushed from the face's vertex order (realize_surjective, tiled presentation comm); their positions avoid the top tile since s is a proper face (aec.tex 4770, 4784).",
+  "score": 35,
+  "tier": "T2",
+  "tierName": "easy"
+ },
+ "infra_12_2_rl_bound": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Lemma 12.5's testing bound for the boundary layout: transport through the tiled-order bridge and the boundary query out/in lemmas, as in the fw_ident assembly; relevel the conclusion (aec.tex 4770).",
+  "score": 70,
+  "tier": "T3",
+  "tierName": "medium"
+ },
+ "infra_12_2_rl_match": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Placed comparison at µ plus Lemma 12.6's natural diagram match give (15) in E(J), transported to the target top along the presentation (SD.trans/symm/of_strong; aec.tex 4784).",
+  "score": 45,
+  "tier": "T3",
+  "tierName": "medium"
  }
 }
