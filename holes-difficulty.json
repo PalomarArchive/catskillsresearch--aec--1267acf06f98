@@ -10163,5 +10163,17 @@
   "score": 45,
   "tier": "T3",
   "tierName": "medium"
+ },
+ "infra_12_6_ab_terms_card": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Injection t ↦ (label, List.ofFn pos) into lab × List X (aec.tex 4760).",
+  "score": 20,
+  "tier": "T1",
+  "tierName": "trivial"
  }
 }
