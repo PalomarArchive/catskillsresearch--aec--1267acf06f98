@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T14:39:10Z",
+ "updated": "2026-12-15T14:43:01Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 5,
- "doneCount": 1930,
+ "sorryCount": 4,
+ "doneCount": 1931,
  "counts": {
-  "open": 3,
+  "open": 2,
   "blocked": 2,
   "provisional": 32,
-  "done": 1930,
+  "done": 1931,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 3,
+  "open": 2,
   "blocked": 2,
   "provisional": 23,
-  "done": 1734,
+  "done": 1735,
   "idk": 0
  },
  "legend": {
@@ -45,7 +45,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_2_act_tclosed",
+   "id": "infra_12_2_act_chain",
    "from": "open",
    "to": "done"
   }
@@ -54,7 +54,7 @@
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 1,
+   "T3": 0,
    "T4": 1,
    "T5": 1
   },
@@ -16983,17 +16983,16 @@
    "file": "AEC/Section12/infra_12_2_act_chain.lean",
    "detail": "aec.tex 4786 \"Since cf(µ) = ℵ0, choose countable bounded exhaustions of both tops and alternate these two steps so that both are covered.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 12.2 (Exact geometric boundary lifting): (g) the alternating chain: at a level of countable cofinality, countable bounded exhaustions of both tops and alternating forward and backward steps give one matched family covering both tops, every finite part of which satisfies (15)",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -17527,7 +17526,6 @@
    ],
    "blockers": [
     "infra_12_2_act_backward",
-    "infra_12_2_act_chain",
     "infra_12_2_act_forward"
    ],
    "difficulty": {
@@ -76509,7 +76507,6 @@
   }
  ],
  "frontier": [
-  "infra_12_2_act_chain",
   "infra_12_2_act_forward",
   "infra_12_5_raw"
  ],
