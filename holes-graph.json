@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T18:38:13Z",
+ "updated": "2026-12-15T18:39:58Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 3,
- "doneCount": 2012,
+ "sorryCount": 2,
+ "doneCount": 2014,
  "counts": {
   "open": 2,
-  "blocked": 1,
-  "provisional": 18,
-  "done": 2012,
+  "blocked": 0,
+  "provisional": 17,
+  "done": 2014,
   "idk": 0
  },
  "goalCounts": {
@@ -19,9 +19,9 @@
  },
  "subgoalCounts": {
   "open": 2,
-  "blocked": 1,
-  "provisional": 13,
-  "done": 1812,
+  "blocked": 0,
+  "provisional": 12,
+  "done": 1814,
   "idk": 0
  },
  "legend": {
@@ -45,8 +45,18 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_14_3_st_lim_cube",
+   "id": "infra_14_3_st_chain",
+   "from": "blocked",
+   "to": "open"
+  },
+  {
+   "id": "infra_14_3_st_lim_top",
    "from": "open",
+   "to": "done"
+  },
+  {
+   "id": "infra_14_3_st_limit",
+   "from": "provisional",
    "to": "done"
   }
  ],
@@ -54,15 +64,15 @@
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 2,
-   "T4": 0,
+   "T3": 1,
+   "T4": 1,
    "T5": 0
   },
   "blocked": {
    "T1": 0,
    "T2": 0,
    "T3": 0,
-   "T4": 1,
+   "T4": 0,
    "T5": 0
   },
   "idk": {
@@ -22389,7 +22399,7 @@
    "file": "AEC/Section14/infra_14_3_st_chain.lean",
    "detail": "Let δ = cf(κ). Choose an increasing sequence $ (α_{i}: i < $ δ) of ordinals below κ, cofinal in κ, and fix enumerations of every growing vertex on each side by κ. We construct continuous chains of subsystems ... and compatible full system isomorphisms $ f_{i}: U_{i^{−}} ≃ U_{i^{+}}. $",
    "path": "main",
-   "status": "blocked",
+   "status": "open",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 14.3 (Exact lifting at every larger cardinal): Let δ = cf(κ). We construct continuous chains of subsystems and compatible full system isomorphisms",
@@ -22411,10 +22421,8 @@
     "infra_14_3_st_limit",
     "infra_14_3_st_succ"
    ],
-   "blockers": [
-    "infra_14_3_st_limit"
-   ],
-   "column": 2,
+   "blockers": [],
+   "column": 1,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -22850,17 +22858,16 @@
    "file": "AEC/Section14/infra_14_3_st_lim_top.lean",
    "detail": "At a nonzero limit $ i < \\delta $, take componentwise unions and put $ f_{i} = \\bigcup_{j<i} f_{j} $. The maps are coherent, so $ f_{i} $ is an onto isomorphism between these unions, with its required face restrictions.",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 14.3 (Exact lifting at every larger cardinal): put f_i = ⋃_{j<i} f_j. The maps are coherent, so f_i is an onto isomorphism between these unions, with its required face restrictions",
    "sectionTitle": "Section 14",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -22923,9 +22930,9 @@
    "label": "Theorem 14.3 (Exact lifting at every larger cardinal): At a nonzero limit i < δ, take componentwise unions, and put f_i = ⋃_{j<i} f_j",
    "section": 14,
    "file": "AEC/Section14/infra_14_3_st_limit.lean",
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). At a nonzero limit i < δ, take componentwise unions, and put $ f_{i} = ⋃_{j<i} f_{j}. $ The maps are coherent, so $ f_{i} $ is an onto isomorphism between these unions with its required face restrictions. The component unions are strong submodels of the actual ambient vertices by the AEC common-upper-bound axiom. Union pieces are still independent by finite character. Every point in a union vertex occurs at some stage and has a finite support in that stage's selected pieces, so the union pieces span.",
+   "detail": "At a nonzero limit i < δ, take componentwise unions, and put $ f_{i} = ⋃_{j<i} f_{j}. $ The maps are coherent, so $ f_{i} $ is an onto isomorphism between these unions with its required face restrictions. The component unions are strong submodels of the actual ambient vertices by the AEC common-upper-bound axiom. Union pieces are still independent by finite character. Every point in a union vertex occurs at some stage and has a finite support in that stage's selected pieces, so the union pieces span.",
    "path": "main",
-   "status": "provisional",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 14.3 (Exact lifting at every larger cardinal): At a nonzero limit i < δ, take componentwise unions, and put f_i = ⋃_{j<i} f_j",
@@ -22935,7 +22942,6 @@
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -22944,9 +22950,7 @@
     "infra_14_3_st_lim_cube",
     "infra_14_3_st_lim_top"
    ],
-   "blockers": [
-    "infra_14_3_st_lim_top"
-   ],
+   "blockers": [],
    "column": 1,
    "difficulty": {
     "features": {
@@ -79335,8 +79339,8 @@
   }
  ],
  "frontier": [
-  "infra_14_3_st_final",
-  "infra_14_3_st_lim_top"
+  "infra_14_3_st_chain",
+  "infra_14_3_st_final"
  ],
- "columnCount": 2
+ "columnCount": 1
 }
