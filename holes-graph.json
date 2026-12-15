@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T15:35:52Z",
+ "updated": "2026-12-15T15:37:58Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 6,
- "doneCount": 1939,
+ "sorryCount": 5,
+ "doneCount": 1941,
  "counts": {
-  "open": 4,
+  "open": 3,
   "blocked": 2,
-  "provisional": 34,
-  "done": 1939,
+  "provisional": 33,
+  "done": 1941,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 4,
+  "open": 3,
   "blocked": 2,
-  "provisional": 25,
-  "done": 1743,
+  "provisional": 24,
+  "done": 1745,
   "idk": 0
  },
  "legend": {
@@ -45,7 +45,12 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_2_pad_match",
+   "id": "infra_12_2_fw_pad",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_12_2_pad_levels",
    "from": "open",
    "to": "done"
   }
@@ -54,7 +59,7 @@
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 1,
+   "T3": 0,
    "T4": 3,
    "T5": 0
   },
@@ -17083,7 +17088,6 @@
    ],
    "blockers": [
     "infra_12_2_fw_ident",
-    "infra_12_2_fw_pad",
     "infra_12_2_fw_realize"
    ],
    "difficulty": {
@@ -17375,9 +17379,9 @@
    "label": "Theorem 12.2 (Exact geometric boundary lifting): (f5) padded placement at one test size: from locally possible prescriptions on every bounded boundary list, Lemma 6.4's padded-order clause gives, for each bounded test size κ, a placement of the requested tuple in an enlargement of the target's E-order, keeping the old tuple fixed, with the prescribed comparison on every boundary query of size at most κ",
    "section": 12,
    "file": "AEC/Section12/infra_12_2_fw_pad.lean",
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 4782 \"Apply Lemma 6.4 to the chosen boundary parameter set, keeping the old tuple fixed. The underlying E-order need not be well-ordered, so use its padded-order clause with the coherent locally possible prescriptions on every bounded subset. For each bounded desired test size, closure under the full profile-count recursion in that lemma supplies a placement in an enlargement of this E-order realizing all prescriptions through that size.\"",
+   "detail": "aec.tex 4782 \"Apply Lemma 6.4 to the chosen boundary parameter set, keeping the old tuple fixed. The underlying E-order need not be well-ordered, so use its padded-order clause with the coherent locally possible prescriptions on every bounded subset. For each bounded desired test size, closure under the full profile-count recursion in that lemma supplies a placement in an enlargement of this E-order realizing all prescriptions through that size.\"",
    "path": "main",
-   "status": "provisional",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 12.2 (Exact geometric boundary lifting): (f5) padded placement at one test size: from locally possible prescriptions on every bounded boundary list, Lemma 6.4's padded-order clause gives, for each bounded test size κ, a placement of the requested tuple in an enlargement of the target's E-order, keeping the old tuple fixed, with the prescribed comparison on every boundary query of size at most κ",
@@ -17387,7 +17391,6 @@
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -17398,9 +17401,7 @@
     "infra_12_2_pad_local",
     "infra_12_2_pad_match"
    ],
-   "blockers": [
-    "infra_12_2_pad_levels"
-   ],
+   "blockers": [],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -17688,17 +17689,16 @@
    "file": "AEC/Section12/infra_12_2_pad_levels.lean",
    "detail": "aec.tex 4782 \"Apply Lemma 6.4 to the chosen boundary parameter set, keeping the old tuple fixed. The underlying E-order need not be well-ordered, so use its padded-order clause with the coherent locally possible prescriptions on every bounded subset. For each bounded desired test size, closure under the full profile-count recursion in that lemma supplies a placement in an enlargement of this E-order realizing all prescriptions through that size.\"; aec.tex 2593 \"For a padded order that need not be well-ordered, it suffices instead to have locally possible coherent prescriptions on every bounded subset and closure under the profile-count growth used in the proof.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 12.2 (Exact geometric boundary lifting): (p1) levels: an eligible class of levels µ > LS(K), ℵ₀ closed under the diagram threshold t and under the σ⁺ profile-count recursion of Lemma 6.4 at every bounded σ and test size",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -77052,7 +77052,6 @@
  "frontier": [
   "infra_12_2_fw_ident",
   "infra_12_2_fw_realize",
-  "infra_12_2_pad_levels",
   "infra_12_5_raw"
  ],
  "columnCount": 2

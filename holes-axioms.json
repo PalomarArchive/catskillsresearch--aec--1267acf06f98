@@ -2022,7 +2022,6 @@
   ],
   "infra_12_2_fw_pad": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -2064,7 +2063,6 @@
   ],
   "infra_12_2_pad_levels": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -8303,7 +8301,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T15:35:51Z",
+ "generated": "2026-12-15T15:37:58Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",

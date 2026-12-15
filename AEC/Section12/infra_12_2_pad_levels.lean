@@ -28,7 +28,55 @@ theorem infra_12_2_pad_levels (K : AbstractElementaryClass.{u}) (SD : StableDiag
       (∀ σ, σ < μ → SD.t σ < μ) ∧
       ∀ σ κ, aleph0 ≤ σ → σ < μ → κ < μ →
         infra_69_pad_recursion_closed σ (max (ls K) aleph0) κ μ := by
-  sorry
+  classical
+  let bb : Cardinal.{u} := max (ls K) aleph0
+  let rr : Cardinal.{u} → Cardinal.{u} := fun c =>
+    ⨆ p : Set.Iic c × Set.Iic c, infra_69_pad_recursion p.1.1 bb p.2.1 (Order.succ p.1.1).ord
+  have hrr : ∀ {c σ κ : Cardinal.{u}}, σ ≤ c → κ ≤ c →
+      infra_69_pad_recursion σ bb κ (Order.succ σ).ord ≤ rr c := fun {c σ κ} hσ hκ =>
+    le_ciSup (f := fun p : Set.Iic c × Set.Iic c =>
+      infra_69_pad_recursion p.1.1 bb p.2.1 (Order.succ p.1.1).ord) bddAbove_of_small (⟨σ, hσ⟩, ⟨κ, hκ⟩)
+  refine ⟨{μ | ls K < μ ∧ aleph0 < μ ∧ (∀ σ, σ < μ → SD.t σ < μ) ∧
+      ∀ σ κ, aleph0 ≤ σ → σ < μ → κ < μ → infra_69_pad_recursion_closed σ bb κ μ},
+    ⟨Set.subset_univ _, fun κ => ?_, ⟨fun f hf hmono => ?_⟩⟩, fun μ hμ => hμ⟩
+  · let g : ℕ → Cardinal.{u} := fun k =>
+      Nat.rec (Order.succ (max κ bb)) (fun _ c => Order.succ (max (max c (SD.t c)) (rr c))) k
+    have hg : ∀ k, g (k + 1) = Order.succ (max (max (g k) (SD.t (g k))) (rr (g k))) := fun k => rfl
+    have hgmono : Monotone g := monotone_nat_of_le_succ fun k => by
+      rw [hg]; exact (le_max_left _ _).trans ((le_max_left _ _).trans (Order.le_succ _))
+    have hle : ∀ k, g k ≤ ⨆ k, g k := fun k => le_ciSup (f := g) bddAbove_of_small k
+    have hex : ∀ c, c < ⨆ k, g k → ∃ k, c < g k := fun c hc => (lt_ciSup_iff bddAbove_of_small).1 hc
+    have h0 : bb < ⨆ k, g k := ((le_max_right κ bb).trans_lt (Order.lt_succ _)).trans_le (hle 0)
+    refine ⟨⨆ k, g k, ((le_max_left κ bb).trans (Order.le_succ _)).trans (hle 0), ?_⟩
+    refine ⟨(le_max_left _ _).trans_lt h0, (le_max_right _ _).trans_lt h0, fun c hc => ?_,
+      fun σ κ' hσ hσμ hκμ => ?_⟩
+    · obtain ⟨k, hk⟩ := hex c hc
+      calc SD.t c ≤ SD.t (g k) := SD.mono _ _ hk.le
+        _ < g (k + 1) := by
+          rw [hg]; exact ((le_max_right _ _).trans (le_max_left _ _)).trans_lt (Order.lt_succ _)
+        _ ≤ _ := hle (k + 1)
+    · obtain ⟨k1, hk1⟩ := hex σ hσμ
+      obtain ⟨k2, hk2⟩ := hex κ' hκμ
+      have h1 : σ ≤ g (max k1 k2) := hk1.le.trans (hgmono (le_max_left _ _))
+      have h2 : κ' ≤ g (max k1 k2) := hk2.le.trans (hgmono (le_max_right _ _))
+      show infra_69_pad_recursion σ bb κ' (Order.succ σ).ord < _
+      calc infra_69_pad_recursion σ bb κ' (Order.succ σ).ord ≤ rr (g (max k1 k2)) := hrr h1 h2
+        _ < g (max k1 k2 + 1) := by rw [hg]; exact (le_max_right _ _).trans_lt (Order.lt_succ _)
+        _ ≤ _ := hle (max k1 k2 + 1)
+  · have hle : ∀ k, f k ≤ sSup (Set.range f) := fun k =>
+      le_csSup bddAbove_of_small (Set.mem_range_self k)
+    have hex : ∀ c, c < sSup (Set.range f) → ∃ k, c < f k := fun c hc => by
+      obtain ⟨_, ⟨k, rfl⟩, hk⟩ := (lt_csSup_iff bddAbove_of_small (Set.range_nonempty f)).1 hc
+      exact ⟨k, hk⟩
+    refine ⟨(hf 0).1.trans_le (hle 0), (hf 0).2.1.trans_le (hle 0), fun c hc => ?_,
+      fun σ κ' hσ hσμ hκμ => ?_⟩
+    · obtain ⟨k, hk⟩ := hex c hc
+      exact ((hf k).2.2.1 c hk).trans_le (hle k)
+    · obtain ⟨k1, hk1⟩ := hex σ hσμ
+      obtain ⟨k2, hk2⟩ := hex κ' hκμ
+      have hm : Monotone f := hmono.monotone
+      exact ((hf (max k1 k2)).2.2.2 σ κ' hσ (hk1.trans_le (hm (le_max_left _ _)))
+        (hk2.trans_le (hm (le_max_right _ _)))).trans_le (hle _)
 
 end
 end AEC
