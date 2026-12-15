@@ -8,7 +8,7 @@ public import AEC.Section6.infra_610s_ta_move
 - source: aec.tex:4454
 - step: the majority estimate for the free lift: outside at most |Z| + ℵ₀ approximation indices, the pushed approximating tuple has, with a bounded query Z in V, the diagram of the free lift with Z.
 - excerpt: aec.tex 4454 "In the free lift to V, each coordinate has the same marginal as a. For each coordinate, the majority estimate gives the diagram of (a, c) outside a uniformly bounded set of approximation indices."
-- note: stub (Dec 15), REPAIR OF STUB DECOMPOSITION: split of `infra_11_11_fl_approx` (see HOLES-NOTES "infra_11_11_fl_approx split").
+- note: proved (Dec 15). Stub (Dec 15), REPAIR OF STUB DECOMPOSITION: split of `infra_11_11_fl_approx` (see HOLES-NOTES "infra_11_11_fl_approx split").
 -/
 
 @[expose] public section
@@ -36,7 +36,14 @@ theorem infra_11_11_fl_majority {K : AbstractElementaryClass.{u}} {S : SystemSha
         (General.infra_612_anchored e q.incl q.val Z)
         (seqJoint (fun j => (⟨(seq.family i j).1, f.onVertex (seq.family i j).1
           (seq.family i j).2⟩ : Occurrence K S (W.asSystem hμ V))) Z)} ≤ #ι + ℵ₀ := by
-  sorry
+  classical
+  obtain ⟨Z0, hmove⟩ := infra_610s_ta_move hW f hf le_rfl seq Z hιμ
+  have hT := htf seq Z Z0 hlen hι hιμ hmove
+  refine le_trans (Cardinal.mk_subtype_mono ?_) (seq.few_exceptions Z0 hι)
+  intro i hbad hgood
+  apply hbad
+  exact W.diagram_trans _ _ _ _ _ _ (W.diagram_symm _ _ _ _ hT)
+    (W.diagram_trans _ _ _ _ _ _ hgood (hmove i))
 
 end
 end AEC
