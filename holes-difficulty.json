@@ -9067,10 +9067,10 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "(c) Return isomorphism X^- = C_eta taking f to f_eta (G_L homogeneity) and transport of both children (aec.tex 4708-4710).",
-  "score": 90,
-  "tier": "T5",
-  "tierName": "major"
+  "reason": "Assembly of (c) from the return isomorphism and the transport of the children (aec.tex 4708-4710).",
+  "score": 30,
+  "tier": "T2",
+  "tierName": "easy"
  },
  "infra_12_3_up_plus": {
   "features": {
@@ -9201,6 +9201,30 @@
   },
   "reason": "Read the failing occurrence list as f on X^- followed by the upper test; move the comparison to the upper-layer tops by strong inclusions (aec.tex 4690, 4694).",
   "score": 55,
+  "tier": "T4",
+  "tierName": "hard"
+ },
+ "infra_12_3_ret_iso": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Return isomorphism C = X taking g(f) to f: realize X, C in G_L (Gb.realize), scheme arrow from g (arrow_exists), infra_11_10_tb_return_iso, back to a pointed bijective system map (as in infra_11_10_tb_transport) (aec.tex 4708).",
+  "score": 75,
+  "tier": "T5",
+  "tierName": "major"
+ },
+ "infra_12_3_ret_transport": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Transport children along psi: re-piece each child by exchange (infra_11_10_tb_exchange, imageWitnessEmb), compose child arrows with psi; tests, identification and opposite comparisons unchanged (aec.tex 4710).",
+  "score": 60,
   "tier": "T4",
   "tierName": "hard"
  }

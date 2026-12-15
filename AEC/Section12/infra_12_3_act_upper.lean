@@ -51,7 +51,7 @@ theorem infra_12_3_act_upper (K : AbstractElementaryClass.{u}) [CategoricalUnbou
   classical
   obtain ⟨W, hpack, Gb, Pd, Ta, hTa, hTaW, hsc⟩ := infra_12_3_up_scale K D hD hD0 hls0 hL
   obtain ⟨Tb, hTb, hfailT⟩ := infra_12_3_up_failing K D hD hD0 hls0 SD hL hQ hup htop
-  obtain ⟨Tc, hTc, hretT⟩ := infra_12_3_up_return K D hD hD0 hls0 SD hL hQ hup
+  obtain ⟨Tc, hTc, hretT⟩ := infra_12_3_up_return K D hD hD0 hls0 SD hL hQ hup W hpack Gb
   obtain ⟨Td, hTd, hplusT⟩ := infra_12_3_up_plus K D hD hD0 hls0 SD hL hQ hup
   obtain ⟨Te, hTe, hlimT⟩ := infra_12_3_up_limit K D hD hD0 hls0 hL
   obtain ⟨Tg, hTg, hsepT⟩ := infra_12_3_up_separate K D hD hD0 hls0 SD (Q := Q) hL W hpack Gb
@@ -68,7 +68,7 @@ theorem infra_12_3_act_upper (K : AbstractElementaryClass.{u}) [CategoricalUnbou
   have hεμ : sc.ε.ord.card < μ := by
     rw [Cardinal.card_ord]; exact sc.eps_le.trans_lt sc.chi_lt
   obtain ⟨Tr, hTr⟩ := infra_12_3_up_tree K D SD PXm hXm f ch0
-    (hretT μ hμc PXm hXm f ch0 (hαf.trans_lt hσμ)) (fun ch => hplusT μ hμd hlift ch)
+    (hretT μ hμc hμW PXm hXm f ch0 (hαf.trans_lt hσμ)) (fun ch => hplusT μ hμd hlift ch)
     (hlimT μ hμe) sc.ε.ord hεμ
   have hleaf : ∀ η, Tr.LeafIsoAt η := fun η =>
     infra_12_3_up_leaf K D (hlift m (Nat.lt_succ_self m) L hL) Tr η

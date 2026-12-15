@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-15T12:02:56Z",
+ "updated": "2026-12-15T12:06:27Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 8,
+ "sorryCount": 9,
  "doneCount": 1889,
  "counts": {
-  "open": 6,
+  "open": 7,
   "blocked": 2,
-  "provisional": 34,
+  "provisional": 35,
   "done": 1889,
   "idk": 0
  },
@@ -18,9 +18,9 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 6,
+  "open": 7,
   "blocked": 2,
-  "provisional": 25,
+  "provisional": 26,
   "done": 1693,
   "idk": 0
  },
@@ -45,14 +45,9 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_3_fail_lists",
+   "id": "infra_12_3_up_return",
    "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_12_3_up_failing",
-   "from": "provisional",
-   "to": "done"
+   "to": "provisional"
   }
  ],
  "difficultyCounts": {
@@ -60,7 +55,7 @@
    "T1": 0,
    "T2": 0,
    "T3": 0,
-   "T4": 1,
+   "T4": 2,
    "T5": 5
   },
   "blocked": {
@@ -17769,6 +17764,82 @@
    "idk": false
   },
   {
+   "id": "infra_12_3_ret_iso",
+   "label": "Lemma 12.3 (Joint boundary comparisons): (c1) the return isomorphism: over a pointed uniform C receiving a pointed arrow g from X, a pointed isomorphism C ≃ X (vertexwise bijective) taking g(f) back to f, from bounded-tuple homogeneity of the working scheme G_L",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_3_ret_iso.lean",
+   "detail": "aec.tex 4708 \"For each η ∈ i2, an isomorphism X⁻ ≃ C_η can be chosen to take f to f_η. Indeed arrows along the branch preserve its bounded diagram, and equality of bounded diagrams in the working scheme is implemented by an isomorphism. Transport the minus and plus extensions along this return isomorphism, using e on the plus base. They give children C_{η⌢0} and C_{η⌢1} over C_η, with opposite comparisons to f_η and with the given identification between their proper upper vertices.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 12.3 (Joint boundary comparisons): (c1) the return isomorphism: over a pointed uniform C receiving a pointed arrow g from X, a pointed isomorphism C ≃ X (vertexwise bijective) taking g(f) back to f, from bounded-tuple homogeneity of the working scheme G_L",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Return isomorphism C = X taking g(f) to f: realize X, C in G_L (Gb.realize), scheme arrow from g (arrow_exists), infra_11_10_tb_return_iso, back to a pointed bijective system map (as in infra_11_10_tb_transport) (aec.tex 4708).",
+    "score": 75,
+    "tier": "T5",
+    "tierName": "major"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_12_3_ret_transport",
+   "label": "Lemma 12.3 (Joint boundary comparisons): (c2) transport of the children along the return isomorphism: precomposing the two child arrows with ψ : C ≃ X (re-piecing each child by the exchanged pieces, Lemma 11.4) gives children of C for the copy g(f) of f, with the same tests, identification and opposite comparisons",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_3_ret_transport.lean",
+   "detail": "aec.tex 4708 \"For each η ∈ i2, an isomorphism X⁻ ≃ C_η can be chosen to take f to f_η. Indeed arrows along the branch preserve its bounded diagram, and equality of bounded diagrams in the working scheme is implemented by an isomorphism. Transport the minus and plus extensions along this return isomorphism, using e on the plus base. They give children C_{η⌢0} and C_{η⌢1} over C_η, with opposite comparisons to f_η and with the given identification between their proper upper vertices.\"; 4360 \"Replacing H_s by any basis of the same flat over its lower span\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 12.3 (Joint boundary comparisons): (c2) transport of the children along the return isomorphism: precomposing the two child arrows with ψ : C ≃ X (re-piecing each child by the exchanged pieces, Lemma 11.4) gives children of C for the copy g(f) of f, with the same tests, identification and opposite comparisons",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Transport children along psi: re-piece each child by exchange (infra_11_10_tb_exchange, imageWitnessEmb), compose child arrows with psi; tests, identification and opposite comparisons unchanged (aec.tex 4710).",
+    "score": 60,
+    "tier": "T4",
+    "tierName": "hard"
+   },
+   "column": 1
+  },
+  {
    "id": "infra_12_3_up_count",
    "label": "Lemma 12.3 (Joint boundary comparisons): (h) the count: 2^ϵ lists of length at most σ in pairwise different orbits over at most χ parameters contradict the bound χ of Lemma 6.1",
    "section": 12,
@@ -17963,15 +18034,15 @@
    "label": "Lemma 12.3 (Joint boundary comparisons): (c) successor stage: over a branch world C receiving an arrow from X⁻ (taking f to f_η), a return isomorphism X⁻ ≃ C taking f to f_η, and the minus and plus extensions transported along it: children of C with opposite comparisons to f_η and the given identification of their proper upper vertices",
    "section": 12,
    "file": "AEC/Section12/infra_12_3_up_return.lean",
-   "detail": "aec.tex 4708 \"For each η ∈ i2, an isomorphism X⁻ ≃ C_η can be chosen to take f to f_η. Indeed arrows along the branch preserve its bounded diagram, and equality of bounded diagrams in the working scheme is implemented by an isomorphism. Transport the minus and plus extensions along this return isomorphism, using e on the plus base. They give children C_{η⌢0} and C_{η⌢1} over C_η, with opposite comparisons to f_η and with the given identification between their proper upper vertices.\"; 4706 \"Choose a reference step R_i → R_{i+1} of shape Q. Such a step exists: categoricity of G_L identifies R_i with X⁻, and we transport the given extension X⁻ → Y⁻ along that identification.\"",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 4708 \"For each η ∈ i2, an isomorphism X⁻ ≃ C_η can be chosen to take f to f_η. Indeed arrows along the branch preserve its bounded diagram, and equality of bounded diagrams in the working scheme is implemented by an isomorphism. Transport the minus and plus extensions along this return isomorphism, using e on the plus base. They give children C_{η⌢0} and C_{η⌢1} over C_η, with opposite comparisons to f_η and with the given identification between their proper upper vertices.\"; 4706 \"Choose a reference step R_i → R_{i+1} of shape Q. Such a step exists: categoricity of G_L identifies R_i with X⁻, and we transport the given extension X⁻ → Y⁻ along that identification.\"",
    "path": "main",
-   "status": "open",
+   "status": "provisional",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 12.3 (Joint boundary comparisons): (c) successor stage: over a branch world C receiving an arrow from X⁻ (taking f to f_η), a return isomorphism X⁻ ≃ C taking f to f_η, and the minus and plus extensions transported along it: children of C with opposite comparisons to f_η and the given identification of their proper upper vertices",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
@@ -17980,8 +18051,14 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "deps": [],
-   "blockers": [],
+   "deps": [
+    "infra_12_3_ret_iso",
+    "infra_12_3_ret_transport"
+   ],
+   "blockers": [
+    "infra_12_3_ret_iso",
+    "infra_12_3_ret_transport"
+   ],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -74777,6 +74854,16 @@
    "kind": "hard"
   },
   {
+   "from": "infra_12_3_ret_iso",
+   "to": "infra_12_3_up_return",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_3_ret_transport",
+   "to": "infra_12_3_up_return",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -74968,8 +75055,9 @@
  ],
  "frontier": [
   "infra_12_2_succ_active",
+  "infra_12_3_ret_iso",
+  "infra_12_3_ret_transport",
   "infra_12_3_up_plus",
-  "infra_12_3_up_return",
   "infra_12_3_up_separate",
   "infra_12_3_up_tree",
   "infra_12_5_raw"
