@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T03:52:32Z",
+ "updated": "2026-12-15T03:53:12Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 18,
- "doneCount": 1782,
+ "sorryCount": 17,
+ "doneCount": 1783,
  "counts": {
-  "open": 10,
+  "open": 9,
   "blocked": 15,
   "provisional": 45,
-  "done": 1782,
+  "done": 1783,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 10,
+  "open": 9,
   "blocked": 15,
   "provisional": 31,
-  "done": 1591,
+  "done": 1592,
   "idk": 0
  },
  "legend": {
@@ -10780,7 +10780,7 @@
    "label": "Claim 11.10: root stage X",
    "section": 11,
    "file": "AEC/Section11/infra_11_10_tb_base.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "The root of a branch: X with identity arrows and no level passed (aec.tex 4494).",
    "path": "main",
@@ -10797,7 +10797,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -10821,7 +10820,6 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_11_10_tb_base",
     "infra_11_10_tb_limit",
     "infra_11_10_tb_succ"
    ],

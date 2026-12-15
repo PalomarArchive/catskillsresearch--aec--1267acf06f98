@@ -5532,3 +5532,8 @@ The identity: `SystemArrow.refl` (permitted by `isStructIso_refl` and `structura
 ### infra_11_10_tb_le_trans proved (Dec 14)
 
 Composite scheme arrow (`W.comp`) and geometric arrow (`compArrow`); faces agree through `onVertex_castCarrier` and `castCarrier_trans`, as in `infra_11_12_bd_succ`.
+
+
+### infra_11_10_tb_base proved (Dec 14)
+
+REPAIR OF STUB DECOMPOSITION: the stub now takes `hls0 : ls K ≤ D.lam0` (a hypothesis of `infra_11_10_tb_build`), only to see that vertices are nonempty (λ₀ ≥ LS(K) ≥ ℵ₀) for the unused marks of levels not yet passed. The root stage is X with identity arrows, empty complementary pieces and no level passed.
