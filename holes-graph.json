@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T15:51:58Z",
+ "updated": "2026-12-15T15:53:05Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 9,
- "doneCount": 1942,
+ "sorryCount": 8,
+ "doneCount": 1943,
  "counts": {
-  "open": 7,
+  "open": 6,
   "blocked": 2,
   "provisional": 34,
-  "done": 1942,
+  "done": 1943,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 7,
+  "open": 6,
   "blocked": 2,
   "provisional": 25,
-  "done": 1746,
+  "done": 1747,
   "idk": 0
  },
  "legend": {
@@ -45,7 +45,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_2_id_back",
+   "id": "infra_12_2_id_agree",
    "from": "open",
    "to": "done"
   }
@@ -53,7 +53,7 @@
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 1,
+   "T2": 0,
    "T3": 3,
    "T4": 3,
    "T5": 0
@@ -17325,7 +17325,6 @@
     "infra_12_2_id_query_out"
    ],
    "blockers": [
-    "infra_12_2_id_agree",
     "infra_12_2_id_bridge",
     "infra_12_2_id_levels",
     "infra_12_2_id_query_in",
@@ -17582,17 +17581,16 @@
    "file": "AEC/Section12/infra_12_2_id_agree.lean",
    "detail": "aec.tex 4782 \"Choose the test size at least the bound from Lemma 12.5, including the old tuple as fixed data. Any two such outputs agree on that bound, so the lemma identifies their full placed comparisons.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 12.2 (Exact geometric boundary lifting): (i5) two outputs with the placed comparison through a test size have the same natural diagram jointly with every boundary query of that size (they both have the joint K-diagram of the source tuple with the query)",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -77316,7 +77314,6 @@
  ],
  "frontier": [
   "infra_12_2_fw_realize",
-  "infra_12_2_id_agree",
   "infra_12_2_id_bridge",
   "infra_12_2_id_levels",
   "infra_12_2_id_query_in",

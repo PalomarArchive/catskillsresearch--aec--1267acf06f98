@@ -43,7 +43,21 @@ theorem infra_12_2_id_agree {K : AbstractElementaryClass.{u}} [CategoricalUnboun
     (hJ : SD.t (#(ζ ⊕ γ) ⊔ aleph0) ≤ Model.card (Tm.E.obj (d.Vertex Finset.univ))) :
     Tm.E.NatDiagAll SD (Sum.elim z₁ (fun i => SupportTerm.along incl₁ (rq i)))
       (Sum.elim z₂ (fun i => SupportTerm.along incl₂ (rq i))) := by
-  sorry
+  have hσinf : aleph0 ≤ #(ζ ⊕ γ) ⊔ aleph0 := le_sup_right
+  have hσ : #(ζ ⊕ γ) ≤ #(ζ ⊕ γ) ⊔ aleph0 := le_sup_left
+  have hJ₁ : SD.t (#(ζ ⊕ γ) ⊔ aleph0) ≤ Model.card (Tm.E.obj J₁) :=
+    hJ.trans (Cardinal.mk_le_of_injective (Tm.E.map incl₁).injective)
+  have hJ₂ : SD.t (#(ζ ⊕ γ) ⊔ aleph0) ≤ Model.card (Tm.E.obj J₂) :=
+    hJ.trans (Cardinal.mk_le_of_injective (Tm.E.map incl₂).injective)
+  have hM₁ := orderPresentation_obj_mem Tm.E J₁
+  have hM₂ := orderPresentation_obj_mem Tm.E J₂
+  have S1 := h₁ occ rq hrq hγ hlt _ hσ hσinf hX hJ₁
+  have S2 := h₂ occ rq hrq hγ hlt _ hσ hσinf hX hJ₂
+  have S12 := SD.trans hσ hM₁ (X.inK _) hM₂ hJ₁ hX hJ₂ _ _ _
+    (SD.symm hσ (X.inK _) hM₁ hX hJ₁ _ _ S1) S2
+  exact OrderPresentation.NatDiagAll.of_one hσinf
+    (sameNaturalDiagram_of_same_realize (E := Tm.E) (D := SD) hσinf incl₁ incl₂ _ _ hJ₁ hJ₂ hM₁ hM₂
+      S12)
 
 end
 end AEC
