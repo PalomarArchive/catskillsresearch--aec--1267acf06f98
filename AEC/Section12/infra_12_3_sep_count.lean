@@ -22,7 +22,8 @@ open FirstOrder Cardinal
 
 theorem infra_12_3_sep_count {μ : Cardinal.{u}} (sc : TreeScale μ) :
     #(sc.ε.ord.ToType → Bool) = (2 : Cardinal.{u}) ^ sc.ε := by
-  sorry
+  rw [Cardinal.mk_arrow, Cardinal.mk_toType, Cardinal.card_ord]
+  simp
 
 end
 end AEC
