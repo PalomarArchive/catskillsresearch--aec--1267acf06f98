@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T10:32:25Z",
+ "updated": "2026-12-15T10:42:04Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 9,
- "doneCount": 1868,
+ "sorryCount": 8,
+ "doneCount": 1869,
  "counts": {
-  "open": 6,
+  "open": 5,
   "blocked": 3,
   "provisional": 36,
-  "done": 1868,
+  "done": 1869,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 6,
+  "open": 5,
   "blocked": 3,
   "provisional": 27,
-  "done": 1672,
+  "done": 1673,
   "idk": 0
  },
  "legend": {
@@ -45,14 +45,9 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_10_3_swap_free_out",
+   "id": "infra_10_3_swap_symm",
    "from": "open",
    "to": "done"
-  },
-  {
-   "id": "infra_10_3_swap_realize",
-   "from": "blocked",
-   "to": "open"
   }
  ],
  "difficultyCounts": {
@@ -61,7 +56,7 @@
    "T2": 0,
    "T3": 0,
    "T4": 2,
-   "T5": 4
+   "T5": 3
   },
   "blocked": {
    "T1": 0,
@@ -6856,17 +6851,16 @@
    "file": "AEC/Section10/infra_10_3_swap_symm.lean",
    "detail": "aec.tex 2688 (Proposition 6.12) \"The joint type of $ (x, y) $ over $ A $, denoted $ p \\otimes q $, is independent of all choices. Binary products are symmetric, with the indicated permutation of coordinates. Finite products associate, are permutation invariant, and commute with coordinate projections.\"; 3963 \"These definitions do not depend on the section. ... Products are permutation invariant, so independence is a property of the underlying finite set.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Definition 10.3 (products of copies of p₀): bridge step (d): for tied products `(tp(v) ⊗ p) ⊗ p` of coded tuples at level λ₀, exchanging the last two coordinates keeps the Galois type over the coded copy of M₀ (Proposition 6.12 clauses 2–4 at level λ₀)",
    "sectionTitle": "Section 10",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -6917,8 +6911,7 @@
    ],
    "blockers": [
     "infra_10_3_swap_product",
-    "infra_10_3_swap_realize",
-    "infra_10_3_swap_symm"
+    "infra_10_3_swap_realize"
    ],
    "difficulty": {
     "features": {
@@ -74213,7 +74206,6 @@
  "frontier": [
   "infra_10_3_swap_free",
   "infra_10_3_swap_realize",
-  "infra_10_3_swap_symm",
   "infra_12_2_succ_active",
   "infra_12_3_active",
   "infra_12_5_raw"

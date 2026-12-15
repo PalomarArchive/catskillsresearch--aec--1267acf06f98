@@ -5894,3 +5894,4 @@ Open leaves (10 sorry: 6 open, 4 blocked), in paper order:
 * `infra_10_3_swap_product` (c), `infra_10_3_swap_realize` (e): blocked on (b) / (b').
 * `infra_12_2_succ_active`, `infra_12_3_active`, `infra_12_5_raw` (open), `infra_12_6_above`, `infra_14_3_step` (blocked): unchanged from the previous handoff; the Section 12 step machinery (steps of shape Q in G_L 4682, branch worlds with boundary maps 4700–4706 (14), reference chain, tiled presentations with a top-only tile 4770) is still to be written.
 * (b') `infra_10_3_swap_free_out` proved: p₀ coded over M₀ is nonalgebraic (RealizesStrong along fH with D.nonalgebraic), and Lemma 10.1 (`infra_10_1_remaining`) carries nonalgebraicity to the tied free lift. No paper statement changes.
+* (d) `infra_10_3_swap_symm` proved: Prop 6.12 symmetry of p ⊗ p (level form, σ = ℵ₀) plus associativity applied once for each coordinate map of p ⊗ p, joined by `SameGaloisType.trans_via`. No paper statement changes.
