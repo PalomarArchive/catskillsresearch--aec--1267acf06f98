@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-15T18:02:29Z\
-**`sorry` tokens in `AEC/`:** 13 · 10 open · 3 blocked · 0 idk · 1999 done + 17 provisional · 2029 nodes.
+**Updated:** 2026-12-15T18:03:16Z\
+**`sorry` tokens in `AEC/`:** 12 · 9 open · 3 blocked · 0 idk · 2000 done + 17 provisional · 2029 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -31,7 +31,6 @@ _None._
 | `infra_14_3_st_layer_bdry` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): Prescribe the boundary maps of these enlarged shapes by f_i on the entire old cube and by the given h_t on every enlarged proper face of the new cube | `AEC/Section14/infra_14_3_st_layer_bdry.lean` |  |  |
 | `infra_14_3_st_limit` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): At a nonzero limit i < δ, take componentwise unions, and put f_i = ⋃_{j<i} f_j | `AEC/Section14/infra_14_3_st_limit.lean` |  |  |
 | `infra_14_3_st_succ_cubes` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): Apply the extension part of Lemma 14.2 | `AEC/Section14/infra_14_3_st_succ_cubes.lean` |  |  |
-| `infra_14_3_st_upclosed` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): The set Q is upward closed | `AEC/Section14/infra_14_3_st_upclosed.lean` |  |  |
 
 ## Blocked (IDK)
 
@@ -520,19 +519,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
-| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
-| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
-| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
-| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
-| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
-| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
-| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
-| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
-
-### Section 7
-
-| Status | Node | Kind | Label | Blocked by |
-|---|---|---|---|---|
 | done | `PlacementRel.compact_designated_agreement` | goal | Designated agreement for compact placements |  |
 | done | `audit_7_12_vacuous` | audit | Audit: lemma_7_12 vacuous (empty chain) |  |
 | done | `fid_72_mixed_sentence` | fid | fid_72_mixed_sentence |  |
@@ -947,6 +933,19 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `proposition_7_8` | goal | Prop 7.8 |  |
 | done | `theorem_7_13` | goal | Thm 7.13 |  |
 | done | `theorem_7_9` | goal | Thm 7.9 |  |
+
+### Section 7
+
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
+| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
+| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
+| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
+| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
+| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
+| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
+| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
+| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
 
 ### Section 8
 
@@ -2329,9 +2328,9 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | open | `infra_14_3_st_layer_bdry` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): Prescribe the boundary maps of these enlarged shapes by f_i on the entire old cube and by the given h_t on every enlarged proper face of the new cube |  |
 | open | `infra_14_3_st_limit` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): At a nonzero limit i < δ, take componentwise unions, and put f_i = ⋃_{j<i} f_j |  |
 | done | `infra_14_3_st_restrict` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): whose proper-face maps are the restrictions of the given prescription |  |
-| blocked | `infra_14_3_st_succ` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): Suppose U_i± and f_i are given | `infra_14_3_st_ext_assign`, `infra_14_3_st_glue`, `infra_14_3_st_layer_bdry`, `infra_14_3_st_succ_cubes`, `infra_14_3_st_upclosed` |
+| blocked | `infra_14_3_st_succ` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): Suppose U_i± and f_i are given | `infra_14_3_st_ext_assign`, `infra_14_3_st_glue`, `infra_14_3_st_layer_bdry`, `infra_14_3_st_succ_cubes` |
 | open | `infra_14_3_st_succ_cubes` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): Apply the extension part of Lemma 14.2 |  |
-| open | `infra_14_3_st_upclosed` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): The set Q is upward closed |  |
+| done | `infra_14_3_st_upclosed` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): The set Q is upward closed |  |
 | provisional | `infra_14_3_step` | infra | Thm 14.3 cardinal step | `infra_14_3_st_chain`, `infra_14_3_st_final` |
 | provisional | `infra_14_4_assemble` | infra | corollary_14_4 assemble | `infra_14_4_remaining`, `theorem_14_3` |
 | done | `infra_14_4_basis` | infra | 14.4 a basis of the point geometry of a pointed model |  |

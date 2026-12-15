@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T18:02:29Z",
+ "updated": "2026-12-15T18:03:16Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 13,
- "doneCount": 1999,
+ "sorryCount": 12,
+ "doneCount": 2000,
  "counts": {
-  "open": 10,
+  "open": 9,
   "blocked": 3,
   "provisional": 17,
-  "done": 1999,
+  "done": 2000,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 10,
+  "open": 9,
   "blocked": 3,
   "provisional": 12,
-  "done": 1799,
+  "done": 1800,
   "idk": 0
  },
  "legend": {
@@ -46,7 +46,7 @@
  "statusChanges": [],
  "difficultyCounts": {
   "open": {
-   "T1": 1,
+   "T1": 0,
    "T2": 3,
    "T3": 4,
    "T4": 2,
@@ -22882,8 +22882,7 @@
     "infra_14_3_st_ext_assign",
     "infra_14_3_st_glue",
     "infra_14_3_st_layer_bdry",
-    "infra_14_3_st_succ_cubes",
-    "infra_14_3_st_upclosed"
+    "infra_14_3_st_succ_cubes"
    ],
    "column": 2,
    "difficulty": {
@@ -22944,17 +22943,16 @@
    "file": "AEC/Section14/infra_14_3_st_upclosed.lean",
    "detail": "The set Q is upward closed: if s ∈ Q and s ⊆ t ∈ L, then $ κ ≤ κ_{t} ≤ $ κ, so t ∈ Q.",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 14.3 (Exact lifting at every larger cardinal): The set Q is upward closed",
    "sectionTitle": "Section 14",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -79178,8 +79176,7 @@
   "infra_14_3_st_final",
   "infra_14_3_st_glue",
   "infra_14_3_st_layer_bdry",
-  "infra_14_3_st_succ_cubes",
-  "infra_14_3_st_upclosed"
+  "infra_14_3_st_succ_cubes"
  ],
  "columnCount": 3
 }

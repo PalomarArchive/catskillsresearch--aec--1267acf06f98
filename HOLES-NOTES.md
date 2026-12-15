@@ -6238,3 +6238,5 @@ Likely missing Lean infrastructure: adding an axis to a geometric system (two-la
 * Fixed two deprecation warnings in `infra_14_3_st_full` (dif_pos/dif_neg replaced by dite_eq_left_of_eq_true/dite_eq_right_of_eq_false); proof unchanged.
 
 * `infra_14_3_st_init_assign` proved (aec.tex 5262 "This gives systems with the same piece sizes and maximum below κ"): κ_s on retained labels, χ on growing ones; monotone since a retained label below a growing one has κ_s ≤ χ, and a growing label is never below a retained one. No departure.
+
+* `infra_14_3_st_upclosed` proved (aec.tex 5266 "if s ∈ Q and s ⊆ t ∈ L, then κ ≤ κ_t ≤ κ, so t ∈ Q"). Paper-order exception: committed before `infra_14_3_st_cubes` (5262) because it was written alongside the initial assignment. No departure.

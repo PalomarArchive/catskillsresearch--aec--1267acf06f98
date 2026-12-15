@@ -25,7 +25,8 @@ open FirstOrder Cardinal
 theorem infra_14_3_st_upclosed {n : ℕ} {L : Set (Finset (Fin n))} {γ κ : Cardinal.{u}}
     (A : CardinalAssignment n L γ) (hmax : ∀ s, s ∈ L → A.kappa s ≤ κ) :
     UpwardClosed L {s | s ∈ L ∧ A.kappa s = κ} := by
-  sorry
+  rintro s t ⟨hs, hsκ⟩ hst ht
+  exact ⟨ht, le_antisymm (hmax t ht) (hsκ ▸ A.mono s t hs ht hst)⟩
 
 end
 end AEC
