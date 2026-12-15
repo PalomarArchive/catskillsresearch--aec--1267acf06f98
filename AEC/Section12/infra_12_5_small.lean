@@ -41,7 +41,82 @@ theorem infra_12_5_small {K : AbstractElementaryClass.{u}} (E : OrderPresentatio
             Placement E.lab E.arity I ↥F.F.A).AgreeOnTerms E D
           { J := L, f := e, z := fun a => SupportTerm.along ιT (F.F.z' a) }
           {t | Designated 𝒜 κ t ∧ termSupport t ⊆ X} := by
-  sorry
+  classical
+  obtain ⟨b, hb⟩ := infra_12_5_witness E D 𝒜 F
+  refine ⟨b, ?_⟩
+  intro I L _ _ _ κ hκ e ιT hbase hcol hcomp hbad
+  -- restrict the joint order to the union of `T` and of the base
+  let L' : Set L := Set.range ιT ∪ Set.range e
+  let incl : ↥L' ↪o L := OrderEmbedding.subtype (· ∈ L')
+  let e' : I ↪o ↥L' :=
+    OrderEmbedding.ofMapLEIff (fun i => (⟨e i, Or.inr ⟨i, rfl⟩⟩ : ↥L')) fun a b => e.le_iff_le
+  let ιT' : ↥F.F.T ↪o ↥L' :=
+    OrderEmbedding.ofMapLEIff (fun t => (⟨ιT t, Or.inl ⟨t, rfl⟩⟩ : ↥L')) fun a b => ιT.le_iff_le
+  have hiff : ∀ (c : LowerSet ↥F.F.T) (col : Fin m) (i : I),
+      (e' i ∉ Set.range ιT' ∧ OrderAmalgam.cut ιT' (e' i) = c ∧ κ i = col) ↔
+        (e i ∉ Set.range ιT ∧ OrderAmalgam.cut ιT (e i) = c ∧ κ i = col) := by
+    intro c col i
+    have h1 : e' i ∈ Set.range ιT' ↔ e i ∈ Set.range ιT :=
+      ⟨fun ⟨t, ht⟩ => ⟨t, congrArg Subtype.val ht⟩, fun ⟨t, ht⟩ => ⟨t, Subtype.ext ht⟩⟩
+    have h2 : OrderAmalgam.cut ιT' (e' i) = OrderAmalgam.cut ιT (e i) := by
+      ext t
+      exact Iff.rfl
+    rw [h1, h2]
+  let W₀ : RLayout F (fun c => Classical.choose (hcomp c.1 c.2)) :=
+    { I := I
+      L := ↥L'
+      e := e'
+      ιT := ιT'
+      κ := κ
+      κ_mono := hκ
+      cover := by
+        rintro ⟨x, ⟨t, rfl⟩ | ⟨i, rfl⟩⟩
+        · exact Or.inl ⟨t, rfl⟩
+        · exact Or.inr ⟨i, rfl⟩
+      base_iff := by
+        intro t
+        rw [← hbase t]
+        constructor
+        · rintro ⟨i, hi⟩
+          exact ⟨i, congrArg Subtype.val hi⟩
+        · rintro ⟨i, hi⟩
+          exact ⟨i, Subtype.ext hi⟩
+      base_col := fun i t ht h => hcol i t ht (congrArg Subtype.val h)
+      comp := fun c col => by
+        obtain ⟨φ⟩ := Classical.choose_spec (hcomp c col)
+        exact ⟨({ toEquiv := Equiv.subtypeEquivRight (hiff c col), map_rel_iff' := Iff.rfl } :
+          {i : I // e' i ∉ Set.range ιT' ∧ OrderAmalgam.cut ιT' (e' i) = c ∧ κ i = col} ≃o
+            {i : I // e i ∉ Set.range ιT ∧ OrderAmalgam.cut ιT (e i) = c ∧ κ i = col}).trans φ⟩ }
+  have hW₀ : ¬ W₀.plc.AgreeOnTerms E D W₀.plc' {t | Designated 𝒜 W₀.κ t} := by
+    intro hag
+    exact hbad (hag.along incl incl (fun i => rfl) (fun i => rfl) (fun a => rfl) (fun a => rfl))
+  obtain ⟨v, hvw, W, hWbad, hWcard⟩ := hb _ ⟨W₀, hW₀⟩
+  obtain ⟨hI, hL, hcomm, hT, hκI⟩ := infra_12_5_embed W W₀ hvw
+  refine ⟨Set.range hI, mk_range_le.trans hWcard, fun hag => hWbad ?_⟩
+  refine Placement.AgreeOnTerms.of_base_change hI (hL.trans incl) (hL.trans incl) ?_ ?_ ?_ ?_
+    (Y₂ := {t | Designated 𝒜 κ t ∧ termSupport t ⊆ Set.range hI}) ?_ hag
+  · intro i
+    change incl (hL (W.e i)) = e (hI i)
+    rw [hcomm]
+    rfl
+  · intro i
+    change incl (hL (W.e i)) = e (hI i)
+    rw [hcomm]
+    rfl
+  · intro a
+    refine SupportTerm.ext_of_label_eq rfl fun k => ?_
+    change incl (hL (W.ιT ((F.F.z a).pos k))) = ιT ((F.F.z a).pos k)
+    rw [hT]
+    rfl
+  · intro a
+    refine SupportTerm.ext_of_label_eq rfl fun k => ?_
+    change incl (hL (W.ιT ((F.F.z' a).pos k))) = ιT ((F.F.z' a).pos k)
+    rw [hT]
+    rfl
+  · intro t ht
+    refine ⟨Designated.along hI (fun i => hκI i) ht, ?_⟩
+    rintro _ ⟨k, rfl⟩
+    exact ⟨t.pos k, rfl⟩
 
 end
 end AEC

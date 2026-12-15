@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T16:51:28Z",
+ "updated": "2026-12-15T16:53:07Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 7,
- "doneCount": 1959,
+ "sorryCount": 6,
+ "doneCount": 1960,
  "counts": {
   "open": 3,
-  "blocked": 4,
+  "blocked": 3,
   "provisional": 37,
-  "done": 1959,
+  "done": 1960,
   "idk": 0
  },
  "goalCounts": {
@@ -19,9 +19,9 @@
  },
  "subgoalCounts": {
   "open": 3,
-  "blocked": 4,
+  "blocked": 3,
   "provisional": 28,
-  "done": 1763,
+  "done": 1764,
   "idk": 0
  },
  "legend": {
@@ -45,12 +45,12 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_5_small",
+   "id": "infra_12_5_bound",
    "from": "blocked",
    "to": "open"
   },
   {
-   "id": "infra_12_5_witness",
+   "id": "infra_12_5_small",
    "from": "open",
    "to": "done"
   }
@@ -66,7 +66,7 @@
   "blocked": {
    "T1": 0,
    "T2": 0,
-   "T3": 2,
+   "T3": 1,
    "T4": 2,
    "T5": 0
   },
@@ -20380,7 +20380,7 @@
    "file": "AEC/Section12/infra_12_5_bound.lean",
    "detail": "aec.tex 4748 \"Bound this cardinal over the set of witnesses and then over the set of frozen records. ... Increase the bound to dominate the input cardinals and take monotone majorants in σ and τ. This defines the required g_A independently of the level. Taking the same supremum over a fixed set of bounded descriptors proves the last uniformity assertion.\"",
    "path": "main",
-   "status": "blocked",
+   "status": "open",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 12.5 (Testing on rationally tiled parameter orders): the uniform bound: supremum over frozen records of size at most ζ and over the descriptors (m, 𝒜), increased to dominate |E| and ℵ₀, monotone in ζ",
@@ -20398,9 +20398,7 @@
    "deps": [
     "infra_12_5_small"
    ],
-   "blockers": [
-    "infra_12_5_small"
-   ],
+   "blockers": [],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -20979,17 +20977,16 @@
    "file": "AEC/Section12/infra_12_5_small.lean",
    "detail": "aec.tex 4746 \"Coordinatewise domination between the two valid configurations gives the embedding just constructed, so the query witnessing inequality in the smaller configuration still witnesses inequality after that embedding.\"; 4748 \"An unequal comparison in any valid configuration therefore differs on a designated parameter query of at most that bounded cardinality, retaining c as fixed data.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 12.5 (Testing on rationally tiled parameter orders): for a fixed frozen record, an unequal comparison in any valid configuration differs on designated parameter terms supported on a set of positions of bounded cardinality",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -78114,8 +78111,7 @@
   }
  ],
  "frontier": [
-  "infra_12_5_cat",
-  "infra_12_5_small"
+  "infra_12_5_cat"
  ],
  "columnCount": 3
 }
