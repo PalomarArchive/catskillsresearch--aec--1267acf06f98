@@ -8959,10 +8959,10 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "Upper test present: split off k, failing lists (13), tree of branch worlds with boundary maps (14), leaf lifts, orbit count (aec.tex 4682-4720); split next.",
-  "score": 95,
-  "tier": "T5",
-  "tierName": "major"
+  "reason": "Assembly of the Lemma 12.3 upper-test tree argument from (a)-(h) and the tree recursion (aec.tex 4682-4720).",
+  "score": 50,
+  "tier": "T3",
+  "tierName": "medium"
  },
  "infra_10_3_swap_code": {
   "features": {
@@ -9035,5 +9035,113 @@
   "score": 60,
   "tier": "T4",
   "tierName": "hard"
+ },
+ "infra_12_3_up_scale": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "(a) Working scheme G_L on a from Prop 11.7 + Theorem 11.9, strong-limit levels, TreeScale via exists_treeScale_of_strongLimit (aec.tex 4692, 4696).",
+  "score": 60,
+  "tier": "T4",
+  "tierName": "hard"
+ },
+ "infra_12_3_up_failing": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "(b) Failing lists (13): reindex the failing occurrence list into f on X^- and an upper test; children Y^-, Y^+ through e with repiecing (aec.tex 4690).",
+  "score": 80,
+  "tier": "T5",
+  "tierName": "major"
+ },
+ "infra_12_3_up_return": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "(c) Return isomorphism X^- = C_eta taking f to f_eta (G_L homogeneity) and transport of both children (aec.tex 4708-4710).",
+  "score": 90,
+  "tier": "T5",
+  "tierName": "major"
+ },
+ "infra_12_3_up_plus": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "(d) Plus-child boundary extension by induction over s in a, restrictions to s+{k}, Theorem 12.2 on fewer axes (aec.tex 4714).",
+  "score": 90,
+  "tier": "T5",
+  "tierName": "major"
+ },
+ "infra_12_3_up_limit": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "(e) Unions of coherent chains of pointed uniform systems below mu (Lemma 11.5 chain property, aec.tex 4716).",
+  "score": 70,
+  "tier": "T4",
+  "tierName": "hard"
+ },
+ "infra_12_3_up_tree": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Transfinite recursion building BranchTree of height eps with the splitting property from (c), (d), (e) (aec.tex 4698-4716).",
+  "score": 90,
+  "tier": "T5",
+  "tierName": "major"
+ },
+ "infra_12_3_up_leaf": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "(f) Leaf isomorphism j_eta: one application of ExactBoundaryLiftingAt (aec.tex 4718).",
+  "score": 20,
+  "tier": "T1",
+  "tierName": "trivial"
+ },
+ "infra_12_3_up_separate": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "(g) 2^eps lists j_eta(f_eta) in different G_L orbits over A, |A| <= chi (aec.tex 4718-4720).",
+  "score": 85,
+  "tier": "T5",
+  "tierName": "major"
+ },
+ "infra_12_3_up_count": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "(h) orbitFamily_overflow + infra_11_10_orbit_bound (Lemma 6.1) (aec.tex 4720).",
+  "score": 15,
+  "tier": "T1",
+  "tierName": "trivial"
  }
 }

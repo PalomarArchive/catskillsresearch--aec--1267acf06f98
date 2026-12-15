@@ -345,6 +345,7 @@ public import AEC.Section12.PrescribedBoundaryIso
 public import AEC.Section12.StepOfShape
 public import AEC.Section12.SplitLastAxis
 public import AEC.Section12.BranchTree
+public import AEC.Section12.UpperTree
 public import AEC.Section12.TopOnlyTile
 public import AEC.Section12.JointDiagram
 public import AEC.Section12.Results

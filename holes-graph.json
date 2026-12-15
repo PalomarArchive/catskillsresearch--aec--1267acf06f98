@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-15T11:17:02Z",
+ "updated": "2026-12-15T11:31:22Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 5,
+ "sorryCount": 13,
  "doneCount": 1879,
  "counts": {
-  "open": 3,
+  "open": 11,
   "blocked": 2,
-  "provisional": 33,
+  "provisional": 34,
   "done": 1879,
   "idk": 0
  },
@@ -18,9 +18,9 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 3,
+  "open": 11,
   "blocked": 2,
-  "provisional": 24,
+  "provisional": 25,
   "done": 1683,
   "idk": 0
  },
@@ -43,14 +43,20 @@
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed.",
   "Open tasks require a manually reviewed startStep and satisfied hard predecessors; difficulty scores only help choose among open tasks."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_12_3_act_upper",
+   "from": "open",
+   "to": "provisional"
+  }
+ ],
  "difficultyCounts": {
   "open": {
-   "T1": 0,
+   "T1": 2,
    "T2": 0,
    "T3": 0,
-   "T4": 1,
-   "T5": 2
+   "T4": 3,
+   "T5": 6
   },
   "blocked": {
    "T1": 0,
@@ -17316,15 +17322,15 @@
    "label": "Lemma 12.3 (Joint boundary comparisons): upper test present: split off the last axis k (X⁻ → Y⁻, X⁺ → Y⁺, steps of shape Q in G_L on a), take failing lists (13) f from X⁻ and d⁻ from the proper upper vertices, build the binary tree of branch worlds and the reference chain with boundary maps (14), lift at the leaves by the induction hypothesis, and contradict the orbit bound of Lemma 6.1",
    "section": 12,
    "file": "AEC/Section12/infra_12_3_act_upper.lean",
-   "detail": "aec.tex 4682 \"Write the axis set as a ∪ \\{k\\}, with k last and \\textbar a\\textbar{} = n - 1. Splitting off k writes the two systems as $X^{-} \\longrightarrow Y^{-}, X^{+} \\longrightarrow Y^{+}$ in the scheme $ G_{L}$ on a.\"; 4690 \"If joint comparison fails, choose bounded lists f from $ X^{-}$ and $ d^{-}$ from the proper vertices of $ Y^{-}$ witnessing failure\"; 4698 \"We construct a binary tree of branch worlds\"; 4720 \"Consequently the $ 2^{ϵ}$ lists $ j_{η} (f_{η}) $ lie in different orbits over A. This contradicts the bound χ.\"",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 4682 \"Write the axis set as a ∪ \\{k\\}, with k last and \\textbar a\\textbar{} = n - 1. Splitting off k writes the two systems as $X^{-} \\longrightarrow Y^{-}, X^{+} \\longrightarrow Y^{+}$ in the scheme $ G_{L}$ on a.\"; 4690 \"If joint comparison fails, choose bounded lists f from $ X^{-}$ and $ d^{-}$ from the proper vertices of $ Y^{-}$ witnessing failure\"; 4698 \"We construct a binary tree of branch worlds\"; 4720 \"Consequently the $ 2^{ϵ}$ lists $ j_{η} (f_{η}) $ lie in different orbits over A. This contradicts the bound χ.\"",
    "path": "main",
-   "status": "open",
+   "status": "provisional",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 12.3 (Joint boundary comparisons): upper test present: split off the last axis k (X⁻ → Y⁻, X⁺ → Y⁺, steps of shape Q in G_L on a), take failing lists (13) f from X⁻ and d⁻ from the proper upper vertices, build the binary tree of branch worlds and the reference chain with boundary maps (14), lift at the leaves by the induction hypothesis, and contradict the orbit bound of Lemma 6.1",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
@@ -17333,8 +17339,28 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "deps": [],
-   "blockers": [],
+   "deps": [
+    "infra_12_3_up_count",
+    "infra_12_3_up_failing",
+    "infra_12_3_up_leaf",
+    "infra_12_3_up_limit",
+    "infra_12_3_up_plus",
+    "infra_12_3_up_return",
+    "infra_12_3_up_scale",
+    "infra_12_3_up_separate",
+    "infra_12_3_up_tree"
+   ],
+   "blockers": [
+    "infra_12_3_up_count",
+    "infra_12_3_up_failing",
+    "infra_12_3_up_leaf",
+    "infra_12_3_up_limit",
+    "infra_12_3_up_plus",
+    "infra_12_3_up_return",
+    "infra_12_3_up_scale",
+    "infra_12_3_up_separate",
+    "infra_12_3_up_tree"
+   ],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -17556,6 +17582,348 @@
     "Quot.sound"
    ],
    "idk": false
+  },
+  {
+   "id": "infra_12_3_up_count",
+   "label": "Lemma 12.3 (Joint boundary comparisons): (h) the count: 2^ϵ lists of length at most σ in pairwise different orbits over at most χ parameters contradict the bound χ of Lemma 6.1",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_3_up_count.lean",
+   "detail": "aec.tex 4696 \"so that Lemma 6.1 gives at most χ orbits of σ-lists over χ parameters\"; 4720 \"Consequently the 2^ϵ lists j_η (f_η) lie in different orbits over A. This contradicts the bound χ.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 12.3 (Joint boundary comparisons): (h) the count: 2^ϵ lists of length at most σ in pairwise different orbits over at most χ parameters contradict the bound χ of Lemma 6.1",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "(h) orbitFamily_overflow + infra_11_10_orbit_bound (Lemma 6.1) (aec.tex 4720).",
+    "score": 15,
+    "tier": "T1",
+    "tierName": "trivial"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_12_3_up_failing",
+   "label": "Lemma 12.3 (Joint boundary comparisons): (b) failing lists (13): from a failure of joint comparison with an upper occurrence, the lower layer X⁻ (pointed, uniform), a bounded list f of its top, an upper test d⁻ in the proper upper vertices with d⁺ = h(d⁻), and the two children Y⁻, Y⁺ over X⁻ (the plus one through e) whose comparisons (13) differ",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_3_up_failing.lean",
+   "detail": "aec.tex 4690 \"If joint comparison fails, choose bounded lists f from X⁻ and d⁻ from the proper vertices of Y⁻ witnessing failure, and put d⁺ = h(d⁻). All occurrences from the lower layer may be included in f; all the remaining occurrences lie in these upper proper vertices. The comparisons of (f, d⁻) in Y⁻ and (e(f), d⁺) in Y⁺ (13) differ.\"; 4694 \"Choose an infinite cardinal σ < µ bounding the lengths of the lists.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 12.3 (Joint boundary comparisons): (b) failing lists (13): from a failure of joint comparison with an upper occurrence, the lower layer X⁻ (pointed, uniform), a bounded list f of its top, an upper test d⁻ in the proper upper vertices with d⁺ = h(d⁻), and the two children Y⁻, Y⁺ over X⁻ (the plus one through e) whose comparisons (13) differ",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "(b) Failing lists (13): reindex the failing occurrence list into f on X^- and an upper test; children Y^-, Y^+ through e with repiecing (aec.tex 4690).",
+    "score": 80,
+    "tier": "T5",
+    "tierName": "major"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_12_3_up_leaf",
+   "label": "Lemma 12.3 (Joint boundary comparisons): (f) leaf isomorphisms: the induction hypothesis on the (n - 1)-axis worlds C_η and R_ϵ with the boundary prescription b_η gives a full isomorphism j_η : C_η ≃ R_ϵ",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_3_up_leaf.lean",
+   "detail": "aec.tex 4718 \"At a leaf, apply the induction hypothesis once more, this time to the (n - 1)-axis worlds C_η and R_ϵ, with the boundary prescription b_η. Obtain a full isomorphism j_η: C_η ≃ R_ϵ.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 12.3 (Joint boundary comparisons): (f) leaf isomorphisms: the induction hypothesis on the (n - 1)-axis worlds C_η and R_ϵ with the boundary prescription b_η gives a full isomorphism j_η : C_η ≃ R_ϵ",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "(f) Leaf isomorphism j_eta: one application of ExactBoundaryLiftingAt (aec.tex 4718).",
+    "score": 20,
+    "tier": "T1",
+    "tierName": "trivial"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_12_3_up_limit",
+   "label": "Lemma 12.3 (Joint boundary comparisons): (e) limit stage: a coherent chain of fewer than µ pointed systems uniform at µ in G_L on a has a pointed union uniform at µ (chain property of the working scheme, Lemma 11.5)",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_3_up_limit.lean",
+   "detail": "aec.tex 4716 \"At a limit i ≤ ϵ, take unions along each branch and in the reference chain. The lower-dimensional working scheme has the chain and common-upper-bound properties, and these unions have size µ. The coherent boundary maps have unions which are onto the reference boundary: each previous reference vertex was already the image of the corresponding branch vertex.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 12.3 (Joint boundary comparisons): (e) limit stage: a coherent chain of fewer than µ pointed systems uniform at µ in G_L on a has a pointed union uniform at µ (chain property of the working scheme, Lemma 11.5)",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "(e) Unions of coherent chains of pointed uniform systems below mu (Lemma 11.5 chain property, aec.tex 4716).",
+    "score": 70,
+    "tier": "T4",
+    "tierName": "hard"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_12_3_up_plus",
+   "label": "Lemma 12.3 (Joint boundary comparisons): (d) plus-child boundary extension: processing s ⊊ a by increasing cardinality, the induction hypothesis on the restriction to s ∪ {k} of the plus step and of the reference step lifts the boundary prescription onto the upper vertex; composing with the identification gives the minus boundary map; both extend b_η and the two test copies have equal reference images",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_3_up_plus.lean",
+   "detail": "aec.tex 4714 \"It remains to extend (14) to the children; merely choosing arbitrary isomorphisms of the new worlds would not suffice. First do this for the plus child. Process all proper subsets s ⊊ a in increasing cardinality. Consider the restriction of the plus step to the axes s ∪ {k} and the corresponding restriction of R_i → R_{i+1}. ... The restriction has at most n - 1 axes, so the induction hypothesis lifts this boundary prescription onto its upper vertex. ... Compose it with the given minus-to-plus boundary identification to obtain the minus boundary map. Both extend b_η, and the two copies of the test have equal reference images.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 12.3 (Joint boundary comparisons): (d) plus-child boundary extension: processing s ⊊ a by increasing cardinality, the induction hypothesis on the restriction to s ∪ {k} of the plus step and of the reference step lifts the boundary prescription onto the upper vertex; composing with the identification gives the minus boundary map; both extend b_η and the two test copies have equal reference images",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "(d) Plus-child boundary extension by induction over s in a, restrictions to s+{k}, Theorem 12.2 on fewer axes (aec.tex 4714).",
+    "score": 90,
+    "tier": "T5",
+    "tierName": "major"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_12_3_up_return",
+   "label": "Lemma 12.3 (Joint boundary comparisons): (c) successor stage: over a branch world C receiving an arrow from X⁻ (taking f to f_η), a return isomorphism X⁻ ≃ C taking f to f_η, and the minus and plus extensions transported along it: children of C with opposite comparisons to f_η and the given identification of their proper upper vertices",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_3_up_return.lean",
+   "detail": "aec.tex 4708 \"For each η ∈ i2, an isomorphism X⁻ ≃ C_η can be chosen to take f to f_η. Indeed arrows along the branch preserve its bounded diagram, and equality of bounded diagrams in the working scheme is implemented by an isomorphism. Transport the minus and plus extensions along this return isomorphism, using e on the plus base. They give children C_{η⌢0} and C_{η⌢1} over C_η, with opposite comparisons to f_η and with the given identification between their proper upper vertices.\"; 4706 \"Choose a reference step R_i → R_{i+1} of shape Q. Such a step exists: categoricity of G_L identifies R_i with X⁻, and we transport the given extension X⁻ → Y⁻ along that identification.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 12.3 (Joint boundary comparisons): (c) successor stage: over a branch world C receiving an arrow from X⁻ (taking f to f_η), a return isomorphism X⁻ ≃ C taking f to f_η, and the minus and plus extensions transported along it: children of C with opposite comparisons to f_η and the given identification of their proper upper vertices",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "(c) Return isomorphism X^- = C_eta taking f to f_eta (G_L homogeneity) and transport of both children (aec.tex 4708-4710).",
+    "score": 90,
+    "tier": "T5",
+    "tierName": "major"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_12_3_up_scale",
+   "label": "Lemma 12.3 (Joint boundary comparisons): (a) levels and scale: the working scheme G_L on a (categoricity by Theorem 11.9, working package by Proposition 11.7) with its presentation, at strong-limit levels; for every infinite σ < µ a scale χ < µ with χ^σ = χ above the template labels, and ϵ least with 2^ϵ > χ, 2^ϵ < µ",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_3_up_scale.lean",
+   "detail": "aec.tex 4692 \"Its categoricity is supplied by Theorem 11.9; after refining the levels, Proposition 11.7 supplies its working package.\"; 4696 \"Choose an infinite cardinal σ < µ bounding the lengths of the lists. Enlarge a cardinal χ < µ so that χ^σ = χ, it bounds the relevant labels and parameter-orbit constants, so that Lemma 6.1 gives at most χ orbits of σ-lists over χ parameters. Choose µ closed far enough that all the following tree costs are below it. Let ϵ be the least infinite cardinal with 2^ϵ > χ.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 12.3 (Joint boundary comparisons): (a) levels and scale: the working scheme G_L on a (categoricity by Theorem 11.9, working package by Proposition 11.7) with its presentation, at strong-limit levels; for every infinite σ < µ a scale χ < µ with χ^σ = χ above the template labels, and ϵ least with 2^ϵ > χ, 2^ϵ < µ",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "(a) Working scheme G_L on a from Prop 11.7 + Theorem 11.9, strong-limit levels, TreeScale via exists_treeScale_of_strongLimit (aec.tex 4692, 4696).",
+    "score": 60,
+    "tier": "T4",
+    "tierName": "hard"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_12_3_up_separate",
+   "label": "Lemma 12.3 (Joint boundary comparisons): (g) separation: with A the reference images of the splitting tests (at most χ), the 2^ϵ lists j_η(f_η), read in an object of G_L presenting R_ϵ, lie in pairwise different orbits over A",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_3_up_separate.lean",
+   "detail": "aec.tex 4718 \"Let A be the list of all reference images of the splitting tests. Its length is at most χ, since there were at most χ splitting nodes and each test had length at most σ.\"; 4720 \"For two different leaves, use their first splitting node. The associated test has the same image in A on both branches, whereas its comparison with the images of f is opposite. Arrow preservation of diagrams carries this distinction to the leaves, and j_η preserves it in R_ϵ. Consequently the 2^ϵ lists j_η (f_η) lie in different orbits over A.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 12.3 (Joint boundary comparisons): (g) separation: with A the reference images of the splitting tests (at most χ), the 2^ϵ lists j_η(f_η), read in an object of G_L presenting R_ϵ, lie in pairwise different orbits over A",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "(g) 2^eps lists j_eta(f_eta) in different G_L orbits over A, |A| <= chi (aec.tex 4718-4720).",
+    "score": 85,
+    "tier": "T5",
+    "tierName": "major"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_12_3_up_tree",
+   "label": "Lemma 12.3 (Joint boundary comparisons): the tree of branch worlds and the reference chain of height ϵ < µ⁺ with invariant (14) and opposite comparisons at every splitting node, by transfinite recursion: the root X⁻, successor stages from the return transport and the plus-child boundary extension, limit stages from unions",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_3_up_tree.lean",
+   "detail": "aec.tex 4698 \"We construct a binary tree of branch worlds C_η in G_L, for η ∈ ≤ϵ2, and a single increasing reference chain (R_i: i ≤ ϵ) in that scheme.\"; 4706 \"Start with C_∅ = R_0 = X⁻ and the identity boundary map. Suppose the objects at level i have been constructed.\"; 4716 \"Thus the invariant persists. No assertion that a limit inclusion is itself a step of shape Q is needed. At its next successor stage a fresh step of that shape is available over the union by categoricity.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 12.3 (Joint boundary comparisons): the tree of branch worlds and the reference chain of height ϵ < µ⁺ with invariant (14) and opposite comparisons at every splitting node, by transfinite recursion: the root X⁻, successor stages from the return transport and the plus-child boundary extension, limit stages from unions",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Transfinite recursion building BranchTree of height eps with the splitting property from (c), (d), (e) (aec.tex 4698-4716).",
+    "score": 90,
+    "tier": "T5",
+    "tierName": "major"
+   },
+   "column": 1
   },
   {
    "id": "infra_12_3_vertex_card",
@@ -74165,6 +74533,51 @@
    "kind": "hard"
   },
   {
+   "from": "infra_12_3_up_count",
+   "to": "infra_12_3_act_upper",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_3_up_failing",
+   "to": "infra_12_3_act_upper",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_3_up_leaf",
+   "to": "infra_12_3_act_upper",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_3_up_limit",
+   "to": "infra_12_3_act_upper",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_3_up_plus",
+   "to": "infra_12_3_act_upper",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_3_up_return",
+   "to": "infra_12_3_act_upper",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_3_up_scale",
+   "to": "infra_12_3_act_upper",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_3_up_separate",
+   "to": "infra_12_3_act_upper",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_3_up_tree",
+   "to": "infra_12_3_act_upper",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -74356,7 +74769,15 @@
  ],
  "frontier": [
   "infra_12_2_succ_active",
-  "infra_12_3_act_upper",
+  "infra_12_3_up_count",
+  "infra_12_3_up_failing",
+  "infra_12_3_up_leaf",
+  "infra_12_3_up_limit",
+  "infra_12_3_up_plus",
+  "infra_12_3_up_return",
+  "infra_12_3_up_scale",
+  "infra_12_3_up_separate",
+  "infra_12_3_up_tree",
   "infra_12_5_raw"
  ],
  "columnCount": 2

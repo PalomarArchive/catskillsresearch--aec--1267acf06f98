@@ -1,0 +1,36 @@
+module
+
+public import AEC.Section12.UpperTree
+
+/-!
+- result: Lemma 12.3 (Joint boundary comparisons)
+- source: aec.tex:4698
+- step: the tree of branch worlds and the reference chain of height ϵ < µ⁺ with invariant (14) and opposite comparisons at every splitting node, by transfinite recursion: the root X⁻, successor stages from the return transport and the plus-child boundary extension, limit stages from unions.
+- excerpt: aec.tex 4698 "We construct a binary tree of branch worlds C_η in G_L, for η ∈ ≤ϵ2, and a single increasing reference chain (R_i: i ≤ ϵ) in that scheme."; 4706 "Start with C_∅ = R_0 = X⁻ and the identity boundary map. Suppose the objects at level i have been constructed."; 4716 "Thus the invariant persists. No assertion that a limit inclusion is itself a step of shape Q is needed. At its next successor stage a fresh step of that shape is available over the union by categoricity."
+- note: REPAIR OF STUB DECOMPOSITION (Dec 15): piece of `infra_12_3_act_upper` (split (a)–(h) of its file note). This is the recursion that combines stages (c) `infra_12_3_up_return`, (d) `infra_12_3_up_plus` and (e) `infra_12_3_up_limit`; they enter as hypotheses so that each stage is its own node.
+-/
+@[expose] public section
+
+namespace AEC
+section
+
+universe u
+
+set_option linter.unusedVariables false
+
+open FirstOrder Cardinal
+
+theorem infra_12_3_up_tree (K : AbstractElementaryClass.{u}) (D : MinimalData K)
+    (SD : StableDiagram K) {m : ℕ} {L Q : Set (Finset (Fin m))} {μ : Cardinal.{u}}
+    {α β : Type u} {X : GeometricSystem K m L} (PX : X.IsPointed D) (hX : X.UniformAt μ)
+    (f : α → (X.vertex Finset.univ).carrier) (ch0 : BranchChildren D SD Q μ β PX f)
+    (hret : ReturnTransport D SD Q μ PX f ch0)
+    (hplus : ∀ {C : GeometricSystem K m L} {PC : C.IsPointed D}
+      {f' : α → (C.vertex Finset.univ).carrier} (ch : BranchChildren D SD Q μ β PC f'),
+      PlusBoundaryExt ch)
+    (hlim : ChainUnionAt D m L μ) (ϵ : Ordinal.{u}) (hϵ : ϵ.card < μ) :
+    ∃ Tr : BranchTree K D L Q μ ϵ β X f, Tr.Splits SD := by
+  sorry
+
+end
+end AEC
