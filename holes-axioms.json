@@ -2453,7 +2453,6 @@
   ],
   "infra_12_5_freeze_card": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -8433,7 +8432,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T16:38:42Z",
+ "generated": "2026-12-15T16:40:33Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",

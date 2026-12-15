@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T16:38:43Z",
+ "updated": "2026-12-15T16:40:34Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 14,
- "doneCount": 1952,
+ "sorryCount": 13,
+ "doneCount": 1953,
  "counts": {
-  "open": 7,
+  "open": 6,
   "blocked": 7,
   "provisional": 37,
-  "done": 1952,
+  "done": 1953,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 7,
+  "open": 6,
   "blocked": 7,
   "provisional": 28,
-  "done": 1756,
+  "done": 1757,
   "idk": 0
  },
  "legend": {
@@ -45,7 +45,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_5_frozen_iff",
+   "id": "infra_12_5_freeze_card",
    "from": "open",
    "to": "done"
   }
@@ -53,7 +53,7 @@
  "difficultyCounts": {
   "open": {
    "T1": 1,
-   "T2": 4,
+   "T2": 3,
    "T3": 2,
    "T4": 0,
    "T5": 0
@@ -20642,17 +20642,16 @@
    "file": "AEC/Section12/infra_12_5_freeze_card.lean",
    "detail": "aec.tex 4740 \"Freeze the entire initial order J₀, every rational position of every exceptional fiber, and all positions of T. The resulting ordered set F has cardinality at most ζ, since every fiber is countable.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 12.5 (Testing on rationally tiled parameter orders): the frozen set F (S, all of J₀, every rational position of every exceptional fibre) has cardinality at most max(|S|, |J₀|, ℵ₀)",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -20875,7 +20874,6 @@
    ],
    "blockers": [
     "infra_12_5_freeze",
-    "infra_12_5_freeze_card",
     "infra_12_5_slot"
    ],
    "difficulty": {
