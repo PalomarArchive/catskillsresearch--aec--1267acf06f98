@@ -37,7 +37,17 @@ theorem infra_12_5_reduce {lab : Type u} {arity : lab → ℕ} {J₀ L : Type u}
           TiledTesting.tileCol x = col} ≃o (o.ToType ×ₗ ULift.{u} ℚ))) ∧
       (∀ a, SupportTerm.along ιT (F.F.z (ε a)) = z a) ∧
       ∀ a, SupportTerm.along ιT (F.F.z' (ε a)) = z' a := by
-  sorry
+  classical
+  let S : Set L := tupleSupport z ∪ tupleSupport z'
+  have hS : #S ≤ ζ := (mk_union_le _ _).trans (add_le_of_le hζ
+    ((mk_tupleSupport_le hα z).trans (max_le hζ le_rfl))
+    ((mk_tupleSupport_le hα z').trans (max_le hζ le_rfl)))
+  have hX : #(TiledTesting.frozenSet e S) ≤ ζ :=
+    (infra_12_5_freeze_card e S).trans (max_le (max_le hS hJ₀) hζ)
+  obtain ⟨F, ιT, ε, hrange, hbase, hcol, hz, hz'⟩ :=
+    infra_12_5_freeze hζ hα e TiledTesting.tileCol z z' (TiledTesting.frozenSet e S)
+      (fun x hx => Or.inl hx) hX
+  exact ⟨F, ιT, ε, hbase, hcol, fun c col => infra_12_5_slot e S ιT hrange c col, hz, hz'⟩
 
 end
 end AEC

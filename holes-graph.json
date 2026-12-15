@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T16:47:01Z",
+ "updated": "2026-12-15T16:48:25Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 10,
- "doneCount": 1956,
+ "sorryCount": 9,
+ "doneCount": 1957,
  "counts": {
-  "open": 5,
+  "open": 4,
   "blocked": 5,
   "provisional": 37,
-  "done": 1956,
+  "done": 1957,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 5,
+  "open": 4,
   "blocked": 5,
   "provisional": 28,
-  "done": 1760,
+  "done": 1761,
   "idk": 0
  },
  "legend": {
@@ -46,11 +46,6 @@
  "statusChanges": [
   {
    "id": "infra_12_5_reduce",
-   "from": "blocked",
-   "to": "open"
-  },
-  {
-   "id": "infra_12_5_slot",
    "from": "open",
    "to": "done"
   }
@@ -59,7 +54,7 @@
   "open": {
    "T1": 1,
    "T2": 2,
-   "T3": 2,
+   "T3": 1,
    "T4": 0,
    "T5": 0
   },
@@ -20815,8 +20810,7 @@
     "infra_12_5_bound",
     "infra_12_5_cat",
     "infra_12_5_query_in",
-    "infra_12_5_query_out",
-    "infra_12_5_reduce"
+    "infra_12_5_query_out"
    ],
    "declKind": "theorem",
    "deps": [
@@ -20856,17 +20850,16 @@
    "file": "AEC/Section12/infra_12_5_reduce.lean",
    "detail": "aec.tex 4734 \"Let T be the union of the supporting positions of the two candidates and the chosen old supports of c. Put ζ = max σ, τ, |J₀|, |E|, ℵ₀.\"; 4744 \"The vector and frozen record determine the parameter order and both candidate support patterns up to the specified order identifications.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 12.5 (Testing on rationally tiled parameter orders): reduction of two candidates over the tiled order to a frozen record of size ζ and a valid configuration of the tiled form (base positions, colours, slots v × ℚ)",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
