@@ -5882,3 +5882,14 @@ REPAIR OF STUB DECOMPOSITION: `infra_10_3_swap_tail` is now a proved assembly (m
 * (e) `infra_10_3_swap_realize`: a coded tuple with the Galois type of a tied product `t ⊗ p₀` (last coordinate on the p₀ factor) is a Definition 10.3 configuration.
 Assembly: (c) twice gives `(tp(l) ⊗ p₀) ⊗ p₀` for (l, y, z); (d) exchanges y, z; (e) reads (l, z, y) back. For l = [] the first witness is the copy of M₀ itself (nonalgebraicity with `RealizesStrong`). No paper statement changes.
 * (a) `infra_10_3_swap_code` proved: the transported map eN ∘ g ∘ eM⁻¹ (transport_strong, strong_trans).
+
+### Handoff (Dec 15, after d67ba33e)
+
+Done this session (from a1f5f629): `infra_10_3_swap_tail` split into the bridge (a)–(e) with the assembly proved (ea716488, board regen 567b1587); (a) `infra_10_3_swap_code` proved (d67ba33e).
+
+Open leaves (10 sorry: 6 open, 4 blocked), in paper order:
+* `infra_10_3_swap_free_out` (b'), open. Plan: suppose the free lift's value is `qB.incl x`; take an approximation sequence of p₀ (`SingleModelData.exists_approximationSequence`, AEC/Section6/UniformApproximations.lean:3141; level facts: `lamClosed_rec0`, `lamClosed_wide_lt`), a move `Z0` of the one-point query `[x]` into the coded M₀ (moves are built as in AEC/Section9/infra_9_3_zero.lean:459 / AEC/Section8/TiedAlong.lean:95), and read off `DiagramEq (typeJoint Z0) (infra_612_anchored …)`: the right list has two equal entries, so p₀'s point equals a point of M₀ (needs equality preservation of `D.same`), contradicting `D.nonalgebraic` with `RealizesStrong`.
+* `infra_10_3_swap_free` (b), open: existence of the tied free lift of p₀ to the coded A (Theorem 6.10 / `infra_613s_local` chain), it restricts to p₀ and is outside A (b'), so it realizes p₀ (`RealizesStrong` through the Galois amalgam over M₀) and `unique_ext` identifies it with the given point; then transfer `IsTiedFreeMixed` along the same Galois type.
+* `infra_10_3_swap_symm` (d), open: level forms `infra_612_tied_symm_copies` (ProductTied.lean:893) and `infra_612_tied_assoc_copies` (:1483) with σ = ℵ₀, `hrec := lamClosed_rec0 K D hD0`, `Order.succ ℵ₀ ≤ λ₀` from `hD0.1`. Route: take `pp = p ⊗ p` (existence clause), use symmetry to make `pp` a product also with the swapped coordinate map, apply associativity twice (once per coordinate map) to get `t2 ~ t2 ∘ swap`, then reindex to `t_vzy` (same host and inclusion, values composed with the swap).
+* `infra_10_3_swap_product` (c), `infra_10_3_swap_realize` (e): blocked on (b) / (b').
+* `infra_12_2_succ_active`, `infra_12_3_active`, `infra_12_5_raw` (open), `infra_12_6_above`, `infra_14_3_step` (blocked): unchanged from the previous handoff; the Section 12 step machinery (steps of shape Q in G_L 4682, branch worlds with boundary maps 4700–4706 (14), reference chain, tiled presentations with a top-only tile 4770) is still to be written.
