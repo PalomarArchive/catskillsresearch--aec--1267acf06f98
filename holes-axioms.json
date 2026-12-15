@@ -2044,7 +2044,6 @@
   ],
   "infra_12_2_fw_strip": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -8283,7 +8282,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T15:03:15Z",
+ "generated": "2026-12-15T15:07:03Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",

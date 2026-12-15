@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T15:03:15Z",
+ "updated": "2026-12-15T15:07:03Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 7,
- "doneCount": 1935,
+ "sorryCount": 6,
+ "doneCount": 1936,
  "counts": {
-  "open": 5,
+  "open": 4,
   "blocked": 2,
   "provisional": 33,
-  "done": 1935,
+  "done": 1936,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 5,
+  "open": 4,
   "blocked": 2,
   "provisional": 24,
-  "done": 1739,
+  "done": 1740,
   "idk": 0
  },
  "legend": {
@@ -45,7 +45,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_2_fw_local",
+   "id": "infra_12_2_fw_strip",
    "from": "open",
    "to": "done"
   }
@@ -54,7 +54,7 @@
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 1,
+   "T3": 0,
    "T4": 3,
    "T5": 1
   },
@@ -17084,8 +17084,7 @@
    "blockers": [
     "infra_12_2_fw_ident",
     "infra_12_2_fw_pad",
-    "infra_12_2_fw_realize",
-    "infra_12_2_fw_strip"
+    "infra_12_2_fw_realize"
    ],
    "difficulty": {
     "features": {
@@ -17530,17 +17529,16 @@
    "file": "AEC/Section12/infra_12_2_fw_strip.lean",
    "detail": "aec.tex 4770 \"its µ consecutive intervals of order type µ give pairwise disjoint convex substrips of cardinality µ\"; 4784 \"All boundary supports avoid the top-only tile, and the old matched tuple has boundedly many supporting positions. Some convex substrip of cardinality µ in that tile avoids those positions as well.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 12.2 (Exact geometric boundary lifting): (f3) unoccupied strip: in the top-only tile (order type µ·µ times ℚ) some convex substrip of cardinality µ avoids any given set of fewer than µ positions",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -76865,7 +76863,6 @@
   "infra_12_2_fw_ident",
   "infra_12_2_fw_pad",
   "infra_12_2_fw_realize",
-  "infra_12_2_fw_strip",
   "infra_12_5_raw"
  ],
  "columnCount": 2
