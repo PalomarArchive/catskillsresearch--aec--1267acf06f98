@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T05:43:05Z",
+ "updated": "2026-12-15T05:46:09Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 12,
- "doneCount": 1812,
+ "sorryCount": 11,
+ "doneCount": 1813,
  "counts": {
-  "open": 7,
+  "open": 6,
   "blocked": 10,
   "provisional": 41,
-  "done": 1812,
+  "done": 1813,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 7,
+  "open": 6,
   "blocked": 10,
   "provisional": 28,
-  "done": 1620,
+  "done": 1621,
   "idk": 0
  },
  "legend": {
@@ -45,7 +45,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_11_fl_iso_closure",
+   "id": "infra_11_11_fl_some_of_indep",
    "from": "open",
    "to": "done"
   }
@@ -54,7 +54,7 @@
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 1,
+   "T3": 0,
    "T4": 3,
    "T5": 3
   },
@@ -11933,7 +11933,7 @@
    "label": "Claim 11.11: single-label independence gives freshness for some extension of the pieces (Lemma 11.4)",
    "section": 11,
    "file": "AEC/Section11/infra_11_11_fl_some_of_indep.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4608 Definition 11.8; Lemma 11.4 relative bases.",
    "path": "main",
@@ -11950,7 +11950,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -11985,8 +11984,7 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_11_11_fl_indep",
-    "infra_11_11_fl_some_of_indep"
+    "infra_11_11_fl_indep"
    ],
    "declKind": "theorem",
    "deps": [

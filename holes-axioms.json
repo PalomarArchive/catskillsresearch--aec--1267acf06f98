@@ -1274,7 +1274,6 @@
   ],
   "infra_11_11_fl_some_of_indep": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7677,7 +7676,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T05:43:05Z",
+ "generated": "2026-12-15T05:46:09Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",
