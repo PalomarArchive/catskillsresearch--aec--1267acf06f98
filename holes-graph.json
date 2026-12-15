@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T07:30:02Z",
+ "updated": "2026-12-15T07:32:21Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 15,
- "doneCount": 1856,
+ "sorryCount": 14,
+ "doneCount": 1857,
  "counts": {
-  "open": 9,
+  "open": 8,
   "blocked": 6,
   "provisional": 32,
-  "done": 1856,
+  "done": 1857,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 9,
+  "open": 8,
   "blocked": 6,
   "provisional": 22,
-  "done": 1661,
+  "done": 1662,
   "idk": 0
  },
  "legend": {
@@ -45,7 +45,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_9_sc_scheme",
+   "id": "infra_11_9_sc_transport",
    "from": "open",
    "to": "done"
   }
@@ -55,7 +55,7 @@
    "T1": 0,
    "T2": 1,
    "T3": 2,
-   "T4": 4,
+   "T4": 3,
    "T5": 2
   },
   "blocked": {
@@ -15982,17 +15982,16 @@
    "file": "AEC/Section11/infra_11_9_sc_transport.lean",
    "detail": "aec.tex 4492 \"We finish the second assertion of the theorem. Identify the two bases with X, and keep the prescribed bijections of all complementary pieces.\"; 4332 \"The resulting scheme is denoted G_L\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 11.9 (Classification with prescribed basis maps): transport to G_L: the second assertion for arbitrary pointed systems follows from the same assertion for objects of G_L with their faces",
    "sectionTitle": "Section 11",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -16073,8 +16072,7 @@
    "holes": [],
    "blockers": [
     "infra_11_9_sc_core",
-    "infra_11_9_sc_root_iso",
-    "infra_11_9_sc_transport"
+    "infra_11_9_sc_root_iso"
    ],
    "declKind": "theorem",
    "deps": [
