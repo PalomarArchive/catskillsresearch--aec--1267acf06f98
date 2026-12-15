@@ -37,7 +37,14 @@ theorem infra_12_3_sep_node_arrow {K : AbstractElementaryClass.{u}} {D : Minimal
         e Finset.univ (g ((Tr.C _ hi κ).le (Finset.subset_univ s) z)) =
           (Tr.R ϵ le_rfl).le (Finset.subset_univ s)
             ((Tr.incR hi le_rfl).onVertex s ((Tr.b _ hi κ).onFace s hs z)) := by
-  sorry
+  subst hκ
+  refine ⟨(Tr.incC hi le_rfl η).onVertex Finset.univ, (Tr.incC hi le_rfl η).onVertex_strong _,
+    fun a => Tr.copyF_inc hi le_rfl η a, fun s hs z => ?_⟩
+  have h1 : (Tr.incC hi le_rfl η).onVertex Finset.univ
+      ((Tr.C _ (hi.trans le_rfl) (branchRestrict hi η)).le (Finset.subset_univ s) z) =
+      (Tr.C ϵ le_rfl η).le (Finset.subset_univ s) ((Tr.incC hi le_rfl η).onVertex s z) :=
+    DFunLike.congr_fun ((Tr.incC hi le_rfl η).comm (Finset.subset_univ s)) z
+  rw [h1, hec, he s hs, Tr.b_comm hi le_rfl η s hs z]
 
 end
 end AEC
