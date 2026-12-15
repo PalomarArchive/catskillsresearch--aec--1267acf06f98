@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T05:39:17Z",
+ "updated": "2026-12-15T05:41:14Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 14,
- "doneCount": 1810,
+ "sorryCount": 13,
+ "doneCount": 1811,
  "counts": {
-  "open": 9,
+  "open": 8,
   "blocked": 10,
   "provisional": 41,
-  "done": 1810,
+  "done": 1811,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 9,
+  "open": 8,
   "blocked": 10,
   "provisional": 28,
-  "done": 1618,
+  "done": 1619,
   "idk": 0
  },
  "legend": {
@@ -45,7 +45,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_11_fl_finite_char",
+   "id": "infra_11_11_fl_rank",
    "from": "open",
    "to": "done"
   }
@@ -54,7 +54,7 @@
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 3,
+   "T3": 2,
    "T4": 3,
    "T5": 3
   },
@@ -11821,8 +11821,7 @@
    "holes": [],
    "blockers": [
     "infra_11_11_fl_approx",
-    "infra_11_11_fl_iso_closure",
-    "infra_11_11_fl_rank"
+    "infra_11_11_fl_iso_closure"
    ],
    "declKind": "theorem",
    "deps": [
@@ -11897,7 +11896,7 @@
    "label": "Claim 11.11: relative rank contradiction",
    "section": 11,
    "file": "AEC/Section11/infra_11_11_fl_rank.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4656 'relative rank at most |c|, whereas the tuple has relative rank m > |c|'.",
    "path": "main",
@@ -11914,7 +11913,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -72351,8 +72349,7 @@
  ],
  "frontier": [
   "infra_11_11_fl_approx",
-  "infra_11_11_fl_iso_closure",
-  "infra_11_11_fl_rank"
+  "infra_11_11_fl_iso_closure"
  ],
  "columnCount": 8
 }
