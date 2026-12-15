@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-15T17:05:06Z",
+ "updated": "2026-12-15T17:14:13Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 2,
+ "sorryCount": 10,
  "doneCount": 1972,
  "counts": {
-  "open": 1,
-  "blocked": 1,
+  "open": 7,
+  "blocked": 3,
   "provisional": 29,
   "done": 1972,
   "idk": 0
@@ -18,8 +18,8 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 1,
-  "blocked": 1,
+  "open": 7,
+  "blocked": 3,
   "provisional": 22,
   "done": 1774,
   "idk": 0
@@ -46,17 +46,17 @@
  "statusChanges": [],
  "difficultyCounts": {
   "open": {
-   "T1": 0,
-   "T2": 0,
-   "T3": 0,
-   "T4": 1,
+   "T1": 2,
+   "T2": 2,
+   "T3": 3,
+   "T4": 0,
    "T5": 0
   },
   "blocked": {
    "T1": 0,
-   "T2": 0,
+   "T2": 1,
    "T3": 0,
-   "T4": 1,
+   "T4": 2,
    "T5": 0
   },
   "idk": {
@@ -21009,11 +21009,319 @@
    "column": 1
   },
   {
+   "id": "infra_12_6_ab_close",
+   "label": "Lemma 12.6 (Realization using an unoccupied strip): support closure (Lemma 6.14) in J*: a bounded S ⊆ J \\ V containing the old supports such that any ≤ χ positions of J \\ V move into S over ≤ χ positions of S and over T*, with their side of V",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_6_ab_close.lean",
+   "detail": "aec.tex 4756 \"By Lemma 6.14, there is a bounded S ⊆ J \\ V containing the supports of the fixed old entries and the point such that the following holds. Given a list Q of at most χ positions in J \\ V and at most χ positions R in S, one can move Q to a list in S, preserving all order comparisons and equalities relative to R and T*, as well as its side of V.\"; 4758 \"the witnesses can be chosen through χ⁺ stages inside a set of size at most 2^λ\".",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 12.6 (Realization using an unoccupied strip): support closure (Lemma 6.14) in J*: a bounded S ⊆ J \\ V containing the old supports such that any ≤ χ positions of J \\ V move into S over ≤ χ positions of S and over T*, with their side of V",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Lemma 6.14 in J* with the side-of-V colour; pull S back to J minus V (aec.tex 4756).",
+    "score": 45,
+    "tier": "T3",
+    "tierName": "medium"
+   },
+   "column": 2
+  },
+  {
+   "id": "infra_12_6_ab_extend",
+   "label": "Lemma 12.6 (Realization using an unoccupied strip): the layout's testing bound extends equality on tests of size at most g(σ, 0) to every bounded test",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_6_ab_extend.lean",
+   "detail": "aec.tex 4766 \"This proves equality on tests of size at most χ. Both tuples have placed comparisons over the original permitted layout, so its testing bound gives equality on every bounded test, as asserted.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 12.6 (Realization using an unoccupied strip): the layout's testing bound extends equality on tests of size at most g(σ, 0) to every bounded test",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "LayoutTestingBound with empty fixed data and τ = 0, reindexing by SameNaturalDiagram.comp (aec.tex 4766).",
+    "score": 45,
+    "tier": "T3",
+    "tierName": "medium"
+   },
+   "column": 2
+  },
+  {
+   "id": "infra_12_6_ab_levels",
+   "label": "Lemma 12.6 (Realization using an unoccupied strip): the sufficiently closed levels: an eligible class of μ above ls K, categorical, closed under the diagram threshold t, under 2^λ (strong limit), and under the testing bound g",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_6_ab_levels.lean",
+   "detail": "aec.tex 4752 \"a pointed K-presentation of cardinality µ at a sufficiently closed uniform level\"; 4758 \"Strong-limit closure keeps the resulting set S below µ\"; 4760 \"Saturation for bounded K-diagrams in E(S ∪ V)\"; 519 \"fix one AEC K categorical in unboundedly many cardinals\".",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 12.6 (Realization using an unoccupied strip): the sufficiently closed levels: an eligible class of μ above ls K, categorical, closed under the diagram threshold t, under 2^λ (strong limit), and under the testing bound g",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "ω-iteration closure class as in infra_12_2_pad_levels, with 2^λ, t and g; categoricity by categorical_of_closurePoint (aec.tex 4758).",
+    "score": 40,
+    "tier": "T2",
+    "tierName": "easy"
+   },
+   "column": 2
+  },
+  {
+   "id": "infra_12_6_ab_pattern",
+   "label": "Lemma 12.6 (Realization using an unoccupied strip): moving query positions while keeping every comparison with the positions of a fixed tuple and among themselves gives the same natural diagram jointly with that tuple",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_6_ab_pattern.lean",
+   "detail": "aec.tex 4762 \"The pattern of (z*, q) likewise agrees with that of (z*, q'), because comparisons with T* were retained. Naturality ...\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 12.6 (Realization using an unoccupied strip): moving query positions while keeping every comparison with the positions of a fixed tuple and among themselves gives the same natural diagram jointly with that tuple",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "sameNaturalDiagram_of_pattern with Sum case analysis (aec.tex 4762).",
+    "score": 40,
+    "tier": "T2",
+    "tierName": "easy"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_12_6_ab_pattern_strip",
+   "label": "Lemma 12.6 (Realization using an unoccupied strip): for z with positions in S ∪ V, a query moved outside V keeping its comparisons with the positions of z in S and its side of V has the same natural diagram jointly with z",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_6_ab_pattern_strip.lean",
+   "detail": "aec.tex 4762 \"The joint order pattern of the supports of (z, q) agrees with that of (z, q'): comparisons to T ∩ S are retained, and comparisons to T ∩ V are forced by the retained side of the convex strip.\"",
+   "path": "main",
+   "status": "blocked",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 12.6 (Realization using an unoccupied strip): for z with positions in S ∪ V, a query moved outside V keeping its comparisons with the positions of z in S and its side of V has the same natural diagram jointly with z",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_12_6_ab_pattern",
+    "infra_12_6_ab_side"
+   ],
+   "blockers": [
+    "infra_12_6_ab_pattern",
+    "infra_12_6_ab_side"
+   ],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Comparisons with V positions from the retained side, then infra_12_6_ab_pattern (aec.tex 4762).",
+    "score": 35,
+    "tier": "T2",
+    "tierName": "easy"
+   },
+   "column": 2
+  },
+  {
+   "id": "infra_12_6_ab_realize",
+   "label": "Lemma 12.6 (Realization using an unoccupied strip): realization inside a presentation of cardinality µ: z* is matched, jointly with a bounded list of terms on A, by a tuple of E(A), when E(A) and E(B) ⊇ E(A) both have the categoricity cardinality µ; entries equal to list terms are retained",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_6_ab_realize.lean",
+   "detail": "aec.tex 4760 \"The subpresentation E(S ∪ V) is a strong submodel of E(J) and has cardinality µ. The complete list of elements generated by S is bounded ... Saturation for bounded K-diagrams in E(S ∪ V) therefore realizes the joint diagram of z* with this entire list, producing z. The diagram on that parameter list is the same in both presentations by naturalness. Equalities to its entries preserve the specified old assignments.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 12.6 (Realization using an unoccupied strip): realization inside a presentation of cardinality µ: z* is matched, jointly with a bounded list of terms on A, by a tuple of E(A), when E(A) and E(B) ⊇ E(A) both have the categoricity cardinality µ; entries equal to list terms are retained",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "of_strong along E.map e, to_strong at the categoricity cardinal µ, choose representations (aec.tex 4760).",
+    "score": 55,
+    "tier": "T3",
+    "tierName": "medium"
+   },
+   "column": 2
+  },
+  {
+   "id": "infra_12_6_ab_shrink",
+   "label": "Lemma 12.6 (Realization using an unoccupied strip): J together with the supports of z* has cardinality µ",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_6_ab_shrink.lean",
+   "detail": "aec.tex 4756 \"Shrink J* to J together with supports for z*, so its cardinality is still µ.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 12.6 (Realization using an unoccupied strip): J together with the supports of z* has cardinality µ",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Cardinal arithmetic: range of incl has size µ, bounded tuple support (aec.tex 4756).",
+    "score": 25,
+    "tier": "T1",
+    "tierName": "trivial"
+   },
+   "column": 2
+  },
+  {
+   "id": "infra_12_6_ab_side",
+   "label": "Lemma 12.6 (Realization using an unoccupied strip): a position outside the convex strip V lies on one side of all of V",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_6_ab_side.lean",
+   "detail": "aec.tex 4756 \"Since V is convex in J, this hull meets J in exactly V. Thus its old complement is still J \\ V, and the side of this convex hull on the old complement is the side of the original strip.\"",
+   "path": "main",
+   "status": "open",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 12.6 (Realization using an unoccupied strip): a position outside the convex strip V lies on one side of all of V",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "OrdConnected case split (aec.tex 4756).",
+    "score": 10,
+    "tier": "T1",
+    "tierName": "trivial"
+   },
+   "column": 1
+  },
+  {
    "id": "infra_12_6_above",
    "label": "Lem 12.6 above a threshold",
    "section": 12,
    "file": "AEC/Section12/infra_12_6_above.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
    "detail": "An unoccupied convex strip realizes a placed comparison inside the original presentation.",
    "path": "main",
@@ -21024,9 +21332,22 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_12_6_ab_close",
+    "infra_12_6_ab_extend",
+    "infra_12_6_ab_levels",
+    "infra_12_6_ab_pattern_strip",
+    "infra_12_6_ab_realize",
+    "infra_12_6_ab_shrink"
+   ],
    "declKind": "theorem",
    "deps": [
+    "infra_12_6_ab_close",
+    "infra_12_6_ab_extend",
+    "infra_12_6_ab_levels",
+    "infra_12_6_ab_pattern_strip",
+    "infra_12_6_ab_realize",
+    "infra_12_6_ab_shrink",
     "lemma_12_5"
    ],
    "idk": false,
@@ -21048,7 +21369,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1,
+   "column": 3,
    "startStep": "First prove a μ-sized convex strip can avoid the old tuple supports, then state realization over the outside layout."
   },
   {
@@ -77864,6 +78185,46 @@
    "kind": "hard"
   },
   {
+   "from": "infra_12_6_ab_close",
+   "to": "infra_12_6_above",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_6_ab_extend",
+   "to": "infra_12_6_above",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_6_ab_levels",
+   "to": "infra_12_6_above",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_6_ab_pattern",
+   "to": "infra_12_6_ab_pattern_strip",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_6_ab_pattern_strip",
+   "to": "infra_12_6_above",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_6_ab_realize",
+   "to": "infra_12_6_above",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_6_ab_shrink",
+   "to": "infra_12_6_above",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_6_ab_side",
+   "to": "infra_12_6_ab_pattern_strip",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -78054,7 +78415,8 @@
   }
  ],
  "frontier": [
-  "infra_12_6_above"
+  "infra_12_6_ab_pattern",
+  "infra_12_6_ab_side"
  ],
- "columnCount": 1
+ "columnCount": 3
 }

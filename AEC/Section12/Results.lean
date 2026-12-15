@@ -119,7 +119,7 @@ fibers). The earlier original form is refuted in `AEC.Audit.lemma_12_5_original_
 theorem lemma_12_5 (K : AbstractElementaryClass.{u}) (E : OrderPresentation K)
     (D : StableDiagram K) : Lemma125Conclusion K E D :=
   infra_12_5_assemble K E D
-theorem infra_12_6_assemble (K : AbstractElementaryClass.{u}) (E : OrderPresentation K)
+theorem infra_12_6_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] (E : OrderPresentation K)
     (D : StableDiagram K) :
     ∀ g : Cardinal.{u} → Cardinal.{u} → Cardinal.{u}, ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
       ∀ μ ∈ T, ∀ {J Jstar : Type u} [LinearOrder J] [LinearOrder Jstar]
@@ -154,7 +154,7 @@ the conclusion is over every bounded list from `B` at infinite bounds, not over 
 comparison over every bounded list `q` of terms with positions in `J \ V` (the layout `B`); old
 entries must have representations avoiding `V`. The former statement had no strip (false:
 `AEC.Audit.lemma_12_6_false`, `J` a point). The pointedness of `E` is not represented. -/
-theorem lemma_12_6 (K : AbstractElementaryClass.{u}) (E : OrderPresentation K)
+theorem lemma_12_6 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] (E : OrderPresentation K)
     (D : StableDiagram K) :
     ∀ g : Cardinal.{u} → Cardinal.{u} → Cardinal.{u}, ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
       ∀ μ ∈ T, ∀ {J Jstar : Type u} [LinearOrder J] [LinearOrder Jstar]

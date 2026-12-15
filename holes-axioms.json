@@ -2494,6 +2494,52 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_12_6_ab_close": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_12_6_ab_extend": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_12_6_ab_levels": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_12_6_ab_pattern": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_12_6_ab_pattern_strip": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_12_6_ab_realize": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_12_6_ab_shrink": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_12_6_ab_side": [
+   "propext",
+   "sorryAx"
+  ],
   "infra_12_6_above": [
    "propext",
    "sorryAx",
@@ -8416,7 +8462,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T17:04:51Z",
+ "generated": "2026-12-15T17:13:46Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",
@@ -8915,6 +8961,14 @@
   "infra_12_5_slot": "theorem",
   "infra_12_5_small": "theorem",
   "infra_12_5_witness": "theorem",
+  "infra_12_6_ab_close": "theorem",
+  "infra_12_6_ab_extend": "theorem",
+  "infra_12_6_ab_levels": "theorem",
+  "infra_12_6_ab_pattern": "theorem",
+  "infra_12_6_ab_pattern_strip": "theorem",
+  "infra_12_6_ab_realize": "theorem",
+  "infra_12_6_ab_shrink": "theorem",
+  "infra_12_6_ab_side": "theorem",
   "infra_12_6_above": "theorem",
   "infra_12_6_assemble": "theorem",
   "infra_12_6_remaining": "theorem",

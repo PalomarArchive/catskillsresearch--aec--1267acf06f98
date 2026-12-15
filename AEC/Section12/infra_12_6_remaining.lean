@@ -19,7 +19,7 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal Set
 
-theorem infra_12_6_remaining (K : AbstractElementaryClass.{u}) (E : OrderPresentation K)
+theorem infra_12_6_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] (E : OrderPresentation K)
     (D : StableDiagram K) :
     ∀ g : Cardinal.{u} → Cardinal.{u} → Cardinal.{u}, ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
       ∀ μ ∈ T, ∀ {J Jstar : Type u} [LinearOrder J] [LinearOrder Jstar]

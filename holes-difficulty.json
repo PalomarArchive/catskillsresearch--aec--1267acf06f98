@@ -10067,5 +10067,101 @@
   "score": 35,
   "tier": "T2",
   "tierName": "easy"
+ },
+ "infra_12_6_ab_levels": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "ω-iteration closure class as in infra_12_2_pad_levels, with 2^λ, t and g; categoricity by categorical_of_closurePoint (aec.tex 4758).",
+  "score": 40,
+  "tier": "T2",
+  "tierName": "easy"
+ },
+ "infra_12_6_ab_side": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "OrdConnected case split (aec.tex 4756).",
+  "score": 10,
+  "tier": "T1",
+  "tierName": "trivial"
+ },
+ "infra_12_6_ab_shrink": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Cardinal arithmetic: range of incl has size µ, bounded tuple support (aec.tex 4756).",
+  "score": 25,
+  "tier": "T1",
+  "tierName": "trivial"
+ },
+ "infra_12_6_ab_close": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Lemma 6.14 in J* with the side-of-V colour; pull S back to J minus V (aec.tex 4756).",
+  "score": 45,
+  "tier": "T3",
+  "tierName": "medium"
+ },
+ "infra_12_6_ab_pattern": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "sameNaturalDiagram_of_pattern with Sum case analysis (aec.tex 4762).",
+  "score": 40,
+  "tier": "T2",
+  "tierName": "easy"
+ },
+ "infra_12_6_ab_pattern_strip": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Comparisons with V positions from the retained side, then infra_12_6_ab_pattern (aec.tex 4762).",
+  "score": 35,
+  "tier": "T2",
+  "tierName": "easy"
+ },
+ "infra_12_6_ab_realize": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "of_strong along E.map e, to_strong at the categoricity cardinal µ, choose representations (aec.tex 4760).",
+  "score": 55,
+  "tier": "T3",
+  "tierName": "medium"
+ },
+ "infra_12_6_ab_extend": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "LayoutTestingBound with empty fixed data and τ = 0, reindexing by SameNaturalDiagram.comp (aec.tex 4766).",
+  "score": 45,
+  "tier": "T3",
+  "tierName": "medium"
  }
 }
