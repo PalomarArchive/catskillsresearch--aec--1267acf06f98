@@ -31,7 +31,21 @@ theorem infra_14_3_st_lim_support {K : AbstractElementaryClass.{u}} [Categorical
     InClosure (X.indep t)
       {w | ∃ s, ∃ hs : s ∈ L, ∃ hst : s ⊆ t, ∃ z', z' ∈ HX s hs ∧ z' ∈ Set.range (ι.onVertex s) ∧
         X.le hst z' = w} (ι.onVertex t z) := by
-  sorry
+  have hpres := ι.indep_image t
+  have hxpt : X.indep t {ι.onVertex t z} := by
+    rw [X.span_lower t] at hz
+    exact hz.1
+  have hzpt : U.indep t {z} := (hpres {z}).2 (by rw [Set.image_singleton]; exact hxpt)
+  have hzP : z ∈ U.inP t := by
+    rw [PU.inP_eq t]
+    exact (pointIndep_singleton_iff D hD _ _ (U.inK t) z).1 ((PU.indep_eq t {z}).1 hzpt)
+  rw [U.span_lower t] at hzP
+  have hcl := InClosure.image (ι.onVertex t) (ι.onVertex t).injective hpres hzP.2
+  refine InClosure.mono ?_ hcl
+  rintro _ ⟨_, ⟨s, hs, hst, y, hy, rfl⟩, rfl⟩
+  have hc := DFunLike.congr_fun (ι.comm hst) y
+  simp only [Language.Embedding.comp_apply] at hc
+  exact ⟨s, hs, hst, ι.onVertex s y, ι.extends_piece s hs ⟨y, hy, rfl⟩, ⟨y, rfl⟩, hc.symm⟩
 
 end
 end AEC

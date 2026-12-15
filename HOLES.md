@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-15T18:34:11Z\
-**`sorry` tokens in `AEC/`:** 5 · 3 open · 2 blocked · 0 idk · 2010 done + 18 provisional · 2033 nodes.
+**Updated:** 2026-12-15T18:35:34Z\
+**`sorry` tokens in `AEC/`:** 4 · 3 open · 1 blocked · 0 idk · 2011 done + 18 provisional · 2033 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,14 +18,15 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_14_3_st_lim_union` | open | done |
+| `infra_14_3_st_lim_cube` | blocked | open |
+| `infra_14_3_st_lim_support` | open | done |
 
 ## Open now
 
 | Node | Kind | Label | File | Start here | Blocked by |
 |---|---|---|---|---|---|
 | `infra_14_3_st_final` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): Finally take the unions over i < δ | `AEC/Section14/infra_14_3_st_final.lean` |  |  |
-| `infra_14_3_st_lim_support` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): Every point in a union vertex occurs at some stage and has a finite support in that stage's selected pieces | `AEC/Section14/infra_14_3_st_lim_support.lean` |  |  |
+| `infra_14_3_st_lim_cube` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): At a nonzero limit i < δ, take componentwise unions | `AEC/Section14/infra_14_3_st_lim_cube.lean` |  |  |
 | `infra_14_3_st_lim_top` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): put f_i = ⋃_{j<i} f_j. The maps are coherent, so f_i is an onto isomorphism between these unions, with its required face restrictions | `AEC/Section14/infra_14_3_st_lim_top.lean` |  |  |
 
 ## Blocked (IDK)
@@ -2322,8 +2323,8 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_14_3_st_init_assign` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): This gives systems with the same piece sizes and maximum below κ |  |
 | done | `infra_14_3_st_initial` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): The induction hypothesis at that maximum supplies f_0 |  |
 | done | `infra_14_3_st_layer_bdry` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): Prescribe the boundary maps of these enlarged shapes by f_i on the entire old cube and by the given h_t on every enlarged proper face of the new cube |  |
-| blocked | `infra_14_3_st_lim_cube` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): At a nonzero limit i < δ, take componentwise unions | `infra_14_3_st_lim_support` |
-| open | `infra_14_3_st_lim_support` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): Every point in a union vertex occurs at some stage and has a finite support in that stage's selected pieces |  |
+| open | `infra_14_3_st_lim_cube` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): At a nonzero limit i < δ, take componentwise unions |  |
+| done | `infra_14_3_st_lim_support` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): Every point in a union vertex occurs at some stage and has a finite support in that stage's selected pieces |  |
 | open | `infra_14_3_st_lim_top` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): put f_i = ⋃_{j<i} f_j. The maps are coherent, so f_i is an onto isomorphism between these unions, with its required face restrictions |  |
 | done | `infra_14_3_st_lim_union` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): The component unions are strong submodels of the actual ambient vertices by the AEC common-upper-bound axiom |  |
 | provisional | `infra_14_3_st_limit` | infra | Theorem 14.3 (Exact lifting at every larger cardinal): At a nonzero limit i < δ, take componentwise unions, and put f_i = ⋃_{j<i} f_j | `infra_14_3_st_lim_cube`, `infra_14_3_st_lim_top` |

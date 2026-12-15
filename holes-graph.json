@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T18:34:11Z",
+ "updated": "2026-12-15T18:35:34Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 5,
- "doneCount": 2010,
+ "sorryCount": 4,
+ "doneCount": 2011,
  "counts": {
   "open": 3,
-  "blocked": 2,
+  "blocked": 1,
   "provisional": 18,
-  "done": 2010,
+  "done": 2011,
   "idk": 0
  },
  "goalCounts": {
@@ -19,9 +19,9 @@
  },
  "subgoalCounts": {
   "open": 3,
-  "blocked": 2,
+  "blocked": 1,
   "provisional": 13,
-  "done": 1810,
+  "done": 1811,
   "idk": 0
  },
  "legend": {
@@ -45,7 +45,12 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_14_3_st_lim_union",
+   "id": "infra_14_3_st_lim_cube",
+   "from": "blocked",
+   "to": "open"
+  },
+  {
+   "id": "infra_14_3_st_lim_support",
    "from": "open",
    "to": "done"
   }
@@ -53,16 +58,16 @@
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 1,
+   "T2": 0,
    "T3": 2,
-   "T4": 0,
+   "T4": 1,
    "T5": 0
   },
   "blocked": {
    "T1": 0,
    "T2": 0,
    "T3": 0,
-   "T4": 2,
+   "T4": 1,
    "T5": 0
   },
   "idk": {
@@ -22414,7 +22419,7 @@
    "blockers": [
     "infra_14_3_st_limit"
    ],
-   "column": 3,
+   "column": 2,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -22773,7 +22778,7 @@
    "file": "AEC/Section14/infra_14_3_st_lim_cube.lean",
    "detail": "At a nonzero limit $ i < \\delta $, take componentwise unions and put $ f_{i} = \\bigcup_{j<i} f_{j} $. ... Union pieces are still independent by finite character. Every point in a union vertex occurs at some stage and has a finite support in that stage’s selected pieces, so the union pieces span. These are thus systems of the required shape, and inclusions continue to preserve relative independence.",
    "path": "main",
-   "status": "blocked",
+   "status": "open",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 14.3 (Exact lifting at every larger cardinal): At a nonzero limit i < δ, take componentwise unions",
@@ -22792,9 +22797,7 @@
     "infra_14_3_st_lim_support",
     "infra_14_3_st_lim_union"
    ],
-   "blockers": [
-    "infra_14_3_st_lim_support"
-   ],
+   "blockers": [],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -22807,7 +22810,7 @@
     "tier": "T4",
     "tierName": "hard"
    },
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_14_3_st_lim_support",
@@ -22816,17 +22819,16 @@
    "file": "AEC/Section14/infra_14_3_st_lim_support.lean",
    "detail": "Every point in a union vertex occurs at some stage and has a finite support in that stage’s selected pieces, so the union pieces span.",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 14.3 (Exact lifting at every larger cardinal): Every point in a union vertex occurs at some stage and has a finite support in that stage's selected pieces",
    "sectionTitle": "Section 14",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -22883,7 +22885,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_14_3_st_lim_union",
@@ -79341,7 +79343,8 @@
  ],
  "frontier": [
   "infra_14_3_st_final",
-  "infra_14_3_st_lim_support"
+  "infra_14_3_st_lim_cube",
+  "infra_14_3_st_lim_top"
  ],
- "columnCount": 3
+ "columnCount": 2
 }
