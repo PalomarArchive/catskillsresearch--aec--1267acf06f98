@@ -5779,3 +5779,15 @@ REPAIR OF STUB DECOMPOSITION. `infra_11_9_second` is now the assembly of eleven 
 ### Section 12 placeholder goals (Dec 15)
 
 REPAIR OF STUB DECOMPOSITION: the placeholder theorems `infra_12_{2,3,5,6}_{setup,main_construction,key_estimate,coherence,closure} : True := trivial` in `AEC/Section12/ResultsSupport.lean` are deleted (obsolete goals), with their `have :=` uses in `AEC/Section12/Results.lean` and their board nodes and edges, as was done for Section 11 in 2ca4da0e. They were generic proof-phase labels, not statements of aec.tex; the paper statements of Theorem 12.2 and Lemmas 12.3, 12.5, 12.6 are already the restated quoted forms in `Results.lean` (`ExactBoundaryLiftingAt`, `Lemma125Conclusion`), and the real proof steps are the nodes `infra_12_2_step`, `infra_12_3_above`, `infra_12_5_raw`, `infra_12_6_above` and their splits.
+
+### Handoff (Dec 15, after e9118925)
+
+Done this session (in order): fixed diagram ∆ on `GeometricSystem.IsPointed` (56dae0bf, INTERPRETATION, aec.tex 4015/4017/529); `infra_11_9_sc_root_iso` from pointed categoricity (931fa54c) and `infra_11_9_sc_root_card` (afd080da), so `infra_11_9_second` and `theorem_11_9` are done; Section 12 True placeholder goals deleted (1808d067, REPAIR OF STUB DECOMPOSITION); `infra_12_2_step` split by axes (8e5f3956) with `infra_12_2_step_zero` proved (d27977b1); `infra_14_5_point` split (795b49d2) with `infra_14_5_point_pattern` proved (e9118925).
+
+Kept hypothesis, flagged: `hγΔ : D.diagramBound ≤ γ` in `lemma_14_2` / `infra_14_2_assemble` / subcubes / `infra_14_2_remaining` (INTERPRETATION, aec.tex 5188 "Choose it strictly above the no-growth threshold λ of Corollary 10.10, and above all fixed point and single-model thresholds"). It is not implied by `γ > λ₀`, because `diagramBound = t(|M₀| + ℵ₀) > λ₀`. The paper's choice of γ in Section 14 includes it ("above all fixed point ... thresholds"), but it is a choice of γ, not an assumption of Lemma 14.2's statement. Next step: derive it inside by existentially choosing γ (or by raising γ to `max γ D.diagramBound` inside the assembly), then drop the hypothesis.
+
+Open leaves (6 sorry):
+* `infra_12_2_step_succ`: the positive-axis induction step (aec.tex 4768–4788: tiled presentations, Lemma 12.5 testing bound, Lemma 12.6 strip realization, back-and-forth). The inactive-top case (aec.tex 4680) is the natural next split.
+* `infra_12_3_above`, `infra_12_5_raw`, `infra_12_6_above`: unchanged; they need splitting trees and tagged layouts, which are not in the repo (searched with grep -rn).
+* `infra_14_3_step`: the Lemma 14.3 induction step (subcube chain plus extra axis).
+* `infra_14_5_point_data`: needs minimal data with `ProductAxioms` and `LamClosed`. Proposition 10.2 supplies only `LamClosed`, and nothing in the repo constructs `ProductAxioms` (Definition 10.3's product clauses are a hypothesis everywhere), so this is blocked on that modelling gap.
