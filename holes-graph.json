@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T15:53:05Z",
+ "updated": "2026-12-15T15:55:28Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 8,
- "doneCount": 1943,
+ "sorryCount": 7,
+ "doneCount": 1944,
  "counts": {
-  "open": 6,
+  "open": 5,
   "blocked": 2,
   "provisional": 34,
-  "done": 1943,
+  "done": 1944,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 6,
+  "open": 5,
   "blocked": 2,
   "provisional": 25,
-  "done": 1747,
+  "done": 1748,
   "idk": 0
  },
  "legend": {
@@ -45,7 +45,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_2_id_agree",
+   "id": "infra_12_2_id_query_out",
    "from": "open",
    "to": "done"
   }
@@ -54,7 +54,7 @@
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 3,
+   "T3": 2,
    "T4": 3,
    "T5": 0
   },
@@ -17327,8 +17327,7 @@
    "blockers": [
     "infra_12_2_id_bridge",
     "infra_12_2_id_levels",
-    "infra_12_2_id_query_in",
-    "infra_12_2_id_query_out"
+    "infra_12_2_id_query_in"
    ],
    "difficulty": {
     "features": {
@@ -17769,17 +17768,16 @@
    "file": "AEC/Section12/infra_12_2_id_query_out.lean",
    "detail": "aec.tex 4770 \"Every proper face is generated on the fixed point positions, all buffers, and its designated tiles, so its chosen representations omit the top-only tile.\"; 4728 \"Let B be the union of the designated term sets E(J_A), with the term representations inherited from E. Occurrences may retain their designated-part tags.\"",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 12.2 (Exact geometric boundary lifting): (i3) every boundary occurrence of the target, read in the top through the tiled presentation, is represented by a term of a designated part J_A whose vertex order contains the face's",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -77317,7 +77315,6 @@
   "infra_12_2_id_bridge",
   "infra_12_2_id_levels",
   "infra_12_2_id_query_in",
-  "infra_12_2_id_query_out",
   "infra_12_5_raw"
  ],
  "columnCount": 2

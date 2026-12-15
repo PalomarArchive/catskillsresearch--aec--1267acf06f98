@@ -34,7 +34,24 @@ theorem infra_12_2_id_query_out {K : AbstractElementaryClass.{u}} {D : MinimalDa
       Tm.E.realize (SupportTerm.along
           ((OrderEmbedding.subtype _).trans φ.symm.toOrderEmbedding) r) =
         pY.iso Finset.univ (Y.le (Finset.subset_univ s) (h.onFace s hs x)) := by
-  sorry
+  classical
+  obtain ⟨r', hr'⟩ := Tm.E.realize_surjective (pY.iso s (h.onFace s hs x))
+  let f : d.Vertex s ↪o ↥(TiledOrder.part (J₀ := Tm.J₀) (H := H) A) :=
+    { toFun := fun p => ⟨φ (d.incl (Finset.subset_univ s) p), hA p⟩
+      inj' := fun p q hpq => (d.incl _).injective (φ.injective (congrArg Subtype.val hpq))
+      map_rel_iff' := by
+        intro p q
+        show φ (d.incl _ p) ≤ φ (d.incl _ q) ↔ p ≤ q
+        exact φ.le_iff_le.trans (d.incl _).le_iff_le }
+  refine ⟨SupportTerm.along f r', ?_⟩
+  have e : SupportTerm.along ((OrderEmbedding.subtype _).trans φ.symm.toOrderEmbedding)
+      (SupportTerm.along f r') = SupportTerm.along (d.incl (Finset.subset_univ s)) r' := by
+    rw [SupportTerm.along_trans]
+    congr 1
+    ext p
+    exact φ.symm_apply_apply _
+  rw [e, ← Tm.E.realize_along, hr']
+  exact (pY.comm _ _).symm
 
 end
 end AEC
