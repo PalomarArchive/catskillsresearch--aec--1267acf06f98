@@ -25,7 +25,12 @@ open Cardinal
 theorem infra_14_3_st_ch_bound {κ γ : Cardinal.{u}} (hκ : ℵ₀ ≤ κ) (hγκ : γ < κ)
     {ι : Type u} [Finite ι] (a : ι → Cardinal.{u}) (ha : ∀ i, a i < κ) :
     ∃ χ, γ ≤ χ ∧ χ < κ ∧ ∀ i, a i ≤ χ := by
-  sorry
+  classical
+  haveI := Fintype.ofFinite ι
+  have hbot : (⊥ : Cardinal.{u}) < κ := lt_of_le_of_lt bot_le hγκ
+  refine ⟨γ ⊔ Finset.univ.sup a, le_sup_left, sup_lt_iff.2 ⟨hγκ, ?_⟩, fun i => ?_⟩
+  · exact (Finset.sup_lt_iff hbot).2 fun i _ => ha i
+  · exact (Finset.le_sup (f := a) (Finset.mem_univ i)).trans le_sup_right
 
 end
 end AEC

@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T18:57:59Z",
+ "updated": "2026-12-15T18:58:54Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 6,
- "doneCount": 2018,
+ "sorryCount": 5,
+ "doneCount": 2019,
  "counts": {
-  "open": 3,
-  "blocked": 3,
+  "open": 5,
+  "blocked": 0,
   "provisional": 18,
-  "done": 2018,
+  "done": 2019,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 3,
-  "blocked": 3,
+  "open": 5,
+  "blocked": 0,
   "provisional": 13,
-  "done": 1818,
+  "done": 1819,
   "idk": 0
  },
  "legend": {
@@ -45,24 +45,39 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_14_3_st_ch_rec",
+   "id": "infra_14_3_st_ch_bound",
    "from": "open",
    "to": "done"
+  },
+  {
+   "id": "infra_14_3_st_ch_init",
+   "from": "blocked",
+   "to": "open"
+  },
+  {
+   "id": "infra_14_3_st_ch_limit",
+   "from": "blocked",
+   "to": "open"
+  },
+  {
+   "id": "infra_14_3_st_ch_succ",
+   "from": "blocked",
+   "to": "open"
   }
  ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 2,
+   "T2": 1,
    "T3": 1,
-   "T4": 0,
+   "T4": 3,
    "T5": 0
   },
   "blocked": {
    "T1": 0,
    "T2": 0,
    "T3": 0,
-   "T4": 3,
+   "T4": 0,
    "T5": 0
   },
   "idk": {
@@ -22389,17 +22404,16 @@
    "file": "AEC/Section14/infra_14_3_st_ch_bound.lean",
    "detail": "Choose a cardinal χ < κ which bounds γ, all retained piece sizes, all old vertex sizes, and the next requested enumeration segments.",
    "path": "main",
-   "status": "open",
+   "status": "done",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 14.3 (Exact lifting at every larger cardinal): Choose a cardinal χ < κ which bounds γ, all retained piece sizes, all old vertex sizes, and the next requested enumeration segments",
    "sectionTitle": "Section 14",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -22502,7 +22516,7 @@
    "file": "AEC/Section14/infra_14_3_st_ch_init.lean",
    "detail": "For the initial stage, choose χ < κ bounding γ, the retained pieces, and the sizes of the requested initial enumeration segments. Apply Lemma 14.2 on both sides. ... The induction hypothesis at that maximum supplies $ f_{0}. $",
    "path": "main",
-   "status": "blocked",
+   "status": "open",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 14.3 (Exact lifting at every larger cardinal): For the initial stage, choose χ < κ bounding γ, the retained pieces, and the sizes of the requested initial enumeration segments",
@@ -22520,9 +22534,7 @@
    "deps": [
     "infra_14_3_st_ch_bound"
    ],
-   "blockers": [
-    "infra_14_3_st_ch_bound"
-   ],
+   "blockers": [],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -22535,7 +22547,7 @@
     "tier": "T4",
     "tierName": "hard"
    },
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_14_3_st_ch_limit",
@@ -22544,7 +22556,7 @@
    "file": "AEC/Section14/infra_14_3_st_ch_limit.lean",
    "detail": "At a nonzero limit $ i < \\delta $, take componentwise unions and put $ f_{i} = \\bigcup_{j<i} f_{j} $. ... At a limit their sizes are the same cardinal sum of the initial piece and the previously added disjoint pieces.",
    "path": "main",
-   "status": "blocked",
+   "status": "open",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 14.3 (Exact lifting at every larger cardinal): At a nonzero limit i < δ, take componentwise unions and put f_i = ⋃_{j<i} f_j",
@@ -22562,9 +22574,7 @@
    "deps": [
     "infra_14_3_st_ch_bound"
    ],
-   "blockers": [
-    "infra_14_3_st_ch_bound"
-   ],
+   "blockers": [],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -22577,7 +22587,7 @@
     "tier": "T4",
     "tierName": "hard"
    },
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_14_3_st_ch_rec",
@@ -22661,7 +22671,7 @@
    "file": "AEC/Section14/infra_14_3_st_ch_succ.lean",
    "detail": "Suppose $ U_{i^{±}} $ and $ f_{i} $ are given. Choose a cardinal χ < κ which bounds γ, all retained piece sizes, all old vertex sizes, and the next requested enumeration segments. ... This is the required $ f_{i+1}. $",
    "path": "main",
-   "status": "blocked",
+   "status": "open",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 14.3 (Exact lifting at every larger cardinal): Suppose U_i± and f_i are given. Choose a cardinal χ < κ which bounds γ, all retained piece sizes, all old vertex sizes, and the next requested enumeration segments",
@@ -22679,9 +22689,7 @@
    "deps": [
     "infra_14_3_st_ch_bound"
    ],
-   "blockers": [
-    "infra_14_3_st_ch_bound"
-   ],
+   "blockers": [],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -22694,7 +22702,7 @@
     "tier": "T4",
     "tierName": "hard"
    },
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_14_3_st_ch_vert",
@@ -79747,9 +79755,11 @@
   }
  ],
  "frontier": [
-  "infra_14_3_st_ch_bound",
   "infra_14_3_st_ch_cover",
-  "infra_14_3_st_ch_reqsize"
+  "infra_14_3_st_ch_init",
+  "infra_14_3_st_ch_limit",
+  "infra_14_3_st_ch_reqsize",
+  "infra_14_3_st_ch_succ"
  ],
- "columnCount": 2
+ "columnCount": 1
 }
