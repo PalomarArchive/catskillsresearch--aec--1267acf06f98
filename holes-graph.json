@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-15T08:42:35Z",
+ "updated": "2026-12-15T08:45:25Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 7,
  "doneCount": 1864,
  "counts": {
   "open": 4,
   "blocked": 3,
-  "provisional": 32,
+  "provisional": 33,
   "done": 1864,
   "idk": 0
  },
@@ -20,7 +20,7 @@
  "subgoalCounts": {
   "open": 4,
   "blocked": 3,
-  "provisional": 22,
+  "provisional": 23,
   "done": 1669,
   "idk": 0
  },
@@ -48,9 +48,9 @@
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 0,
+   "T3": 1,
    "T4": 3,
-   "T5": 1
+   "T5": 0
   },
   "blocked": {
    "T1": 0,
@@ -15881,16 +15881,16 @@
    "column": 1
   },
   {
-   "id": "infra_11_9_sc_root_iso",
-   "label": "Theorem 11.9 (Classification with prescribed basis maps): the root isomorphism behind \"In particular G_L is categorical\": two pointed systems uniform at an eligible level have root models isomorphic over the indicated copy of M_0",
+   "id": "infra_11_9_sc_root_card",
+   "label": "Theorem 11.9 (Classification with prescribed basis maps): the root of a pointed system uniform at a level above the threshold of Corollary 10.10 has size the level",
    "section": 11,
-   "file": "AEC/Section11/infra_11_9_sc_root_iso.lean",
-   "detail": "aec.tex 4413 \"If X, Y ∈ G_L, an isomorphism e_∅ : X_∅ ≃ Y_∅ and arbitrary bijections between the chosen nonroot pieces of X and Y extend to a system isomorphism X ≃ Y. In particular G_L is categorical at these levels.\"; 4017 \"Proposition 10.6 (Pointed working levels). At all sufficiently closed levels µ ..., models with a distinguished strong copy of M_0 whose enumeration has diagram ∆ form a categorical working scheme.\"",
+   "file": "AEC/Section11/infra_11_9_sc_root_card.lean",
+   "detail": "aec.tex 4316 \"All model sizes exceed the threshold of Corollary 10.10. ... At an eligible uniform level µ, all vertices have size µ.\"; 4146 \"for every pointed model M with ‖M‖ > λ, |P(M)| = rk(P(M)) = ‖M‖\".",
    "path": "main",
    "status": "open",
    "kind": "infra",
    "paperGoal": false,
-   "paper": "Theorem 11.9 (Classification with prescribed basis maps): the root isomorphism behind \"In particular G_L is categorical\": two pointed systems uniform at an eligible level have root models isomorphic over the indicated copy of M_0",
+   "paper": "Theorem 11.9 (Classification with prescribed basis maps): the root of a pointed system uniform at a level above the threshold of Corollary 10.10 has size the level",
    "sectionTitle": "Section 11",
    "verified": false,
    "sorryCount": 1,
@@ -15904,6 +15904,48 @@
    "declKind": "theorem",
    "deps": [],
    "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "General-n version of infra_11_10_zero_card: the root piece is a basis of P(X_∅), so Corollary 10.10 rank clause gives the root size.",
+    "score": 35,
+    "tier": "T3",
+    "tierName": "moderate"
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_11_9_sc_root_iso",
+   "label": "Theorem 11.9 (Classification with prescribed basis maps): the root isomorphism behind \"In particular G_L is categorical\": two pointed systems uniform at an eligible level have root models isomorphic over the indicated copy of M_0",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_9_sc_root_iso.lean",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 4413 \"If X, Y ∈ G_L, an isomorphism e_∅ : X_∅ ≃ Y_∅ and arbitrary bijections between the chosen nonroot pieces of X and Y extend to a system isomorphism X ≃ Y. In particular G_L is categorical at these levels.\"; 4017 \"Proposition 10.6 (Pointed working levels). At all sufficiently closed levels µ ..., models with a distinguished strong copy of M_0 whose enumeration has diagram ∆ form a categorical working scheme.\"",
+   "path": "main",
+   "status": "provisional",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 11.9 (Classification with prescribed basis maps): the root isomorphism behind \"In particular G_L is categorical\": two pointed systems uniform at an eligible level have root models isomorphic over the indicated copy of M_0",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_11_9_sc_root_card"
+   ],
+   "blockers": [
+    "infra_11_9_sc_root_card"
+   ],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -73477,6 +73519,11 @@
    "kind": "hard"
   },
   {
+   "from": "infra_11_9_sc_root_card",
+   "to": "infra_11_9_sc_root_iso",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -73667,7 +73714,7 @@
   }
  ],
  "frontier": [
-  "infra_11_9_sc_root_iso",
+  "infra_11_9_sc_root_card",
   "infra_12_2_step",
   "infra_12_3_above",
   "infra_12_5_raw"

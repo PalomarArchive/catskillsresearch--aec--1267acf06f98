@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-15T08:42:35Z\
-**`sorry` tokens in `AEC/`:** 7 · 4 open · 3 blocked · 0 idk · 1864 done + 32 provisional · 1903 nodes.
+**Updated:** 2026-12-15T08:45:25Z\
+**`sorry` tokens in `AEC/`:** 7 · 4 open · 3 blocked · 0 idk · 1864 done + 33 provisional · 1904 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -22,7 +22,7 @@ _None._
 
 | Node | Kind | Label | File | Start here | Blocked by |
 |---|---|---|---|---|---|
-| `infra_11_9_sc_root_iso` | infra | Theorem 11.9 (Classification with prescribed basis maps): the root isomorphism behind "In particular G_L is categorical": two pointed systems uniform at an eligible level have root models isomorphic over the indicated copy of M_0 | `AEC/Section11/infra_11_9_sc_root_iso.lean` |  |  |
+| `infra_11_9_sc_root_card` | infra | Theorem 11.9 (Classification with prescribed basis maps): the root of a pointed system uniform at a level above the threshold of Corollary 10.10 has size the level | `AEC/Section11/infra_11_9_sc_root_card.lean` |  |  |
 | `infra_12_2_step` | infra | Thm 12.2 one shape | `AEC/Section12/infra_12_2_step.lean` | State the boundary-diagram and inside-target extension substeps separately; start with the exact occurrence-tagged boundary invariant. |  |
 | `infra_12_3_above` | infra | Lem 12.3 above a threshold | `AEC/Section12/infra_12_3_above.lean` | Formalize the occurrence-tagged boundary-list conclusion before attempting the return-tree argument. |  |
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` | Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound. |  |
@@ -2110,7 +2110,8 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_9_sc_forth` | infra | Theorem 11.9 (Classification with prescribed basis maps): a forth step: the next bounded list of the first target is taken into a larger stage |  |
 | done | `infra_11_9_sc_init` | infra | Theorem 11.9 (Classification with prescribed basis maps): the initial stage: X itself, with the identity |  |
 | done | `infra_11_9_sc_reflect` | infra | Theorem 11.9 (Classification with prescribed basis maps): an arrow of G_L carrying the pieces of U into the pieces of Y reflects them: an element sent into a piece of Y lies in the piece of U with that label |  |
-| open | `infra_11_9_sc_root_iso` | infra | Theorem 11.9 (Classification with prescribed basis maps): the root isomorphism behind "In particular G_L is categorical": two pointed systems uniform at an eligible level have root models isomorphic over the indicated copy of M_0 |  |
+| open | `infra_11_9_sc_root_card` | infra | Theorem 11.9 (Classification with prescribed basis maps): the root of a pointed system uniform at a level above the threshold of Corollary 10.10 has size the level |  |
+| provisional | `infra_11_9_sc_root_iso` | infra | Theorem 11.9 (Classification with prescribed basis maps): the root isomorphism behind "In particular G_L is categorical": two pointed systems uniform at an eligible level have root models isomorphic over the indicated copy of M_0 | `infra_11_9_sc_root_card` |
 | done | `infra_11_9_sc_scheme` | infra | Theorem 11.9 (Classification with prescribed basis maps): refine the levels: Proposition 11.7 gives G_L as a working package, Claim 11.10 its fresh types, Claims 11.12 and 11.13 their clauses, on levels of countable cofinality |  |
 | done | `infra_11_9_sc_transport` | infra | Theorem 11.9 (Classification with prescribed basis maps): transport to G_L: the second assertion for arbitrary pointed systems follows from the same assertion for objects of G_L with their faces |  |
 | done | `infra_11_9_sc_union` | infra | Theorem 11.9 (Classification with prescribed basis maps): the union of the coherent isomorphisms of an exhausting chain of stages is a system isomorphism over X realizing the prescribed bijections |  |

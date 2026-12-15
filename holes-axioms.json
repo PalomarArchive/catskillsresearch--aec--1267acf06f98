@@ -1828,6 +1828,12 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_11_9_sc_root_card": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_11_9_sc_root_iso": [
    "propext",
    "sorryAx",
@@ -7825,7 +7831,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-15T08:42:34Z",
+ "generated": "2026-12-15T08:45:24Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NamedChainAt.axis_distinct": "theorem",
@@ -8192,6 +8198,7 @@
   "infra_11_9_sc_forth": "theorem",
   "infra_11_9_sc_init": "theorem",
   "infra_11_9_sc_reflect": "theorem",
+  "infra_11_9_sc_root_card": "theorem",
   "infra_11_9_sc_root_iso": "theorem",
   "infra_11_9_sc_scheme": "theorem",
   "infra_11_9_sc_transport": "theorem",

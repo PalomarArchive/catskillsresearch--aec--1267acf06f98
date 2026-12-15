@@ -8503,7 +8503,7 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "Root categoricity over M_0 at the levels of the pointed working scheme of Proposition 10.6 (realize both roots as objects, use categoricity with copies), plus Corollary 10.10 sizes.",
+  "reason": "Both roots carry the fixed diagram (IsPointed.root_diagram) and have size µ (sc_root_card); Proposition 4.3 sameD_equiv matches the enumerations.",
   "score": 85,
   "tier": "T5",
   "tierName": "major"
@@ -8627,5 +8627,17 @@
   "score": 50,
   "tier": "T3",
   "tierName": "medium"
+ },
+ "infra_11_9_sc_root_card": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "General-n version of infra_11_10_zero_card: the root piece is a basis of P(X_∅), so Corollary 10.10 rank clause gives the root size.",
+  "score": 35,
+  "tier": "T3",
+  "tierName": "moderate"
  }
 }
