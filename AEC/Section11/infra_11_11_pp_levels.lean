@@ -41,7 +41,10 @@ theorem infra_11_11_pp_levels {K : AbstractElementaryClass.{u}} {S : SystemShape
     (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
     (T : Set Cardinal.{u}) (hT : EligibleSubclass W.eligible T) :
     ∃ T', EligibleSubclass T T' ∧ TiedLiftLevels W T' := by
-  sorry
+  obtain ⟨T', h, H, -⟩ := general_theorem_6_10_scheme W hW T hT
+  refine ⟨T', h, fun μ hμ hμe A B f hf p hp hc => ?_⟩
+  obtain ⟨qB, eB, h1, -, h2⟩ := H μ μ hμ hμ hμe hμe le_rfl f hf p hp hc
+  exact ⟨qB, eB, h1, h2⟩
 
 end
 end AEC
