@@ -9,4 +9,4 @@
 
 openai/math's own Lean scope note for that family of papers ([lean/docs/240.md](https://github.com/openai/math/blob/main/lean/docs/240.md)) formalizes only the companion CH-obstruction paper and states "the separate eventual-categoricity theorem [is] not included."
 
-The formalization's reference text is the author's original LaTeX source in `source/openai-tex/` (openai/math commit 1581d4cb). `source/eventual.pdf` is the compiled preprint. The OCR'd `eventual.md`, `AEC/SectionN/text.md` and the generated `aec.tex` are only convenience copies; where they disagree with the author's .tex, the .tex governs.
+The formalization's reference text (the gold copy) is the author's original LaTeX source, in particular the per-section files `source/openai-tex/build/sections/01-introduction.tex` through `14-cardinal-transfer.tex` (openai/math commit 1581d4cb). `source/eventual.pdf` is the compiled preprint. `AEC/SectionN/text.md` and the generated `aec.tex` are only convenience copies; where they disagree with the author's .tex, the .tex governs. The old OCR conversion `eventual.md` has been removed.
