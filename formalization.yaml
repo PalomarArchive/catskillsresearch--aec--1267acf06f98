@@ -13,6 +13,7 @@ project:
     Challenge.lean.
   authors:
     - "Lars Warren Ericson"
+  license: "Apache-2.0"
   responsible_maintainers:
     - "Lars Warren Ericson"
 
@@ -53,3 +54,34 @@ status:
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Grok Bot"]
+      framework: "Cursor"
+      role: >-
+        Agent for the Lean 4 / Mathlib formalization, lake build repair, the
+        holes board, and the Challenge / Solution / comparator.json packaging.
+    - method: manual
+      models: []
+      role: >-
+        Lars Warren Ericson chose the formalization route and reviewed the Lean
+        development. The human author takes responsibility for the mathematical
+        claims.
+  notes: >-
+    Model-card registry: scripts/aec_model_cards.py. No other human
+    collaborators. The source authors had no involvement.
+
+review:
+  status: self-assessed
+  reviewers:
+    - "Lars Warren Ericson"
+  notes: >-
+    Lars Warren Ericson directed and reviewed the Lean development. This is not
+    an independent external review. All listed theorems are checked by the Lean
+    kernel, and the compared theorems in comparator.json are checked against
+    the Challenge statements.
+
+limitations:
+  - "No external mathematical review has been performed; review is self-assessed."
