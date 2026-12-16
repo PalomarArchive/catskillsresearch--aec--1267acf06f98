@@ -105,18 +105,26 @@ automation:
         standalone model; it routes each request to a model from GitHub
         Copilot's pool, subject to Copilot policies. Models listed are those in
         his Copilot usage report.
+    - method: agent
+      models:
+        - "Google Gemini models available in Google AI Studio"
+      framework: "Google AI Studio"
+      role: >-
+        Chat-based help with Lean 4 proof ideas, English proof alignment and
+        repairs, directed by Lars Warren Ericson, using Gemini models offered in
+        Google AI Studio.
     - method: manual
       models: []
       role: >-
         Lars Warren Ericson directed the work throughout, over several months
         and several platforms: he chose the formalization route, directed all
-        three automatic-model-selection agents, and reviewed the Lean
+        the agents and platforms listed above, and reviewed the Lean
         development.
   notes: >-
     This work was heavily human-directed. Over several months, Lars Warren
     Ericson directed it across several platforms: chatting with and directing
-    Grok Bot and GitHub Copilot Fusion, and working in the Cursor editor in Auto
-    mode. It was not one platform used in a homogeneous scripted way. Grok Bot
+    Grok Bot and GitHub Copilot Fusion, working in the Cursor editor in Auto
+    mode, and using Gemini models in Google AI Studio. It was not one platform used in a homogeneous scripted way. Grok Bot
     and Cursor Auto draw on Cursor's pool of frontier models and Copilot Fusion
     on Copilot's pool, each picking the model for a given step automatically, so
     no single platform or model, including Grok 4.7, was the primary agent.
