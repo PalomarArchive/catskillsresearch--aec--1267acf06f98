@@ -30,3 +30,5 @@
 /holes-axioms.json
 /holes-verified.json
 /holes-difficulty.json
+.cache/
+vendor/
