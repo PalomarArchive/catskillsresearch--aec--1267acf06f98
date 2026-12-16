@@ -7,7 +7,7 @@ project:
     A Lean 4 / Mathlib formalization of OpenAI's preprint "Eventual categoricity
     for abstract elementary classes" (September 24, 2026). Compared results:
     Theorem 1.2 (uniform eventual categoricity) and Theorem 1.3 (the qualitative
-    form). The AEC library and both compared Solution theorems are sorry-free
+    form), each stated for an arbitrary Lean universe u. The AEC library and both compared Solution theorems are sorry-free
     and declare no Lean axiom; both depend only on propext, Classical.choice
     and Quot.sound. The only sorry proofs are the two statement stubs in
     Challenge.lean.
@@ -36,8 +36,25 @@ sources:
 
 status:
   scope: >-
-    Complete. Theorems 1.2 and 1.3 are proved, with every result of the paper
-    they rely on proved in Lean.
+    Theorems 1.2 and 1.3 are proved, together with the results of the paper
+    they rely on. Both compared theorems are universe-polymorphic: each is
+    stated for an arbitrary Lean universe u, in which model carriers are types
+    in Type u, cardinals are Cardinal.{u}, and chain lengths are ordinals in
+    Ordinal.{u}. Thus "categorical in unboundedly many cardinals" and
+    "categorical on a tail" are read relative to the cardinals of universe u:
+    unbounded means that for every cardinal of u there is a larger cardinal of
+    u at which the AEC is categorical, and a tail means every cardinal of u
+    above some fixed cardinal of u. The preprint states these notions for the
+    class of all cardinals (01-introduction.tex, lines 80-81). No formal bridge
+    is proved that lifts the universe-relative statements to a single
+    class-wide statement; the claim is the universe-polymorphic one, available
+    at every universe u. One supporting result is formalized more narrowly
+    than the manuscript states it: in Theorem 9.3, the retained-axis
+    construction used in Section 10 gives the object and mark correspondences
+    for every retained-axis choice, but bounded-diagram comparison is proved
+    for elementary deletions, whereas the manuscript also states diagram
+    comparison for composites of deletions. See the Theorem 9.3 row of
+    PALOMAR_PREFLIGHT.md.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -130,10 +147,17 @@ automation:
     mode, and using Gemini models in Google AI Studio. It was not one platform used in a homogeneous scripted way. Grok Bot
     and Cursor Auto draw on Cursor's pool of frontier models and Copilot Fusion
     on Copilot's pool, each picking the model for a given step automatically, so
-    no single platform or model, including Grok 4.7, was the primary agent.
+    no single platform or model was the primary agent of the project as a
+    whole. Grok 4.7 was one of the models used in the Cursor editor, available
+    under Cursor Auto and by direct choice. The model-card registry scripts/aec_model_cards.py, and the
+    acknowledgements generated from it, call Cursor Grok 4.7 the "primary agent
+    model for this formalization". That older wording describes its role within
+    the Cursor-editor proof work, not the project as a whole,
+    which also used Grok Bot, GitHub Copilot Fusion and Google AI Studio over
+    several months under Lars Warren Ericson's direction.
     The model lists come from the Cursor and Copilot usage reports, which cover
     the accounts as a whole rather than this project alone. Model-card
-    registry: scripts/aec_model_cards.py. No other human
+    registry as above. No other human
     collaborators. The source authors had no involvement.
 
 review:
@@ -148,3 +172,15 @@ review:
 
 limitations:
   - "No external mathematical review has been performed; review is self-assessed."
+  - >-
+    Universe scope: both compared theorems are stated for one arbitrary Lean
+    universe u, with cardinals in Cardinal.{u}. Unboundedness and categoricity
+    on a tail are relative to the cardinals of that universe, while the preprint
+    formulates them for the class of all cardinals. No formal bridge to a
+    class-wide statement is included.
+  - >-
+    Theorem 9.3 is formalized more narrowly than the manuscript: the retained-axis
+    result gives object and mark correspondences for arbitrary retained axes,
+    and bounded-diagram comparison is proved for elementary deletions, while the
+    manuscript also includes diagram comparison for composites. Details are in
+    PALOMAR_PREFLIGHT.md.
