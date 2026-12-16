@@ -63,7 +63,7 @@ MODEL_CARDS: tuple[ModelCard, ...] = (
         label="Cursor Grok 4.7",
         cite_key="Grk47",
         tool_note=(
-            "primary agent model for this formalization: Lean 4 proof development, "
+            "one of the many models used in this formalization, in the Cursor editor: Lean 4 proof development, "
             "English proof notes aligned with the OpenAI paper, dependency-ordered "
             "module wiring under `AEC/`, and constructivity checks. Used via the "
             "Cursor agent environment."

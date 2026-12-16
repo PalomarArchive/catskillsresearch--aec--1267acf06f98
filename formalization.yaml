@@ -147,17 +147,16 @@ automation:
     mode, and using Gemini models in Google AI Studio. It was not one platform used in a homogeneous scripted way. Grok Bot
     and Cursor Auto draw on Cursor's pool of frontier models and Copilot Fusion
     on Copilot's pool, each picking the model for a given step automatically, so
-    no single platform or model was the primary agent of the project as a
-    whole. Grok 4.7 was one of the models used in the Cursor editor, available
-    under Cursor Auto and by direct choice. The model-card registry scripts/aec_model_cards.py, and the
-    acknowledgements generated from it, call Cursor Grok 4.7 the "primary agent
-    model for this formalization". That older wording describes its role within
-    the Cursor-editor proof work, not the project as a whole,
-    which also used Grok Bot, GitHub Copilot Fusion and Google AI Studio over
-    several months under Lars Warren Ericson's direction.
+    no model was the primary agent. The primary agent is Lars Warren Ericson,
+    the human orchestrator. This is not a fully automated formalization: he
+    used many platforms and models in an ad hoc way to push the goals along.
+    Grok 4.7 is one of the many models used, in the Cursor editor. The
+    model-card registry scripts/aec_model_cards.py, and the acknowledgements
+    generated from it, describe it the same way, as one of the many models
+    used. There is no primary agent model.
     The model lists come from the Cursor and Copilot usage reports, which cover
     the accounts as a whole rather than this project alone. Model-card
-    registry as above. No other human
+    registry: scripts/aec_model_cards.py. No other human
     collaborators. The source authors had no involvement.
 
 review:
