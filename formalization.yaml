@@ -58,20 +58,55 @@ status:
 automation:
   methods:
     - method: agent
-      models: ["Grok Bot"]
-      framework: "Cursor"
+      models:
+        - "Grok Bot (automatic model selection)"
+      framework: "Grok Bot (Cursor)"
       role: >-
-        Agent for the Lean 4 / Mathlib formalization, lake build repair, the
-        holes board, and the Challenge / Solution / comparator.json packaging.
+        Autonomous assistant directed by Lars Warren Ericson in chat. Wrote and
+        repaired Lean 4 / Mathlib proofs, ran lake builds on his PC, maintained
+        the holes board and notes, and prepared the Challenge / Solution /
+        comparator.json packaging. Grok Bot chooses its underlying models
+        automatically from Cursor's pool of frontier models.
+    - method: agent
+      models:
+        - "Cursor Auto (automatic model selection)"
+        - "Cursor Composer 2.5"
+        - "Grok 4.7"
+        - "Google Gemini 4 Argon"
+        - "Google Gemini 4 Carbon"
+        - "Google Gemini 4 Neon"
+      framework: "Cursor IDE, Auto mode"
+      role: >-
+        Interactive Lean 4 proof development and repair driven directly by Lars
+        Warren Ericson in the Cursor editor. Auto mode routes each request to a
+        model from Cursor's pool of frontier models; the models listed are those
+        recorded in the model cards.
+    - method: agent
+      models:
+        - "GitHub Copilot Fusion (automatic model selection)"
+        - "OpenAI GPT-6 Luna"
+        - "Fable 5.2"
+        - "other OpenAI GPT-6 models available in Copilot"
+      framework: "GitHub Copilot Fusion in VS Code"
+      role: >-
+        Lean 4 proof development and repository maintenance directed by Lars
+        Warren Ericson in chat. Fusion is a model-selection workflow, not a
+        standalone model; it routes each request to a model from GitHub
+        Copilot's pool, subject to Copilot policies.
     - method: manual
       models: []
       role: >-
-        Lars Warren Ericson chose the formalization route and reviewed the Lean
-        development. The human author takes responsibility for the mathematical
-        claims.
+        Lars Warren Ericson chose the formalization route, directed all three
+        automatic-model-selection agents, and reviewed the Lean development. The
+        human author takes responsibility for the mathematical claims.
   notes: >-
-    Model-card registry: scripts/aec_model_cards.py. No other human
-    collaborators. The source authors had no involvement.
+    The formalization was produced by Lars Warren Ericson chatting with and
+    directing three automatic-model-selection agents: Grok Bot and Cursor Auto,
+    which draw on Cursor's pool of frontier models, and GitHub Copilot Fusion,
+    which draws on Copilot's pool. No single model was the primary agent; which
+    model handled a given step was chosen automatically. Model-card registry:
+    scripts/aec_model_cards.py. No other human collaborators. The source authors
+    had no involvement.
 
 review:
   status: self-assessed
