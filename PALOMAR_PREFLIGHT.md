@@ -1,7 +1,7 @@
 # Palomar registration: eventual categoricity
 
-The [conclusion of Section 14](AEC/Section14/text.md) proves the two main
-theorems announced in Section 1. These are the only
+The two main theorems announced in Section 1, and proved at the
+[conclusion of Section 14](AEC/Section14/text.md), are the only
 [comparison targets](comparator.json):
 
 | Declaration | Claim |
@@ -9,15 +9,15 @@ theorems announced in Section 1. These are the only
 | `AEC.theorem_1_2` | Uniform eventual categoricity: for each infinite LS bound, one threshold works for every AEC with that bound. Categoricity anywhere at or above the threshold gives categoricity everywhere at or above it. |
 | `AEC.theorem_1_3` | Qualitative eventual categoricity: an AEC categorical in unboundedly many cardinals is categorical on a tail. This includes existence, not just uniqueness, at each cardinal on the tail. |
 
-Following the `goubault-larrecq-2-1` layout, [Challenge.lean](Challenge.lean)
-imports only Mathlib and fixes the definitions in the two statements: the
-language, bundled models and their cardinalities, ordinal chains and their
-unions, the AEC structure, LS bounds, categoricity, the uniform threshold,
-unbounded categoricity and categoricity on a tail. These are concrete
-declarations, **not** fillable `definition_names`. Only the two theorem
-proofs are holes in the challenge. [Solution.lean](Solution.lean) imports the
-[actual results](AEC/Section1/Results.lean). Theorem 14.5 supplies 1.3, and
-Proposition 2.3 gives 1.2 from 1.3; neither is an additional registration target.
+The paper states Theorem 1.2 in [01-introduction.tex](source/openai-tex/build/sections/01-introduction.tex), lines 45–56, and Theorem 1.3 at lines 75–78.
+
+## Files
+
+- [Challenge.lean](Challenge.lean) (143 lines) is one self-contained file whose only imports are `Mathlib.ModelTheory.Basic` and `Mathlib.SetTheory.Ordinal.Basic`. It fixes the definitions used in the two statements: the language, bundled models and their cardinalities, ordinal chains and their unions, the AEC structure (Definition 1.1), LS bounds, categoricity, the uniform threshold, unbounded categoricity and categoricity on a tail. Each of these is a verbatim copy (docstrings aside) of the declaration in `AEC/Section1/`. The definitions are concrete, **not** fillable `definition_names`. Only the two theorem proofs are `sorry` in the Challenge.
+- [Solution.lean](Solution.lean) imports [AEC/Section1/Results.lean](AEC/Section1/Results.lean), which supplies the real proofs under the same fully-qualified names, `AEC.theorem_1_2` and `AEC.theorem_1_3`. Theorem 14.5 supplies 1.3, and the route from 1.3 gives 1.2; neither is an additional registration target.
+- [comparator.json](comparator.json): `theorem_names` = `AEC.theorem_1_2`, `AEC.theorem_1_3`; `definition_names` = `[]`; `permitted_axioms` = `propext`, `Classical.choice`, `Quot.sound`.
+- [formalization.yaml](formalization.yaml): metadata and subject codes. The paper gives no MSC codes or keywords (`source/openai-tex/build/main.tex` has no `\subjclass` or `\keywords`), so the codes are proposed from the paper's subject: **03C48** (abstract elementary classes) and **03C35** (categoricity). arXiv class: math.LO.
+- There is no `vendor/` directory; the development uses Mathlib only.
 
 ## Statement fidelity
 
@@ -115,22 +115,18 @@ counterexample arose. Two points of route are disclosed.
   uniform systems of the level; under categoricity these coincide with
   automorphism orbits.
 
-[`infra_11_7_objects`](AEC/Section11/infra_11_7_objects.lean) remains a `sorry`
-hole, so `proposition_11_7` is not yet verified.
+[`infra_11_7_objects`](AEC/Section11/infra_11_7_objects.lean) is proved, as is
+`proposition_11_7`.
 
-Proposition 11.7 has two further obligations of a different kind.
+Proposition 11.7 has two further points.
 
-- **Steps written in English but not yet formalized.** The text spells out the
-  following steps, but Lean has not yet formalized them:
+- **Steps written in English.** The text spells out the following steps; they
+  are now formalized in Lean:
   - the term-presentation clause assembled from Proposition 11.6;
   - mixed downward closure;
   - the first route of Proposition 5.8, with its diagrams, saturation and
     naturality;
   - the exhaustion check.
-
-  Lean's `proposition_5_8` is a residual: it reads diagrams from the package's
-  own `diagram_iso` field and does not build them from reversal and orbit
-  bounds.
 - **A routine reduction, now formalized.** Lean's chain-union clause allows
   arbitrary linearly ordered index types. The paper's chains are ordinal-indexed
   (Section 1, axiom (3)), and Lemma 11.5's union is a transfinite recursion.
@@ -139,22 +135,32 @@ Proposition 11.7 has two further obligations of a different kind.
   ([`GLPreScheme.chain_union_arrows_linear`](AEC/Section11/infra_11_7_union_linear.lean)).
   The text does not state this standard step, and no hypothesis is added.
 
-## Validation
+## Local checks (Dec 15, 2026, on `main`)
 
-Build the two modules and inspect the **solution**, not the challenge:
+- `lake env lean Challenge.lean`: compiles. It also compiles when copied to an empty directory outside the project, with `LEAN_PATH` limited to Mathlib and its dependencies (no project build directory). The only output is the two expected "declaration uses `sorry`" warnings for the statement stubs.
+- `lake build Challenge Solution`: succeeds.
+- `#print axioms AEC.theorem_1_2` and `#print axioms AEC.theorem_1_3` on the Solution: each depends only on `propext`, `Classical.choice` and `Quot.sound`.
+- `../palomar-preflight/compare_challenge_solution_types.sh`: the Challenge and Solution names, universes and types match, and the compared and transitively locked definition values match, including the generated `AEC.OrdinalChain.map_comp_prop._proof_1`.
+- Full `lake build`: succeeds with 0 errors and 0 warnings. `python3 scripts/check_board.py`: 0 problems, 1617 done.
+
+## Running the preflight
+
+From the repository root, with the toolkit checked out as the sibling `../palomar-preflight`:
 
 ```sh
-lake build Challenge Solution
-printf 'import Solution\n#print axioms AEC.theorem_1_2\n#print axioms AEC.theorem_1_3\n' | lake env lean --stdin
+../palomar-preflight/palomar_preflight.sh \
+  --project-root "$PWD" \
+  --sorry-paths "AEC Solution.lean" \
+  --mechanical-only
 ```
 
-Both solution theorems currently depend transitively on `sorryAx`, which is
-not on the comparator allowlist. A successful Lake build alone does not
-validate the proofs; registration requires Palomar Comparator to accept both
-targets on the submitted revision.
+Omit `--mechanical-only` to include the editorial audit. The Challenge's two `sorry` stubs are intended and are not in the `--sorry-paths`.
 
-The completed `AEC.infra_10_6_scheme` and assembled `AEC.proposition_10_6`,
-and the assembled `AEC.lemma_10_8`, have been checked separately with
-`#print axioms`: each depends only on `propext`, `Classical.choice`, and
-`Quot.sound`. This local completion does
-not remove the remaining proof holes elsewhere in the solution.
+Local re-checks without the toolkit:
+
+```sh
+lake build
+lake build Challenge Solution
+printf 'import Solution\n#print axioms AEC.theorem_1_2\n#print axioms AEC.theorem_1_3\n' | lake env lean --stdin
+python3 scripts/check_board.py
+```
