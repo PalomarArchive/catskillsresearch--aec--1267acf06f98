@@ -96,17 +96,21 @@ automation:
     - method: manual
       models: []
       role: >-
-        Lars Warren Ericson chose the formalization route, directed all three
-        automatic-model-selection agents, and reviewed the Lean development. The
+        Lars Warren Ericson directed the work throughout, over several months
+        and several platforms: he chose the formalization route, directed all
+        three automatic-model-selection agents, and reviewed the Lean
+        development. The
         human author takes responsibility for the mathematical claims.
   notes: >-
-    The formalization was produced by Lars Warren Ericson chatting with and
-    directing three automatic-model-selection agents: Grok Bot and Cursor Auto,
-    which draw on Cursor's pool of frontier models, and GitHub Copilot Fusion,
-    which draws on Copilot's pool. No single model was the primary agent; which
-    model handled a given step was chosen automatically. Model-card registry:
-    scripts/aec_model_cards.py. No other human collaborators. The source authors
-    had no involvement.
+    This work was heavily human-directed. Over several months, Lars Warren
+    Ericson directed it across several platforms: chatting with and directing
+    Grok Bot and GitHub Copilot Fusion, and working in the Cursor editor in Auto
+    mode. It was not one platform used in a homogeneous scripted way. Grok Bot
+    and Cursor Auto draw on Cursor's pool of frontier models and Copilot Fusion
+    on Copilot's pool, each picking the model for a given step automatically, so
+    no single platform or model, including Grok 4.7, was the primary agent.
+    Model-card registry: scripts/aec_model_cards.py. No other human
+    collaborators. The source authors had no involvement.
 
 review:
   status: self-assessed
