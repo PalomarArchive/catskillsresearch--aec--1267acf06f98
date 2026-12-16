@@ -753,8 +753,7 @@ def decl_sentence(d) -> str:
 
 
 def translation(lf) -> str:
-    out = ["\\noindent\\emph{AI-generated mathematical-English translation of the Lean module "
-           "(written from the Lean source and its docstrings).}\\par\\smallskip"]
+    out = []
     md = clean_prose(lf.moddoc)
     if md:
         out.append(md_inline(md))
