@@ -455,7 +455,7 @@ def build():
         "graph and reviewed startStep annotations. Difficulty scores are a separate "
         "selection heuristic. Labels, files, details, and hard/soft edges are the "
         "existing AEC catalog. Verification state is holes-verified.json. "
-        "The previous long-form HOLES.md narrative is in HOLES-NOTES.md. "
+        "The previous long-form HOLES.md narrative is in HOLES-NOTES.md (index) and notes/. "
         "Serve with scripts/serve_holes.sh (default http://127.0.0.1:8771/holes.html)."
     )
     if not any("2026-12-02" in str(x) and "Ananova" in str(x) for x in notes):
@@ -514,7 +514,7 @@ def write_md(data):
         "a recorded first step is optional guidance. Difficulty "
         "scores are a heuristic for choosing among open tasks; they do not determine readiness. "
         "Soft edges do not affect status. The previous long-form narrative (statement audits, "
-        "counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).",
+        "counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md), the index of the per-section notes in `notes/`.",
         "",
         f"**Updated:** {data['updated']}\\",
         f"**`sorry` tokens in `AEC/`:** {data['sorryCount']} · "
@@ -573,11 +573,11 @@ def write_md(data):
     L += ["", "## Paper results", "",
           "A done row certifies the Lean statement at the scope shown. In particular, "
           "a Path A result does not prove the paper's claim for arbitrary working schemes. "
-          "See the [6.15–7.13 package scope](HOLES-NOTES.md#sections-615713-package-scope), "
-          "[mixed-level primeness (7.9)](HOLES-NOTES.md#theorem-79-scope), "
-          "[tied freeness over a witnessing chain (7.11)](HOLES-NOTES.md#lemma-711-scope), "
-          "[chain existence and whole-list uniqueness (7.12)](HOLES-NOTES.md#lemma-712-scope), and "
-          "[lifting, continuity and realization of bounded lists (7.13)](HOLES-NOTES.md#theorem-713-scope).", ""]
+          "See the [6.15–7.13 package scope](notes/Section6.md#sections-615713-package-scope), "
+          "[mixed-level primeness (7.9)](notes/Section7.md#theorem-79-scope), "
+          "[tied freeness over a witnessing chain (7.11)](notes/Section7.md#lemma-711-scope), "
+          "[chain existence and whole-list uniqueness (7.12)](notes/Section7.md#lemma-712-scope), and "
+          "[lifting, continuity and realization of bounded lists (7.13)](notes/Section7.md#theorem-713-scope).", ""]
     L += ["| Status | Node | Label | File | Blocked by |", "|---|---|---|---|---|"]
     for n in nodes:
         if n["kind"] == "goal":
@@ -599,7 +599,7 @@ def write_md(data):
         group = [n for n in nodes if n.get("section") == sec]
         L += [f"### Section {sec}", ""]
         if str(sec) == "8":
-            L += ["[Lemma 8.4 witness scope](HOLES-NOTES.md#lemma-84-witness-scope): "
+            L += ["[Lemma 8.4 witness scope](notes/Section8.md#lemma-84-witness-scope): "
                   "`infra_84_thin_witness` is proved on tails with uniformly small lists "
                   "determining the queried entries over the base. This covers relative generators, "
                   "base-realized marks and all empty prescriptions. The unrestricted "

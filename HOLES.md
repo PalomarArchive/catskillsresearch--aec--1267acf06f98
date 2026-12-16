@@ -1,8 +1,8 @@
 # Proof holes (AEC / eventual categoricity)
 
-A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
+A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** (green) when all its hard prerequisites are satisfied; a recorded first step is optional guidance. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md), the index of the per-section notes in `notes/`.
 
-**Updated:** 2026-12-15T21:49:45Z\
+**Updated:** 2026-12-16T00:06:40Z\
 **`sorry` tokens in `AEC/`:** 0 · 0 open · 0 blocked · 0 idk · 1617 done + 0 provisional · 1617 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
@@ -28,7 +28,7 @@ _None._
 
 ## Paper results
 
-A done row certifies the Lean statement at the scope shown. In particular, a Path A result does not prove the paper's claim for arbitrary working schemes. See the [6.15–7.13 package scope](HOLES-NOTES.md#sections-615713-package-scope), [mixed-level primeness (7.9)](HOLES-NOTES.md#theorem-79-scope), [tied freeness over a witnessing chain (7.11)](HOLES-NOTES.md#lemma-711-scope), [chain existence and whole-list uniqueness (7.12)](HOLES-NOTES.md#lemma-712-scope), and [lifting, continuity and realization of bounded lists (7.13)](HOLES-NOTES.md#theorem-713-scope).
+A done row certifies the Lean statement at the scope shown. In particular, a Path A result does not prove the paper's claim for arbitrary working schemes. See the [6.15–7.13 package scope](notes/Section6.md#sections-615713-package-scope), [mixed-level primeness (7.9)](notes/Section7.md#theorem-79-scope), [tied freeness over a witnessing chain (7.11)](notes/Section7.md#lemma-711-scope), [chain existence and whole-list uniqueness (7.12)](notes/Section7.md#lemma-712-scope), and [lifting, continuity and realization of bounded lists (7.13)](notes/Section7.md#theorem-713-scope).
 
 | Status | Node | Label | File | Blocked by |
 |---|---|---|---|---|
@@ -875,7 +875,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 
 ### Section 8
 
-[Lemma 8.4 witness scope](HOLES-NOTES.md#lemma-84-witness-scope): `infra_84_thin_witness` is proved on tails with uniformly small lists determining the queried entries over the base. This covers relative generators, base-realized marks and all empty prescriptions. The unrestricted designated-witness Prop remains unproved: the whole-host tester need not return parameters in U and C. The scoped theorem does not discharge Lemma 8.4 or its use in Lemma 8.5.
+[Lemma 8.4 witness scope](notes/Section8.md#lemma-84-witness-scope): `infra_84_thin_witness` is proved on tails with uniformly small lists determining the queried entries over the base. This covers relative generators, base-realized marks and all empty prescriptions. The unrestricted designated-witness Prop remains unproved: the whole-host tester need not return parameters in U and C. The scoped theorem does not discharge Lemma 8.4 or its use in Lemma 8.5.
 
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
