@@ -4,7 +4,7 @@ public import AEC.Section10.infra_10_7_prime_avoid
 
 /-!
 - result: Definition 10.3 (products of copies of p₀)
-- source: aec.tex:3963
+- source: source/openai-tex/build/sections/10-geometry.tex:108-111
 - step: coding (bridge step (a)): a strong map between models of size λ₀ in K is an arrow of the single-model scheme between their codes at level λ₀ (Proposition 5.6's objects: the K-models coded on λ₀), commuting with the coding isomorphisms; λ₀ is eligible by `D.LamClosed`.
 - excerpt: aec.tex 3963 "These definitions do not depend on the section. Any two sections are joined by a larger one, and the embeddings into that section preserve their types over $ M_{0}.$"; 3941 (Proposition 10.2) "over every $ M_{0} \leq_K A ∈ K $ of size \(λ_{0},\) there is exactly one nonalgebraic extension of $ p_{0}.$ This extension is its free lift."; 2688 (Proposition 6.12) "For bounded types $ p(x) $, $ q(y) $ over $ A $, realize $ p $ in an extension $ B \ge A $ and then realize $ q^{B} $ in a further extension."
 - note: REPAIR OF STUB DECOMPOSITION (Dec 15): bridge step (a) of `infra_10_3_swap_tail`. Proposition 6.12 is proved for the objects of the single-model scheme (`proposition_6_12`, AEC/Section6/ProductTied.lean), so the size-λ₀ sections of Definition 10.3 and the copy of M₀ are coded there (`SMObject.ofModel`). No paper statement changes. Proved (Dec 15): the transported map `eN ∘ g ∘ eM⁻¹` is strong by `transport_strong` and `strong_trans`.

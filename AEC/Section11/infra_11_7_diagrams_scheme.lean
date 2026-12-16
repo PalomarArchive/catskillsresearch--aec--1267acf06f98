@@ -5,7 +5,7 @@ public import AEC.Section11.infra_11_7_diagrams_iso
 /-!
 - result: Proposition 5.8, first route (used for Proposition 11.7, Stage B8): the working scheme
   with the stabilized diagrams
-- source: `AEC/Section5/text.md:122`, `132`–`134`; `AEC/Section11/text.md:128`
+- source: source/openai-tex/build/sections/05-working-schemes.tex:464-469
 - excerpt: "In this case take stabilization bounds and require enough smaller levels below the
   receiving level for the bounded arities in use." ... "Their stabilized equality is canonical,
   and comparisons at different arities commute with restriction: raise the cardinal beyond the

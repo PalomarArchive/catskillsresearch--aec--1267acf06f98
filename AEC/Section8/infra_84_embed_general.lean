@@ -4,7 +4,7 @@ public import AEC.Section8.Lemma84Route
 
 /-!
 - result: Lemma 8.4 (Testing beside an isolated small upper object)
-- source: aec.tex:3407
+- source: source/openai-tex/build/sections/08-marked-increments.tex:416-417
 - step: The presentation-invariant universal-strip result embeds V over A into A_{H'}.
 -/
 

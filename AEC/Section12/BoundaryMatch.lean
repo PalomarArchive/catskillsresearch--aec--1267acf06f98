@@ -6,7 +6,7 @@ public import AEC.Section12.ResultsSupport
 # The match invariant (15) of Theorem 12.2's active step
 
 - result: Theorem 12.2 (Exact geometric boundary lifting), the match invariant (15)
-- source: aec.tex:4774
+- source: source/openai-tex/build/sections/12-geometric-boundaries.tex:445-454
 - step: definition: a bounded tuple match a⁻ ↦ a⁺ of the tops satisfies (15) when D^K(a⁻, b) = D^K(a⁺, h(b)) for every bounded occurrence-tagged boundary list b.
 - excerpt: aec.tex 4774–4776 "Construct nested bounded tuple matches in alternating directions. The invariant for a match a⁻ ↦ a⁺ is D^K(a⁻, b) = D^K(a⁺, h(b)) for every bounded occurrence-tagged b in B⁻. (15) It includes the equality comparisons needed for a partial injection, and initially holds with the empty tuple by Lemma 12.3."
 - note: INTERPRETATION (Dec 15): an occurrence-tagged boundary list is indexed as in Lemma 12.3 (`occ i = ⟨s, x⟩`, x in the proper face s, read in the top through `X.le`), and h(b) is computed facewise by `h.onFace` (the union h of the compatible face maps, 4768); "bounded" is `#(α ⊕ γ) < µ` for the joint list, and the K-diagram is `SD.same` at every infinite bound σ of the list length, exactly as in Lemma 12.3's conclusion.

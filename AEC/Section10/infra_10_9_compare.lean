@@ -4,7 +4,7 @@ public import AEC.Section10.ResultsSupport
 
 /-!
 - result: Theorem 10.9 (No proper pair with unchanged points at one level)
-- source: AEC/Section10/text.md:171
+- source: source/openai-tex/build/sections/10-geometry.tex:539-546
 - step: Pointed categoricity at µ would make this model isomorphic to N over $ M_{0}. $
 - excerpt: Pointed categoricity at µ would make this model isomorphic to N over $ M_{0}, a $ contradiction.
 - note: the tower model is grown from `N` by a strong copy-preserving map, so the two copies of

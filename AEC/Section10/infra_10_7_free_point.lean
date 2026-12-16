@@ -7,7 +7,7 @@ public import AEC.Section6.ProductTied
 
 /-!
 - result: Proposition 10.7 (Change of base for the geometry), converse
-- source: aec.tex:3988 (Proposition 10.2), aec.tex:3986 (Lemma 10.1), aec.tex:4082
+- source: source/openai-tex/build/sections/10-geometry.tex:35-36
 - step: a nonalgebraic realization of p₀ over a λ₀-model realizes the free lift of p₀.
 - excerpt: over every $M_{0} \leq_{K} A \in K$ of size \(λ_{0}\), there is exactly one nonalgebraic extension of $p_{0}$
 - note: the bridge from the model-level data of Definition 10.3 to the tied free lift of

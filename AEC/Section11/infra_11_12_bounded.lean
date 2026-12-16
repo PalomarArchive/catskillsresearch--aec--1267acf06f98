@@ -6,7 +6,7 @@ public import AEC.Section11.infra_11_12_bd_recursion
 
 /-!
 - result: Claim 11.12, second assertion, in `G_L`
-- source: aec.tex 4536
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:802-809
 - step: "For a bounded list of cardinality τ, include its entries successively by this finite
   construction, with the preceding subextension as base, and take unions at limit stages. There are
   finitely many labels. At most τ finite increments therefore add at most κ = max(τ, ℵ₀) < µ

@@ -6,9 +6,7 @@ public import AEC.Section7.infra_79s_tied_type
 
 /-!
 - result: Theorem 7.9 (all-dominated realization), arbitrary working scheme
-- source: aec.tex 3008–3011 ("Apply Proposition 7.8 at level λ with θ = ν. We obtain a pair
-  A ≤ U of level λ such that every tuple of length at most ν in U, jointly with b, has isolation
-  relative to b over A.")
+- source: source/openai-tex/build/sections/07-isolation.tex:528-531
 - step: Proposition 7.8 realizes the lifted type itself, so a realization of the same Galois type
   over B has the same restriction to X and is tied-free over X (Galois types are determined by
   diagrams, Theorem 6.6, at sufficiently closed levels).

@@ -5,7 +5,7 @@ public import AEC.Section6.infra_67s_strip_embed
 
 /-!
 - result: Lemma 8.4 (Testing beside an isolated small upper object)
-- source: aec.tex:3407
+- source: source/openai-tex/build/sections/08-marked-increments.tex:413-414
 - step: Append a universal strip to H, retaining size ν, to obtain H'.
 -/
 

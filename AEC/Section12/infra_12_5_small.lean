@@ -6,7 +6,7 @@ public import AEC.Section12.infra_12_5_witness
 
 /-!
 - result: Lemma 12.5 (Testing on rationally tiled parameter orders)
-- source: aec.tex:4748
+- source: source/openai-tex/build/sections/12-geometric-boundaries.tex:314-317
 - step: for a fixed frozen record, an unequal comparison in any valid configuration differs on designated parameter terms supported on a set of positions of bounded cardinality.
 - excerpt: aec.tex 4746 "Coordinatewise domination between the two valid configurations gives the embedding just constructed, so the query witnessing inequality in the smaller configuration still witnesses inequality after that embedding."; 4748 "An unequal comparison in any valid configuration therefore differs on a designated parameter query of at most that bounded cardinality, retaining c as fixed data."
 - note: stub (Dec 15), REPAIR OF STUB DECOMPOSITION: piece of `infra_12_5_raw`; uses `infra_12_5_embed`, `infra_12_5_witness`.

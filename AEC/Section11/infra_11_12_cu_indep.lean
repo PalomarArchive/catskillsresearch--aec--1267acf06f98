@@ -4,7 +4,7 @@ public import AEC.Section11.Lemma114Support
 
 /-!
 - result: Claim 11.12, final assertion: the new pieces are independent
-- source: aec.tex 4542
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:825-827
 - step: "These sets are independent, together with the pieces of X, because they are subsets of the
   target partition."
 - A family of sets `P` of a pointed system `U` whose images under an arrow `h : U → Y` of `G_L`

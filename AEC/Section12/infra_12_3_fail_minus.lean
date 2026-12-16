@@ -7,7 +7,7 @@ public import AEC.Section11.infra_11_5_split
 
 /-!
 - result: Lemma 12.3 (Joint boundary comparisons)
-- source: aec.tex:4690
+- source: source/openai-tex/build/sections/12-geometric-boundaries.tex:81-83
 - step: (b1) the minus child: splitting off the last axis of X gives the pointed uniform lower layer X⁻, the pointed uniform upper layer Y⁻ and the layer arrow X⁻ → Y⁻, a step of shape Q whose complementary pieces are the upper pieces.
 - excerpt: aec.tex 4682 "Split off the last axis k. The lower layer X⁻ and the upper layer Y⁻ form an arrow X⁻ → Y⁻ of G_L"; 4684 "The extension adds rank µ at a fixed upward closed Q ⊆ L and add no rank at the other labels. Call such a step a step of shape Q."; 4372 "put X_s = Z_s and Y_s = Z_{s∪{k}}".
 - note: proved (Dec 15) from `infra_11_5_split` (Lemma 11.5 split); the complementary pieces are the upper pieces. Split (Dec 15), REPAIR OF STUB DECOMPOSITION: piece of `infra_12_3_up_failing` (split into minus child, image witness, plus child, reindexing, failing lists and assembly); no hypothesis beyond `infra_12_3_up_failing`'s own.

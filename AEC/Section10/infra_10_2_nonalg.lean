@@ -5,7 +5,7 @@ public import AEC.Section4.StableDiagramConstruction
 
 /-!
 - result: Proposition 10.2 (A minimal type)
-- source: aec.tex:3994
+- source: source/openai-tex/build/sections/10-geometry.tex:49-54
 - step: There is a nonalgebraic singleton type at this level.
 - excerpt: There is a nonalgebraic singleton type at this level. For example, extend an order presentation by a fresh skeleton point. That point is outside the old model: if it were a labeled term on finitely many old indices, adding a second distinct skeleton point with the same order pattern over those indices would make both equal that term, contrary to the distinctness of the skeleton.
 - note: realized here by a strong extension of size above λ₀ (K is categorical in unboundedly many

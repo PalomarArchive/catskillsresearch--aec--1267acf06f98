@@ -5,7 +5,7 @@ public import AEC.Section7.GeneralTheorem79Scheme
 
 /-!
 - result: Lemma 8.2 (The pair isomorphism test)
-- source: AEC/Section8/text.md:28
+- source: source/openai-tex/build/sections/08-marked-increments.tex:73-78
 - step: Existence is Theorem 7.9 applied to the finite prescription.
 - excerpt: Proof. Existence is Theorem 7.9 applied to the finite prescription. The pointed existence and uniqueness assertions follow from Proposition 7.5: its back-and-forth form retains prescribed bounded tuples with the same type together with the mark. Necessity of the displayed type condition follows from invariance.
 -/

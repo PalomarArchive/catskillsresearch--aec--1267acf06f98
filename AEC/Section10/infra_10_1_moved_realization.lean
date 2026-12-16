@@ -6,7 +6,7 @@ public import AEC.Section10.infra_10_1_move_query
 
 /-!
 - result: Lemma 10.1 (Preservation of nonalgebraicity)
-- source: aec.tex 3988
+- source: source/openai-tex/build/sections/10-geometry.tex:20-24
 - step: "Suppose that the free lift were realized by c ∈ B. Include equality with c among its
   tests. To evaluate that test, the free-extension construction moves c into A, over enough of the
   chosen approximations for p. Its value is then the value of equality with an element of A."

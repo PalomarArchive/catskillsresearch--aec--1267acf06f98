@@ -12,7 +12,7 @@ public import AEC.Section8.Lemma84Route
 
 /-!
 - result: Lemma 8.4 (Testing beside an isolated small upper object)
-- source: aec.tex:3416
+- source: source/openai-tex/build/sections/08-marked-increments.tex:448-460
 - step: Disagreement on the questioned test yields a small joint test from U and C.
 -/
 

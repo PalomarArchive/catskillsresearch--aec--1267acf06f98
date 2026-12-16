@@ -4,7 +4,7 @@ public import AEC.Section12.infra_12_2_act_atomic
 
 /-!
 - result: Theorem 12.2 (Exact geometric boundary lifting)
-- source: aec.tex:4786
+- source: source/openai-tex/build/sections/12-geometric-boundaries.tex:499-504
 - step: (g') the union map: a matched family covering both tops whose finite parts satisfy (15) is a K-isomorphism of the tops restricting to the prescribed h_s on every proper face.
 - excerpt: aec.tex 4786 "The union map is onto and preserves every atomic formula and its negation, because any finite tuple occurs in a stage. It is therefore a K-isomorphism of the tops; the same map criterion also supplies strongness directly. Equality tests in (15) show that its restriction to each proper face is the prescribed h_s."
 - note: stub (Dec 15), REPAIR OF STUB DECOMPOSITION: piece of `infra_12_2_succ_active` (fewer-axis lifting on one common class `infra_12_2_act_fewer`, top cardinality `infra_12_2_act_card`, the empty match `infra_12_2_act_match_empty`, the forward step `infra_12_2_act_forward`, the backward step `infra_12_2_act_backward`, the alternating chain `infra_12_2_act_chain`, the union map `infra_12_2_act_unionmap` with atomic preservation `infra_12_2_act_atomic`, and the assembly); no hypothesis beyond `infra_12_2_succ_active`'s own.

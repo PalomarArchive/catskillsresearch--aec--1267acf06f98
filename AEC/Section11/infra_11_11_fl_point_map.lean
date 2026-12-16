@@ -4,7 +4,7 @@ public import AEC.Section11.infra_11_11_fl_iso_closure
 
 /-!
 - result: Claim 11.11, internal lemma
-- source: aec.tex:4456
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:723-724
 - step: a pointed system map carries points to points.
 - excerpt: aec.tex 4456 "It carries every lower vertex onto its counterpart and preserves the pointed closure"
 - note: proved (Dec 15). Stub (Dec 15), REPAIR OF STUB DECOMPOSITION: split of `infra_11_11_fl_approx` (see HOLES-NOTES "infra_11_11_fl_approx split").

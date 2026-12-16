@@ -5,7 +5,7 @@ public import AEC.Section11.TiledPresentation
 
 /-!
 - result: Theorem 12.2 (Exact geometric boundary lifting)
-- source: aec.tex:4782
+- source: source/openai-tex/build/sections/12-geometric-boundaries.tex:437-439
 - step: (i3) every boundary occurrence of the target, read in the top through the tiled presentation, is represented by a term of a designated part J_A whose vertex order contains the face's.
 - excerpt: aec.tex 4770 "Every proper face is generated on the fixed point positions, all buffers, and its designated tiles, so its chosen representations omit the top-only tile."; 4728 "Let B be the union of the designated term sets E(J_A), with the term representations inherited from E. Occurrences may retain their designated-part tags."
 - note: stub (Dec 15), REPAIR OF STUB DECOMPOSITION: piece of `infra_12_2_fw_ident` (levels closed under the Lemma 12.5 bound `infra_12_2_id_levels`, the tiled order as Lemma 12.5's rationally tiled order `infra_12_2_id_bridge`, boundary occurrences as designated-part terms `infra_12_2_id_query_out`, designated-part terms as boundary occurrences `infra_12_2_id_query_in`, agreement of two outputs on a bounded query `infra_12_2_id_agree`, transfer of the prescribed value `infra_12_2_id_back`, and the assembly, which amalgamates the two enlargements over J and applies Lemma 12.5); no hypothesis beyond `infra_12_2_fw_ident`'s own, except the outputs of the earlier steps of the same proof.

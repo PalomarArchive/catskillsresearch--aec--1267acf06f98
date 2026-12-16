@@ -4,7 +4,7 @@ public import AEC.Section6.FreeExtension
 
 /-!
 - result: Galois types along a permitted arrow
-- source: AEC/Section6/TupleOver.lean
+- source: source/openai-tex/build/sections/08-marked-increments.tex:270-271
 - step: a permitted arrow of the host preserves the Galois type over the base.
 -/
 

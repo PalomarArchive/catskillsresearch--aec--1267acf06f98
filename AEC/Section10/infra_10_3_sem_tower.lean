@@ -7,7 +7,7 @@ public import AEC.Section10.ResultsSupport
 
 /-!
 - result: Definition 10.3 (products of copies of p₀)
-- source: aec.tex:3963
+- source: source/openai-tex/build/sections/10-geometry.tex:126-127
 - step: product clause (tower): a product xs ++ [x] in a size-λ₀ section is realized with x outside a size-λ₀ model holding M₀ and xs, inside an amalgam of size λ₀.
 - excerpt: aec.tex 3967 "an identification of two copies of that type is witnessed in an amalgam"; 2688 (Proposition 6.12) "realize $ p $ in an extension $ B \ge A $ and then realize $ q^{B} $ in a further extension. The joint type of $ (x, y) $ over $ A $, denoted $ p \otimes q $, is independent of all choices."
 - note: REPAIR OF STUB DECOMPOSITION (Dec 15): one of the six product clauses of Definition 10.3 (`MinimalData.ProductAxioms`), proved for the products `MinimalData.SemProduct` built as in Proposition 6.12, so that Theorem 14.5 has minimal data with the product clauses (`infra_14_5_point_data`).

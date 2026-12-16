@@ -6,7 +6,7 @@ public import AEC.Section11.TiledMoveGeom
 
 /-!
 - result: Proposition 11.6 (Tiled presentations)
-- source: aec.tex 4388-4422
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:227-255
 - step: clause (2), induced arrows.
 - excerpt: 4397 '2. Order embeddings of the corresponding tiles and buffers, fixing the initial pointed data, induce arrows, including between different eligible levels.'; 4418 'Next consider componentwise order embeddings into enlarged tiles and buffers ... This contradicts independence of a over D_s(X). Lemma 11.4 therefore gives an arrow. The proof did not require equal source and target sizes.'
 - note: pre-decomposition of `proposition_11_6` (Dec 8); interpretation of the statement in `Proposition116Clauses.lean`, not a repair. Proof: the induced embedding `tiledEmb` (`TiledInduced.lean`) preserves relative independence (`tiledEmb_preservesRelIndep`, `TiledMoveGeom.lean`: the finite dependence witness is moved into the old tiles by `exists_zdata`, `TiledMove.lean`), so Lemma 11.4 makes it an arrow. The standing hypothesis `ls K ≤ D.lam0` is used by Lemma 11.4.

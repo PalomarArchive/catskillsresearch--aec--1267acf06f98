@@ -4,7 +4,7 @@ public import AEC.Section11.TiledAlignment
 
 /-!
 - result: Proposition 11.7, aligned small geometric system (Stage B5)
-- source: `AEC/Section11/text.md:118`
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:410-422
 - excerpt: "Given at most a parameters in the large system, the resulting small presentation
   contains them, has size a in every tile and buffer, and computes the support records of all
   its θ-tuples correctly. Its inclusion is an actual arrow by Proposition 11.6."

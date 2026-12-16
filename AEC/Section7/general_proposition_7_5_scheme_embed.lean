@@ -7,7 +7,7 @@ public import AEC.Section7.infra_79s_galois_trans
 
 /-!
 - result: Proposition 7.5 (1), arbitrary working scheme
-- source: aec.tex:3163 ("Proposition 7.5. Let Y be all-dominated over X + b at a sufficiently closed eligible level µ. 1. If an extension N of X contains a tuple b' of the same type over X, there is an arrow Y → N over X sending b to b'. The target may be at a larger eligible level.")
+- source: source/openai-tex/build/sections/07-isolation.tex:207-213
 - step: Its embedding into an actual ambient is Proposition 7.5.
 - note: cited by Theorem 7.9 (aec.tex 3217: "An all-dominated realization embeds over X, b into
   any actual ambient containing a realization of that type, with the mixed-level conventions of

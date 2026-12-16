@@ -4,7 +4,7 @@ public import AEC.Section7.ChainEngine
 
 /-!
 - result: Claim 11.10, internal lemma
-- source: aec.tex:4494
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:620-643
 - step: the transfinite recursion along a branch: the coherent-chain engine with associativity required only for composable arrows.
 - excerpt: aec.tex 4494 "Build a tree of extensions of X at level µ. ... At limit nodes take unions along the branch."
 - note: copy (Dec 14) of `infra_78_coherent_chain_engine` (AEC/Section7/ChainEngine.lean, same recursion `infra_78_engine`, same proof), REPAIR OF STUB DECOMPOSITION for `infra_11_10_tb_branch`. The only change is that associativity `hassoc` is assumed only for composable arrows (`Arr s t f → Arr t u g → Arr u v h → ...`). The stages of a branch are `TbStage` values and the arrows are tagged with their end stages (`Option (Σ ...)`, with `none` the identity), so composition is only meaningful on composable pairs. The original asks for associativity of all maps, which fails off-domain (handoff of Dec 14).

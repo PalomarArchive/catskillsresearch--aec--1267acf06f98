@@ -7,7 +7,7 @@ public import AEC.Section11.infra_11_4_criterion_fwd
 
 /-!
 - result: Claim 11.11, internal lemma
-- source: aec.tex:4648
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:521-527
 - step: a coordinate independent over cl(P(X_s) ∪ D_s(Y)) is fresh for some extension of the pieces (Lemma 11.4).
 - excerpt: aec.tex 4608 "At a single label s, the corresponding condition is independence over cl(P(X_s) ∪ D_s(Y)). For several labels these relative conditions assemble into joint freshness by Lemma 11.4."
 - note: proved (Dec 15). Split (Dec 15), REPAIR OF STUB DECOMPOSITION: split of `infra_11_11_free_lift` by the paragraphs of the proof of Claim 11.11 (aec.tex 4648-4658). Route: at every label extend the image of the pieces of X to a relative basis over D_t(Y) (infra_11_4_extend_relbasis; arrows preserve relative independence, aec.tex 4280), at s also containing x; relative bases form a witnessing partition (Lemma114Replace / infra_11_4_assemble).

@@ -7,7 +7,7 @@ public import AEC.Section11.Claim1110Pos
 
 /-!
 - result: Claim 11.12, second assertion, in `G_L`: the limit step
-- source: aec.tex 4536; Lemma 11.5 (4362, 4368, 4370)
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:164-166
 - step: "and take unions at limit stages" (4536); "Same-level chains of total size the level have
   unions in G_L, with the common-upperbound clause also for arrows into a larger eligible level"
   (4362); "For a continuous chain, extend witnessing pieces successively using Lemma 11.4, and take

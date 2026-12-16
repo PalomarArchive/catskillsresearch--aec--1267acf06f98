@@ -5,7 +5,7 @@ public import AEC.Section11.Repiece
 
 /-!
 - result: Theorem 14.3 (Exact lifting at every larger cardinal)
-- source: AEC/Section14/text.md:70
+- source: source/openai-tex/build/sections/14-cardinal-transfer.tex:210-216
 - step: We construct continuous chains of subsystems and compatible full system isomorphisms f_i.
 - excerpt: We construct continuous chains of subsystems $ (U_{i^{−}}: i < δ), (U_{i^{+}}: i < δ), $ and compatible full system isomorphisms $ f_{i}: U_{i^{−}} ≃ U_{i^{+}}. $ Every proper-face restriction of $ f_{i} $ is the given $ h_{t} $ on that subface. Their pieces are increasing subsets of the chosen global partitions. Nongrowing vertices are retained in full; all growing pieces at stage i have the same cardinality $ ρ_{i} < $ κ, at least γ.
 

@@ -4,7 +4,7 @@ public import AEC.Section12.StrictTree
 
 /-!
 - result: Lemma 12.3 (Joint boundary comparisons)
-- source: aec.tex:4698
+- source: source/openai-tex/build/sections/12-geometric-boundaries.tex:119-121
 - step: (t4) a stage of strict height succ ϵ (levels i < succ ϵ, i.e. i ≤ ϵ) is a BranchTree of height ϵ with the splitting property: reindex the bounds along Order.lt_succ_iff.
 - excerpt: aec.tex 4698 "We construct a binary tree of branch worlds C_η in G_L, for η ∈ ≤ϵ2, and a single increasing reference chain (R_i: i ≤ ϵ) in that scheme."
 - note: stub (Dec 15), REPAIR OF STUB DECOMPOSITION: piece of `infra_12_3_up_tree` (t0 stages `StrictTree` in Section12/StrictTree.lean; t1 successor top level `infra_12_3_tree_succ`; t2 limit top level `infra_12_3_tree_limit`; t3 recursion: root `infra_12_3_tree_root`, adding a top level `infra_12_3_tree_extend`, unions of chains of stages `infra_12_3_tree_union`, Zorn `infra_12_3_tree_zorn`; t4 reading the stage of strict height succ ϵ as a BranchTree `infra_12_3_tree_out`, and the assembly); no hypothesis beyond `infra_12_3_up_tree`'s own.

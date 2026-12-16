@@ -6,7 +6,7 @@ public import AEC.Section4.Prop43BAF
 /-!
 - result: Proposition 5.8, first route (used for Proposition 11.7, Stage B8): the stabilized
   comparison and homogeneity at a receiving level
-- source: `AEC/Section5/text.md:132`–`134`; `AEC/Section11/text.md:128`
+- source: source/openai-tex/build/sections/05-working-schemes.tex:508-534
 - excerpt: "At a receiving level µ of countable cofinality, close below µ under these
   thresholds and under choices of a sufficiently large smaller eligible cardinal for each
   arity. Enumerate each of two objects by countably many nested bounded lists. To extend a

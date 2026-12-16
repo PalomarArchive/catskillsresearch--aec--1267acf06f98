@@ -6,7 +6,7 @@ public import AEC.Section11.infra_11_7_template_arrows
 /-!
 - result: Proposition 11.7, the presentation clause with naturality of term lists (Stages B3
   and B8 combined)
-- source: `AEC/Section11/text.md:114`, `128`
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:390-395
 - excerpt: "Proposition 11.6 supplies term presentations and mixed presentation arrows before
   categoricity. By the assumed categoricity, every object at an input level is isomorphic to
   its presentation." ... "Order embeddings and order amalgamation make the diagrams natural on

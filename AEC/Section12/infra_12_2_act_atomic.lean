@@ -5,7 +5,7 @@ public import AEC.Section4.Prop43BAF
 
 /-!
 - result: Theorem 12.2 (Exact geometric boundary lifting)
-- source: aec.tex:4786
+- source: source/openai-tex/build/sections/12-geometric-boundaries.tex:499-501
 - step: equal bounded K-diagrams preserve every atomic formula and its negation (equalities, function values, relations) on the matched tuples.
 - excerpt: aec.tex 4786 "The union map is onto and preserves every atomic formula and its negation, because any finite tuple occurs in a stage."
 - note: stub (Dec 15), REPAIR OF STUB DECOMPOSITION: piece of `infra_12_2_succ_active` (fewer-axis lifting on one common class `infra_12_2_act_fewer`, top cardinality `infra_12_2_act_card`, the empty match `infra_12_2_act_match_empty`, the forward step `infra_12_2_act_forward`, the backward step `infra_12_2_act_backward`, the alternating chain `infra_12_2_act_chain`, the union map `infra_12_2_act_unionmap` with atomic preservation `infra_12_2_act_atomic`, and the assembly); no hypothesis beyond `infra_12_2_succ_active`'s own.

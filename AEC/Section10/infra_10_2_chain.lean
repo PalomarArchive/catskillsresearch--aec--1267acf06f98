@@ -6,7 +6,7 @@ public import AEC.Section2.DirectedLimit
 
 /-!
 - result: Proposition 10.2 (A minimal type)
-- source: aec.tex:3998–4004
+- source: source/openai-tex/build/sections/10-geometry.tex:64-69
 - step: Construct a continuous chain (A_i : i ≤ ϵ) of models of size λ₀ and types p_η over A_i.
 - excerpt: Construct a continuous chain $ (A_{i}: i ≤$ ϵ) of models of size \(λ_{0}\) and types $ p_{η}$ over $ A_{i},$ for η ∈ 2, as follows. At a successor step, split every current $ p_{η}$ over a model extending $ A_{i}.$ ... At a limit take the unions of the common bases and, separately on each branch, of its coherent witness models.
 - note: a continuous chain of length δ ≤ λ₀ of fans (a λ₀-base with a family of witnessed types over

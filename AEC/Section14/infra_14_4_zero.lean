@@ -7,7 +7,7 @@ public import AEC.Section10.Results
 
 /-!
 - result: Corollary 14.4 (Pointed categoricity on a tail)
-- source: AEC/Section14/text.md:103
+- source: source/openai-tex/build/sections/14-cardinal-transfer.tex:329-336
 - step: On zero axes the only active piece is a basis of the whole point geometry.
 - size: Its size is the model cardinality by Corollary 10.10 ("for every pointed model M with ‖M‖ > λ, |P(M)| = rk(P(M)) = ‖M‖"), so the statement carries the threshold λ.
 - excerpt: Proof. On zero axes the only active piece is a basis of the whole point geometry. Its size is the model cardinality by Corollary 10.10. Apply Theorem 14.3 with the one-element cardinal assignment κ. The boundary is empty.

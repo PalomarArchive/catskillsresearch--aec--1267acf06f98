@@ -5,7 +5,7 @@ public import AEC.Section10.infra_10_9_faces
 
 /-!
 - result: Theorem 10.9 (No proper pair with unchanged points at one level)
-- source: AEC/Section10/text.md:132
+- source: source/openai-tex/build/sections/10-geometry.tex:415-418
 - step: Choose λ at a common level for all finite marked constructions for these descriptors. ...
   We next construct coherent finite systems.
 - excerpt: Take the set of anchored descriptors from Lemma 10.8. Choose λ at a common level for all

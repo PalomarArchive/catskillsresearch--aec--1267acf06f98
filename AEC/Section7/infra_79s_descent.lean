@@ -4,7 +4,7 @@ public import AEC.Section7.infra_79s_mixed_76
 
 /-!
 - result: Theorem 7.9 (all-dominated realization), arbitrary working scheme
-- source: aec.tex:3022–3026 ("Fix any bounded tuple d in U'. The tuple (b, d) is still bounded at ν. The maps in (6) place all its images in A'. ... Lemma 6.17 gives tp(b, d/A) = tp(b, d/A')^fr_A. The type on the left is isolated, by the length-ν assertion at level λ. Its uniform fragment bound for the actual arity |b, d| < ν is below ν. Downward transfer gives isolation of tp(b, d/A') relative to b.")
+- source: source/openai-tex/build/sections/07-isolation.tex:556-573
 - step: This argument applies separately to every bounded d ⊆ U'; it makes no assumption that d lies in one stage of the countable construction. Thus U' is all-dominated over A' + b.
 - note: general-scheme version of `infra_79_descent` (single-model). Ingredients: Lemma 6.17
   (`general_lemma_6_17`, proved for arbitrary schemes) and the mixed-level Lemma 7.6

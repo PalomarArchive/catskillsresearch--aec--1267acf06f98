@@ -5,7 +5,7 @@ public import AEC.Section11.Lemma114Support
 
 /-!
 - result: Claim 11.11, internal lemma
-- source: aec.tex:4648
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:723-725
 - step: a vertex-bijective arrow of G_L carries D_s(Y) onto D_s(V) and closure membership over it.
 - excerpt: aec.tex 4656 "It carries every lower vertex onto its counterpart and preserves the pointed closure, so F_i[D_s(Y)] = D_s(V). Transporting the dependence witness gives a_i ∈ cl(c ∪ D_s(V)) for every i."
 - note: proved (Dec 15); bijectivity is not needed for this direction (any arrow of G_L preserves independence and point sets). Split (Dec 15), REPAIR OF STUB DECOMPOSITION: split of `infra_11_11_free_lift` by the paragraphs of the proof of Claim 11.11 (aec.tex 4648-4658). Route: independence is point independence (IsPointed.indep_eq), preserved by strong pointed maps (pointIndep_map_iff); RelativeSpan is carried by GeometricArrow.image_relativeSpan-style arguments with bijectivity at the lower vertices.

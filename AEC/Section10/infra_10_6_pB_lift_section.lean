@@ -6,7 +6,7 @@ public import AEC.Section10.infra_10_6_pB_restrict
 
 /-!
 - result: Proposition 10.6 (Pointed working levels)
-- source: AEC/Section10/text.md:82
+- source: source/openai-tex/build/sections/10-geometry.tex:266-276
 - step: The restriction of p^{B'} along a pointed arrow B → B' (computed in a section at B's level, aec.tex 2802) is p^B.
 - note: lifting clause of Proposition 10.6 (aec.tex 4070 'Uniqueness and transitivity of free extension prove the assertion for pointed arrows'): the restriction of the nonalgebraic extension over B' to B is a nonalgebraic extension of p₀ over B, so it is p^B by uniqueness (infra_10_6_pB_testing)
 - excerpt: For a pointed model B at such a level, $ p_{0} $ has a unique nonalgebraic extension $ p^{B} $ over B; it is its free lift. This family lifts freely along pointed arrows, including the permitted mixed arrows.

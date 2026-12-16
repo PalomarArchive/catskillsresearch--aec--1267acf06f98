@@ -4,7 +4,7 @@ public import AEC.Section11.Claim1110Pos
 
 /-!
 - result: Claim 11.10 (Uniqueness of finite fresh types)
-- source: AEC/Section11/text.md:168-170
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:606-610
 - step: a same-level amalgam in the working scheme `G_L` identifying the fresh tuples is a common type in `G_L` (the converse reading of "different types" in the bounded-testing step).
 - excerpt: aec.tex 4488 "suppose two finite jointly fresh tuples b^0, b^1 have different types over X. Bounded testing gives a bounded tuple f from X such that D(f, b^0) ≠ D(f, b^1)."; 4338 Definition 11.1 (arrows of `G_L`); 4426 Proposition 11.7 "with its actual system isomorphisms and its arrows from Definition 11.1".
 - note: interpretation, not a repair (Dec 8): permitted arrows of the scheme are the arrows of Definition 11.1 (`GLSchemeBase.permitted_iff`); objects of the scheme at `μ` are uniform at `μ` (`GLSchemeBase.uniform`).

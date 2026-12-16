@@ -9,7 +9,7 @@ public import AEC.Section8.Lemma82StepsSupport
 
 /-!
 - result: Lemma 9.5 (Joint diagrams on the boundary), reduction of the successor step
-- source: AEC/Section9/text.md:157
+- source: source/openai-tex/build/sections/09-marked-boundaries.tex:504-508
 - step: the type claim for bounded upper boundary lists gives the full boundary diagrams.
 - excerpt: "To pass from this type equality to the full pair diagrams, retain an arbitrary
   bounded tuple a from the lower face X⁻. ... Every bounded boundary list is of this form. Thus

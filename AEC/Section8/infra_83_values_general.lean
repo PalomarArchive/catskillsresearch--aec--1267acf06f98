@@ -10,7 +10,7 @@ public import AEC.Section8.infra_83_remove_arity_general
 
 /-!
 - result: Lemma 8.3 (The marked-pair template)
-- source: AEC/Section8/text.md:42
+- source: source/openai-tex/build/sections/08-marked-increments.tex:132-139
 - step: There is a fixed set-sized finitary term template $ F^{b} $ such that, on a further class of sufficiently closed eligible levels, its values on well-orders are objects of $ C^{b}. $
 -/
 

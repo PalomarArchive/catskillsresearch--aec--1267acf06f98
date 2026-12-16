@@ -6,7 +6,7 @@ public import AEC.Section12.infra_12_2_succ_inactive
 
 /-!
 - result: Lemma 12.3 (Joint boundary comparisons)
-- source: aec.tex:4680
+- source: source/openai-tex/build/sections/12-geometric-boundaries.tex:66-70
 - step: top label inactive: every vertex is the vertex at its largest active lower label, contained in the largest active label u, so the prescribed map at u gives all comparisons.
 - excerpt: aec.tex 4680 "If the top label is inactive, let u be the largest active label. It is a proper subset of the axis set, and the top vertex is $ X_{u}.$ Every vertex is the vertex at its largest active lower label, which is contained in u. Thus the map at u already gives all the comparisons in question."
 - note: REPAIR OF STUB DECOMPOSITION (Dec 15): inactive-top case of `infra_12_3_above` (aec.tex 4680), as for `infra_12_2_succ_inactive`. Proof route: Corollary 10.10 (`infra_12_2_inactive_bij`) makes `X_{a(s)} → X_s` and `X_u → X_top` bijective above its threshold; every occurrence is moved to `X_u` along these bijections, the prescribed maps commute with the inclusions, and the bounded diagram is carried by the strong isomorphism `h_u` and by the strong inclusions into the tops.

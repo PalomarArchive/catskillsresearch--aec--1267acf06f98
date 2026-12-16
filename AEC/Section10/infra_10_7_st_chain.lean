@@ -6,7 +6,7 @@ public import AEC.Section7.Lemma712Products
 
 /-!
 - result: Proposition 10.7 (Change of base for the geometry), converse
-- source: aec.tex:4082
+- source: source/openai-tex/build/sections/10-geometry.tex:340-357
 - step: Theorem 7.13 gives a continuous witness chain (A_i : i ≤ θ) inside a λ₀-section N.
 - excerpt: Take a strong section $N \leq_K B $ of size \(λ_{0}\) containing $ M_{0},$ Z, and all the copies. Their finite sublists have product type over $ M_{0}.$ The independent-list and finite-domination conclusions of Theorem 7.13 give a continuous witness chain $ (A_{i}: i ≤$ θ) inside N, starting at $ M_{0},$ in which $ x_{i}$ is free over $ A_{i}$ from $ M_{0}$ and is included in $ A_{i+1}.$ One may keep the chain inside N: at each step primeness embeds the required all-dominated increment into N over its already placed base and the specified next list. At limits finite domination keeps the next finite list free, and unions remain strong in N.
 - note (restated Dec 13, fidelity): the earlier statement also placed the test `Z` inside the

@@ -6,7 +6,7 @@ public import AEC.Section14.infra_14_3_st_lim_top
 
 /-!
 - result: Theorem 14.3 (Exact lifting at every larger cardinal)
-- source: AEC/Section14/text.md:90
+- source: source/openai-tex/build/sections/14-cardinal-transfer.tex:279-289
 - step: At a nonzero limit i < δ, take componentwise unions and put f_i = ⋃_{j<i} f_j.
 - excerpt: At a nonzero limit $ i < \delta $, take componentwise unions and put $ f_{i} = \bigcup_{j<i} f_{j} $. The maps are coherent, so $ f_{i} $ is an onto isomorphism between these unions, with its required face restrictions. The component unions are strong submodels of the actual ambient vertices by the AEC common-upper-bound axiom. Union pieces are still independent by finite character. Every point in a union vertex occurs at some stage and has a finite support in that stage's selected pieces, so the union pieces span.
 

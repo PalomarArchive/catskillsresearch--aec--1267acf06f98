@@ -8,7 +8,7 @@ public import AEC.Section6.infra_610s_unique
 /-!
 - result: Lemma 7.2 (second assertion, "Moreover" clause, mixed-level form), arbitrary working
   scheme
-- source: aec.tex 2823-2830
+- source: source/openai-tex/build/sections/07-isolation.tex:64-69
 - step: "Moreover this type is isolated relative to u, using the same isolating fragment as q.
   The second assertion also holds when A is at a smaller eligible level than B, provided (u, c)
   and the required uniform bounds are below the level of A."

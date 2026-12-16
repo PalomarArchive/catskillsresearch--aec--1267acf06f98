@@ -10,7 +10,7 @@ public import AEC.Section8.infra_82_mark_type_iso_general
 
 /-!
 - result: Lemma 8.2 (The pair isomorphism test), reflection step, mark marginal
-- source: aec.tex 3323, 3303, 2710
+- source: source/openai-tex/build/sections/08-marked-increments.tex:24-26
 - step: "Moreover, comparisons of bounded pair tuples are preserved and reflected when two pairs at
   one common small level are mapped to two pairs at a common larger eligible level." (3323)
 - excerpt: Definition 8.1 (3303) "for every arrow X → X', including an arrow between eligible

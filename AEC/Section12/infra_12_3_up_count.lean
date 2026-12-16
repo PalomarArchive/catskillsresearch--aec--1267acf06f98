@@ -4,7 +4,7 @@ public import AEC.Section11.infra_11_10_orbit_bound
 
 /-!
 - result: Lemma 12.3 (Joint boundary comparisons)
-- source: aec.tex:4720
+- source: source/openai-tex/build/sections/12-geometric-boundaries.tex:112-114
 - step: (h) the count: 2^ϵ lists of length at most σ in pairwise different orbits over at most χ parameters contradict the bound χ of Lemma 6.1.
 - excerpt: aec.tex 4696 "so that Lemma 6.1 gives at most χ orbits of σ-lists over χ parameters"; 4720 "Consequently the 2^ϵ lists j_η (f_η) lie in different orbits over A. This contradicts the bound χ."
 - note: REPAIR OF STUB DECOMPOSITION (Dec 15): piece of `infra_12_3_act_upper` (split (a)–(h) of its file note).

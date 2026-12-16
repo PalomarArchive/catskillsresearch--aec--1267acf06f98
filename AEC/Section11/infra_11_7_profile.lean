@@ -8,7 +8,7 @@ public import AEC.Section11.infra_11_5_union
 
 /-!
 - result: Proposition 11.7, system profiles and their recurrence (Stage B6, first half)
-- source: `AEC/Section11/text.md:118`
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:410-422
 - excerpt: "Number these orbits and record the arrows between them, together with the partial
   map from support records to orbit names. This is again a bounded palette. If reversal fails
   unboundedly often, choose repeated profiles at eligible levels a < µ exactly as in

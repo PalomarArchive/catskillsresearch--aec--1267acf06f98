@@ -4,7 +4,7 @@ public import AEC.Section8.infra_83_XY_natural_general
 
 /-!
 - result: Lemma 8.3 (The marked-pair template)
-- source: AEC/Section8/text.md:42
+- source: source/openai-tex/build/sections/08-marked-increments.tex:132-139
 - step: the composite X_H → Y_H → L_H is F of the inclusion J_H → J_H + W_H.
 -/
 

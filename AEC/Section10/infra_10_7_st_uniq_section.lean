@@ -4,7 +4,7 @@ public import AEC.Section10.infra_10_7_st_uniq_support
 
 /-!
 - result: Proposition 10.7 (Change of base for the geometry), converse
-- source: aec.tex:4084 (types over M₀ computed in sections, Definition 10.3, aec.tex 4048–4054)
+- source: source/openai-tex/build/sections/10-geometry.tex:355-357
 - step: In particular D^K(x_j, Z) is determined by p₀ and tp(Z/M₀).
 - note: a product over a λ₀-model is already a product inside any λ₀-section containing the base,
   the list and the witnessing models (aec.tex 4054: "These definitions do not depend on the

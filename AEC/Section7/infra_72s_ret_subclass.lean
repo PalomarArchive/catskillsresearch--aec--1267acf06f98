@@ -5,7 +5,7 @@ public import AEC.Section6.infra_general_tail_closed_under_subclass
 
 /-!
 - result: Lemma 7.2 (same-level), amalgamation and retractions
-- source: aec.tex:2643
+- source: source/openai-tex/build/sections/06-calculus.tex:249
 - step: The retraction tail is an eligible subclass.
 -/
 

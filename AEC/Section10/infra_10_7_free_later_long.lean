@@ -5,7 +5,7 @@ public import AEC.Section10.infra_10_7_same_type
 
 /-!
 - result: Proposition 10.7 (Change of base for the geometry)
-- source: AEC/Section10/text.md:92
+- source: source/openai-tex/build/sections/10-geometry.tex:315-320
 - step: Each realization is outside that model by Lemma 10.1.
 - excerpt: Proof. A product can be witnessed by successive free realizations in models containing all preceding entries. Each realization is outside that model by Lemma 10.1. Its point set is relatively closed, so the realization is outside the geometric span of P (B) and the earlier entries. This proves one implication.
 -/

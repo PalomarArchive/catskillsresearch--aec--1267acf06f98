@@ -4,7 +4,7 @@ public import AEC.Section12.TiledTesting
 
 /-!
 - result: Lemma 12.5 (Testing on rationally tiled parameter orders)
-- source: aec.tex:4744
+- source: source/openai-tex/build/sections/12-geometric-boundaries.tex:293-300
 - step: coordinatewise domination of valid vectors gives a colour-preserving order embedding of the configurations fixing the frozen data: embed the shorter ordinal interval into the longer one and the identity on each rational fibre.
 - excerpt: aec.tex 4744 "If two valid vectors satisfy α_{i,u} ≤ β_{i,u} at every coordinate, embed the shorter ordinal interval into the longer one at each coordinate, and send each full rational fiber by the identity on its rational coordinate. Together with the identity on F, these maps give an order embedding of the two configurations, fixing the candidate supports and the old frozen data. Every old position stays in its tile"
 - note: stub (Dec 15), REPAIR OF STUB DECOMPOSITION: piece of `infra_12_5_raw`; no hypothesis beyond the lemma's data.

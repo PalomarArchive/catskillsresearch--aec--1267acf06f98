@@ -9,7 +9,7 @@ public import AEC.Section7.infra_72s_mixed_answer
 
 /-!
 - result: Lemma 7.2 (second assertion, mixed-level form), arbitrary working scheme
-- source: aec.tex 2823-2830
+- source: source/openai-tex/build/sections/07-isolation.tex:55-62
 - step: "The second assertion also holds when A is at a smaller eligible level than B, provided
   (u, c) and the required uniform bounds are below the level of A."
 - excerpt: "Suppose A ≤ B, q = tp(u, c/A) is isolated relative to u, and an actual coupling over B

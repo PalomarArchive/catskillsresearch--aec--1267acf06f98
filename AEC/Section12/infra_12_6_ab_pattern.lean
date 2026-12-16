@@ -5,7 +5,7 @@ public import AEC.Section12.LayoutTestingBound
 
 /-!
 - result: Lemma 12.6 (Realization using an unoccupied strip)
-- source: aec.tex:4762
+- source: source/openai-tex/build/sections/12-geometric-boundaries.tex:408-410
 - step: moving query positions while keeping every comparison with the positions of a fixed tuple and among themselves gives the same natural diagram jointly with that tuple.
 - excerpt: aec.tex 4762 "The pattern of (z*, q) likewise agrees with that of (z*, q'), because comparisons with T* were retained. Naturality ..."
 - note: stub (Dec 15), REPAIR OF STUB DECOMPOSITION: piece of `infra_12_6_above`; no hypothesis beyond the lemma's own data.

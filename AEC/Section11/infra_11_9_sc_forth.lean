@@ -8,7 +8,7 @@ public import AEC.Section11.Claim1112Bounded
 
 /-!
 - result: Theorem 11.9 (Classification with prescribed basis maps), second assertion, internal lemma
-- source: aec.tex:4492
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:877-888
 - step: a forth step: the next bounded list of the first target is taken into a larger stage.
 - excerpt: aec.tex 4494 "At a forth step, apply Claim 11.12 over the current subextension on the first side to include the next bounded list and to use only remaining specified coordinates. Its new complementary list is bounded. The corresponding coordinates on the second side are jointly fresh over its current subextension. Claim 11.13, transported by the current isomorphism, embeds the enlarged subextension into the second target over that isomorphism and realizes their prescribed matching. Its image is the next subextension there. The span identities show that its complementary pieces are exactly the specified images of the new pieces, so the invariant is preserved."
 - note: Proved (Dec 15): Claim 11.12 over the stage object U (Q := CY) gives U' with the next list and new pieces `extra`; their e-images on the Z side are jointly fresh over U (they avoid the image of U's pieces by the stage's matching and the injectivity of e); Claim 11.13 along the stage's arrow U → Z embeds U' into Z matching them; the new stage has pieces g''C ∪ extra. REPAIR OF STUB DECOMPOSITION: split of `infra_11_9_second` along aec.tex 4424 and 4492-4496 (Dec 15).

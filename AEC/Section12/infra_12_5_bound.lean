@@ -5,7 +5,7 @@ public import AEC.Section12.infra_12_5_small
 
 /-!
 - result: Lemma 12.5 (Testing on rationally tiled parameter orders)
-- source: aec.tex:4748
+- source: source/openai-tex/build/sections/12-geometric-boundaries.tex:324-330
 - step: the uniform bound: supremum over frozen records of size at most ζ and over the descriptors (m, 𝒜), increased to dominate |E| and ℵ₀, monotone in ζ.
 - excerpt: aec.tex 4748 "Bound this cardinal over the set of witnesses and then over the set of frozen records. ... Increase the bound to dominate the input cardinals and take monotone majorants in σ and τ. This defines the required g_A independently of the level. Taking the same supremum over a fixed set of bounded descriptors proves the last uniformity assertion."
 - note: stub (Dec 15), REPAIR OF STUB DECOMPOSITION: piece of `infra_12_5_raw`; uses `infra_12_5_small`.

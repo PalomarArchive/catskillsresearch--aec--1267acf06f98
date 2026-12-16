@@ -5,7 +5,7 @@ public import AEC.Section9.FaceRestrict
 
 /-!
 - result: Theorem 10.9 (No proper pair with unchanged points at one level)
-- source: AEC/Section10/text.md:152
+- source: source/openai-tex/build/sections/10-geometry.tex:518-523
 - step: For each n < ω choose an object $ J_{n} ∈ C_{n}. $ For every s ⊆ {1,..., n} choose an
   isomorphism $ e_{n,s}: J_{|s|} \longrightarrow P_{s} J_{n} $ ... it extends uniquely by
   Theorem 9.8.

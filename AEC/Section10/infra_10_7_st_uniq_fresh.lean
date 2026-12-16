@@ -4,7 +4,7 @@ public import AEC.Section10.infra_10_7_st_uniq_support
 
 /-!
 - result: Proposition 10.7 (Change of base for the geometry), converse
-- source: aec.tex:4076 ("A product can be witnessed by successive free realizations in models containing all preceding entries"), with Proposition 10.2 (aec.tex 3988)
+- source: source/openai-tex/build/sections/10-geometry.tex:316-317
 - step: In particular D^K(x_j, Z) is determined by p₀ and tp(Z/M₀).
 - note: over any λ₀-model containing a copy of M₀ there is a product of n copies of p₀, built by
   n successive nonalgebraic extensions (Proposition 10.2 / `MinimalData.exists_ext`).

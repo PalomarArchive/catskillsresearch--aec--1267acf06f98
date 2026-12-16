@@ -4,8 +4,7 @@ public import AEC.Section11.infra_11_7_template
 
 /-!
 - result: Proposition 11.7, term presentations (Stage B3): substitution arrows on term lists
-- source: `AEC/Section11/text.md:128`: "Order embeddings and order amalgamation make the diagrams
-  natural on term tuples, so Proposition 5.9 also applies."
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:480-482
 - clause: Definition 5.2(3) (`AEC/Section5/text.md`): "On term lists diagrams are natural: they
   depend only on labels and the order and equality pattern of all positions used, including in
   comparisons between eligible levels."

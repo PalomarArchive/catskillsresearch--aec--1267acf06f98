@@ -4,7 +4,7 @@ public import AEC.Section7.infra_79s_tied_congr
 
 /-!
 - result: Claim 11.12, internal lemma
-- source: aec.tex:2688
+- source: source/openai-tex/build/sections/06-calculus.tex:574-576
 - step: tied freeness of a lift depends only on the Galois type of the tuple it lifts: a lift of q' tied free over A is a tied free lift of every q with the same Galois type over A.
 - excerpt: aec.tex 2688 "realize $ q^{B} $ in a further extension. The joint type of $ (x, y) $ over $ A $, denoted $ p \otimes q $, is independent of all choices."
 - note: proved (Dec 15) from infra_79s_tiedFreeMixed_left_congr and infra_79s_diagramEq_of_sameGalois. REPAIR OF STUB DECOMPOSITION: split of `infra_11_12_fb_congr` (step (b) of its plan). The product p ⊗ q reads only the type q, so a tied free lift of a tuple q' with tp(q') = tp(q) serves for q.

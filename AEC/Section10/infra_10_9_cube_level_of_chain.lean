@@ -6,7 +6,7 @@ public import AEC.Section10.infra_10_9_chain_axis
 
 /-!
 - result: Theorem 10.9 (No proper pair with unchanged points at one level)
-- source: AEC/Section10/text.md:150
+- source: source/openai-tex/build/sections/10-geometry.tex:492-494
 - step: For each n < ω choose an object $ J_{n} ∈ C_{n}. $ ...
 - note: the marked constructions `C_n` at `λ` (`CubeLevel`), read off the named chain
   (`NamedChainAt`). Each field is proved from the chain:

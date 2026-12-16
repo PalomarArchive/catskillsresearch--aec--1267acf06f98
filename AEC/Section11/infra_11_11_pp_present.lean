@@ -7,7 +7,7 @@ public import AEC.Section11.Claim1112Bounded
 
 /-!
 - result: Claim 11.11, internal lemma
-- source: aec.tex:4462
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:731-734
 - step: re-present the host of an arrow V → H with pieces chosen to extend the image of the pieces of V (Lemma 11.4), so that V → H followed by the re-presentation is a piece-carrying arrow.
 - excerpt: aec.tex 4462 "The assertion just proved puts each new coordinate in a complementary piece over the preceding system. Extending pieces along the chain makes the whole tuple jointly fresh over X."; aec.tex 4280 (Definition 11.1) "An arrow X → Y is a commuting family of pointed strong embeddings for which a witnessing partition for X extends to a witnessing partition for Y."; aec.tex 4332 "The basis partition witnesses the definition; it is not named in the system structure."
 - note: proved (Dec 15). Split (Dec 15), REPAIR OF STUB DECOMPOSITION: split of `infra_11_11_pp_lift`. A permitted arrow of `G_L` is a `PointedSystemMap` (some witnessing partition R of V extends to some Q of H), while freshness over V (`JointlyFreshIndexed`) is read against the named pieces of V. Route: re-piece V by R and H by Q, so the map is a piece-carrying arrow with complementary pieces Q \ f(R); `infra_11_10_tb_exchange` (Lemma 11.4, "Replacing H_s by any basis of the same flat over its lower span") makes f(named pieces of V) ∪ (Q \ f(R)) a witnessing partition of H, of size μ at each label; `Gd.realize` gives an object H' presenting H with these pieces and `Gd.arrow_exists` the scheme arrow H → H'. Needs `hD`, `hls0` (the point matroids of Lemma 11.4); Claim 11.11's assembly `infra_11_11_remaining` already has them.

@@ -6,7 +6,7 @@ public import AEC.Section7.infra_79s_tied_congr
 
 /-!
 - result: Lemma 9.5 (Joint diagrams on the boundary), successor step
-- source: AEC/Section9/text.md:157
+- source: source/openai-tex/build/sections/09-marked-boundaries.tex:504-512
 - step: Base homogeneity replaces the base arrow `e` by an isomorphism agreeing with it on a
   bounded list; relative isolation then carries the type claim along the isomorphism.
 - excerpt: "To pass from this type equality to the full pair diagrams, retain an arbitrary bounded

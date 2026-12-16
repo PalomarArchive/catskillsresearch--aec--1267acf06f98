@@ -5,7 +5,7 @@ public import AEC.Section7.infra_713s_cont_whole
 
 /-!
 - result: Theorem 7.13 (product-independent lists), arbitrary working scheme
-- source: aec.tex:3077 ("For continuity, take the actual coupled chain in Definition 7.7. Each finite sublist of the fixed mark is a finite tuple. Its actual free evaluations at the proper stages persist at the union by local character and transitivity. These finite data are precisely the finite data of the free lift of the original whole marginal. By the first assertion they determine its whole type at the union.")
+- source: source/openai-tex/build/sections/07-isolation.tex:700-706
 - step: For continuity, take the actual coupled chain in Definition 7.7. Each finite sublist of the fixed mark is a finite tuple. Its actual free evaluations at the proper stages persist at the union by local character and transitivity. By the first assertion they determine its whole type at the union.
 - note: general-scheme version of `infra_713_continuity_same_level` / `infra_713_continuity_up` (single-model, used by `general_theorem_7_13`).
   "Sufficiently closed" is read as an eligible subclass of the Convention 5.3 class `T5`

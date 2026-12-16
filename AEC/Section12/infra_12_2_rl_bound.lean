@@ -13,7 +13,7 @@ public import AEC.Section12.infra_12_2_id_query_in
 
 /-!
 - result: Theorem 12.2 (Exact geometric boundary lifting)
-- source: aec.tex:4784
+- source: source/openai-tex/build/sections/12-geometric-boundaries.tex:439-443
 - step: (r2) the testing bound of Lemma 12.5 for the boundary layout: a permitted parameter layout given by representing terms of the boundary occurrences has the testing bound of Lemma 12.5 (Definition of a layout testing bound used by Lemma 12.6).
 - excerpt: aec.tex 4770 "The finite family of these designated parts is exactly a parameter layout covered by Lemma 12.5. That lemma also allows the bounded old matched tuple as fixed data. Use its testing bound for this layout in the following placement and realization arguments."; 4750 (Lemma 12.6) "a permitted parameter layout B"
 - note: stub (Dec 15), REPAIR OF STUB DECOMPOSITION: piece of `infra_12_2_fw_realize` (representing terms of the boundary occurrences avoiding the top-only tile `infra_12_2_rl_layout`, the testing bound of Lemma 12.5 for this layout `infra_12_2_rl_bound`, the K-diagram match (15) from the realized placement `infra_12_2_rl_match`, and the assembly, which applies Lemma 12.6 to the strip); no hypothesis beyond `infra_12_2_fw_realize`'s own, except the outputs of the earlier steps of the same proof.

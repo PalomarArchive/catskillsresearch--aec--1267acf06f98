@@ -4,7 +4,7 @@ public import AEC.Section8.Lemma84Route
 
 /-!
 - result: Lemma 8.4 (Testing beside an isolated small upper object)
-- source: aec.tex:3416
+- source: source/openai-tex/build/sections/08-marked-increments.tex:448-460
 - step: A witness of size at most k(σ) is a joint test of size < ν.
 -/
 

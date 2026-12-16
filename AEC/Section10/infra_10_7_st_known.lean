@@ -7,7 +7,7 @@ public import AEC.Section4.StableDiagramConstruction
 
 /-!
 - result: Proposition 10.7 (Change of base for the geometry), converse
-- source: aec.tex:4088
+- source: source/openai-tex/build/sections/10-geometry.tex:367-373
 - step: A known product of the p^B has this same joint diagram with Z: products of free lifts are free lifts of products, and one may restrict the resulting type to M₀ together with Z.
 - excerpt: A known product of the $ p^{B}$ has this same joint diagram with Z: products of free lifts are free lifts of products, and one may restrict the resulting type to $ M_{0}$ together with Z.
 -/

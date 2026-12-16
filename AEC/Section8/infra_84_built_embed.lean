@@ -9,7 +9,7 @@ public import AEC.Section8.infra_84_strip_iso
 
 /-!
 - result: Lemma 8.4 (Testing beside an isolated small upper object)
-- source: aec.tex:3407
+- source: source/openai-tex/build/sections/08-marked-increments.tex:409-422
 - step: Embed V into A_{H'} over A, and A_{H'} into C over V.
 -/
 

@@ -4,7 +4,7 @@ public import AEC.Section8.infra_82_orbit_diagram
 
 /-!
 - result: Lemma 8.2 (The pair isomorphism test)
-- source: aec.tex 3329
+- source: source/openai-tex/build/sections/08-marked-increments.tex:97-99
 - step: "Matched small approximation lists can be matched in the two large bases ... Those lists
   compute the transported types": the joint lists `(b₁, f₁ t₁, f₁ Z)` of `N₁.Y` and
   `(b₂, f₂ t₂, f₂ (α Z))` of `N₂.Y` have the same diagram (both are images of one list of `M₁.Y`

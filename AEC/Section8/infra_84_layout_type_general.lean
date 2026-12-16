@@ -9,7 +9,7 @@ public import AEC.Section8.infra_84_strip_language
 
 /-!
 - result: Lemma 8.4 (Testing beside an isolated small upper object)
-- source: aec.tex:3411
+- source: source/openai-tex/build/sections/08-marked-increments.tex:424-435
 - step: Assemble the layout and the joint-type comparisons.
 -/
 

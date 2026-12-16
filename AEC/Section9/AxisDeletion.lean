@@ -5,7 +5,7 @@ public import AEC.Section9.FaceRestrict
 
 /-!
 - result: Theorem 9.3 (Finite marked systems)
-- source: AEC/Section9/text.md:62
+- source: source/openai-tex/build/sections/09-marked-boundaries.tex:205
 - step: For s ⊆ {1,..., n}, retaining the axes in s in their induced order gives a projection
   $ P_{s}: C_{n} \longrightarrow C_{|s|}. $ Every such projection takes objects and arrows to
   objects and arrows, including mixed arrows, ...

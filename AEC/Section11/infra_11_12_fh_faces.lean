@@ -5,7 +5,7 @@ public import AEC.Section11.infra_11_12_fh_occ
 
 /-!
 - result: Claim 11.12, internal lemma
-- source: aec.tex:4528
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:765-766
 - step: G_L maps agreeing with sg, sh and sg ; sh compose to the map agreeing with the composite.
 - excerpt: aec.tex 4528 "Call its image U."; 4332 "The basis partition witnesses the definition; it is not named in the system structure."
 - note: proved (Dec 15). Split (Dec 15), REPAIR OF STUB DECOMPOSITION: split of `infra_11_12_fh_image` ("Call its image U", aec.tex 4528). Route: SchemeFacesAgree at each vertex; face vertex maps are equivalences, carriers are equivalences.

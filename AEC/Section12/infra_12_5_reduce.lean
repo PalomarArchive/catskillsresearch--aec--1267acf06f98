@@ -7,7 +7,7 @@ public import AEC.Section12.infra_12_5_freeze
 
 /-!
 - result: Lemma 12.5 (Testing on rationally tiled parameter orders)
-- source: aec.tex:4734
+- source: source/openai-tex/build/sections/12-geometric-boundaries.tex:250-254
 - step: reduction of two candidates over the tiled order to a frozen record of size ζ and a valid configuration of the tiled form (base positions, colours, slots v × ℚ).
 - excerpt: aec.tex 4734 "Let T be the union of the supporting positions of the two candidates and the chosen old supports of c. Put ζ = max σ, τ, |J₀|, |E|, ℵ₀."; 4744 "The vector and frozen record determine the parameter order and both candidate support patterns up to the specified order identifications."
 - note: stub (Dec 15), REPAIR OF STUB DECOMPOSITION: piece of `infra_12_5_raw`; uses `infra_12_5_freeze_card`, `infra_12_5_slot`, `infra_12_5_freeze`; the retained tuple c is part of both candidate lists.

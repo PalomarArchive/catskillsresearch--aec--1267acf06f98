@@ -8,7 +8,7 @@ public import AEC.Section14.infra_14_2_su_system
 
 /-!
 - result: Lemma 14.2 (Choosing subcubes with prescribed supports)
-- source: AEC/Section14/text.md:40
+- source: source/openai-tex/build/sections/14-cardinal-transfer.tex:105-115
 - step: We construct the desired subsystems by a countable closure process, on both sides and at all the finitely many vertices.
 - note: REPAIR OF STUB DECOMPOSITION (Dec 15): the conclusion also records the selected pieces I_s = H_s ∩ P(U_s) (aec.tex 5322 "Put I_{s,-} = H_{s,-} ∩ P(U_{s,-})") and the vertex bound ≤ χ (aec.tex 5306 "Their sizes are at most χ"), both already established in the proof; Theorem 14.3's stages use them.
 - excerpt: We construct the desired subsystems by a countable closure process, on both sides and at all the finitely many vertices. Begin with the requested sets, the fixed point, and any specified old subsystems. At every growing active label s ∈ Q, also request χ basis coordinates. In the extension version choose these outside the old selected piece.

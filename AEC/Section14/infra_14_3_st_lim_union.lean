@@ -6,7 +6,7 @@ public import AEC.Section4.ClosedLevels
 
 /-!
 - result: Theorem 14.3 (Exact lifting at every larger cardinal)
-- source: AEC/Section14/text.md:90
+- source: source/openai-tex/build/sections/14-cardinal-transfer.tex:279-289
 - step: The component unions are strong submodels of the actual ambient vertices by the AEC common-upper-bound axiom.
 - excerpt: The component unions are strong submodels of the actual ambient vertices by the AEC common-upper-bound axiom.
 

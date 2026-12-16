@@ -4,7 +4,7 @@ public import Mathlib.SetTheory.Cardinal.Arithmetic
 
 /-!
 - result: Claim 11.10 (Uniqueness of finite fresh types)
-- source: aec.tex 4500
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:654-669
 - step: extend a prescribed match of fewer than µ coordinates to a bijection of sets of size µ.
 - excerpt: aec.tex 4500 "Both full root complements have size µ, and the prescribed match uses fewer than µ coordinates. Extend that match to a bijection of root complements. ... At nonroot labels extend the prescribed matches of marked coordinates to bijections of the full pieces, whose sizes are µ."
 - note: pre-decomposition of `infra_11_10_tb_leaf_iso` (Dec 8).

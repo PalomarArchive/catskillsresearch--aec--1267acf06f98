@@ -4,7 +4,7 @@ public import AEC.Section10.infra_10_2_free_ext
 
 /-!
 - result: Proposition 10.2 (A minimal type)
-- source: aec.tex:4004 and 3990; Definition 10.3 (aec.tex 4010)
+- source: source/openai-tex/build/sections/10-geometry.tex:85-86
 - step: A minimal p₀ therefore exists. Its unique nonalgebraic extensions are free by existence of free lifts.
 - excerpt: A minimal $ p_{0}$ therefore exists. Its unique nonalgebraic extensions are free by existence of free lifts.
 - note: K is categorical in λ₀, so the minimal type found over some λ₀-model is carried to the given

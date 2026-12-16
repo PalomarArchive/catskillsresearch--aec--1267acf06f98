@@ -5,7 +5,7 @@ public import AEC.Section2.DirectedLimit
 
 /-!
 - result: Theorem 14.3 (Exact lifting at every larger cardinal)
-- source: AEC/Section14/text.md:100
+- source: source/openai-tex/build/sections/14-cardinal-transfer.tex:329-336
 - step: Finally take the unions over i < δ.
 - excerpt: Finally take the unions over i < δ. The requested enumeration segments are cofinal, so these unions are the two original systems. The union of the $ f_{i} $ is an onto isomorphism of the tops with every prescribed restriction.
 

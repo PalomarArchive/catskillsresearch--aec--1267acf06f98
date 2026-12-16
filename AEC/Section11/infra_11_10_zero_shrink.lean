@@ -5,7 +5,7 @@ public import AEC.Section4.ClosedLevels
 
 /-!
 - result: Claim 11.10 (Uniqueness of finite fresh types), zero axes
-- source: aec.tex:4486, 4316
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:600-603
 - step: the K-amalgam identifying the two tuples is read at the level: a Löwenheim–Skolem hull of
   the two images is a strong submodel of size at most `µ` through which both maps factor.
 - excerpt: aec.tex 4486 "Types in the pointed scheme over a whole pointed base are the underlying

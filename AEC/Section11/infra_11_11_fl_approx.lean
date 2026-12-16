@@ -15,7 +15,7 @@ public import AEC.Section6.infra_69s_exists_seq
 
 /-!
 - result: Claim 11.11, internal lemma
-- source: aec.tex:4648
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:721-722
 - step: approximations: for a finite c ⊆ P(V_s) with a ∈ cl(c ∪ D_s(Y)), an m-tuple (m = |c|+1) in V independent over D_s(V), each entry the image of a under a system isomorphism Y ≃ V fixing c.
 - excerpt: aec.tex 4654 "Put m = |c| + 1, and choose an m-tuple b jointly fresh over X, all at label s. Every singleton marginal is p_{s^X} by Claim 11.10. Take a sufficiently long bounded family of approximations, inside X, for tp(b/X), as in Lemma 6.9. ... One approximating tuple (a_1, ..., a_m) is independent modulo D_s(X) and has, coordinate by coordinate, the required diagram with c in V. Since X → V is an arrow, this tuple remains independent modulo D_s(V)."; 4656 "The established working package therefore gives a system isomorphism F_i: Y ≃ V taking a to a_i and fixing the displayed tuple c."; 4652 "This condition is invariant under system isomorphisms and is therefore determined by the bounded diagram of (a, c) in Y."
 - note: proved (Dec 15): the tail T is the Lemma 6.9 tail of infra_69s_exists_seq at query size ℵ₀; rows are the approximations of p whose value sits at label s (all but countably many, by the empty query); fl_choose picks j+1 of them avoiding the countable fl_majority exceptions for the comparison tuple c, and fl_iso_of_diag turns each diagram equality into the required pointed isomorphism. No new hypotheses; the closure hypothesis on the value is not needed for this direction.

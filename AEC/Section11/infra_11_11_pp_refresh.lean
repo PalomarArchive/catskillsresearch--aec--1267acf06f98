@@ -5,7 +5,7 @@ public import AEC.Section11.TiledRich
 
 /-!
 - result: Claim 11.11, internal lemma
-- source: aec.tex:4462
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:518-520
 - step: a list fresh for some extension of the pieces (Definition 11.8) becomes fresh against the named pieces after re-presenting its host with that extension.
 - excerpt: aec.tex 4608 "A list of coordinates in an extension Y of X, with individual active labels, is jointly fresh over X if it is a sublist of the complementary pieces for some such extension of the pieces of X."; aec.tex 4332 "The basis partition witnesses the definition; it is not named in the system structure."; aec.tex 4462 "The assertion just proved puts each new coordinate in a complementary piece over the preceding system."
 - note: proved (Dec 15). Split (Dec 15), REPAIR OF STUB DECOMPOSITION: split of `infra_11_11_pp_lift` after the INTERPRETATION of `FreeLiftFresh` (its conclusion is now `JointlyFreshSome`, Definition 11.8 as stated). Route: re-piece the host by the witnessing partition Q (`GeometricSystem.repiece`, `IsPointed.repiece`), realize it (`Gd.realize`), the scheme arrow by `Gd.arrow_exists`; the complementary pieces are carried by the realizing vertex bijections.

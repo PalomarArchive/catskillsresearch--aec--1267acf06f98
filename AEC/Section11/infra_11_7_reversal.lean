@@ -5,7 +5,7 @@ public import AEC.Section11.infra_11_7_reversal_chain
 
 /-!
 - result: Proposition 11.7, eventual reversal at each fixed arity (Stage B6, second half)
-- source: `AEC/Section11/text.md:120`
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:424-436
 - excerpt: "For completeness, the contradiction uses two orbit names p, r with p → r and
   r ̸→ p. Repeatedly choose aligned small copies, each containing the previous one, and process
   their at most a^θ tuples in the large level. Whenever a tuple can still be sent to p, send it

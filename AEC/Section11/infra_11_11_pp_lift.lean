@@ -9,7 +9,7 @@ public import AEC.Section11.infra_11_11_type_bridge
 
 /-!
 - result: Claim 11.11, internal lemma
-- source: aec.tex:4462
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:730-733
 - step: The assertion just proved puts each new coordinate in a complementary piece over the preceding system.
 - excerpt: aec.tex 4462 "Realize a finite product successively by free lifts along a chain of extensions. The assertion just proved puts each new coordinate in a complementary piece over the preceding system."
 - note: proved (Dec 15). REPAIR OF STUB DECOMPOSITION (Dec 15): split into `infra_11_11_pp_present` and `infra_11_11_pp_push`, and takes `hD`, `hls0` (passed down from `infra_11_11_remaining` through `product`, `product_pos`, `pp_chain`, `pp_step`; not a new paper hypothesis). Reason: `hlift` gives a tied free lift `qB` whose inclusion `Y' → qB.host` is permitted, i.e. an arrow of Definition 11.1 (aec.tex 4280 "a witnessing partition for X extends to a witnessing partition for Y"), but `FreeLiftFresh` reads freshness against the named pieces and needs a piece-carrying `GeometricArrow`. Route: `cases qB`, `subst` its level; `pp_present` re-presents the host (pieces re-chosen by Lemma 11.4); `pp_push` moves the tied free lift there; `hfree` (the first assertion of Claim 11.11) gives freshness of its value for some extension of the pieces (Definition 11.8, `JointlyFreshSome`; INTERPRETATION Dec 15, see `FreeLiftFresh`); `pp_refresh` re-presents the host by that extension and `pp_push` moves the lift again, giving the named-piece freshness of `d`; the reindexing `PUnit ≃ qB.idx` is handled pointwise on the anchored lists.

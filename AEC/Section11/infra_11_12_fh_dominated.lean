@@ -4,7 +4,7 @@ public import AEC.Section11.Claim1112
 
 /-!
 - result: Claim 11.12, internal lemma
-- source: aec.tex:4528
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:765-766
 - step: all-domination over X + b transfers along a scheme isomorphism Z ≅ U.
 - excerpt: aec.tex 4528 "Call its image U."; Definition 7.4 (all-dominated) is stated by types over X, which isomorphisms over X preserve.
 - note: proved (Dec 15); takes #ι < μ (INTERPRETATION, aec.tex 4524 "A finite tuple d of Y"). Split (Dec 15), REPAIR OF STUB DECOMPOSITION: split of `infra_11_12_fh_image` ("Call its image U", aec.tex 4528). Route: types over X are computed in hosts; the isomorphism moves each relative isolation witness (DiagramEq transport along k and kinv).

@@ -10,7 +10,7 @@ public import AEC.Section11.infra_11_10_zk_glue
 
 /-!
 - result: Claim 11.10 (Uniqueness of finite fresh types), zero axes
-- source: aec.tex:4486
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:599-600
 - step: At zero axes this is the base-change calculation of Proposition 10.7.
 - excerpt: Proof. At zero axes this is the base-change calculation of Proposition 10.7. Types in the pointed scheme over a whole pointed base are the underlying K-types: an amalgam or type identification over that base already fixes the point. All objects at the level have full P-rank by Corollary 10.10.
 - reading: on zero axes a jointly fresh tuple is a list of distinct new basis elements of the

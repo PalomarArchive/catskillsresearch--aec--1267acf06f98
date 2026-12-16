@@ -8,7 +8,7 @@ public import AEC.Section7.MixedTiedLift
 
 /-!
 - result: Proposition 10.7 (Change of base for the geometry), converse
-- source: aec.tex:4084
+- source: source/openai-tex/build/sections/10-geometry.tex:351-364
 - step: local character for tp(Z/A_θ), then the product identities of Proposition 6.12.
 - excerpt: Since cf(θ) \textgreater{} \textbar Z\textbar, local character applies to $ tp(Z/A_{θ}).$ It is free from some $ A_{i}.$ For a later j \textless{} θ, its restriction to $ A_{j+1}$ is free over $ A_{j},$ so Z and $ x_{j}$ have product over $ A_{j}.$ The type of $ x_{j}$ over $ A_{j}$ is free from $ M_{0}.$ The base-change identity in Proposition 6.12 therefore says that $ x_{j}$ has product with Z over $ M_{0}.$ In particular $ D^{K} (x_{j},$ Z) is determined by $ p_{0}$ and $ tp(Z/M_{0}).$
 - note (restated Dec 13, fidelity): the earlier form assumed `Z ⊆ A_θ` and only used regularity

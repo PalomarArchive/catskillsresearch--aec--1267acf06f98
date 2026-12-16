@@ -6,7 +6,7 @@ public import AEC.Section11.infra_11_10_sep_bridge
 
 /-!
 - result: Claim 11.10 (Uniqueness of finite fresh types)
-- source: AEC/Section11/text.md:168-170
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:606-610
 - step: At a positive number of axes suppose two finite jointly fresh tuples $ b^{0}, b^{1} $ have different types over X.
 - excerpt: aec.tex 4488 "At a positive number of axes suppose two finite jointly fresh tuples b^0, b^1 have different types over X. Bounded testing gives a bounded tuple f from X such that D(f, b^0) ≠ D(f, b^1)."
 - note: restated Dec 8 (interpretation, not a repair): bounded testing is Theorem 6.6 in the working scheme `G_L` (`GLSchemeBase`), at its sufficiently closed levels; the diagrams are the scheme's `D`-diagrams of `f ⌢ b^i`. Different types are pointed types of `G_L` at the level (`SamePointedGeometricType`).

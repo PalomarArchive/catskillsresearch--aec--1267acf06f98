@@ -5,7 +5,7 @@ public import AEC.Section11.infra_11_10_tree_leaves
 
 /-!
 - result: Claim 11.10 (Uniqueness of finite fresh types)
-- source: AEC/Section11/text.md:174
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:620-632
 - step: Build a tree of extensions of X at level µ.
 - excerpt: Build a tree of extensions of X at level µ. At a node V, the arrow from X preserves the diagram of f. Bounded-tuple homogeneity therefore supplies an isomorphism X ≃ V fixing f. Transport the two witness extensions along this isomorphism to form the children of V. Their marked tuples are fresh over V, and their diagrams with f have the two specified different values.
 - note: restated Dec 8 (interpretation, not a repair): the tree lives in the working scheme `G_L` (`GLSchemeBase`); the separated images are compared by the scheme's `D`-diagrams over the reserved coordinates (4502); the first assertion of Theorem 11.9 for the present shape is a hypothesis (4500 "The first assertion for the present shape extends these maps"; 4553 "a fixed shape L whose first assertion has now been established").

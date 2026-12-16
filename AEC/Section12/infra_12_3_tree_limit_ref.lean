@@ -4,7 +4,7 @@ public import AEC.Section12.infra_12_3_tree_limit_branch
 
 /-!
 - result: Lemma 12.3 (Joint boundary comparisons)
-- source: aec.tex:4716
+- source: source/openai-tex/build/sections/12-geometric-boundaries.tex:172-178
 - step: (t2d) the union of the reference chain: the reference worlds R_i (i < ℓ, indexed by ℓ.ToType) with the coherent inclusions of the stage have a pointed uniform union (the chain-union property; fewer than μ levels since ℓ.card < µ).
 - excerpt: aec.tex 4716 "At a limit i ≤ ϵ, take unions along each branch and in the reference chain. The lower-dimensional working scheme has the chain and common-upper-bound properties, and these unions have size µ. The coherent boundary maps have unions which are onto the reference boundary: each previous reference vertex was already the image of the corresponding branch vertex. Thus the invariant persists."
 - note: stub (Dec 15), REPAIR OF STUB DECOMPOSITION: piece of `infra_12_3_tree_limit` (the union of compatible isomorphisms on one face `infra_12_3_tree_limit_face`, the union of the boundary maps `infra_12_3_tree_limit_bunion`, the union along each branch `infra_12_3_tree_limit_branch`, the union of the reference chain `infra_12_3_tree_limit_ref`, and the assembly); no hypothesis beyond `infra_12_3_tree_limit`'s own (the general lemmas need only the data they are applied to).

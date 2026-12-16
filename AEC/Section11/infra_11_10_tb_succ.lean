@@ -7,7 +7,7 @@ public import AEC.Section11.infra_11_10_tb_le_refl
 
 /-!
 - result: Claim 11.10, internal lemma
-- source: aec.tex:4494
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:623-626
 - step: the successor step: pass the level η by the child for b η.
 - excerpt: aec.tex 4494 "Transport the two witness extensions along this isomorphism to form the children of V. Their marked tuples are fresh over V, and their diagrams with f have the two specified different values."
 - note: stub (Dec 14), REPAIR OF STUB DECOMPOSITION: split of `infra_11_10_tb_build` into its smallest steps; no hypothesis beyond `infra_11_10_tb_build`'s own.

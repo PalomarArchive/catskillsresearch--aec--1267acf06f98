@@ -8,7 +8,7 @@ public import AEC.Section11.Claim1110Pos
 
 /-!
 - result: Theorem 11.9 (Classification with prescribed basis maps), second assertion, internal lemma
-- source: aec.tex:4492
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:865-867
 - step: transport to G_L: the second assertion for arbitrary pointed systems follows from the same assertion for objects of G_L with their faces.
 - excerpt: aec.tex 4492 "We finish the second assertion of the theorem. Identify the two bases with X, and keep the prescribed bijections of all complementary pieces."; 4332 "The resulting scheme is denoted G_L"
 - note: REPAIR OF STUB DECOMPOSITION: split of `infra_11_9_second` along aec.tex 4424 and 4492-4496 (Dec 15). Each system is realized as an object of G_L by a pointed vertex-bijective arrow carrying pieces onto pieces (GLSchemeBase.realize); the arrows and the prescribed bijections are carried along. Proved (Dec 15): conjugate fY, fZ by the realizing isomorphisms (GeometricArrow.exists_inverse, exists_comp), get scheme arrows by arrow_exists, apply the G_L assertion and conjugate the isomorphism back.

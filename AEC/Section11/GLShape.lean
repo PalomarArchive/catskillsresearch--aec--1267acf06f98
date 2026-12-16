@@ -7,9 +7,7 @@ public import AEC.Section11.GLRichExtension
 /-!
 # The shape of `G_L`, and realization up to isomorphism
 
-- source: Definition 11.1 (aec.tex 4332; `AEC/Section11/text.md:10–24`): a geometric system is a
-  family `(X_t : t ⊆ A)` with `X_t ≤_K X_u` when `t ⊆ u`. `glShape n` is that shape: vertices are
-  the subsets of the axes, and the specified maps are the inclusions.
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:41-43
 - Proposition 11.7, proof (aec.tex 4428; `text.md:114`): "every object at an input level is
   isomorphic to its presentation". Definition 5.2 (`AEC/Section5/text.md:16`): "A working scheme
   consists of classes `C_µ`", whose arrows "are invariant under isomorphisms" (`text.md:18`).

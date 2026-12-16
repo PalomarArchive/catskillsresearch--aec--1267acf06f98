@@ -4,7 +4,7 @@ public import AEC.Section14.LiftStage
 
 /-!
 - result: Theorem 14.3 (Exact lifting at every larger cardinal)
-- source: AEC/Section14/text.md:68
+- source: source/openai-tex/build/sections/14-cardinal-transfer.tex:203-208
 - step: As before, an inactive top equals a proper active vertex and its prescribed map already gives the conclusion.
 - excerpt: As before, an inactive top equals a proper active vertex and its prescribed map already gives the conclusion. Assume the top is active.
 

@@ -4,7 +4,7 @@ public import AEC.Section10.infra_10_7_st_defs
 
 /-!
 - result: Proposition 10.7 (Change of base for the geometry), converse
-- source: aec.tex:4074
+- source: source/openai-tex/build/sections/10-geometry.tex:308-309
 - step: Let B be a pointed model at a sufficiently closed level much larger than λ₀.
 - excerpt: Let B be a pointed model at a sufficiently closed level much larger than $λ_{0}$. (Read as the closure tail of the single-model bounds inside the eligible subclass of Proposition 10.6, Convention 5.3.)
 -/

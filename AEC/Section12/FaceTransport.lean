@@ -6,7 +6,7 @@ public import AEC.Section11.infra_11_5_split
 # Vertices at equal faces
 
 - result: Lemma 12.3 (Joint boundary comparisons), transport between equal faces
-- source: aec.tex:4714
+- source: source/openai-tex/build/sections/12-geometric-boundaries.tex:157
 - step: helper: when two faces of a system are equal as sets of axes, the inclusion maps in both directions are mutually inverse, so the two vertices are isomorphic along the system's own inclusions (no cast). Used when a face of the restricted or glued system is the image of another face (aec.tex 4714 "the restriction of the plus step to the axes s ∪ {k}").
 -/
 

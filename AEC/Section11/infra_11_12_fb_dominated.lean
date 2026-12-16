@@ -5,7 +5,7 @@ public import AEC.Section7.general_proposition_7_5_scheme_product_free
 
 /-!
 - result: Claim 11.12 (Bounded rank cost and chosen coordinates), in `G_L`
-- source: aec.tex 4534
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:795-796
 - step: "Domination of U over X + d now makes tp(a_n/U) free from X."
 - From the product of `a_k` and `d` over `X` and `U` all-dominated over `X + d` (Definition 7.4):
   the realized type of `a_k` over `U` is the tied free lift of its type over `X`.

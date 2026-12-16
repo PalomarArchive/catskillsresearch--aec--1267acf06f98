@@ -4,7 +4,7 @@ public import AEC.Section10.infra_10_7_st_defs
 
 /-!
 - result: Proposition 10.7 (Change of base for the geometry), converse
-- source: aec.tex:4080
+- source: source/openai-tex/build/sections/10-geometry.tex:332-336
 - step: To make the successor choice, include in the bounded match the entire enumeration of M₀,
   Z, and all earlier copies. ... Saturation realizes its joint diagram inside B. Diagram equality
   is witnessed by an isomorphism ... The total parameters at every choice are bounded at the level

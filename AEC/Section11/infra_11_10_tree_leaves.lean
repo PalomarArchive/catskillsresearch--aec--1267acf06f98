@@ -6,7 +6,7 @@ public import AEC.Section11.infra_11_10_tb_leaf_iso
 
 /-!
 - result: Claim 11.10 (Uniqueness of finite fresh types)
-- source: AEC/Section11/text.md:174-180
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:620-659
 - step: the tree of extensions, its rich leaves, and the leaf isomorphisms onto a common system U with reserved tuples c_η.
 - excerpt: aec.tex 4494 "Build a tree of extensions of X at level µ. At a node V, the arrow from X preserves the diagram of f. Bounded-tuple homogeneity therefore supplies an isomorphism X ≃ V fixing f. Transport the two witness extensions along this isomorphism to form the children of V. Their marked tuples are fresh over V, and their diagrams with f have the two specified different values. At limit nodes take unions along the branch. Extend chosen basis pieces at every step."; 4498 "There is a common system U with the same property ... For each level η < ϵ reserve in U a finite tuple c_η of coordinates with the same labels as the marked tuple at that level. Choose all of these coordinates from complementary pieces over X. Their total number is at most χ."; 4500 "The first assertion for the present shape extends these maps and the root isomorphism to an isomorphism W ≃ U."; 4502 "Let f_W be the image of f in U."
 - note: interpretation, not a repair (Dec 8): the conclusion records what the leaf isomorphism W ≃ U gives on diagrams: at every level η the reserved tuple `c η` together with the image `fB b` of `f` has the diagram of `(b^i, f)` for the child `i = b η` taken at η ("their diagrams with f have the two specified different values", preserved along arrows and isomorphisms).

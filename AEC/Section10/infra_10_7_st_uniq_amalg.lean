@@ -4,7 +4,7 @@ public import AEC.Section10.infra_10_7_st_uniq_support
 
 /-!
 - result: Proposition 10.7 (Change of base for the geometry), converse
-- source: aec.tex:4084 (with Proposition 10.2, aec.tex 3988, and Definition 10.3, aec.tex 4048)
+- source: source/openai-tex/build/sections/10-geometry.tex:355-357
 - step: In particular D^K(x_j, Z) is determined by p₀ and tp(Z/M₀).
 - note: uniqueness of products over one λ₀-model: each entry realizes the unique nonalgebraic
   extension of p₀ over a model containing the base and the earlier entries (Proposition 10.2:

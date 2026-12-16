@@ -7,8 +7,7 @@ public import AEC.Section7.infra_79s_lift_continuity
 
 /-!
 - result: Theorem 7.9 (all-dominated realization), arbitrary working scheme
-- source: aec.tex 3008 ("Choose a much larger eligible λ > ν and lift the type to a level-λ base
-  by a presentation arrow.")
+- source: source/openai-tex/build/sections/07-isolation.tex:526-528
 - step: the lift of the marginal to a level-λ base, realized at level λ and tied-free over the
   image of X (Theorem 6.10, mixed levels); Definition 7.7 is a condition "at every sufficiently
   closed eligible level to which p is freely lifted", so the lift keeps it.

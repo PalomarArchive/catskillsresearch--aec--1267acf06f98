@@ -7,7 +7,7 @@ public import AEC.Section5.SingleModelScheme
 
 /-!
 - result: Proposition 11.7, term presentations (Stage B3)
-- source: `AEC/Section11/text.md:114`
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:390-395
 - excerpt: "Proposition 11.6 supplies term presentations and mixed presentation arrows before
   categoricity. By the assumed categoricity, every object at an input level is isomorphic to its
   presentation."

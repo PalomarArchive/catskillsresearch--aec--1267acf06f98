@@ -4,7 +4,7 @@ public import AEC.Section7.GeneralPackage
 
 /-!
 - result: Theorem 7.9 (all-dominated realization), arbitrary working scheme
-- source: aec.tex:3026 ("Transport gives the required object over X.")
+- source: source/openai-tex/build/sections/07-isolation.tex:579-580
 - step: Transport gives the required object over X.
 - note: general-scheme version of the renaming `infra_78_iso_rename_asTuple` (single-model):
   all-domination over `A' + b'` (Definition 7.4, aec.tex 2886: "for every bounded tuple c from Y,

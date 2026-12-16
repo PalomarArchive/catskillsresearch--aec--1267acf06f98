@@ -4,7 +4,7 @@ public import AEC.Section6.General615
 
 /-!
 - result: Convention 5.3 (countable-sup closure of a bound)
-- source: aec.tex:2132
+- source: source/openai-tex/build/sections/05-working-schemes.tex:180
 - step: The closure points of a bound are an eligible subclass.
 -/
 

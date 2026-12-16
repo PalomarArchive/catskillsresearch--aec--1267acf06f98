@@ -4,7 +4,7 @@ public import AEC.Section10.Results
 
 /-!
 - result: Claim 11.10 (Uniqueness of finite fresh types), zero axes, gluing the two amalgams
-- source: aec.tex:4486
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:601-603
 - step: an amalgam or type identification over that base already fixes the point
 - excerpt: Types in the pointed scheme over a whole pointed base are the underlying K-types: an amalgam or type identification over that base already fixes the point.
 - reading: the two roots are each amalgamated with the known product `N₀`; cutting both

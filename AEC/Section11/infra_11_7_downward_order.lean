@@ -5,7 +5,7 @@ public import Mathlib.SetTheory.Cardinal.Arithmetic
 
 /-!
 - result: Proposition 11.7, mixed Löwenheim–Skolem closure, the order step (Stage B7)
-- source: `AEC/Section11/text.md:122`
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:438-447
 - excerpt: "In a presentation, close the supports of a prescribed small set under finitely many
   intermediate and exterior positions in every tile and buffer, repeat countably many times,
   and pad each order to the chosen smaller eligible size. The resulting dense endpoint-free

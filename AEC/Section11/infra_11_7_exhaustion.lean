@@ -6,8 +6,7 @@ public import AEC.Section11.Lemma115Union
 
 /-!
 - result: Proposition 11.7, the exhaustion condition (Stage B9)
-- source: `AEC/Section11/text.md:130`; Definition 5.2(4) (`AEC/Section5/text.md:24`);
-  `AEC/Section5/text.md:126`
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:484-495
 - excerpt: "It remains to check the additional exhaustion condition, which Proposition 5.8
   explicitly leaves as a separate obligation. A finite tuple independent modulo the proper
   lower vertices stays so when its target diagram agrees with a tuple placed along an actual

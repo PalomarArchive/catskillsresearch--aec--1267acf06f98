@@ -4,7 +4,7 @@ public import AEC.Section11.infra_11_4_lower_span
 
 /-!
 - result: Claim 11.12, final assertion: the span identities in both directions
-- source: aec.tex 4542
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:830-833
 - step: "They span every union vertex over its old pieces ... Conversely the closed P-set of each
   union vertex contains all the indicated coordinates below its label. Thus the span identities hold
   in both directions."

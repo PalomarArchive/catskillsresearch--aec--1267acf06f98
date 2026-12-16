@@ -6,7 +6,7 @@ public import AEC.Section4.ClosedLevelTypes
 
 /-!
 - result: Proposition 10.2 (A minimal type)
-- source: aec.tex:3992 ("the singleton type bound of Theorem 4.11(3)"; Theorem 4.11(2) bounded testing)
+- source: source/openai-tex/build/sections/10-geometry.tex:42-43
 - step: Choose λ₀ with the single-model working package, the stationary calculus, the all-dominated hull construction, and the singleton type bound of Theorem 4.11(3).
 - note: `infra_10_7_st_testing_level` stated for any sufficiently closed single-model level λ₀ (its proof
   uses only `D.lam0` and `D.LamClosed`): agreement of joint diagrams below λ₀ with every test of the

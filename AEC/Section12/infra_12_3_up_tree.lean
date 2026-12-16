@@ -6,7 +6,7 @@ public import AEC.Section12.infra_12_3_tree_out
 
 /-!
 - result: Lemma 12.3 (Joint boundary comparisons)
-- source: aec.tex:4698
+- source: source/openai-tex/build/sections/12-geometric-boundaries.tex:119-121
 - step: the tree of branch worlds and the reference chain of height ϵ < µ⁺ with invariant (14) and opposite comparisons at every splitting node, by transfinite recursion: the root X⁻, successor stages from the return transport and the plus-child boundary extension, limit stages from unions.
 - excerpt: aec.tex 4698 "We construct a binary tree of branch worlds C_η in G_L, for η ∈ ≤ϵ2, and a single increasing reference chain (R_i: i ≤ ϵ) in that scheme."; 4706 "Start with C_∅ = R_0 = X⁻ and the identity boundary map. Suppose the objects at level i have been constructed."; 4716 "Thus the invariant persists. No assertion that a limit inclusion is itself a step of shape Q is needed. At its next successor stage a fresh step of that shape is available over the union by categoricity."
 - note: REPAIR OF STUB DECOMPOSITION (Dec 15): piece of `infra_12_3_act_upper` (split (a)–(h) of its file note). This is the recursion that combines stages (c) `infra_12_3_up_return`, (d) `infra_12_3_up_plus` and (e) `infra_12_3_up_limit`; they enter as hypotheses so that each stage is its own node. Split (Dec 15, REPAIR OF STUB DECOMPOSITION) into (t0) the stages StrictTree (Section12/StrictTree.lean: coherent trees of strict height ℓ, restriction, agreement, top-level data), (t1) `infra_12_3_tree_succ`, (t2) `infra_12_3_tree_limit`, (t3) the recursion `infra_12_3_tree_zorn` with `infra_12_3_tree_root`, `infra_12_3_tree_extend`, `infra_12_3_tree_union`, and (t4) `infra_12_3_tree_out` with this assembly.

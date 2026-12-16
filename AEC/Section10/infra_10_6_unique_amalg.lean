@@ -5,7 +5,7 @@ public import AEC.Section10.infra_10_6_pB_restrict
 
 /-!
 - result: Proposition 10.6 (Pointed working levels)
-- source: AEC/Section10/text.md:82
+- source: source/openai-tex/build/sections/10-geometry.tex:266-276
 - step: For a pointed model B at such a level, $ p_{0} $ has a unique nonalgebraic extension $ p^{B} $ over B.
 - note: model-level form of the uniqueness clause (aec.tex 4066, 4070): two nonalgebraic realizations of p₀ over B in extensions at B's level are identified in a strong amalgam over B. Extensions at B's level per aec.tex 2802 ('A type over an object at a smaller eligible level is computed in a section of that level'); no amalgamation above closed levels is assumed (aec.tex 457).
 - excerpt: For a pointed model B at such a level, $ p_{0} $ has a unique nonalgebraic extension $ p^{B} $ over B; it is its free lift.

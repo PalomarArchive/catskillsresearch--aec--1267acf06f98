@@ -4,7 +4,7 @@ public import AEC.Section12.BoundaryMatch
 
 /-!
 - result: Theorem 12.2 (Exact geometric boundary lifting)
-- source: aec.tex:4786
+- source: source/openai-tex/build/sections/12-geometric-boundaries.tex:495-497
 - step: (g) the alternating chain: at a level of countable cofinality, countable bounded exhaustions of both tops and alternating forward and backward steps give one matched family covering both tops, every finite part of which satisfies (15).
 - excerpt: aec.tex 4786 "Since cf(µ) = ℵ0, choose countable bounded exhaustions of both tops and alternate these two steps so that both are covered."
 - note: stub (Dec 15), REPAIR OF STUB DECOMPOSITION (refined Dec 15: the level hypotheses ls K + ℵ₀ < µ and t(κ) < µ for κ < µ were added, "sufficiently closed", so that diagrams of bounded stages and their finite parts are computed in the tops): piece of `infra_12_2_succ_active` (fewer-axis lifting on one common class `infra_12_2_act_fewer`, top cardinality `infra_12_2_act_card`, the empty match `infra_12_2_act_match_empty`, the forward step `infra_12_2_act_forward`, the backward step `infra_12_2_act_backward`, the alternating chain `infra_12_2_act_chain`, the union map `infra_12_2_act_unionmap` with atomic preservation `infra_12_2_act_atomic`, and the assembly); no hypothesis beyond `infra_12_2_succ_active`'s own.

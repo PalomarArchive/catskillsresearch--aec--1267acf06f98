@@ -10,7 +10,7 @@ public import AEC.Section6.GaloisCrossLevel
 /-!
 - result: Lemma 7.2 (second assertion, "Moreover" clause, mixed-level form), arbitrary working
   scheme: the competitor read over `A`
-- source: aec.tex 2812, 2827-2830
+- source: source/openai-tex/build/sections/07-isolation.tex:41-43
 - step: a competitor `q''` over `B` with the prescribed marginal on `u` (`tp(u/B)`) and the same
   diagram over the pushed fragment `f Z` is, read over `A`, the type `q` (2812 "tp(u'/A) = p and
   D(u', c', Z) = D(u, c, Z) ⇒ q' = q", applied over `A`).

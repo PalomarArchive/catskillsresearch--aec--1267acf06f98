@@ -7,7 +7,7 @@ public import AEC.Section2.DirectedLimit
 
 /-!
 - result: Theorem 11.9 (Classification with prescribed basis maps), second assertion, internal lemma
-- source: aec.tex:4492
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:891-896
 - step: the union of the coherent isomorphisms of an exhausting chain of stages is a system isomorphism over X realizing the prescribed bijections.
 - excerpt: aec.tex 4496 "The union of these countably many coherent isomorphisms covers both targets, since every list in both exhaustions is eventually included. It is therefore a system isomorphism over X. It realizes all prescribed basis bijections: every basis element is eventually in the domain, and the invariant determines its image."
 - note: Proved (Dec 15): the stages are coherent (each extends the previous; uy is injective), so y ↦ uz x for any stage with uy x = y is well defined; finitely many elements lie in one stage, so it is an embedding at each vertex, bijective by the two coverings, strong as an isomorphism, commuting, pointed, over X, and preserving independence (Theorem 10.5 transfer). A specified coordinate y ∈ CY comes from the piece of a stage (sc_reflect), not from X's part (disjointness), hence from its C, where the stage's matching gives e. REPAIR OF STUB DECOMPOSITION: split of `infra_11_9_second` along aec.tex 4424 and 4492-4496 (Dec 15).

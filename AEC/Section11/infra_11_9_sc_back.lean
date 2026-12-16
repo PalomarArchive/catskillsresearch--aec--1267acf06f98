@@ -5,7 +5,7 @@ public import AEC.Section11.infra_11_9_sc_forth
 
 /-!
 - result: Theorem 11.9 (Classification with prescribed basis maps), second assertion, internal lemma
-- source: aec.tex:4492
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:888-889
 - step: a back step: the forth step with the two targets interchanged.
 - excerpt: aec.tex 4494 "A back step applies the same construction with the roles interchanged."
 - note: Proved (Dec 15): `infra_11_9_sc_forth` applied to the stage with Y and Z exchanged and the matching inverted (`infra_11_9_Stage.swap` / `unswap`). REPAIR OF STUB DECOMPOSITION: split of `infra_11_9_second` along aec.tex 4424 and 4492-4496 (Dec 15).

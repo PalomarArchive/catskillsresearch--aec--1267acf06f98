@@ -6,7 +6,7 @@ public import AEC.Section11.infra_11_4_criterion_fwd
 
 /-!
 - result: Claim 11.10, internal lemma
-- source: aec.tex:4494
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:627
 - step: exchange of chosen basis pieces: the image of any witnessing partition of X, with the complementary pieces of Y over X, is a witnessing partition of Y.
 - excerpt: aec.tex 4494 "Extend chosen basis pieces at every step."; aec.tex 4356 (Lemma 11.4) "Replacing H_s by any basis of the same flat over its lower span" (4360).
 - note: stub (Dec 14), REPAIR OF STUB DECOMPOSITION: split of `infra_11_10_tb_build` into its smallest steps; no hypothesis beyond `infra_11_10_tb_build`'s own. This is what lets the marked tuples of a transported witness stay fresh over the node: the return isomorphism need not carry the named pieces of V onto those of X, only onto another witnessing partition of X.

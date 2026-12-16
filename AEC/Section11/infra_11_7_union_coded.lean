@@ -7,7 +7,7 @@ public import AEC.Section11.infra_11_5_union_upper
 
 /-
 - result: Proposition 11.7, coding coherent chain unions
-- source: AEC/Section11/text.md:114
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:390-395
 - excerpt: "The structural conditions are Lemma 11.5."
 -/
 

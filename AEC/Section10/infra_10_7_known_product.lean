@@ -5,7 +5,7 @@ public import AEC.Section10.infra_10_6_pB
 
 /-!
 - result: Proposition 10.7 (Change of base for the geometry)
-- source: aec.tex:4078 (proof of Proposition 10.7)
+- source: source/openai-tex/build/sections/10-geometry.tex:322-338
 - step: A product can be witnessed by successive free realizations in models containing all preceding entries.
 - excerpt: Proof. A product can be witnessed by successive free realizations in models containing all preceding entries. Each realization is outside that model by Lemma 10.1. ... A known product of the $ p^{B} $ has this same joint diagram with Z: products of free lifts are free lifts of products, and one may restrict the resulting type to $ M_{0} $ together with Z.
 

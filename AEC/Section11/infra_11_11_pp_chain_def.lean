@@ -4,7 +4,7 @@ public import AEC.Section11.Claim1111
 
 /-!
 - result: Claim 11.11, internal lemma
-- source: aec.tex:4462
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:730-734
 - step: the invariant of the chain realizing a finite product by successive free lifts.
 - excerpt: aec.tex 4462 "Realize a finite product successively by free lifts along a chain of extensions. The assertion just proved puts each new coordinate in a complementary piece over the preceding system. Extending pieces along the chain makes the whole tuple jointly fresh over X."
 - note: definition, not a hole. `infra_11_11_ppChain ... k labs b` says: some extension `Y'` of `X` (pointed, faces agreeing) carries coordinates `c` with the labels of `b`, jointly fresh over `X`, whose tuple over `X` is the tied finite product of the singleton types of `b` (the joint is the tuple of `c` itself, coordinates identified by the identity).

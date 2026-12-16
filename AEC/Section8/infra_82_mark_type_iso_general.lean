@@ -6,7 +6,7 @@ public import AEC.Section8.Lemma82PointedGeneralSupport
 
 /-!
 - result: Lemma 8.2 (The pair isomorphism test), reflection step, mark marginal
-- source: aec.tex 3303
+- source: source/openai-tex/build/sections/08-marked-increments.tex:22-24
 - step: Definition 8.1 "The assignment commutes with isomorphisms"
 - excerpt: "A stationary finite prescription for C assigns to every object X a type p_X of a finite
   tuple, with specified component sorts. The assignment commutes with isomorphisms, ..."

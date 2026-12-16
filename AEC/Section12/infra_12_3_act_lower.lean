@@ -8,7 +8,7 @@ public import AEC.Section12.infra_12_3_vertex_card
 
 /-!
 - result: Lemma 12.3 (Joint boundary comparisons)
-- source: aec.tex:4694
+- source: source/openai-tex/build/sections/12-geometric-boundaries.tex:102-104
 - step: no upper test: every occurrence lies on a lower face (not containing the last axis k); the base isomorphism e on the lower top and the strong inclusions give equality.
 - excerpt: aec.tex 4694 "If there is no upper test $ d^{-},$ the base isomorphism and the strong arrows already give equality, so this case cannot witness failure."; 4690 "All occurrences from the lower layer may be included in f"
 - note: REPAIR OF STUB DECOMPOSITION (Dec 15, split): proved from `infra_12_3_vertex_card` (the lower top has the size of the top, so diagrams can be compared there): top ↔ lower top (strong inclusion), lower tops by the base isomorphism e = h at the lower top, lower top ↔ top of Y.

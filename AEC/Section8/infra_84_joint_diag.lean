@@ -6,7 +6,7 @@ public import AEC.Section7.infra_79s_tied_congr
 
 /-!
 - result: Lemma 8.4 (Testing beside an isolated small upper object)
-- source: aec.tex:3413
+- source: source/openai-tex/build/sections/08-marked-increments.tex:428-446
 - step: Equal joint types give equal diagrams, including overlap.
 -/
 

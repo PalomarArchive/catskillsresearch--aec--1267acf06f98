@@ -9,7 +9,7 @@ public import AEC.Section10.infra_10_7_free_point
 
 /-!
 - result: Definition 10.3 (products of copies of p₀)
-- source: aec.tex:3941
+- source: source/openai-tex/build/sections/10-geometry.tex:35-37
 - step: bridge step (b'): a tied free lift of p₀ (`IsTiedFreeMixed`) to any object of the single-model scheme is not in the image of that object: the free lift of a nonalgebraic type is nonalgebraic.
 - excerpt: aec.tex 3941 (Proposition 10.2) "over every $ M_{0} \leq_K A ∈ K $ of size \(λ_{0},\) there is exactly one nonalgebraic extension of $ p_{0}.$ This extension is its free lift."; 2688 (Proposition 6.12) "realize $ p $ in an extension $ B \ge A $ and then realize $ q^{B} $ in a further extension."
 - note: REPAIR OF STUB DECOMPOSITION (Dec 15): bridge step (b') of `infra_10_3_swap_tail` (the converse direction of (b) needed when a tied product is read back as a configuration of Definition 10.3, step (e)). No paper statement changes. Proved (Dec 15): p₀ coded over M₀ is nonalgebraic (`RealizesStrong` reflects realization along `fH` to M₀, contradicting `D.nonalgebraic`), so Lemma 10.1 (`infra_10_1_remaining`, with an approximation sequence from `infra_78_exists_seq_ge` at σ = ℵ₀) makes its tied free lift nonalgebraic.

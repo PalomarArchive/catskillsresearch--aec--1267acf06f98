@@ -4,7 +4,7 @@ public import AEC.Section11.Claim1112Chosen
 
 /-!
 - result: Claim 11.12, final assertion, in `G_L`: including the requested coordinates
-- source: aec.tex 4540
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:818-822
 - step: "Request all the latter supporting coordinates in their own vertices, and include them in
   the next subextension using the bounded construction just proved. At every step at most κ
   coordinates are requested and the total new rank remains at most κ."

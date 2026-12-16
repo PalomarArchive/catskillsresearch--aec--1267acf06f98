@@ -9,7 +9,7 @@ public import AEC.Section7.infra_79s_galois_trans
 
 /-!
 - result: Theorem 7.9 (all-dominated realization), arbitrary working scheme
-- source: aec.tex:3026 ("The retained anchors and bounded diagram homogeneity identify its marginal with the original p by an isomorphism A' ≃ X. Transport gives the required object over X.")
+- source: source/openai-tex/build/sections/07-isolation.tex:577-580
 - step: The retained anchors and bounded diagram homogeneity identify its marginal with the original p by an isomorphism A' ≃ X.
 - note: general-scheme version of `infra_79_identify` / `infra_79_identify_bounded`
   (single-model). The anchors are retained because `A'` contains the image of `X`

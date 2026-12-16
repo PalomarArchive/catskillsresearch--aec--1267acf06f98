@@ -5,7 +5,7 @@ public import AEC.Section11.PointBasis
 
 /-!
 - result: Theorem 14.3 (Exact lifting at every larger cardinal)
-- source: AEC/Section14/text.md:90
+- source: source/openai-tex/build/sections/14-cardinal-transfer.tex:279-289
 - step: Every point in a union vertex occurs at some stage and has a finite support in that stage's selected pieces.
 - excerpt: Every point in a union vertex occurs at some stage and has a finite support in that stage’s selected pieces, so the union pieces span.
 

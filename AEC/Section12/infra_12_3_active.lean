@@ -9,7 +9,7 @@ public import AEC.Section10.ResultsSupport
 
 /-!
 - result: Lemma 12.3 (Joint boundary comparisons)
-- source: aec.tex:4682
+- source: source/openai-tex/build/sections/12-geometric-boundaries.tex:70
 - step: top label active: split off the last axis k, read both systems as steps of shape Q in G_L on a, and refute a failing comparison by the binary tree of branch worlds and the orbit bound of Lemma 6.1.
 - excerpt: aec.tex 4680 "We may assume the top label is active."; 4682 "Write the axis set as a ∪ \{k\}, with k last and \textbar a\textbar{} = n - 1. Splitting off k writes the two systems as $X^{-} \longrightarrow Y^{-}, X^{+} \longrightarrow Y^{+}$ in the scheme $ G_{L}$ on a."; "If joint comparison fails, choose bounded lists f from $ X^{-}$ and $ d^{-}$ from the proper vertices of $ Y^{-}$ witnessing failure"; "We construct a binary tree of branch worlds $ C_{η}$ in $ G_{L},$ for η ∈ ≤ϵ2, and a single increasing reference chain $ (R_{i}: i ≤$ ϵ)"
 - note: REPAIR OF STUB DECOMPOSITION (Dec 15): active-top case of `infra_12_3_above` (aec.tex 4682–4760). Open; next split (once Section 12's step-of-shape-Q systems in G_L, branch worlds and the reference chain are definitions): splitting off the last axis, the failing lists (13), the tree of branch worlds with boundary maps (14), the successor and limit stages, and the orbit-count contradiction.

@@ -5,7 +5,7 @@ public import AEC.Section7.infra_79s_tied_trans
 
 /-!
 - result: Claim 11.12, internal lemma
-- source: aec.tex:4478
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:792-795
 - step: restricting the base of a tied product along g : X → A, when the second factor over A is tied free from X.
 - excerpt: aec.tex 4478 "The base-change rule of Proposition 6.12, together with the freeness of a_n over V_n from X, gives that a_n and d have product over X."
 - note: proved (Dec 15): restrict the realization x of p along g (Galois equality restricts, by associativity of composition); the free factor is free over X by infra_79s_tied_trans. REPAIR OF STUB DECOMPOSITION: the hypothesis Nonempty S.Vertex (so that the level of the host of x is at least μ, W.vertex_card) is discharged in the assembly by the scheme face of G_L (a vertex for the empty label).

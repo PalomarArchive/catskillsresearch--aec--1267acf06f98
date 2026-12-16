@@ -8,7 +8,7 @@ public import AEC.Section5.EligibleSubclass
 
 /-!
 - result: Theorem 12.2 (Exact geometric boundary lifting)
-- source: aec.tex:4786
+- source: source/openai-tex/build/sections/12-geometric-boundaries.tex:495-496
 - step: the top of a pointed system uniform at a sufficiently closed level µ has cardinality µ.
 - excerpt: aec.tex 4258 "At an eligible uniform level µ, all vertices have size µ."; 4786 "Since cf(µ) = ℵ0, choose countable bounded exhaustions of both tops"
 - note: stub (Dec 15), REPAIR OF STUB DECOMPOSITION: piece of `infra_12_2_succ_active` (fewer-axis lifting on one common class `infra_12_2_act_fewer`, top cardinality `infra_12_2_act_card`, the empty match `infra_12_2_act_match_empty`, the forward step `infra_12_2_act_forward`, the backward step `infra_12_2_act_backward`, the alternating chain `infra_12_2_act_chain`, the union map `infra_12_2_act_unionmap` with atomic preservation `infra_12_2_act_atomic`, and the assembly); no hypothesis beyond `infra_12_2_succ_active`'s own. INTERPRETATION: `GeometricSystem.UniformAt` records the level and the piece ranks; the vertex size µ of 4258 is derived here at the refined levels.

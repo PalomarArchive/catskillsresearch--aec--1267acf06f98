@@ -10,7 +10,7 @@ public import AEC.Section8.infra_83_order_arrows
 
 /-!
 - result: Lemma 8.4 (Testing beside an isolated small upper object)
-- source: aec.tex:3401
+- source: source/openai-tex/build/sections/08-marked-increments.tex:391-399
 - step: Chain the Lemma 8.3 tail through Lemma 7.2, the strip, and Corollary 6.7.
 -/
 

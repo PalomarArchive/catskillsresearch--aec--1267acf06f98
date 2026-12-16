@@ -13,7 +13,7 @@ public import AEC.Section14.infra_14_3_st_ch_cover
 
 /-!
 - result: Theorem 14.3 (Exact lifting at every larger cardinal)
-- source: AEC/Section14/text.md:70
+- source: source/openai-tex/build/sections/14-cardinal-transfer.tex:210-216
 - step: Let δ = cf(κ). We construct continuous chains of subsystems and compatible full system isomorphisms.
 - excerpt: Let δ = cf(κ). Choose an increasing sequence $ (α_{i}: i < $ δ) of ordinals below κ, cofinal in κ, and fix enumerations of every growing vertex on each side by κ. We construct continuous chains of subsystems ... and compatible full system isomorphisms $ f_{i}: U_{i^{−}} ≃ U_{i^{+}}. $
 

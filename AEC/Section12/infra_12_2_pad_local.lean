@@ -6,7 +6,7 @@ public import AEC.Section11.TiledPresentation
 
 /-!
 - result: Theorem 12.2 (Exact geometric boundary lifting)
-- source: aec.tex:4778
+- source: source/openai-tex/build/sections/12-geometric-boundaries.tex:457-459
 - step: (p2) local possibility read in the E-order: for each bounded list of boundary parameters and old coordinates, the local possibility hypothesis gives terms over J whose joint natural diagram with the parameters' representing terms equals that of the representing terms of the source tuple with the source parameters.
 - excerpt: aec.tex 4778 "Prescribe its joint comparisons with B⁺ by transport along h, and prescribe the actual values a⁺ for the old coordinates."; aec.tex 4782 "Apply Lemma 6.4 to the chosen boundary parameter set, keeping the old tuple fixed. The underlying E-order need not be well-ordered, so use its padded-order clause with the coherent locally possible prescriptions on every bounded subset. For each bounded desired test size, closure under the full profile-count recursion in that lemma supplies a placement in an enlargement of this E-order realizing all prescriptions through that size."
 - note: stub (Dec 15), REPAIR OF STUB DECOMPOSITION: piece of `infra_12_2_fw_pad` (levels closed under the profile-count recursion `infra_12_2_pad_levels`, local possibility read as natural diagrams over the target's E-order `infra_12_2_pad_local`, Lemma 6.4's padded clause over the boundary parameter set `infra_12_2_pad_compact`, the placed comparison from natural diagrams `infra_12_2_pad_match`, and the assembly); no hypothesis beyond `infra_12_2_fw_pad`'s own.

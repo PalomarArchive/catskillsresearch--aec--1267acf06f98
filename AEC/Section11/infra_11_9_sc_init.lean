@@ -6,7 +6,7 @@ public import AEC.Section11.Claim1110Pos
 
 /-!
 - result: Theorem 11.9 (Classification with prescribed basis maps), second assertion, internal lemma
-- source: aec.tex:4492
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:871
 - step: the initial stage: X itself, with the identity.
 - excerpt: aec.tex 4492 "Initially use id_X."
 - note: REPAIR OF STUB DECOMPOSITION: split of `infra_11_9_second` along aec.tex 4424 and 4492-4496 (Dec 15). Proved (Dec 15): U = X with the identity (a structural isomorphism, hence permitted), the given arrows into Y and Z, and no complementary pieces.

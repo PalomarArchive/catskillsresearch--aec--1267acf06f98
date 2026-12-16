@@ -8,7 +8,7 @@ public import AEC.Section11.LargestActiveLabel
 
 /-!
 - result: Theorem 12.2 (Exact geometric boundary lifting)
-- source: aec.tex:4680
+- source: source/openai-tex/build/sections/12-geometric-boundaries.tex:66-70
 - step: the point set of a vertex is the image of the point set of the vertex at its largest active lower label (pieces below t lie below that label; relative closedness, Theorem 10.5).
 - excerpt: aec.tex 4680 "If the top label is inactive, let u be the largest active label. It is a proper subset of the axis set, and the top vertex is $ X_{u}.$ Every vertex is the vertex at its largest active lower label, which is contained in u. Thus the map at u already gives all the comparisons in question."; 5196 "All these ranks are at least $\gamma $, so Corollary 10.10 shows that the same formula gives \(\|X_t\|\). It also shows that an inactive vertex equals $ X\_{a\_L(t)}$."
 - note: REPAIR OF STUB DECOMPOSITION (Dec 15): the point-set hypothesis of Corollary 10.10's no-growth clause for the inclusion of the vertex at the largest active lower label.

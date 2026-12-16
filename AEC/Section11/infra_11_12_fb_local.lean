@@ -5,7 +5,7 @@ public import AEC.Section6.infra_613s_local
 
 /-!
 - result: Claim 11.12, internal lemma
-- source: aec.tex:4476
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:788-791
 - step: Proposition 6.13 at the limit of an ω-witnessing chain: a finite tuple over the top stage V_ω is tied free from some stage V_n.
 - excerpt: aec.tex 4476 "The tuple d is finite, so Proposition 6.13 at the limit of cofinality ω makes the actual type tp(d/V_ω; U) free from some V_n."
 - note: proved (Dec 15): the stages C.stage (eω.symm n) form a General.SameLevelChain of length ω with union C.stage ⊤ (the top stage is no successor in WithTop L.δ, so continuity covers it), and infra_613s_local applies since a finite tuple has |p| < ℵ₀ = cof ω. REPAIR OF STUB DECOMPOSITION: split of `infra_11_12_fb_product` along aec.tex 4470-4478. The stages of a witnessing chain indexed by ω form a same-level chain whose union is the top stage (continuity of Definition 7.10), and `infra_613s_local` applies.

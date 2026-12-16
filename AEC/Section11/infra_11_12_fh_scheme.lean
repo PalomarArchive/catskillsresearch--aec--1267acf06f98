@@ -5,7 +5,7 @@ public import AEC.Section7.GeneralTheorem79Scheme
 
 /-!
 - result: Claim 11.12 (Bounded rank cost and chosen coordinates), in `G_L`
-- source: aec.tex 4528
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:764-765
 - step: "For finite d, take an all-dominated object over X + d and embed it into Y by Proposition 7.5."
 - The hull is Theorem 7.9 (existence, finite case) for the scheme `G_L` (4482 "All the
   one-dimensional calculus and dominated-hull results are then available for G_L"); the embedding

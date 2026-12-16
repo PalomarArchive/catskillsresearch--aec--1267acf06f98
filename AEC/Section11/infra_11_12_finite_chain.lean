@@ -4,7 +4,7 @@ public import AEC.Section11.Claim1112
 
 /-!
 - result: Claim 11.12 (Bounded rank cost and chosen coordinates)
-- source: aec.tex 4528
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:766-768
 - step: "Suppose one complementary piece of U is infinite. Choose a sequence (a_i : i < ω) from that
   piece. It is jointly fresh"
 - Purely geometric: an infinite complementary piece of `X → U` contains an injective `ω`-sequence,

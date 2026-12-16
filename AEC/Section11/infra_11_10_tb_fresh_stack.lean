@@ -4,7 +4,7 @@ public import AEC.Section11.infra_11_10_tb_stage
 
 /-!
 - result: Claim 11.10, internal lemma
-- source: aec.tex:4494
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:627-629
 - step: stacking complementary pieces: pieces over X in V and over V in V' give pieces over X in V'.
 - excerpt: aec.tex 4494 "Extend chosen basis pieces at every step. Hence along every branch all marked coordinates, at their respective labels, lie in complementary pieces over the initial X."
 - note: stub (Dec 14), REPAIR OF STUB DECOMPOSITION: split of `infra_11_10_tb_build` into its smallest steps; no hypothesis beyond `infra_11_10_tb_build`'s own.

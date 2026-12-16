@@ -4,7 +4,7 @@ public import AEC.Section10.infra_10_9_cube_level_of_chain
 
 /-!
 - result: Theorem 10.9 (No proper pair with unchanged points at one level)
-- source: AEC/Section10/text.md:132
+- source: source/openai-tex/build/sections/10-geometry.tex:415-418
 - step: Choose λ at a common level for all finite marked constructions for these descriptors. ...
   It follows by induction that the P-points in the top of every $ C_{n} $ object are precisely
   those in its root.

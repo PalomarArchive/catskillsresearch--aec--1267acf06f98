@@ -8,7 +8,7 @@ public import AEC.Section7.RelativeIsolation
 
 /-!
 - result: Lemma 8.4 (Testing beside an isolated small upper object)
-- source: aec.tex:3412
+- source: source/openai-tex/build/sections/08-marked-increments.tex:428-446
 - step: Inside T, the joint with the mark is the mixed free lift over C.
 -/
 

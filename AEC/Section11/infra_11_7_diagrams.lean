@@ -7,8 +7,7 @@ public import AEC.Section2.DirectedLimit
 /-!
 - result: Proposition 5.8, first route (used for Proposition 11.7, Stage B8): the comparison of
   lists at one input level
-- source: `AEC/Section5/text.md:128` (proof of Proposition 5.8, first route);
-  `AEC/Section11/text.md:124`–`126`
+- source: source/openai-tex/build/sections/05-working-schemes.tex:484-492
 - excerpt: "For the first route, fix an arity bound σ. At a sufficiently large eligible cardinal
   κ, arrow comparison on lists of this arity is reflexive and transitive, and reversal makes it
   symmetric. A list in a larger object can be put into a level-κ subobject. Two choices of that

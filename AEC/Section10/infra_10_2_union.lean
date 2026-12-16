@@ -5,7 +5,7 @@ public import AEC.Section2.DirectedLimit
 
 /-!
 - result: Proposition 10.2 (A minimal type)
-- source: aec.tex:4004
+- source: source/openai-tex/build/sections/10-geometry.tex:77-82
 - step: At a limit take the unions of the common bases and, separately on each branch, of its coherent witness models.
 - excerpt: Along each branch retain a witness model and the same distinguished realization. ... At a limit take the unions of the common bases and, separately on each branch, of its coherent witness models. The realization is outside every base stage, so it is outside the union base. All these unions have size \(λ_{0}\) because the construction has length at most \(λ_{0}.\)
 - note: the limit of a countable chain of bases, and for every coherent sequence of witnessed types

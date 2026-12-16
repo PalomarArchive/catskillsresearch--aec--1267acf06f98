@@ -8,7 +8,7 @@ public import AEC.Section12.infra_12_3_fail_reindex
 
 /-!
 - result: Lemma 12.3 (Joint boundary comparisons)
-- source: aec.tex:4690
+- source: source/openai-tex/build/sections/12-geometric-boundaries.tex:90-101
 - step: (b5) the failing lists (13): a failure of joint comparison is read as a bounded list f of the top of X⁻ (all lower-face occurrences) followed by an upper test d⁻ in the proper upper vertices, with d⁺ = h(d⁻), whose comparisons in the tops of Y⁻ and Y⁺ differ at an infinite bound σ < µ.
 - excerpt: aec.tex 4690 "If joint comparison fails, choose bounded lists f from X⁻ and d⁻ from the proper vertices of Y⁻ witnessing failure, and put d⁺ = h(d⁻). All occurrences from the lower layer may be included in f; all the remaining occurrences lie in these upper proper vertices. The comparisons of (f, d⁻) in Y⁻ and (e(f), d⁺) in Y⁺ (13) differ."; 4694 "Choose an infinite cardinal σ < µ bounding the lengths of the lists."
 - note: proved (Dec 15): the lower-face occurrences (last axis absent) are pushed to the top of X⁻ as f, the others read as faces `toOld` of the upper layer as the test; the comparison moves to the upper-layer tops along the strong inclusions (`SD.of_strong`) and survives the reindexing (`infra_12_3_fail_reindex`); σ < µ from σ < t(σ) ≤ |X_a| = µ. Split (Dec 15), REPAIR OF STUB DECOMPOSITION: piece of `infra_12_3_up_failing` (split into minus child, image witness, plus child, reindexing, failing lists and assembly); no hypothesis beyond `infra_12_3_up_failing`'s own.

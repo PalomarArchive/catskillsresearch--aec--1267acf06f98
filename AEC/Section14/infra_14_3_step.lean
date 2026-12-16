@@ -8,7 +8,7 @@ public import AEC.Section14.infra_14_3_st_chain
 
 /-!
 - result: Theorem 14.3 (Exact lifting at every larger cardinal)
-- source: AEC/Section14/text.md:65
+- source: source/openai-tex/build/sections/14-cardinal-transfer.tex:194-201
 - step: Suppose κ > γ and the assertion is known at every smaller maximum.
 - excerpt: Proof. We induct on the cardinal $ κ = max_{s∈L} κ_{s}, $ proving the assertion simultaneously for all finite shapes and all assignments with that maximum. For κ = γ all pieces have size γ, so Theorem 12.2 applies at the chosen common level. Suppose κ > γ and the assertion is known at every smaller maximum.
 - note: REPAIR OF STUB DECOMPOSITION (Dec 15): `hγΔ : D.diagramBound ≤ γ` is the section's standing choice of γ (aec.tex 5188 "above all fixed point and single-model thresholds"), made in `infra_14_3_remaining`; the step applies Lemma 14.2, which needs it.

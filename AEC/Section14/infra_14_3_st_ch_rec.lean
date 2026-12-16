@@ -5,7 +5,7 @@ public import AEC.Section14.LiftStage
 
 /-!
 - result: Theorem 14.3 (Exact lifting at every larger cardinal)
-- source: AEC/Section14/text.md:70
+- source: source/openai-tex/build/sections/14-cardinal-transfer.tex:210-216
 - step: We construct continuous chains of subsystems ... and compatible full system isomorphisms
 - excerpt: Let δ = cf(κ). ... We construct continuous chains of subsystems $ (U_{i^{-}}: i < $ δ), $ (U_{i^{+}}: i < $ δ), and compatible full system isomorphisms $ f_{i}: U_{i^{-}} ≃ U_{i^{+}}. $
 

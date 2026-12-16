@@ -5,8 +5,7 @@ public import AEC.Section11.infra_11_12_finite_bound
 
 /-!
 - result: Claim 11.12, first assertion, in `G_L`
-- source: aec.tex 4524 "A finite tuple d of Y is contained in a subextension X → U → Y whose
-  complementary pieces have finite sizes."; proof 4528–4534.
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:751-753
 -/
 
 @[expose] public section

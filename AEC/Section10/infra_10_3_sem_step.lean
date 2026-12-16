@@ -7,7 +7,7 @@ public import AEC.Section10.infra_10_7_st_uniq_support
 
 /-!
 - result: Definition 10.3 (products of copies of p₀)
-- source: aec.tex:3963
+- source: source/openai-tex/build/sections/10-geometry.tex:108-113
 - step: product clause (step): a realization of p₀ outside a size-λ₀ section extends a product there.
 - excerpt: aec.tex 2688 (Proposition 6.12) "realize $ p $ in an extension $ B \ge A $ and then realize $ q^{B} $ in a further extension"; 3941 (Proposition 10.2) "there is exactly one nonalgebraic extension of $ p_{0}.$ This extension is its free lift."
 - note: REPAIR OF STUB DECOMPOSITION (Dec 15): one of the six product clauses of Definition 10.3 (`MinimalData.ProductAxioms`), proved for the products `MinimalData.SemProduct` built as in Proposition 6.12, so that Theorem 14.5 has minimal data with the product clauses (`infra_14_5_point_data`).

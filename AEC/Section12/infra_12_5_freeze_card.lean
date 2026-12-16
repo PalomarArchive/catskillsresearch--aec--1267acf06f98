@@ -5,7 +5,7 @@ public import AEC.Section12.infra_12_5_exc_card
 
 /-!
 - result: Lemma 12.5 (Testing on rationally tiled parameter orders)
-- source: aec.tex:4740
+- source: source/openai-tex/build/sections/12-geometric-boundaries.tex:264-267
 - step: the frozen set F (S, all of J₀, every rational position of every exceptional fibre) has cardinality at most max(|S|, |J₀|, ℵ₀).
 - excerpt: aec.tex 4740 "Freeze the entire initial order J₀, every rational position of every exceptional fiber, and all positions of T. The resulting ordered set F has cardinality at most ζ, since every fiber is countable."
 - note: stub (Dec 15), REPAIR OF STUB DECOMPOSITION: piece of `infra_12_5_raw`; uses `infra_12_5_exc_card`.

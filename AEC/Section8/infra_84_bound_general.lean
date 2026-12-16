@@ -4,7 +4,7 @@ public import AEC.Section8.Lemma84Route
 
 /-!
 - result: Lemma 8.4 (Testing beside an isolated small upper object)
-- source: aec.tex:3415
+- source: source/openai-tex/build/sections/08-marked-increments.tex:437-454
 - step: Proposition 6.3's bound, with ν closed under the testing and placement costs.
 -/
 

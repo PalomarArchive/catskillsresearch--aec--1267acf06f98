@@ -6,7 +6,7 @@ public import AEC.Section10.infra_10_6_pB_restrict
 
 /-!
 - result: Proposition 10.6 (Pointed working levels)
-- source: AEC/Section10/text.md:82
+- source: source/openai-tex/build/sections/10-geometry.tex:266-276
 - step: p^{B'} is the tied free lift of p^B along a pointed arrow B → B' (Theorem 6.10's evaluation rule, mixed levels).
 - note: lifting clause of Proposition 10.6 (aec.tex 4070): every bounded query Z ⊆ B' moved to Z₀ ⊆ B (same diagram over the indicated copy) is answered alike by p^{B'} and p^B: restrict to a section of B' at B's level through Z, carry it onto B by bounded-diagram homogeneity (Proposition 4.3, aec.tex 4068 'carries it between any two instances of ∆ by an isomorphism of the entire models') and apply uniqueness of p^B
 - excerpt: For a pointed model B at such a level, $ p_{0} $ has a unique nonalgebraic extension $ p^{B} $ over B; it is its free lift. This family lifts freely along pointed arrows, including the permitted mixed arrows.

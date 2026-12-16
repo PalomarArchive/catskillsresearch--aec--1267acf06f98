@@ -9,7 +9,7 @@ public import AEC.Section8.Lemma84Route
 
 /-!
 - result: Lemma 8.4 (Testing beside an isolated small upper object)
-- source: aec.tex:3405
+- source: source/openai-tex/build/sections/08-marked-increments.tex:401-419
 - step: Agreement on tests of size at most k(σ) determines every joint test of size < ν.
 -/
 

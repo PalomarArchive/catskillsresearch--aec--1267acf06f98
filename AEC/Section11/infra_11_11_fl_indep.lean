@@ -7,7 +7,7 @@ public import AEC.Section11.infra_11_11_fl_rank
 
 /-!
 - result: Claim 11.11, internal lemma
-- source: aec.tex:4648
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:722-728
 - step: the free lift's coordinate is independent over cl(P(V_s) ∪ D_s(Y)): finite character, comparison tuples, transport, rank.
 - excerpt: aec.tex 4650-4656 (the contradiction argument of Claim 11.11's first assertion).
 - note: proved (Dec 15) as an assembly; rests on fl_approx. Split (Dec 15), REPAIR OF STUB DECOMPOSITION: split of `infra_11_11_free_lift` by the paragraphs of the proof of Claim 11.11 (aec.tex 4648-4658). Assembly of fl_finite_char, fl_approx, fl_iso_closure, fl_rank.

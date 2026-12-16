@@ -4,7 +4,7 @@ public import AEC.Section11.Lemma114Support
 
 /-!
 - result: Claim 11.12, final assertion: spans reflect along the union map
-- source: aec.tex 4542; Theorem 10.5 (4012)
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:827-830
 - step: "They span every union vertex over its old pieces: an element occurs at a stage, is spanned
   there by the gained pieces and the old pieces, and the finite target supports of those gained
   pieces were requested at the next stage." The span is computed in `Y` (the target supports) and

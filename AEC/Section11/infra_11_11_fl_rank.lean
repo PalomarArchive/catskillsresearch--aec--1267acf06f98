@@ -5,7 +5,7 @@ public import AEC.Section11.Lemma114Support
 
 /-!
 - result: Claim 11.11, internal lemma
-- source: aec.tex:4648
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:725-728
 - step: rank: |c|+1 distinct coordinates independent over D_s(V) cannot all lie in cl(c ∪ D_s(V)).
 - excerpt: aec.tex 4656 "The latter flat has relative rank at most |c|, whereas the tuple has relative rank m > |c|. This contradiction proves that the free lift is fresh."
 - note: proved (Dec 15); takes `hc` (c ⊆ P(V_s), as in aec.tex 4650 "c ⊆ P(V_s)"). Split (Dec 15), REPAIR OF STUB DECOMPOSITION: split of `infra_11_11_free_lift` by the paragraphs of the proof of Claim 11.11 (aec.tex 4648-4658). Route: the point matroid of the vertex contracted by D_s(V) (IsPointed.mat, indepOver_iff); an independent set inside the closure of c has at most |c| elements.

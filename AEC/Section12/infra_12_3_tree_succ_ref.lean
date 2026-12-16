@@ -4,7 +4,7 @@ public import AEC.Section12.StrictTree
 
 /-!
 - result: Lemma 12.3 (Joint boundary comparisons)
-- source: aec.tex:4706
+- source: source/openai-tex/build/sections/12-geometric-boundaries.tex:136-140
 - step: (t1a) the reference step R_i → R_{i+1}: a pointed uniform step of shape Q over R_i (the minus child of the return transport over R_i, along the arrow X⁻ = R_0 → R_i).
 - excerpt: aec.tex 4706 "Choose a reference step R_i → R_{i+1} of shape Q. Such a step exists: categoricity of G_L identifies R_i with X⁻, and we transport the given extension X⁻ → Y⁻ along that identification."
 - note: stub (Dec 15), REPAIR OF STUB DECOMPOSITION: piece of `infra_12_3_tree_succ` (the reference step, the children of each branch world, and the assembly of the new level with the plus-child boundary extension); no hypothesis beyond `infra_12_3_tree_succ`'s own.

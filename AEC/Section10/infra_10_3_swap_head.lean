@@ -5,7 +5,7 @@ public import AEC.Section10.ResultsSupport
 
 /-!
 - result: Definition 10.3 (products of copies of p₀)
-- source: aec.tex:3963
+- source: source/openai-tex/build/sections/10-geometry.tex:111-112
 - step: the first entry of a swapped pair: if `z` is outside a size-λ₀ model holding the copy of M₀, `xs` and `y`, then `xs ++ [z]` is a product of copies of p₀ (the same amalgam witnesses it).
 - excerpt: aec.tex 3963 "Products are permutation invariant, so independence is a property of the underlying finite set."; 2688 (Proposition 6.12) "Binary products are symmetric, with the indicated permutation of coordinates."
 - note: REPAIR OF STUB DECOMPOSITION (Dec 15): formal step of `infra_10_3_sem_perm_swap`.

@@ -4,7 +4,7 @@ public import AEC.Section11.Claim1111
 
 /-!
 - result: Claim 11.11, internal lemma
-- source: aec.tex:4462
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:730-733
 - step: a tied free lift stays a tied free lift when its host is pushed along a permitted arrow (the diagrams of bounded lists are preserved by arrows, Definition 5.2(3)).
 - excerpt: aec.tex 4462 "Realize a finite product successively by free lifts along a chain of extensions. The assertion just proved puts each new coordinate in a complementary piece over the preceding system."
 - note: proved (Dec 15). Split (Dec 15), REPAIR OF STUB DECOMPOSITION: split of `infra_11_11_pp_lift`. The free lift given by Theorem 6.10 sits in a host whose named pieces need not extend those of the base; `infra_11_11_pp_present` moves the host along a permitted arrow to a re-pieced copy, and this lemma carries the tied free lift along. Tied freeness (`General.IsTiedFree`) is a family of diagram equalities in the host, so it survives `W.diagram_preserved` and `W.diagram_trans`.

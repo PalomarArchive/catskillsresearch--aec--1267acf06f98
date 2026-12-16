@@ -8,7 +8,7 @@ public import AEC.Section7.infra_74_alldom_reindex
 
 /-!
 - result: Claim 11.11 (Free lifts preserve freshness)
-- source: AEC/Section11/text.md:200
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:730-740
 - step: A bounded jointly fresh list is consequently product-independent in the sense of Theorem 7.13.
 - excerpt: A bounded jointly fresh list is consequently product-independent in the sense of Theorem 7.13. That theorem gives its unique whole type and its witnessing free chains; its all-dominated-hull conclusion gives existence over the list.
 

@@ -6,7 +6,7 @@ import AEC.Section5.EligibleSubclassFamily
 
 /-!
 - result: Theorem 9.3 (Finite marked systems)
-- source: AEC/Section9/text.md:66
+- source: source/openai-tex/build/sections/09-marked-boundaries.tex:215-219
 - step: Next apply an earlier projection P: $ C_{n} → C_{k} $ to both layers of (X ≤ Y, b).
 - excerpt: Next apply an earlier projection P: $ C_{n} → C_{k} $ to both layers of (X ≤ Y, b). The
   marginal of b over P X is the required type, by Proposition 9.1. We must verify all-domination of

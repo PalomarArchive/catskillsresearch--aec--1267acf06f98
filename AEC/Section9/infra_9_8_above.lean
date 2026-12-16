@@ -7,7 +7,7 @@ public import AEC.Section9.ExactBackAndForth
 
 /-!
 - result: Theorem 9.8 (Exact boundary lifting)
-- source: AEC/Section9/text.md:228
+- source: source/openai-tex/build/sections/09-marked-boundaries.tex:675-680
 - step: For each finite n, at further sufficiently closed levels every boundary isomorphism $h \colon \partial J \overset{\simeq}{\longrightarrow} \partial K$ between $C_n$-objects at the same level extends to an isomorphism $J \simeq K$ onto the given target.
 - excerpt: For each finite n, at further sufficiently closed levels every boundary isomorphism $h \colon \partial J \overset{\simeq}{\longrightarrow} \partial K$ between $C_n$-objects at the same level extends to an isomorphism $J \simeq K$ onto the given target. All the prescribed marks and bounded named data are preserved.
 

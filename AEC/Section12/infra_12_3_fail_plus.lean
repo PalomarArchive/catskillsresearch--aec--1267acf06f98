@@ -11,7 +11,7 @@ public import AEC.Section12.infra_12_3_fail_image_witness
 
 /-!
 - result: Lemma 12.3 (Joint boundary comparisons)
-- source: aec.tex:4690
+- source: source/openai-tex/build/sections/12-geometric-boundaries.tex:83-84
 - step: (b3) the plus child: Y's upper layer, re-pieced by the images of the pieces of X⁻ under e followed by Y's layer map, together with Y's upper pieces, is pointed and uniform, and X⁻ →e X⁺ → Y⁺ is a pointed step of shape Q into it.
 - excerpt: aec.tex 4684 "The boundary prescription gives a full system isomorphism e: X⁻ ≃ X⁺"; 4710 "using e on the plus base"; 4494 "Extend chosen basis pieces at every step"; 4360 "Replacing H_s by any basis of the same flat over its lower span".
 - note: proved (Dec 15) from `infra_11_5_split` (Lemma 11.5 split of Y), `infra_12_3_fail_image_witness` (e-images of X⁻'s pieces) and `infra_11_10_tb_exchange` (Lemma 11.4 exchange). Split (Dec 15), REPAIR OF STUB DECOMPOSITION: piece of `infra_12_3_up_failing` (split into minus child, image witness, plus child, reindexing, failing lists and assembly); no hypothesis beyond `infra_12_3_up_failing`'s own. INTERPRETATION: e need not carry the named pieces of X⁻ to those of Y's lower layer, so the plus child is Y⁺ with the exchanged pieces (Lemma 11.4, 4360); its vertices and inclusions are Y⁺'s.

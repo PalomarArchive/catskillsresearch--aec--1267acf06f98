@@ -5,7 +5,7 @@ public import AEC.Section8.infra_82_mark_tied_general
 
 /-!
 - result: Lemma 8.4 (Testing beside an isolated small upper object)
-- source: aec.tex:3405
+- source: source/openai-tex/build/sections/08-marked-increments.tex:401-419
 - step: The marginal of b over C is the mixed free lift of b/A.
 -/
 

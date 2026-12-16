@@ -4,7 +4,7 @@ public import AEC.Section11.infra_11_10_tb_fresh_stack
 
 /-!
 - result: Claim 11.11, internal lemma
-- source: aec.tex:4462
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:731-734
 - step: Extending pieces along the chain makes the whole tuple jointly fresh over X.
 - excerpt: aec.tex 4462 "The assertion just proved puts each new coordinate in a complementary piece over the preceding system. Extending pieces along the chain makes the whole tuple jointly fresh over X."
 - note: route: `infra_11_10_tb_fresh_stack` stacks the two piece extensions (pieces of `X` in `V` with extra `C`, pieces of `V` in `V'` with extra `C'`) into one over `X` with extra `kg '' C ∪ C'`; the old coordinates go to `kg '' C`, the new one lies in `C'`; distinctness: `kg` is injective at each vertex (an embedding) and `kg '' C` is disjoint from `C'`.

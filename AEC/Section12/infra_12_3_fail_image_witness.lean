@@ -5,7 +5,7 @@ public import AEC.Section11.GLObjectCode
 
 /-!
 - result: Lemma 12.3 (Joint boundary comparisons)
-- source: aec.tex:4690
+- source: source/openai-tex/build/sections/12-geometric-boundaries.tex:145-147
 - step: (b2) the image of a witnessing partition under a pointed system isomorphism (vertexwise strong K-isomorphisms commuting with the inclusions and the copies) is a witnessing partition; used for the e-images of the pieces of X⁻ in the lower layer of Y.
 - excerpt: aec.tex 4710 "Transport the minus and plus extensions along this return isomorphism, using e on the plus base."; 4684 "The boundary prescription gives a full system isomorphism e: X⁻ ≃ X⁺"; 4360 (Lemma 11.4) "Replacing H_s by any basis of the same flat over its lower span".
 - note: proved (Dec 15) from `GLObjectCode.imageWitnessEmb` (the image-witness lemma of Section 11, now stated for pointed system embeddings; `imageWitness` is its corollary). Split (Dec 15), REPAIR OF STUB DECOMPOSITION: piece of `infra_12_3_up_failing` (split into minus child, image witness, plus child, reindexing, failing lists and assembly); no hypothesis beyond `infra_12_3_up_failing`'s own.

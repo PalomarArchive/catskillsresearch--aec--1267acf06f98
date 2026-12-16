@@ -4,7 +4,7 @@ public import AEC.Section11.infra_11_10_tb_stage
 
 /-!
 - result: Claim 11.10, internal lemma
-- source: aec.tex:4494
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:620-624
 - step: the return isomorphism: an isomorphism V ≃ X fixing f.
 - excerpt: aec.tex 4494 "At a node V, the arrow from X preserves the diagram of f. Bounded-tuple homogeneity therefore supplies an isomorphism X ≃ V fixing f. ... Notice that the return isomorphism fixing f uses diagram homogeneity, not categoricity alone."
 - note: stub (Dec 14), REPAIR OF STUB DECOMPOSITION: split of `infra_11_10_tb_build` into its smallest steps; no hypothesis beyond `infra_11_10_tb_build`'s own. The isomorphism is returned in the direction V → X (the inverse is not a field of the scheme, and bounded homogeneity gives either direction).

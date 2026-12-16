@@ -5,7 +5,7 @@ public import AEC.Section14.infra_14_2_subcubes
 
 /-!
 - result: Theorem 14.3 (Exact lifting at every larger cardinal)
-- source: AEC/Section14/text.md:76
+- source: source/openai-tex/build/sections/14-cardinal-transfer.tex:218-222
 - step: Apply Lemma 14.2 on both sides.
 - excerpt: For the initial stage, choose χ < κ bounding γ, the retained pieces, and the sizes of the requested initial enumeration segments. Apply Lemma 14.2 on both sides.
 

@@ -6,7 +6,7 @@ public import AEC.Section12.infra_12_5_exc_cut
 
 /-!
 - result: Lemma 12.5 (Testing on rationally tiled parameter orders)
-- source: aec.tex:4742
+- source: source/openai-tex/build/sections/12-geometric-boundaries.tex:281-284
 - step: for each strict cut u of F and colour, the nonfrozen old positions in u of that colour form (horizontal positions of nonexceptional fibres of the tile in u, a well-ordered set of ordinal length α_{i,u}) × ℚ.
 - excerpt: aec.tex 4742 "For each tile label i and strict cut u of F, record the ordinal length α_{i,u} of the horizontal positions of nonexceptional fibers of tile i lying in that cut. These positions form an interval of the well-order H_i."
 - note: stub (Dec 15), REPAIR OF STUB DECOMPOSITION: piece of `infra_12_5_raw`; uses `infra_12_5_frozen_iff`, `infra_12_5_exc_cut`; the interval property is not needed, only well-ordering.

@@ -4,7 +4,7 @@ public import AEC.Section10.infra_10_7_st_uniq_support
 
 /-!
 - result: Proposition 10.6 (Pointed working levels)
-- source: aec.tex:4070
+- source: source/openai-tex/build/sections/10-geometry.tex:289-296
 - step: For any such parameter set Z ⊆ B, choose M₀ ≤_K A ≤_K B of size λ₀ containing Z. Both types restrict to nonalgebraic extensions of p₀ over A and are equal there by Proposition 10.2. Their diagrams on Z are consequently equal.
 - excerpt: To prove uniqueness, take two nonalgebraic extensions over B. A distinguishing test for singleton types may be chosen with a fixed bound below $λ_{0}.$ For any such parameter set Z ⊆ B, choose $ M_{0} \leq_K A \leq_K B $ of size $λ_{0}$ containing Z. Both types restrict to nonalgebraic extensions of $ p_{0}$ over A and are equal there by Proposition 10.2. Their diagrams on Z are consequently equal.
 -/

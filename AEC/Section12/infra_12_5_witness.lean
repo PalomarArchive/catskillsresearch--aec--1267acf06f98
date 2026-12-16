@@ -4,7 +4,7 @@ public import AEC.Section12.TiledTesting
 
 /-!
 - result: Lemma 12.5 (Testing on rationally tiled parameter orders)
-- source: aec.tex:4746
+- source: source/openai-tex/build/sections/12-geometric-boundaries.tex:310-313
 - step: Lemma 4.7 on the class of valid unequal vectors of a fixed frozen record: a set of witnesses, every valid unequal vector dominating one, with a common bound on their base orders.
 - excerpt: aec.tex 4746 "Apply Lemma 4.7 to obtain a set of valid unequal vectors such that every valid unequal vector dominates one of them."; 4748 "The old parameter orders in this set of witnesses have a common cardinal bound."
 - note: stub (Dec 15), REPAIR OF STUB DECOMPOSITION: piece of `infra_12_5_raw`; Lemma 4.7 in its type-theoretic form (`type_u_witness_set`) applies to every class of vectors, so the definability remark is not needed in Lean (INTERPRETATION recorded in HOLES-NOTES).

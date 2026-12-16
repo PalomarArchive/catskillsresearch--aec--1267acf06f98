@@ -6,7 +6,7 @@ public import AEC.Section10.PointMatroid
 
 /-!
 - result: Claim 11.10 (Uniqueness of finite fresh types), zero axes, step 2 (fresh is free)
-- source: aec.tex:4486
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:53
 - step: Types in the pointed scheme over a whole pointed base are the underlying K-types
 - excerpt: Proof. At zero axes this is the base-change calculation of Proposition 10.7.
 - reading: on zero axes a jointly fresh tuple is a list of distinct new basis elements of the

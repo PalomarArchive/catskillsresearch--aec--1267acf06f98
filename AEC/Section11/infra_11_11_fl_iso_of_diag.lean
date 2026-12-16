@@ -4,7 +4,7 @@ public import AEC.Section11.Claim1111
 
 /-!
 - result: Claim 11.11, internal lemma
-- source: aec.tex:4456
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:719-724
 - step: equal bounded G_L-diagrams at one level give a pointed system isomorphism of the faces, agreeing with a structural isomorphism carrying the one list to the other.
 - excerpt: aec.tex 4456 "The comparison just obtained is an equality of G_L-diagrams ... The established working package therefore gives a system isomorphism F_i: Y ≃ V taking a to a_i and fixing the displayed tuple c. It carries every lower vertex onto its counterpart and preserves the pointed closure"
 - note: proved (Dec 15). Stub (Dec 15), REPAIR OF STUB DECOMPOSITION: split of `infra_11_11_fl_approx` (see HOLES-NOTES "infra_11_11_fl_approx split").

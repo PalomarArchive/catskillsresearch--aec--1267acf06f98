@@ -4,7 +4,7 @@ public import AEC.Section8.infra_86_scheme
 
 /-!
 - result: Definition 8.1 (A stationary prescription and its marked pairs)
-- source: AEC/Section8/text.md:8-12
+- source: source/openai-tex/build/sections/08-marked-increments.tex:30-40
 - step: where X, Y are objects of C at level µ, b ∈ Y realizes $ p_{X}, $ and Y is all-dominated over X + b.
 - excerpt: An object of $ C^{b} $ at level µ is a triple (X, Y, b), X ≤ Y, where X, Y are objects of C at level µ, b ∈ Y realizes $ p_{X}, $ and Y is all-dominated over X + b.
 -/

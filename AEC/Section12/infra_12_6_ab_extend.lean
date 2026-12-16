@@ -5,7 +5,7 @@ public import AEC.Section12.LayoutTestingBound
 
 /-!
 - result: Lemma 12.6 (Realization using an unoccupied strip)
-- source: aec.tex:4766
+- source: source/openai-tex/build/sections/12-geometric-boundaries.tex:416-419
 - step: the layout's testing bound extends equality on tests of size at most g(σ, 0) to every bounded test.
 - excerpt: aec.tex 4766 "This proves equality on tests of size at most χ. Both tuples have placed comparisons over the original permitted layout, so its testing bound gives equality on every bounded test, as asserted."
 - note: stub (Dec 15), REPAIR OF STUB DECOMPOSITION: piece of `infra_12_6_above`; no hypothesis beyond the lemma's own data; CategoricalUnbounded K (aec.tex 519) is used for reindexing natural diagrams.

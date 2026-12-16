@@ -4,7 +4,7 @@ public import AEC.Section12.TiledTesting
 
 /-!
 - result: Lemma 12.5 (Testing on rationally tiled parameter orders)
-- source: aec.tex:4726
+- source: source/openai-tex/build/sections/12-geometric-boundaries.tex:223-225
 - step: the tile colour (0 on J₀, i + 1 on tile i) is monotone on J = J₀ + Σ_{i<m} (H_i × ℚ).
 - excerpt: aec.tex 4726 "J = J₀ + Σ_{i<m} (H_i × Q), with lexicographic order on each product."
 - note: stub (Dec 15), REPAIR OF STUB DECOMPOSITION: piece of `infra_12_5_raw`; no hypothesis beyond the lemma's data.

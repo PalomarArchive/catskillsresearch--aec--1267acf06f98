@@ -4,7 +4,7 @@ public import AEC.Section11.infra_11_11_type_bridge
 
 /-!
 - result: Claim 11.11, internal lemma
-- source: aec.tex:4462
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:734-736
 - step: Claim 11.10 then says that every jointly fresh finite tuple has this product type.
 - excerpt: aec.tex 4462 "Claim 11.10 then says that every jointly fresh finite tuple has this product type." Two jointly fresh k-tuples with the same labels have the same type over X: Claim 11.10 (`GLSchemeData.fresh`) read in `G_L` by `infra_11_11_type_bridge` (the k-coordinate version of `infra_11_11_fresh_one`).
 -/

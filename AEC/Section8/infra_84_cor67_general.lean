@@ -5,7 +5,7 @@ public import AEC.Section6.infra_67s_realize_larger
 
 /-!
 - result: Lemma 8.4 (Testing beside an isolated small upper object)
-- source: aec.tex:3407
+- source: source/openai-tex/build/sections/08-marked-increments.tex:418-419
 - step: Corollary 6.7 embeds A_{H'} into C over the copy of V.
 -/
 

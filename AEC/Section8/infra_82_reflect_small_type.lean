@@ -5,7 +5,7 @@ public import AEC.Section8.ReflectGeneral
 
 /-!
 - result: Lemma 8.2 (The pair isomorphism test)
-- source: AEC/Section8/text.md:36
+- source: source/openai-tex/build/sections/08-marked-increments.tex:112-120
 - step: To check that the small isomorphism transports the types, test a parameter tuple of the size required by the uniform testing bound. Match that test upstairs over both approximation lists.
 -/
 

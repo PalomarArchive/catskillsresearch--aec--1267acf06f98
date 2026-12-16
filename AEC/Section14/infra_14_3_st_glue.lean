@@ -7,7 +7,7 @@ public import AEC.Section11.infra_11_5_glue_pointed
 
 /-!
 - result: Theorem 14.3 (Exact lifting at every larger cardinal)
-- source: AEC/Section14/text.md:82
+- source: source/openai-tex/build/sections/14-cardinal-transfer.tex:250-252
 - step: Add a new last axis k. Regard U_i± → U_{i+1}± as the two layers of systems with active labels L'.
 - excerpt: Add a new last axis k. Regard $ U_{i^{±}} → U_{i+1^{±}} $ as the two layers of systems with active labels L' = L ∪ {s ∪ {k}: s ∈ Q}. The old pieces have their previous cardinalities and the additional pieces all have cardinality χ. These are valid decompositions: the old and added coordinate sets are disjoint subsets of the fixed global basis, and their unions span the new vertices.
 

@@ -7,7 +7,7 @@ public import Mathlib.Data.Finset.Sort
 
 /-!
 - result: Theorem 10.9 (No proper pair with unchanged points at one level)
-- source: AEC/Section10/text.md:160
+- source: source/openai-tex/build/sections/10-geometry.tex:525-534
 - step: Take I of cardinality µ > λ. The ordinary directed colimit in the AEC exists. There are µ
   finite subsets of I, each contributing at most λ elements, and there are µ distinct marks. Thus
   the colimit N has size exactly µ. Preservation and reflection of P give P (N) $ = P (J_{0}), $

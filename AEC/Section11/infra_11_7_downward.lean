@@ -7,7 +7,7 @@ public import AEC.Section11.GLPreScheme
 /-!
 - result: Proposition 11.7, mixed downward closure (Stage B7), and the reversal input for
   the pre-scheme
-- source: `AEC/Section11/text.md:122`
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:438-447
 - excerpt: "Mixed Löwenheim–Skolem closure also has the required form. In a presentation,
   close the supports of a prescribed small set under finitely many intermediate and exterior
   positions in every tile and buffer, repeat countably many times, and pad each order to the

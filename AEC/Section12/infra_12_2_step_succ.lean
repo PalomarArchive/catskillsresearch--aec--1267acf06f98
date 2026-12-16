@@ -8,7 +8,7 @@ public import AEC.Section12.infra_12_2_succ_active
 
 /-!
 - result: Theorem 12.2 (Exact geometric boundary lifting)
-- source: aec.tex:4676
+- source: source/openai-tex/build/sections/12-geometric-boundaries.tex:50-54
 - step: The induction at a positive number of axes has two parts: preserving the joint diagrams of the entire boundary, and realizing successive extensions of a partial match inside the given target.
 - excerpt: aec.tex 4676 "The induction at a positive number of axes has two parts: preserving the joint diagrams of the entire boundary, and realizing successive extensions of a partial match inside the given target. The first part supplies, among other things, the missing compatibility on actual intersections."
 - note: REPAIR OF STUB DECOMPOSITION: positive-axis case of `infra_12_2_step` (Dec 15); the zero-axis case is `infra_12_2_step_zero`. Split (Dec 15) by whether the top label is active: `infra_12_2_succ_inactive` (aec.tex 4680) and `infra_12_2_succ_active` (aec.tex 4768–4788).

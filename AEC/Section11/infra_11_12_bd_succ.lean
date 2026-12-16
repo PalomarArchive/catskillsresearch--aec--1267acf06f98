@@ -4,7 +4,7 @@ public import AEC.Section11.Claim1112Bounded
 
 /-!
 - result: Claim 11.12, second assertion, in `G_L`: the successor step
-- source: aec.tex 4536
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:802-804
 - step: "include its entries successively by this finite construction, with the preceding
   subextension as base"
 - The finite assertion (`FiniteRankCost`) applied to the arrow `U → Y` of the current stage and the

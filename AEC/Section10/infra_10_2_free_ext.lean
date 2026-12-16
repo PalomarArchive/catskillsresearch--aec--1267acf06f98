@@ -6,7 +6,7 @@ public import AEC.Section10.infra_10_2_testing_at
 
 /-!
 - result: Proposition 10.2 (A minimal type)
-- source: aec.tex:3996 and 4002 (Lemma 10.1, aec.tex 3986; Theorem 6.10)
+- source: source/openai-tex/build/sections/10-geometry.tex:57-58
 - step: A nonalgebraic type always has a nonalgebraic free extension by Lemma 10.1.
 - excerpt: Suppose that no nonalgebraic singleton type at this level is minimal in the stated sense. A nonalgebraic type always has a nonalgebraic free extension by Lemma 10.1. ... Freely extend each of the two split types to that base. Their restrictions to the splitting model are different, so they remain different, and Lemma 10.1 keeps them nonalgebraic.
 - note: the free extension of `p` to `B` is taken at a larger sufficiently closed level µ (mixed

@@ -7,7 +7,7 @@ public import AEC.Section11.infra_11_4_piece_relbasis
 
 /-!
 - result: Claim 11.11, internal lemma
-- source: aec.tex:4454
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:705-706
 - step: a fresh coordinate is a point, independent over the image of any set of points of the base together with the lower span.
 - excerpt: aec.tex 4454 "choose an m-tuple b jointly fresh over X ... and is consequently independent modulo D_s(X)"; 4608 "At a single label s, the corresponding condition is independence over cl(P(X_s) ∪ D_s(Y))."
 - note: proved (Dec 15). Stub (Dec 15), REPAIR OF STUB DECOMPOSITION: split of `infra_11_11_fl_approx` (see HOLES-NOTES "infra_11_11_fl_approx split").

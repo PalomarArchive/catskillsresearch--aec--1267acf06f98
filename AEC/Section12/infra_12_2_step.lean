@@ -7,7 +7,7 @@ public import AEC.Section12.infra_12_2_step_succ
 
 /-!
 - result: Theorem 12.2 (Exact geometric boundary lifting)
-- source: AEC/Section12/text.md:18
+- source: source/openai-tex/build/sections/12-geometric-boundaries.tex:49-54
 - step: We prove the theorem by induction on the number of axes.
 - note: REPAIR OF STUB DECOMPOSITION (Dec 15): split by the number of axes into `infra_12_2_step_zero` (pointed categoricity) and `infra_12_2_step_succ`.
 - excerpt: We prove the theorem by induction on the number of axes. At zero axes it is pointed categoricity. The induction at a positive number of axes has two parts: preserving the joint diagrams of the entire boundary, and realizing successive extensions of a partial match inside the given target. The first part supplies, among other things, the missing compatibility on actual intersections.

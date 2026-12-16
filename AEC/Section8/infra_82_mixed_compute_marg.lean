@@ -5,7 +5,7 @@ public import AEC.Section8.ReflectGeneral
 
 /-!
 - result: Lemma 8.2 (The pair isomorphism test)
-- source: aec.tex 3327-3329
+- source: source/openai-tex/build/sections/08-marked-increments.tex:81-82
 - step: "The prescribed type of the mark in the second base is the free extension of its type in
   the first base" (3327), used in the mixed-level case (3329): the image of `M₁`'s mark in `N₁`
   along `f₁`, and its image in `N₂` along `f₂ ∘ α` read back along a base isomorphism

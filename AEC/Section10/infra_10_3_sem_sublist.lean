@@ -5,7 +5,7 @@ public import AEC.Section10.ResultsSupport
 
 /-!
 - result: Definition 10.3 (products of copies of p₀)
-- source: aec.tex:3963
+- source: source/openai-tex/build/sections/06-calculus.tex:577-578
 - step: product clause (sublist): a sublist of a product is a product (coordinate projection).
 - excerpt: aec.tex 2688 (Proposition 6.12) "Finite products associate, are permutation invariant, and commute with coordinate projections."
 - note: REPAIR OF STUB DECOMPOSITION (Dec 15): one of the six product clauses of Definition 10.3 (`MinimalData.ProductAxioms`), proved for the products `MinimalData.SemProduct` built as in Proposition 6.12, so that Theorem 14.5 has minimal data with the product clauses (`infra_14_5_point_data`).

@@ -5,7 +5,7 @@ public import AEC.Section7.infra_713s_lift_det
 
 /-!
 - result: Theorem 7.13 (product-independent lists), arbitrary working scheme
-- source: aec.tex:3075 ("The finite projections of a free lift are the free lifts of the finite projections, by Proposition 6.12. They are therefore the required products of the lifted marginal types. Applying witnessed uniqueness at the receiving base proves the first assertion")
+- source: source/openai-tex/build/sections/07-isolation.tex:694-698
 - step: The finite projections of a free lift are the free lifts of the finite projections, by Proposition 6.12. They are therefore the required products of the lifted marginal types. Applying witnessed uniqueness at the receiving base proves the first assertion.
 - note: general-scheme version of `infra_713_lift` (single-model, used by `general_theorem_7_13`).
   "Sufficiently closed" is read as an eligible subclass of the Convention 5.3 class `T5`

@@ -5,7 +5,7 @@ public import AEC.Section10.Results
 
 /-!
 - result: Theorem 11.9 (Classification with prescribed basis maps), second assertion, internal lemma
-- source: aec.tex:4316, 4146
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:9-11
 - step: the root of a pointed system uniform at a level above the threshold of Corollary 10.10 has size the level.
 - excerpt: aec.tex 4316 "All model sizes exceed the threshold of Corollary 10.10. ... At an eligible uniform level µ, all vertices have size µ."; 4146 "for every pointed model M with ‖M‖ > λ, |P(M)| = rk(P(M)) = ‖M‖".
 - note: REPAIR OF STUB DECOMPOSITION: split of `infra_11_9_sc_root_iso` (Dec 15). The root piece `H_∅` is a basis of `P(X_∅)` (Definition 11.1, equation (12) at t = ∅), of size µ, so the rank clause of Corollary 10.10 gives `‖X_∅‖ = µ` (the `n = 0` case is `infra_11_10_zero_card`). Proved Dec 15.

@@ -4,7 +4,7 @@ public import AEC.Section14.LiftStage
 
 /-!
 - result: Theorem 14.3 (Exact lifting at every larger cardinal)
-- source: AEC/Section14/text.md:80
+- source: source/openai-tex/build/sections/14-cardinal-transfer.tex:246-248
 - step: The set Q is upward closed.
 - excerpt: The set Q is upward closed: if s ∈ Q and s ⊆ t ∈ L, then $ κ ≤ κ_{t} ≤ $ κ, so t ∈ Q.
 

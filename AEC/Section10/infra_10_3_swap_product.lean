@@ -11,7 +11,7 @@ public import AEC.Section10.infra_10_3_swap_free
 
 /-!
 - result: Definition 10.3 (products of copies of p₀)
-- source: aec.tex:2688
+- source: source/openai-tex/build/sections/06-calculus.tex:571-578
 - step: bridge step (c): a configuration of Definition 10.3 (entries `v` in a size-λ₀ model B ≥ M₀ of an amalgam, the new entry `x` a realization of p₀ outside B) is the tied product `tp(v) ⊗ p₀` (`IsProductTied`) of the coded tuples over the coded copy of M₀.
 - excerpt: aec.tex 2688 (Proposition 6.12) "For bounded types $ p(x) $, $ q(y) $ over $ A $, realize $ p $ in an extension $ B \ge A $ and then realize $ q^{B} $ in a further extension. The joint type of $ (x, y) $ over $ A $, denoted $ p \otimes q $, is independent of all choices."; 3961 "A finite ordered list of distinct points in $ P(M) $ is independent if its type over $ M\_0 $, computed in such a section, is the product of the corresponding copies of $ p\_0 $."; 3967 "an identification of two copies of that type is witnessed in an amalgam"
 - note: REPAIR OF STUB DECOMPOSITION (Dec 15): bridge step (c) of `infra_10_3_swap_tail`. Uses (b) for the last entry, coding a size-λ₀ section of the amalgam as the common host. No paper statement changes. Proved (Dec 15): a size-λ₀ section W′ of the amalgam containing S and B (`exists_section_two`); the coded B with the B-preimages of `v` is the realization of tp(v), the coded W′ point of `x` is the tied free lift of p₀ by (b) (`infra_10_3_swap_free`), and W′ itself witnesses both Galois identifications.

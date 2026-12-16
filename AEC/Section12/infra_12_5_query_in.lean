@@ -5,7 +5,7 @@ public import AEC.Section12.infra_12_5_cat
 
 /-!
 - result: Lemma 12.5 (Testing on rationally tiled parameter orders)
-- source: aec.tex:4730
+- source: source/openai-tex/build/sections/12-geometric-boundaries.tex:236-240
 - step: the hypothesis of Lemma 12.5 (agreement on every parameter query from B of size at most γ, with c fixed) gives agreement of the two placements on every set of at most γ designated terms, at every query size (diagram levels compared by categoricity).
 - excerpt: aec.tex 4730 "Two placements of tuples of length at most σ in arbitrary order enlargements of J have the same comparison over B together with the fixed tuple c if they agree on every parameter query from B of size at most g_A(σ, τ), with c retained as fixed data."
 - note: stub (Dec 15), REPAIR OF STUB DECOMPOSITION: piece of `infra_12_5_raw`; no hypothesis beyond `infra_12_5_raw`'s own plus categoricity in unboundedly many cardinals, which `infra_12_5_cat` reads off D.

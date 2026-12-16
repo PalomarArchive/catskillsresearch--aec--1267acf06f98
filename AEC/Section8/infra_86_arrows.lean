@@ -4,7 +4,7 @@ public import AEC.Section8.infra_86_scheme
 
 /-!
 - result: Definition 8.1 (A stationary prescription and its marked pairs)
-- source: aec.tex:3301, 3305
+- source: source/openai-tex/build/sections/08-marked-increments.tex:4-28
 - step: An arrow is a commuting pair of componentwise strong embeddings taking the mark to the mark.
 - excerpt: Throughout this Section, C is a working scheme whose arrows are precisely the componentwise strong embeddings preserving its specified maps and distinguished data. ... The inclusions and the mark are part of the structure. An arrow is a commuting pair of componentwise strong embeddings taking the mark to the mark.
 

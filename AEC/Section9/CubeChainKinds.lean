@@ -6,7 +6,7 @@ public import AEC.Section9.AxisDeletion
 
 /-!
 - result: Theorem 9.3 (Finite marked systems)
-- source: AEC/Section9/text.md:58
+- source: source/openai-tex/build/sections/09-marked-boundaries.tex:190-200
 - step: Its objects are systems indexed by the subsets of {1,..., n}, with the prescribed marks and
   componentwise strong arrows.
 - note: the marks of a compatible sequence `C_0, C_1, …` (`CubeChain`) are the root marks of `C_0`

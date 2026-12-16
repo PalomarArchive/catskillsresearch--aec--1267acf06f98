@@ -7,7 +7,7 @@ public import AEC.Section7.RelativeIsolation
 
 /-!
 - result: Lemma 8.4, internal lemma
-- source: aec.tex:3412
+- source: source/openai-tex/build/sections/08-marked-increments.tex:428-446
 - step: the layout tuple is tied-free along A → A_{H'}, the same arrow as the T reading.
 -/
 

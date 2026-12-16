@@ -6,7 +6,7 @@ public import AEC.Section11.infra_11_11_type_bridge
 
 /-!
 - result: Claim 11.10, internal lemma
-- source: aec.tex:4496
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:634-636
 - step: the rich leaf: a further rich extension of the end of the branch.
 - excerpt: aec.tex 4496 "At every leaf make a further rich extension by Proposition 11.6, so that the root has complementary rank µ over the original X_∅."
 - note: stub (Dec 14), REPAIR OF STUB DECOMPOSITION: split of `infra_11_10_tb_build` into its smallest steps; no hypothesis beyond `infra_11_10_tb_build`'s own.

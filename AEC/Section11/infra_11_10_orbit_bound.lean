@@ -5,7 +5,7 @@ public import AEC.Section6.general_lemma_6_1_scheme
 
 /-!
 - result: Claim 11.10 (Uniqueness of finite fresh types)
-- source: AEC/Section11/text.md:182
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:661-669
 - step: The parameter-orbit bound of Lemma 6.1, applied to the working scheme, is χ at these arities, a contradiction.
 - excerpt: aec.tex 4502 "The parameter-orbit bound of Lemma 6.1, applied to the working scheme, is χ at these arities, a contradiction."; 4490 "Choose a cardinal χ < µ large enough for the orbit bound at arity |f|, for the finite tuple lengths, and for the template labels, with χ^{|f|+ℵ₀} = χ".
 - note: restated Dec 8 (interpretation, not a repair): orbits are `D`-diagrams of the working scheme `G_L` over the reserved parameters, at an eligible level of the scheme; `χ` exceeds the template labels plus the arity (Lemma 6.1's `χ > b + σ`). It is Lemma 6.1 for the scheme (`general_lemma_6_1_scheme`).

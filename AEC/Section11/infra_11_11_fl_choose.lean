@@ -4,7 +4,7 @@ public import AEC.Section11.infra_11_11_fl_indep_insert
 
 /-!
 - result: Claim 11.11, internal lemma
-- source: aec.tex:4454
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:709-712
 - step: from a family of more than ℵ₀ tuples of which, over every finite set of points, all but ℵ₀ are points outside its relative closure, choose m of them, avoiding a countable set of indices, that are distinct and independent over D_s.
 - excerpt: aec.tex 4454 "Choose the family longer than the union of these finitely many exceptional sets. One approximating tuple (a_1, ..., a_m) is independent modulo D_s(X)"
 - note: proved (Dec 15). Stub (Dec 15), REPAIR OF STUB DECOMPOSITION: split of `infra_11_11_fl_approx` (see HOLES-NOTES "infra_11_11_fl_approx split").

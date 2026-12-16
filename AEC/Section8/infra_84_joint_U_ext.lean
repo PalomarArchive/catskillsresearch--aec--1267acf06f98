@@ -4,7 +4,7 @@ public import AEC.Section8.Lemma84Layout
 
 /-!
 - result: Lemma 8.4 (Testing beside an isolated small upper object)
-- source: aec.tex:3412
+- source: source/openai-tex/build/sections/08-marked-increments.tex:428-446
 - step: The layout extends tp(b, u/A) along A → A_{H'}.
 -/
 

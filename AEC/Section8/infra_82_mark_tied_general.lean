@@ -7,7 +7,7 @@ public import AEC.Section8.TiedAlongGeneral
 
 /-!
 - result: Lemma 8.2 (The pair isomorphism test)
-- source: aec.tex 3327 and 3329 (Lemma 8.2 proof)
+- source: source/openai-tex/build/sections/08-marked-increments.tex:24-26
 - step: "The prescribed type of the mark in the second base is the free extension of its type in
   the first base." (same level, 3327) and "Their joint types with the marks lift freely by the
   mixed-level form of Lemma 7.2." (common larger level, 3329; mark marginal)

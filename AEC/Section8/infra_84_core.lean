@@ -9,7 +9,7 @@ public import AEC.Section8.infra_84_determine_general
 
 /-!
 - result: Lemma 8.4 (Testing beside an isolated small upper object)
-- source: AEC/Section8/text.md:108
+- source: source/openai-tex/build/sections/08-marked-increments.tex:401-406
 - step: For each σ < ν there is a bound k(σ) < ν, uniform in these objects, with the following property.
 - excerpt: For each σ < ν there is a bound k(σ) < ν, uniform in these objects, with the following property. If v ∈ T and v' ∈ T' have length at most σ, their comparisons on joint tests from U and C of total size at most k(σ) determine their comparisons on all such tests of total size < ν. Tests in U' are read by the specified map.
 -/

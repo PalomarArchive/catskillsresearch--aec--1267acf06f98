@@ -6,7 +6,7 @@ public import AEC.Section11.Proposition116
 
 /-!
 - result: Claim 11.10 (Uniqueness of finite fresh types)
-- source: AEC/Section11/text.md:176
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:634-643
 - step: rich extensions of arbitrary systems at categorical levels.
 - excerpt: aec.tex 4498 "There is a common system U with the same property: present any system and make a rich extension, transporting it over X using categoricity."; 4399 Proposition 11.6(3) "A presentation has an extension by an arrow gaining µ independent complementary coordinates at every active label simultaneously."; 4388 "let µ be sufficiently large for the pointed pregeometry and the no-proper-pair conclusion".
 - note: interpretation, not a repair (Dec 8): "present any system ... transporting it over X using categoricity": a tiled datum at `µ` (tiles and buffers from Proposition 11.6(4)) presents an object `P` of `G_L` at `µ` (Proposition 11.6); `G_L` categoricity gives a vertex-bijective arrow `X → P`, so `X` itself (with its own pieces) is presented by the same tiled datum; Proposition 11.6(3), which holds for any chosen old pieces (4420 "The preceding arrow assertion allows any old pieces to extend"), gives the rich extension of `X`.

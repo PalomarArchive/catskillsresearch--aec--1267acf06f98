@@ -5,7 +5,7 @@ public import AEC.Section10.infra_10_7_st_testing_level
 
 /-!
 - result: Proposition 10.6 (Pointed working levels)
-- source: aec.tex:4070
+- source: source/openai-tex/build/sections/10-geometry.tex:288-289
 - step: Existence of p^B is mixed free extension of p₀, and Lemma 10.1 gives nonalgebraicity.
 - note: over a model `Bm` at a sufficiently closed level µ > λ₀ with a strong copy of `M₀`, a
   realization of `p₀` outside `Bm` in an extension at level µ. Restrict to a λ₀-section `A ⊆ Bm`

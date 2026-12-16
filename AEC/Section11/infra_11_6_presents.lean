@@ -6,7 +6,7 @@ import AEC.Section11.infra_11_6_rank
 
 /-!
 - result: Proposition 11.6 (Tiled presentations)
-- source: aec.tex 4388-4422
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:227-255
 - step: the tiled orders present objects of G_L at µ.
 - excerpt: 4406 'Let I_s be the indicated suborder and set X_s = E(I_s) ... All I_s have size µ, since they contain all buffers. The models have size µ and are strongly included according to their labels. ... coherence gives the required strong inclusion of M_0.'; 4408 'Choose a relative basis H_s of P(X_s) over the union of its proper lower P-sets for every active s. We first prove that the indexed family of these choices is independent ... This proves the decomposition without first assuming the system axioms.'; 4410 'Theorem 10.5 preserves and reflects the independence relation.'
 - note: pre-decomposition of `proposition_11_6` (Dec 8); interpretation of the statement in `Proposition116Clauses.lean`, not a repair.

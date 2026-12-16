@@ -11,7 +11,7 @@ public import AEC.Section7.infra_79s_galois_trans
 
 /-!
 - result: Lemma 8.2 (The pair isomorphism test)
-- source: AEC/Section8/text.md:30
+- source: source/openai-tex/build/sections/08-marked-increments.tex:80-92
 - step: The first part of the Lemma gives an isomorphism of the pairs taking the old tuple to its image.
 - excerpt: The approximation calculation and the testing bound show that it transports the whole joint type. The first part of the Lemma gives an isomorphism of the pairs taking the old tuple to its image.
 -/

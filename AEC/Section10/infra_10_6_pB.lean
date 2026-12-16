@@ -7,7 +7,7 @@ public import AEC.Section10.infra_10_6_pB_restrict
 
 /-!
 - result: Proposition 10.6 (Pointed working levels)
-- source: AEC/Section10/text.md:82
+- source: source/openai-tex/build/sections/10-geometry.tex:266-276
 - step: For a pointed model B at such a level, $ p_{0} $ has a unique nonalgebraic extension $ p^{B} $ over B; it is its free lift.
 - note: stated for the pointed scheme of Proposition 10.6 (aec.tex:4066), with `p₀` from `D` (`D.M0`, `D.realizes`): only tuples over pointed objects at its levels whose entries realize `p₀` over the indicated copy. It was stated for an arbitrary working package with an unrelated `p₀`, and claimed every nonalgebraic singleton is a free lift of it, which the paper does not claim.
 - excerpt: For a pointed model B at such a level, $ p_{0} $ has a unique nonalgebraic extension $ p^{B} $ over B; it is its free lift. This family lifts freely along pointed arrows, including the permitted mixed arrows. Naming further bounded data of a fixed diagram within the base does not change type computation over the whole base.

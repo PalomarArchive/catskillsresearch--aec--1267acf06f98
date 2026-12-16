@@ -6,8 +6,7 @@ public import AEC.Section7.infra_79s_mixed_76
 
 /-!
 - result: Proposition 7.8 (isolated realizations), arbitrary working scheme
-- source: aec.tex Proposition 7.8; Section 7 preamble (aec.tex 2802): "Throughout this section, C
-  is a working scheme in the sense of Definition 5.2."
+- source: source/openai-tex/build/sections/07-isolation.tex:4-5
 - excerpt: "Let λ be a sufficiently closed eligible level, let X be an object there, and let
   p = tp(b/X) be a finite-tuple type. For every infinite θ < λ there is a same-level extension
   X ≤ U containing a realization of p such that tp(b, c/X) is isolated relative to b for every

@@ -4,7 +4,7 @@ public import AEC.Section10.ResultsSupport
 
 /-!
 - result: Lemma 10.1 (Preservation of nonalgebraicity)
-- source: aec.tex 3988
+- source: source/openai-tex/build/sections/10-geometry.tex:23-25
 - step: "Its value is then the value of equality with an element of A. Every such equality has
   value false for p, whereas equality with its alleged realization c has value true."
 - Equality between two entries of a bounded list is part of its diagram: equal diagrams of

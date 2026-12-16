@@ -6,7 +6,7 @@ public import AEC.Section5.NamedWorkingScheme
 
 /-!
 - result: Lemma 8.4 (Testing beside an isolated small upper object)
-- source: aec.tex:3407–3411
+- source: source/openai-tex/build/sections/08-marked-increments.tex:409-425
 - step: The questioned C-parameters factor through A_{H'}.
 
 The paper first puts the questioned `C`-tuple inside `V`, then embeds `V` into

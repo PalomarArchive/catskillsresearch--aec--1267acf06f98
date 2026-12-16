@@ -7,7 +7,7 @@ public import AEC.Section11.infra_11_5_coherence
 
 /-!
 - result: Proposition 11.7, object and arrow construction (Stage B1)
-- source: `AEC/Section11/text.md:114`
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:390-395
 - excerpt: "The structural conditions are Lemma 11.5. ... By the assumed categoricity, every
   object at an input level is isomorphic to its presentation."
 -/

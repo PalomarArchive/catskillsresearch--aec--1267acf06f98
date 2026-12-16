@@ -9,7 +9,7 @@ public import AEC.Section11.infra_11_11_type_bridge
 
 /-!
 - result: Claim 11.10 (Uniqueness of finite fresh types)
-- source: AEC/Section11/text.md:178-180
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:645-659
 - step: leaf isomorphism W ≃ U carrying the marked coordinates to the reserved ones.
 - excerpt: aec.tex 4500 "For a leaf W, its root marked coordinates and those in U are independent over P(X_∅). Both full root complements have size µ, and the prescribed match uses fewer than µ coordinates. Extend that match to a bijection of root complements. The already proved second assertion for zero axes gives an isomorphism W_∅ ≃ U_∅ over X_∅ carrying all root marked coordinates correctly. At nonroot labels extend the prescribed matches of marked coordinates to bijections of the full pieces, whose sizes are µ. The first assertion for the present shape extends these maps and the root isomorphism to an isomorphism W ≃ U. The old nonroot pieces of X need not be fixed in this step."
 - note: interpretation, not a repair (Dec 8): "the already proved second assertion for zero axes" is the hypothesis `hamal0` (Theorem 11.9(2) at zero axes, established before the positive-axis stage of the induction, 4549-4557), as `hext` is the first assertion for the shape (4553). The isomorphism is returned as a permitted scheme arrow (`GLSchemeBase.arrow_exists`, `permitted_iff`).

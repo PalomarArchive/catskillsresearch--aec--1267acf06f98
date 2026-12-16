@@ -4,7 +4,7 @@ public import AEC.Section8.Lemma85Subchain
 
 /-!
 - result: Theorem 14.3 (Exact lifting at every larger cardinal)
-- source: AEC/Section14/text.md:70
+- source: source/openai-tex/build/sections/14-cardinal-transfer.tex:210-216
 - step: Let δ = cf(κ). Choose an increasing sequence (α_i : i < δ) of ordinals below κ, cofinal in κ.
 - excerpt: Let δ = cf(κ). Choose an increasing sequence $ (α_{i}: i < $ δ) of ordinals below κ, cofinal in κ
 

@@ -5,7 +5,7 @@ public import AEC.Section7.infra_79s_id_testing
 
 /-!
 - result: Lemma 8.4, internal lemma
-- source: aec.tex:2802
+- source: source/openai-tex/build/sections/07-isolation.tex:11-12
 - step: the T reading, hosted at the larger level, has a section at the level of A_{H'}.
 -/
 

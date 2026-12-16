@@ -4,7 +4,7 @@ public import AEC.Section12.TiledTesting
 
 /-!
 - result: Lemma 12.5 (Testing on rationally tiled parameter orders)
-- source: aec.tex:4746
+- source: source/openai-tex/build/sections/12-geometric-boundaries.tex:306-309
 - step: categoricity in unboundedly many cardinals, from the thresholds of the stabilized K-diagrams (needed to compare diagrams at different query sizes).
 - excerpt: aec.tex 4746 "Diagrams on any particular set-sized query can be evaluated in a sufficiently large eligible padded presentation, as in Proposition 4.8."
 - note: stub (Dec 15), REPAIR OF STUB DECOMPOSITION: piece of `infra_12_5_raw`; read off `StableDiagram.categoricity`/`above`; not a new hypothesis.

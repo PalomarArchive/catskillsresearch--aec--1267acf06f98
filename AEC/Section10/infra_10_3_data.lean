@@ -7,7 +7,7 @@ public import AEC.Section10.infra_10_2_remaining
 
 /-!
 - result: Definition 10.3 (products of copies of p₀)
-- source: aec.tex:3963
+- source: source/openai-tex/build/sections/10-geometry.tex:108-112
 - step: the minimal type of Proposition 10.2, whose realizations do not depend on the section: strong maps over M₀ preserve and reflect them, and each is witnessed in a strong section of size λ₀.
 - excerpt: aec.tex 3963 "These definitions do not depend on the section. Two sections lie in a third section of size \(λ_{0},\) by the Löwenheim--Skolem axiom and coherence. The embeddings into that section preserve their types over $ M_{0}.$ ... Strong embeddings over $ M_{0}$ preserve and reflect both membership in P and finite independence."
 - note: REPAIR OF STUB DECOMPOSITION (Dec 15): `proposition_10_2` hides how `realizes` was built (`infra_10_2_transport`: a size-λ₀ strong section carrying a type equal to p₀). The product clauses need that realization is preserved and reflected by strong maps, which is false for arbitrary `MinimalData` (its `realizes` field is unconstrained), so the data of Proposition 10.2 is rebuilt here with that property. Proof route: run the construction of `infra_10_2_remaining` and prove invariance for `infra_10_2_transport`'s `realizes`: forward by composing the section with the strong map; backward by an LS section of M and coherence (aec.tex 3963).

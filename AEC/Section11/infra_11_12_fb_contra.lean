@@ -4,7 +4,7 @@ public import AEC.Section11.Claim1112
 
 /-!
 - result: Claim 11.12 (Bounded rank cost and chosen coordinates), in `G_L`
-- source: aec.tex 4534
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:796-799
 - step: "This is impossible by Claim 11.11: the free lift of its fresh singleton marginal must be
   fresh over U, whereas a_n ∈ P(U_s)."
 - Claim 11.11's first clause (`FreeLiftFresh`) applied to `tp(a_k/X)` and its lift `tp(a_k/U)`

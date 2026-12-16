@@ -8,7 +8,7 @@ public import AEC.Section11.infra_11_11_pp_prod_extend
 
 /-!
 - result: Claim 11.11, internal lemma
-- source: aec.tex:4462
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:730-734
 - step: one link of the chain: a tied free lift of the next singleton type to the preceding extension, fresh over it, extends the jointly fresh tuple and the tied product.
 - excerpt: aec.tex 4462 "Realize a finite product successively by free lifts along a chain of extensions. The assertion just proved puts each new coordinate in a complementary piece over the preceding system. Extending pieces along the chain makes the whole tuple jointly fresh over X."
 - note: assembly (REPAIR OF STUB DECOMPOSITION, Dec 14: split into infra_11_11_pp_lift, infra_11_11_pp_fresh_extend, infra_11_11_pp_prod_extend); composite geometric arrow geo'.compArrow geo''. Original route: `hlift` (Theorem 6.10 at the level) gives the tied free lift `y` of the singleton type of `b (last k)` along `sf' : X → Y'`; `hfree` (the first assertion of Claim 11.11) makes it fresh over `Y'`; `infra_11_10_tb_fresh_stack` stacks the pieces; `IsProductTied` holds with `x` the old tuple and `y` the lift.

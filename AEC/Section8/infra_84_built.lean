@@ -11,7 +11,7 @@ public import AEC.Section8.Lemma83GeneralChartPresentation
 
 /-!
 - result: Lemma 8.4 (Testing beside an isolated small upper object)
-- source: aec.tex:3407
+- source: source/openai-tex/build/sections/08-marked-increments.tex:409-422
 - step: Assemble V, the strip, the embeddings, and the marginal into the layout.
 -/
 

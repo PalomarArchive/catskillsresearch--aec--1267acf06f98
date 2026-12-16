@@ -5,7 +5,7 @@ public import AEC.Section7.infra_72_testing_tail
 
 /-!
 - result: Theorem 8.6 (The marked-increment working package)
-- source: AEC/Section8/text.md:214
+- source: source/openai-tex/build/sections/08-marked-increments.tex:842-855
 - step: The output class retains the eligible-subclass hypothesis.
 - excerpt: On an unbounded further class of sufficiently closed eligible levels, $ C^{b} $ is again a working scheme, with componentwise arrows, fixed template $ F^{b}, $ and mixed arrows between these levels. The output class retains the eligible-subclass hypothesis.
 -/

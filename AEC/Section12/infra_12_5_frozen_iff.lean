@@ -4,7 +4,7 @@ public import AEC.Section12.TiledTesting
 
 /-!
 - result: Lemma 12.5 (Testing on rationally tiled parameter orders)
-- source: aec.tex:4740
+- source: source/openai-tex/build/sections/12-geometric-boundaries.tex:258
 - step: an old position lies in F exactly when it lies in J₀ or in an exceptional fibre (a fibre containing a position of S is exceptional).
 - excerpt: aec.tex 4738 "Call an old fiber exceptional if it contains a position of T"; 4740 "Freeze the entire initial order J₀, every rational position of every exceptional fiber, and all positions of T."
 - note: stub (Dec 15), REPAIR OF STUB DECOMPOSITION: piece of `infra_12_5_raw`; no hypothesis beyond the lemma's data.

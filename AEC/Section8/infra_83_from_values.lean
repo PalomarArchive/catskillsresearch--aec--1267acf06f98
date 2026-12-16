@@ -5,7 +5,7 @@ public import AEC.Section8.infra_83_order_arrows
 
 /-!
 - result: Lemma 8.3 (The marked-pair template)
-- source: AEC/Section8/text.md:42
+- source: source/openai-tex/build/sections/08-marked-increments.tex:132-139
 - step: Order embeddings give the componentwise arrows of Definition 8.1, also between such levels.
 - excerpt: Order embeddings give the componentwise arrows of Definition 8.1, also between such levels. Every marked pair at a level is isomorphic to a value of this template of that size.
 -/

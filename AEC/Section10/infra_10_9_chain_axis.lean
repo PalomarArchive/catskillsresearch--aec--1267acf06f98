@@ -4,7 +4,7 @@ public import AEC.Section10.infra_10_9_chain_root
 
 /-!
 - result: Theorem 10.9 (No proper pair with unchanged points at one level)
-- source: AEC/Section10/text.md:156
+- source: source/openai-tex/build/sections/10-geometry.tex:510-516
 - step: Hence $ x ∈ A $ and $ x′ = x. $ This contradicts the fact that the two marks are distinct.
   Indeed, in $ C_{2} $ the new mark lies in the root of its upper one-axis layer, whereas the old
   mark is the nonalgebraic mark of that layer and is outside its root.

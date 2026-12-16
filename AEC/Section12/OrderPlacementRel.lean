@@ -9,7 +9,7 @@ public import AEC.Section4.UniformTesting
 # The natural diagram relation of an order presentation, for compact placement
 
 - result: Theorem 12.2 (Exact geometric boundary lifting), Lemma 6.4's padded clause at an order presentation
-- source: aec.tex:4782
+- source: source/openai-tex/build/sections/12-geometric-boundaries.tex:466-468
 - step: definition: two term lists have the same natural diagram (Definition 4.4) at every infinite bound; this relation has the properties used by the compact placement of Lemma 6.4 (Lemma 4.6 block transpositions, order-pattern invariance, order embeddings, reindexing).
 - excerpt: aec.tex 4782 "Apply Lemma 6.4 to the chosen boundary parameter set, keeping the old tuple fixed. The underlying E-order need not be well-ordered, so use its padded-order clause"; aec.tex 2593 "Let P be any chosen parameter set in a well-ordered presentation, with one fixed term representation for each parameter. ... For a padded order that need not be well-ordered, it suffices instead to have locally possible coherent prescriptions on every bounded subset and closure under the profile-count growth used in the proof."
 - note: INTERPRETATION (Dec 15): the scheme of Lemma 6.4 is the order presentation E of the tiled presentations with the stable diagram of Proposition 4.2; its natural diagrams are Definition 4.4's `SameNaturalDiagram`, required at every infinite bound (they agree at all bounds by `SameNaturalDiagram.relevel`). The padded-order engine is `PlacementRel.padded_compact_placement`, which already takes an arbitrary parameter set `A` with fixed term representations, as in the paper.

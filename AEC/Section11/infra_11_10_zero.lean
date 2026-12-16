@@ -7,7 +7,7 @@ public import AEC.Section11.infra_11_10_zero_card
 
 /-!
 - result: Claim 11.10 (Uniqueness of finite fresh types)
-- source: AEC/Section11/text.md:166
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:598-604
 - step: At zero axes this is the base-change calculation of Proposition 10.7.
 - excerpt: Proof. At zero axes this is the base-change calculation of Proposition 10.7. Types in the pointed scheme over a whole pointed base are the underlying K-types: an amalgam or type identification over that base already fixes the point. All objects at the level have full P-rank by Corollary 10.10.
 -/

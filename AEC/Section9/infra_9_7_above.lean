@@ -11,7 +11,7 @@ public import AEC.Section2.FiniteHull
 
 /-!
 - result: Lemma 9.7 (fixing list)
-- source: AEC/Section9/text.md:190
+- source: source/openai-tex/build/sections/09-marked-boundaries.tex:569-577
 - step: Reduce the boundary action to a same-level type comparison using two sections over a common base.
 -/
 

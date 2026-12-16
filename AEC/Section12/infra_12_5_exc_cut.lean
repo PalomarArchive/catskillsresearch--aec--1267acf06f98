@@ -4,7 +4,7 @@ public import AEC.Section12.TiledTesting
 
 /-!
 - result: Lemma 12.5 (Testing on rationally tiled parameter orders)
-- source: aec.tex:4742
+- source: source/openai-tex/build/sections/12-geometric-boundaries.tex:278-280
 - step: a nonexceptional old fibre lies wholly in one strict cut of F: every position of F lies below all or above all of its positions.
 - excerpt: aec.tex 4742 "Every nonexceptional old fiber lies wholly in one strict cut of F: it contains no point of F, no candidate support splits it, and distinct exceptional fibers are convex and disjoint from it."
 - note: stub (Dec 15), REPAIR OF STUB DECOMPOSITION: piece of `infra_12_5_raw`; no hypothesis beyond the lemma's data.

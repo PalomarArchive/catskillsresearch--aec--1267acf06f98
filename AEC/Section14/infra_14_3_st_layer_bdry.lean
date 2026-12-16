@@ -6,7 +6,7 @@ public import AEC.Section12.infra_12_3_pf_boundary
 
 /-!
 - result: Theorem 14.3 (Exact lifting at every larger cardinal)
-- source: AEC/Section14/text.md:88
+- source: source/openai-tex/build/sections/14-cardinal-transfer.tex:268-277
 - step: Prescribe the boundary maps of these enlarged shapes by f_i on the entire old cube and by the given h_t on every enlarged proper face of the new cube.
 - excerpt: Prescribe the boundary maps of these enlarged shapes by $ f_{i} $ on the entire old cube and by the given $ h_{t} $ on every enlarged proper face of the new cube. They commute on all indicated subfaces: on an old proper face the two prescriptions already agree by the invariant for $ f_{i}. $
 

@@ -6,7 +6,7 @@ public import AEC.Section7.infra_72s_tiedFree_restrict_factor
 
 /-!
 - result: Lemma 8.4 (Testing beside an isolated small upper object)
-- source: aec.tex:3412
+- source: source/openai-tex/build/sections/08-marked-increments.tex:428-446
 - step: Restrict the free lift over C along A_{H'} → C.
 -/
 

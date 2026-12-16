@@ -5,7 +5,7 @@ public import AEC.Section11.Lemma114Support
 
 /-!
 - result: Claim 11.11, internal lemma
-- source: aec.tex:4454
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:725-727
 - step: adding a point outside cl(A ∪ D_s) to a finite set independent over D_s keeps it independent over D_s.
 - excerpt: aec.tex 4456 "The latter flat has relative rank at most |c|, whereas the tuple has relative rank m > |c|."; 4338 "each finite tuple from P(X_t) independent over D_t(X)"
 - note: proved (Dec 15). Stub (Dec 15), REPAIR OF STUB DECOMPOSITION: split of `infra_11_11_fl_approx` (see HOLES-NOTES "infra_11_11_fl_approx split").

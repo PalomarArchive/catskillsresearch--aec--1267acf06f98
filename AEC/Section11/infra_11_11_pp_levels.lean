@@ -4,7 +4,7 @@ public import AEC.Section6.general_theorem_6_10_scheme
 
 /-!
 - result: Claim 11.11, internal lemma
-- source: aec.tex:2773 and 4424
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:585-588
 - step: the levels of Claim 11.11 are refined so that same-level tied free lifts (Theorem 6.10) exist.
 - excerpt: aec.tex 2773 "We use the refinements of the eligible levels required in Section 6."; 4424 "Refine the levels using Proposition 11.7. All the one-dimensional calculus and dominated-hull results are then available for G_L."
 - note: REPAIR OF STUB DECOMPOSITION (Dec 14). `infra_11_11_product_pos` took an arbitrary tail `T`, but realizing a product "successively by free lifts" needs the free lifts of Theorem 6.10 to exist at the level, which `general_theorem_6_10_scheme` gives only on its own refined subclass. `TiedLiftLevels W T` is that existence clause at one level; `infra_11_11_pp_levels` refines any eligible subclass to one where it holds, and `infra_11_11_remaining` chooses its levels inside it. No paper statement changes.

@@ -6,7 +6,7 @@ public import AEC.Section10.infra_10_6_pB_lift_tied
 
 /-!
 - result: Proposition 10.6 (Pointed working levels)
-- source: AEC/Section10/text.md:82
+- source: source/openai-tex/build/sections/10-geometry.tex:266-276
 - step: Uniqueness and transitivity of free extension prove the assertion for pointed arrows.
 - note: lifting clause of Proposition 10.6 (aec.tex 4066, 4070): p^B lifts freely along pointed arrows, including the permitted mixed arrows; tied free lift (General.IsTiedFreeMixed) restricting to p^B in a section at B's level (aec.tex 2802).
 - excerpt: For a pointed model B at such a level, $ p_{0} $ has a unique nonalgebraic extension $ p^{B} $ over B; it is its free lift. This family lifts freely along pointed arrows, including the permitted mixed arrows. Naming further bounded data of a fixed diagram within the base does not change type computation over the whole base.

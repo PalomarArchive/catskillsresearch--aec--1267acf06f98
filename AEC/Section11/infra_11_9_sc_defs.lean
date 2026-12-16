@@ -5,7 +5,7 @@ public import AEC.Section11.Claim1113
 
 /-!
 - result: Theorem 11.9 (Classification with prescribed basis maps), second assertion, internal lemma
-- source: aec.tex:4492
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:868-875
 - step: the definitions of the back-and-forth: the second assertion read on objects of G_L, and its invariant (a common subextension of the two targets).
 - excerpt: aec.tex 4492 "Identify the two bases with X, and keep the prescribed bijections of all complementary pieces. ... Construct alternating isomorphisms between subextensions of the two targets. Initially use id_X. Maintain the invariant that the complementary pieces in each current subextension are subsets of the specified target pieces, and that the current isomorphism agrees with their prescribed bijections."
 - note: definition, not a hole. REPAIR OF STUB DECOMPOSITION: split of `infra_11_9_second` along aec.tex 4424 and 4492-4496 (Dec 15). INTERPRETATION: the current isomorphism between subextensions U1 ⊆ Y and U2 ⊆ Z is recorded as one object U of G_L with arrows U → Y and U → Z over X (U2 is the image of U → Z, and the isomorphism is the composite U1 ≅ U ≅ U2); its complementary pieces over X go into the specified pieces CY and CZ, matched by e.

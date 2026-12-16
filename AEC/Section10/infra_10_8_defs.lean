@@ -4,7 +4,7 @@ public import AEC.Section10.infra_10_7_st_uniq_support
 
 /-!
 - result: Lemma 10.8 (Anchoring a singleton type)
-- source: AEC/Section10/text.md:127
+- source: source/openai-tex/build/sections/10-geometry.tex:411-413
 - step: The prescription is the value attained by all but the permitted number of entries in D^K(c_i, z), for each test z of arity at most τ.
 - note: `MajorityPrescribed K λ₀ τ c g b`: the realization `b` of a singleton type over `B` (strong
   in `N` by `g`) answers every test `Z ⊆ B` of arity `≤ τ` (joint diagrams compared below `λ₀`) as

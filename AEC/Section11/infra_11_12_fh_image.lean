@@ -8,7 +8,7 @@ public import AEC.Section11.infra_11_12_fh_faces
 
 /-!
 - result: Claim 11.12 (Bounded rank cost and chosen coordinates), in `G_L`
-- source: aec.tex 4528
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:765-766
 - step: "Call its image U." (aec.tex 4528)
 - The embedded hull, re-pieced to extend the pieces of `X`, is an object of `G_L` (4332) and a
   subextension `X → U → Y`; domination over `X + d` transfers along the identification.

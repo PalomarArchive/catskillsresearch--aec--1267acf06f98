@@ -5,7 +5,7 @@ public import AEC.Section7.MixedTiedLift
 
 /-!
 - result: Proposition 10.6 (Pointed working levels)
-- source: aec.tex:4070 (with Lemma 10.1, aec.tex 3986, and Theorem 6.10's mixed free extension)
+- source: source/openai-tex/build/sections/10-geometry.tex:288-289
 - step: Existence of p^B is mixed free extension of p₀, and Lemma 10.1 gives nonalgebraicity.
 - note: the mixed free extension of a nonalgebraic singleton type `tp(a/A)` over a λ₀-model `A`
   strong in a model `Bm` at a sufficiently closed level µ > λ₀ (Theorem 6.10, mixed levels, in the

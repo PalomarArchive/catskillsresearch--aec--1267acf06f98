@@ -7,7 +7,7 @@ public import AEC.Section11.TiledRich
 
 /-!
 - result: Claim 11.10, internal lemma
-- source: aec.tex:4494
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:164-165
 - step: the limit step: the union of a chain of stages along the branch.
 - excerpt: aec.tex 4494 "At limit nodes take unions along the branch. ... The total size along a branch is µ, so all unions are allowed."; Lemma 11.5 (4362) "Same-level chains of total size the level have unions in G_L".
 - note: stub (Dec 14), REPAIR OF STUB DECOMPOSITION: split of `infra_11_10_tb_build` into its smallest steps; no hypothesis beyond `infra_11_10_tb_build`'s own.

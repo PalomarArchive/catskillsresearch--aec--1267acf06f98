@@ -4,7 +4,7 @@ public import AEC.Section10.MinimalTypeDefs
 
 /-!
 - result: Proposition 10.2 (A minimal type)
-- source: aec.tex:4004 (Theorem 4.11(3), aec.tex 3992)
+- source: source/openai-tex/build/sections/10-geometry.tex:82-85
 - step: This gives more than λ₀ singleton types over A_ϵ, contrary to the type bound.
 - excerpt: At the final stage distinct branches have different types over $ A_{ϵ},$ witnessed at their first splitting stage. This gives more than \(λ_{0}\) singleton types over $ A_{ϵ},$ contrary to the type bound.
 - note: the branches are `ℕ → λ₀.ord.ToType`; there are λ₀^ℵ₀ > λ₀ of them because λ₀ has countable

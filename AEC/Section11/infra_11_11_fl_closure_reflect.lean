@@ -6,7 +6,7 @@ public import AEC.Section11.infra_11_5_glue_system
 
 /-!
 - result: Claim 11.11, internal lemma
-- source: aec.tex:4456
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:723-724
 - step: a pointed system map bijective at every vertex reflects relative closure.
 - excerpt: aec.tex 4456 "It carries every lower vertex onto its counterpart and preserves the pointed closure, so F_i[D_s(Y)] = D_s(V)."
 - note: proved (Dec 15). Stub (Dec 15), REPAIR OF STUB DECOMPOSITION: split of `infra_11_11_fl_approx` (see HOLES-NOTES "infra_11_11_fl_approx split").

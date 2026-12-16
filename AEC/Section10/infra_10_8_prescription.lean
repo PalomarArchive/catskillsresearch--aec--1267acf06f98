@@ -6,7 +6,7 @@ public import AEC.Section10.infra_10_6_scheme
 
 /-!
 - result: Lemma 10.8 (Anchoring a singleton type)
-- source: AEC/Section10/text.md:117
+- source: source/openai-tex/build/sections/10-geometry.tex:384-386
 - step: If A is a sufficiently closed pointed model and r is a nonalgebraic singleton type over A, a list c ⊆ A of length at most β can be named so that:
 - excerpt: If A is a sufficiently closed pointed model and r is a nonalgebraic singleton type over A, a list c ⊆ A of length at most β can be named so that:
 - note: (Dec 8, interpretation, NOT a repair) levels in an unbounded countably sup-closed class `T`

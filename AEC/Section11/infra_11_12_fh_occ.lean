@@ -4,7 +4,7 @@ public import AEC.Section11.Claim1112
 
 /-!
 - result: Claim 11.12, internal lemma
-- source: aec.tex:4528
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:765-766
 - step: an occurrence of U whose image in Y is the face occurrence of y is the face occurrence of a preimage of y under the agreeing G_L arrow.
 - excerpt: aec.tex 4528 "Call its image U."; 4332 "The basis partition witnesses the definition; it is not named in the system structure."
 - note: proved (Dec 15). Split (Dec 15), REPAIR OF STUB DECOMPOSITION: split of `infra_11_12_fh_image` ("Call its image U", aec.tex 4528). Route: SchemeFacesAgreeP at the vertex of the occurrence; faces are equivalences.

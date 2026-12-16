@@ -10,7 +10,7 @@ public import Mathlib.Algebra.Order.Field.Basic
 
 /-!
 - result: Theorem 12.2 (Exact geometric boundary lifting)
-- source: aec.tex:4770
+- source: source/openai-tex/build/sections/12-geometric-boundaries.tex:432-436
 - step: (f1) the tiled datum: over the initial order J₀ there are tiles and buffers H_i × ℚ with H_i a well-order of cardinality µ, dense of size µ, the top-only tile of order type µ·µ, and the whole order of cardinality µ.
 - excerpt: aec.tex 4770 "Choose each tile and buffer as H_i × Q, where H_i is a well-order of cardinality µ. In the top-only tile choose H_i of order type µ . µ; its µ consecutive intervals of order type µ give pairwise disjoint convex substrips of cardinality µ."
 - note: stub (Dec 15), REPAIR OF STUB DECOMPOSITION: piece of `infra_12_2_act_forward` (tiled datum `infra_12_2_fw_datum`, presentation `infra_12_2_fw_present` with `infra_12_2_fw_present_transport`, unoccupied strip `infra_12_2_fw_strip`, local possibility `infra_12_2_fw_local`, padded placement at one test size `infra_12_2_fw_pad`, identification at the Lemma 12.5 bound `infra_12_2_fw_ident`, realization by Lemma 12.6 `infra_12_2_fw_realize`, and the assembly); no hypothesis beyond the forward step's own, except the outputs of the earlier steps of the same proof.

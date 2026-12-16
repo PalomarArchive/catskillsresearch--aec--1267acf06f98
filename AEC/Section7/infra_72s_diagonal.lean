@@ -5,7 +5,7 @@ public import AEC.Section7.general_lemma_7_2_mixed
 
 /-!
 - result: Lemma 7.2 (same-level and mixed), at every bound below the level
-- source: aec.tex:3401
+- source: source/openai-tex/build/sections/08-marked-increments.tex:391
 - step: One tail on which Lemma 7.2 applies for every infinite σ below the level.
 -/
 

@@ -16,7 +16,7 @@ public import AEC.Section8.infra_84_iso_over_A
 
 /-!
 - result: Lemma 8.4 (Testing beside an isolated small upper object)
-- source: aec.tex:3412
+- source: source/openai-tex/build/sections/08-marked-increments.tex:428-446
 - step: Lemma 7.2 gives the joint type inside T.
 -/
 

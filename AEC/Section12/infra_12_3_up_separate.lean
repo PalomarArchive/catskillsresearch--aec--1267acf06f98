@@ -12,7 +12,7 @@ public import AEC.Section12.infra_12_3_sep_node_arrow
 
 /-!
 - result: Lemma 12.3 (Joint boundary comparisons)
-- source: aec.tex:4720
+- source: source/openai-tex/build/sections/12-geometric-boundaries.tex:185-188
 - step: (g) separation: with A the reference images of the splitting tests (at most χ), the 2^ϵ lists j_η(f_η), read in an object of G_L presenting R_ϵ, lie in pairwise different orbits over A.
 - excerpt: aec.tex 4718 "Let A be the list of all reference images of the splitting tests. Its length is at most χ, since there were at most χ splitting nodes and each test had length at most σ."; 4720 "For two different leaves, use their first splitting node. The associated test has the same image in A on both branches, whereas its comparison with the images of f is opposite. Arrow preservation of diagrams carries this distinction to the leaves, and j_η preserves it in R_ϵ. Consequently the 2^ϵ lists j_η (f_η) lie in different orbits over A."
 - note: REPAIR OF STUB DECOMPOSITION (Dec 15): piece of `infra_12_3_act_upper` (split (a)–(h) of its file note). INTERPRETATION: "different orbits over A" is the negated working-scheme diagram equality of Lemma 6.1 (`W.DiagramEq` over the parameters A), as in Claim 11.10 (`OrbitFamily`); the leaves are the functions `Set.Iio ϵ → Bool` with ϵ = `sc.ε.ord`.

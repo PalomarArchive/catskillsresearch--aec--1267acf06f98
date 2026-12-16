@@ -5,7 +5,7 @@ public import AEC.Section4.DesignatedTesting
 
 /-!
 - result: Lemma 12.5 (Testing on rationally tiled parameter orders)
-- source: aec.tex:4740
+- source: source/openai-tex/build/sections/12-geometric-boundaries.tex:258-260
 - step: the frozen record and the valid configurations of the proof of Lemma 12.5: tile colours of the tiled order, its rational fibres, exceptional fibres, the frozen set F, the designated colour family of the parts J_A, and the configurations whose nonfrozen part in each strict cut of F and tile is an ordinal interval times ℚ (definitions only).
 - excerpt: aec.tex 4738 "Call an old fiber exceptional if it contains a position of T, or if some added position of T ~J has old fiber positions strictly below and strictly above it." 4740 "Freeze the entire initial order J₀, every rational position of every exceptional fiber, and all positions of T." 4744 "For a fixed frozen record, retain only ordinal vectors giving valid configurations of the displayed tiled form."
 -/

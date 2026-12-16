@@ -5,7 +5,7 @@ public import AEC.Section7.infra_79s_rp_closure
 
 /-!
 - result: Theorem 7.9 (all-dominated realization), arbitrary working scheme
-- source: aec.tex:3013–3020 ("Choose ν distinct indices from the family in Corollary 6.16, and write the corresponding approximate retractions as r_j : U → A (j < ν) such that each a ∈ A is fixed by all but finitely many of them. Use mixed Löwenheim--Skolem to choose level-ν subobjects A' ≤ U' of A ≤ U which contain I_p, b in their indicated places and satisfy r_j[U'] ⊆ A' (j < ν). (6)")
+- source: source/openai-tex/build/sections/07-isolation.tex:534-545
 - step: Here is the closure construction. Start with level-ν sections containing the desired entries. From the current top of size ν, adjoin to the next base all its images under the ν selected maps; there are at most ν · ν = ν coordinates. Enlarge the next top to contain that base and the old top. Iterate countably many times and take unions.
 - note: general-scheme version of `infra_79_retraction_pair_statement` (single-model).
 - excerpt: Same-level chain closure and the common upper bound clause into A, U give the pair and (6).

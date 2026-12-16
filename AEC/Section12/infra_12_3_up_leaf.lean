@@ -4,7 +4,7 @@ public import AEC.Section12.UpperTree
 
 /-!
 - result: Lemma 12.3 (Joint boundary comparisons)
-- source: aec.tex:4718
+- source: source/openai-tex/build/sections/12-geometric-boundaries.tex:182-185
 - step: (f) leaf isomorphisms: the induction hypothesis on the (n - 1)-axis worlds C_η and R_ϵ with the boundary prescription b_η gives a full isomorphism j_η : C_η ≃ R_ϵ.
 - excerpt: aec.tex 4718 "At a leaf, apply the induction hypothesis once more, this time to the (n - 1)-axis worlds C_η and R_ϵ, with the boundary prescription b_η. Obtain a full isomorphism j_η: C_η ≃ R_ϵ."
 - note: REPAIR OF STUB DECOMPOSITION (Dec 15): piece of `infra_12_3_act_upper` (split (a)–(h) of its file note).

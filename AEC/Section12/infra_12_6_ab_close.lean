@@ -5,7 +5,7 @@ public import AEC.Section6.Results
 
 /-!
 - result: Lemma 12.6 (Realization using an unoccupied strip)
-- source: aec.tex:4756
+- source: source/openai-tex/build/sections/12-geometric-boundaries.tex:372-379
 - step: support closure (Lemma 6.14) in J*: a bounded S ⊆ J \ V containing the old supports such that any ≤ χ positions of J \ V move into S over ≤ χ positions of S and over T*, with their side of V.
 - excerpt: aec.tex 4756 "By Lemma 6.14, there is a bounded S ⊆ J \ V containing the supports of the fixed old entries and the point such that the following holds. Given a list Q of at most χ positions in J \ V and at most χ positions R in S, one can move Q to a list in S, preserving all order comparisons and equalities relative to R and T*, as well as its side of V."; 4758 "the witnesses can be chosen through χ⁺ stages inside a set of size at most 2^λ".
 - note: stub (Dec 15), REPAIR OF STUB DECOMPOSITION: piece of `infra_12_6_above`; no hypothesis beyond the lemma's own data. The side of V is passed to Lemma 6.14 as a colour on J* (below V, in V, above V, outside J), which plays the role of the paper's convex hull of V in J*.

@@ -6,7 +6,7 @@ public import AEC.Section10.infra_10_9_compare
 
 /-!
 - result: Theorem 10.9 (No proper pair with unchanged points at one level)
-- source: AEC/Section10/text.md:130
+- source: source/openai-tex/build/sections/10-geometry.tex:427-434
 - step: There is a sufficiently large cardinal $ λ > λ_{0} $ such that there is no proper strong inclusion $ A <_{K} B $ of pointed models of size λ with P (A) = P (B).
 - excerpt: There is a sufficiently large cardinal $ λ > λ_{0} $ such that there is no proper strong inclusion $ A <_{K} B $ of pointed models of size λ with P (A) = P (B).
 - note: assembly of the three parts of the proof: the colimit `N` of size µ with at most λ

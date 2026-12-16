@@ -6,7 +6,7 @@ public import AEC.Section5.EligibleSubclass
 
 /-!
 - result: Lemma 7.2 (second assertion, mixed levels)
-- source: aec.tex:3119
+- source: source/openai-tex/build/sections/07-isolation.tex:64-73
 - step: The free lift when the base sits at a smaller eligible level.
 -/
 

@@ -10,7 +10,7 @@ public import AEC.Section14.infra_14_3_st_ch_bound
 
 /-!
 - result: Theorem 14.3 (Exact lifting at every larger cardinal)
-- source: AEC/Section14/text.md:78
+- source: source/openai-tex/build/sections/14-cardinal-transfer.tex:222-224
 - step: For the initial stage, choose χ < κ bounding γ, the retained pieces, and the sizes of the requested initial enumeration segments.
 - excerpt: For the initial stage, choose χ < κ bounding γ, the retained pieces, and the sizes of the requested initial enumeration segments. Apply Lemma 14.2 on both sides. ... The induction hypothesis at that maximum supplies $ f_{0}. $
 

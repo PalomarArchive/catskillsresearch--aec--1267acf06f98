@@ -5,7 +5,7 @@ public import AEC.Section10.infra_10_6_pB_seed_lift
 
 /-!
 - result: Lemma 10.8 (Anchoring a singleton type)
-- source: AEC/Section10/text.md:127
+- source: source/openai-tex/build/sections/10-geometry.tex:405-408
 - step: The approximation construction for Theorem 6.10 gives a list c = (c_i : i < β') of approximations in A that computes r by majority on all these tests. Freely lift the actual r to arbitrarily large eligible models containing A. Query matching over the fixed approximation list shows that these lifts compute exactly the same majority prescription.
 - note: the names are a Lemma 6.9 approximation sequence (`exists_approximationSequence`) of
   `r = tp(a/M)` at query size τ = `prescriptionArity K` with `τ⁺` entries; Definition 6.8's

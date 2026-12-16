@@ -8,7 +8,7 @@ public import AEC.Section11.infra_11_7_assemble_package
 
 /-!
 - result: Proposition 11.7 (Conditional working package)
-- source: AEC/Section11/text.md:114
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:390-395
 - step: Proposition 11.6 supplies term presentations and mixed presentation arrows before categoricity.
 - arrows: On an unbounded further class of sufficiently closed levels, it satisfies the full working package of Definition 5.2, with its actual system isomorphisms and its arrows from Definition 11.1. (The face `face X` is the scheme's own presentation of `X` as a pointed geometric system; permitted arrows are the pointed geometric arrows read through these faces.)
 - excerpt: Proof. The structural conditions are Lemma 11.5. Proposition 11.6 supplies term presentations and mixed presentation arrows before categoricity. By the assumed categoricity, every object at an input level is isomorphic to its presentation.

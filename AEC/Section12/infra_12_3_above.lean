@@ -7,7 +7,7 @@ public import AEC.Section12.infra_12_3_active
 
 /-!
 - result: Lemma 12.3 (Joint boundary comparisons)
-- source: AEC/Section12/text.md:20
+- source: source/openai-tex/build/sections/12-geometric-boundaries.tex:56-62
 - step: Assume exact geometric boundary lifting for all allowed shapes on fewer than n axes.
 - excerpt: Assume exact geometric boundary lifting for all allowed shapes on fewer than n axes. At a sufficiently closed uniform level, a prescribed boundary isomorphism between two n-axis systems preserves the bounded K-diagram of every occurrence-tagged boundary list, computed in the respective top models.
 - note: REPAIR OF STUB DECOMPOSITION (Dec 15): assembled by cases on the top label (aec.tex 4680 "If the top label is inactive ... We may assume the top label is active.") from `infra_12_3_inactive` and `infra_12_3_active`.

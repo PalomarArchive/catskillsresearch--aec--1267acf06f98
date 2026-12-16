@@ -4,7 +4,7 @@ public import AEC.Section11.infra_11_11_type_bridge
 
 /-!
 - result: Claim 11.11, internal lemma
-- source: aec.tex:4462
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:730-731
 - step: Realize a finite product successively by free lifts: one more factor of the tied product.
 - excerpt: aec.tex 4462 "Realize a finite product successively by free lifts along a chain of extensions."; Proposition 6.12 (aec.tex 2733) "realize p in an extension B ≥ A and then realize q^B in a further extension. The joint type of (x, y) over A, denoted p ⊗ q".
 - note: route: `IsFiniteProductTied (k+1)` unfolds with `left` the old tuple of `c` over `X` (host `Y'`, by `hprev`), `IsProductTied` with `x := left` (SameGaloisType.refl) and `y` the lifted coordinate (`hlift`); the joint `x.join y` and the new tuple of `Fin.lastCases d (geo'' ∘ c)` have the same host `Y''` and the same values (`infra_11_11_occ_map` for the old coordinates), so they have one type by the identity arrows. Indices are matched by `finSumFinEquiv`-style equivalences through simp lemmas.

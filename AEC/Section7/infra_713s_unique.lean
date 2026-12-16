@@ -5,7 +5,7 @@ public import AEC.Section7.infra_713s_witness_unique
 
 /-!
 - result: Theorem 7.13 (product-independent lists), arbitrary working scheme
-- source: aec.tex:3075 ("Lemma 7.12 supplies witnesses for any actual list with the specified finite products and identifies their whole types.")
+- source: source/openai-tex/build/sections/07-isolation.tex:692-694
 - step: Lemma 7.12 supplies witnesses for any actual list with the specified finite products and identifies their whole types.
 - note: general-scheme version of `infra_713_unique` (single-model, used by `general_theorem_7_13`).
   "Sufficiently closed" is read as an eligible subclass of the Convention 5.3 class `T5`

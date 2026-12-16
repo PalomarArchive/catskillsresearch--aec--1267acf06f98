@@ -5,7 +5,7 @@ public import AEC.Section10.ResultsSupport
 
 /-!
 - result: Definition 10.3 (products of copies of p₀)
-- source: aec.tex:3963
+- source: source/openai-tex/build/sections/10-geometry.tex:108-111
 - step: products computed in a section are reflected to a smaller section (compose the witness map with the strong map).
 - excerpt: aec.tex 3963 "These definitions do not depend on the section. Two sections lie in a third section of size \(λ_{0},\) by the Löwenheim--Skolem axiom and coherence. The embeddings into that section preserve their types over $ M_{0}.$"
 - note: REPAIR OF STUB DECOMPOSITION (Dec 15): the reverse half of section independence, used by the product clause map_strong.

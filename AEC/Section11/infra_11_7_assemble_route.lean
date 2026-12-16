@@ -7,7 +7,7 @@ public import AEC.Section5.EligibleSubclass
 /-!
 - result: Proposition 11.7 (Stage B10, first part): the geometric pre-scheme as an input of the
   first route of Proposition 5.8
-- source: `AEC/Section11/text.md:124`
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:449-456
 - excerpt: "We now apply the first route of Proposition 5.8. Its structural hypothesis is Lemma
   11.5; its presentation and mixed downward-closure hypotheses are Proposition 11.6 and the
   preceding paragraph. Categoricity is the input assumption, and the required arity-by-arity

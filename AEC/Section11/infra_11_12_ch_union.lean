@@ -9,7 +9,7 @@ public import AEC.Section11.infra_11_12_cu_span
 
 /-!
 - result: Claim 11.12, final assertion, in `G_L`: the union and its pieces
-- source: aec.tex 4542
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:824-836
 - step: "In the union let C_s consist of the requested coordinates of label s. These sets are
   independent, together with the pieces of X, because they are subsets of the target partition.
   They span every union vertex over its old pieces: an element occurs at a stage, is spanned there

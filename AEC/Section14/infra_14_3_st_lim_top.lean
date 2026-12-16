@@ -6,7 +6,7 @@ public import AEC.Section4.ClosedLevels
 
 /-!
 - result: Theorem 14.3 (Exact lifting at every larger cardinal)
-- source: AEC/Section14/text.md:90
+- source: source/openai-tex/build/sections/14-cardinal-transfer.tex:279-289
 - step: put f_i = ⋃_{j<i} f_j. The maps are coherent, so f_i is an onto isomorphism between these unions, with its required face restrictions.
 - excerpt: At a nonzero limit $ i < \delta $, take componentwise unions and put $ f_{i} = \bigcup_{j<i} f_{j} $. The maps are coherent, so $ f_{i} $ is an onto isomorphism between these unions, with its required face restrictions.
 

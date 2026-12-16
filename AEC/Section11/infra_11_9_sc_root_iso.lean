@@ -5,7 +5,7 @@ public import AEC.Section10.infra_10_6_scheme
 
 /-!
 - result: Theorem 11.9 (Classification with prescribed basis maps), second assertion, internal lemma
-- source: aec.tex:4492
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:544-548
 - step: the root isomorphism behind "In particular G_L is categorical": two pointed systems uniform at an eligible level have root models isomorphic over the indicated copy of M_0.
 - excerpt: aec.tex 4413 "If X, Y ∈ G_L, an isomorphism e_∅ : X_∅ ≃ Y_∅ and arbitrary bijections between the chosen nonroot pieces of X and Y extend to a system isomorphism X ≃ Y. In particular G_L is categorical at these levels."; 4017 "Proposition 10.6 (Pointed working levels). At all sufficiently closed levels µ ..., models with a distinguished strong copy of M_0 whose enumeration has diagram ∆ form a categorical working scheme."; 4019 "Bounded-diagram homogeneity in Proposition 4.3 carries it between any two instances of ∆ by an isomorphism of the entire models."
 - note: REPAIR OF STUB DECOMPOSITION: split of `infra_11_9_second` along aec.tex 4424 and 4492-4496 (Dec 15). INTERPRETATION: "In particular" needs some root isomorphism e_∅ carrying the copy of M_0; it is the categoricity of pointed models of Proposition 10.6, proved as in its proof (4019): both roots have the fixed diagram ∆ (`IsPointed.root_diagram`), have size µ (`infra_11_9_sc_root_card`), and Proposition 4.3 (`SingleModelData.sameD_equiv`) matches the two enumerations by an isomorphism at the sufficiently closed single-model level µ. Proved Dec 15 after the fixed-diagram change (56dae0bf).

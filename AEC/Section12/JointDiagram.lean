@@ -6,7 +6,7 @@ public import AEC.Section12.ResultsSupport
 # Preserving the bounded K-diagram of an occurrence-tagged boundary list
 
 - result: Lemma 12.3 (Joint boundary comparisons), the compared statement
-- source: aec.tex:4678
+- source: source/openai-tex/build/sections/12-geometric-boundaries.tex:59-62
 - step: definition: a prescribed boundary isomorphism preserves the bounded K-diagram of an occurrence-tagged boundary list, computed in the respective top models.
 - excerpt: aec.tex 4678 "a prescribed boundary isomorphism between two n-axis systems preserves the bounded K-diagram of every occurrence-tagged boundary list, computed in the respective top models."; 4666 "A list on the boundary can consequently be specified by assigning a proper face to each of its occurrences. Before consistency on actual intersections has been proved, its prescribed image means the list obtained by applying the corresponding h_s to each occurrence."; 4696 "Choose an infinite cardinal σ < µ bounding the lengths of the lists."
 - note: INTERPRETATION (Dec 15): the per-list form of the conclusion of `infra_12_3_above` (unchanged), with the bound σ infinite (see the 12.3 note of Dec 15); used by the stubs of `infra_12_3_active`.

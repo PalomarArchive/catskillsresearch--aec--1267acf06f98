@@ -8,7 +8,7 @@ public import Mathlib.SetTheory.Cardinal.Regular
 
 /-!
 - result: Proposition 11.7, repeated profiles (Stage B6, the cardinal pigeonhole)
-- source: `AEC/Section11/text.md:118`
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:410-422
 - excerpt: "This is again a bounded palette. If reversal fails unboundedly often, choose repeated
   profiles at eligible levels a < µ exactly as in Theorem 3.11, with a^θ ≤ µ and the required
   large cofinalities for the orders."

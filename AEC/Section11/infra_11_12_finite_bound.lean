@@ -7,7 +7,7 @@ public import AEC.Section11.infra_11_12_finite_chain
 
 /-!
 - result: Claim 11.12 (Bounded rank cost and chosen coordinates), in `G_L`
-- source: aec.tex 4528–4534
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:764-767
 - step: "For finite d, take an all-dominated object over X + d and embed it into Y by Proposition 7.5.
   Call its image U. Suppose one complementary piece of U is infinite. ... Therefore every
   complementary piece of U is finite."

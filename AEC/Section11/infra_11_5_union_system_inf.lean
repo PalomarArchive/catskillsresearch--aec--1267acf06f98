@@ -5,7 +5,7 @@ public import AEC.Section11.Lemma115Union
 /-!
 - result: Lemma 11.5, unions of same-level chains in G_L: the componentwise union with the union pieces
 - excerpt: aec.tex 4376 "Every finite independent sublist and every finite dependence witness occurs at a stage. The resulting union pieces are independent and span every vertex of the componentwise union. Each contains µ elements from the first stage and has size at most µ, so all pieces still have size µ."
-- source: aec.tex:4362
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:184-188
 - step: Lemma 11.5 union clause, with the level only assumed infinite.
 - note: copy (Dec 14) of `infra_11_5_union_system` (same statement and proof except as noted), REPAIR OF STUB DECOMPOSITION for the limit step of Claim 11.10: the hypothesis `D.lam0 ≤ μ` is replaced by `ℵ₀ ≤ μ`. It was used only for large vertices, which pointed systems already have through their copies of M₀ (`D.card_eq`), and for `ℵ₀ ≤ μ`. `infra_11_10_tb_build` assumes no bound λ₀ ≤ µ, and eligible levels are infinite (aec.tex 2088, Convention 5.1).
 -/

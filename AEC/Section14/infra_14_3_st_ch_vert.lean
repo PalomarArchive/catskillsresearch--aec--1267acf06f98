@@ -5,7 +5,7 @@ public import AEC.Section14.infra_14_2_su_small
 
 /-!
 - result: Theorem 14.3 (Exact lifting at every larger cardinal)
-- source: AEC/Section14/text.md:70
+- source: source/openai-tex/build/sections/14-cardinal-transfer.tex:210-216
 - step: fix enumerations of every growing vertex on each side by κ
 - excerpt: Choose an increasing sequence $ (α_{i}: i < $ δ) of ordinals below κ, cofinal in κ, and fix enumerations of every growing vertex on each side by κ.
 

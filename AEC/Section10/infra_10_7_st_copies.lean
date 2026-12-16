@@ -7,7 +7,7 @@ public import AEC.Section10.infra_10_7_st_uniq_support
 
 /-!
 - result: Proposition 10.7 (Change of base for the geometry), converse
-- source: aec.tex:4080
+- source: source/openai-tex/build/sections/10-geometry.tex:330-338
 - step: Inside B choose lists x_i, i < θ ... Saturation realizes its joint diagram inside B.
 - excerpt: Inside B choose lists $ x_{i}, i \textless$ θ, so that every $ D^{K} (x_{i},$ Z) equals $ D^{K}$ (x, Z) and all the $ x_{i}$ together are independent over $ M_{0}.$ To make the successor choice, include in the bounded match the entire enumeration of $ M_{0},$ Z, and all earlier copies. The original x, being independent over P (B), is independent from those earlier copies. Saturation realizes its joint diagram inside B. Diagram equality is witnessed by an isomorphism, so it preserves every finite independence comparison over $ M_{0}.$ The total parameters at every choice are bounded at the level of B.
 -/

@@ -6,7 +6,7 @@ public import AEC.Section10.infra_10_7_image
 
 /-!
 - result: Claim 11.10 (Uniqueness of finite fresh types), zero axes
-- source: aec.tex:4486
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:598-608
 - step: Types in the pointed scheme over a whole pointed base are the underlying K-types: an amalgam or type identification over that base already fixes the point.
 - reading: on zero axes an arrow of `G_∅` is a pointed strong embedding for which some basis of
   the domain's point set extends to a basis of the codomain's (aec.tex 4338). A K-amalgam of the

@@ -5,7 +5,7 @@ public import AEC.Section6.infra_67s_strip_embed
 
 /-!
 - result: Lemma 8.4 (Testing beside an isolated small upper object)
-- source: aec.tex:3407
+- source: source/openai-tex/build/sections/08-marked-increments.tex:409-422
 - step: Append a strip to H and take the pair-template value at H'.
 -/
 

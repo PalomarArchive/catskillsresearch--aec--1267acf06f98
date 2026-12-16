@@ -4,7 +4,7 @@ public import AEC.Section11.infra_11_10_tb_stage
 
 /-!
 - result: Claim 11.10, internal lemma
-- source: aec.tex:4494
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:626-627
 - step: composition of arrows of stages.
 - excerpt: aec.tex 4494 "At limit nodes take unions along the branch."
 - note: stub (Dec 14), REPAIR OF STUB DECOMPOSITION: split of `infra_11_10_tb_build` into its smallest steps; no hypothesis beyond `infra_11_10_tb_build`'s own.

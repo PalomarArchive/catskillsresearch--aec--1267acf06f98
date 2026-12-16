@@ -4,7 +4,7 @@ public import AEC.Section10.ResultsSupport
 
 /-!
 - result: Lemma 10.1 (Preservation of nonalgebraicity)
-- source: aec.tex 3988
+- source: source/openai-tex/build/sections/10-geometry.tex:21-23
 - step: "To evaluate that test, the free-extension construction moves c into A, over enough of
   the chosen approximations for p." ... "The mixed-level construction uses the same rule with the
   bounds taken below the input level."

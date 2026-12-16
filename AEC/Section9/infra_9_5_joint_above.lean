@@ -10,7 +10,7 @@ public import AEC.Section8.Lemma82StepsSupport
 
 /-!
 - result: Lemma 9.5 (Joint diagrams on the boundary)
-- source: AEC/Section9/text.md:90
+- source: source/openai-tex/build/sections/09-marked-boundaries.tex:309-315
 - step: At the levels used for $C_n$, every boundary map between two $n$-axis objects at the same level preserves all bounded $C_n$-diagrams on their boundary unions.
 - excerpt: This includes joint diagrams of entries from different faces and all equality information on their actual overlaps.
 -/

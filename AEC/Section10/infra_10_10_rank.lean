@@ -6,7 +6,7 @@ public import AEC.Section10.GeomClosure
 
 /-!
 - result: Corollary 10.10 (No-growth and rank on the entire tail), rank clause
-- source: aec.tex:4146, 4164-4168
+- source: source/openai-tex/build/sections/10-geometry.tex:598-605
 - step: If H is a basis of P (M), the closure bound gives κ = |P (M)| = |cl_M (H)| ≤ |H| + λ₀. Since κ > λ ≥ λ₀, it follows that |H| = κ.
 - excerpt: Moreover, for every pointed model M with ‖M‖ > λ, |P (M)| = rk(P (M)) = ‖M‖. ... Hence |P (M)| = κ. If H is a basis of P (M), the closure bound gives κ = |P (M)| = |cl_M(H)| ≤ |H| + λ₀. Since κ > λ ≥ λ₀, it follows that |H| = κ.
 -/

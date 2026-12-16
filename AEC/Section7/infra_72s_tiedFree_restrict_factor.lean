@@ -5,7 +5,7 @@ public import AEC.Section6.infra_613s_trans
 
 /-!
 - result: Lemma 7.2 (mixed-level form)
-- source: aec.tex:3119
+- source: source/openai-tex/build/sections/07-isolation.tex:64-73
 - step: A mixed tied-free extension restricts along an intermediate base.
 -/
 

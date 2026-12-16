@@ -4,7 +4,7 @@ public import AEC.Section9.Projection
 
 /-!
 - result: Proposition 9.1 (Type correspondence under projection), well-definedness
-- source: AEC/Section9/text.md:14-18
+- source: source/openai-tex/build/sections/09-marked-boundaries.tex:42-53
 - step: restriction induces a map $tp_{C}(v/X) \mapsto tp_{D}(v/PX)$ on types of tuples in retained sorts
 - excerpt: At sufficiently closed levels, restriction induces a bijection on types of bounded tuples in any fixed list of retained sorts, given by $ tp_{C} $ (v/X) $\mapsto$$ tp_{D} $ (v/P X).
 

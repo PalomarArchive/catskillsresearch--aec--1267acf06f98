@@ -5,7 +5,7 @@ public import AEC.Section10.Results
 
 /-!
 - result: Theorem 12.2 (Exact geometric boundary lifting)
-- source: aec.tex:4680
+- source: source/openai-tex/build/sections/12-geometric-boundaries.tex:66-70
 - step: above Corollary 10.10's threshold, the inclusion of the vertex at the largest active lower label is a bijection (Corollary 10.10, no growth).
 - excerpt: aec.tex 4680 "If the top label is inactive, let u be the largest active label. It is a proper subset of the axis set, and the top vertex is $ X_{u}.$ Every vertex is the vertex at its largest active lower label, which is contained in u. Thus the map at u already gives all the comparisons in question."; 5196 "All these ranks are at least $\gamma $, so Corollary 10.10 shows that the same formula gives \(\|X_t\|\). It also shows that an inactive vertex equals $ X\_{a\_L(t)}$."
 - note: REPAIR OF STUB DECOMPOSITION (Dec 15): Corollary 10.10's identification of a vertex with the vertex at its largest active lower label (aec.tex 5196).

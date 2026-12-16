@@ -4,7 +4,7 @@ public import AEC.Section7.Theorem713Products
 
 /-!
 - result: Proposition 10.7 (Change of base for the geometry), converse
-- source: aec.tex:2733 (Proposition 6.12), used at aec.tex:4084
+- source: source/openai-tex/build/sections/10-geometry.tex:355-356
 - step: The base-change identity in Proposition 6.12 therefore says that x_j has product with Z over M₀.
 - excerpt: Binary products are symmetric and associative.
 - note: two formal consequences of Proposition 6.12 for bounded types at one level, used to move

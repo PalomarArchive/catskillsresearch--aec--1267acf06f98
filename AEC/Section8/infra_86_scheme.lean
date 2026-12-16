@@ -5,7 +5,7 @@ public import AEC.Section8.infra_86_presentation
 
 /-!
 - result: Theorem 8.6 (The marked-increment working package)
-- source: AEC/Section8/text.md:214
+- source: source/openai-tex/build/sections/08-marked-increments.tex:842-855
 - step: Let C be a working scheme with componentwise arrows and a stationary finite prescription as in Definition 8.1.
 - excerpt: Let C be a working scheme with componentwise arrows and a stationary finite prescription as in Definition 8.1. Assume the eligible-subclass hypothesis of Convention 5.3. On an unbounded further class of sufficiently closed eligible levels, $ C^{b} $ is again a working scheme, with componentwise arrows, fixed template $ F^{b}, $ and mixed arrows between these levels.
 -/

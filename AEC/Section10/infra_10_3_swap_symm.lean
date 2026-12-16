@@ -8,7 +8,7 @@ public import AEC.Section10.infra_10_7_free_point
 
 /-!
 - result: Definition 10.3 (products of copies of p₀)
-- source: aec.tex:2688
+- source: source/openai-tex/build/sections/06-calculus.tex:573-578
 - step: bridge step (d): for tied products `(tp(v) ⊗ p) ⊗ p` of coded tuples at level λ₀, exchanging the last two coordinates keeps the Galois type over the coded copy of M₀ (Proposition 6.12 clauses 2–4 at level λ₀).
 - excerpt: aec.tex 2688 (Proposition 6.12) "The joint type of $ (x, y) $ over $ A $, denoted $ p \otimes q $, is independent of all choices. Binary products are symmetric, with the indicated permutation of coordinates. Finite products associate, are permutation invariant, and commute with coordinate projections."; 3963 "These definitions do not depend on the section. ... Products are permutation invariant, so independence is a property of the underlying finite set."
 - note: REPAIR OF STUB DECOMPOSITION (Dec 15): bridge step (d) of `infra_10_3_swap_tail`. Plan: `(tp(v) ⊗ p) ⊗ p = tp(v) ⊗ (p ⊗ p)` (clause 4), `p ⊗ p` symmetric (clause 3), independence of choices (clause 2). `proposition_6_12` hides its tail; λ₀ lies in the tail of its proof for σ = ℵ₀ (`lamClosed_wide_lt`), so the fill uses the level form behind it. No paper statement changes. Proved (Dec 15): `p ⊗ p` at level λ₀ (`infra_612_tied_exists_witness_aux`), its symmetry (`infra_612_tied_symm_copies`) makes it a product also for the swapped coordinate map (`infra_612_isProductTied_copy`); associativity (`infra_612_tied_assoc_copies`) once per coordinate map identifies `(tp(v) ⊗ p) ⊗ p` with the same `tp(v) ⊗ (p ⊗ p)`, and `SameGaloisType.trans_via` gives the swap; σ = ℵ₀, `lamClosed_rec0`.

@@ -7,7 +7,7 @@ public import AEC.Section8.infra_82_mark_tied_general
 
 /-!
 - result: Lemma 8.2 (The pair isomorphism test)
-- source: AEC/Section8/text.md:30
+- source: source/openai-tex/build/sections/08-marked-increments.tex:80-92
 - step: The prescribed type of the mark in the second base is the free extension of its type in the first base.
 - excerpt: Suppose first that a pair maps to another pair at the same level. The prescribed type of the mark in the second base is the free extension of its type in the first base. For each bounded t in the first upper object, Lemma 7.2 therefore says that its joint type with the mark in the second base is the free extension of its old joint type. Choose bounded approximation lists in the old base computing this joint type and its mark marginal at the needed testing arities, and include the base entries of t.
 -/

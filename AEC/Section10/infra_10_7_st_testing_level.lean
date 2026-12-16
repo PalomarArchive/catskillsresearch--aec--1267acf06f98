@@ -6,7 +6,7 @@ public import AEC.Section4.ClosedLevelTypes
 
 /-!
 - result: Proposition 10.7 (Change of base for the geometry), converse
-- source: aec.tex:4090 (Theorem 4.11(2), aec.tex 1838 area)
+- source: source/openai-tex/build/sections/10-geometry.tex:369-377
 - step: Bounded testing makes their full types equal.
 - note: the level-µ case of `infra_10_7_st_testing`: when both hosts have the size µ of the base,
   agreement of the joint diagrams with every test of the uniform comparison size g(ℵ₀)+LS(K) (read

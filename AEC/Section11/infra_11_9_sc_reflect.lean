@@ -8,7 +8,7 @@ public import AEC.Section10.infra_10_10_inPoint_down
 
 /-!
 - result: Theorem 11.9 (Classification with prescribed basis maps), second assertion, internal lemma
-- source: aec.tex:4492
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:886-887
 - step: an arrow of G_L carrying the pieces of U into the pieces of Y reflects them: an element sent into a piece of Y lies in the piece of U with that label.
 - excerpt: aec.tex 4494 "The span identities show that its complementary pieces are exactly the specified images of the new pieces"
 - note: Proved (Dec 15): the element is a point (Corollary 10.10's descent of points), so it lies in the closure of the lower pieces of U; its image is in the closure of their images, which lie among the lower pieces of Y, an independent set (the pieces of Y are independent at the top, Theorem 10.5 transfers that down); so it is one of them, and disjointness of the pieces at the top fixes its label. REPAIR OF STUB DECOMPOSITION: split of `infra_11_9_second` along aec.tex 4424 and 4492-4496 (Dec 15).

@@ -8,7 +8,7 @@ public import AEC.Section11.infra_11_13_remaining
 
 /-!
 - result: Theorem 11.9 (Classification with prescribed basis maps), second assertion, internal lemma
-- source: aec.tex:4492
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:585-589
 - step: refine the levels: Proposition 11.7 gives G_L as a working package, Claim 11.10 its fresh types, Claims 11.12 and 11.13 their clauses, on levels of countable cofinality.
 - excerpt: aec.tex 4424 "Refine the levels using Proposition 11.7. All the one-dimensional calculus and dominated-hull results are then available for G_L. The rest of the proof is given in four claims."; 541 "Eligible working levels have countable cofinality and are strong limits closed under the displayed bounds."
 - note: REPAIR OF STUB DECOMPOSITION: split of `infra_11_9_second` along aec.tex 4424 and 4492-4496 (Dec 15). INTERPRETATION: the levels are cut to countable cofinality (aec.tex 541, used at 4492 "these exist because the eligible level µ has cofinality ω") and above ℵ₀ and λ₀. For n ≠ 0 Claim 11.10 uses the second assertion for zero axes (hamal0, aec.tex 4500). Proved (Dec 15): Proposition 11.7 gives W and the faces (GLSchemeBase); Claim 11.10 gives FreshUniqueness on an eligible subclass T10 of W's levels, and W is restricted to T10 (WorkingScheme.restrictEligible; the package clauses restrict level by level) to form GLSchemeData; Claims 11.12/11.13 levels are intersected, cut above max(ℵ₁, λ₀) and to countable cofinality.

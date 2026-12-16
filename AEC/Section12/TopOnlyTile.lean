@@ -8,7 +8,7 @@ public import Mathlib.Algebra.Order.Ring.Rat
 # Rationally tiled orders with a top-only tile
 
 - result: Theorem 12.2 (Exact geometric boundary lifting), tiled presentations with a top-only tile
-- source: aec.tex:4770
+- source: source/openai-tex/build/sections/12-geometric-boundaries.tex:431-436
 - step: definition: tiled orders whose tiles and buffers are H_i × ℚ with H_i a well-order of cardinality µ, and whose top-only tile has H_i of order type µ·µ.
 - excerpt: aec.tex 4770 "Use Proposition 11.6 and geometric categoricity to present the two systems by tiled presentations. Choose each tile and buffer as $ H_{i} ×$ Q, where $ H_{i}$ is a well-order of cardinality µ. In the top-only tile choose $ H_{i}$ of order type µ . µ; its µ consecutive intervals of order type µ give pairwise disjoint convex substrips of cardinality µ."; 4728 "J = J_0 + Σ_{i<m} (H_i × Q), with lexicographic order on each product."
 - note: INTERPRETATION (Dec 15): the tiled orders are Proposition 11.6's `TiledOrders` (aec.tex 4388); "H_i × Q" is the lexicographic product `Lex (H × ℚ)` (4728), realized by an order isomorphism; "order type µ·µ" is `Ordinal.type (· < ·) = µ.ord * µ.ord`; the top-only tile is the tile of the top label (an active label by hypothesis).

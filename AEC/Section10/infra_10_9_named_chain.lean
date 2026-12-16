@@ -8,7 +8,7 @@ public import AEC.Section10.NamedSeedConstruction
 
 /-!
 - result: Theorem 10.9 (No proper pair with unchanged points at one level)
-- source: AEC/Section10/text.md:149
+- source: source/openai-tex/build/sections/10-geometry.tex:457-465
 - step: Choose λ at a common level for all finite marked constructions for these descriptors. ...
   We work in the pointed scheme also naming this list, with its fixed joint diagram. Write
   $ C_{n} $ for its n-fold marked iteration with the root prescription r, as in Theorem 9.3. Every

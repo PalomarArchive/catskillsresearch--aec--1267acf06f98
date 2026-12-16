@@ -10,7 +10,7 @@ public import AEC.Section7.ChainEngine
 
 /-!
 - result: Theorem 10.9 (Large point sets)
-- source: AEC/Section10/text.md:130
+- source: source/openai-tex/build/sections/10-geometry.tex:427-434
 - step: Above a pointed model of size μ there is one of size μ with more than λ points.
 - excerpt: The type $p^{N}$ over $N$ is nonalgebraic, so realizing it repeatedly in a continuous
   chain of extensions at the level μ adds new points of $P$.

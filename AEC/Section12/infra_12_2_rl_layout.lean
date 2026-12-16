@@ -6,7 +6,7 @@ public import AEC.Section11.TiledPresentation
 
 /-!
 - result: Theorem 12.2 (Exact geometric boundary lifting)
-- source: aec.tex:4784
+- source: source/openai-tex/build/sections/12-geometric-boundaries.tex:437-439
 - step: (r1) the boundary layout: every boundary occurrence, read in the target top, has a representing term whose positions lie in its face's vertex order, hence outside the top-only tile.
 - excerpt: aec.tex 4770 "Every proper face is generated on the fixed point positions, all buffers, and its designated tiles, so its chosen representations omit the top-only tile."; 4784 "All boundary supports avoid the top-only tile"
 - note: stub (Dec 15), REPAIR OF STUB DECOMPOSITION: piece of `infra_12_2_fw_realize` (representing terms of the boundary occurrences avoiding the top-only tile `infra_12_2_rl_layout`, the testing bound of Lemma 12.5 for this layout `infra_12_2_rl_bound`, the K-diagram match (15) from the realized placement `infra_12_2_rl_match`, and the assembly, which applies Lemma 12.6 to the strip); no hypothesis beyond `infra_12_2_fw_realize`'s own, except the outputs of the earlier steps of the same proof.

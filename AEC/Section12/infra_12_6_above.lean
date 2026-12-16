@@ -12,7 +12,7 @@ public import AEC.Section12.infra_12_6_ab_terms_card
 
 /-!
 - result: Lemma 12.6 (Realization using an unoccupied strip)
-- source: AEC/Section12/text.md:94
+- source: source/openai-tex/build/sections/12-geometric-boundaries.tex:342-349
 - step: Let E(J) be a pointed K-presentation of cardinality µ at a sufficiently closed uniform level.
 - excerpt: Let E(J) be a pointed K-presentation of cardinality µ at a sufficiently closed uniform level. Let V ⊆ J be a convex substrip of cardinality µ. Let B ⊆ E(J) be a permitted parameter layout, with chosen representations of all its entries using positions in J \ V. Include the fixed point data among these represented parameters.
 - note: INTERPRETATION (Dec 15): restated to the quoted text (aec.tex 4832): the parameters are a permitted layout B with chosen representations q0 in J minus V, entering through its testing bound (LayoutTestingBound, aec.tex 4750, 4756 "Choose a bounded test cardinal χ < µ at least the tuple length and the testing bound for this permitted layout", 4766 "its testing bound gives equality on every bounded test"); the level class may depend on that bound; the conclusion is over every bounded list from B at infinite bounds. The former form quantified over every list of terms avoiding V, which no testing bound covers when J minus V is not well-ordered. Pointedness of E(J) is not represented: the proof uses the point only as one more fixed parameter of B (4756 "S ... containing the supports of the fixed old entries and the point"), and in Theorem 12.2 the point data lie in the boundary layout.

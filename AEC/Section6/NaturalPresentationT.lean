@@ -5,7 +5,7 @@ public import AEC.Section5.NamedPresentation
 
 /-!
 - result: Lemma 8.4, internal lemma
-- source: aec.tex:2761
+- source: source/openai-tex/build/sections/06-calculus.tex:748-768
 - step: a presentation of an arbitrary term template, with the strip's composition law.
 -/
 

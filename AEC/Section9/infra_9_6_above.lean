@@ -7,7 +7,7 @@ public import AEC.Section9.PairedInduction
 
 /-!
 - result: Theorem 9.6 (Amalgamated boundary completion)
-- source: AEC/Section9/text.md:92
+- source: source/openai-tex/build/sections/09-marked-boundaries.tex:329-342
 - step: If $J$ and $K$ are $C_n$-objects at the same level and $h \colon \partial J \to \partial K$ is a boundary map, there are arrows $K \to K^{\ast}$, $J \to K^{\ast}$ in $C_n$ such that the second restricts to the composite of $h$ with the first on every proper projection.
 - excerpt: If $J$ and $K$ are $C_n$-objects at the same level and $h \colon \partial J \to \partial K$ is a boundary map, there are arrows $K \to K^{\ast}$, $J \to K^{\ast}$ in $C_n$ such that the second restricts to the composite of $h$ with the first on every proper projection. The extension is in the same scheme and at the same level.
 -/

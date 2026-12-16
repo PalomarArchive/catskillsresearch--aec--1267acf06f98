@@ -8,15 +8,9 @@ public import AEC.Section3.UniformOrbitBound
 
 /-!
 - result: Proposition 11.7, term presentations (Stage B3): the term template of `G_L`
-- source: `AEC/Section11/text.md:114`: "Proposition 11.6 supplies term presentations and mixed
-  presentation arrows before categoricity."
-- source: `AEC/Section11/text.md:88` (Proposition 11.6): "The order template E gives a presentation
-  in G_L as follows. Choose a fixed initial order carrying the whole enumeration of M_0. For each
-  active label t, choose a tile T_t, preceded by a buffer B_t ... In vertex s retain the initial
-  order, all buffers, and just the tiles with labels t ⊆ s."; `text.md:108` "Underlying
-  K-diagrams remain natural because the entire system was obtained by designated term
-  subcollections of the single template E."
-- source: `AEC/Section5/text.md`, Definition 5.2(2).
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:392-393
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:230-235
+- source: source/openai-tex/build/sections/05-working-schemes.tex:58-66
 
 `glTemplate T σ` is the term template on the shape `glShape n`: for an index order `I`, the vertex
 `s` is `E(I_s)` for the suborder `I_s` of the tiled order `glTiled I` retained at `s`, the

@@ -7,7 +7,7 @@ public import AEC.Section11.GLRichExtension
 
 /-!
 - result: Claim 11.10, internal lemma
-- source: aec.tex:4494
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:620-627
 - step: the invariant of one stage of the branch construction (definitions only).
 - excerpt: aec.tex 4494 "Build a tree of extensions of X at level µ. At a node V, the arrow from X preserves the diagram of f. ... Transport the two witness extensions along this isomorphism to form the children of V. Their marked tuples are fresh over V, and their diagrams with f have the two specified different values. At limit nodes take unions along the branch. Extend chosen basis pieces at every step."
 - note: INTERPRETATION (Dec 14): the conclusion of `infra_11_10_tb_build` is per branch `b`, with no coherence between branches, so the tree is built one branch at a time. A stage is a node `V` on the branch `b` (an extension of `X` with its scheme arrow, pointed geometric arrow and agreeing faces), with complementary pieces `extra` over `X` ("Extend chosen basis pieces at every step"), the levels `done` already passed, their marked tuples `m` (distinct, in the complementary pieces) and, for each passed level `η`, the diagram of its marked tuple with the image of `f` equal to that of the witness `b^{b η}` with `f`. `TbWitness` packages the two witness extensions `Y0`, `Y1` of the statement as a family indexed by `Bool`. `TbLe` is an arrow between two stages of a branch (a permitted scheme arrow and an agreeing pointed geometric arrow over `X`, carrying marks and complementary pieces forward). The shared prefixes of the paper's tree are not used. Definitions only; no statement is changed.

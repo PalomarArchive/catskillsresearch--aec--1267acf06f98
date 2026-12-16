@@ -4,7 +4,7 @@ public import AEC.Section11.Claim1112
 
 /-!
 - result: Claim 11.12, internal lemma
-- source: aec.tex:4476
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:791
 - step: a tuple b realized in B and a tuple over B that is tied free from A have product over A (Proposition 6.12's definition of p ⊗ q).
 - excerpt: aec.tex 4476 "Hence d and a_n have product over V_n."; 2688 "realize p in an extension B ≥ A and then realize q^B in a further extension. The joint type of (x, y) over A, denoted p ⊗ q"
 - note: proved (Dec 15): the definition of IsProductTied with x = asTuple f hf b and y = p; tied freeness at one level is the mixed form.

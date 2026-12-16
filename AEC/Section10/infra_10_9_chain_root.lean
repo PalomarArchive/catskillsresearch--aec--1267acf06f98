@@ -4,7 +4,7 @@ public import AEC.Section10.infra_10_9_chain_extend
 
 /-!
 - result: Theorem 10.9 (No proper pair with unchanged points at one level)
-- source: AEC/Section10/text.md:132
+- source: source/openai-tex/build/sections/10-geometry.tex:415-418
 - step: We work in the pointed scheme also naming this list, with its fixed joint diagram. Write
   $ C_{n} $ for its n-fold marked iteration with the root prescription r, as in Theorem 9.3.
 - note: the distinguished copy of `M₀` in the root of every `C_n` object. It is a fixed name of the

@@ -4,7 +4,7 @@ public import AEC.Section12.TiledTesting
 
 /-!
 - result: Lemma 12.5 (Testing on rationally tiled parameter orders)
-- source: aec.tex:4730
+- source: source/openai-tex/build/sections/12-geometric-boundaries.tex:237-238
 - step: agreement of the two placements on all designated terms is the conclusion of Lemma 12.5: the same comparison over B together with c, for queries of any size.
 - excerpt: aec.tex 4730 "Two placements ... have the same comparison over B together with the fixed tuple c"; 4728 "Let B be the union of the designated term sets E(J_A)"
 - note: stub (Dec 15), REPAIR OF STUB DECOMPOSITION: piece of `infra_12_5_raw`; no hypothesis beyond `infra_12_5_raw`'s own.

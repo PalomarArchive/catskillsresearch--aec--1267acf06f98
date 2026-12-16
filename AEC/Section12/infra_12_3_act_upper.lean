@@ -17,7 +17,7 @@ public import AEC.Section12.infra_12_3_up_count
 
 /-!
 - result: Lemma 12.3 (Joint boundary comparisons)
-- source: aec.tex:4682
+- source: source/openai-tex/build/sections/12-geometric-boundaries.tex:72-77
 - step: upper test present: split off the last axis k (X⁻ → Y⁻, X⁺ → Y⁺, steps of shape Q in G_L on a), take failing lists (13) f from X⁻ and d⁻ from the proper upper vertices, build the binary tree of branch worlds and the reference chain with boundary maps (14), lift at the leaves by the induction hypothesis, and contradict the orbit bound of Lemma 6.1.
 - excerpt: aec.tex 4682 "Write the axis set as a ∪ \{k\}, with k last and \textbar a\textbar{} = n - 1. Splitting off k writes the two systems as $X^{-} \longrightarrow Y^{-}, X^{+} \longrightarrow Y^{+}$ in the scheme $ G_{L}$ on a."; 4690 "If joint comparison fails, choose bounded lists f from $ X^{-}$ and $ d^{-}$ from the proper vertices of $ Y^{-}$ witnessing failure"; 4698 "We construct a binary tree of branch worlds"; 4720 "Consequently the $ 2^{ϵ}$ lists $ j_{η} (f_{η}) $ lie in different orbits over A. This contradicts the bound χ."
 - note: REPAIR OF STUB DECOMPOSITION (Dec 15, split): assembly proved from (a) `infra_12_3_up_scale`, (b) `infra_12_3_up_failing`, the tree `infra_12_3_up_tree` (from (c) `infra_12_3_up_return`, (d) `infra_12_3_up_plus`, (e) `infra_12_3_up_limit`), (f) `infra_12_3_up_leaf`, (g) `infra_12_3_up_separate`, (h) `infra_12_3_up_count`: a failure of joint comparison yields the children (13), the tree of height ϵ, the leaf isomorphisms and 2^ϵ separated lists, against Lemma 6.1. Levels: intersection of the stubs' eligible subclasses (`EligibleSubclass.inter`). Definitions in UpperTree.lean.

@@ -4,7 +4,7 @@ public import AEC.Section10.infra_10_9_cube_level
 
 /-!
 - result: Theorem 10.9 (No proper pair with unchanged points at one level)
-- source: AEC/Section10/text.md:152
+- source: source/openai-tex/build/sections/10-geometry.tex:518-523
 - step: For each n < ω choose an object $ J_{n} ∈ C_{n}. $ For every s ⊆ {1,..., n} choose an
   isomorphism $ e_{n,s}: J_{|s|} \longrightarrow P_{s} J_{n} $ such that these maps commute with all
   further face projections, using the increasing identifications of finite index sets. Do this by

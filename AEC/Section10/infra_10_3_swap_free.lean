@@ -8,7 +8,7 @@ public import AEC.Section10.infra_10_7_free_point
 
 /-!
 - result: Definition 10.3 (products of copies of p₀)
-- source: aec.tex:3941
+- source: source/openai-tex/build/sections/10-geometry.tex:35-37
 - step: bridge step (b): a realization of p₀ outside a model A ≥ M₀ of size λ₀ is the tied free lift (`IsTiedFreeMixed`) of p₀ along the coded copy of M₀ in A, read in the single-model scheme.
 - excerpt: aec.tex 3941 (Proposition 10.2) "over every $ M_{0} \leq_K A ∈ K $ of size \(λ_{0},\) there is exactly one nonalgebraic extension of $ p_{0}.$ This extension is its free lift."; 2688 (Proposition 6.12) "For bounded types $ p(x) $, $ q(y) $ over $ A $, realize $ p $ in an extension $ B \ge A $ and then realize $ q^{B} $ in a further extension. The joint type of $ (x, y) $ over $ A $, denoted $ p \otimes q $, is independent of all choices."
 - note: REPAIR OF STUB DECOMPOSITION (Dec 15): bridge step (b) of `infra_10_3_swap_tail`. Proposition 10.2's last sentence identifies the unique nonalgebraic extension with the free lift; here the free lift is Theorem 6.10's tied free lift in the single-model scheme. Plan: the tied free lift of p₀ to A exists (Theorem 6.10), restricts to p₀ and is nonalgebraic, so it realizes p₀ outside A (`RealizesStrong`), and `unique_ext` identifies it with the given realization. No paper statement changes. Proved (Dec 15): the argument of `infra_10_7_free_point` with `RealizesStrong` in place of the product axioms (the coded realizations are nonalgebraic by `D.nonalgebraic`, the tied free lift realizes p₀ through the Galois amalgam, `unique_ext` plus `exists_section_two` give a size-λ₀ amalgam, and `infra_612_tiedFreeMixed_copy` transfers tied freeness).

@@ -7,7 +7,7 @@ public import AEC.Section7.infra_79s_transport
 
 /-!
 - result: Theorem 7.9 (all-dominated realization), arbitrary working scheme
-- source: aec.tex:3217 (Theorem 7.9), proof aec.tex:3008–3011 ("Proof. Write ν for the desired level and fix sufficient bounded anchors I_p ⊆ X for the input marginal. Choose a much larger eligible λ > ν and lift the type to a level-λ base by a presentation arrow. Apply Proposition 7.8 at level λ with θ = ν.")
+- source: source/openai-tex/build/sections/07-isolation.tex:524-529
 - step: We obtain a pair A ≤ U of level λ such that every tuple of length at most ν in U, jointly with b, has isolation relative to b over A. The original anchors may be retained in A throughout that construction.
 - note: general-scheme version of `infra_79_lift_isolate` / `infra_79_lift_isolate_bounded`
   (single-model). Section 7 preamble (aec.tex 2802): "Throughout this section, C is a working

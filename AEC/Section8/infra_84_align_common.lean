@@ -5,7 +5,7 @@ public import AEC.Section7.RelativeIsolation
 
 /-!
 - result: Lemma 8.4 (Testing beside an isolated small upper object)
-- source: aec.tex:3413
+- source: source/openai-tex/build/sections/08-marked-increments.tex:428-446
 - step: One equivalence aligns both joint lists with the layout list.
 -/
 

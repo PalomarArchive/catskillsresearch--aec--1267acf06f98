@@ -4,7 +4,7 @@ public import AEC.Section11.Theorem119
 
 /-!
 - result: Theorem 11.9 (Classification with prescribed basis maps), second assertion, internal lemma
-- source: aec.tex:4492
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:548
 - step: the first assertion with a root isomorphism gives categoricity of G_L at the level.
 - excerpt: aec.tex 4413 "In particular G_L is categorical at these levels."
 - note: REPAIR OF STUB DECOMPOSITION: split of `infra_11_9_second` along aec.tex 4424 and 4492-4496 (Dec 15). The chosen nonroot pieces of two systems uniform at μ both have cardinality μ, so bijections between them exist. Proved (Dec 15): apply the first assertion to e_∅ and such bijections.

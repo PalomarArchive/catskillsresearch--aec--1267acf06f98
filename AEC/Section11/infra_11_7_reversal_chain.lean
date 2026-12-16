@@ -4,7 +4,7 @@ public import AEC.Section3.RenamingKill
 
 /-!
 - result: Proposition 11.7, the processing chain of the two-union argument (Stage B6)
-- source: `AEC/Section11/text.md:120`
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:424-436
 - excerpt: "Repeatedly choose aligned small copies, each containing the previous one, and
   process their at most a^θ tuples in the large level. Whenever a tuple can still be sent to
   p, send it onward to r. From that point it cannot reach p."

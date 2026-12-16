@@ -5,7 +5,7 @@ public import AEC.Section12.infra_12_6_ab_side
 
 /-!
 - result: Lemma 12.6 (Realization using an unoccupied strip)
-- source: aec.tex:4762
+- source: source/openai-tex/build/sections/12-geometric-boundaries.tex:405-408
 - step: for z with positions in S ∪ V, a query moved outside V keeping its comparisons with the positions of z in S and its side of V has the same natural diagram jointly with z.
 - excerpt: aec.tex 4762 "The joint order pattern of the supports of (z, q) agrees with that of (z, q'): comparisons to T ∩ S are retained, and comparisons to T ∩ V are forced by the retained side of the convex strip."
 - note: stub (Dec 15), REPAIR OF STUB DECOMPOSITION: piece of `infra_12_6_above`; no hypothesis beyond the lemma's own data.

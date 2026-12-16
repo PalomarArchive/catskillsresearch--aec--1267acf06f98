@@ -7,7 +7,7 @@ public import AEC.Section11.infra_11_12_ch_union
 
 /-!
 - result: Claim 11.12, third assertion, in `G_L`
-- source: aec.tex 4538–4542
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:811-836
 - step: "For the final assertion fix the target partition ... Starting with a bounded-rank
   subextension containing d, repeat the following construction countably many times. ... The C_s are
   precisely complementary pieces of the union, have total size at most κ, and are subsets of the

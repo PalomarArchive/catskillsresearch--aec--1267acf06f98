@@ -7,7 +7,7 @@ public import AEC.Section3.UniformOrbitBound
 # Placed comparisons in Theorem 12.2's forward step
 
 - result: Theorem 12.2 (Exact geometric boundary lifting), placed comparison over the boundary
-- source: aec.tex:4782
+- source: source/openai-tex/build/sections/12-geometric-boundaries.tex:457-459
 - step: definition: a tuple z* of terms over an enlargement J ⊆ J* of the target's order has the placed comparison prescribed by a source tuple x up to test size κ when, for every bounded occurrence-tagged boundary list of at most κ entries and every representation in E(J) of its transport along h, the joint K-diagram of x with the list equals that of z* with the represented list in E(J*).
 - excerpt: aec.tex 4778 "Prescribe its joint comparisons with B⁺ by transport along h, and prescribe the actual values a⁺ for the old coordinates."; 4782 "For each bounded desired test size, closure under the full profile-count recursion in that lemma supplies a placement in an enlargement of this E-order realizing all prescriptions through that size. ... Thus a bounded tuple v* has the required placed comparison on every bounded query, with the previous coordinate equalities included. These are actual placements in arbitrary enlargements of the E-order; no horizontal-term representation of their new supports is assumed."
 - note: INTERPRETATION (Dec 15): the target top is identified with E(J) by the top isomorphism `e` of a tiled presentation; a boundary query is an occurrence-tagged list as in (15) (`BoundaryMatch`), its transport is `h.onFace` read in the top, and its entries are represented by any terms over J; the comparison is `SD.same` at every infinite bound, as in (15). "Through that size" is `#γ ≤ κ`; "every bounded query" is the case κ = µ.

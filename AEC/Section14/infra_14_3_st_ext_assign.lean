@@ -5,7 +5,7 @@ public import AEC.Section11.Lemma115
 
 /-!
 - result: Theorem 14.3 (Exact lifting at every larger cardinal)
-- source: AEC/Section14/text.md:86
+- source: source/openai-tex/build/sections/14-cardinal-transfer.tex:256-266
 - step: The cardinal assignment on L' is monotone.
 - excerpt: The old pieces have their previous cardinalities and the additional pieces all have cardinality χ. ... The cardinal assignment on L' is monotone. Comparisons among old labels use the old monotonicity, comparisons among new labels use equality to χ, and an old label below a new one has size at most χ by its choice. No new label is contained in an old one. All assigned cardinals are at least γ and the maximum is still strictly below κ.
 

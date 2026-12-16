@@ -5,8 +5,7 @@ public import AEC.Section11.infra_11_7_diagrams
 /-!
 - result: Proposition 5.8, first route (used for Proposition 11.7, Stage B8): stabilization of
   the level comparisons
-- source: `AEC/Section5/text.md:130`; `AEC/Section11/text.md:126` ("The bounded palette
-  therefore stabilizes, exactly as in the first route of Proposition 5.8.")
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:464-466
 - excerpt: "If γ ≥ κ is another sufficiently large eligible cardinal, there is consequently a
   projection from the γ comparison classes to the κ comparison classes. This projection is
   onto: an object at level κ embeds into one at level γ by identifying it with a chart and

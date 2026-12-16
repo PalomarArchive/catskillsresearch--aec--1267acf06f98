@@ -4,7 +4,7 @@ public import AEC.Section10.infra_10_6_pB_seed_lift
 
 /-!
 - result: Proposition 10.2 (A minimal type)
-- source: aec.tex:4002 (with Lemma 10.1, aec.tex 3986, and Theorem 6.10's mixed free extension)
+- source: source/openai-tex/build/sections/10-geometry.tex:70-73
 - step: Freely extend each of the two split types to that base. Their restrictions to the splitting model are different, so they remain different, and Lemma 10.1 keeps them nonalgebraic.
 - note: `infra_10_6_pB_seed_lift` stated for any sufficiently closed single-model level λ₀ in place of the
   level of a `MinimalData` (its proof uses only `D.lam0` and `D.LamClosed`). The mixed free extension

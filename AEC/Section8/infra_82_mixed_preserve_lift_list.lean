@@ -7,7 +7,7 @@ public import AEC.Section7.infra_72s_tied_of_isolated_mixed
 
 /-!
 - result: Lemma 8.2 (The pair isomorphism test)
-- source: AEC/Section8/text.md:32
+- source: source/openai-tex/build/sections/08-marked-increments.tex:94-100
 - step: Their joint types with the marks lift freely by the mixed-level form of Lemma 7.2.
 - excerpt: Their joint types with the marks lift freely by the mixed-level form of Lemma 7.2. Matched small approximation lists can be matched in the two large bases by underlying homogeneity. Those lists compute the transported types, and the pair isomorphism test applies at the large level.
 -/

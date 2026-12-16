@@ -11,7 +11,7 @@ public import AEC.Section10.infra_10_7_st_uniq
 
 /-!
 - result: Proposition 10.7 (Change of base for the geometry)
-- source: aec.tex:4080-4090 (proof of Proposition 10.7, converse)
+- source: source/openai-tex/build/sections/10-geometry.tex:308-309
 - step: Since $ D^{K} $ (x, Z) \(= D^{K} (x_{j},\) Z), the two candidate types over B agree on every test of the uniform comparison size. Bounded testing makes their full types equal.
 - interpretation (Dec 8, NOT a repair of the English proof): "a sufficiently closed level much
   larger than λ₀" (aec.tex 4074) is read as Prop 6.15's "closed under the bounds below with that

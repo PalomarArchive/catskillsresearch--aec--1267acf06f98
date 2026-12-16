@@ -5,7 +5,7 @@ public import AEC.Section6.infra_610s_ta_move
 
 /-!
 - result: Claim 11.11, internal lemma
-- source: aec.tex:4454
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:706-709
 - step: the majority estimate for the free lift: outside at most |Z| + ℵ₀ approximation indices, the pushed approximating tuple has, with a bounded query Z in V, the diagram of the free lift with Z.
 - excerpt: aec.tex 4454 "In the free lift to V, each coordinate has the same marginal as a. For each coordinate, the majority estimate gives the diagram of (a, c) outside a uniformly bounded set of approximation indices."
 - note: proved (Dec 15). Stub (Dec 15), REPAIR OF STUB DECOMPOSITION: split of `infra_11_11_fl_approx` (see HOLES-NOTES "infra_11_11_fl_approx split").

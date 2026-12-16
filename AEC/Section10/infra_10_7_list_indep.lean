@@ -5,7 +5,7 @@ public import AEC.Section7.TiedListChain
 
 /-!
 - result: Proposition 10.7 (Change of base for the geometry), converse
-- source: aec.tex:4082
+- source: source/openai-tex/build/sections/10-geometry.tex:340-342
 - step: Their finite sublists have product type over M₀.
 - excerpt: Take a strong section $N \leq_K B $ of size \(λ_{0}\) containing $ M_{0},$ Z, and all the copies. Their finite sublists have product type over $ M_{0}.$
 - note: a family of points of a λ₀-section `Ns ⊇ M₀` whose finite duplicate-free sublists are

@@ -4,7 +4,7 @@ public import AEC.Section4.BoundedDiagramLift
 
 /-!
 - result: Lemma 12.3 (Joint boundary comparisons)
-- source: aec.tex:4690
+- source: source/openai-tex/build/sections/12-geometric-boundaries.tex:90-94
 - step: (b4) reindexing: a difference of bounded diagrams persists under a bijective reindexing of the lists (used to read the failing occurrence list as f followed by the upper test).
 - excerpt: aec.tex 4690 "choose bounded lists f from X⁻ and d⁻ from the proper vertices of Y⁻ witnessing failure ... All occurrences from the lower layer may be included in f; all the remaining occurrences lie in these upper proper vertices."
 - note: proved (Dec 15) from `StableDiagram.same_relevel` along the inverse reindexing. Split (Dec 15), REPAIR OF STUB DECOMPOSITION: piece of `infra_12_3_up_failing` (split into minus child, image witness, plus child, reindexing, failing lists and assembly); no hypothesis beyond `infra_12_3_up_failing`'s own.

@@ -7,7 +7,7 @@ public import AEC.Section6.BoundedProducts
 
 /-!
 - result: Lemma 8.4 (Testing beside an isolated small upper object)
-- source: aec.tex:3412
+- source: source/openai-tex/build/sections/08-marked-increments.tex:429-430
 - step: The marginal of b over A_{H'} is the prescribed free extension.
 -/
 

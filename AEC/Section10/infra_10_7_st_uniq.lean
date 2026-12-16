@@ -6,7 +6,7 @@ public import AEC.Section10.infra_10_7_st_uniq_fresh
 
 /-!
 - result: Proposition 10.7 (Change of base for the geometry), converse
-- source: aec.tex:4084
+- source: source/openai-tex/build/sections/10-geometry.tex:327-328
 - step: In particular D^K(x_j, Z) is determined by p₀ and tp(Z/M₀).
 - note (Dec 8, interpretation): joint diagrams compared at every test size below λ₀ (aec.tex 4078 "the comparisons and local-character bounds used here fit below it"), not below μ.
 - excerpt: The base-change identity in Proposition 6.12 therefore says that $ x_{j}$ has product with Z over $ M_{0}.$ In particular $ D^{K} (x_{j},$ Z) is determined by $ p_{0}$ and $ tp(Z/M_{0}).$

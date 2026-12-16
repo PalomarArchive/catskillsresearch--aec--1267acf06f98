@@ -6,7 +6,7 @@ public import AEC.Section9.PairedInduction
 
 /-!
 - result: Lemma 9.5 (Joint diagrams on the boundary), successor step, the type claim
-- source: AEC/Section9/text.md:101
+- source: source/openai-tex/build/sections/09-marked-boundaries.tex:363-370
 - step: the type over `X⁻` of a bounded boundary tuple of `Y⁻` together with `b⁻` equals the
   restriction along `e` of the type of its image together with `b⁺`.
 - excerpt: "A boundary map gives a full base arrow e: X⁻ → X⁺ and a boundary map h: ∂Y⁻ → ∂Y⁺

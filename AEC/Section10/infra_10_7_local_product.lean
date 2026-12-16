@@ -6,7 +6,7 @@ public import AEC.Section10.infra_10_7_st_uniq_fresh
 
 /-!
 - result: Proposition 10.7 (Change of base for the geometry), converse
-- source: aec.tex:4084
+- source: source/openai-tex/build/sections/10-geometry.tex:352-356
 - step: Z and x_j have product over A_j; by the identities of Proposition 6.12, x_j has product with Z.
 - excerpt: For a later j \textless{} θ, its restriction to $ A_{j+1}$ is free over $ A_{j},$ so Z and $ x_{j}$ have product over $ A_{j}.$ The type of $ x_{j}$ over $ A_{j}$ is free from $ M_{0}.$ The base-change identity in Proposition 6.12 therefore says that $ x_{j}$ has product with Z over $ M_{0}.$
 - note: the scheme-level core of the step, at the level λ₀. Over a λ₀-object `S0 ⊇ M₀` inside

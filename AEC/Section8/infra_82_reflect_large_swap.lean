@@ -11,7 +11,7 @@ public import AEC.Section7.infra_79s_tied_congr
 
 /-!
 - result: Lemma 8.2 (The pair isomorphism test)
-- source: AEC/Section8/text.md:36
+- source: source/openai-tex/build/sections/08-marked-increments.tex:112-120
 - step: Each list computes the free extension of its small type there.
 -/
 

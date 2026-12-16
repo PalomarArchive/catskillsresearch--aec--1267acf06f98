@@ -9,12 +9,8 @@ public import AEC.Section4.UniformTesting
 
 /-!
 - result: Proposition 11.7, term presentations (Stage B3): the tiled orders of an index order
-- source: `AEC/Section11/text.md:88` (Proposition 11.6): "For each active label t, choose a tile
-  T_t, preceded by a buffer B_t, and concatenate these finitely many pairs after the initial
-  order, in any fixed order. Every tile and buffer is a dense linear order without endpoints of
-  size µ."; `text.md:108`: "for a presentation indexed by a well-order H, one can use H × Q".
-- source: `AEC/Section5/text.md`, Definition 5.2(2): "For every well-order `I` of eligible
-  cardinality `µ`, `F(I)` is an object of `C_µ`."
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:233-236
+- source: source/openai-tex/build/sections/05-working-schemes.tex:60-61
 
 For an index order `I`, every tile and buffer is the lexicographic product `I ×ₗ ℚ`
 (`glTiled`). It is dense without endpoints, of size `#I` when `I` is infinite (`glTiled_isAt`),

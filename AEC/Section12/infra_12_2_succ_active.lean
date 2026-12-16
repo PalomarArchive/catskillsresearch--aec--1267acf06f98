@@ -13,7 +13,7 @@ public import AEC.Section4.Results
 
 /-!
 - result: Theorem 12.2 (Exact geometric boundary lifting)
-- source: aec.tex:4768
+- source: source/openai-tex/build/sections/12-geometric-boundaries.tex:424-429
 - step: Suppose the top is active and exact lifting is available on fewer axes: boundary union, tiled presentations, alternating forth and back matches, union.
 - excerpt: aec.tex 4768 "Suppose the top is active and exact lifting is available on fewer axes. Refine the uniform levels for Lemma 12.3, the working packages, and the indicated one-dimensional layout bounds. The compatible face maps have a bijective union h: $ B^{-} → B^{+}$ preserving all bounded joint K-diagrams in the tops."; 4786 "Since cf(µ) \(= \aleph_0,\) choose countable bounded exhaustions of both tops and alternate these two steps so that both are covered. ... It is consequently an isomorphism of the whole geometric systems."
 - note: REPAIR OF STUB DECOMPOSITION (Dec 15): active-top case of `infra_12_2_step_succ`. Split (Dec 15) into `infra_12_2_act_fewer` (one class for the finitely many fewer-axis shapes), `infra_12_2_act_card` (tops of size µ), `infra_12_2_act_match_empty` (invariant (15) for the empty match, Lemma 12.3), `infra_12_2_act_forward` (forward step), `infra_12_2_act_backward` (backward step), `infra_12_2_act_chain` (the alternating chain, cf µ = ℵ₀) `infra_12_2_act_tclosed` (levels closed under the diagram threshold t, added Dec 15) and `infra_12_2_act_unionmap` (its union is a K-isomorphism restricting to h_s); the assembly (here, proved) intersects the classes, refines to countable cofinality above `SD.t (ls K + ℵ₀)`, and extends the union map by the prescribed face maps. The stable diagrams are Proposition 4.2's.

@@ -5,7 +5,7 @@ public import AEC.Section14.infra_14_3_st_restrict
 
 /-!
 - result: Theorem 14.3 (Exact lifting at every larger cardinal)
-- source: AEC/Section14/text.md:72
+- source: source/openai-tex/build/sections/14-cardinal-transfer.tex:218-222
 - step: compatible full system isomorphisms f_i; every proper-face restriction of f_i is the given h_t
 - excerpt: and compatible full system isomorphisms $ f_{i}: U_{i^{−}} ≃ U_{i^{+}}. $ Every proper-face restriction of $ f_{i} $ is the given $ h_{t} $ on that subface.
 

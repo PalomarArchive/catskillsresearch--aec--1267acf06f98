@@ -6,7 +6,7 @@ public import AEC.Section11.infra_11_11_fl_some_of_indep
 
 /-!
 - result: Claim 11.11 (Free lifts preserve freshness)
-- source: AEC/Section11/text.md:188
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:685-690
 - step: Let a realize the free lift in an extension Y of V.
 - excerpt: Proof. Let a realize the free lift in an extension Y of V. If a is not fresh, finite character gives a finite tuple $ c ⊆ P (V_{s}) $ with a ∈ cl $ c ∪ D_{s} $ (Y).
 - note: assembly (Dec 15), REPAIR OF STUB DECOMPOSITION: split into infra_11_11_fl_indep (finite character, comparison tuples, transport, rank: fl_finite_char, fl_approx, fl_iso_closure, fl_rank) and infra_11_11_fl_some_of_indep (Lemma 11.4). Conclusion is Definition 11.8 as stated (INTERPRETATION Dec 15, see FreeLiftFresh).

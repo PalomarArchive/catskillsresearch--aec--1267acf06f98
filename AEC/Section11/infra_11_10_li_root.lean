@@ -8,7 +8,7 @@ public import AEC.Section11.infra_11_5_restrict_systems
 
 /-!
 - result: Claim 11.10 (Uniqueness of finite fresh types)
-- source: aec.tex 4500
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:645-654
 - step: the root isomorphism W_∅ ≃ U_∅ over X_∅ from the second assertion for zero axes.
 - excerpt: aec.tex 4500 "For a leaf W, its root marked coordinates and those in U are independent over P(X_∅). Both full root complements have size µ, and the prescribed match uses fewer than µ coordinates. Extend that match to a bijection of root complements. The already proved second assertion for zero axes gives an isomorphism W_∅ ≃ U_∅ over X_∅ carrying all root marked coordinates correctly."
 - note: pre-decomposition of `infra_11_10_tb_leaf_iso` (Dec 8). The zero-axis systems are the restrictions of X, W, U to the empty set of axes (Lemma 11.5, 4364 "Restriction to any subset of axes preserves systems and arrows"); `hamal0` is the second assertion for zero axes (4549-4557). Interpretation, not a repair: the restriction is pointed under the standing Section 11 threshold `ls K ≤ λ₀` (4316 "All model sizes exceed the threshold of Corollary 10.10"; the hypothesis of Lemmas 11.4 and 11.5 and of `claim_11_10`), threaded through `infra_11_10_tb_leaf_iso`, `infra_11_10_tree_leaves`, `infra_11_10_tree` from `infra_11_10_remaining`.

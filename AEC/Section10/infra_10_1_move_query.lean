@@ -5,7 +5,7 @@ public import AEC.Section7.GeneralVocabulary
 
 /-!
 - result: Lemma 10.1 (Preservation of nonalgebraicity)
-- source: aec.tex 3988
+- source: source/openai-tex/build/sections/10-geometry.tex:21-23
 - step: "the free-extension construction moves c into A, over enough of the chosen
   approximations for p"
 - One move of a bounded query over the whole concatenated approximation sequence is a

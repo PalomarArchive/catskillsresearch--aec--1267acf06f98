@@ -10,7 +10,7 @@ public import AEC.Section12.infra_12_3_vertex_card
 
 /-!
 - result: Lemma 12.3 (Joint boundary comparisons)
-- source: aec.tex:4690
+- source: source/openai-tex/build/sections/12-geometric-boundaries.tex:90-101
 - step: (b) failing lists (13): from a failure of joint comparison with an upper occurrence, the lower layer X⁻ (pointed, uniform), a bounded list f of its top, an upper test d⁻ in the proper upper vertices with d⁺ = h(d⁻), and the two children Y⁻, Y⁺ over X⁻ (the plus one through e) whose comparisons (13) differ.
 - excerpt: aec.tex 4690 "If joint comparison fails, choose bounded lists f from X⁻ and d⁻ from the proper vertices of Y⁻ witnessing failure, and put d⁺ = h(d⁻). All occurrences from the lower layer may be included in f; all the remaining occurrences lie in these upper proper vertices. The comparisons of (f, d⁻) in Y⁻ and (e(f), d⁺) in Y⁺ (13) differ."; 4694 "Choose an infinite cardinal σ < µ bounding the lengths of the lists."
 - note: assembly proved (Dec 15) from `infra_12_3_fail_minus` (minus child), `infra_12_3_fail_plus` (plus child, re-pieced by the e-images of X⁻'s pieces), `infra_12_3_fail_lists` (the failing lists (13)) and `infra_12_3_vertex_card`; REPAIR OF STUB DECOMPOSITION (split, Dec 15). Originally a piece of `infra_12_3_act_upper` (split (a)–(h) of its file note). The two children of X⁻ are the paper's minus and plus extensions X⁻ → Y⁻ and X⁻ →e X⁺ → Y⁺ (4710 "using e on the plus base"), with the identification h on the proper upper vertices (`splitUpper`).

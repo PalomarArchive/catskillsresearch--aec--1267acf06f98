@@ -5,7 +5,7 @@ public import AEC.Section10.infra_10_9_direct_limit
 
 /-!
 - result: Theorem 10.9 (No proper pair with unchanged points at one level)
-- source: AEC/Section10/text.md:144
+- source: source/openai-tex/build/sections/10-geometry.tex:492-494
 - step: The colimit of the coherent finite marked systems is a pointed model of size µ whose
   point set is that of its root, of size at most λ.
 - excerpt: Take I of cardinality µ > λ, where µ is a sufficiently closed single-model pointed

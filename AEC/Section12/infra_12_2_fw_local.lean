@@ -9,7 +9,7 @@ public import AEC.Section2.DirectedLimit
 
 /-!
 - result: Theorem 12.2 (Exact geometric boundary lifting)
-- source: aec.tex:4778
+- source: source/openai-tex/build/sections/12-geometric-boundaries.tex:459-464
 - step: (f4) local possibility: for a match satisfying (15), a bounded request v and one bounded boundary list, some tuple of the actual target top realizes the transported joint comparison over the list and the old tuple.
 - excerpt: aec.tex 4778–4780 "Every bounded local request is possible in the target top. To see this, collect all its boundary parameters into one bounded list. The invariant matches that list jointly with a⁻. Bounded diagram homogeneity, or the equivalent saturation clause, then realizes the requested extension v⁻ over its target copy and the actual old tuple."
 - note: stub (Dec 15), REPAIR OF STUB DECOMPOSITION: piece of `infra_12_2_act_forward` (tiled datum `infra_12_2_fw_datum`, presentation `infra_12_2_fw_present` with `infra_12_2_fw_present_transport`, unoccupied strip `infra_12_2_fw_strip`, local possibility `infra_12_2_fw_local`, padded placement at one test size `infra_12_2_fw_pad`, identification at the Lemma 12.5 bound `infra_12_2_fw_ident`, realization by Lemma 12.6 `infra_12_2_fw_realize`, and the assembly); no hypothesis beyond the forward step's own, except the outputs of the earlier steps of the same proof. INTERPRETATION: "possible in the target top" is realization by a tuple of the target top for that one list (the witness may depend on the list).

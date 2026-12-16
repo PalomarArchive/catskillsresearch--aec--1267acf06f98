@@ -4,7 +4,7 @@ public import AEC.Section11.Claim1111
 
 /-!
 - result: Claim 11.11, internal lemma
-- source: aec.tex:4454
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:706-707
 - step: the free lift has the diagram of the original type without parameters.
 - excerpt: aec.tex 4454 "In the free lift to V, each coordinate has the same marginal as a."; 4637 "The free lift of p^X_s along an arrow X → V"
 - note: proved (Dec 15). Stub (Dec 15), REPAIR OF STUB DECOMPOSITION: split of `infra_11_11_fl_approx` (see HOLES-NOTES "infra_11_11_fl_approx split").

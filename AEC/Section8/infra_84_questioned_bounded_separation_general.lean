@@ -4,7 +4,7 @@ public import AEC.Section8.infra_84_questioned_small_test_general
 
 /-!
 - result: Lemma 8.4 (Testing beside an isolated small upper object)
-- source: aec.tex:3414–3416
+- source: source/openai-tex/build/sections/08-marked-increments.tex:437-446
 - step: Assemble the bounded separating test in `U` and `C`.
 -/
 

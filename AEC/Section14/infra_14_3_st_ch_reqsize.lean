@@ -4,7 +4,7 @@ public import AEC.Section14.infra_14_2_su_union
 
 /-!
 - result: Theorem 14.3 (Exact lifting at every larger cardinal)
-- source: AEC/Section14/text.md:80
+- source: source/openai-tex/build/sections/14-cardinal-transfer.tex:246-248
 - step: the next requested enumeration segments
 - excerpt: Choose a cardinal χ < κ which bounds γ, all retained piece sizes, all old vertex sizes, and the next requested enumeration segments.
 

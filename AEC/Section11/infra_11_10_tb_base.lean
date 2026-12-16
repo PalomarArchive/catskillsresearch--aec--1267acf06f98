@@ -4,7 +4,7 @@ public import AEC.Section11.infra_11_10_tb_stage
 
 /-!
 - result: Claim 11.10, internal lemma
-- source: aec.tex:4494
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:620
 - step: the root of the branch: the stage X itself, with no level passed.
 - excerpt: aec.tex 4494 "Build a tree of extensions of X at level µ."
 - note: REPAIR OF STUB DECOMPOSITION (Dec 14): takes `hls0` (a hypothesis of `infra_11_10_tb_build`), used only to see that the vertices are nonempty for the unused marks of the levels not yet passed. stub (Dec 14), REPAIR OF STUB DECOMPOSITION: split of `infra_11_10_tb_build` into its smallest steps; no hypothesis beyond `infra_11_10_tb_build`'s own.

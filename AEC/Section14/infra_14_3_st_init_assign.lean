@@ -4,7 +4,7 @@ public import AEC.Section14.LiftStage
 
 /-!
 - result: Theorem 14.3 (Exact lifting at every larger cardinal)
-- source: AEC/Section14/text.md:76
+- source: source/openai-tex/build/sections/14-cardinal-transfer.tex:218-222
 - step: This gives systems with the same piece sizes and maximum below κ.
 - excerpt: For the initial stage, choose χ < κ bounding γ, the retained pieces, and the sizes of the requested initial enumeration segments. Apply Lemma 14.2 on both sides. This gives systems with the same piece sizes and maximum below κ, whose proper-face maps are the restrictions of the given prescription.
 

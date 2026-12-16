@@ -6,7 +6,7 @@ public import AEC.Section11.infra_11_12_fb_swap
 
 /-!
 - result: Claim 11.12, internal lemma
-- source: aec.tex:2688
+- source: source/openai-tex/build/sections/06-calculus.tex:574-576
 - step: a tied product depends only on the Galois types of its factors and of the joint.
 - excerpt: aec.tex 2688 "The joint type of (x, y) over A, denoted p ⊗ q, is independent of all choices."; 4470 "the tuple d and every a_i retain their actual positions in U. Equivalently, the witnessing-chain amalgamation may retain all of these data in a common extension."
 - note: proved (Dec 15): free lift y2 of q' over the host of p (general_theorem_6_10_scheme); y2 is a tied free lift of q too (infra_11_12_fb_source_congr), so p.join y2 is a product of p and q; the uniqueness clause of general_proposition_6_12_scheme identifies it with joint', and the product of p', q' is witnessed by the realization p and the lift y2. REPAIR OF STUB DECOMPOSITION: split of `infra_11_12_fb_product` along aec.tex 4470-4478. Used to read the product computed in the common extension of the witnessing chain back on the tuples hosted in U.

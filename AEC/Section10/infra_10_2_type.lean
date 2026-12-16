@@ -6,7 +6,7 @@ public import AEC.Section10.infra_10_2_transport
 
 /-!
 - result: Proposition 10.2 (A minimal type)
-- source: AEC/Section10/text.md:10
+- source: source/openai-tex/build/sections/10-geometry.tex:31-37
 - step: There is a sufficiently closed single-model level $ λ_{0}, a $ model $ M_{0} ∈ K $ of size $ λ_{0}, $ and a nonalgebraic singleton type $ p_{0} $ over $ M_{0} $ such that, over every $ M_{0} ≤_{K} A ∈ K $ of size $ λ_{0}, $ there is exactly one nonalgebraic extension of $ p_{0}. $
 - excerpt: There is a sufficiently closed single-model level $ λ_{0}, a $ model $ M_{0} ∈ K $ of size $ λ_{0}, $ and a nonalgebraic singleton type $ p_{0} $ over $ M_{0} $ such that, over every $ M_{0} ≤_{K} A ∈ K $ of size $ λ_{0}, $ there is exactly one nonalgebraic extension of $ p_{0}. $ This extension is its free lift.
 -/

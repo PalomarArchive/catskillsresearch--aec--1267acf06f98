@@ -6,7 +6,7 @@ public import AEC.Section11.infra_11_9_sc_root_iso
 
 /-!
 - result: Theorem 12.2 (Exact geometric boundary lifting)
-- source: aec.tex:4676
+- source: source/openai-tex/build/sections/12-geometric-boundaries.tex:49-50
 - step: At zero axes it is pointed categoricity.
 - excerpt: aec.tex 4676 "We prove the theorem by induction on the number of axes. At zero axes it is pointed categoricity."; 3657 "For n = 0 the boundary is empty."; 4420 "On no axes, the first assertion is exactly the assertion that a prescribed isomorphism of the root models is an isomorphism of the systems."
 - note: REPAIR OF STUB DECOMPOSITION: zero-axis case of `infra_12_2_step` (Dec 15). On no axes the only face is `∅ = univ`, there is no proper boundary, and an exact lift is a pointed root isomorphism, supplied by `infra_11_9_sc_root_iso` (pointed categoricity, Proposition 10.6 with the fixed diagram ∆), moved to every face along the identity inclusions of `∅ = univ`. Proved Dec 15.

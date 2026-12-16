@@ -5,7 +5,7 @@ public import AEC.Section10.infra_10_2_free_ext
 
 /-!
 - result: Proposition 10.2 (A minimal type)
-- source: aec.tex:4002
+- source: source/openai-tex/build/sections/10-geometry.tex:66-73
 - step: At a successor step, split every current p_η over a model extending A_i.
 - excerpt: At a successor step, split every current $ p_{η}$ over a model extending $ A_{i}.$ There are at most \(λ_{0}\) such models. Successive amalgamation over $ A_{i},$ followed by unions, puts all of them into one next base $ A_{i+1}$ of size \(λ_{0}.\) Freely extend each of the two split types to that base. Their restrictions to the splitting model are different, so they remain different, and Lemma 10.1 keeps them nonalgebraic.
 - note: since λ₀ has countable cofinality the tree is taken of height ω with λ₀-fold branching

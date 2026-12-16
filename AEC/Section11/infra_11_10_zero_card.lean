@@ -5,7 +5,7 @@ public import AEC.Section10.Results
 
 /-!
 - result: Claim 11.10 (Uniqueness of finite fresh types), zero axes
-- source: aec.tex:4316, 4146
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:9-11
 - step: on zero axes a pointed system uniform at a level above the threshold of Corollary 10.10
   has its vertex of size the level.
 - excerpt: aec.tex 4316 "All model sizes exceed the threshold of Corollary 10.10. ... At an

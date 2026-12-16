@@ -4,7 +4,7 @@ public import AEC.Section11.infra_11_11_pp_step
 
 /-!
 - result: Claim 11.11, internal lemma
-- source: aec.tex:4462
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:730-731
 - step: the whole chain, by induction on the length of the tuple.
 - excerpt: aec.tex 4462 "Realize a finite product successively by free lifts along a chain of extensions."
 - note: induction on k: the empty tuple is its own empty product in Y; each further coordinate is one `infra_11_11_pp_step`.

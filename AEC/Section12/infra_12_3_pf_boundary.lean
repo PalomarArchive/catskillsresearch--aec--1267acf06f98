@@ -6,7 +6,7 @@ public import AEC.Section12.ResultsSupport
 
 /-!
 - result: Lemma 12.3 (Joint boundary comparisons)
-- source: aec.tex:4714
+- source: source/openai-tex/build/sections/12-geometric-boundaries.tex:155-164
 - step: (d1.iii) the boundary prescription on the glued (k+1)-axis systems: on the lower faces castUp t it is a₂ ∘ α_t ∘ a₁⁻¹ (α the restriction of b), on the proper upper faces withLast t it is b₂ ∘ β_t ∘ b₁⁻¹ (β the upper maps already built); these commute with all inclusions and preserve the copies.
 - excerpt: aec.tex 4714 "Process all proper subsets s ⊊ a in increasing cardinality. Consider the restriction of the plus step to the axes s ∪ {k} and the corresponding restriction of R_i → R_{i+1}. On the base vertex, the prescribed map is (b_η)_s. On every other proper vertex it is either a restriction of that map or one of the upper maps already constructed at a proper subset of s. These maps commute on all indicated subfaces by construction. The restriction has at most n - 1 axes, so the induction hypothesis lifts this boundary prescription onto its upper vertex."; 4364 (Lemma 11.5) "Restriction to any subset of axes preserves systems and arrows, and splitting off the last axis identifies a system of shape L' with an arrow X → Y in G_L such that the complementary piece at s has size µ for s ∈ Q and is empty for s ∉ Q."
 - note: stub (Dec 15), REPAIR OF STUB DECOMPOSITION: piece of `infra_12_3_plus_face` (restriction, gluing, boundary prescription, read-off, and the assembly); no hypothesis beyond `infra_12_3_plus_face`'s own.

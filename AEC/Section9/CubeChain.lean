@@ -5,7 +5,7 @@ public import AEC.Section9.infra_9_3_deletion_succ
 
 /-!
 - result: Theorem 9.3 (Finite marked systems)
-- source: AEC/Section9/text.md:58
+- source: source/openai-tex/build/sections/09-marked-boundaries.tex:190-200
 - step: For each finite n, the n-fold marked increment construction gives a working scheme $ C_{n} $
   at sufficiently closed levels.
 - note: Theorem 9.3 gives a separate existential for each `n`. Theorem 10.9 uses one sequence

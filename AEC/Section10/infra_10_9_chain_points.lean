@@ -6,7 +6,7 @@ public import AEC.Section10.infra_10_10_inPoint_down
 
 /-!
 - result: Theorem 10.9 (No proper pair with unchanged points at one level)
-- source: AEC/Section10/text.md:146
+- source: source/openai-tex/build/sections/10-geometry.tex:510-516
 - step: By induction on n, using the projections of Theorem 9.3 and downward absoluteness of P, the
   P-points in the top of every $ C_{n} $ object are precisely those in its root.
 - note: the induction (`points`). The top of a `C_{n+1}` object `A` is the top of its upper layer,

@@ -5,12 +5,8 @@ public import AEC.Section4.UniformTesting
 
 /-!
 - result: Proposition 11.7, term presentations (Stage B3): pattern clauses from substitution
-- source: `AEC/Section5/text.md`, Definition 5.2(2): "Its elements are represented by labels
-  applied to finite increasing lists from `I`; equality, the symbols of the system structure, and
-  the specified maps are evaluated from the labels and the finite order and equality patterns.
-  Substitution of positions along an order embedding induces an arrow".
-- source: `AEC/Section11/text.md:128`: "Order embeddings and order amalgamation make the diagrams
-  natural on term tuples".
+- source: source/openai-tex/build/sections/05-working-schemes.tex:61-65
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:480-481
 
 For a term template `F`, labels realized surjectively and compatibly with substitution along
 order embeddings (`realize_map`) already determine the two pattern clauses of

@@ -6,7 +6,7 @@ public import AEC.Section11.GLObjectCode
 
 /-!
 - result: Claim 11.12, internal lemma
-- source: aec.tex:4528
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:765-766
 - step: the hull Z, re-pieced by Lemma 11.4 to extend the pieces of X, is realized as an object U isomorphic to Z by permitted arrows both ways, with a pointed piece-preserving arrow G_X → G_U.
 - excerpt: aec.tex 4528 "Call its image U."; 4332 "The basis partition witnesses the definition; it is not named in the system structure."
 - note: proved (Dec 15); proof copied from infra_11_11_pp_present with the inverse realization arrow added (PointedSystemMap.exists_inverse). Split (Dec 15), REPAIR OF STUB DECOMPOSITION: split of `infra_11_12_fh_image` ("Call its image U", aec.tex 4528). Route: as `infra_11_11_pp_present` (Lemma114Extend, repiece, realize), exposing the inverse realization arrow (GeometricArrow.exists_inverse, arrow_exists, permitted_iff).

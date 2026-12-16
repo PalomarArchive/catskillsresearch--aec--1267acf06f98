@@ -7,7 +7,7 @@ public import AEC.Section10.infra_10_2_count
 
 /-!
 - result: Proposition 10.2 (A minimal type)
-- source: aec.tex:3996–4004
+- source: source/openai-tex/build/sections/10-geometry.tex:56-86
 - step: A minimal p₀ therefore exists.
 - excerpt: Suppose that no nonalgebraic singleton type at this level is minimal in the stated sense. ... Consequently every such type has two distinct nonalgebraic extensions over some model of size \(λ_{0}\) extending its base. ... This gives more than \(λ_{0}\) singleton types over $ A_{ϵ},$ contrary to the type bound. A minimal $ p_{0}$ therefore exists.
 - note: the splitting tree has height ω and λ₀-fold branching (`infra_10_2_level`); branches are

@@ -8,7 +8,7 @@ import AEC.Section11.infra_11_4_extend_of_preserves
 
 /-!
 - result: Proposition 11.6 (Tiled presentations)
-- source: aec.tex 4388-4422
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:227-255
 - step: clause (3), simultaneous rich extension.
 - excerpt: 4399 '3. A presentation has an extension by an arrow gaining µ independent complementary coordinates at every active label simultaneously.'; 4420 'To obtain simultaneous gains, enlarge all tiles with µ fresh points and, if desired, enlarge the buffers. ... Hence the complementary rank at t is µ. The preceding arrow assertion allows any old pieces to extend, and Lemma 11.4 combines the relative choices into one partition. This proves the simultaneous assertion.'
 - note: pre-decomposition of `proposition_11_6` (Dec 8); interpretation of the statement in `Proposition116Clauses.lean`, not a repair.

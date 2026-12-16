@@ -6,7 +6,7 @@ public import AEC.Section6.general_proposition_6_12_scheme
 
 /-!
 - result: Claim 11.12, internal lemma
-- source: aec.tex:2688
+- source: source/openai-tex/build/sections/06-calculus.tex:576-577
 - step: symmetry of tied products: if p and q have product joint over A, then q and p have the same joint with the coordinates swapped.
 - excerpt: aec.tex 2688 "Binary products are symmetric, with the indicated permutation of coordinates."; 4478 "gives that a_n and d have product over X"
 - note: proved (Dec 15): realize q by itself, take the free lift of p over its host (general_theorem_6_10_scheme), and compare with the given joint by the symmetry clause of general_proposition_6_12_scheme.

@@ -6,7 +6,7 @@ public import AEC.Section11.infra_11_5_comp
 
 /-!
 - result: Proposition 11.7, uniform system-orbit bound (Stage B4)
-- source: `AEC/Section11/text.md:116`
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:397-408
 
 The bound is the cardinality of a fixed `Type u` of joint records. It depends only on the
 arity, finite shape and chosen template, not on the receiving level. Categoricity transfers

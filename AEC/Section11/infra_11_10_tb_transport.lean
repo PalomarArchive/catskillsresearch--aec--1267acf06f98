@@ -9,7 +9,7 @@ public import AEC.Section11.infra_11_11_type_bridge
 
 /-!
 - result: Claim 11.10, internal lemma
-- source: aec.tex:4494
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:623-627
 - step: transport of a witness extension along the return isomorphism: a child of the node V.
 - excerpt: aec.tex 4494 "Transport the two witness extensions along this isomorphism to form the children of V. Their marked tuples are fresh over V, and their diagrams with f have the two specified different values. ... Extend chosen basis pieces at every step."
 - note: stub (Dec 14), REPAIR OF STUB DECOMPOSITION: split of `infra_11_10_tb_build` into its smallest steps; no hypothesis beyond `infra_11_10_tb_build`'s own. The child is the witness `Y c`, reached from `V` by the return isomorphism (`infra_11_10_tb_return_iso`) followed by `X → Y c`, re-pieced by `infra_11_10_tb_exchange` and realized as an object of `G_L` (aec.tex 4428).

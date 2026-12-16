@@ -7,7 +7,7 @@ public import AEC.Section12.infra_12_2_step_zero
 
 /-!
 - result: Lemma 12.3 (Joint boundary comparisons)
-- source: aec.tex:4676
+- source: source/openai-tex/build/sections/12-geometric-boundaries.tex:49-50
 - step: zero axes: the boundary is empty, so the only boundary list is empty; its diagrams in the two tops agree by pointed categoricity.
 - excerpt: aec.tex 4676 "We prove the theorem by induction on the number of axes. At zero axes it is pointed categoricity."; 4680 "We may assume the top label is active."
 - note: proved (Dec 15) from the zero-axis case of Theorem 12.2 (`infra_12_2_step_zero`, pointed categoricity): the strong top isomorphism compares the (empty) boundary lists.

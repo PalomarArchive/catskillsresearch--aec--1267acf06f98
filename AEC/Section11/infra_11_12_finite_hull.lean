@@ -5,7 +5,7 @@ public import AEC.Section11.infra_11_12_fh_image
 
 /-!
 - result: Claim 11.12 (Bounded rank cost and chosen coordinates), in `G_L`
-- source: aec.tex 4528
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:764-766
 - step: "For finite d, take an all-dominated object over X + d and embed it into Y by Proposition 7.5.
   Call its image U."
 - The all-dominated object over `X + d` is the hull of Theorem 7.9 / Proposition 7.5 for the scheme

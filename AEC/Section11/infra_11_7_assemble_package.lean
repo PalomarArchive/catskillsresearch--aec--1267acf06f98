@@ -9,7 +9,7 @@ public import AEC.Section4.ClosedLevels
 
 /-!
 - result: Proposition 11.7 (Conditional working package), assembly (Stage B10)
-- source: `AEC/Section11/text.md:110`–`132`
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:373-501
 - excerpt: "On an unbounded further class of sufficiently closed levels, it satisfies the full
   working package of Definition 5.2, with its actual system isomorphisms and its arrows from
   Definition 11.1. The resulting diagrams, saturation, and calculus include mixed arrows between

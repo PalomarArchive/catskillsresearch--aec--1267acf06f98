@@ -4,7 +4,7 @@ public import AEC.Section11.Lemma114
 
 /-!
 - result: Claim 11.11, internal lemma
-- source: aec.tex:4648
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:686-690
 - step: finite character: a dependence of a on P(V_s) ∪ D_s(Y) is witnessed by a finite tuple c ⊆ P(V_s).
 - excerpt: aec.tex 4650 "Let a realize the free lift in an extension Y of V. If a is not fresh, finite character gives a finite tuple c ⊆ P(V_s) with a ∈ cl(c ∪ D_s(Y))."
 - note: proved (Dec 15). Split (Dec 15), REPAIR OF STUB DECOMPOSITION: split of `infra_11_11_free_lift` by the paragraphs of the proof of Claim 11.11 (aec.tex 4648-4658). Route: InClosure is witnessed by a finite set; its part in the image of P(V_s) is listed by preimages.

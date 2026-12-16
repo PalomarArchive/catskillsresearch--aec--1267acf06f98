@@ -7,7 +7,7 @@ public import AEC.Section11.PointBasis
 
 /-!
 - result: Claim 11.12, final assertion, in `G_L`: finite target supports
-- source: aec.tex 4540
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:814-819
 - step: "Choose relative bases for the current subextension over X. Each gained basis element in
   vertex t has a finite support in the fixed target basis, consisting of old coordinates and
   coordinates of C_{s^Y} with s ⊆ t. ... At every step at most κ coordinates are requested"

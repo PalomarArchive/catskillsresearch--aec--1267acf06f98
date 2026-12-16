@@ -11,7 +11,7 @@ public import AEC.Section11.infra_11_11_remaining
 
 /-!
 - result: Claim 11.12 (Bounded rank cost and chosen coordinates), in `G_L`
-- source: aec.tex 4528–4534
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:763-792
 - step: "The witnessing-chain assertion of Theorem 7.13 retains this configuration in a chain
   X = V_0 → V_1 → ⋯ → V_ω, where a_i is free over V_i from X and belongs to V_{i+1}. We may construct
   this chain inside the actual U. ... The tuple d is finite, so Proposition 6.13 at the limit of

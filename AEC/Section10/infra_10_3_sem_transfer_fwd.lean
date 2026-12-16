@@ -6,7 +6,7 @@ public import AEC.Section10.infra_10_7_st_uniq_support
 
 /-!
 - result: Definition 10.3 (products of copies of p₀)
-- source: aec.tex:3963
+- source: source/openai-tex/build/sections/10-geometry.tex:108-111
 - step: products computed in a size-λ₀ section are preserved by a strong map into a larger size-λ₀ section (amalgamate the witness amalgam with the larger section at λ₀).
 - excerpt: aec.tex 3963 "These definitions do not depend on the section. Two sections lie in a third section of size \(λ_{0},\) by the Löwenheim--Skolem axiom and coherence. The embeddings into that section preserve their types over $ M_{0}.$"
 - note: REPAIR OF STUB DECOMPOSITION (Dec 15): the forward half of section independence, used by the product clauses map_strong, step and tower.

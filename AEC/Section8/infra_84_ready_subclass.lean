@@ -7,7 +7,7 @@ public import AEC.Section6.infra_610s_unique
 
 /-!
 - result: Lemma 8.4 (Testing beside an isolated small upper object)
-- source: aec.tex:3399
+- source: source/openai-tex/build/sections/08-marked-increments.tex:386-391
 - step: Lemma 7.2, the strip, and Corollary 6.7 hold on one eligible subclass.
 -/
 

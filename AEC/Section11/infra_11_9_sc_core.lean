@@ -9,7 +9,7 @@ public import AEC.Section11.infra_11_9_sc_union
 
 /-!
 - result: Theorem 11.9 (Classification with prescribed basis maps), second assertion, internal lemma
-- source: aec.tex:4492
+- source: source/openai-tex/build/sections/11-geometric-systems.tex:887-892
 - step: the back-and-forth: alternating forth and back steps along the two exhaustions, then the union.
 - excerpt: aec.tex 4492-4496 "Construct alternating isomorphisms between subextensions of the two targets. ... A back step applies the same construction with the roles interchanged. The union of these countably many coherent isomorphisms covers both targets"
 - note: Proved (Dec 15): exhaust both targets (sc_exhaust), start from id_X (sc_init), and at round k do a forth step on the k-th list of Y and a back step on the k-th list of Z (sc_forth, sc_back); the ω-chain covers both targets and its union is the isomorphism (sc_union). REPAIR OF STUB DECOMPOSITION: split of `infra_11_9_second` along aec.tex 4424 and 4492-4496 (Dec 15).

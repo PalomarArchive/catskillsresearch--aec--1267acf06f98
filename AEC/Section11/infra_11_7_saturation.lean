@@ -4,7 +4,7 @@ public import AEC.Section11.infra_11_7_diagrams_scheme
 
 /-!
 - result: Proposition 5.8, first route (used for Proposition 11.7, Stage B8): saturation
-- source: `AEC/Section5/text.md:132`–`134`; `AEC/Section11/text.md:128`
+- source: source/openai-tex/build/sections/05-working-schemes.tex:508-534
 - excerpt: "A prescribed bounded extension is realized over an actual list in a sufficiently
   high same-level object by placing a witness and the actual list into objects of one common
   eligible size and using the reversible comparison to map the witness list to the actual one.

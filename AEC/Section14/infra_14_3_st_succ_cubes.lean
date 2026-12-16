@@ -5,7 +5,7 @@ public import AEC.Section14.infra_14_2_subcubes
 
 /-!
 - result: Theorem 14.3 (Exact lifting at every larger cardinal)
-- source: AEC/Section14/text.md:78
+- source: source/openai-tex/build/sections/14-cardinal-transfer.tex:222-224
 - step: Apply the extension part of Lemma 14.2.
 - excerpt: Apply the extension part of Lemma 14.2. It produces $ U_{i+1^{±}} $ containing the old systems and the requested segments, with exactly χ new independent coordinates at every label in Q = {s ∈ L: $ κ_{s} = $ κ}, and none at the other labels.
 

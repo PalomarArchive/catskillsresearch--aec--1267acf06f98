@@ -4,7 +4,7 @@ public import AEC.Section12.StrictTree
 
 /-!
 - result: Lemma 12.3 (Joint boundary comparisons)
-- source: aec.tex:4710
+- source: source/openai-tex/build/sections/12-geometric-boundaries.tex:145-150
 - step: (t1b) the two children of a branch world C_η at level i, for its copy f_η of f: the return transport over C_η along the arrow X⁻ = C_∅ → C_η, which carries f to f_η.
 - excerpt: aec.tex 4710 "For each η ∈ 2, an isomorphism X⁻ ≃ C_η can be chosen to take f to f_η. ... Transport the minus and plus extensions along this return isomorphism, using e on the plus base. They give children ... over C_η, with opposite comparisons to f_η and with the given identification between their proper upper vertices."
 - note: stub (Dec 15), REPAIR OF STUB DECOMPOSITION: piece of `infra_12_3_tree_succ` (the reference step, the children of each branch world, and the assembly of the new level with the plus-child boundary extension); no hypothesis beyond `infra_12_3_tree_succ`'s own.
