@@ -21,3 +21,10 @@
 /*.zip
 /hexagon/
 /arxiv-package/
+
+# build_holes.py / axioms_check.py outputs (kept locally, not tracked)
+/holes-graph.json
+/holes.html
+/holes-edges.txt
+/HOLES.md
+/holes-axioms.json
