@@ -37,10 +37,3 @@ name = "Challenge"
 
 [[lean_lib]]
 name = "Solution"
-
-# Standalone hole extracts (todo/<name>.lean). Not a default target: build one with
-#   lake build todo.<name>
-[[lean_lib]]
-name = "todo"
-srcDir = "."
-globs = ["todo.*"]
