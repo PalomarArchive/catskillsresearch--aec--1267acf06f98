@@ -59,7 +59,7 @@ automation:
   methods:
     - method: agent
       models:
-        - "Grok Bot (automatic model selection)"
+        - "grok-bot-default (Grok Bot automatic model selection)"
       framework: "Grok Bot (Cursor)"
       role: >-
         Autonomous assistant directed by Lars Warren Ericson in chat. Wrote and
@@ -70,37 +70,48 @@ automation:
     - method: agent
       models:
         - "Cursor Auto (automatic model selection)"
-        - "Cursor Composer 2.5"
-        - "Grok 4.7"
+        - "grok-4.7-xhigh-fast"
+        - "composer-2.5"
+        - "composer-2.5-fast"
+        - "gpt-6.2-astra-high"
         - "Google Gemini 4 Argon"
         - "Google Gemini 4 Carbon"
         - "Google Gemini 4 Neon"
-      framework: "Cursor IDE, Auto mode"
+      framework: "Cursor IDE (Auto mode and direct model choice)"
       role: >-
         Interactive Lean 4 proof development and repair driven directly by Lars
-        Warren Ericson in the Cursor editor. Auto mode routes each request to a
-        model from Cursor's pool of frontier models; the models listed are those
-        recorded in the model cards.
+        Warren Ericson in the Cursor editor, mostly in Auto mode, which routes
+        each request to a model from Cursor's pool of frontier models. Models
+        listed are those shown in his Cursor usage dashboard plus those recorded
+        in the model cards.
     - method: agent
       models:
         - "GitHub Copilot Fusion (automatic model selection)"
-        - "OpenAI GPT-6 Luna"
-        - "Fable 5.2"
-        - "other OpenAI GPT-6 models available in Copilot"
-      framework: "GitHub Copilot Fusion in VS Code"
+        - "Claude Fable 5.2"
+        - "Claude Opus 5.5"
+        - "Claude Sonnet 5.5"
+        - "GPT-6 Astra"
+        - "GPT-6.2 Astra"
+        - "GPT-6.3 Astra"
+        - "GPT-6 Luna"
+        - "GPT-6.1 Terra"
+        - "GPT-6 Sol"
+        - "GPT-6.2 Sol"
+        - "MAI Code 2 Flash"
+      framework: "GitHub Copilot in VS Code (Fusion Standard and Max, and direct model choice)"
       role: >-
         Lean 4 proof development and repository maintenance directed by Lars
         Warren Ericson in chat. Fusion is a model-selection workflow, not a
         standalone model; it routes each request to a model from GitHub
-        Copilot's pool, subject to Copilot policies.
+        Copilot's pool, subject to Copilot policies. Models listed are those in
+        his Copilot usage report.
     - method: manual
       models: []
       role: >-
         Lars Warren Ericson directed the work throughout, over several months
         and several platforms: he chose the formalization route, directed all
         three automatic-model-selection agents, and reviewed the Lean
-        development. The
-        human author takes responsibility for the mathematical claims.
+        development.
   notes: >-
     This work was heavily human-directed. Over several months, Lars Warren
     Ericson directed it across several platforms: chatting with and directing
@@ -109,7 +120,9 @@ automation:
     and Cursor Auto draw on Cursor's pool of frontier models and Copilot Fusion
     on Copilot's pool, each picking the model for a given step automatically, so
     no single platform or model, including Grok 4.7, was the primary agent.
-    Model-card registry: scripts/aec_model_cards.py. No other human
+    The model lists come from the Cursor and Copilot usage reports, which cover
+    the accounts as a whole rather than this project alone. Model-card
+    registry: scripts/aec_model_cards.py. No other human
     collaborators. The source authors had no involvement.
 
 review:
